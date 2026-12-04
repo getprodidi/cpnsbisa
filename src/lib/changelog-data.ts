@@ -19,6 +19,7 @@ export const CHANGELOG_RELEASES: ReleaseItem[] = [
     summary:
       "Rilis besar v2.4 menghadirkan Sertifikat Kelulusan Tryout PDF A4 resmi dengan QR verifikasi publik bagi peserta yang lulus Passing Grade, fitur Export PDF Hasil & Buku Pembahasan lengkap, sistem Undo/Kosongkan dan Review Jawaban sebelum kumpulkan di ruang ujian CAT, Rekomendasi Modul Bacaan otomatis berdasarkan topik terlemah, pencarian & filter lengkap di Pembahasan serta Materi, FAQ di Landing Page, dan perapihan UI Result, Tryout Akbar, serta header CAT mobile.",
     highlights: [
+      "Mabar / Duel 1v1 Tryout Cepat (/duel & /duel/[code]): buat room 5, 10, atau 15 soal (Campuran SKD, TWK, TIU, TKP, atau SKB), bagikan link undangan ke teman via WhatsApp/Discord, adu cepat & akurat dengan progress bar lawan secara live, plus kartu skor perbandingan, Rematch, dan pembahasan bersama.",
       "Sertifikat Kelulusan Digital PDF A4 Landscape + QR Verifikasi Publik (/sertifikat/[attemptId] & /sertifikat/verifikasi/[attemptId]): otomatis terbit bagi peserta yang lulus seluruh Nilai Ambang Batas (Passing Grade), siap cetak dengan bingkai formal, skor per subtes, stempel digital, QR verifikasi keaslian dari server, plus daftar Sertifikat Kelulusan Saya di /progress dan panel Sertifikat Terbit di /admin.",
       "Export PDF Hasil Ujian & Buku Pembahasan (/api/history/[attemptId]/review-pdf): unduh catatan belajar A4 Portrait multi-halaman berisi ringkasan skor, tabel subtes, seluruh soal, penanda kunci & jawaban kamu, serta pembahasan lengkap. Tersedia pilihan PDF Lengkap maupun khusus PDF Soal Salah.",
       "Sistem Undo / Kosongkan Pilihan & Review Jawaban Sebelum Submit di ruang ujian CAT (/exam/[attemptId]): kembalikan perubahan jawaban terakhir hingga 30 langkah (tombol Undo / Ctrl+Z / U), kosongkan pilihan (Backspace), dan periksa daftar soal Kosong/Ragu/Terjawab lewat modal Review interaktif yang bisa langsung diklik loncat sebelum mengumpulkan.",
@@ -27,6 +28,7 @@ export const CHANGELOG_RELEASES: ReleaseItem[] = [
       "Perapihan UI & Keamanan: header CAT mobile 390px bebas tabrakan, tata letak baru halaman Result & Tryout Akbar, bagian FAQ + tautan header di Landing Page, Chat Komunitas khusus member login, hardening API rate-limit & fetch jadwal BKN, serta perbaikan Audit Keamanan v8.",
     ],
     links: [
+      { label: "Main Duel 1v1 Lawan Teman", href: "/duel" },
       { label: "Lihat Sertifikat & Progres Saya", href: "/progress#sertifikat" },
       { label: "Ikut Tryout Akbar Mingguan", href: "/tryout-akbar" },
       { label: "Buka Materi & Filter Kisi-kisi", href: "/materials" },

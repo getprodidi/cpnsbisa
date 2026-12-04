@@ -12,6 +12,7 @@ import {
   IconChat,
   IconClose,
   IconDashboard,
+  IconDuel,
   IconExam,
   IconFlag,
   IconLogout,
@@ -87,6 +88,7 @@ export function AppShell({ user, mode, title, children }: AppShellProps) {
       items: [
         { href: "/dashboard", label: "Dashboard", icon: <IconDashboard className="w-5 h-5" />, matchExact: true },
         { href: "/daily", label: "Kuis Harian (5 Soal)", icon: <IconExam className="w-5 h-5" /> },
+        { href: "/duel", label: "Duel 1v1 (Mabar)", icon: <IconDuel className="w-5 h-5" /> },
         { href: "/ai-tutor", label: "AI Tutor CPNS", icon: <IconChat className="w-5 h-5" /> },
       ],
     },

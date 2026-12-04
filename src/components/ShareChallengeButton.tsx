@@ -8,6 +8,7 @@ interface ShareChallengeButtonProps {
   message: string;
   url?: string;
   compact?: boolean;
+  label?: string;
 }
 
 export function ShareChallengeButton({
@@ -15,6 +16,7 @@ export function ShareChallengeButton({
   message,
   url = "https://cpnsbisa.web.id",
   compact = false,
+  label = "Tantang Teman",
 }: ShareChallengeButtonProps) {
   const [open, setOpen] = useState(false);
   const [copied, setCopied] = useState(false);
@@ -59,7 +61,7 @@ export function ShareChallengeButton({
         }`}
       >
         <IconLink className="w-4 h-4 shrink-0" />
-        <span>Tantang Teman</span>
+        <span>{label}</span>
       </button>
 
       {open && (

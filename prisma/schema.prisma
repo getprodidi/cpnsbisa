@@ -37,6 +37,8 @@ model User {
   skbRequests          SkbRequest[]
   skbRequestVotes      SkbRequestVote[]
   tryoutReviews        TryoutReview[]
+  duelsHosted          DuelRoom[]             @relation("DuelHost")
+  duelsJoined          DuelRoom[]             @relation("DuelOpponent")
 }
 
 model Formasi {
@@ -411,4 +413,46 @@ model TryoutReview {
   @@index([isApproved, allowPublic, rating, createdAt])
   @@index([userId, createdAt])
   @@index([packageId, rating])
+}
+
+model DuelRoom {
+  id                    String    @id @default(cuid())
+  code                  String    @unique
+  hostId                String
+  host                  User      @relation("DuelHost", fields: [hostId], references: [id], onDelete: Cascade)
+  opponentId            String?
+  opponent              User?     @relation("DuelOpponent", fields: [opponentId], references: [id], onDelete: SetNull)
+  subtestFilter         String    @default("ALL") // ALL | TWK | TIU | TKP | SKB
+  questionCount         Int       @default(10) // 5 | 10 | 15
+  durationSec           Int       @default(300) // 180 | 300 | 420 | 600
+  questionIdsJson       String    // Ordered Question.id array fixed at room creation
+  status                String    @default("WAITING") // WAITING | COUNTDOWN | IN_PROGRESS | COMPLETED | CANCELLED
+  countdownStartAt      DateTime?
+  startedAt             DateTime?
+  expiresAt             DateTime?
+
+  hostAnswersJson       String    @default("{}")
+  hostAnsweredCount     Int       @default(0)
+  hostScore             Int       @default(0)
+  hostMaxScore          Int       @default(0)
+  hostCorrectCount      Int       @default(0)
+  hostFinishedAt        DateTime?
+  hostElapsedSec        Int?
+
+  opponentAnswersJson   String    @default("{}")
+  opponentAnsweredCount Int       @default(0)
+  opponentScore         Int       @default(0)
+  opponentMaxScore      Int       @default(0)
+  opponentCorrectCount  Int       @default(0)
+  opponentFinishedAt    DateTime?
+  opponentElapsedSec    Int?
+
+  winnerId              String?   // hostId | opponentId | "DRAW"
+  rematchCode           String?
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime  @updatedAt
+
+  @@index([hostId, createdAt])
+  @@index([opponentId, createdAt])
+  @@index([status, updatedAt])
 }

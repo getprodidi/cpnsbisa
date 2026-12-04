@@ -10,6 +10,7 @@ import {
   IconChat,
   IconCheckCircle,
   IconClock,
+  IconDuel,
   IconExam,
   IconSearch,
   IconTrophy,
@@ -240,13 +241,23 @@ export default async function MemberDashboardPage() {
                 : "Kerjakan 5 soal harian hari ini untuk menjaga Streak belajarmu!"}
             </p>
           </div>
-          <Link
-            href="/daily"
-            prefetch={false}
-            className="inline-flex items-center justify-center min-h-[44px] px-5 rounded-xl bg-[#1D5CE5] hover:bg-[#174AC0] text-white text-xs sm:text-sm font-bold shrink-0 transition-colors"
-          >
-            {todayDailyQuiz ? "Lihat Skor Harian" : "Mulai Kuis Harian"}
-          </Link>
+          <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+            <Link
+              href="/duel"
+              prefetch={false}
+              className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-4 rounded-xl bg-[#D9FA4D] hover:bg-[#C8F03A] text-[#111318] text-xs sm:text-sm font-extrabold transition-colors"
+            >
+              <IconDuel className="w-4 h-4 shrink-0" />
+              <span>Duel 1v1 (Mabar)</span>
+            </Link>
+            <Link
+              href="/daily"
+              prefetch={false}
+              className="inline-flex items-center justify-center min-h-[44px] px-5 rounded-xl bg-[#1D5CE5] hover:bg-[#174AC0] text-white text-xs sm:text-sm font-bold transition-colors"
+            >
+              {todayDailyQuiz ? "Lihat Skor Harian" : "Mulai Kuis Harian"}
+            </Link>
+          </div>
         </section>
 
         {/* 5 SRMS KPI Cards (100% real DB metrics) */}

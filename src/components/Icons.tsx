@@ -271,3 +271,17 @@ export function IconArrowLeft({ className = "w-5 h-5" }: IconProps) {
     </svg>
   );
 }
+
+export function IconDuel({ className = "w-5 h-5" }: IconProps) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path
+        d="M5 19L16 8M14 5L19 5V10M11 19L5 13M19 19L14.5 14.5M9.5 9.5L5 5"
+        stroke="currentColor"
+        strokeWidth="1.9"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
