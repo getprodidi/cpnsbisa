@@ -2,6 +2,7 @@ import React from "react";
 import { redirect } from "next/navigation";
 import { prisma } from "@/lib/prisma";
 import { requireUser } from "@/lib/auth";
+import { orderPackageQuestionsForAttempt } from "@/lib/exam-order";
 import { AppShell } from "@/components/AppShell";
 import { ReviewClient } from "./ReviewClient";
 
@@ -49,7 +50,15 @@ export default async function AttemptReviewPage({
   const answerMap = new Map(attempt.answers.map((a) => [a.questionId, a.selectedOptionId]));
   const bmMap = new Map(bookmarks.map((b) => [b.questionId, b]));
 
-  const questions = attempt.package.questions.map((q) => ({
+  const orderedQuestions = orderPackageQuestionsForAttempt(
+    attempt.package.questions,
+    {
+      attemptId: attempt.id,
+      packageType: attempt.package.type,
+    }
+  );
+
+  const questions = orderedQuestions.map((q) => ({
     id: q.id,
     orderNumber: q.orderNumber,
     subtestCode: q.topic.subtest.code,

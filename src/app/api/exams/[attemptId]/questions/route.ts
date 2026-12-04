@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { getSessionUser } from "@/lib/auth";
 import { checkRateLimit } from "@/lib/rate-limit";
+import { orderPackageQuestionsForAttempt } from "@/lib/exam-order";
 
 export async function GET(
   _req: Request,
@@ -76,7 +77,15 @@ export async function GET(
     }
   }
 
-  const questions = attempt.package.questions.map((q) => ({
+  const orderedQuestions = orderPackageQuestionsForAttempt(
+    attempt.package.questions,
+    {
+      attemptId: attempt.id,
+      packageType: attempt.package.type,
+    }
+  );
+
+  const questions = orderedQuestions.map((q) => ({
     id: q.id,
     orderNumber: q.orderNumber,
     subtestCode: q.topic.subtest.code,

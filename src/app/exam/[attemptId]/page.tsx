@@ -2,6 +2,7 @@ import React from "react";
 import { redirect } from "next/navigation";
 import { prisma } from "@/lib/prisma";
 import { requireUser } from "@/lib/auth";
+import { orderPackageQuestionsForAttempt } from "@/lib/exam-order";
 import { CatExamClient } from "./CatExamClient";
 
 export const dynamic = "force-dynamic";
@@ -54,9 +55,14 @@ export default async function ExamRoomPage({
 
   // In Strict BKN Mode, do NOT send questions in the initial SSR payload while Pre-Flight modal is open;
   // questions are fetched only after camera + fullscreen + integrity pledge are confirmed.
-  const questions = attempt.strictMode
+  const orderedQuestions = attempt.strictMode
     ? []
-    : attempt.package.questions.map((q) => ({
+    : orderPackageQuestionsForAttempt(attempt.package.questions, {
+        attemptId: attempt.id,
+        packageType: attempt.package.type,
+      });
+
+  const questions = orderedQuestions.map((q) => ({
         id: q.id,
         orderNumber: q.orderNumber,
         subtestCode: q.topic.subtest.code,

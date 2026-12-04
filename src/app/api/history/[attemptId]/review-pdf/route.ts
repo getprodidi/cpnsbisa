@@ -3,6 +3,7 @@ import { prisma } from "@/lib/prisma";
 import { getSessionUser } from "@/lib/auth";
 import { checkRateLimit } from "@/lib/rate-limit";
 import { generateReviewPdf } from "@/lib/review-pdf";
+import { orderPackageQuestionsForAttempt } from "@/lib/exam-order";
 import type { SubtestScoreMap } from "@/lib/scoring";
 
 export const dynamic = "force-dynamic";
@@ -90,7 +91,15 @@ export async function GET(
 
   const answerMap = new Map(attempt.answers.map((a) => [a.questionId, a.selectedOptionId]));
 
-  let questions = attempt.package.questions.map((q) => ({
+  const orderedQuestions = orderPackageQuestionsForAttempt(
+    attempt.package.questions,
+    {
+      attemptId: attempt.id,
+      packageType: attempt.package.type,
+    }
+  );
+
+  let questions = orderedQuestions.map((q) => ({
     orderNumber: q.orderNumber,
     subtestCode: q.topic.subtest.code,
     topicName: q.topic.name,
