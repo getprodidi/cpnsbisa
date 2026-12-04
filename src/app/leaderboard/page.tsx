@@ -6,6 +6,7 @@ import { AppShell } from "@/components/AppShell";
 import { LandingNavbar } from "@/components/LandingNavbar";
 import { IconShield } from "@/components/Icons";
 import { compareBknRank, SubtestScoreMap } from "@/lib/scoring";
+import { filterFirstSubmissions } from "@/lib/exam-integrity";
 import { LeaderboardFormasiFilter } from "./LeaderboardFormasiFilter";
 
 export const dynamic = "force-dynamic";
@@ -56,9 +57,13 @@ export default async function LeaderboardPage({
       })
     : [];
 
+  // A verified badge is only trustworthy for a package's first-ever submission.
+  const eligibleAttempts =
+    activeMode === "strict" ? await filterFirstSubmissions(rawAttempts) : rawAttempts;
+
   // Deduplicate by userId (best verified score in strict mode, or earliest Attempt #1 in all mode)
   const byUser = new Map<string, (typeof rawAttempts)[number]>();
-  for (const a of rawAttempts) {
+  for (const a of eligibleAttempts) {
     const prev = byUser.get(a.user.id);
     if (!prev) {
       byUser.set(a.user.id, a);
@@ -92,7 +97,7 @@ export default async function LeaderboardPage({
           </h2>
           <p className="text-sm text-[#475569] dark:text-[#94A3B8] mt-0.5">
             {activeMode === "strict"
-              ? "Peringkat prestisius khusus peserta yang lulus pengawasan Mode Ketat BKN (On-Cam aktif & 0 pelanggaran pindah tab)."
+              ? "Peringkat prestisius khusus peserta yang lulus pengawasan Mode Ketat BKN (On-Cam aktif, 0 pelanggaran pindah tab, dan hanya untuk pengumpulan pertama di paket ini)."
               : "Peringkat dihitung hanya dari percobaan pertama setiap peserta agar adil, mengikuti urutan tie-breaker BKN: Status Lulus PG, Total Skor, TKP, TIU, lalu TWK."}
           </p>
         </div>

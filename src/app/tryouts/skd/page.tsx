@@ -174,6 +174,7 @@ export default async function TryoutsSkdPage({
               forceNew={Boolean(bestSubmitted)}
               allowStrictMode={!isMini}
               strictRemaining={!isMini ? pkgStrictRemaining : undefined}
+              strictBadgeEligible={isMini ? undefined : !bestSubmitted}
             />
           )}
 
@@ -229,7 +230,8 @@ export default async function TryoutsSkdPage({
               </div>
               <p className="text-sm text-[#475569] dark:text-[#94A3B8] mt-1">
                 Pilih Mode Standar tanpa batas atau <strong>Mode Ketat BKN</strong> (maks 3x/minggu di
-                tiap paket SKD, wajib Fullscreen &amp; On-Cam lokal) untuk mendapat badge Terverifikasi!
+                tiap paket SKD, wajib Fullscreen &amp; On-Cam lokal) untuk mendapat badge Terverifikasi.
+                Badge hanya diberikan pada pengumpulan pertama di tiap paket.
               </p>
             </div>
             <Link

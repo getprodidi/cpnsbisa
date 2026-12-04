@@ -21,6 +21,7 @@ import { SubtestScoreMap } from "@/lib/scoring";
 import { getCurrentWeeklyAkbarWindow } from "@/lib/tryout-akbar";
 import { buildCertificateNo } from "@/lib/certificate";
 import { parseReviewTags } from "@/lib/tryout-review";
+import { getStrictBadgeBlocker, MIN_SECONDS_PER_QUESTION_FOR_VERIFICATION } from "@/lib/exam-integrity";
 
 export const dynamic = "force-dynamic";
 
@@ -59,6 +60,22 @@ export default async function AttemptResultPage({
   if (attempt.status !== "SUBMITTED") {
     redirect("/tryouts/skd");
   }
+
+  const badgeBlocker =
+    attempt.strictMode && !attempt.isProctorVerified ? await getStrictBadgeBlocker(attempt) : null;
+  const unverifiedText = {
+    violations: `Tercatat ${attempt.violationCount} pelanggaran (pindah tab, keluar layar penuh, atau kamera terputus) selama sesi Mode Ketat berlangsung.`,
+    "earlier-submission":
+      "Sesi ini berjalan tanpa pelanggaran, tetapi kamu sudah pernah mengumpulkan paket ini sebelumnya. Badge Terverifikasi hanya diberikan pada pengumpulan pertama tiap paket.",
+    "too-fast": `Sesi ini selesai jauh lebih cepat daripada kecepatan mengerjakan yang wajar (rata-rata di bawah ${MIN_SECONDS_PER_QUESTION_FOR_VERIFICATION} detik per soal), jadi tidak bisa diverifikasi sebagai pekerjaan mandiri.`,
+    other:
+      "Sesi ini belum memenuhi syarat badge Terverifikasi: kamera lokal harus aktif sampai selesai dan ujian dikumpulkan dalam batas waktu.",
+  } as const;
+  const strictResultText = attempt.isProctorVerified
+    ? "Ujian selesai murni dengan kamera lokal aktif penuh dan 0 pelanggaran pindah tab. Badge Terverifikasi otomatis tampil di Leaderboard, Sertifikat PDF, dan Kartu Skor 9:16."
+    : badgeBlocker
+      ? unverifiedText[badgeBlocker]
+      : unverifiedText.other;
 
   let strictRemaining: number | undefined = undefined;
   if (attempt.package.type === "SKD") {
@@ -254,6 +271,7 @@ export default async function AttemptResultPage({
               variant="secondary"
               allowStrictMode={attempt.package.type === "SKD"}
               strictRemaining={strictRemaining}
+              strictBadgeEligible={false}
             />
           </div>
         </section>
@@ -285,11 +303,7 @@ export default async function AttemptResultPage({
                 </span>
                 <span className="text-xs font-bold opacity-80">Laporan Integritas Ujian</span>
               </div>
-              <p className="text-xs sm:text-sm opacity-90 leading-relaxed">
-                {attempt.isProctorVerified
-                  ? "Ujian selesai murni dengan kamera lokal aktif penuh dan 0 pelanggaran pindah tab. Badge Terverifikasi otomatis tampil di Leaderboard, Sertifikat PDF, dan Kartu Skor 9:16."
-                  : `Tercatat ${attempt.violationCount} pelanggaran (pindah tab, keluar layar penuh, atau kamera terputus) selama sesi Mode Ketat berlangsung.`}
-              </p>
+              <p className="text-xs sm:text-sm opacity-90 leading-relaxed">{strictResultText}</p>
             </div>
             <div className="flex flex-wrap items-center gap-2 text-xs font-extrabold shrink-0 tabular-nums">
               <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/10 border border-white/15">

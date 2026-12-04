@@ -79,3 +79,18 @@ export function checkRateLimit(params: {
     remaining: Math.max(0, params.limit - existing.count),
   };
 }
+
+/** Reads a bucket without counting a hit. `retryAfterSec` is 0 when the bucket is idle. */
+export function peekRateLimit(key: string): { count: number; retryAfterSec: number } {
+  const bucket = getStore().get(key);
+  if (!bucket || bucket.resetAt <= Date.now()) return { count: 0, retryAfterSec: 0 };
+  return {
+    count: bucket.count,
+    retryAfterSec: Math.max(1, Math.ceil((bucket.resetAt - Date.now()) / 1000)),
+  };
+}
+
+/** Drops a bucket, e.g. after a successful login so earlier failures stop counting. */
+export function resetRateLimit(key: string) {
+  getStore().delete(key);
+}

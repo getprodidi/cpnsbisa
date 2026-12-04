@@ -12,6 +12,8 @@ interface StartExamButtonProps {
   allowStrictMode?: boolean;
   strictRemaining?: number;
   strictLimit?: number;
+  /** False once the user already submitted this package: only its first submission earns the badge. */
+  strictBadgeEligible?: boolean;
 }
 
 export function StartExamButton({
@@ -22,6 +24,7 @@ export function StartExamButton({
   allowStrictMode = false,
   strictRemaining,
   strictLimit = 3,
+  strictBadgeEligible,
 }: StartExamButtonProps) {
   const router = useRouter();
   const [loadingMode, setLoadingMode] = useState<"standard" | "strict" | null>(null);
@@ -81,7 +84,9 @@ export function StartExamButton({
             title={
               strictExhausted
                 ? `Kuota Mode Ketat (maks ${strictLimit}x/minggu untuk paket ini) sudah habis. Reset otomatis Senin 00.00 WIB.`
-                : "Wajib Fullscreen, On-Cam 100% lokal, & anti pindah tab untuk mendapat badge Terverifikasi"
+                : strictBadgeEligible === false
+                  ? "Paket ini sudah pernah kamu kumpulkan, jadi Mode Ketat di sini tidak lagi memberi badge Terverifikasi."
+                  : "Wajib Fullscreen, On-Cam 100% lokal, & anti pindah tab. Badge Terverifikasi hanya untuk pengumpulan pertama di paket ini."
             }
             className={
               strictExhausted
@@ -102,6 +107,12 @@ export function StartExamButton({
           </button>
         )}
       </div>
+
+      {allowStrictMode && strictBadgeEligible === false && (
+        <span className="text-xs text-[#475569] dark:text-slate-400">
+          Sudah pernah dikumpulkan: Mode Ketat di paket ini tidak lagi memberi badge Terverifikasi.
+        </span>
+      )}
 
       {error && (
         <span role="alert" className="text-xs font-medium text-[#B91C1C] dark:text-[#F87171]">

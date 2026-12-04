@@ -45,6 +45,13 @@ export default async function ExamRoomPage({
     redirect(`/history/${attempt.id}/result`);
   }
 
+  // Say up front whether this strict session can still earn the verified badge.
+  const strictBadgeEligible =
+    attempt.strictMode &&
+    (await prisma.examAttempt.count({
+      where: { userId: user.id, packageId: attempt.packageId, status: "SUBMITTED" },
+    })) === 0;
+
   const initialAnswers: Record<string, { selectedOptionId: string | null; isFlagged: boolean }> = {};
   for (const ans of attempt.answers) {
     initialAnswers[ans.questionId] = {
@@ -84,6 +91,7 @@ export default async function ExamRoomPage({
       questions={questions}
       initialAnswers={initialAnswers}
       strictMode={attempt.strictMode}
+      strictBadgeEligible={strictBadgeEligible}
       initialViolationCount={attempt.violationCount}
     />
   );

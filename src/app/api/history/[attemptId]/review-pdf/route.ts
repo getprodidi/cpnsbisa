@@ -67,6 +67,27 @@ export async function GET(
     );
   }
 
+  // Keep answer keys sealed while the viewer still has a live attempt on the same package.
+  if (user.role !== "ADMIN") {
+    const liveAttempts = await prisma.examAttempt.count({
+      where: {
+        userId: user.id,
+        packageId: attempt.packageId,
+        status: "IN_PROGRESS",
+        expiresAt: { gt: new Date() },
+      },
+    });
+    if (liveAttempts > 0) {
+      return NextResponse.json(
+        {
+          error:
+            "PDF pembahasan terkunci selama masih ada sesi ujian aktif untuk paket ini. Selesaikan sesinya dulu ya.",
+        },
+        { status: 403 }
+      );
+    }
+  }
+
   const url = new URL(req.url);
   const onlyWrong = url.searchParams.get("onlyWrong") === "1";
 

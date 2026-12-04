@@ -39,7 +39,12 @@ export async function GET(
       const lockReason = await getQuestionLockReason(user.id, question.id, question.packageId);
       if (lockReason) {
         return NextResponse.json(
-          { error: "Diskusi soal dikunci selama sesi ujian/kuis belum selesai." },
+          {
+            error:
+              lockReason === "UNSUBMITTED_EXAM"
+                ? "Diskusi soal tryout baru terbuka setelah kamu mengumpulkan tryoutnya."
+                : "Diskusi soal dikunci selama sesi ujian/kuis belum selesai.",
+          },
           { status: 403 }
         );
       }
@@ -129,7 +134,12 @@ export async function POST(
       const lockReason = await getQuestionLockReason(user.id, question.id, question.packageId);
       if (lockReason) {
         return NextResponse.json(
-          { error: "Diskusi soal dikunci selama sesi ujian/kuis belum selesai." },
+          {
+            error:
+              lockReason === "UNSUBMITTED_EXAM"
+                ? "Diskusi soal tryout baru terbuka setelah kamu mengumpulkan tryoutnya."
+                : "Diskusi soal dikunci selama sesi ujian/kuis belum selesai.",
+          },
           { status: 403 }
         );
       }

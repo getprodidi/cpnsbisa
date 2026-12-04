@@ -32,10 +32,11 @@ Live: [https://cpnsbisa.web.id](https://cpnsbisa.web.id)
    ```bash
    npm install
    ```
-3. Push skema Prisma dan jalankan seed awal:
+3. Push skema Prisma dan jalankan seed awal. Seed tidak punya password bawaan, jadi isi
+   `SEED_ADMIN_PASSWORD` di `.env` terlebih dahulu:
    ```bash
    npx prisma db push
-   npx tsx prisma/seed.ts
+   npx tsx --env-file=.env prisma/seed.ts
    ```
 4. Jalankan server development:
    ```bash

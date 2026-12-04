@@ -17,6 +17,7 @@ import {
 } from "@/components/Icons";
 import { getCurrentWeeklyAkbarWindow } from "@/lib/tryout-akbar";
 import { SubtestScoreMap } from "@/lib/scoring";
+import { filterFirstSubmissions } from "@/lib/exam-integrity";
 import { AkbarCountdown } from "./AkbarCountdown";
 
 export const dynamic = "force-dynamic";
@@ -50,7 +51,7 @@ export default async function TryoutAkbarPage({
   const featuredPkg =
     pool.length > 0 ? pool[(weekly.editionNumber - 1) % pool.length] : null;
 
-  const [weeklyAttemptsRaw, usedStrictThisWeek] = await Promise.all([
+  const [weeklyAttemptsRaw, usedStrictThisWeek, submittedOnFeatured] = await Promise.all([
     featuredPkg
       ? prisma.examAttempt.findMany({
           where: {
@@ -78,12 +79,22 @@ export default async function TryoutAkbarPage({
           },
         })
       : Promise.resolve(0),
+    // myEntry only covers this week's edition; the badge rule looks at every submission.
+    user && featuredPkg
+      ? prisma.examAttempt.count({
+          where: { userId: user.id, packageId: featuredPkg.id, status: "SUBMITTED" },
+        })
+      : Promise.resolve(0),
   ]);
   const strictRemaining = Math.max(0, 3 - usedStrictThisWeek);
 
+  // A verified badge is only trustworthy for a package's first-ever submission.
+  const eligibleWeekly =
+    activeMode === "strict" ? await filterFirstSubmissions(weeklyAttemptsRaw) : weeklyAttemptsRaw;
+
   // Deduplicate by best score per user in this week's edition
   const bestByUser = new Map<string, (typeof weeklyAttemptsRaw)[number]>();
-  for (const att of weeklyAttemptsRaw) {
+  for (const att of eligibleWeekly) {
     if (!bestByUser.has(att.userId)) {
       bestByUser.set(att.userId, att);
     }
@@ -194,6 +205,7 @@ export default async function TryoutAkbarPage({
                 forceNew={Boolean(myEntry)}
                 allowStrictMode
                 strictRemaining={strictRemaining}
+                strictBadgeEligible={submittedOnFeatured === 0}
               />
               {myEntry && (
                 <Link

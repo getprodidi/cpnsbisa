@@ -4,6 +4,8 @@ import React, { useEffect, useRef, useState } from "react";
 
 interface StrictPreFlightModalProps {
   packageTitle: string;
+  /** False when the user already submitted this package, so no badge can be earned here. */
+  strictBadgeEligible: boolean;
   cameraStream: MediaStream | null;
   cameraError: string | null;
   isFullscreen: boolean;
@@ -18,6 +20,7 @@ interface StrictPreFlightModalProps {
 
 export function StrictPreFlightModal({
   packageTitle,
+  strictBadgeEligible,
   cameraStream,
   cameraError,
   isFullscreen,
@@ -63,7 +66,9 @@ export function StrictPreFlightModal({
           </span>
           <h2 className="text-lg sm:text-xl font-extrabold">{packageTitle}</h2>
           <p className="text-xs sm:text-sm text-slate-300">
-            Selesaikan 3 verifikasi singkat di bawah untuk memulai ujian terverifikasi anti-curang.
+            {strictBadgeEligible
+              ? "Selesaikan 3 verifikasi singkat di bawah untuk memulai ujian terverifikasi anti-curang."
+              : "Selesaikan 3 verifikasi singkat di bawah untuk memulai ujian dengan pengawasan penuh."}
           </p>
         </div>
 
@@ -72,6 +77,19 @@ export function StrictPreFlightModal({
           <div className="rounded-xl bg-[#DCFCE7] dark:bg-emerald-950/40 border border-emerald-300 dark:border-emerald-800 px-4 py-3 text-xs font-bold text-[#14532D] dark:text-emerald-200">
             🔒 Privasi 100% Terjamin: Kamera hanya berjalan secara lokal di browser kamu sebagai
             pengawas mandiri. Tidak ada foto atau video yang direkam maupun dikirim ke server.
+          </div>
+
+          {/* Badge rule */}
+          <div
+            className={`rounded-xl border px-4 py-3 text-xs font-bold ${
+              strictBadgeEligible
+                ? "bg-[#E8F1FD] dark:bg-[#172554] border-[#1D5CE5]/30 text-[#174AC0] dark:text-[#60A5FA]"
+                : "bg-amber-50 dark:bg-amber-950/40 border-amber-300 dark:border-amber-800 text-amber-800 dark:text-amber-200"
+            }`}
+          >
+            {strictBadgeEligible
+              ? "ℹ️ Ini pengumpulan pertama kamu di paket ini, jadi badge Terverifikasi masih bisa kamu dapat. Badge hanya diberikan sekali per paket: kalau kamera terputus atau kamu keluar layar penuh, badge tidak bisa diambil lagi di paket ini."
+              : "ℹ️ Kamu sudah pernah mengumpulkan paket ini. Sesi Mode Ketat ini tetap berjalan dengan pengawasan kamera & layar penuh, tetapi tidak lagi mendapat badge Terverifikasi karena pembahasan soalnya sudah terbuka."}
           </div>
 
           {/* Step 1: Camera */}

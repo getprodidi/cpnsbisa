@@ -54,8 +54,12 @@ export default async function HomePage() {
     }),
     prisma.question.count(),
     prisma.studyMaterial.count({ where: { isPublished: true } }),
+    // The hero sample reveals its answer, so it never comes from a sealed tryout (SKD) package.
     prisma.question.findFirst({
-      where: { topic: { subtest: { code: "TWK" } } },
+      where: {
+        package: { isPublished: true, type: { not: "SKD" } },
+        topic: { subtest: { code: "TWK" } },
+      },
       include: {
         topic: { include: { subtest: true } },
         options: { orderBy: { label: "asc" } },

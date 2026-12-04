@@ -1,3 +1,4 @@
+import crypto from "crypto";
 import { PrismaClient } from "@prisma/client";
 import bcrypt from "bcryptjs";
 import { studyMaterialsSeed } from "./seed-data/materials";
@@ -489,7 +490,17 @@ async function main() {
   }
 
   // 6. Demo Accounts (Admin & Member)
-  const adminHash = await bcrypt.hash("AdminCPNS2026!", 10);
+  // Credentials come from the environment so no default password ever lives in the (public) repo.
+  // Already-existing accounts are left untouched (update: {}), so seeding never resets a password.
+  const adminPassword = process.env.SEED_ADMIN_PASSWORD;
+  const memberPassword = process.env.SEED_MEMBER_PASSWORD;
+  if (!adminPassword || adminPassword.length < 8) {
+    throw new Error(
+      "SEED_ADMIN_PASSWORD belum diset (minimal 8 karakter). Contoh: set di .env sebelum menjalankan seed."
+    );
+  }
+
+  const adminHash = await bcrypt.hash(adminPassword, 10);
   const adminUser = await prisma.user.upsert({
     where: { email: "admin@cpnsbisa.id" },
     update: {},
@@ -503,7 +514,10 @@ async function main() {
     },
   });
 
-  const memberHash = await bcrypt.hash("PesertaCPNS2026!", 10);
+  const memberHash = await bcrypt.hash(
+    memberPassword && memberPassword.length >= 8 ? memberPassword : crypto.randomBytes(24).toString("base64url"),
+    10
+  );
   const memberUser = await prisma.user.upsert({
     where: { email: "peserta@cpnsbisa.id" },
     update: {},

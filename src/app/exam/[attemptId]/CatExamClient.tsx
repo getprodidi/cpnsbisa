@@ -1,12 +1,14 @@
 "use client";
 
-import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import React, { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { useRouter } from "next/navigation";
 import { CpnsLogoMark, IconClock, IconClose, IconExam, IconFlag, IconShield } from "@/components/Icons";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { canRenderVisualOptions, QuestionStem, VisualOptionContent } from "@/components/FiguralDisplay";
 import { StrictPreFlightModal } from "./StrictPreFlightModal";
 import { ScratchpadPanel } from "./ScratchpadModal";
+
+const noopSubscribe = () => () => {};
 
 function playWarningBeep() {
   if (typeof window === "undefined") return;
@@ -54,6 +56,7 @@ interface CatExamClientProps {
   questions: ExamQuestionItem[];
   initialAnswers: Record<string, { selectedOptionId: string | null; isFlagged: boolean }>;
   strictMode?: boolean;
+  strictBadgeEligible?: boolean;
   initialViolationCount?: number;
 }
 
@@ -65,6 +68,7 @@ export function CatExamClient({
   questions: initialQuestions,
   initialAnswers,
   strictMode = false,
+  strictBadgeEligible = false,
   initialViolationCount = 0,
 }: CatExamClientProps) {
   const router = useRouter();
@@ -132,8 +136,13 @@ export function CatExamClient({
     return () => window.removeEventListener("pagehide", onPageHide);
   }, [attemptId, strictMode]);
 
-  const fullscreenSupported =
-    typeof document !== "undefined" && typeof document.documentElement?.requestFullscreen === "function";
+  // Read after hydration: checking `document` during render made the server and client
+  // render different Step 2 text, which broke hydration of the pre-flight modal.
+  const fullscreenSupported = useSyncExternalStore(
+    noopSubscribe,
+    () => typeof document.documentElement?.requestFullscreen === "function",
+    () => false
+  );
 
   const stopCamera = useCallback(() => {
     const s = cameraStreamRef.current;
@@ -621,6 +630,7 @@ export function CatExamClient({
       <div className="min-h-screen bg-[#0B1120]">
         <StrictPreFlightModal
           packageTitle={packageTitle}
+          strictBadgeEligible={strictBadgeEligible}
           cameraStream={cameraStream}
           cameraError={cameraError}
           isFullscreen={isFullscreen}

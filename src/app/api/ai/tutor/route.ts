@@ -204,6 +204,15 @@ export async function POST(req: Request) {
             { status: 403 }
           );
         }
+        if (lockReason === "UNSUBMITTED_EXAM") {
+          return NextResponse.json(
+            {
+              error:
+                "Pembahasan AI untuk soal tryout baru terbuka setelah kamu mengumpulkan tryoutnya.",
+            },
+            { status: 403 }
+          );
+        }
       }
 
       const selectedOpt = selectedOptionId

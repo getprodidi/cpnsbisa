@@ -1,7 +1,12 @@
 import { prisma } from "./prisma";
 import { getDailyQuizQuestions, getTodayWibIso } from "./daily-quiz";
 
-export type QuestionLockReason = "ACTIVE_EXAM" | "UNSUBMITTED_DAILY" | "ACTIVE_DUEL" | null;
+export type QuestionLockReason =
+  | "ACTIVE_EXAM"
+  | "UNSUBMITTED_DAILY"
+  | "ACTIVE_DUEL"
+  | "UNSUBMITTED_EXAM"
+  | null;
 
 function parseJsonIdArray(raw: string): string[] {
   try {
@@ -19,7 +24,8 @@ function parseJsonIdArray(raw: string): string[] {
  * because the user either:
  *  1. Currently has an active, non-expired IN_PROGRESS CAT exam attempt containing it,
  *  2. Currently participates in an active COUNTDOWN/IN_PROGRESS Duel 1v1 room containing it, OR
- *  3. Has not yet submitted today's Daily Quiz and this question is part of today's Daily Quiz.
+ *  3. Has not yet submitted today's Daily Quiz and this question is part of today's Daily Quiz, OR
+ *  4. Has not yet submitted any attempt on the tryout (SKD) package the question belongs to.
  */
 export async function getQuestionLockReason(
   userId: string,
@@ -48,6 +54,21 @@ export async function getQuestionLockReason(
     });
     if (activeAttempt) {
       return "ACTIVE_EXAM";
+    }
+
+    // Tryout (SKD) packages feed the leaderboard, so their answer keys stay sealed
+    // until the user has actually submitted an attempt on that package.
+    const pkg = await prisma.examPackage.findUnique({
+      where: { id: pkgId },
+      select: { type: true },
+    });
+    if (pkg?.type === "SKD") {
+      const submitted = await prisma.examAttempt.count({
+        where: { userId, packageId: pkgId, status: "SUBMITTED" },
+      });
+      if (submitted === 0) {
+        return "UNSUBMITTED_EXAM";
+      }
     }
   }
 

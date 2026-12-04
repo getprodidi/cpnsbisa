@@ -79,9 +79,10 @@ async function sampleCandidateIds(params: {
 }): Promise<string[]> {
   if (params.takeCount <= 0) return [];
   const excluded = [...params.lockedQuestionIds, ...params.excludeIds];
+  // Duel reveals the answer key once a match ends, so tryout (SKD) questions are never drawn here.
   const rows = await prisma.question.findMany({
     where: {
-      package: { isPublished: true },
+      package: { isPublished: true, type: { not: "SKD" } },
       topic: { subtest: { code: { in: params.subtestCodes } } },
       ...(params.lockedPackageIds.length > 0
         ? { packageId: { notIn: params.lockedPackageIds } }

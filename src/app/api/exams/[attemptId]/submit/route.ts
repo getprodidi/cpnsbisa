@@ -3,6 +3,7 @@ import { prisma } from "@/lib/prisma";
 import { getSessionUser } from "@/lib/auth";
 import { checkRateLimit } from "@/lib/rate-limit";
 import { evaluateExamScores, formatTodayIso, parsePassingGrade } from "@/lib/scoring";
+import { MIN_SECONDS_PER_QUESTION_FOR_VERIFICATION } from "@/lib/exam-integrity";
 
 export async function POST(
   req: Request,
@@ -91,15 +92,28 @@ export async function POST(
   );
   const elapsedMin = Math.max(1, Math.round(elapsedSec / 60));
   const withinGrace = now.getTime() <= attempt.expiresAt.getTime() + 120_000;
-  const realisticDuration = attempt.package.questions.length < 30 || elapsedSec >= 30;
+  const questionCount = attempt.package.questions.length;
+  const realisticDuration = questionCount < 30 || elapsedSec >= 30;
+  const humanPaced =
+    elapsedSec >= questionCount * MIN_SECONDS_PER_QUESTION_FOR_VERIFICATION;
+
+  // An earlier submission on this package already exposed its answer key through the
+  // review page, so only the first submission can earn the verified badge.
+  const earlierSubmissions = attempt.strictMode
+    ? await prisma.examAttempt.count({
+        where: { userId: user.id, packageId: attempt.packageId, status: "SUBMITTED" },
+      })
+    : 0;
 
   const isProctorVerified = Boolean(
     attempt.strictMode &&
+      earlierSubmissions === 0 &&
       attempt.violationCount === 0 &&
       answeredCount > 0 &&
       cameraVerified &&
       withinGrace &&
-      realisticDuration
+      realisticDuration &&
+      humanPaced
   );
 
   const updated = await prisma.examAttempt.updateMany({

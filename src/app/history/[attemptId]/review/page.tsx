@@ -47,6 +47,24 @@ export default async function AttemptReviewPage({
     redirect("/tryouts/skd");
   }
 
+  // Answer keys of a package stay sealed while the user still has a live attempt on it,
+  // mirroring the locks on bookmarks, drills and comments.
+  if (user.role !== "ADMIN") {
+    const liveAttempt = await prisma.examAttempt.findFirst({
+      where: {
+        userId: user.id,
+        packageId: attempt.packageId,
+        status: "IN_PROGRESS",
+        expiresAt: { gt: new Date() },
+        id: { not: attempt.id },
+      },
+      select: { id: true, strictMode: true },
+    });
+    if (liveAttempt) {
+      redirect(liveAttempt.strictMode ? "/tryouts/skd" : `/exam/${liveAttempt.id}`);
+    }
+  }
+
   const answerMap = new Map(attempt.answers.map((a) => [a.questionId, a.selectedOptionId]));
   const bmMap = new Map(bookmarks.map((b) => [b.questionId, b]));
 

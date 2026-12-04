@@ -39,9 +39,11 @@ export async function POST(req: Request) {
         ? await getLockedQuestionFilters(user.id)
         : { lockedPackageIds: new Set<string>(), lockedQuestionIds: new Set<string>() };
 
+    // Tryout (SKD) packages are reserved for exams: drills reveal the answer key, so
+    // serving those questions here would hand out the keys before the exam is taken.
     const candidates = await prisma.question.findMany({
       where: {
-        package: { isPublished: true },
+        package: { isPublished: true, type: { not: "SKD" } },
         ...(locks.lockedPackageIds.size > 0
           ? { packageId: { notIn: Array.from(locks.lockedPackageIds) } }
           : {}),

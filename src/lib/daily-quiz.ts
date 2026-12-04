@@ -30,9 +30,11 @@ function pickDeterministic<T>(items: T[], count: number, seedKey: string): T[] {
 }
 
 export async function getDailyQuizQuestions(dateIso: string) {
+  // Mini drills only: the daily quiz reveals answer keys after submission, and tryout
+  // (SKD) questions must stay sealed until the exam itself.
   const pool = await prisma.question.findMany({
     where: {
-      package: { isPublished: true, type: { in: ["SKD", "MINI_DRILL"] } },
+      package: { isPublished: true, type: "MINI_DRILL" },
       topic: { subtest: { code: { in: ["TWK", "TIU", "TKP"] } } },
     },
     include: {

@@ -19,7 +19,8 @@ export default async function CustomDrillPage({
         subtest: true,
         _count: {
           select: {
-            questions: { where: { package: { isPublished: true } } },
+            // Drills never serve tryout (SKD) questions, so only count what is actually drillable.
+            questions: { where: { package: { isPublished: true, type: { not: "SKD" } } } },
           },
         },
       },

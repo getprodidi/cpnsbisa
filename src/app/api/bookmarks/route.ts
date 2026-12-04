@@ -42,7 +42,9 @@ export async function POST(req: Request) {
         return NextResponse.json(
           {
             error:
-              "Soal yang sedang diujikan belum bisa di-bookmark. Selesaikan sesi ujian/kuis dulu ya.",
+              lockReason === "UNSUBMITTED_EXAM"
+                ? "Soal tryout bisa di-bookmark setelah kamu mengumpulkan tryoutnya."
+                : "Soal yang sedang diujikan belum bisa di-bookmark. Selesaikan sesi ujian/kuis dulu ya.",
           },
           { status: 403 }
         );
