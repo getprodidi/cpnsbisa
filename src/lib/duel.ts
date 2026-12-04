@@ -395,12 +395,7 @@ export async function buildDuelStateDto(
   const isOpponent = viewerUserId === room.opponentId;
   const viewerRole = isHost ? "HOST" : isOpponent ? "OPPONENT" : "SPECTATOR";
 
-  const viewerFinished =
-    room.status === "COMPLETED" ||
-    (isHost && Boolean(room.hostFinishedAt)) ||
-    (isOpponent && Boolean(room.opponentFinishedAt));
-
-  const revealSecrets = viewerFinished || room.status === "COMPLETED";
+  const revealSecrets = room.status === "COMPLETED";
   const showQuestions =
     (isHost || isOpponent) &&
     (room.status === "IN_PROGRESS" || room.status === "COMPLETED");

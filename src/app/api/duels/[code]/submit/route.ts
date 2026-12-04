@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { getSessionUser } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
+import { checkRateLimit } from "@/lib/rate-limit";
 import { getTodayWibIso } from "@/lib/daily-quiz";
 import {
   buildDuelStateDto,
@@ -19,6 +20,18 @@ export async function POST(
   const user = await getSessionUser();
   if (!user) {
     return NextResponse.json({ error: "Silakan login terlebih dahulu." }, { status: 401 });
+  }
+
+  const rate = checkRateLimit({
+    key: `duel:submit:user:${user.id}`,
+    limit: 20,
+    windowMs: 5 * 60 * 1000,
+  });
+  if (!rate.allowed) {
+    return NextResponse.json(
+      { error: "Terlalu banyak permintaan submit duel. Tunggu sebentar." },
+      { status: 429, headers: { "Retry-After": String(rate.retryAfterSec) } }
+    );
   }
 
   const { code } = await context.params;
@@ -77,7 +90,7 @@ export async function POST(
       Math.max(1, Math.round((now.getTime() - startMs) / 1000))
     );
 
-    await prisma.duelRoom.updateMany({
+    const updateRes = await prisma.duelRoom.updateMany({
       where: {
         id: room.id,
         status: "IN_PROGRESS",
@@ -104,7 +117,7 @@ export async function POST(
           },
     });
 
-    if (answeredCount > 0) {
+    if (updateRes.count > 0 && answeredCount > 0) {
       const todayIso = getTodayWibIso();
       await prisma.studyActivity.upsert({
         where: { userId_activityDate: { userId: user.id, activityDate: todayIso } },

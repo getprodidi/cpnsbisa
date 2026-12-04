@@ -181,14 +181,16 @@ export async function POST(req: Request) {
         return NextResponse.json({ error: "Soal tidak ditemukan." }, { status: 404 });
       }
 
-      // Prevent cheating during an active CAT exam or unsubmitted Daily Quiz
+      // Prevent cheating during an active CAT exam, live Duel 1v1, or unsubmitted Daily Quiz
       if (user.role !== "ADMIN") {
         const lockReason = await getQuestionLockReason(user.id, question.id, question.packageId);
-        if (lockReason === "ACTIVE_EXAM") {
+        if (lockReason === "ACTIVE_EXAM" || lockReason === "ACTIVE_DUEL") {
           return NextResponse.json(
             {
               error:
-                "AI Tutor tidak dapat digunakan untuk soal dari sesi Tryout CAT yang sedang berlangsung. Selesaikan ujian dulu untuk melihat pembahasan.",
+                lockReason === "ACTIVE_DUEL"
+                  ? "AI Tutor dikunci untuk soal Duel 1v1 yang sedang berlangsung. Selesaikan duel dulu untuk melihat pembahasan."
+                  : "AI Tutor tidak dapat digunakan untuk soal dari sesi Tryout CAT yang sedang berlangsung. Selesaikan ujian dulu untuk melihat pembahasan.",
             },
             { status: 403 }
           );

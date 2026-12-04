@@ -6,6 +6,10 @@ export const GEMINI_MODEL = GEMINI_MODELS[0];
 export const MEMBER_DAILY_AI_LIMIT = 50;
 export const ADMIN_DAILY_AI_LIMIT = 100;
 
+const GEMINI_SLOT_TIMEOUT_MS = 12_000;
+const BACKUP_SLOT_TIMEOUT_MS = 10_000;
+const MAX_TOTAL_FAILOVER_MS = 36_000;
+
 export interface TutorChatMessage {
   role: "user" | "model";
   text: string;
@@ -210,6 +214,14 @@ export async function generateGeminiTutorReply(params: {
 
   const cooldowns = getCooldownMap();
   const now = Date.now();
+  const deadlineMs = now + MAX_TOTAL_FAILOVER_MS;
+
+  // Evict stale cooldown entries to keep in-memory map bounded
+  if (cooldowns.size > 64) {
+    for (const [k, until] of cooldowns.entries()) {
+      if (until <= now) cooldowns.delete(k);
+    }
+  }
 
   // Build attempt list: primary model across all keys first, then fallback model across all keys.
   const slots: Array<{ keyIdx: number; apiKey: string; model: string; slotId: string }> = [];
@@ -231,13 +243,16 @@ export async function generateGeminiTutorReply(params: {
   let sawRateLimit = false;
 
   for (const slot of orderedSlots) {
+    const remainingBudgetMs = deadlineMs - Date.now();
+    if (remainingBudgetMs < 2500) break;
+    const slotTimeoutMs = Math.min(GEMINI_SLOT_TIMEOUT_MS, remainingBudgetMs);
     const url = `https://generativelanguage.googleapis.com/v1beta/models/${slot.model}:generateContent?key=${encodeURIComponent(slot.apiKey)}`;
     try {
       const res = await fetch(url, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: payload,
-        signal: AbortSignal.timeout(22000),
+        signal: AbortSignal.timeout(slotTimeoutMs),
       });
 
       if (!res.ok) {
@@ -303,6 +318,9 @@ export async function generateGeminiTutorReply(params: {
       readyBackupModels.length > 0 ? readyBackupModels : backup.models;
 
     for (const backupModel of orderedBackupModels) {
+      const remainingBudgetMs = deadlineMs - Date.now();
+      if (remainingBudgetMs < 2500) break;
+      const backupTimeoutMs = Math.min(BACKUP_SLOT_TIMEOUT_MS, remainingBudgetMs);
       const slotId = `backup:${backupModel}`;
       const bodyObj: Record<string, unknown> = {
         model: backupModel,
@@ -322,7 +340,7 @@ export async function generateGeminiTutorReply(params: {
             Authorization: `Bearer ${backup.apiKey}`,
           },
           body: JSON.stringify(bodyObj),
-          signal: AbortSignal.timeout(25000),
+          signal: AbortSignal.timeout(backupTimeoutMs),
         });
 
         if (res.ok) {

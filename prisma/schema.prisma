@@ -108,6 +108,9 @@ model Question {
   bookmarks   QuestionBookmark[]
   comments    QuestionComment[]
   reports     QuestionReport[]
+
+  @@index([packageId, orderNumber])
+  @@index([topicId])
 }
 
 model Option {
@@ -119,6 +122,8 @@ model Option {
   scoreWeight Int             // 0 or 5 for TWK/TIU/SKB; 1..5 for TKP
 
   answers     AttemptAnswer[]
+
+  @@index([questionId])
 }
 
 model ExamAttempt {
@@ -216,6 +221,8 @@ model QuestionComment {
   createdAt  DateTime          @default(now())
 
   upvotes    CommentUpvote[]
+
+  @@index([questionId, createdAt])
 }
 
 model CommentUpvote {
@@ -237,6 +244,8 @@ model QuestionReport {
   reason     String
   status     String   @default("OPEN") // OPEN | RESOLVED
   createdAt  DateTime @default(now())
+
+  @@index([questionId, status])
 }
 
 model StudyActivity {

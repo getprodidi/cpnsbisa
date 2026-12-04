@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { getSessionUser } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
+import { checkRateLimit } from "@/lib/rate-limit";
 import {
   buildDuelStateDto,
   getDuelRoomWithUsersByCode,
@@ -15,6 +16,18 @@ export async function GET(
   const user = await getSessionUser();
   if (!user) {
     return NextResponse.json({ error: "Silakan login terlebih dahulu." }, { status: 401 });
+  }
+
+  const rate = checkRateLimit({
+    key: `duel:get:user:${user.id}`,
+    limit: 90,
+    windowMs: 60 * 1000,
+  });
+  if (!rate.allowed) {
+    return NextResponse.json(
+      { error: "Terlalu banyak polling room duel." },
+      { status: 429, headers: { "Retry-After": String(rate.retryAfterSec) } }
+    );
   }
 
   const { code } = await context.params;
@@ -35,6 +48,18 @@ export async function DELETE(
   const user = await getSessionUser();
   if (!user) {
     return NextResponse.json({ error: "Silakan login terlebih dahulu." }, { status: 401 });
+  }
+
+  const rate = checkRateLimit({
+    key: `duel:del:user:${user.id}`,
+    limit: 20,
+    windowMs: 5 * 60 * 1000,
+  });
+  if (!rate.allowed) {
+    return NextResponse.json(
+      { error: "Terlalu banyak permintaan pembatalan room." },
+      { status: 429, headers: { "Retry-After": String(rate.retryAfterSec) } }
+    );
   }
 
   const { code } = await context.params;
