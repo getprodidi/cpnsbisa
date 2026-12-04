@@ -1,0 +1,324 @@
+"use client";
+
+import React, { useMemo, useState } from "react";
+import { IconSearch } from "@/components/Icons";
+import { REVIEW_TAG_MAP } from "@/lib/tryout-review";
+
+export interface AdminReviewItem {
+  id: string;
+  attemptId: string;
+  userName: string;
+  userEmail: string;
+  targetInstansi: string | null;
+  packageTitle: string;
+  packageType: string;
+  totalScore: number;
+  isPassed: boolean;
+  rating: number;
+  tags: string[];
+  comment: string;
+  allowPublic: boolean;
+  isApproved: boolean;
+  createdAtLabel: string;
+}
+
+interface AdminReviewsManagerProps {
+  initialItems: AdminReviewItem[];
+}
+
+export function AdminReviewsManager({ initialItems }: AdminReviewsManagerProps) {
+  const [items, setItems] = useState<AdminReviewItem[]>(initialItems);
+  const [filterMode, setFilterMode] = useState<"all" | "attention" | "approved" | "eligible">("all");
+  const [query, setQuery] = useState("");
+  const [busyId, setBusyId] = useState<string | null>(null);
+  const [statusNote, setStatusNote] = useState<string | null>(null);
+
+  const avgRating = useMemo(() => {
+    if (items.length === 0) return 0;
+    const sum = items.reduce((acc, r) => acc + r.rating, 0);
+    return Math.round((sum / items.length) * 10) / 10;
+  }, [items]);
+
+  const attentionCount = useMemo(
+    () => items.filter((r) => r.rating <= 3 || r.tags.includes("ada-typo-bug")).length,
+    [items]
+  );
+
+  const approvedCount = useMemo(() => items.filter((r) => r.isApproved).length, [items]);
+  const eligibleCount = useMemo(
+    () => items.filter((r) => r.allowPublic && r.comment.length > 0).length,
+    [items]
+  );
+
+  const filtered = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    return items.filter((item) => {
+      if (filterMode === "attention" && !(item.rating <= 3 || item.tags.includes("ada-typo-bug"))) {
+        return false;
+      }
+      if (filterMode === "approved" && !item.isApproved) return false;
+      if (filterMode === "eligible" && !(item.allowPublic && item.comment.length > 0)) return false;
+      if (!q) return true;
+      return (
+        item.userName.toLowerCase().includes(q) ||
+        item.userEmail.toLowerCase().includes(q) ||
+        item.packageTitle.toLowerCase().includes(q) ||
+        item.comment.toLowerCase().includes(q)
+      );
+    });
+  }, [items, filterMode, query]);
+
+  const toggleApprove = async (item: AdminReviewItem) => {
+    setBusyId(item.id);
+    setStatusNote(null);
+    try {
+      const nextApproved = !item.isApproved;
+      const res = await fetch("/api/admin/reviews", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ id: item.id, isApproved: nextApproved }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        setStatusNote(data.error || "Gagal memperbarui status publikasi.");
+      } else {
+        setItems((prev) =>
+          prev.map((r) => (r.id === item.id ? { ...r, isApproved: nextApproved } : r))
+        );
+        setStatusNote(
+          nextApproved
+            ? "Ulasan disetujui dan langsung tampil di Beranda."
+            : "Ulasan disembunyikan dari Beranda."
+        );
+      }
+    } catch {
+      setStatusNote("Gagal menghubungi server.");
+    } finally {
+      setBusyId(null);
+    }
+  };
+
+  const handleDelete = async (item: AdminReviewItem) => {
+    setBusyId(item.id);
+    setStatusNote(null);
+    try {
+      const res = await fetch("/api/admin/reviews", {
+        method: "DELETE",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ id: item.id }),
+      });
+      if (!res.ok) {
+        const data = await res.json().catch(() => ({}));
+        setStatusNote(data.error || "Gagal menghapus ulasan.");
+      } else {
+        setItems((prev) => prev.filter((r) => r.id !== item.id));
+        setStatusNote("Ulasan dihapus.");
+      }
+    } catch {
+      setStatusNote("Gagal menghubungi server.");
+    } finally {
+      setBusyId(null);
+    }
+  };
+
+  return (
+    <section
+      id="reviews"
+      className="bg-white dark:bg-[#111827] border border-[#DCE4F0] dark:border-[#263348] rounded-2xl p-5 sm:p-6 space-y-4 scroll-mt-20"
+    >
+      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+        <div>
+          <div className="flex flex-wrap items-center gap-2">
+            <h3 className="font-bold text-base">
+              Review &amp; Kuesioner Peserta ({items.length})
+            </h3>
+            {items.length > 0 && (
+              <span className="inline-flex items-center px-2.5 py-0.5 rounded-md bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 text-xs font-extrabold tabular-nums">
+                Rata-rata {avgRating.toFixed(1)}/5
+              </span>
+            )}
+            {attentionCount > 0 && (
+              <span className="inline-flex items-center px-2.5 py-0.5 rounded-md bg-[#FEE2E2] dark:bg-red-950/60 text-[#B91C1C] dark:text-[#F87171] text-xs font-extrabold tabular-nums">
+                {attentionCount} Perlu Perhatian
+              </span>
+            )}
+            <span className="inline-flex items-center px-2.5 py-0.5 rounded-md bg-[#DCFCE7] dark:bg-green-950/60 text-[#15803D] dark:text-[#4ADE80] text-xs font-bold tabular-nums">
+              {approvedCount} Tampil di Beranda
+            </span>
+          </div>
+          <p className="text-xs text-[#475569] dark:text-[#94A3B8] mt-0.5">
+            Pantau masukan pasca-tryout, tangkap laporan bug/typo lebih cepat, dan pilih ulasan terverifikasi untuk tampil di halaman Beranda.
+          </p>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-2">
+          {[
+            { id: "all" as const, label: `Semua (${items.length})` },
+            { id: "attention" as const, label: `Perlu Perhatian (${attentionCount})` },
+            { id: "eligible" as const, label: `Siap Tayang (${eligibleCount})` },
+            { id: "approved" as const, label: `Tampil Beranda (${approvedCount})` },
+          ].map((tab) => (
+            <button
+              key={tab.id}
+              type="button"
+              onClick={() => setFilterMode(tab.id)}
+              aria-pressed={filterMode === tab.id}
+              className={`inline-flex items-center justify-center min-h-[44px] px-3.5 rounded-lg text-xs font-bold border transition-colors ${
+                filterMode === tab.id
+                  ? "bg-[#1D5CE5] border-[#1D5CE5] text-white"
+                  : "bg-[#F4F7FB] dark:bg-[#1E293B] border-[#DCE4F0] dark:border-[#263348] text-[#0F172A] dark:text-slate-200 hover:border-[#1D5CE5]"
+              }`}
+            >
+              {tab.label}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div className="relative max-w-md w-full">
+          <label htmlFor="admin-review-search" className="sr-only">
+            Cari ulasan berdasarkan nama, paket, atau komentar
+          </label>
+          <IconSearch className="w-4 h-4 text-[#475569] dark:text-[#94A3B8] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+          <input
+            id="admin-review-search"
+            type="search"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder="Cari nama, email, paket, atau isi komentar..."
+            className="w-full min-h-[44px] pl-10 pr-3.5 rounded-lg border border-[#DCE4F0] dark:border-[#263348] bg-[#F8FAFC] dark:bg-[#0B1120] text-sm text-[#0F172A] dark:text-slate-100 placeholder:text-[#64748B]"
+          />
+        </div>
+        {statusNote && (
+          <p role="status" className="text-xs font-bold text-[#1D5CE5] dark:text-[#60A5FA]">
+            {statusNote}
+          </p>
+        )}
+      </div>
+
+      {filtered.length === 0 ? (
+        <div className="p-6 rounded-xl bg-[#F4F7FB] dark:bg-[#1E293B] text-center">
+          <p className="text-sm font-semibold">Belum ada ulasan pada filter ini.</p>
+          <p className="text-xs text-[#475569] dark:text-[#94A3B8] mt-1">
+            Ulasan akan masuk otomatis ketika peserta mengisi kuesioner di halaman Hasil Tryout.
+          </p>
+        </div>
+      ) : (
+        <div className="space-y-3">
+          {filtered.map((item) => {
+            const isIssue = item.rating <= 3 || item.tags.includes("ada-typo-bug");
+            const isBusy = busyId === item.id;
+            return (
+              <article
+                key={item.id}
+                className={`rounded-xl border p-4 space-y-3 ${
+                  isIssue
+                    ? "border-rose-300 dark:border-rose-900/80 bg-rose-50/40 dark:bg-rose-950/15"
+                    : "border-[#DCE4F0] dark:border-[#263348] bg-[#F8FAFC] dark:bg-[#0B1120]"
+                }`}
+              >
+                <div className="flex flex-col md:flex-row md:items-start justify-between gap-3">
+                  <div className="space-y-1 min-w-0">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span
+                        className={`inline-flex items-center px-2 py-0.5 rounded-md text-xs font-extrabold tabular-nums ${
+                          item.rating >= 4
+                            ? "bg-amber-100 dark:bg-amber-950/70 text-amber-800 dark:text-amber-300"
+                            : "bg-[#FEE2E2] dark:bg-red-950/70 text-[#B91C1C] dark:text-[#F87171]"
+                        }`}
+                      >
+                        {item.rating}/5 Bintang
+                      </span>
+                      <span className="font-bold text-sm text-[#0F172A] dark:text-white">
+                        {item.userName}
+                      </span>
+                      <span className="text-xs text-[#64748B] truncate">{item.userEmail}</span>
+                      {item.isApproved && (
+                        <span className="px-2 py-0.5 rounded-md bg-[#DCFCE7] dark:bg-green-950/60 text-[#15803D] dark:text-[#4ADE80] text-[11px] font-extrabold">
+                          TAYANG DI BERANDA
+                        </span>
+                      )}
+                      {!item.allowPublic && (
+                        <span className="px-2 py-0.5 rounded-md bg-slate-200 dark:bg-slate-800 text-[#475569] dark:text-slate-300 text-[11px] font-bold">
+                          Privat
+                        </span>
+                      )}
+                    </div>
+                    <p className="text-xs text-[#475569] dark:text-[#94A3B8]">
+                      <span className="font-semibold text-[#1D5CE5] dark:text-[#60A5FA]">
+                        {item.packageTitle}
+                      </span>{" "}
+                      ({item.packageType}) | Skor {item.totalScore} (
+                      {item.isPassed ? "Lulus PG" : "Belum PG"}) | {item.createdAtLabel}
+                    </p>
+                  </div>
+
+                  <div className="flex flex-wrap items-center gap-2 shrink-0">
+                    {item.allowPublic ? (
+                      <button
+                        type="button"
+                        disabled={isBusy}
+                        onClick={() => toggleApprove(item)}
+                        className={`inline-flex items-center justify-center min-h-[44px] px-3.5 rounded-lg text-xs font-bold border transition-colors disabled:opacity-50 ${
+                          item.isApproved
+                            ? "bg-white dark:bg-[#111827] border-[#DCE4F0] dark:border-[#334155] text-[#475569] dark:text-slate-200 hover:border-[#B91C1C]"
+                            : "bg-[#15803D] border-[#15803D] text-white hover:bg-[#166534]"
+                        }`}
+                      >
+                        {item.isApproved ? "Sembunyikan" : "Tampilkan di Beranda"}
+                      </button>
+                    ) : (
+                      <span className="inline-flex items-center min-h-[44px] px-3 rounded-lg text-xs font-semibold text-[#64748B] bg-white dark:bg-[#111827] border border-[#DCE4F0] dark:border-[#263348]">
+                        Tidak untuk publik
+                      </span>
+                    )}
+                    <button
+                      type="button"
+                      disabled={isBusy}
+                      onClick={() => handleDelete(item)}
+                      className="inline-flex items-center justify-center min-h-[44px] px-3.5 rounded-lg border border-rose-300 dark:border-rose-800 bg-white dark:bg-[#111827] text-xs font-bold text-[#B91C1C] dark:text-[#F87171] hover:bg-rose-50 dark:hover:bg-rose-950/40 transition-colors disabled:opacity-50"
+                    >
+                      Hapus
+                    </button>
+                  </div>
+                </div>
+
+                {item.tags.length > 0 && (
+                  <div className="flex flex-wrap gap-1.5">
+                    {item.tags.map((tagId) => {
+                      const meta = REVIEW_TAG_MAP.get(tagId);
+                      const isBugTag = meta?.tone === "issue";
+                      return (
+                        <span
+                          key={tagId}
+                          className={`px-2.5 py-1 rounded-md text-[11px] font-bold ${
+                            isBugTag
+                              ? "bg-[#FEE2E2] dark:bg-red-950/70 text-[#B91C1C] dark:text-[#F87171]"
+                              : "bg-white dark:bg-[#1E293B] border border-[#DCE4F0] dark:border-[#334155] text-[#334155] dark:text-slate-200"
+                          }`}
+                        >
+                          {meta?.label || tagId}
+                        </span>
+                      );
+                    })}
+                  </div>
+                )}
+
+                {item.comment ? (
+                  <p className="text-sm text-[#0F172A] dark:text-slate-100 leading-relaxed">
+                    &ldquo;{item.comment}&rdquo;
+                  </p>
+                ) : (
+                  <p className="text-xs italic text-[#64748B]">
+                    Tanpa komentar tertulis (hanya rating &amp; tag).
+                  </p>
+                )}
+              </article>
+            );
+          })}
+        </div>
+      )}
+    </section>
+  );
+}

@@ -9,8 +9,10 @@ import { AdminAnnouncementsManager } from "./AdminAnnouncementsManager";
 import { AdminContactInbox } from "./AdminContactInbox";
 import { AdminVideosManager } from "./AdminVideosManager";
 import { AdminCertificatesManager } from "./AdminCertificatesManager";
+import { AdminReviewsManager } from "./AdminReviewsManager";
 import { lookupIpCountries } from "@/lib/ip-geo";
 import { buildCertificateNo } from "@/lib/certificate";
+import { parseReviewTags } from "@/lib/tryout-review";
 import type { SubtestScoreMap } from "@/lib/scoring";
 
 export const dynamic = "force-dynamic";
@@ -40,6 +42,7 @@ export default async function AdminTrafficDashboardPage({
     contactMessages,
     tutorialVideos,
     issuedCertificates,
+    tryoutReviews,
   ] = await Promise.all([
     prisma.pageViewEvent.findMany({
       where: { createdAt: { gte: startDate } },
@@ -103,6 +106,15 @@ export default async function AdminTrafficDashboardPage({
         package: { select: { title: true, type: true } },
       },
       orderBy: { submittedAt: "desc" },
+      take: 150,
+    }),
+    prisma.tryoutReview.findMany({
+      include: {
+        user: { select: { name: true, email: true, targetInstansi: true } },
+        package: { select: { title: true, type: true } },
+        attempt: { select: { totalScore: true, isPassed: true } },
+      },
+      orderBy: { createdAt: "desc" },
       take: 150,
     }),
   ]);
@@ -225,6 +237,7 @@ export default async function AdminTrafficDashboardPage({
             { href: "#pengumuman", label: `Pengumuman (${announcements.length})` },
             { href: "#users", label: `Pengguna (${registeredUsers.length})` },
             { href: "#sertifikat", label: `Sertifikat (${issuedCertificates.length})` },
+            { href: "#reviews", label: `Review (${tryoutReviews.length})` },
             { href: "#videos", label: `Video (${tutorialVideos.length})` },
             { href: "#ip-log", label: `Log IP (${visitorIpList.length})` },
           ].map((tab) => (
@@ -584,6 +597,34 @@ export default async function AdminTrafficDashboardPage({
             })}
           />
         </div>
+
+        {/* Tryout Reviews & Testimonials Moderation */}
+        <AdminReviewsManager
+          initialItems={tryoutReviews.map((rev) => ({
+            id: rev.id,
+            attemptId: rev.attemptId,
+            userName: rev.user.name,
+            userEmail: rev.user.email,
+            targetInstansi: rev.user.targetInstansi,
+            packageTitle: rev.package.title,
+            packageType: rev.package.type,
+            totalScore: rev.attempt.totalScore,
+            isPassed: rev.attempt.isPassed,
+            rating: rev.rating,
+            tags: parseReviewTags(rev.tagsJson),
+            comment: rev.comment,
+            allowPublic: rev.allowPublic,
+            isApproved: rev.isApproved,
+            createdAtLabel: new Date(rev.createdAt).toLocaleString("id-ID", {
+              day: "2-digit",
+              month: "short",
+              year: "numeric",
+              hour: "2-digit",
+              minute: "2-digit",
+              timeZone: "Asia/Jakarta",
+            }),
+          }))}
+        />
 
         {/* Video Panduan YouTube Manager */}
         <div id="videos" className="scroll-mt-20">

@@ -36,6 +36,7 @@ model User {
   chatMessages         CommunityChatMessage[]
   skbRequests          SkbRequest[]
   skbRequestVotes      SkbRequestVote[]
+  tryoutReviews        TryoutReview[]
 }
 
 model Formasi {
@@ -85,6 +86,7 @@ model ExamPackage {
 
   questions        Question[]
   attempts         ExamAttempt[]
+  reviews          TryoutReview[]
 }
 
 model Question {
@@ -137,6 +139,7 @@ model ExamAttempt {
   isProctorVerified Boolean         @default(false)
 
   answers           AttemptAnswer[]
+  review            TryoutReview?
 
   @@index([packageId, attemptNumber])
   @@index([packageId, strictMode, isProctorVerified])
@@ -387,4 +390,25 @@ model SkbRequestVote {
   createdAt DateTime   @default(now())
 
   @@unique([requestId, userId])
+}
+
+model TryoutReview {
+  id          String      @id @default(cuid())
+  attemptId   String      @unique
+  attempt     ExamAttempt @relation(fields: [attemptId], references: [id], onDelete: Cascade)
+  userId      String
+  user        User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  packageId   String
+  package     ExamPackage @relation(fields: [packageId], references: [id], onDelete: Cascade)
+  rating      Int
+  tagsJson    String      @default("[]")
+  comment     String      @default("")
+  allowPublic Boolean     @default(true)
+  isApproved  Boolean     @default(false)
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+
+  @@index([isApproved, allowPublic, rating, createdAt])
+  @@index([userId, createdAt])
+  @@index([packageId, rating])
 }

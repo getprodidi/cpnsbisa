@@ -7,10 +7,12 @@ import { LandingHeroShowcase } from "@/components/LandingHeroShowcase";
 import { LandingPwaInstallSection } from "@/components/LandingPwaInstallSection";
 import { LandingVideoGuideSection } from "@/components/LandingVideoGuideSection";
 import { LandingCountdownStrip } from "@/components/LandingCountdownStrip";
+import { LandingTestimonialsSection } from "@/components/LandingTestimonialsSection";
 import { LandingFaqSection } from "@/components/LandingFaqSection";
 import { buildLandingFaqItems } from "@/lib/landing-faq";
 import { CHANGELOG_RELEASES } from "@/lib/changelog-data";
 import { getCasnNasionalSchedule } from "@/lib/bkn-tahapan";
+import { formatReviewerDisplayName, parseReviewTags } from "@/lib/tryout-review";
 import {
   CpnsLogoMark,
   IconBook,
@@ -34,6 +36,8 @@ export default async function HomePage() {
     tutorialVideos,
     nasionalSchedule,
     latestAnnouncement,
+    approvedReviews,
+    reviewStats,
   ] = await Promise.all([
     getSessionUser(),
     prisma.examPackage.findMany({
@@ -73,6 +77,24 @@ export default async function HomePage() {
     prisma.announcement.findFirst({
       where: { isActive: true },
       orderBy: { createdAt: "desc" },
+    }),
+    prisma.tryoutReview.findMany({
+      where: {
+        isApproved: true,
+        allowPublic: true,
+        comment: { not: "" },
+      },
+      include: {
+        user: { select: { name: true, targetInstansi: true } },
+        package: { select: { title: true } },
+        attempt: { select: { isPassed: true } },
+      },
+      orderBy: [{ rating: "desc" }, { createdAt: "desc" }],
+      take: 6,
+    }),
+    prisma.tryoutReview.aggregate({
+      _count: { id: true },
+      _avg: { rating: true },
     }),
   ]);
 
@@ -760,6 +782,27 @@ export default async function HomePage() {
             ))}
           </div>
         </section>
+
+        {/* Verified post-tryout participant testimonials */}
+        <LandingTestimonialsSection
+          items={approvedReviews.map((rev) => ({
+            id: rev.id,
+            displayName: formatReviewerDisplayName(rev.user.name),
+            targetInstansi: rev.user.targetInstansi,
+            packageTitle: rev.package.title,
+            isPassed: rev.attempt.isPassed,
+            rating: rev.rating,
+            tags: parseReviewTags(rev.tagsJson),
+            comment: rev.comment,
+            dateLabel: new Date(rev.createdAt).toLocaleDateString("id-ID", {
+              day: "2-digit",
+              month: "short",
+              year: "numeric",
+            }),
+          }))}
+          totalReviewCount={reviewStats._count.id}
+          averageRating={reviewStats._avg.rating ?? 0}
+        />
 
         {/* Frequently asked questions */}
         <LandingFaqSection items={faqItems} />

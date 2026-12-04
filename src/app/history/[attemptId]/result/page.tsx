@@ -16,9 +16,11 @@ import {
 import { StartExamButton } from "@/components/StartExamButton";
 import { ScoreCardExporter } from "@/components/ScoreCardExporter";
 import { ShareChallengeButton } from "@/components/ShareChallengeButton";
+import { TryoutReviewCard } from "@/components/TryoutReviewCard";
 import { SubtestScoreMap } from "@/lib/scoring";
 import { getCurrentWeeklyAkbarWindow } from "@/lib/tryout-akbar";
 import { buildCertificateNo } from "@/lib/certificate";
+import { parseReviewTags } from "@/lib/tryout-review";
 
 export const dynamic = "force-dynamic";
 
@@ -44,6 +46,7 @@ export default async function AttemptResultPage({
         },
       },
       answers: true,
+      review: true,
     },
   });
 
@@ -70,6 +73,27 @@ export default async function AttemptResultPage({
     });
     strictRemaining = Math.max(0, 3 - usedStrictThisWeek);
   }
+
+  const sevenDaysAgo = new Date();
+  sevenDaysAgo.setDate(sevenDaysAgo.getDate() - 7);
+  const recentReviewCount = attempt.review
+    ? 0
+    : await prisma.tryoutReview.count({
+        where: {
+          userId: user.id,
+          createdAt: { gte: sevenDaysAgo },
+        },
+      });
+
+  const existingReview = attempt.review
+    ? {
+        id: attempt.review.id,
+        rating: attempt.review.rating,
+        tags: parseReviewTags(attempt.review.tagsJson),
+        comment: attempt.review.comment,
+        allowPublic: attempt.review.allowPublic,
+      }
+    : null;
 
   let subtestScores: SubtestScoreMap = {};
   try {
@@ -376,6 +400,14 @@ export default async function AttemptResultPage({
             </div>
           </div>
         </section>
+
+        {/* Post-Tryout Quick Review & Feedback Card (Non-blocking, Optional) */}
+        <TryoutReviewCard
+          attemptId={attempt.id}
+          packageTitle={attempt.package.title}
+          initialReview={existingReview}
+          hasRecentReviewElsewhere={recentReviewCount > 0}
+        />
 
         {/* Subtest Passing Grade Cards */}
         <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
