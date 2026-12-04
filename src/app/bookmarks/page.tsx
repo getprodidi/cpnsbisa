@@ -124,14 +124,14 @@ export default async function BookmarksPage() {
                 <Link
                   href="/drill/wrong"
                   prefetch={false}
-                  className="inline-flex items-center justify-center min-h-[42px] px-4 rounded-lg bg-[#D9FA4D] hover:bg-[#C8F03A] text-[#111318] text-xs font-extrabold transition-colors"
+                  className="inline-flex items-center justify-center min-h-[44px] px-4 rounded-lg bg-[#D9FA4D] hover:bg-[#C8F03A] text-[#111318] text-xs font-extrabold transition-colors"
                 >
-                  Mulai Smart Drill Soal Salah &amp; Bookmark →
+                  Mulai Smart Drill Soal Salah &amp; Bookmark
                 </Link>
               )}
               <Link
                 href="/tryouts/skd"
-                className="text-sm font-semibold text-[#1D5CE5] dark:text-[#60A5FA] hover:underline"
+                className="inline-flex items-center min-h-[44px] text-sm font-semibold text-[#1D5CE5] dark:text-[#60A5FA] hover:underline"
               >
                 Latihan Ulang CAT
               </Link>

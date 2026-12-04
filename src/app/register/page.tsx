@@ -66,7 +66,7 @@ export default function RegisterPage() {
   return (
     <div className="min-h-screen flex flex-col bg-[#F4F7FB] dark:bg-[#0B1120] text-[#0F172A] dark:text-[#F8FAFC]">
       <header className="px-4 sm:px-6 h-16 flex items-center justify-between max-w-5xl w-full mx-auto">
-        <Link href="/" className="flex items-center gap-2 text-[#1D5CE5] dark:text-[#60A5FA]">
+        <Link href="/" className="flex items-center gap-2 min-h-[44px] text-[#1D5CE5] dark:text-[#60A5FA]">
           <CpnsLogoMark className="w-8 h-8" />
           <span className="font-extrabold text-lg text-[#0F172A] dark:text-white">
             CPNS<span className="text-[#1D5CE5] dark:text-[#60A5FA]">bisa!</span>

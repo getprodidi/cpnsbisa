@@ -4,6 +4,7 @@ import { prisma } from "@/lib/prisma";
 import { getSessionUser } from "@/lib/auth";
 import { AppShell } from "@/components/AppShell";
 import { LandingNavbar } from "@/components/LandingNavbar";
+import { IconShield } from "@/components/Icons";
 import { compareBknRank, SubtestScoreMap } from "@/lib/scoring";
 import { LeaderboardFormasiFilter } from "./LeaderboardFormasiFilter";
 
@@ -100,7 +101,7 @@ export default async function LeaderboardPage({
         <div className="flex flex-wrap items-center gap-2">
           <a
             href={`/leaderboard?package=${activePackage?.slug || ""}${activeFormasi !== "all" ? `&formasi=${activeFormasi}` : ""}`}
-            className={`inline-flex items-center min-h-[40px] px-4 rounded-full text-xs sm:text-sm font-extrabold transition-colors ${
+            className={`inline-flex items-center min-h-[44px] px-4 rounded-full text-xs sm:text-sm font-extrabold transition-colors ${
               activeMode === "all"
                 ? "bg-[#1D5CE5] text-white"
                 : "bg-[#F4F7FB] dark:bg-[#1E293B] border border-[#DCE4F0] dark:border-[#263348] hover:border-[#1D5CE5]"
@@ -110,13 +111,13 @@ export default async function LeaderboardPage({
           </a>
           <a
             href={`/leaderboard?package=${activePackage?.slug || ""}${activeFormasi !== "all" ? `&formasi=${activeFormasi}` : ""}&mode=strict`}
-            className={`inline-flex items-center gap-1.5 min-h-[40px] px-4 rounded-full text-xs sm:text-sm font-extrabold transition-colors ${
+            className={`inline-flex items-center gap-1.5 min-h-[44px] px-4 rounded-full text-xs sm:text-sm font-extrabold transition-colors ${
               activeMode === "strict"
                 ? "bg-[#121728] text-[#D9FA4D] border border-[#D9FA4D]/60"
                 : "bg-[#F4F7FB] dark:bg-[#1E293B] border border-[#DCE4F0] dark:border-[#263348] hover:border-[#121728]"
             }`}
           >
-            <span>🛡️</span>
+            <IconShield className="w-4 h-4 shrink-0" />
             <span>Khusus Mode Ketat (Terverifikasi)</span>
           </a>
         </div>
@@ -129,7 +130,7 @@ export default async function LeaderboardPage({
               <a
                 key={p.id}
                 href={`/leaderboard?package=${p.slug}${activeFormasi !== "all" ? `&formasi=${activeFormasi}` : ""}`}
-                className={`inline-flex items-center min-h-[38px] px-3 rounded-lg text-xs font-bold transition-colors ${
+                className={`inline-flex items-center min-h-[44px] py-2 px-3.5 rounded-lg text-xs font-bold transition-colors ${
                   activePackage?.id === p.id
                     ? "bg-[#1D5CE5] text-white"
                     : "bg-[#F4F7FB] dark:bg-[#1E293B] border border-[#DCE4F0] dark:border-[#263348] hover:border-[#1D5CE5]"

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { prisma } from "@/lib/prisma";
 import { requireUser } from "@/lib/auth";
 import { AppShell } from "@/components/AppShell";
+import { IconShield } from "@/components/Icons";
 import { StartExamButton } from "@/components/StartExamButton";
 import { parsePassingGrade } from "@/lib/scoring";
 import { getCurrentWeeklyAkbarWindow } from "@/lib/tryout-akbar";
@@ -150,8 +151,9 @@ export default async function TryoutsSkdPage({
               </span>
             ))}
             {!isMini && (
-              <span className="px-2.5 py-1 rounded-lg bg-[#121728] text-[#D9FA4D] font-bold tabular-nums">
-                🛡️ Mode Ketat: {pkgStrictRemaining}/3 minggu ini
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#121728] text-[#D9FA4D] font-bold tabular-nums">
+                <IconShield className="w-3.5 h-3.5 shrink-0" />
+                <span>Mode Ketat: {pkgStrictRemaining}/3 minggu ini</span>
               </span>
             )}
           </div>
@@ -178,7 +180,7 @@ export default async function TryoutsSkdPage({
           {bestSubmitted && (
             <Link
               href={`/history/${bestSubmitted.id}/review`}
-              className="text-sm font-semibold text-[#1D5CE5] dark:text-[#60A5FA] hover:underline"
+              className="inline-flex items-center min-h-[44px] text-sm font-semibold text-[#1D5CE5] dark:text-[#60A5FA] hover:underline"
             >
               Pembahasan Terakhir
             </Link>
@@ -195,7 +197,7 @@ export default async function TryoutsSkdPage({
         <section className="rounded-2xl bg-[#121728] text-white p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border border-[#263348]">
           <div className="space-y-1">
             <span className="inline-block px-2.5 py-0.5 rounded-full bg-[#D9FA4D] text-[#111318] text-[11px] font-extrabold">
-              🏆 EVENT SERENTAK MINGGUAN
+              EVENT SERENTAK MINGGUAN
             </span>
             <h2 className="text-base sm:text-lg font-extrabold">
               Tryout Akbar Nasional CPNS 2026 + Kartu Skor 9:16
@@ -206,9 +208,9 @@ export default async function TryoutsSkdPage({
           </div>
           <Link
             href="/tryout-akbar"
-            className="inline-flex items-center justify-center min-h-[42px] px-4 rounded-xl bg-[#D9FA4D] hover:bg-[#C8F03A] text-[#111318] text-xs font-extrabold shrink-0 transition-colors"
+            className="inline-flex items-center justify-center min-h-[44px] px-4 rounded-xl bg-[#D9FA4D] hover:bg-[#C8F03A] text-[#111318] text-xs font-extrabold shrink-0 transition-colors"
           >
-            Buka Tryout Akbar →
+            Buka Tryout Akbar
           </Link>
         </section>
 
@@ -217,11 +219,12 @@ export default async function TryoutsSkdPage({
             <div>
               <div className="flex flex-wrap items-center gap-2">
                 <h2 className="text-lg font-extrabold">Paket Simulasi CAT SKD (100% Gratis)</h2>
-                <span className="px-2.5 py-0.5 rounded-full bg-[#121728] text-[#D9FA4D] text-[11px] font-extrabold">
-                  🛡️ Mode Ketat: 3x/Minggu per Paket SKD
+                <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#121728] text-[#D9FA4D] text-[11px] font-extrabold">
+                  <IconShield className="w-3.5 h-3.5 shrink-0" />
+                  <span>Mode Ketat: 3x/Minggu per Paket SKD</span>
                 </span>
                 <span className="px-2.5 py-0.5 rounded-full bg-[#DCFCE7] dark:bg-emerald-950/60 text-[#15803D] dark:text-emerald-300 text-[11px] font-extrabold">
-                  🔥 Update +100 Soal Baru Tiap 07.00 WIB
+                  Update +100 Soal Baru Tiap 07.00 WIB
                 </span>
               </div>
               <p className="text-sm text-[#475569] dark:text-[#94A3B8] mt-1">
@@ -257,17 +260,18 @@ export default async function TryoutsSkdPage({
                     ? `/tryouts/skd?tab=${item.id}&q=${encodeURIComponent(q || "")}`
                     : `/tryouts/skd?tab=${item.id}`;
               return (
-                <Link
+                // Native anchor ensures query-param tab filter switches reliably across dynamic App Router segments
+                <a
                   key={item.id}
                   href={href}
-                  className={`inline-flex items-center min-h-[36px] px-3.5 rounded-full text-xs font-extrabold transition-colors ${
+                  className={`inline-flex items-center min-h-[44px] px-3.5 rounded-full text-xs font-extrabold transition-colors ${
                     isAct
                       ? "bg-[#1D5CE5] text-white"
                       : "bg-[#F4F7FB] dark:bg-[#1E293B] text-[#334155] dark:text-slate-200 border border-[#DCE4F0] dark:border-[#263348] hover:border-[#1D5CE5]"
                   }`}
                 >
                   {item.label}
-                </Link>
+                </a>
               );
             })}
           </div>

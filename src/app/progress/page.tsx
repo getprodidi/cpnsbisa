@@ -315,7 +315,7 @@ export default async function ProgressPage() {
             </div>
             <Link
               href="/materials"
-              className="text-xs font-semibold text-[#1D5CE5] dark:text-[#60A5FA] hover:underline"
+              className="inline-flex items-center min-h-[44px] text-xs font-semibold text-[#1D5CE5] dark:text-[#60A5FA] hover:underline"
             >
               Pelajari Materi Bacaan
             </Link>

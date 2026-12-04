@@ -100,13 +100,13 @@ export default async function PublicFormasiPage() {
             <div className="flex flex-wrap gap-2 shrink-0">
               <Link
                 href="/peluang-jurusan"
-                className="inline-flex items-center justify-center min-h-[40px] px-4 rounded-xl bg-[#D9FA4D] hover:bg-[#C8F03A] text-[#111318] text-xs font-extrabold transition-colors"
+                className="inline-flex items-center justify-center min-h-[44px] px-4 rounded-xl bg-[#D9FA4D] hover:bg-[#C8F03A] text-[#111318] text-xs font-extrabold transition-colors"
               >
-                Peluang Jurusan →
+                Peluang Jurusan
               </Link>
               <Link
                 href="/statistik-formasi"
-                className="inline-flex items-center justify-center min-h-[40px] px-4 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-bold transition-colors"
+                className="inline-flex items-center justify-center min-h-[44px] px-4 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-bold transition-colors"
               >
                 Statistik &amp; Top Gaji
               </Link>
@@ -141,19 +141,19 @@ export default async function PublicFormasiPage() {
               <div className="flex flex-wrap gap-2 shrink-0">
                 <Link
                   href="/peluang-jurusan"
-                  className="inline-flex items-center justify-center min-h-[42px] px-4 rounded-full bg-[#D9FA4D] hover:bg-[#C8F03A] text-[#111318] text-xs sm:text-sm font-extrabold transition-colors"
+                  className="inline-flex items-center justify-center min-h-[44px] px-4 rounded-full bg-[#D9FA4D] hover:bg-[#C8F03A] text-[#111318] text-xs sm:text-sm font-extrabold transition-colors"
                 >
-                  Cek Peluang Jurusan →
+                  Cek Peluang Jurusan
                 </Link>
                 <Link
                   href="/statistik-formasi"
-                  className="inline-flex items-center justify-center min-h-[42px] px-4 rounded-full bg-[#121728] hover:bg-[#1E293B] text-white text-xs sm:text-sm font-bold transition-colors"
+                  className="inline-flex items-center justify-center min-h-[44px] px-4 rounded-full bg-[#121728] hover:bg-[#1E293B] text-white text-xs sm:text-sm font-bold transition-colors"
                 >
-                  Top Gaji &amp; Statistik 2026 →
+                  Top Gaji &amp; Statistik 2026
                 </Link>
                 <Link
                   href="/checklist"
-                  className="inline-flex items-center justify-center min-h-[42px] px-4 rounded-full bg-white/85 dark:bg-[#0F172A] text-[#111318] dark:text-white text-xs sm:text-sm font-bold border border-white dark:border-slate-700"
+                  className="inline-flex items-center justify-center min-h-[44px] px-4 rounded-full bg-white/85 dark:bg-[#0F172A] text-[#111318] dark:text-white text-xs sm:text-sm font-bold border border-white dark:border-slate-700"
                 >
                   Checklist Berkas
                 </Link>

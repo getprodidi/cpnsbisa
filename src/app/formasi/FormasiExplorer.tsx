@@ -704,7 +704,7 @@ export function FormasiExplorer({
                 href="https://daftar-sscasn.bkn.go.id/login"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-1.5 min-h-[42px] px-4 rounded-full bg-[#3445C2] hover:bg-[#2837A5] text-white text-xs sm:text-sm font-bold transition-colors shadow-xs whitespace-nowrap"
+                className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-4 rounded-full bg-[#3445C2] hover:bg-[#2837A5] text-white text-xs sm:text-sm font-bold transition-colors shadow-xs whitespace-nowrap"
               >
                 <span>Daftar di SSCASN</span>
                 <span aria-hidden="true">↗</span>
@@ -713,7 +713,7 @@ export function FormasiExplorer({
                 <button
                   type="button"
                   onClick={() => toggleSave(detail.id)}
-                  className={`inline-flex items-center gap-1 min-h-[36px] px-3 rounded-full text-xs font-bold border transition-colors whitespace-nowrap ${
+                  className={`inline-flex items-center gap-1 min-h-[44px] px-3.5 rounded-full text-xs font-bold border transition-colors whitespace-nowrap ${
                     isSaved
                       ? "bg-[#D9FA4D] border-[#C5E838] text-[#111318]"
                       : "bg-white dark:bg-[#0F172A] border-[#DCE4F0] dark:border-[#334155] text-[#334155] dark:text-[#CBD5E1] hover:border-[#3445C2]"
@@ -732,7 +732,7 @@ export function FormasiExplorer({
                     })
                   }
                   disabled={!compareItems.some((c) => c.id === detail.id) && compareItems.length >= 3}
-                  className={`inline-flex items-center gap-1 min-h-[36px] px-3 rounded-full text-xs font-bold border transition-colors whitespace-nowrap disabled:opacity-45 ${
+                  className={`inline-flex items-center gap-1 min-h-[44px] px-3.5 rounded-full text-xs font-bold border transition-colors whitespace-nowrap disabled:opacity-45 ${
                     compareItems.some((c) => c.id === detail.id)
                       ? "bg-[#121728] dark:bg-[#93B4FF] border-transparent text-white dark:text-[#0F172A]"
                       : "bg-white dark:bg-[#0F172A] border-[#DCE4F0] dark:border-[#334155] text-[#334155] dark:text-[#CBD5E1] hover:border-[#3445C2]"
@@ -931,9 +931,9 @@ export function FormasiExplorer({
           <div className="flex flex-wrap gap-2">
             <Link
               href={isLoggedIn ? "/tryouts/skd" : "/register"}
-              className="inline-flex items-center justify-center min-h-[40px] px-4 rounded-full bg-[#D9FA4D] hover:bg-[#C8F03A] text-[#111318] text-xs font-extrabold transition-colors"
+              className="inline-flex items-center justify-center min-h-[44px] px-4 rounded-full bg-[#D9FA4D] hover:bg-[#C8F03A] text-[#111318] text-xs font-extrabold transition-colors"
             >
-              {isLoggedIn ? "Mulai Tryout SKD →" : "Daftar & Coba CAT Gratis →"}
+              {isLoggedIn ? "Mulai Tryout SKD" : "Daftar & Coba CAT Gratis"}
             </Link>
             <Link
               href={
@@ -943,7 +943,7 @@ export function FormasiExplorer({
                     : "/kisi-kisi"
                   : "/kisi-kisi"
               }
-              className="inline-flex items-center justify-center min-h-[40px] px-4 rounded-full bg-white/10 hover:bg-white/20 text-white text-xs font-bold transition-colors"
+              className="inline-flex items-center justify-center min-h-[44px] px-4 rounded-full bg-white/10 hover:bg-white/20 text-white text-xs font-bold transition-colors"
             >
               {detail.recommendedSkbLabel
                 ? `Pelajari ${detail.recommendedSkbLabel}`
@@ -951,7 +951,7 @@ export function FormasiExplorer({
             </Link>
             <Link
               href={isLoggedIn ? "/calculator" : "/register"}
-              className="inline-flex items-center justify-center min-h-[40px] px-4 rounded-full bg-white/10 hover:bg-white/20 text-white text-xs font-bold transition-colors"
+              className="inline-flex items-center justify-center min-h-[44px] px-4 rounded-full bg-white/10 hover:bg-white/20 text-white text-xs font-bold transition-colors"
             >
               Kalkulator SKD + SKB
             </Link>
@@ -996,7 +996,7 @@ export function FormasiExplorer({
                 type="button"
                 onClick={() => scrollCarousel(-1)}
                 aria-label="Geser instansi ke kiri"
-                className="w-8 h-8 rounded-full border border-[#DCE4F0] dark:border-[#334155] text-xs font-bold hover:bg-slate-100 dark:hover:bg-slate-800"
+                className="w-11 h-11 inline-flex items-center justify-center rounded-full border border-[#DCE4F0] dark:border-[#334155] text-sm font-bold hover:bg-slate-100 dark:hover:bg-slate-800"
               >
                 ‹
               </button>
@@ -1004,7 +1004,7 @@ export function FormasiExplorer({
                 type="button"
                 onClick={() => scrollCarousel(1)}
                 aria-label="Geser instansi ke kanan"
-                className="w-8 h-8 rounded-full border border-[#DCE4F0] dark:border-[#334155] text-xs font-bold hover:bg-slate-100 dark:hover:bg-slate-800"
+                className="w-11 h-11 inline-flex items-center justify-center rounded-full border border-[#DCE4F0] dark:border-[#334155] text-sm font-bold hover:bg-slate-100 dark:hover:bg-slate-800"
               >
                 ›
               </button>
@@ -1018,7 +1018,7 @@ export function FormasiExplorer({
             <button
               type="button"
               onClick={() => handleSelectInstansi("")}
-              className={`shrink-0 inline-flex items-center gap-2 px-3.5 py-2 rounded-full text-xs font-bold border transition-all ${
+              className={`shrink-0 inline-flex items-center gap-2 min-h-[44px] px-3.5 py-2 rounded-full text-xs font-bold border transition-all ${
                 instansi === ""
                   ? "bg-[#121728] dark:bg-[#D9FA4D] text-white dark:text-[#111318] border-transparent"
                   : "bg-[#F8FAFC] dark:bg-[#0F172A] text-[#334155] dark:text-[#CBD5E1] border-[#DCE4F0] dark:border-[#334155] hover:border-[#3445C2]"
@@ -1036,7 +1036,7 @@ export function FormasiExplorer({
                   type="button"
                   onClick={() => handleSelectInstansi(ins.name)}
                   title={`${ins.name} (${formatNumber(ins.count)} formasi, ${formatNumber(ins.kebutuhan)} kuota)`}
-                  className={`shrink-0 inline-flex items-center gap-2 pl-2 pr-3.5 py-1.5 rounded-full text-xs font-bold border transition-all ${
+                  className={`shrink-0 inline-flex items-center gap-2 min-h-[44px] pl-2.5 pr-3.5 py-1.5 rounded-full text-xs font-bold border transition-all ${
                     selected
                       ? "bg-[#EEF2FF] dark:bg-[#1E3A8A]/40 border-[#3445C2] dark:border-[#93B4FF] text-[#1D4ED8] dark:text-white ring-2 ring-[#3445C2]/25"
                       : "bg-[#F8FAFC] dark:bg-[#0F172A] border-[#DCE4F0] dark:border-[#334155] text-[#1E293B] dark:text-[#E2E8F0] hover:border-[#3445C2]"
@@ -1135,7 +1135,7 @@ export function FormasiExplorer({
               id="sort-formasi"
               value={sort}
               onChange={(e) => handleChangeSort(e.target.value)}
-              className="min-h-[38px] px-3 rounded-full bg-[#F8FAFC] dark:bg-[#0F172A] border border-[#DCE4F0] dark:border-[#334155] text-xs font-bold text-[#111318] dark:text-white"
+              className="min-h-[44px] px-3.5 rounded-full bg-[#F8FAFC] dark:bg-[#0F172A] border border-[#DCE4F0] dark:border-[#334155] text-xs font-bold text-[#111318] dark:text-white"
             >
               <option value="default">Default SSCASN</option>
               <option value="kuota_desc">Kuota Terbanyak</option>
@@ -1146,7 +1146,7 @@ export function FormasiExplorer({
             <button
               type="button"
               onClick={handleToggleSavedMode}
-              className={`min-h-[38px] px-3.5 rounded-full text-xs font-bold border transition-colors ${
+              className={`min-h-[44px] px-4 rounded-full text-xs font-bold border transition-colors ${
                 onlySaved
                   ? "bg-[#D9FA4D] border-[#C5E838] text-[#111318]"
                   : "bg-[#F8FAFC] dark:bg-[#0F172A] border-[#DCE4F0] dark:border-[#334155] text-[#334155] dark:text-[#CBD5E1] hover:border-[#3445C2]"
@@ -1265,7 +1265,7 @@ export function FormasiExplorer({
                         type="button"
                         onClick={(e) => toggleSave(item.id, e)}
                         aria-label={isSaved ? "Hapus dari simpanan" : "Simpan formasi"}
-                        className={`w-8 h-8 rounded-full flex items-center justify-center text-sm shrink-0 transition-colors ${
+                        className={`w-11 h-11 rounded-full flex items-center justify-center text-base shrink-0 transition-colors ${
                           isSaved
                             ? "bg-[#D9FA4D] text-[#111318]"
                             : "text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-700"
@@ -1279,7 +1279,7 @@ export function FormasiExplorer({
                       className="text-xs text-[#64748B] dark:text-[#94A3B8] line-clamp-2 leading-relaxed"
                       title={item.lokasiFormasi}
                     >
-                      📍 {item.lokasiFormasi}
+                      Lokasi: {item.lokasiFormasi}
                     </p>
 
                     <div className="flex flex-wrap items-center gap-1.5 pt-0.5">
@@ -1297,6 +1297,11 @@ export function FormasiExplorer({
                           {salShort}
                         </span>
                       )}
+                    </div>
+                    <div className="pt-1 flex items-center justify-between gap-2 border-t border-[#F1F5F9] dark:border-[#1E293B]">
+                      <span className="text-[11px] font-semibold text-[#64748B] dark:text-[#94A3B8]">
+                        Ketuk kartu untuk rincian
+                      </span>
                       <button
                         type="button"
                         onClick={(e) =>
@@ -1311,7 +1316,7 @@ export function FormasiExplorer({
                           )
                         }
                         disabled={!compareItems.some((c) => c.id === item.id) && compareItems.length >= 3}
-                        className={`ml-auto px-2.5 py-0.5 rounded-full text-[10px] font-extrabold border transition-colors disabled:opacity-40 ${
+                        className={`min-h-[44px] px-3.5 rounded-xl text-xs font-extrabold border transition-colors disabled:opacity-40 ${
                           compareItems.some((c) => c.id === item.id)
                             ? "bg-[#121728] dark:bg-[#D9FA4D] text-white dark:text-[#111318] border-transparent"
                             : "bg-white dark:bg-[#0F172A] border-[#DCE4F0] dark:border-[#334155] text-[#475569] dark:text-[#CBD5E1] hover:border-[#3445C2]"
@@ -1362,15 +1367,15 @@ export function FormasiExplorer({
               <button
                 type="button"
                 onClick={() => setMobileDetailOpen(false)}
-                className="text-xs font-bold text-[#3445C2] dark:text-[#93B4FF]"
+                className="inline-flex items-center min-h-[44px] px-2 text-xs font-bold text-[#3445C2] dark:text-[#93B4FF]"
               >
-                ← Kembali ke Daftar
+                Kembali ke Daftar
               </button>
               <button
                 type="button"
                 onClick={() => setMobileDetailOpen(false)}
                 aria-label="Tutup detail formasi"
-                className="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 flex items-center justify-center text-sm font-bold"
+                className="w-11 h-11 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 flex items-center justify-center text-sm font-bold"
               >
                 ✕
               </button>
@@ -1410,7 +1415,7 @@ export function FormasiExplorer({
             <button
               type="button"
               onClick={() => setCompareItems([])}
-              className="text-xs font-bold text-slate-300 hover:text-white px-2 py-1"
+              className="min-h-[44px] text-xs font-bold text-slate-300 hover:text-white px-3"
             >
               Bersihkan
             </button>
@@ -1418,7 +1423,7 @@ export function FormasiExplorer({
               type="button"
               onClick={openCompareModal}
               disabled={compareItems.length < 2}
-              className="min-h-[38px] px-4 rounded-full bg-[#D9FA4D] hover:bg-[#C8F03A] disabled:opacity-45 text-[#111318] text-xs font-extrabold transition-colors"
+              className="min-h-[44px] px-4 rounded-full bg-[#D9FA4D] hover:bg-[#C8F03A] disabled:opacity-45 text-[#111318] text-xs font-extrabold transition-colors"
             >
               {compareItems.length < 2 ? "Pilih min. 2 formasi" : "Lihat Perbandingan →"}
             </button>

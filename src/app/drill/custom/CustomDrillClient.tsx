@@ -182,7 +182,7 @@ export function CustomDrillClient({
                     setSubtest(code);
                     setSelectedTopicIds([]);
                   }}
-                  className={`min-h-[40px] px-4 rounded-xl text-xs sm:text-sm font-bold border transition-colors ${
+                  className={`min-h-[44px] px-4 rounded-xl text-xs sm:text-sm font-bold border transition-colors ${
                     subtest === code
                       ? "bg-[#1D5CE5] text-white border-[#1D5CE5]"
                       : "bg-[#F8FAFC] dark:bg-[#0F172A] border-[#DCE4F0] dark:border-[#334155] hover:border-[#1D5CE5]"
@@ -204,7 +204,7 @@ export function CustomDrillClient({
                 <button
                   type="button"
                   onClick={() => setSelectedTopicIds([])}
-                  className="text-xs font-bold text-[#1D5CE5] dark:text-[#60A5FA] hover:underline"
+                  className="inline-flex items-center min-h-[44px] px-2 text-xs font-bold text-[#1D5CE5] dark:text-[#60A5FA] hover:underline"
                 >
                   Reset pilihan ({selectedTopicIds.length})
                 </button>
@@ -256,7 +256,7 @@ export function CustomDrillClient({
                       key={t.id}
                       type="button"
                       onClick={() => toggleTopic(t.id)}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#D9FA4D] border border-[#C5E838] text-[#111318] text-xs font-extrabold hover:bg-[#C8F03A] transition-colors"
+                      className="inline-flex items-center gap-1.5 min-h-[44px] px-3.5 py-2 rounded-xl bg-[#D9FA4D] border border-[#C5E838] text-[#111318] text-xs font-extrabold hover:bg-[#C8F03A] transition-colors"
                       title="Klik untuk hapus topik"
                     >
                       <span className="opacity-70">[{t.subtestCode}]</span>
@@ -281,7 +281,7 @@ export function CustomDrillClient({
                     key={n}
                     type="button"
                     onClick={() => setCount(n)}
-                    className={`min-h-[40px] px-4 rounded-xl text-xs font-bold border tabular-nums ${
+                    className={`min-h-[44px] px-4 rounded-xl text-xs font-bold border tabular-nums ${
                       count === n
                         ? "bg-[#121728] dark:bg-[#D9FA4D] text-white dark:text-[#111318] border-transparent"
                         : "bg-[#F8FAFC] dark:bg-[#0F172A] border-[#DCE4F0] dark:border-[#334155]"
@@ -308,7 +308,7 @@ export function CustomDrillClient({
                     key={opt.min}
                     type="button"
                     onClick={() => setTimerMin(opt.min)}
-                    className={`min-h-[40px] px-3.5 rounded-xl text-xs font-bold border ${
+                    className={`min-h-[44px] px-3.5 rounded-xl text-xs font-bold border ${
                       timerMin === opt.min
                         ? "bg-[#121728] dark:bg-[#D9FA4D] text-white dark:text-[#111318] border-transparent"
                         : "bg-[#F8FAFC] dark:bg-[#0F172A] border-[#DCE4F0] dark:border-[#334155]"

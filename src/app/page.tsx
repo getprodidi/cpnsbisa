@@ -771,7 +771,7 @@ export default async function HomePage() {
                   )}
                   <Link
                     href="/changelog"
-                    className={`inline-flex items-center min-h-[44px] text-xs font-semibold hover:underline ${
+                    className={`inline-flex items-center justify-end min-h-[44px] min-w-[44px] px-2 text-xs font-semibold hover:underline ${
                       idx === 0 ? "text-slate-200" : "text-[#475569] dark:text-[#94A3B8]"
                     }`}
                   >

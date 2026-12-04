@@ -162,6 +162,25 @@ export function CommunityChatWidget() {
     "formasi-berkas": 0,
   });
   const [toast, setToast] = useState<ToastPreview | null>(null);
+  const [hasMobileBottomNav, setHasMobileBottomNav] = useState(false);
+
+  useEffect(() => {
+    const sync = () => {
+      setHasMobileBottomNav(
+        Boolean(
+          document.documentElement.dataset.mobileBottomNav ||
+            document.querySelector('nav[aria-label="Navigasi cepat mobile"]')
+        )
+      );
+    };
+    sync();
+    window.addEventListener("cpnsbisa:layoutchange", sync);
+    const id = setTimeout(sync, 120);
+    return () => {
+      clearTimeout(id);
+      window.removeEventListener("cpnsbisa:layoutchange", sync);
+    };
+  }, [pathname]);
 
   const feedRef = useRef<HTMLDivElement | null>(null);
   const shouldStickBottom = useRef(true);
@@ -515,24 +534,6 @@ export function CommunityChatWidget() {
     }
   }
 
-  const hasMobileBottomNav =
-    pathname.startsWith("/dashboard") ||
-    pathname.startsWith("/daily") ||
-    pathname.startsWith("/ai-tutor") ||
-    pathname.startsWith("/tryout") ||
-    pathname.startsWith("/drill") ||
-    pathname.startsWith("/materials") ||
-    pathname.startsWith("/flashcards") ||
-    pathname.startsWith("/checklist") ||
-    pathname.startsWith("/alat-berkas") ||
-    pathname.startsWith("/progress") ||
-    pathname.startsWith("/bookmarks") ||
-    pathname.startsWith("/calculator") ||
-    pathname.startsWith("/leaderboard") ||
-    pathname.startsWith("/profile") ||
-    pathname.startsWith("/history") ||
-    pathname.startsWith("/admin");
-
   const activeMeta = CHAT_CHANNELS.find((c) => c.id === channel) ?? CHAT_CHANNELS[0];
   const isAdmin = me?.role === "ADMIN";
   const totalUnread = notifEnabled
@@ -556,7 +557,7 @@ export function CommunityChatWidget() {
           role="dialog"
           aria-modal="false"
           aria-labelledby="community-chat-title"
-          className="fixed bottom-4 right-4 left-4 sm:left-auto sm:right-5 sm:bottom-5 z-50 sm:w-[410px] h-[80vh] max-h-[600px] flex flex-col rounded-3xl bg-white dark:bg-[#111827] border border-[#DCE4F0] dark:border-[#263348] shadow-2xl overflow-hidden"
+          className="fixed bottom-4 right-4 left-4 sm:left-auto sm:right-5 sm:bottom-5 z-[60] sm:w-[410px] h-[80vh] max-h-[600px] flex flex-col rounded-3xl bg-white dark:bg-[#111827] border border-[#DCE4F0] dark:border-[#263348] shadow-2xl overflow-hidden"
         >
           {/* Header */}
           <div className="bg-[#121728] text-white px-4 pt-4 pb-3 shrink-0">
@@ -867,8 +868,8 @@ export function CommunityChatWidget() {
           role="status"
           aria-live="polite"
           className={`fixed ${
-            hasMobileBottomNav ? "bottom-[188px] md:bottom-[126px]" : "bottom-[126px]"
-          } right-4 sm:right-5 z-40 w-[290px] sm:w-[320px] rounded-2xl bg-[#121728] text-white border border-[#D9FA4D]/50 shadow-2xl p-3 transition-all`}
+            hasMobileBottomNav ? "bottom-[128px] md:bottom-[126px]" : "bottom-[72px] sm:bottom-[126px]"
+          } right-3 sm:right-5 z-40 w-[min(320px,calc(100vw-1.5rem))] rounded-2xl bg-[#121728] text-white border border-[#D9FA4D]/50 shadow-2xl p-3 transition-all`}
         >
           <div className="flex items-start justify-between gap-2">
             <button
@@ -913,7 +914,7 @@ export function CommunityChatWidget() {
         </div>
       )}
 
-      {/* Floating Trigger Pill (Stacked cleanly above ContactUsWidget & mobile bottom nav) */}
+      {/* Floating Trigger Pill (Sits side-by-side in 1 compact row beside ContactUs on mobile) */}
       {!open && (
         <button
           type="button"
@@ -927,18 +928,27 @@ export function CommunityChatWidget() {
           className={`fixed ${
             hasMobileBottomNav
               ? pathname.startsWith("/admin")
-                ? "bottom-[76px] md:bottom-5"
-                : "bottom-[132px] md:bottom-[74px]"
-              : "bottom-[74px]"
-          } right-4 sm:right-5 z-40 inline-flex items-center gap-2 min-h-[44px] pl-3.5 pr-4 rounded-full bg-[#1D5CE5] hover:bg-[#174AC0] text-white text-xs sm:text-sm font-extrabold shadow-lg border border-white/20 transition-all`}
+                ? "bottom-[76px] right-3 md:bottom-5 md:right-5 md:pr-4"
+                : "bottom-[76px] right-[68px] md:bottom-[74px] md:right-5 md:pr-4"
+              : "bottom-4 right-[68px] sm:bottom-[74px] sm:right-5 sm:pr-4"
+          } z-40 inline-flex items-center gap-2 min-h-[44px] px-3.5 rounded-full bg-[#1D5CE5] hover:bg-[#174AC0] text-white text-xs sm:text-sm font-extrabold shadow-lg border border-white/20 transition-all`}
         >
-          <span
+          <svg
             aria-hidden="true"
-            className={`inline-flex rounded-full h-2.5 w-2.5 ${
-              notifEnabled ? "bg-[#D9FA4D]" : "bg-slate-300"
-            }`}
-          />
-          <span>Chat Komunitas</span>
+            viewBox="0 0 24 24"
+            className="w-4 h-4 shrink-0"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth={2.2}
+          >
+            <path
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              d="M8 10h8M8 14h5m-9 6 1.6-3.9A7.5 7.5 0 1 1 19.5 12a7.5 7.5 0 0 1-7.5 7.5c-1.5 0-2.9-.4-4.1-1.2L4 20Z"
+            />
+          </svg>
+          <span className={hasMobileBottomNav ? "md:hidden" : "sm:hidden"}>Chat</span>
+          <span className={hasMobileBottomNav ? "hidden md:inline" : "hidden sm:inline"}>Chat Komunitas</span>
           {totalUnread > 0 && (
             <span className="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-rose-500 text-white text-[11px] font-extrabold leading-none shadow-sm">
               {totalUnread > 9 ? "9+" : totalUnread}

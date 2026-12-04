@@ -161,7 +161,7 @@ export function SkbRequestBoard() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
           <span className="inline-block px-2.5 py-0.5 rounded-full bg-[#D9FA4D] text-[#111318] text-[11px] font-extrabold">
-            🗳️ BOARD REQUEST SOAL SKB
+            BOARD REQUEST SOAL SKB
           </span>
           <h2 className="text-lg font-extrabold mt-1">
             Formasi SKB Kamu Belum Ada? Request &amp; Upvote di Sini!
@@ -174,7 +174,7 @@ export function SkbRequestBoard() {
         <button
           type="button"
           onClick={() => setShowForm((v) => !v)}
-          className="inline-flex items-center justify-center min-h-[42px] px-4 rounded-xl bg-[#1D5CE5] hover:bg-[#174AC0] text-white text-xs sm:text-sm font-extrabold shrink-0 transition-colors"
+          className="inline-flex items-center justify-center min-h-[44px] px-4 rounded-xl bg-[#1D5CE5] hover:bg-[#174AC0] text-white text-xs sm:text-sm font-extrabold shrink-0 transition-colors"
         >
           {showForm ? "Tutup Form" : "+ Request Formasi SKB Baru"}
         </button>
@@ -302,7 +302,7 @@ export function SkbRequestBoard() {
                         type="button"
                         disabled={busyId === item.id}
                         onClick={() => handleDelete(item.id)}
-                        className="hover:text-red-500"
+                        className="inline-flex items-center justify-center min-h-[44px] min-w-[44px] px-2.5 rounded-lg border border-transparent hover:border-red-300 text-xs font-bold text-[#B91C1C] dark:text-[#F87171] hover:bg-red-50 dark:hover:bg-red-950/30 transition-colors"
                       >
                         Hapus
                       </button>
@@ -317,7 +317,7 @@ export function SkbRequestBoard() {
                             e.target.value as "OPEN" | "IN_PROGRESS" | "DONE"
                           )
                         }
-                        className="rounded bg-white dark:bg-[#111827] border border-slate-300 dark:border-slate-700 px-1.5 py-0.5 text-[10px] font-bold text-[#0F172A] dark:text-slate-200"
+                        className="min-h-[44px] rounded-lg bg-white dark:bg-[#111827] border border-slate-300 dark:border-slate-700 px-2.5 py-1.5 text-xs font-bold text-[#0F172A] dark:text-slate-200"
                       >
                         <option value="OPEN">OPEN</option>
                         <option value="IN_PROGRESS">IN_PROGRESS</option>

@@ -354,14 +354,14 @@ export function AlatBerkasClient() {
       {/* Privacy Assurance Banner */}
       <div className="rounded-2xl bg-[#DCFCE7] dark:bg-emerald-950/40 border border-emerald-300 dark:border-emerald-800 px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
         <div className="text-xs sm:text-sm font-bold text-[#14532D] dark:text-emerald-200">
-          🔒 100% Privat &amp; Aman: Seluruh kompresi pasfoto dan pengecekan PDF berjalan langsung di
+          100% Privat &amp; Aman: Seluruh kompresi pasfoto dan pengecekan PDF berjalan langsung di
           browser kamu. File KTP/Ijazah TIDAK pernah diunggah ke server mana pun.
         </div>
         <Link
           href="/checklist"
-          className="text-xs font-extrabold text-[#1D5CE5] dark:text-[#D9FA4D] hover:underline shrink-0"
+          className="inline-flex items-center min-h-[44px] text-xs font-extrabold text-[#1D5CE5] dark:text-[#D9FA4D] hover:underline shrink-0"
         >
-          ← Kembali ke Checklist Anti-TMS
+          Kembali ke Checklist Anti-TMS
         </Link>
       </div>
 

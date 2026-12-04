@@ -40,7 +40,7 @@ export function LandingNavbar({ isLoggedIn, isAdmin }: LandingNavbarProps) {
       <div className="flex items-center justify-between gap-3 sm:gap-4">
         <Link
           href="/"
-          className="flex items-center gap-2.5 text-[#111318] dark:text-white rounded-lg shrink-0"
+          className="flex items-center gap-2.5 min-h-[44px] text-[#111318] dark:text-white rounded-lg shrink-0"
         >
           <span className="w-9 h-9 rounded-xl bg-[#121728] dark:bg-[#D9FA4D] text-[#D9FA4D] dark:text-[#111318] flex items-center justify-center">
             <CpnsLogoMark className="w-6 h-6" />

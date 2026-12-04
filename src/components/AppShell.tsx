@@ -62,6 +62,15 @@ export function AppShell({ user, mode, title, children }: AppShellProps) {
   const triggerRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
+    document.documentElement.dataset.mobileBottomNav = "1";
+    window.dispatchEvent(new Event("cpnsbisa:layoutchange"));
+    return () => {
+      delete document.documentElement.dataset.mobileBottomNav;
+      window.dispatchEvent(new Event("cpnsbisa:layoutchange"));
+    };
+  }, []);
+
+  useEffect(() => {
     function handleKeyDown(e: KeyboardEvent) {
       if (e.key === "Escape" && mobileOpen) {
         setMobileOpen(false);
@@ -354,13 +363,15 @@ export function AppShell({ user, mode, title, children }: AppShellProps) {
 
             <Link
               href="/profile"
-              className="flex items-center gap-2.5 min-h-[44px] pl-1.5 pr-2.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+              className="flex items-center gap-2.5 min-h-[44px] pl-1.5 pr-2.5 rounded-lg text-[#0F172A] dark:text-[#F8FAFC] hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
             >
               <span className="w-9 h-9 rounded-full bg-[#1D5CE5] text-white flex items-center justify-center text-xs font-bold shrink-0">
                 {getInitials(user.name)}
               </span>
               <span className="hidden sm:block text-left leading-tight">
-                <span className="block text-sm font-semibold truncate max-w-[140px]">{user.name}</span>
+                <span className="block text-sm font-semibold text-[#0F172A] dark:text-[#F8FAFC] truncate max-w-[140px]">
+                  {user.name}
+                </span>
                 <span className="block text-xs text-[#475569] dark:text-[#94A3B8] truncate max-w-[140px]">
                   {user.role === "ADMIN"
                     ? "Administrator"
@@ -371,8 +382,8 @@ export function AppShell({ user, mode, title, children }: AppShellProps) {
           </div>
         </header>
 
-        {/* Page Content (expanded to 1600px on 1920x1080, bottom clearance reserved for mobile nav) */}
-        <main id="main-content" className="flex-1 p-4 sm:p-6 xl:px-8 2xl:px-10 pb-24 md:pb-8 max-w-[1600px] w-full mx-auto">
+        {/* Page Content (expanded to 1600px on 1920x1080, generous bottom clearance for mobile nav + compact corner dock) */}
+        <main id="main-content" className="flex-1 p-4 sm:p-6 xl:px-8 2xl:px-10 pb-36 md:pb-10 max-w-[1600px] w-full mx-auto">
           {children}
         </main>
 

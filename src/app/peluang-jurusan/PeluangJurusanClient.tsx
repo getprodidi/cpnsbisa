@@ -164,7 +164,7 @@ export function PeluangJurusanClient({
                   key={m}
                   type="button"
                   onClick={() => runCheck(m)}
-                  className={`px-3 py-1.5 rounded-full text-xs font-bold border transition-colors ${
+                  className={`min-h-[44px] px-3.5 py-2 rounded-full text-xs font-bold border transition-colors ${
                     active
                       ? "bg-[#121728] dark:bg-[#D9FA4D] text-white dark:text-[#111318] border-[#121728] dark:border-[#D9FA4D]"
                       : "bg-[#F4F7FB] dark:bg-[#1E293B] text-[#334155] dark:text-[#CBD5E1] border-[#DCE4F0] dark:border-[#334155] hover:border-[#1D5CE5]"
@@ -306,9 +306,9 @@ export function PeluangJurusanClient({
               </div>
               <Link
                 href={`/formasi?pendidikan=${encodeURIComponent(data.jurusan)}`}
-                className="text-xs font-bold text-[#1D5CE5] dark:text-[#60A5FA] hover:underline shrink-0"
+                className="inline-flex items-center min-h-[44px] px-3 rounded-xl text-xs font-bold text-[#1D5CE5] dark:text-[#60A5FA] hover:underline shrink-0"
               >
-                Buka semua →
+                Buka semua
               </Link>
             </div>
             <div className="divide-y divide-[#E5E9F8] dark:divide-[#263348]">

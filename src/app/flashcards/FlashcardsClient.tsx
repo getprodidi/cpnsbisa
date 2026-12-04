@@ -138,7 +138,7 @@ export function FlashcardsClient() {
                   setIdx(0);
                   setFlipped(false);
                 }}
-                className={`min-h-[38px] px-3 rounded-lg text-xs font-bold transition-colors ${
+                className={`min-h-[44px] px-3.5 rounded-lg text-xs font-bold transition-colors ${
                   category === c.code
                     ? "bg-[#1D5CE5] text-white"
                     : "bg-[#F4F7FB] dark:bg-[#1E293B] text-[#334155] dark:text-[#CBD5E1] hover:border-[#1D5CE5]"
@@ -157,7 +157,7 @@ export function FlashcardsClient() {
                 setIdx(0);
                 setFlipped(false);
               }}
-              className={`min-h-[38px] px-3 rounded-lg border text-xs font-bold transition-colors ${
+              className={`min-h-[44px] px-3.5 rounded-lg border text-xs font-bold transition-colors ${
                 onlyUnmastered
                   ? "bg-[#D9FA4D] border-[#111318]/20 text-[#111318]"
                   : "border-[#DCE4F0] dark:border-[#263348] text-[#475569] dark:text-[#94A3B8]"
@@ -168,7 +168,7 @@ export function FlashcardsClient() {
             <button
               type="button"
               onClick={handleShuffle}
-              className="min-h-[38px] px-3 rounded-lg border border-[#DCE4F0] dark:border-[#263348] text-xs font-bold hover:border-[#1D5CE5]"
+              className="min-h-[44px] px-3.5 rounded-lg border border-[#DCE4F0] dark:border-[#263348] text-xs font-bold hover:border-[#1D5CE5]"
             >
               Acak Kartu
             </button>
@@ -185,7 +185,7 @@ export function FlashcardsClient() {
           <button
             type="button"
             onClick={() => setOnlyUnmastered(false)}
-            className="min-h-[42px] px-4 rounded-lg bg-[#1D5CE5] text-white text-sm font-semibold"
+            className="min-h-[44px] px-4 rounded-lg bg-[#1D5CE5] text-white text-sm font-semibold"
           >
             Tampilkan Semua Kartu Lagi
           </button>

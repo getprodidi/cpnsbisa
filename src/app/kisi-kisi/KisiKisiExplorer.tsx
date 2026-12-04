@@ -57,7 +57,7 @@ export function KisiKisiExplorer({ items }: { items: PublicMaterialCard[] }) {
                 role="tab"
                 aria-selected={isSelected}
                 onClick={() => setActive(t.code)}
-                className={`inline-flex items-center gap-1.5 min-h-[40px] px-3.5 rounded-xl text-xs font-bold transition-colors ${
+                className={`inline-flex items-center gap-1.5 min-h-[44px] px-3.5 rounded-xl text-xs font-bold transition-colors ${
                   isSelected
                     ? "bg-[#121728] dark:bg-[#D9FA4D] text-white dark:text-[#111318]"
                     : "bg-[#F4F7FB] dark:bg-[#1E293B] text-[#334155] dark:text-[#CBD5E1] hover:border-[#3445C2]"
@@ -82,7 +82,7 @@ export function KisiKisiExplorer({ items }: { items: PublicMaterialCard[] }) {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Cari Pasal 14, Deret, Prakom..."
-            className="w-full min-h-[40px] px-3.5 rounded-xl bg-[#F4F7FB] dark:bg-[#0B1120] border border-[#DCE4F0] dark:border-[#263348] text-xs sm:text-sm"
+            className="w-full min-h-[44px] px-3.5 rounded-xl bg-[#F4F7FB] dark:bg-[#0B1120] border border-[#DCE4F0] dark:border-[#263348] text-xs sm:text-sm"
           />
         </div>
       </div>
@@ -96,7 +96,7 @@ export function KisiKisiExplorer({ items }: { items: PublicMaterialCard[] }) {
               setActive("ALL");
               setQuery("");
             }}
-            className="min-h-[40px] px-4 rounded-xl bg-[#3445C2] text-white text-xs font-bold"
+            className="min-h-[44px] px-4 rounded-xl bg-[#3445C2] text-white text-xs font-bold"
           >
             Lihat Semua {items.length} Kisi-kisi
           </button>
@@ -128,9 +128,9 @@ export function KisiKisiExplorer({ items }: { items: PublicMaterialCard[] }) {
                 <Link
                   href={`/kisi-kisi/${m.slug}`}
                   prefetch={false}
-                  className="inline-flex items-center justify-center min-h-[40px] px-4 rounded-full bg-[#121728] dark:bg-[#D9FA4D] text-white dark:text-[#111318] text-xs font-bold hover:opacity-90 transition-opacity"
+                  className="inline-flex items-center justify-center min-h-[44px] px-4 rounded-full bg-[#121728] dark:bg-[#D9FA4D] text-white dark:text-[#111318] text-xs font-bold hover:opacity-90 transition-opacity"
                 >
-                  Baca Rangkuman Gratis →
+                  Baca Rangkuman Gratis
                 </Link>
               </div>
             </article>

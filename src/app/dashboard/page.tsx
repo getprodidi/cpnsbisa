@@ -135,7 +135,7 @@ export default async function MemberDashboardPage() {
             {activeAnnouncements.map((ann) => (
               <div
                 key={ann.id}
-                className="rounded-2xl bg-[#121728] text-white p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border border-[#263348]"
+                className="rounded-2xl bg-[#121728] text-white p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-3.5 border border-[#263348]"
               >
                 <div className="space-y-1 min-w-0">
                   <div className="flex flex-wrap items-center gap-2">
@@ -146,7 +146,7 @@ export default async function MemberDashboardPage() {
                   </div>
                   <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">{ann.body}</p>
                 </div>
-                <div className="flex items-center gap-2 shrink-0">
+                <div className="flex flex-wrap items-center gap-2 lg:shrink-0">
                   {ann.ctaLabel && ann.ctaHref && (
                     ann.ctaHref.startsWith("https://") ? (
                       <a
@@ -180,8 +180,8 @@ export default async function MemberDashboardPage() {
         )}
 
         {/* Welcome Banner first for clear personal orientation */}
-        <section className="rounded-2xl bg-[#E8F1FD] dark:bg-[#172554] border border-blue-200 dark:border-blue-900 p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div className="space-y-1">
+        <section className="rounded-2xl bg-[#E8F1FD] dark:bg-[#172554] border border-blue-200 dark:border-blue-900 p-5 sm:p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div className="space-y-1 min-w-0">
             <p className="text-sm font-medium text-[#174AC0] dark:text-[#60A5FA]">
               Selamat Datang kembali,
             </p>
@@ -194,7 +194,7 @@ export default async function MemberDashboardPage() {
                 : "Atur target instansi & formasi SKB di menu Profil agar rekomendasi makin tepat."}
             </p>
           </div>
-          <div className="flex flex-wrap gap-2.5 shrink-0">
+          <div className="flex flex-wrap gap-2.5 lg:shrink-0">
             <Link
               href="/ai-tutor"
               className="inline-flex items-center justify-center gap-2 min-h-[44px] px-4 rounded-lg bg-[#121728] dark:bg-[#D9FA4D] text-[#D9FA4D] dark:text-[#111318] text-sm font-extrabold hover:opacity-90 transition-opacity"

@@ -54,7 +54,7 @@ export default async function StatistikFormasiPage({
             <a
               key={ev.event_id}
               href={`/statistik-formasi?event=${ev.event_id}`}
-              className={`shrink-0 inline-flex items-center min-h-[42px] px-4 rounded-full text-xs sm:text-sm font-bold border transition-colors ${
+              className={`shrink-0 inline-flex items-center min-h-[44px] px-4 rounded-full text-xs sm:text-sm font-bold border transition-colors ${
                 active
                   ? "bg-[#3445C2] text-white border-[#3445C2]"
                   : "bg-white dark:bg-[#111827] text-[#334155] dark:text-[#CBD5E1] border-[#DCE4F0] dark:border-[#263348] hover:border-[#3445C2]"
@@ -113,9 +113,9 @@ export default async function StatistikFormasiPage({
           </div>
           <Link
             href="/formasi"
-            className="text-xs font-bold text-[#3445C2] dark:text-[#93B4FF] hover:underline"
+            className="inline-flex items-center min-h-[44px] text-xs font-bold text-[#3445C2] dark:text-[#93B4FF] hover:underline"
           >
-            Jelajahi semua di Cari Formasi →
+            Jelajahi semua di Cari Formasi
           </Link>
         </div>
 
@@ -291,13 +291,13 @@ export default async function StatistikFormasiPage({
             <div className="flex flex-wrap gap-2 shrink-0">
               <Link
                 href="/formasi"
-                className="inline-flex items-center justify-center min-h-[40px] px-4 rounded-xl bg-[#D9FA4D] hover:bg-[#C8F03A] text-[#111318] text-xs font-extrabold transition-colors"
+                className="inline-flex items-center justify-center min-h-[44px] px-4 rounded-xl bg-[#D9FA4D] hover:bg-[#C8F03A] text-[#111318] text-xs font-extrabold transition-colors"
               >
-                Cari Formasi →
+                Cari Formasi
               </Link>
               <Link
                 href="/checklist"
-                className="inline-flex items-center justify-center min-h-[40px] px-4 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-bold transition-colors"
+                className="inline-flex items-center justify-center min-h-[44px] px-4 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-bold transition-colors"
               >
                 Checklist Berkas
               </Link>

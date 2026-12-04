@@ -40,9 +40,9 @@ export default async function ChecklistPage({
             <div className="pt-2">
               <Link
                 href="/alat-berkas"
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[#D9FA4D] hover:bg-[#C8F03A] text-[#111318] text-xs font-extrabold transition-colors"
+                className="inline-flex items-center gap-1.5 min-h-[44px] px-4 py-2 rounded-full bg-[#D9FA4D] hover:bg-[#C8F03A] text-[#111318] text-xs font-extrabold transition-colors"
               >
-                📸 Kompres Pasfoto (&le;200KB) &amp; Cek PDF SSCASN →
+                Kompres Pasfoto (&le;200KB) &amp; Cek PDF SSCASN
               </Link>
             </div>
           </section>
@@ -73,9 +73,9 @@ export default async function ChecklistPage({
               <div className="pt-1">
                 <Link
                   href="/alat-berkas"
-                  className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-[#121728] hover:bg-[#1E293B] text-[#D9FA4D] text-xs sm:text-sm font-extrabold transition-colors"
+                  className="inline-flex items-center gap-1.5 min-h-[44px] px-4 py-2.5 rounded-full bg-[#121728] hover:bg-[#1E293B] text-[#D9FA4D] text-xs sm:text-sm font-extrabold transition-colors"
                 >
-                  📸 Buka Alat Kompres Pasfoto &amp; Cek PDF SSCASN →
+                  Buka Alat Kompres Pasfoto &amp; Cek PDF SSCASN
                 </Link>
               </div>
             </div>

@@ -201,9 +201,9 @@ export function JadwalLiveClient({ schedule }: { schedule: CasnNasionalSchedule 
               </div>
               <Link
                 href="/tryouts/skd"
-                className="inline-flex items-center justify-center min-h-[38px] px-4 rounded-full bg-[#D9FA4D] hover:bg-[#C8F03A] text-[#111318] text-xs font-extrabold transition-colors shrink-0"
+                className="inline-flex items-center justify-center min-h-[44px] px-4 rounded-full bg-[#D9FA4D] hover:bg-[#C8F03A] text-[#111318] text-xs font-extrabold transition-colors shrink-0"
               >
-                Kejar Target Skor SKD Sekarang →
+                Kejar Target Skor SKD Sekarang
               </Link>
             </div>
           )}
@@ -286,9 +286,9 @@ export function JadwalLiveClient({ schedule }: { schedule: CasnNasionalSchedule 
               {action && (
                 <Link
                   href={action.href}
-                  className="inline-flex items-center justify-center min-h-[38px] px-4 rounded-full bg-[#F4F7FB] dark:bg-[#1E293B] border border-[#DCE4F0] dark:border-[#334155] hover:border-[#1D5CE5] text-xs font-bold text-[#111318] dark:text-white transition-colors shrink-0"
+                  className="inline-flex items-center justify-center min-h-[44px] px-4 rounded-full bg-[#F4F7FB] dark:bg-[#1E293B] border border-[#DCE4F0] dark:border-[#334155] hover:border-[#1D5CE5] text-xs font-bold text-[#111318] dark:text-white transition-colors shrink-0"
                 >
-                  {action.label} →
+                  {action.label}
                 </Link>
               )}
             </article>
@@ -316,7 +316,7 @@ export function JadwalLiveClient({ schedule }: { schedule: CasnNasionalSchedule 
                 href={inst.portalLink}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-[#F4F7FB] dark:bg-[#1E293B] border border-[#DCE4F0] dark:border-[#334155] hover:border-[#1D5CE5] text-xs font-bold text-[#111318] dark:text-white transition-colors"
+                className="flex items-center justify-between gap-2 min-h-[44px] px-3 py-2 rounded-xl bg-[#F4F7FB] dark:bg-[#1E293B] border border-[#DCE4F0] dark:border-[#334155] hover:border-[#1D5CE5] text-xs font-bold text-[#111318] dark:text-white transition-colors"
               >
                 <span className="flex items-center gap-2.5 min-w-0">
                   <InstansiLogo name={inst.instansiNama} size="xs" />

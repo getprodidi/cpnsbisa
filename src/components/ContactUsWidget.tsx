@@ -22,26 +22,29 @@ export function ContactUsWidget() {
   const [error, setError] = useState<string | null>(null);
   const [sent, setSent] = useState(false);
 
+  const [hasMobileBottomNav, setHasMobileBottomNav] = useState(false);
+
   // Hide during active CAT exams and inside admin pages
   const isHidden = pathname.startsWith("/exam") || pathname.startsWith("/admin");
 
-  // Lift floating trigger above AppShell mobile bottom nav (< md) on workspace routes
-  const hasMobileBottomNav =
-    pathname.startsWith("/dashboard") ||
-    pathname.startsWith("/daily") ||
-    pathname.startsWith("/ai-tutor") ||
-    pathname.startsWith("/tryout") ||
-    pathname.startsWith("/drill") ||
-    pathname.startsWith("/materials") ||
-    pathname.startsWith("/flashcards") ||
-    pathname.startsWith("/checklist") ||
-    pathname.startsWith("/alat-berkas") ||
-    pathname.startsWith("/progress") ||
-    pathname.startsWith("/bookmarks") ||
-    pathname.startsWith("/calculator") ||
-    pathname.startsWith("/leaderboard") ||
-    pathname.startsWith("/profile") ||
-    pathname.startsWith("/history");
+  // Dynamically detect whether AppShell mobile bottom nav is active (covers /formasi, /jadwal, etc. when signed in)
+  useEffect(() => {
+    const sync = () => {
+      setHasMobileBottomNav(
+        Boolean(
+          document.documentElement.dataset.mobileBottomNav ||
+            document.querySelector('nav[aria-label="Navigasi cepat mobile"]')
+        )
+      );
+    };
+    sync();
+    window.addEventListener("cpnsbisa:layoutchange", sync);
+    const id = setTimeout(sync, 120);
+    return () => {
+      clearTimeout(id);
+      window.removeEventListener("cpnsbisa:layoutchange", sync);
+    };
+  }, [pathname]);
 
   useEffect(() => {
     if (!open) return;
@@ -118,7 +121,7 @@ export function ContactUsWidget() {
           role="dialog"
           aria-modal="false"
           aria-labelledby="contact-popup-title"
-          className="fixed bottom-20 right-4 left-4 sm:left-auto sm:right-5 sm:bottom-22 z-50 sm:w-[390px] max-h-[82vh] overflow-y-auto rounded-3xl bg-white dark:bg-[#111827] border border-[#DCE4F0] dark:border-[#263348] shadow-2xl"
+          className="fixed bottom-20 right-4 left-4 sm:left-auto sm:right-5 sm:bottom-22 z-[60] sm:w-[390px] max-h-[82vh] overflow-y-auto rounded-3xl bg-white dark:bg-[#111827] border border-[#DCE4F0] dark:border-[#263348] shadow-2xl"
         >
           {/* Header */}
           <div className="bg-[#121728] text-white px-5 py-4 rounded-t-3xl flex items-start justify-between gap-3">
@@ -305,15 +308,17 @@ export function ContactUsWidget() {
         </div>
       )}
 
-      {/* Floating Trigger Button */}
+      {/* Floating Trigger Button (compact 44x44 icon circle on mobile beside Chat pill; full pill on sm+) */}
       <button
         type="button"
         onClick={() => setOpen((prev) => !prev)}
         aria-expanded={open}
         aria-label={open ? "Tutup Contact Us" : "Buka Contact Us"}
         className={`fixed ${
-          hasMobileBottomNav ? "bottom-[76px] md:bottom-5" : "bottom-5"
-        } right-4 sm:right-5 z-50 inline-flex items-center gap-2 min-h-[46px] pl-4 pr-4.5 rounded-full bg-[#121728] hover:bg-[#1E2640] dark:bg-[#D9FA4D] dark:hover:bg-[#CEF53B] text-white dark:text-[#111318] text-xs sm:text-sm font-extrabold shadow-lg border border-white/15 dark:border-[#111318]/15 transition-all`}
+          hasMobileBottomNav
+            ? "bottom-[76px] right-3 md:bottom-5 md:right-5 px-2.5 md:pl-4 md:pr-4.5 md:justify-start"
+            : "bottom-4 right-3 sm:bottom-5 sm:right-5 px-2.5 sm:pl-4 sm:pr-4.5 sm:justify-start"
+        } z-40 inline-flex items-center justify-center gap-2 min-h-[44px] min-w-[44px] rounded-full bg-[#121728] hover:bg-[#1E2640] dark:bg-[#D9FA4D] dark:hover:bg-[#CEF53B] text-white dark:text-[#111318] text-xs sm:text-sm font-extrabold shadow-lg border border-white/15 dark:border-[#111318]/15 transition-all`}
       >
         <span
           aria-hidden="true"
@@ -331,7 +336,9 @@ export function ContactUsWidget() {
             </svg>
           )}
         </span>
-        <span>{open ? "Tutup" : "Contact Us"}</span>
+        <span className={hasMobileBottomNav ? "hidden md:inline" : "hidden sm:inline"}>
+          {open ? "Tutup" : "Contact Us"}
+        </span>
       </button>
     </>
   );

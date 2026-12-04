@@ -208,14 +208,14 @@ export function ChecklistClient({ justImported }: { justImported: boolean }) {
           <div className="flex flex-wrap gap-2">
             <Link
               href="/formasi"
-              className="inline-flex items-center justify-center min-h-[40px] px-4 rounded-full bg-[#3445C2] hover:bg-[#2837A5] text-white text-xs font-bold"
+              className="inline-flex items-center justify-center min-h-[44px] px-4 rounded-full bg-[#3445C2] hover:bg-[#2837A5] text-white text-xs font-bold"
             >
               + Impor Syarat dari /formasi
             </Link>
             <button
               type="button"
               onClick={resetChecks}
-              className="inline-flex items-center justify-center min-h-[40px] px-4 rounded-full border border-[#DCE4F0] dark:border-[#334155] text-xs font-bold text-[#475569] dark:text-[#CBD5E1] hover:bg-slate-100 dark:hover:bg-slate-800"
+              className="inline-flex items-center justify-center min-h-[44px] px-4 rounded-full border border-[#DCE4F0] dark:border-[#334155] text-xs font-bold text-[#475569] dark:text-[#CBD5E1] hover:bg-slate-100 dark:hover:bg-slate-800"
             >
               Reset Centang
             </button>
