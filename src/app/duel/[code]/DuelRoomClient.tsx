@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { AiQuestionHelper } from "@/components/AiQuestionHelper";
 import { canRenderVisualOptions, QuestionStem, VisualOptionContent } from "@/components/FiguralDisplay";
 import { IconCheckCircle, IconClock, IconDuel, IconLink, IconTrophy } from "@/components/Icons";
+import { DuelScoreCardExporter } from "@/components/DuelScoreCardExporter";
 import { ShareChallengeButton } from "@/components/ShareChallengeButton";
 import type { DuelStateDto } from "@/lib/duel";
 import { getInitials } from "@/lib/scoring";
@@ -855,7 +856,7 @@ export function DuelRoomClient({ initialState, currentUserId }: DuelRoomClientPr
             title={`Hasil Duel CPNSbisa Room ${state.code}`}
             message={shareMessage}
             url="https://cpnsbisa.web.id/duel"
-            label="Bagikan Hasil Duel"
+            label="Bagikan Teks / Link"
           />
 
           <Link
@@ -865,6 +866,49 @@ export function DuelRoomClient({ initialState, currentUserId }: DuelRoomClientPr
             Buat Room Baru
           </Link>
         </div>
+
+        {/* Shareable PNG Scorecard Export */}
+        {isCompleted && (
+          <div className="pt-4 border-t border-white/15 space-y-2.5">
+            <p className="text-xs font-extrabold uppercase tracking-wider text-white/80">
+              Kartu Skor Duel (PNG Siap Kirim ke WA / IG Story)
+            </p>
+            <DuelScoreCardExporter
+              roomCode={state.code}
+              subtestLabel={state.subtestLabel}
+              questionCount={state.questionCount}
+              durationSec={state.durationSec}
+              outcome={iWon ? "WIN" : isDraw ? "DRAW" : iLost ? "LOSS" : "PENDING"}
+              myName={myDisplay.name}
+              myScore={myDisplay.score ?? 0}
+              myMaxScore={myDisplay.maxScore ?? state.questionCount * 5}
+              myCorrectCount={myDisplay.correctCount ?? 0}
+              myElapsedSec={myDisplay.elapsedSec ?? 0}
+              oppName={oppDisplay?.name ?? "Lawan"}
+              oppScore={oppDisplay?.score ?? null}
+              oppMaxScore={oppDisplay?.maxScore ?? null}
+              oppCorrectCount={oppDisplay?.correctCount ?? null}
+              oppElapsedSec={oppDisplay?.elapsedSec ?? null}
+              questionOutcomes={state.questions.map((q, qIdx) => {
+                const myOptId = state.myAnswers?.[q.id] ?? null;
+                const oppOptId = state.opponentAnswers?.[q.id] ?? null;
+                const maxWeight = Math.max(...q.options.map((o) => o.scoreWeight ?? 0), 5);
+                const myWeight = q.options.find((o) => o.id === myOptId)?.scoreWeight ?? 0;
+                const oppWeight = oppOptId
+                  ? (q.options.find((o) => o.id === oppOptId)?.scoreWeight ?? 0)
+                  : null;
+                return {
+                  number: qIdx + 1,
+                  subtestCode: q.subtestCode,
+                  myWeight,
+                  maxWeight,
+                  oppWeight,
+                };
+              })}
+              shareUrl={shareUrl}
+            />
+          </div>
+        )}
       </section>
 
       {error && (
