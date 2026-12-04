@@ -11,15 +11,34 @@ export interface ReleaseItem {
 
 export const CHANGELOG_RELEASES: ReleaseItem[] = [
   {
-    version: "v2.4",
+    version: "v2.5",
     date: "Pembaruan Terbaru",
+    title: "Mabar Duel 1v1 Tryout Cepat + Kartu Hasil PNG, Kuesioner Review Tryout & Perapihan UI Mobile",
+    shortTitle: "Mabar Duel 1v1 (Share Link + Kartu PNG) & Review Pasca-Tryout",
+    badge: "Fitur Baru",
+    summary:
+      "Rilis v2.5 menghadirkan arena Mabar / Duel 1v1 Tryout Cepat (/duel) lengkap dengan undangan link & kode room, progres lawan secara live, ekspor Kartu Skor Duel PNG (4:5 WA/Feed & 9:16 Story), fitur Kuesioner Review pasca-tryout + testimoni terverifikasi di beranda, serta perapihan UI mobile antislop.",
+    highlights: [
+      "Mabar / Duel 1v1 Tryout Cepat (/duel & /duel/[code]): buat room 5, 10, atau 15 soal (Campuran SKD, TWK, TIU, TKP, atau SKB) berdurasi 3-10 menit, bagikan link room via WhatsApp/Discord, adu cepat dengan bar progres lawan secara live, plus dukungan Rematch instan & pembahasan soal bersama.",
+      "Kartu Hasil Duel PNG Siap Kirim (4:5 WA/Feed & 9:16 Story): generate kartu perbandingan skor 1v1 (Skor Kamu vs Lawan, akurasi, waktu pengerjaan, dan jejak jawaban per nomor) langsung di browser lalu bagikan atau unduh sebagai gambar PNG.",
+      "Kuesioner Review Pasca-Tryout & Testimoni Terverifikasi (/history/[attemptId]/result & /admin): peserta bisa memberi rating dan ulasan singkat setelah tryout untuk dikurasi admin dan tampil di Landing Page.",
+      "Perapihan UI Mobile & Alur Undangan: strip countdown jadwal lebih ringkas di layar 390px-768px dan dukungan redirect ?next= di /login serta /register saat teman membuka link undangan room duel.",
+    ],
+    links: [
+      { label: "Main Duel 1v1 Lawan Teman", href: "/duel" },
+      { label: "Ikut Tryout Akbar Mingguan", href: "/tryout-akbar" },
+      { label: "Gabung Discord Komunitas", href: "https://discord.gg/eQbHjGKwhn" },
+    ],
+  },
+  {
+    version: "v2.4",
+    date: "Rilis Sebelumnya",
     title: "Sertifikat Kelulusan PDF A4 + QR Verifikasi, Export PDF Pembahasan, Undo & Review CAT, Rekomendasi Modul, serta Audit Keamanan v8",
     shortTitle: "Sertifikat Kelulusan PDF + QR, Export Pembahasan PDF & Undo CAT",
     badge: "Fitur Baru",
     summary:
       "Rilis besar v2.4 menghadirkan Sertifikat Kelulusan Tryout PDF A4 resmi dengan QR verifikasi publik bagi peserta yang lulus Passing Grade, fitur Export PDF Hasil & Buku Pembahasan lengkap, sistem Undo/Kosongkan dan Review Jawaban sebelum kumpulkan di ruang ujian CAT, Rekomendasi Modul Bacaan otomatis berdasarkan topik terlemah, pencarian & filter lengkap di Pembahasan serta Materi, FAQ di Landing Page, dan perapihan UI Result, Tryout Akbar, serta header CAT mobile.",
     highlights: [
-      "Mabar / Duel 1v1 Tryout Cepat (/duel & /duel/[code]): buat room 5, 10, atau 15 soal (Campuran SKD, TWK, TIU, TKP, atau SKB), bagikan link undangan ke teman via WhatsApp/Discord, adu cepat & akurat dengan progress bar lawan secara live, plus kartu skor perbandingan, Rematch, dan pembahasan bersama.",
       "Sertifikat Kelulusan Digital PDF A4 Landscape + QR Verifikasi Publik (/sertifikat/[attemptId] & /sertifikat/verifikasi/[attemptId]): otomatis terbit bagi peserta yang lulus seluruh Nilai Ambang Batas (Passing Grade), siap cetak dengan bingkai formal, skor per subtes, stempel digital, QR verifikasi keaslian dari server, plus daftar Sertifikat Kelulusan Saya di /progress dan panel Sertifikat Terbit di /admin.",
       "Export PDF Hasil Ujian & Buku Pembahasan (/api/history/[attemptId]/review-pdf): unduh catatan belajar A4 Portrait multi-halaman berisi ringkasan skor, tabel subtes, seluruh soal, penanda kunci & jawaban kamu, serta pembahasan lengkap. Tersedia pilihan PDF Lengkap maupun khusus PDF Soal Salah.",
       "Sistem Undo / Kosongkan Pilihan & Review Jawaban Sebelum Submit di ruang ujian CAT (/exam/[attemptId]): kembalikan perubahan jawaban terakhir hingga 30 langkah (tombol Undo / Ctrl+Z / U), kosongkan pilihan (Backspace), dan periksa daftar soal Kosong/Ragu/Terjawab lewat modal Review interaktif yang bisa langsung diklik loncat sebelum mengumpulkan.",
@@ -28,7 +47,6 @@ export const CHANGELOG_RELEASES: ReleaseItem[] = [
       "Perapihan UI & Keamanan: header CAT mobile 390px bebas tabrakan, tata letak baru halaman Result & Tryout Akbar, bagian FAQ + tautan header di Landing Page, Chat Komunitas khusus member login, hardening API rate-limit & fetch jadwal BKN, serta perbaikan Audit Keamanan v8.",
     ],
     links: [
-      { label: "Main Duel 1v1 Lawan Teman", href: "/duel" },
       { label: "Lihat Sertifikat & Progres Saya", href: "/progress#sertifikat" },
       { label: "Ikut Tryout Akbar Mingguan", href: "/tryout-akbar" },
       { label: "Buka Materi & Filter Kisi-kisi", href: "/materials" },
