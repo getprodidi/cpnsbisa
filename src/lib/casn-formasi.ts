@@ -1,0 +1,1033 @@
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+
+export interface CasnEvent {
+  event_id: string;
+  nama_event: string;
+}
+
+export interface CasnPersyaratan {
+  id: string;
+  nama: string;
+  mandatory: number;
+}
+
+interface RawSpfRow {
+  id: string;
+  event_id: string;
+  nama_event: string;
+  rekrutmen_id?: string | null;
+  instansi: string | null;
+  jenis_pengadaan: string | null;
+  jenis_formasi: string | null;
+  periode?: number | null;
+  jabatan_kode?: string | null;
+  nama_jabatan: string | null;
+  group_pendidikan: string | null;
+  nama_pendidikan: string | null;
+  lokasi_formasi: string | null;
+  is_disabilitas: string | number | null;
+  jumlah: number | null;
+  usia_min: number | null;
+  usia_max: number | null;
+  jobdesc: string | null;
+  penghasilan_min: number | null;
+  penghasilan_max: number | null;
+  is_butuh_str: string | number | null;
+  persyaratan?: Array<{
+    id?: string;
+    nama?: string;
+    mandatory?: number;
+  }> | null;
+}
+
+interface CompactFormasiRow {
+  id: string;
+  eventId: string;
+  namaEvent: string;
+  instansi: string;
+  jenisPengadaan: string;
+  jenisFormasi: string;
+  jabatanKode: string;
+  namaJabatan: string;
+  groupPendidikan: string;
+  namaPendidikan: string;
+  lokasiFormasi: string;
+  isDisabilitas: boolean;
+  isButuhStr: boolean;
+  jumlah: number;
+  usiaMin: number | null;
+  usiaMax: number | null;
+  jobdesc: string;
+  penghasilanMin: number | null;
+  penghasilanMax: number | null;
+  persyaratanIds: string[];
+  // Pre-lowercased fields for ultra-fast filtering
+  _instansi: string;
+  _jabatan: string;
+  _lokasi: string;
+  _jenisFormasi: string;
+  _pendidikan: string;
+  _groupPendidikan: string;
+  _search: string;
+}
+
+export interface FormasiSummaryItem {
+  id: string;
+  eventId: string;
+  namaEvent: string;
+  instansi: string;
+  jenisPengadaan: string;
+  jenisFormasi: string;
+  namaJabatan: string;
+  lokasiFormasi: string;
+  jumlah: number;
+  penghasilanMin: number | null;
+  penghasilanMax: number | null;
+  usiaMin: number | null;
+  usiaMax: number | null;
+  isDisabilitas: boolean;
+}
+
+export interface FormasiDetailItem extends FormasiSummaryItem {
+  jabatanKode: string;
+  groupPendidikan: string;
+  pendidikanList: string[];
+  lokasiParts: string[];
+  jobdesc: string;
+  isButuhStr: boolean;
+  persyaratan: CasnPersyaratan[];
+  recommendedSkbSlug: string | null;
+  recommendedSkbLabel: string | null;
+}
+
+export interface InstansiFacet {
+  name: string;
+  count: number;
+  kebutuhan: number;
+  abbr: string;
+}
+
+export interface EventFacets {
+  totalRows: number;
+  totalKebutuhan: number;
+  instansi: InstansiFacet[];
+  jenisFormasi: Array<{ name: string; count: number }>;
+  groupPendidikan: string[];
+  jabatanCount: number;
+  lokasiCount: number;
+  pendidikanCount: number;
+}
+
+interface CachedEventDataset {
+  eventId: string;
+  fetchedAt: number;
+  rows: CompactFormasiRow[];
+  byId: Map<string, CompactFormasiRow>;
+  persyaratanMap: Map<string, CasnPersyaratan>;
+  facets: EventFacets;
+  jabatanList: string[];
+  lokasiList: string[];
+  pendidikanList: string[];
+}
+
+const BKN_BASE = "https://api-rekrutmen.bkn.go.id/portal/api";
+const EVENT_CACHE_TTL_MS = 60 * 60 * 1000; // 1 hour
+const SPF_CACHE_TTL_MS = 60 * 60 * 1000; // 1 hour (with disk-backed Stale-While-Revalidate)
+const DISK_CACHE_DIR = path.join(os.tmpdir(), "cpnsbisa-bkn-cache");
+
+function safeCacheName(id: string): string {
+  return id.replace(/[^a-zA-Z0-9_-]/g, "_").slice(0, 64);
+}
+
+function readJsonDisk<T>(filePath: string): T | null {
+  try {
+    if (!fs.existsSync(filePath)) return null;
+    return JSON.parse(fs.readFileSync(filePath, "utf8")) as T;
+  } catch {
+    return null;
+  }
+}
+
+function writeJsonDisk(filePath: string, data: unknown) {
+  try {
+    fs.mkdirSync(DISK_CACHE_DIR, { recursive: true });
+    const tmp = `${filePath}.tmp`;
+    fs.writeFileSync(tmp, JSON.stringify(data), "utf8");
+    fs.renameSync(tmp, filePath);
+  } catch {
+    // ignore disk cache write failure
+  }
+}
+
+const FALLBACK_EVENTS: CasnEvent[] = [
+  {
+    event_id: "01a1f6d0-b9de-7098-8ffc-ea929f5ad285",
+    nama_event: "Seleksi CASN Nasional 2026",
+  },
+  {
+    event_id: "01a10b29-e7be-70f1-bf52-9abbb8d40000",
+    nama_event: "Seleksi CASN Guru Agama Sekolah Rakyat 2026",
+  },
+  {
+    event_id: "2a088b36-5cfe-40b5-ba85-331076b90411",
+    nama_event: "Seleksi CASN Sekolah Rakyat 2026",
+  },
+];
+
+// Global cache survives Next.js hot reloads in dev & persists in Node production process
+const globalForCasn = globalThis as unknown as {
+  __casnEventsCache?: { fetchedAt: number; events: CasnEvent[] };
+  __casnEventsInFlight?: Promise<CasnEvent[]>;
+  __casnSpfCache?: Map<string, CachedEventDataset>;
+  __casnSpfInFlight?: Map<string, Promise<CachedEventDataset>>;
+};
+
+const spfCache = (globalForCasn.__casnSpfCache ??= new Map());
+const spfInFlight = (globalForCasn.__casnSpfInFlight ??= new Map());
+
+function makeInstansiAbbr(name: string): string {
+  const stop = new Set(["dan", "atau", "republik", "indonesia", "ri", "negeri", "kelas"]);
+  const words = name
+    .replace(/[^a-zA-Z0-9\s]/g, " ")
+    .split(/\s+/)
+    .filter((w) => w.length > 0 && !stop.has(w.toLowerCase()));
+  if (words.length === 0) return "IN";
+  if (words.length === 1) return words[0].slice(0, 3).toUpperCase();
+  return words
+    .slice(0, 3)
+    .map((w) => w[0].toUpperCase())
+    .join("");
+}
+
+function matchRecommendedSkb(namaJabatan: string): { slug: string; label: string } | null {
+  const j = namaJabatan.toLowerCase();
+  if (/pranata komputer|informatika|sistem informasi|siber|sandi|teknologi informasi/.test(j)) {
+    return { slug: "pranata-komputer", label: "SKB Pranata Komputer" };
+  }
+  if (/auditor|keuangan|akuntan|bendahara|anggaran|pajak|bea cukai/.test(j)) {
+    return { slug: "auditor-keuangan", label: "SKB Auditor & Pengelola Keuangan" };
+  }
+  if (/perawat|keperawatan/.test(j)) {
+    return { slug: "perawat", label: "SKB Perawat" };
+  }
+  if (/bidan|kebidanan/.test(j)) {
+    return { slug: "bidan", label: "SKB Bidan" };
+  }
+  if (/dokter|kesehatan masyarakat|gizi|apoteker|sanitarian|epidemiolog/.test(j)) {
+    return { slug: "dokter-kesmas", label: "SKB Dokter & Kesehatan Masyarakat" };
+  }
+  if (/guru|pendidik|dosen|pam[o]ng belajar/.test(j)) {
+    return { slug: "guru", label: "SKB Guru & Pedagogik" };
+  }
+  if (/arsiparis|kearsipan/.test(j)) {
+    return { slug: "arsiparis", label: "SKB Arsiparis" };
+  }
+  if (/hukum|perancang|jaksa|hakim|peradilan|legal/.test(j)) {
+    return { slug: "analis-hukum", label: "SKB Analis Hukum & Perancang Peraturan" };
+  }
+  if (/penyuluh|pertanian|peternakan|perikanan|kehutanan/.test(j)) {
+    return { slug: "penyuluh-pertanian", label: "SKB Penyuluh Pertanian" };
+  }
+  if (/kebijakan|perencana|administrasi|penelaah|analis/.test(j)) {
+    return { slug: "analis-kebijakan", label: "SKB Analis Kebijakan" };
+  }
+  return null;
+}
+
+function sortEventsDefaultFirst(events: CasnEvent[]): CasnEvent[] {
+  return [...events].sort((a, b) => {
+    const aNat = a.nama_event.toLowerCase().includes("nasional") ? 0 : 1;
+    const bNat = b.nama_event.toLowerCase().includes("nasional") ? 0 : 1;
+    if (aNat !== bNat) return aNat - bNat;
+    return a.nama_event.localeCompare(b.nama_event, "id");
+  });
+}
+
+export async function getCasnEvents(): Promise<CasnEvent[]> {
+  const eventsCachePath = path.join(DISK_CACHE_DIR, "events.json");
+  if (!globalForCasn.__casnEventsCache) {
+    const disk = readJsonDisk<{ fetchedAt: number; events: CasnEvent[] }>(eventsCachePath);
+    if (disk && Array.isArray(disk.events) && disk.events.length > 0) {
+      globalForCasn.__casnEventsCache = disk;
+    }
+  }
+  const cached = globalForCasn.__casnEventsCache;
+  if (cached && Date.now() - cached.fetchedAt < EVENT_CACHE_TTL_MS) {
+    return cached.events;
+  }
+
+  if (!globalForCasn.__casnEventsInFlight) {
+    const req = (async () => {
+      try {
+        const res = await fetch(`${BKN_BASE}/event`, {
+          headers: {
+            Accept: "application/json",
+            "User-Agent": "CPNSbisa-Formasi-Explorer/1.0",
+          },
+          signal: AbortSignal.timeout(10000),
+          cache: "no-store",
+        });
+        if (!res.ok) throw new Error(`BKN event HTTP ${res.status}`);
+        const json = (await res.json()) as { data?: CasnEvent[] };
+        const list = Array.isArray(json.data) && json.data.length > 0 ? json.data : FALLBACK_EVENTS;
+        const sorted = sortEventsDefaultFirst(list);
+        const entry = { fetchedAt: Date.now(), events: sorted };
+        globalForCasn.__casnEventsCache = entry;
+        writeJsonDisk(eventsCachePath, entry);
+        return sorted;
+      } catch {
+        if (cached) return cached.events;
+        return FALLBACK_EVENTS;
+      } finally {
+        globalForCasn.__casnEventsInFlight = undefined;
+      }
+    })();
+
+    globalForCasn.__casnEventsInFlight = req;
+  }
+
+  // Stale-While-Revalidate: return stale events immediately instead of blocking user on BKN API
+  if (cached) {
+    globalForCasn.__casnEventsInFlight.catch(() => {});
+    return cached.events;
+  }
+
+  return globalForCasn.__casnEventsInFlight;
+}
+
+async function resolveAllowedEventId(eventId?: string | null): Promise<string> {
+  const events = await getCasnEvents();
+  if (eventId) {
+    const match = events.find((e) => e.event_id === eventId);
+    if (match) return match.event_id;
+  }
+  return events[0]?.event_id ?? FALLBACK_EVENTS[0].event_id;
+}
+
+export async function getEventDataset(requestedEventId?: string | null): Promise<CachedEventDataset> {
+  const eventId = await resolveAllowedEventId(requestedEventId);
+  const spfDiskPath = path.join(DISK_CACHE_DIR, `spf_${safeCacheName(eventId)}.json`);
+
+  let existing = spfCache.get(eventId);
+  if (!existing) {
+    const diskRaw = readJsonDisk<{ fetchedAt: number; data: RawSpfRow[] }>(spfDiskPath);
+    if (diskRaw && Array.isArray(diskRaw.data) && diskRaw.data.length > 0) {
+      existing = buildEventDataset(eventId, diskRaw.data, diskRaw.fetchedAt);
+      spfCache.set(eventId, existing);
+    }
+  }
+  if (existing && Date.now() - existing.fetchedAt < SPF_CACHE_TTL_MS) {
+    return existing;
+  }
+
+  const pending = spfInFlight.get(eventId);
+  if (pending) {
+    if (existing) return existing;
+    return pending;
+  }
+
+  const task = (async () => {
+    try {
+      const res = await fetch(`${BKN_BASE}/spf/${encodeURIComponent(eventId)}`, {
+        headers: {
+          Accept: "application/json",
+          "User-Agent": "CPNSbisa-Formasi-Explorer/1.0",
+        },
+        signal: AbortSignal.timeout(25000),
+        cache: "no-store",
+      });
+      if (!res.ok) {
+        throw new Error(`BKN SPF HTTP ${res.status}`);
+      }
+      const payload = (await res.json()) as { data?: RawSpfRow[] };
+      const rawRows = Array.isArray(payload.data) ? payload.data : [];
+      const fetchedAt = Date.now();
+      const dataset = buildEventDataset(eventId, rawRows, fetchedAt);
+
+      if (rawRows.length > 0) {
+        writeJsonDisk(spfDiskPath, { fetchedAt, data: rawRows });
+      }
+
+      // Keep at most 4 cached events in RAM
+      if (spfCache.size >= 4 && !spfCache.has(eventId)) {
+        const oldestKey = spfCache.keys().next().value;
+        if (oldestKey) spfCache.delete(oldestKey);
+      }
+      spfCache.set(eventId, dataset);
+      return dataset;
+    } catch (err) {
+      if (existing) return existing;
+      throw err;
+    } finally {
+      spfInFlight.delete(eventId);
+    }
+  })();
+
+  spfInFlight.set(eventId, task);
+  // Stale-While-Revalidate: serve stale/disk dataset immediately while refreshing in background
+  if (existing) {
+    task.catch(() => {});
+    return existing;
+  }
+  return task;
+}
+
+function buildEventDataset(eventId: string, rawRows: RawSpfRow[], fetchedAt: number): CachedEventDataset {
+
+      const persyaratanMap = new Map<string, CasnPersyaratan>();
+      const byId = new Map<string, CompactFormasiRow>();
+      const instansiAgg = new Map<string, { count: number; kebutuhan: number }>();
+      const jenisFormasiAgg = new Map<string, number>();
+      const groupPendidikanSet = new Set<string>();
+      const jabatanSet = new Set<string>();
+      const lokasiSet = new Set<string>();
+      const pendidikanSet = new Set<string>();
+
+      let totalKebutuhan = 0;
+      const rows: CompactFormasiRow[] = new Array(rawRows.length);
+
+      for (let i = 0; i < rawRows.length; i++) {
+        const r = rawRows[i];
+        const instansi = (r.instansi || "Instansi Pemerintah").trim();
+        const namaJabatan = (r.nama_jabatan || "Jabatan CASN").trim();
+        const lokasiFormasi = (r.lokasi_formasi || "-").trim();
+        const jenisFormasi = (r.jenis_formasi || "UMUM").trim();
+        const jenisPengadaan = (r.jenis_pengadaan || "CPNS").trim();
+        const groupPendidikan = (r.group_pendidikan || "").trim();
+        const namaPendidikan = (r.nama_pendidikan || "").trim();
+        const jumlah = typeof r.jumlah === "number" && Number.isFinite(r.jumlah) ? r.jumlah : 1;
+
+        totalKebutuhan += jumlah;
+
+        // Deduplicate persyaratan text by id or hash key to keep VPS memory footprint small
+        const pIds: string[] = [];
+        if (Array.isArray(r.persyaratan)) {
+          for (const p of r.persyaratan) {
+            const nama = (p?.nama || "").trim();
+            if (!nama) continue;
+            const pid = (p.id || `${p.mandatory ?? 1}:${nama.slice(0, 64)}`).trim();
+            if (!persyaratanMap.has(pid)) {
+              persyaratanMap.set(pid, {
+                id: pid,
+                nama,
+                mandatory: typeof p.mandatory === "number" ? p.mandatory : 1,
+              });
+            }
+            pIds.push(pid);
+          }
+        }
+
+        // Update facet indexes
+        const prevInst = instansiAgg.get(instansi);
+        if (prevInst) {
+          prevInst.count += 1;
+          prevInst.kebutuhan += jumlah;
+        } else {
+          instansiAgg.set(instansi, { count: 1, kebutuhan: jumlah });
+        }
+
+        jenisFormasiAgg.set(jenisFormasi, (jenisFormasiAgg.get(jenisFormasi) ?? 0) + 1);
+        jabatanSet.add(namaJabatan);
+        if (lokasiFormasi !== "-") lokasiSet.add(lokasiFormasi);
+
+        if (groupPendidikan) {
+          for (const g of groupPendidikan.split("|")) {
+            const gt = g.trim();
+            if (gt) groupPendidikanSet.add(gt);
+          }
+        }
+        if (namaPendidikan) {
+          for (const p of namaPendidikan.split("|")) {
+            const pt = p.trim();
+            if (pt) pendidikanSet.add(pt);
+          }
+        }
+
+        const instLow = instansi.toLowerCase();
+        const jabLow = namaJabatan.toLowerCase();
+        const lokLow = lokasiFormasi.toLowerCase();
+        const jfLow = jenisFormasi.toLowerCase();
+        const pendLow = namaPendidikan.toLowerCase();
+        const gpLow = groupPendidikan.toLowerCase();
+
+        const compact: CompactFormasiRow = {
+          id: r.id,
+          eventId: r.event_id || eventId,
+          namaEvent: (r.nama_event || "").trim(),
+          instansi,
+          jenisPengadaan,
+          jenisFormasi,
+          jabatanKode: (r.jabatan_kode || "").trim(),
+          namaJabatan,
+          groupPendidikan,
+          namaPendidikan,
+          lokasiFormasi,
+          isDisabilitas: r.is_disabilitas === "1" || r.is_disabilitas === 1,
+          isButuhStr: r.is_butuh_str === "1" || r.is_butuh_str === 1,
+          jumlah,
+          usiaMin: typeof r.usia_min === "number" ? r.usia_min : null,
+          usiaMax: typeof r.usia_max === "number" ? r.usia_max : null,
+          jobdesc: (r.jobdesc || "").trim(),
+          penghasilanMin: typeof r.penghasilan_min === "number" ? r.penghasilan_min : null,
+          penghasilanMax: typeof r.penghasilan_max === "number" ? r.penghasilan_max : null,
+          persyaratanIds: pIds,
+          _instansi: instLow,
+          _jabatan: jabLow,
+          _lokasi: lokLow,
+          _jenisFormasi: jfLow,
+          _pendidikan: pendLow,
+          _groupPendidikan: gpLow,
+          _search: `${jabLow} ${instLow} ${lokLow} ${pendLow}`,
+        };
+
+        rows[i] = compact;
+        byId.set(compact.id, compact);
+      }
+
+      const instansiFacets: InstansiFacet[] = Array.from(instansiAgg.entries())
+        .map(([name, agg]) => ({
+          name,
+          count: agg.count,
+          kebutuhan: agg.kebutuhan,
+          abbr: makeInstansiAbbr(name),
+        }))
+        .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name, "id"));
+
+      const jenisFormasiFacets = Array.from(jenisFormasiAgg.entries())
+        .map(([name, count]) => ({ name, count }))
+        .sort((a, b) => b.count - a.count);
+
+      const jabatanList = Array.from(jabatanSet).sort((a, b) => a.localeCompare(b, "id"));
+      const lokasiList = Array.from(lokasiSet).sort((a, b) => a.localeCompare(b, "id"));
+      const pendidikanList = Array.from(pendidikanSet).sort((a, b) => a.localeCompare(b, "id"));
+      const groupPendidikanList = Array.from(groupPendidikanSet).sort((a, b) =>
+        a.localeCompare(b, "id")
+      );
+
+      const dataset: CachedEventDataset = {
+        eventId,
+        fetchedAt,
+        rows,
+        byId,
+        persyaratanMap,
+        facets: {
+          totalRows: rows.length,
+          totalKebutuhan,
+          instansi: instansiFacets,
+          jenisFormasi: jenisFormasiFacets,
+          groupPendidikan: groupPendidikanList,
+          jabatanCount: jabatanList.length,
+          lokasiCount: lokasiList.length,
+          pendidikanCount: pendidikanList.length,
+        },
+        jabatanList,
+        lokasiList,
+        pendidikanList,
+      };
+      return dataset;
+}
+
+export interface QueryFormasiParams {
+  eventId?: string | null;
+  instansi?: string | null;
+  jabatan?: string | null;
+  lokasi?: string | null;
+  jenisFormasi?: string | null;
+  pendidikan?: string | null;
+  jenjang?: string | null;
+  q?: string | null;
+  sort?: string | null;
+  ids?: string[] | null;
+  page?: number;
+  limit?: number;
+  includeFacets?: boolean;
+}
+
+export async function queryCasnFormasi(params: QueryFormasiParams) {
+  const dataset = await getEventDataset(params.eventId);
+
+  const instQ = (params.instansi || "").trim().toLowerCase();
+  const jabQ = (params.jabatan || "").trim().toLowerCase();
+  const lokQ = (params.lokasi || "").trim().toLowerCase();
+  const jfQ = (params.jenisFormasi || "").trim().toLowerCase();
+  const pendQ = (params.pendidikan || "").trim().toLowerCase();
+  const jenjQ = (params.jenjang || "").trim().toLowerCase();
+  const freeQ = (params.q || "").trim().toLowerCase();
+  const idSet = params.ids && params.ids.length > 0 ? new Set(params.ids) : null;
+
+  const sort = (params.sort || "default").toLowerCase();
+  const hasFilters = Boolean(
+    idSet || instQ || jfQ || jabQ || lokQ || pendQ || jenjQ || freeQ
+  );
+  const limit = Math.min(50, Math.max(1, params.limit ?? 20));
+  const page = Math.max(1, params.page ?? 1);
+  const start = (page - 1) * limit;
+
+  let total = 0;
+  let totalKebutuhan = 0;
+  let slice: CompactFormasiRow[];
+
+  if (!hasFilters && sort === "default") {
+    total = dataset.rows.length;
+    totalKebutuhan = dataset.facets.totalKebutuhan;
+    slice = dataset.rows.slice(start, start + limit);
+  } else {
+    const filtered: CompactFormasiRow[] = [];
+    for (let i = 0; i < dataset.rows.length; i++) {
+      const r = dataset.rows[i];
+      if (idSet && !idSet.has(r.id)) continue;
+      if (instQ && r._instansi !== instQ) continue;
+      if (jfQ && r._jenisFormasi !== jfQ) continue;
+      if (jabQ && !r._jabatan.includes(jabQ)) continue;
+      if (lokQ && !r._lokasi.includes(lokQ)) continue;
+      if (pendQ && !r._pendidikan.includes(pendQ)) continue;
+      if (jenjQ && !r._groupPendidikan.includes(jenjQ)) continue;
+      if (freeQ && !r._search.includes(freeQ)) continue;
+
+      filtered.push(r);
+      totalKebutuhan += r.jumlah;
+    }
+
+    if (sort === "kuota_desc") {
+      filtered.sort((a, b) => b.jumlah - a.jumlah);
+    } else if (sort === "gaji_desc") {
+      filtered.sort((a, b) => (b.penghasilanMax ?? 0) - (a.penghasilanMax ?? 0));
+    } else if (sort === "jabatan_asc") {
+      filtered.sort((a, b) => a.namaJabatan.localeCompare(b.namaJabatan, "id"));
+    }
+
+    total = filtered.length;
+    slice = filtered.slice(start, start + limit);
+  }
+
+  const items: FormasiSummaryItem[] = slice.map((r) => ({
+    id: r.id,
+    eventId: r.eventId,
+    namaEvent: r.namaEvent,
+    instansi: r.instansi,
+    jenisPengadaan: r.jenisPengadaan,
+    jenisFormasi: r.jenisFormasi,
+    namaJabatan: r.namaJabatan,
+    lokasiFormasi: r.lokasiFormasi,
+    jumlah: r.jumlah,
+    penghasilanMin: r.penghasilanMin,
+    penghasilanMax: r.penghasilanMax,
+    usiaMin: r.usiaMin,
+    usiaMax: r.usiaMax,
+    isDisabilitas: r.isDisabilitas,
+  }));
+
+  return {
+    eventId: dataset.eventId,
+    fetchedAt: dataset.fetchedAt,
+    total,
+    totalKebutuhan,
+    page,
+    limit,
+    hasMore: start + slice.length < total,
+    items,
+    facets: params.includeFacets ? dataset.facets : undefined,
+  };
+}
+
+export async function suggestCasnField(
+  eventId: string | null,
+  field: "jabatan" | "lokasi" | "pendidikan",
+  query: string
+): Promise<string[]> {
+  const dataset = await getEventDataset(eventId);
+  const source =
+    field === "jabatan"
+      ? dataset.jabatanList
+      : field === "lokasi"
+        ? dataset.lokasiList
+        : dataset.pendidikanList;
+
+  const q = query.trim().toLowerCase();
+  if (!q) return source.slice(0, 40);
+
+  const starts: string[] = [];
+  const contains: string[] = [];
+  for (let i = 0; i < source.length; i++) {
+    const item = source[i];
+    const low = item.toLowerCase();
+    if (low.startsWith(q)) {
+      starts.push(item);
+      if (starts.length >= 40) break;
+    } else if (low.includes(q) && contains.length < 40) {
+      contains.push(item);
+    }
+  }
+  return [...starts, ...contains].slice(0, 40);
+}
+
+export async function getCasnFormasiDetail(
+  eventId: string | null,
+  id: string
+): Promise<FormasiDetailItem | null> {
+  const dataset = await getEventDataset(eventId);
+  const r = dataset.byId.get(id);
+  if (!r) return null;
+
+  const persyaratan: CasnPersyaratan[] = [];
+  for (const pid of r.persyaratanIds) {
+    const p = dataset.persyaratanMap.get(pid);
+    if (p) persyaratan.push(p);
+  }
+
+  const pendidikanList = r.namaPendidikan
+    ? r.namaPendidikan
+        .split("|")
+        .map((s) => s.trim())
+        .filter(Boolean)
+    : [];
+
+  const lokasiParts = r.lokasiFormasi
+    ? r.lokasiFormasi
+        .split("|")
+        .map((s) => s.trim())
+        .filter(Boolean)
+    : [];
+
+  const rec = matchRecommendedSkb(r.namaJabatan);
+
+  return {
+    id: r.id,
+    eventId: r.eventId,
+    namaEvent: r.namaEvent,
+    instansi: r.instansi,
+    jenisPengadaan: r.jenisPengadaan,
+    jenisFormasi: r.jenisFormasi,
+    jabatanKode: r.jabatanKode,
+    namaJabatan: r.namaJabatan,
+    groupPendidikan: r.groupPendidikan,
+    pendidikanList,
+    lokasiFormasi: r.lokasiFormasi,
+    lokasiParts,
+    jumlah: r.jumlah,
+    penghasilanMin: r.penghasilanMin,
+    penghasilanMax: r.penghasilanMax,
+    usiaMin: r.usiaMin,
+    usiaMax: r.usiaMax,
+    isDisabilitas: r.isDisabilitas,
+    isButuhStr: r.isButuhStr,
+    jobdesc: r.jobdesc,
+    persyaratan,
+    recommendedSkbSlug: rec?.slug ?? null,
+    recommendedSkbLabel: rec?.label ?? null,
+  };
+}
+
+export interface CasnFormasiStats {
+  eventId: string;
+  namaEvent: string;
+  totalFormasi: number;
+  totalKebutuhan: number;
+  instansiCount: number;
+  avgSalaryMax: number | null;
+  highestSalaryMax: number | null;
+  topSalaryPositions: Array<{
+    id: string;
+    namaJabatan: string;
+    instansi: string;
+    jenisPengadaan: string;
+    jenisFormasi: string;
+    penghasilanMin: number | null;
+    penghasilanMax: number;
+    jumlah: number;
+  }>;
+  topInstansiByQuota: Array<{
+    name: string;
+    abbr: string;
+    formasiCount: number;
+    kebutuhan: number;
+    avgSalaryMax: number | null;
+  }>;
+  topPendidikan: Array<{
+    name: string;
+    formasiCount: number;
+    kebutuhan: number;
+  }>;
+  jenisFormasiDist: Array<{
+    name: string;
+    formasiCount: number;
+    kebutuhan: number;
+  }>;
+}
+
+export async function getCasnFormasiStats(
+  requestedEventId?: string | null
+): Promise<CasnFormasiStats> {
+  const dataset = await getEventDataset(requestedEventId);
+
+  let salarySum = 0;
+  let salaryCount = 0;
+  let highestSalaryMax: number | null = null;
+
+  // Deduplicate top salary rows by instansi + jabatan so diverse positions appear
+  const bestSalaryByKey = new Map<
+    string,
+    {
+      id: string;
+      namaJabatan: string;
+      instansi: string;
+      jenisPengadaan: string;
+      jenisFormasi: string;
+      penghasilanMin: number | null;
+      penghasilanMax: number;
+      jumlah: number;
+    }
+  >();
+
+  const instAgg = new Map<
+    string,
+    { formasiCount: number; kebutuhan: number; salSum: number; salCnt: number }
+  >();
+  const pendAgg = new Map<string, { formasiCount: number; kebutuhan: number }>();
+  const jfAgg = new Map<string, { formasiCount: number; kebutuhan: number }>();
+
+  for (let i = 0; i < dataset.rows.length; i++) {
+    const r = dataset.rows[i];
+    const salMax = r.penghasilanMax && r.penghasilanMax > 0 ? r.penghasilanMax : null;
+
+    if (salMax) {
+      salarySum += salMax;
+      salaryCount += 1;
+      if (highestSalaryMax === null || salMax > highestSalaryMax) {
+        highestSalaryMax = salMax;
+      }
+
+      const key = `${r.instansi}::${r.namaJabatan}`;
+      const existing = bestSalaryByKey.get(key);
+      if (!existing) {
+        bestSalaryByKey.set(key, {
+          id: r.id,
+          namaJabatan: r.namaJabatan,
+          instansi: r.instansi,
+          jenisPengadaan: r.jenisPengadaan,
+          jenisFormasi: r.jenisFormasi,
+          penghasilanMin: r.penghasilanMin,
+          penghasilanMax: salMax,
+          jumlah: r.jumlah,
+        });
+      } else {
+        existing.jumlah += r.jumlah;
+        if (salMax > existing.penghasilanMax) {
+          existing.penghasilanMax = salMax;
+          existing.penghasilanMin = r.penghasilanMin;
+        }
+      }
+    }
+
+    // Instansi stats
+    const ia = instAgg.get(r.instansi);
+    if (ia) {
+      ia.formasiCount += 1;
+      ia.kebutuhan += r.jumlah;
+      if (salMax) {
+        ia.salSum += salMax;
+        ia.salCnt += 1;
+      }
+    } else {
+      instAgg.set(r.instansi, {
+        formasiCount: 1,
+        kebutuhan: r.jumlah,
+        salSum: salMax ?? 0,
+        salCnt: salMax ? 1 : 0,
+      });
+    }
+
+    // Jenis formasi distribution
+    const jfa = jfAgg.get(r.jenisFormasi);
+    if (jfa) {
+      jfa.formasiCount += 1;
+      jfa.kebutuhan += r.jumlah;
+    } else {
+      jfAgg.set(r.jenisFormasi, { formasiCount: 1, kebutuhan: r.jumlah });
+    }
+
+    // Top pendidikan counts
+    if (r.namaPendidikan) {
+      const seenPend = new Set<string>();
+      for (const rawP of r.namaPendidikan.split("|")) {
+        const pt = rawP.trim();
+        if (!pt || seenPend.has(pt)) continue;
+        seenPend.add(pt);
+        const pa = pendAgg.get(pt);
+        if (pa) {
+          pa.formasiCount += 1;
+          pa.kebutuhan += r.jumlah;
+        } else {
+          pendAgg.set(pt, { formasiCount: 1, kebutuhan: r.jumlah });
+        }
+      }
+    }
+  }
+
+  const topSalaryPositions = Array.from(bestSalaryByKey.values())
+    .sort((a, b) => b.penghasilanMax - a.penghasilanMax || b.jumlah - a.jumlah)
+    .slice(0, 15);
+
+  const topInstansiByQuota = Array.from(instAgg.entries())
+    .map(([name, agg]) => ({
+      name,
+      abbr: makeInstansiAbbr(name),
+      formasiCount: agg.formasiCount,
+      kebutuhan: agg.kebutuhan,
+      avgSalaryMax: agg.salCnt > 0 ? Math.round(agg.salSum / agg.salCnt) : null,
+    }))
+    .sort((a, b) => b.kebutuhan - a.kebutuhan)
+    .slice(0, 12);
+
+  const topPendidikan = Array.from(pendAgg.entries())
+    .map(([name, agg]) => ({ name, ...agg }))
+    .sort((a, b) => b.formasiCount - a.formasiCount)
+    .slice(0, 15);
+
+  const jenisFormasiDist = Array.from(jfAgg.entries())
+    .map(([name, agg]) => ({ name, ...agg }))
+    .sort((a, b) => b.kebutuhan - a.kebutuhan);
+
+  return {
+    eventId: dataset.eventId,
+    namaEvent: dataset.rows[0]?.namaEvent || "Seleksi CASN 2026",
+    totalFormasi: dataset.facets.totalRows,
+    totalKebutuhan: dataset.facets.totalKebutuhan,
+    instansiCount: dataset.facets.instansi.length,
+    avgSalaryMax: salaryCount > 0 ? Math.round(salarySum / salaryCount) : null,
+    highestSalaryMax,
+    topSalaryPositions,
+    topInstansiByQuota,
+    topPendidikan,
+    jenisFormasiDist,
+  };
+}
+
+export interface CasnMajorOpportunity {
+  eventId: string;
+  namaEvent: string;
+  jurusan: string;
+  totalFormasi: number;
+  totalKebutuhan: number;
+  instansiCount: number;
+  highestSalaryMax: number | null;
+  avgSalaryMax: number | null;
+  highestSalarySample: {
+    id: string;
+    namaJabatan: string;
+    instansi: string;
+    lokasiFormasi: string;
+    penghasilanMin: number | null;
+    penghasilanMax: number | null;
+    jumlah: number;
+  } | null;
+  topInstansi: Array<{
+    name: string;
+    abbr: string;
+    formasiCount: number;
+    kebutuhan: number;
+  }>;
+  topFormasi: Array<{
+    id: string;
+    namaJabatan: string;
+    instansi: string;
+    lokasiFormasi: string;
+    jenisFormasi: string;
+    jumlah: number;
+    penghasilanMin: number | null;
+    penghasilanMax: number | null;
+  }>;
+}
+
+export async function getCasnMajorOpportunity(
+  jurusanRaw: string,
+  requestedEventId?: string | null
+): Promise<CasnMajorOpportunity> {
+  const dataset = await getEventDataset(requestedEventId);
+  const jurusan = jurusanRaw.trim();
+  const needle = jurusan.toLowerCase();
+
+  let totalFormasi = 0;
+  let totalKebutuhan = 0;
+  let highestSalaryMax: number | null = null;
+  let salarySum = 0;
+  let salaryCnt = 0;
+  let highestSalarySample: CasnMajorOpportunity["highestSalarySample"] = null;
+
+  const instAgg = new Map<string, { formasiCount: number; kebutuhan: number }>();
+  const matchedRows: CompactFormasiRow[] = [];
+
+  if (needle.length >= 2) {
+    for (const r of dataset.rows) {
+      if (!r._pendidikan.includes(needle)) continue;
+      totalFormasi += 1;
+      totalKebutuhan += r.jumlah;
+      matchedRows.push(r);
+
+      const salMax = r.penghasilanMax && r.penghasilanMax > 0 ? r.penghasilanMax : null;
+      if (salMax) {
+        salarySum += salMax;
+        salaryCnt += 1;
+        if (highestSalaryMax === null || salMax > highestSalaryMax) {
+          highestSalaryMax = salMax;
+          highestSalarySample = {
+            id: r.id,
+            namaJabatan: r.namaJabatan,
+            instansi: r.instansi,
+            lokasiFormasi: r.lokasiFormasi,
+            penghasilanMin: r.penghasilanMin,
+            penghasilanMax: r.penghasilanMax,
+            jumlah: r.jumlah,
+          };
+        }
+      }
+
+      const ia = instAgg.get(r.instansi);
+      if (ia) {
+        ia.formasiCount += 1;
+        ia.kebutuhan += r.jumlah;
+      } else {
+        instAgg.set(r.instansi, { formasiCount: 1, kebutuhan: r.jumlah });
+      }
+    }
+  }
+
+  const topInstansi = Array.from(instAgg.entries())
+    .map(([name, agg]) => ({
+      name,
+      abbr: makeInstansiAbbr(name),
+      ...agg,
+    }))
+    .sort((a, b) => b.kebutuhan - a.kebutuhan || b.formasiCount - a.formasiCount)
+    .slice(0, 6);
+
+  const topFormasi = matchedRows
+    .sort((a, b) => (b.penghasilanMax ?? 0) - (a.penghasilanMax ?? 0) || b.jumlah - a.jumlah)
+    .slice(0, 8)
+    .map((r) => ({
+      id: r.id,
+      namaJabatan: r.namaJabatan,
+      instansi: r.instansi,
+      lokasiFormasi: r.lokasiFormasi,
+      jenisFormasi: r.jenisFormasi,
+      jumlah: r.jumlah,
+      penghasilanMin: r.penghasilanMin,
+      penghasilanMax: r.penghasilanMax,
+    }));
+
+  return {
+    eventId: dataset.eventId,
+    namaEvent: dataset.rows[0]?.namaEvent || "Seleksi CASN 2026",
+    jurusan,
+    totalFormasi,
+    totalKebutuhan,
+    instansiCount: instAgg.size,
+    highestSalaryMax,
+    avgSalaryMax: salaryCnt > 0 ? Math.round(salarySum / salaryCnt) : null,
+    highestSalarySample,
+    topInstansi,
+    topFormasi,
+  };
+}

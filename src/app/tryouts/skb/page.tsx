@@ -1,0 +1,157 @@
+import React from "react";
+import Link from "next/link";
+import { prisma } from "@/lib/prisma";
+import { requireUser } from "@/lib/auth";
+import { AppShell } from "@/components/AppShell";
+import { StartExamButton } from "@/components/StartExamButton";
+import { SkbRequestBoard } from "@/components/SkbRequestBoard";
+import { SkbFormasiFilter } from "./SkbFormasiFilter";
+
+export const dynamic = "force-dynamic";
+
+export default async function TryoutsSkbPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ formasi?: string }>;
+}) {
+  const user = await requireUser();
+  const { formasi } = await searchParams;
+  const activeSlug = formasi || "all";
+
+  const [formasiList, packages, userAttempts] = await Promise.all([
+    prisma.formasi.findMany({
+      include: {
+        _count: {
+          select: {
+            packages: { where: { isPublished: true, type: "SKB" } },
+          },
+        },
+      },
+      orderBy: { name: "asc" },
+    }),
+    prisma.examPackage.findMany({
+      where: {
+        isPublished: true,
+        type: "SKB",
+        ...(activeSlug !== "all" ? { formasi: { slug: activeSlug } } : {}),
+      },
+      include: {
+        formasi: true,
+        _count: { select: { questions: true } },
+      },
+      orderBy: { createdAt: "asc" },
+    }),
+    prisma.examAttempt.findMany({
+      where: { userId: user.id },
+      orderBy: { startedAt: "desc" },
+    }),
+  ]);
+
+  const targetFormasi = user.targetFormasi
+    ? { slug: user.targetFormasi.slug, name: user.targetFormasi.name }
+    : null;
+
+  return (
+    <AppShell user={user} mode="member" title="Latihan SKB per Formasi">
+      <div className="space-y-6">
+        <div className="bg-white dark:bg-[#111827] border border-[#DCE4F0] dark:border-[#263348] rounded-2xl p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div className="space-y-0.5">
+            <div className="flex items-center gap-2">
+              <h2 className="text-lg font-extrabold">Latihan SKB per Formasi</h2>
+              <span className="px-2 py-0.5 rounded-full bg-[#E8F1FD] dark:bg-[#172554] text-[#174AC0] dark:text-[#60A5FA] text-xs font-bold tabular-nums">
+                {packages.length} Paket
+              </span>
+            </div>
+            <p className="text-sm text-[#475569] dark:text-[#94A3B8]">
+              Soal kompetensi teknis sesuai regulasi &amp; jabatan fungsional targetmu.
+            </p>
+          </div>
+
+          <SkbFormasiFilter
+            formasiList={formasiList.map((f) => ({
+              id: f.id,
+              name: f.name,
+              slug: f.slug,
+              packageCount: f._count.packages,
+            }))}
+            activeSlug={activeSlug}
+            targetFormasi={targetFormasi}
+          />
+        </div>
+
+        {packages.length === 0 ? (
+          <div className="bg-white dark:bg-[#111827] border border-[#DCE4F0] dark:border-[#263348] rounded-2xl p-8 text-center space-y-2">
+            <p className="font-bold">Belum ada paket SKB untuk formasi ini.</p>
+            <Link href="/tryouts/skb" className="text-sm font-semibold text-[#1D5CE5] dark:text-[#60A5FA] hover:underline">
+              Lihat semua formasi SKB
+            </Link>
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
+            {packages.map((pkg) => {
+              const pkgAttempts = userAttempts.filter((a) => a.packageId === pkg.id);
+              const best = pkgAttempts
+                .filter((a) => a.status === "SUBMITTED")
+                .sort((a, b) => b.totalScore - a.totalScore)[0];
+              const isTargetPkg = pkg.formasiId && pkg.formasiId === user.targetFormasiId;
+
+              return (
+                <article
+                  key={pkg.id}
+                  className={`bg-white dark:bg-[#111827] border rounded-2xl p-6 flex flex-col justify-between gap-5 ${
+                    isTargetPkg
+                      ? "border-[#1D5CE5] dark:border-[#60A5FA]"
+                      : "border-[#DCE4F0] dark:border-[#263348]"
+                  }`}
+                >
+                  <div className="space-y-3">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <span className="px-2.5 py-0.5 rounded-md bg-[#E8F1FD] dark:bg-[#172554] text-[#174AC0] dark:text-[#60A5FA] text-xs font-bold">
+                        {pkg.formasi?.name || "SKB Umum"}
+                      </span>
+                      {best ? (
+                        <span className="px-2.5 py-0.5 rounded-md bg-[#DCFCE7] dark:bg-green-950/50 text-[#15803D] dark:text-[#4ADE80] text-xs font-bold tabular-nums">
+                          Skor Terbaik: {best.totalScore}
+                        </span>
+                      ) : (
+                        <span className="px-2.5 py-0.5 rounded-md bg-[#DCFCE7] dark:bg-green-950/50 text-[#15803D] dark:text-[#4ADE80] text-xs font-bold">
+                          GRATIS
+                        </span>
+                      )}
+                    </div>
+                    <h3 className="text-lg font-extrabold">{pkg.title}</h3>
+                    <p className="text-sm text-[#475569] dark:text-[#94A3B8] leading-relaxed">
+                      {pkg.description}
+                    </p>
+                    <p className="text-xs font-medium text-[#475569] dark:text-[#94A3B8]">
+                      {pkg._count.questions} soal terverifikasi • Durasi {pkg.durationMinutes} menit
+                    </p>
+                  </div>
+
+                  <div className="pt-4 border-t border-[#DCE4F0] dark:border-[#263348] flex flex-wrap items-center justify-between gap-3">
+                    <StartExamButton
+                      packageId={pkg.id}
+                      label={best ? "Latihan Ulang SKB" : "Mulai Latihan SKB"}
+                      forceNew={Boolean(best)}
+                    />
+                    {best && (
+                      <Link
+                        href={`/history/${best.id}/review`}
+                        className="text-sm font-semibold text-[#1D5CE5] dark:text-[#60A5FA] hover:underline"
+                      >
+                        Pembahasan
+                      </Link>
+                    )}
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        )}
+
+        {/* Board Request & Upvote Soal SKB */}
+        <SkbRequestBoard />
+      </div>
+    </AppShell>
+  );
+}

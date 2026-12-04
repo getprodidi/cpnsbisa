@@ -1,0 +1,289 @@
+"use client";
+
+import React, { useState } from "react";
+
+export interface AdminVideoItem {
+  id: string;
+  title: string;
+  description: string;
+  category: string;
+  youtubeId: string;
+  duration: string;
+  isActive: boolean;
+}
+
+const CATEGORIES = [
+  { value: "PANDUAN", label: "Panduan Website" },
+  { value: "FORMASI", label: "Formasi 2026" },
+  { value: "TIU", label: "Trik TIU" },
+  { value: "TWK", label: "Bedah TWK" },
+  { value: "TKP", label: "Strategi TKP" },
+  { value: "SKB", label: "Pembahasan SKB" },
+];
+
+export function AdminVideosManager({ initialItems }: { initialItems: AdminVideoItem[] }) {
+  const [items, setItems] = useState<AdminVideoItem[]>(initialItems);
+  const [youtubeUrl, setYoutubeUrl] = useState("");
+  const [title, setTitle] = useState("");
+  const [category, setCategory] = useState("PANDUAN");
+  const [duration, setDuration] = useState("1 Menit");
+  const [description, setDescription] = useState("");
+  const [submitting, setSubmitting] = useState(false);
+  const [busyId, setBusyId] = useState<string | null>(null);
+  const [msg, setMsg] = useState<{ type: "ok" | "err"; text: string } | null>(null);
+
+  async function handleCreate(e: React.FormEvent) {
+    e.preventDefault();
+    setMsg(null);
+    setSubmitting(true);
+    try {
+      const res = await fetch("/api/admin/videos", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ youtubeUrl, title, category, duration, description }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        setMsg({ type: "err", text: data.error || "Gagal menyimpan video." });
+        return;
+      }
+      setItems((prev) => [...prev, data.video]);
+      setYoutubeUrl("");
+      setTitle("");
+      setDescription("");
+      setMsg({ type: "ok", text: "Video panduan berhasil ditambahkan dan langsung tampil di website!" });
+    } catch {
+      setMsg({ type: "err", text: "Terjadi kesalahan jaringan." });
+    } finally {
+      setSubmitting(false);
+    }
+  }
+
+  async function toggleActive(item: AdminVideoItem) {
+    setBusyId(item.id);
+    setMsg(null);
+    try {
+      const res = await fetch("/api/admin/videos", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ id: item.id, isActive: !item.isActive }),
+      });
+      if (!res.ok) {
+        const data = await res.json().catch(() => ({}));
+        setMsg({ type: "err", text: data.error || "Gagal mengubah status video." });
+        return;
+      }
+      setItems((prev) =>
+        prev.map((x) => (x.id === item.id ? { ...x, isActive: !x.isActive } : x))
+      );
+    } catch {
+      setMsg({ type: "err", text: "Koneksi bermasalah saat mengubah status video." });
+    } finally {
+      setBusyId(null);
+    }
+  }
+
+  async function removeVideo(id: string) {
+    setBusyId(id);
+    setMsg(null);
+    try {
+      const res = await fetch("/api/admin/videos", {
+        method: "DELETE",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ id }),
+      });
+      if (!res.ok) {
+        const data = await res.json().catch(() => ({}));
+        setMsg({ type: "err", text: data.error || "Gagal menghapus video." });
+        return;
+      }
+      setItems((prev) => prev.filter((x) => x.id !== id));
+    } catch {
+      setMsg({ type: "err", text: "Koneksi bermasalah saat menghapus video." });
+    } finally {
+      setBusyId(null);
+    }
+  }
+
+  return (
+    <section className="bg-white dark:bg-[#111827] border border-[#DCE4F0] dark:border-[#263348] rounded-2xl p-5 space-y-5">
+      <div>
+        <h3 className="font-bold text-base">Video Panduan &amp; Tutorial YouTube ({items.length})</h3>
+        <p className="text-xs text-[#475569] dark:text-[#94A3B8]">
+          Tempel link YouTube (normal, youtu.be, atau Shorts) agar langsung tampil sebagai pemutar ringan (Lite Embed) di landing page tanpa membebani disk VPS.
+        </p>
+      </div>
+
+      <form onSubmit={handleCreate} className="grid grid-cols-1 md:grid-cols-2 gap-3 p-4 rounded-xl bg-[#F8FAFC] dark:bg-[#0F172A] border border-[#DCE4F0] dark:border-[#263348]">
+        <div>
+          <label htmlFor="video-youtube-url" className="block text-xs font-bold mb-1">
+            Link atau ID YouTube *
+          </label>
+          <input
+            id="video-youtube-url"
+            type="text"
+            required
+            value={youtubeUrl}
+            onChange={(e) => setYoutubeUrl(e.target.value)}
+            placeholder="https://youtu.be/... atau https://youtube.com/watch?v=..."
+            className="w-full min-h-[44px] px-3 rounded-lg border border-[#DCE4F0] dark:border-[#334155] bg-white dark:bg-[#111827] text-xs"
+          />
+        </div>
+        <div>
+          <label htmlFor="video-title" className="block text-xs font-bold mb-1">
+            Judul Video *
+          </label>
+          <input
+            id="video-title"
+            type="text"
+            required
+            value={title}
+            onChange={(e) => setTitle(e.target.value)}
+            placeholder="Contoh: Panduan Pakai CPNSbisa! dalam 1 Menit"
+            className="w-full min-h-[44px] px-3 rounded-lg border border-[#DCE4F0] dark:border-[#334155] bg-white dark:bg-[#111827] text-xs"
+          />
+        </div>
+        <div className="grid grid-cols-2 gap-2.5">
+          <div>
+            <label htmlFor="video-category" className="block text-xs font-bold mb-1">
+              Kategori
+            </label>
+            <select
+              id="video-category"
+              value={category}
+              onChange={(e) => setCategory(e.target.value)}
+              className="w-full min-h-[44px] px-3 rounded-lg border border-[#DCE4F0] dark:border-[#334155] bg-white dark:bg-[#111827] text-xs font-semibold"
+            >
+              {CATEGORIES.map((c) => (
+                <option key={c.value} value={c.value}>
+                  {c.label}
+                </option>
+              ))}
+            </select>
+          </div>
+          <div>
+            <label htmlFor="video-duration" className="block text-xs font-bold mb-1">
+              Durasi
+            </label>
+            <input
+              id="video-duration"
+              type="text"
+              value={duration}
+              onChange={(e) => setDuration(e.target.value)}
+              placeholder="1 Menit"
+              className="w-full min-h-[44px] px-3 rounded-lg border border-[#DCE4F0] dark:border-[#334155] bg-white dark:bg-[#111827] text-xs"
+            />
+          </div>
+        </div>
+        <div>
+          <label htmlFor="video-description" className="block text-xs font-bold mb-1">
+            Deskripsi Singkat
+          </label>
+          <input
+            id="video-description"
+            type="text"
+            value={description}
+            onChange={(e) => setDescription(e.target.value)}
+            placeholder="Cara cek formasi 2026, checklist berkas, dan mulai Tryout CAT gratis."
+            className="w-full min-h-[44px] px-3 rounded-lg border border-[#DCE4F0] dark:border-[#334155] bg-white dark:bg-[#111827] text-xs"
+          />
+        </div>
+
+        <div className="md:col-span-2 flex flex-wrap items-center justify-between gap-3 pt-1">
+          {msg ? (
+            <p
+              role={msg.type === "err" ? "alert" : "status"}
+              className={`text-xs font-semibold ${
+                msg.type === "ok"
+                  ? "text-[#15803D] dark:text-[#4ADE80]"
+                  : "text-[#B91C1C] dark:text-[#F87171]"
+              }`}
+            >
+              {msg.text}
+            </p>
+          ) : (
+            <span className="text-[11px] text-[#475569] dark:text-[#94A3B8]">
+              Upload video MP4 ke YouTube (Public/Unlisted), lalu tempel linknya di sini.
+            </span>
+          )}
+          <button
+            type="submit"
+            disabled={submitting}
+            className="min-h-[44px] px-4 rounded-lg bg-[#1D5CE5] hover:bg-[#174BBF] disabled:opacity-60 text-white text-xs font-bold transition-colors"
+          >
+            {submitting ? "Menyimpan..." : "+ Tambah Video Panduan"}
+          </button>
+        </div>
+      </form>
+
+      {items.length === 0 ? (
+        <p className="text-xs text-[#475569] dark:text-[#94A3B8]">
+          Belum ada link YouTube disimpan. Landing page otomatis menampilkan panduan 4 langkah interaktif sampai video pertama ditambahkan.
+        </p>
+      ) : (
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+          {items.map((v) => (
+            <div
+              key={v.id}
+              className="flex gap-3 p-3 rounded-xl border border-[#DCE4F0] dark:border-[#263348] bg-[#F8FAFC] dark:bg-[#0F172A]"
+            >
+              <img
+                src={`https://i.ytimg.com/vi/${v.youtubeId}/hqdefault.jpg`}
+                alt={v.title}
+                width={224}
+                height={160}
+                loading="lazy"
+                className="w-28 h-20 object-cover rounded-lg shrink-0 bg-slate-900"
+              />
+              <div className="min-w-0 flex-1 flex flex-col justify-between gap-1.5">
+                <div>
+                  <div className="flex items-center gap-1.5 flex-wrap">
+                    <span className="px-2 py-0.5 rounded bg-blue-100 dark:bg-blue-950 text-[#174AC0] dark:text-blue-300 text-[10px] font-bold">
+                      {v.category}
+                    </span>
+                    <span className="text-[10px] text-[#475569] dark:text-[#94A3B8] font-semibold">
+                      {v.duration}
+                    </span>
+                    <span
+                      className={`text-[10px] font-extrabold ${
+                        v.isActive
+                          ? "text-[#15803D] dark:text-[#4ADE80]"
+                          : "text-[#475569] dark:text-[#94A3B8]"
+                      }`}
+                    >
+                      • {v.isActive ? "Aktif" : "Nonaktif"}
+                    </span>
+                  </div>
+                  <p className="text-xs font-bold text-[#111318] dark:text-white line-clamp-1 mt-1">
+                    {v.title}
+                  </p>
+                  <p className="text-[11px] font-mono text-[#475569] dark:text-[#94A3B8] truncate">
+                    youtu.be/{v.youtubeId}
+                  </p>
+                </div>
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    disabled={busyId === v.id}
+                    onClick={() => toggleActive(v)}
+                    className="min-h-[44px] px-3 rounded-lg border border-[#DCE4F0] dark:border-[#334155] bg-white dark:bg-[#1E293B] hover:border-[#1D5CE5] text-xs font-bold disabled:opacity-50"
+                  >
+                    {v.isActive ? "Sembunyikan" : "Tampilkan"}
+                  </button>
+                  <button
+                    type="button"
+                    disabled={busyId === v.id}
+                    onClick={() => removeVideo(v.id)}
+                    className="min-h-[44px] px-3 rounded-lg border border-red-200 dark:border-red-900 text-[#B91C1C] dark:text-[#F87171] hover:bg-red-50 dark:hover:bg-red-950/40 text-xs font-bold disabled:opacity-50"
+                  >
+                    Hapus
+                  </button>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
+    </section>
+  );
+}

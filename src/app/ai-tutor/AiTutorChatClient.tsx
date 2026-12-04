@@ -1,0 +1,284 @@
+"use client";
+
+import React, { useEffect, useRef, useState } from "react";
+import Link from "next/link";
+import { AiFormattedText } from "@/components/AiFormattedText";
+
+interface Message {
+  role: "user" | "model";
+  text: string;
+}
+
+const STARTER_PROMPTS = [
+  {
+    tag: "TIU NUMERIK",
+    text: "Ajari trik cepat ngerjain soal deret angka & perbandingan senilai/berbalik nilai di bawah 54 detik.",
+  },
+  {
+    tag: "TIU SILOGISME",
+    text: "Bagaimana cara cepat menentukan kesimpulan silogisme 'Semua A adalah B, sebagian B adalah C' tanpa salah?",
+  },
+  {
+    tag: "TWK PILAR NEGARA",
+    text: "Ringkaskan perbedaan peran MPR, DPR, DPD, dan MK sesuai UUD 1945 yang sering keluar di TWK CPNS.",
+  },
+  {
+    tag: "TKP POIN 5",
+    text: "Apa kata kunci untuk selalu memilih opsi poin 5 di subtes TKP (Pelayanan Publik, Jejaring Kerja, Anti Radikalisme)?",
+  },
+  {
+    tag: "STRATEGI CAT",
+    text: "Buatkan strategi pembagian waktu 100 menit untuk 110 soal SKD (TWK, TIU, TKP) agar tidak kehabisan waktu.",
+  },
+  {
+    tag: "BERKAS SSCASN",
+    text: "Kesalahan berkas apa saja yang paling sering bikin pelamar kena TMS di seleksi administrasi CPNS?",
+  },
+];
+
+export function AiTutorChatClient({
+  initialConfigured,
+  initialUsedToday,
+  initialDailyLimit,
+  targetInstansi,
+}: {
+  initialConfigured: boolean;
+  initialUsedToday: number;
+  initialDailyLimit: number;
+  targetInstansi?: string | null;
+}) {
+  const [messages, setMessages] = useState<Message[]>([]);
+  const [input, setInput] = useState("");
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
+  const [usedToday, setUsedToday] = useState(initialUsedToday);
+  const [dailyLimit, setDailyLimit] = useState(initialDailyLimit);
+  const endRef = useRef<HTMLDivElement>(null);
+
+  const remaining = Math.max(0, dailyLimit - usedToday);
+
+  useEffect(() => {
+    endRef.current?.scrollIntoView({ behavior: "smooth" });
+  }, [messages, loading]);
+
+  async function sendMessage(textToSend: string) {
+    const clean = textToSend.trim();
+    if (!clean || loading) return;
+
+    setLoading(true);
+    setError("");
+    const history = messages.slice(-6);
+    setMessages((prev) => [...prev, { role: "user", text: clean }]);
+    setInput("");
+
+    try {
+      const res = await fetch("/api/ai/tutor", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          mode: "chat",
+          prompt: clean,
+          history,
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        setError(data.error || "Gagal mendapatkan jawaban dari AI Tutor.");
+        // Rollback optimistic user message if request failed before consuming quota
+        setMessages((prev) => prev.slice(0, -1));
+        setInput(clean);
+        if (typeof data.usedToday === "number") setUsedToday(data.usedToday);
+        if (typeof data.dailyLimit === "number") setDailyLimit(data.dailyLimit);
+        return;
+      }
+
+      setMessages((prev) => [...prev, { role: "model", text: data.reply }]);
+      if (typeof data.usedToday === "number") setUsedToday(data.usedToday);
+      if (typeof data.dailyLimit === "number") setDailyLimit(data.dailyLimit);
+    } catch {
+      setError("Koneksi terganggu saat menghubungi AI Tutor. Silakan coba lagi.");
+      setMessages((prev) => prev.slice(0, -1));
+      setInput(clean);
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  function handleSubmit(e: React.FormEvent) {
+    e.preventDefault();
+    sendMessage(input);
+  }
+
+  return (
+    <div className="max-w-4xl space-y-5">
+      {/* Header Banner */}
+      <section className="rounded-2xl bg-[#121728] text-white p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="space-y-1.5">
+          <span className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-[#D9FA4D] text-[#111318] text-xs font-extrabold">
+            <span>✦</span>
+            <span>MIMIN AI TUTOR • KHUSUS MEMBER</span>
+          </span>
+          <h2 className="text-xl sm:text-2xl font-extrabold">
+            Tanya Konsep, Rumus Cepat &amp; Strategi CPNS 2026
+          </h2>
+          <p className="text-xs sm:text-sm text-slate-300">
+            Kesusahan saat belajar TWK, TIU, TKP, atau SKB? Tanya Mimin AI kapan saja. Untuk bantuan
+            langsung pada soal tertentu, kamu juga bisa pakai tombol <strong>Hint AI</strong> di{" "}
+            <Link href="/drill/custom" className="underline text-[#D9FA4D] font-semibold">
+              Latihan Custom
+            </Link>{" "}
+            atau <strong>Tanya AI</strong> di halaman pembahasan.
+          </p>
+          {targetInstansi && (
+            <p className="text-xs text-[#93C5FD] font-semibold">
+              Target instansi aktifmu: {targetInstansi}
+            </p>
+          )}
+        </div>
+
+        <div className="rounded-2xl bg-white/10 border border-white/10 px-4 py-3 text-center shrink-0 min-w-[165px]">
+          <p className="text-[11px] font-semibold text-slate-300">Kuota AI Hari Ini</p>
+          <p className="text-2xl font-extrabold text-[#D9FA4D] tabular-nums mt-0.5">
+            {remaining} / {dailyLimit}
+          </p>
+          <p className="text-[11px] text-slate-300 mt-0.5">Reset 00.00 WIB</p>
+        </div>
+      </section>
+
+      {!initialConfigured && (
+        <div
+          role="alert"
+          className="p-4 rounded-2xl bg-[#FEF3C7] dark:bg-amber-950/50 border border-amber-300 dark:border-amber-800 text-xs sm:text-sm font-semibold text-[#92400E] dark:text-[#FDE68A]"
+        >
+          AI Tutor sedang menunggu aktivasi <code>GEMINI_API_KEY</code> oleh Admin di server. Begitu
+          aktif, kamu bisa langsung chat di sini.
+        </div>
+      )}
+
+      {/* Main Chat Container */}
+      <section className="bg-white dark:bg-[#111827] border border-[#DCE4F0] dark:border-[#263348] rounded-2xl overflow-hidden flex flex-col">
+        {/* Top utility bar */}
+        <div className="px-5 py-3 border-b border-[#DCE4F0] dark:border-[#263348] flex items-center justify-between gap-2 bg-[#F8FAFC] dark:bg-[#0F172A]">
+          <p className="text-xs font-bold text-[#475569] dark:text-[#94A3B8]">
+            Fokus materi: TWK • TIU • TKP • SKB • Strategi CAT &amp; SSCASN
+          </p>
+          {messages.length > 0 && (
+            <button
+              type="button"
+              onClick={() => {
+                setMessages([]);
+                setError("");
+              }}
+              className="text-xs font-bold text-[#1D5CE5] dark:text-[#60A5FA] hover:underline"
+            >
+              Mulai Chat Baru
+            </button>
+          )}
+        </div>
+
+        {/* Messages / Empty Starter Grid */}
+        <div className="p-5 space-y-4 min-h-[380px] max-h-[540px] overflow-y-auto">
+          {messages.length === 0 ? (
+            <div className="space-y-4">
+              <div className="text-center space-y-1 py-2">
+                <p className="text-sm font-extrabold text-[#0F172A] dark:text-white">
+                  Mau mulai belajar atau bahas materi apa hari ini?
+                </p>
+                <p className="text-xs text-[#475569] dark:text-[#94A3B8]">
+                  Pilih salah satu pertanyaan cepat di bawah atau ketik pertanyaanmu sendiri.
+                </p>
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                {STARTER_PROMPTS.map((item) => (
+                  <button
+                    key={item.tag}
+                    type="button"
+                    disabled={loading || remaining <= 0}
+                    onClick={() => sendMessage(item.text)}
+                    className="text-left p-4 rounded-xl border border-[#DCE4F0] dark:border-[#263348] bg-[#F8FAFC] dark:bg-[#0B1120] hover:border-[#1D5CE5] transition-colors space-y-1.5 disabled:opacity-50"
+                  >
+                    <span className="inline-block px-2 py-0.5 rounded bg-[#E8F1FD] dark:bg-[#172554] text-[#174AC0] dark:text-[#60A5FA] text-[10px] font-extrabold">
+                      {item.tag}
+                    </span>
+                    <p className="text-xs sm:text-sm font-semibold text-[#1E293B] dark:text-slate-200 leading-snug">
+                      {item.text}
+                    </p>
+                  </button>
+                ))}
+              </div>
+            </div>
+          ) : (
+            <div className="space-y-3.5">
+              {messages.map((msg, idx) => (
+                <div
+                  key={idx}
+                  className={
+                    msg.role === "user"
+                      ? "ml-auto max-w-[85%] rounded-2xl rounded-br-sm bg-[#1D5CE5] text-white px-4 py-3 text-xs sm:text-sm font-medium leading-relaxed"
+                      : "mr-auto max-w-[92%] rounded-2xl rounded-bl-sm bg-[#F4F7FB] dark:bg-[#0B1120] border border-[#DCE4F0] dark:border-[#263348] p-4 space-y-1.5"
+                  }
+                >
+                  {msg.role === "model" && (
+                    <p className="text-[11px] font-extrabold text-[#174AC0] dark:text-[#D9FA4D]">
+                      ✦ Mimin AI Tutor
+                    </p>
+                  )}
+                  {msg.role === "user" ? (
+                    <p className="whitespace-pre-line">{msg.text}</p>
+                  ) : (
+                    <AiFormattedText text={msg.text} />
+                  )}
+                </div>
+              ))}
+
+              {loading && (
+                <div className="mr-auto max-w-[70%] rounded-2xl bg-[#F4F7FB] dark:bg-[#0B1120] border border-[#DCE4F0] dark:border-[#263348] px-4 py-3 text-xs font-semibold text-[#1D5CE5] dark:text-[#60A5FA] animate-pulse">
+                  ✦ Mimin AI sedang mengetik jawaban...
+                </div>
+              )}
+              <div ref={endRef} />
+            </div>
+          )}
+        </div>
+
+        {error && (
+          <div className="px-5 pb-3">
+            <p
+              role="alert"
+              className="text-xs font-semibold text-[#B91C1C] dark:text-[#F87171] bg-[#FEE2E2] dark:bg-red-950/50 border border-red-200 dark:border-red-900 rounded-xl px-3.5 py-2.5"
+            >
+              {error}
+            </p>
+          </div>
+        )}
+
+        {/* Composer */}
+        <form
+          onSubmit={handleSubmit}
+          className="p-4 border-t border-[#DCE4F0] dark:border-[#263348] bg-[#F8FAFC] dark:bg-[#0F172A] flex gap-2.5"
+        >
+          <input
+            type="text"
+            value={input}
+            onChange={(e) => setInput(e.target.value)}
+            maxLength={500}
+            disabled={loading || remaining <= 0}
+            placeholder={
+              remaining <= 0
+                ? "Kuota harian habis (reset pukul 00.00 WIB)"
+                : "Tanya rumus TIU, materi TWK, tips TKP, atau tempel soal yang bikin bingung..."
+            }
+            className="flex-1 min-h-[46px] px-4 rounded-xl border border-[#CBD5E1] dark:border-[#334155] bg-white dark:bg-[#111827] text-sm focus:outline-none focus:border-[#1D5CE5] disabled:opacity-60"
+          />
+          <button
+            type="submit"
+            disabled={loading || !input.trim() || remaining <= 0}
+            className="min-h-[46px] px-6 rounded-xl bg-[#1D5CE5] hover:bg-[#174AC0] disabled:opacity-50 text-white text-sm font-extrabold shrink-0 transition-colors"
+          >
+            {loading ? "..." : "Tanya AI"}
+          </button>
+        </form>
+      </section>
+    </div>
+  );
+}

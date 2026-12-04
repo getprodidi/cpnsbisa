@@ -1,0 +1,302 @@
+export interface ReleaseItem {
+  version: string;
+  date: string;
+  title: string;
+  shortTitle: string;
+  badge: "Fitur Baru" | "Peningkatan" | "Keamanan";
+  summary: string;
+  highlights: string[];
+  links?: Array<{ label: string; href: string }>;
+}
+
+export const CHANGELOG_RELEASES: ReleaseItem[] = [
+  {
+    version: "v2.4",
+    date: "Pembaruan Terbaru",
+    title: "Sertifikat Kelulusan PDF A4 + QR Verifikasi, Export PDF Pembahasan, Undo & Review CAT, Rekomendasi Modul, serta Audit Keamanan v8",
+    shortTitle: "Sertifikat Kelulusan PDF + QR, Export Pembahasan PDF & Undo CAT",
+    badge: "Fitur Baru",
+    summary:
+      "Rilis besar v2.4 menghadirkan Sertifikat Kelulusan Tryout PDF A4 resmi dengan QR verifikasi publik bagi peserta yang lulus Passing Grade, fitur Export PDF Hasil & Buku Pembahasan lengkap, sistem Undo/Kosongkan dan Review Jawaban sebelum kumpulkan di ruang ujian CAT, Rekomendasi Modul Bacaan otomatis berdasarkan topik terlemah, pencarian & filter lengkap di Pembahasan serta Materi, FAQ di Landing Page, dan perapihan UI Result, Tryout Akbar, serta header CAT mobile.",
+    highlights: [
+      "Sertifikat Kelulusan Digital PDF A4 Landscape + QR Verifikasi Publik (/sertifikat/[attemptId] & /sertifikat/verifikasi/[attemptId]): otomatis terbit bagi peserta yang lulus seluruh Nilai Ambang Batas (Passing Grade), siap cetak dengan bingkai formal, skor per subtes, stempel digital, QR verifikasi keaslian dari server, plus daftar Sertifikat Kelulusan Saya di /progress dan panel Sertifikat Terbit di /admin.",
+      "Export PDF Hasil Ujian & Buku Pembahasan (/api/history/[attemptId]/review-pdf): unduh catatan belajar A4 Portrait multi-halaman berisi ringkasan skor, tabel subtes, seluruh soal, penanda kunci & jawaban kamu, serta pembahasan lengkap. Tersedia pilihan PDF Lengkap maupun khusus PDF Soal Salah.",
+      "Sistem Undo / Kosongkan Pilihan & Review Jawaban Sebelum Submit di ruang ujian CAT (/exam/[attemptId]): kembalikan perubahan jawaban terakhir hingga 30 langkah (tombol Undo / Ctrl+Z / U), kosongkan pilihan (Backspace), dan periksa daftar soal Kosong/Ragu/Terjawab lewat modal Review interaktif yang bisa langsung diklik loncat sebelum mengumpulkan.",
+      "Rekomendasi Modul Bacaan Prioritas di /progress: memperluas TopicRadarChart dengan 4 rekomendasi modul materi yang perlu dibaca duluan berdasarkan skor topik terendah, lengkap dengan estimasi waktu baca dan tombol 1-klik Baca Modul & Latih 10 Soal.",
+      "Filter & Pencarian Lengkap di Pembahasan Soal (/history/[attemptId]/review) dan Materi (/materials): cari soal berdasarkan kata kunci teks/pembahasan, filter Subtes, Topik, Status (Salah/Belum Maksimal, Benar, Kosong, Bookmark), serta filter Topik, Status Baca, dan Urutkan di daftar Materi.",
+      "Perapihan UI & Keamanan: header CAT mobile 390px bebas tabrakan, tata letak baru halaman Result & Tryout Akbar, bagian FAQ + tautan header di Landing Page, Chat Komunitas khusus member login, hardening API rate-limit & fetch jadwal BKN, serta perbaikan Audit Keamanan v8.",
+    ],
+    links: [
+      { label: "Lihat Sertifikat & Progres Saya", href: "/progress#sertifikat" },
+      { label: "Ikut Tryout Akbar Mingguan", href: "/tryout-akbar" },
+      { label: "Buka Materi & Filter Kisi-kisi", href: "/materials" },
+      { label: "Gabung Discord Komunitas", href: "https://discord.gg/eQbHjGKwhn" },
+    ],
+  },
+  {
+    version: "v2.3",
+    date: "Rilis Sebelumnya",
+    title: "Ekspansi Bank Soal 2.320+ Soal (+5 Tryout Full SKD & 30 Figural Visual Asli), Drop Harian +100 Soal/Hari & Audit v5",
+    shortTitle: "Bank Soal 2.320+ Soal, 30 Figural Visual & Drop Harian 07.00 WIB",
+    badge: "Fitur Baru",
+    summary:
+      "Bank soal CPNSbisa! melonjak lebih dari 2x lipat menjadi 2.320 soal (40 paket) dengan tambahan 5 Tryout SKD Full 110 Soal, 30 soal TIU Figural & Spasial bergambar asli WebP, 6 Bank Latihan Arsip 2026, program rilis otomatis +100 soal baru tiap 07.00 WIB, tab filter subtes di /tryouts/skd, serta penguatan integritas & kecepatan Audit v5.",
+    highlights: [
+      "Ekspansi besar +1.180 soal baru terverifikasi & terklasifikasi ke 17 topik resmi SKD (total sekarang 2.320 soal dalam 40 paket): 5 paket Tryout Akbar SKD Full 110 Soal baru (Paket 4 s.d. Paket 8, komposisi 30 TWK + 35 TIU + 45 TKP bobot asli 5-4-3-2-1) serta 6 paket Bank Latihan Arsip 2026 (TWK, TIU, TKP Set A & B).",
+      "Paket baru Bank Soal TIU Figural & Spasial Visual Asli (30 soal): diagram jaring-jaring kubus 3D, seri pola vektor, ketidaksamaan, dan persamaan gambar beresolusi tinggi tanpa watermark, ditambah auto-visualisasi tabel perbandingan kuantitatif (X/Y, P/Q) dan deret angka/huruf.",
+      "Program Drop Bank Soal Harian Otomatis tiap 07.00 WIB: +100 soal baru dirilis bertahap setiap pagi (Senin sampai Sabtu rotasi TWK, TIU, TKP; khusus Minggu rilis paket Tryout Akbar SKD Full 110 Soal) langsung dengan pengumuman otomatis di Discord #pengumuman-cpnsbisa.",
+      "Tab Filter Subtes baru di /tryouts/skd (Semua, Tryout Full SKD, TWK, TIU, TKP, Figural Visual) dengan urutan paket terbaru di paling atas agar navigasi puluhan paket tetap rapi.",
+      "Audit Keamanan & Performa v5: proteksi soal Mode Ketat BKN agar soal baru dimuat setelah verifikasi kamera & fullscreen selesai, auto-cancel sesi persiapan saat klik Kembali tanpa memotong kuota 3x/minggu, rate-limit submit/cancel, percepatan halaman /formasi hampir 3x lebih cepat (Stale-While-Revalidate), serta pembaruan sitemap & robots SEO.",
+    ],
+    links: [
+      { label: "Buka Tryout & Bank Soal SKD", href: "/tryouts/skd" },
+      { label: "Coba 30 Soal Figural Visual", href: "/tryouts/skd?tab=figural" },
+      { label: "Ikut Tryout Akbar Mingguan", href: "/tryout-akbar" },
+      { label: "Gabung Discord Update 07.00 WIB", href: "https://discord.gg/eQbHjGKwhn" },
+    ],
+  },
+  {
+    version: "v2.2",
+    date: "Rilis Sebelumnya",
+    title: "Mode Ujian Ketat BKN (On-Cam Lokal, Anti Pindah Tab 3x, Kertas Buram Digital) & Klasemen Terverifikasi",
+    shortTitle: "Mode Ujian Ketat BKN (On-Cam Lokal) & Kertas Buram",
+    badge: "Fitur Baru",
+    summary:
+      "Hadirkan sensasi ruang ujian CAT BKN sesungguhnya lewat Mode Ujian Ketat BKN (opsional, maks 3x/minggu): ruang persiapan 3 langkah, kamera pengawas 100% lokal di browser, deteksi pindah tab/fullscreen/kamera tertutup (3 pelanggaran auto-submit), Kertas Buram Digital TIU, Laporan Integritas, stempel Terverifikasi di Kartu Skor 9:16, serta 2 Tab Leaderboard.",
+    highlights: [
+      "Mode Ujian Ketat BKN (maks 3 percobaan/minggu untuk masing-masing paket SKD, reset Senin 00.00 WIB) tersedia di seluruh Tryout SKD Terpadu & Tryout Akbar Nasional, berdampingan dengan Mode Standar tanpa batas.",
+      "Ruang Persiapan 3 Langkah sebelum mulai: cek kamera aktif (100% lokal di browser, tidak direkam/dikirim ke server), aktivasi layar penuh (Fullscreen), dan Pakta Integritas Digital.",
+      "Pengawasan otomatis selama sesi (sistem 3 nyawa): deteksi pindah tab browser, keluar Fullscreen, kamera mati atau gelap/blank/warna polos selama lebih dari 1 menit, blokir copy-paste/klik kanan/DevTools, serta peringatan timer merah 10 menit terakhir.",
+      "Kertas Buram Digital (tombol 📝 Kertas Buram) di ruang ujian CAT untuk corat-coret hitungan TIU/Silogisme tanpa harus keluar layar.",
+      "Laporan Integritas Ujian + Stempel 🛡️ TERVERIFIKASI MODE KETAT pada Kartu Skor 9:16 (IG Story / TikTok) dan 2 Tab Filter di Leaderboard (/leaderboard & /tryout-akbar): Semua Peserta vs Khusus Mode Ketat.",
+      "Perapihan UX Sidebar Member (4 grup menu terstruktur), Dashboard Member (urutan salam & Akses Cepat 2026), dan Quick-Jump Bar di Dashboard Admin.",
+    ],
+    links: [
+      { label: "Coba Mode Ketat di Tryout Akbar", href: "/tryout-akbar" },
+      { label: "Buka Tryout SKD", href: "/tryouts/skd" },
+      { label: "Lihat Leaderboard Mode Ketat", href: "/leaderboard?mode=strict" },
+    ],
+  },
+  {
+    version: "v2.1",
+    date: "Rilis Sebelumnya",
+    title: "Server Discord Resmi CPNSbisa! Community 2026 & CPNSBisaBOT 24/7 + Audit Keamanan v4",
+    shortTitle: "Discord Resmi CPNSbisa! & Bot Soal Interaktif 24/7",
+    badge: "Fitur Baru",
+    summary:
+      "Resmi meluncurkan Server Discord Komunitas Pejuang CPNSbisa! 2026 lengkap dengan CPNSBisaBOT aktif 24/7 (5 Slash Command interaktif, soal pemanasan otomatis tiap 07.00 WIB, auto-role, dan auto-mod anti-joki/spam), tombol akses Discord di seluruh website, serta penguatan keamanan Audit v4.",
+    highlights: [
+      "Server Discord Resmi CPNSbisa! Community 2026 (discord.gg/eQbHjGKwhn): 6 kategori & 18 channel terstruktur (Info & Pengumuman, Lounge Pejuang, Bahas Soal TWK/TIU Figural/TKP/SKB, Berkas Anti-TMS, Request Fitur, dan 3 Voice Room Belajar Bareng).",
+      "CPNSBisaBOT aktif 24/7 dengan 5 Slash Commands langsung di Discord: /soal (soal CAT interaktif dengan tombol A-E & pembahasan privat), /cari-formasi (cari 21.429 formasi + gaji), /pg (Passing Grade BKN), /jadwal (tahapan 2026), dan /tools.",
+      "Jadwal otomatis komunitas: Soal Pemanasan CAT interaktif dikirim otomatis tiap pagi pukul 07.00 WIB dan reminder Tryout Akbar Nasional tiap Senin & Sabtu, plus sinkronisasi otomatis pengumuman Admin web ke Discord.",
+      "Keamanan komunitas berlapis: Auto-Role Peserta CPNS 2026 otomatis untuk member baru, Auto-Mod ganda anti-joki/judol/link phishing, serta tombol Gabung Discord di Landing Page, Footer, Sidebar Member, dan Widget Chat.",
+      "Audit Keamanan & SEO v4: hardening anti-spam & rate-limit di Board Request SKB, penghapusan eksposur ID user di summary chat, pemblokiran bot scanner Next-Action, penambahan /alat-berkas & /tryout-akbar ke Sitemap SEO, dan guard memori 20 MB di Alat Berkas.",
+    ],
+    links: [
+      { label: "Gabung Discord Gratis", href: "https://discord.gg/eQbHjGKwhn" },
+      { label: "Buka Alat Berkas SSCASN", href: "/alat-berkas" },
+      { label: "Ikut Tryout Akbar", href: "/tryout-akbar" },
+    ],
+  },
+  {
+    version: "v2.0",
+    date: "Rilis Sebelumnya",
+    title: "Alat Kompres Berkas SSCASN, Tryout Akbar Mingguan, Radar Kelemahan, Request SKB & Simulasi 3× Formasi",
+    shortTitle: "Alat Berkas SSCASN, Tryout Akbar, Radar Topik & AI 50/Hari",
+    badge: "Fitur Baru",
+    summary:
+      "Rilis besar v2.0 menghadirkan 5 fitur baru paling dibutuhkan pejuang CPNS 2026: kompres pasfoto & cek PDF SSCASN lokal di browser, Tryout Akbar Nasional Mingguan + Kartu Skor 9:16 untuk Story/TikTok, Radar Kelemahan Topik + Streak Harian, Board Request & Upvote Soal SKB, Simulasi Peluang Lolos SKD ke SKB (aturan 3x formasi), notifikasi Chat Komunitas ON/OFF, serta kuota AI Tutor naik jadi 50/hari.",
+    highlights: [
+      "Alat Cek & Kompres Berkas SSCASN (/alat-berkas): crop pasfoto 3x4 dan 4x6 otomatis ke bawah 200 KB, kompres scan KTP, dan validasi ukuran & header file PDF Ijazah/Transkrip. 100% diproses lokal di browser tanpa unggah ke server.",
+      "Tryout Akbar Nasional Mingguan (/tryout-akbar) + Kartu Skor 9:16: ikut tryout SKD serentak tiap minggu dengan leaderboard edisi nasional & countdown tutup sesi, serta unduh Kartu Skor 9:16 siap share ke IG Story / TikTok.",
+      "Radar Kelemahan Topik + Streak Belajar Harian di /progress: grafik radar SVG interaktif untuk memetakan penguasaan topik kisi-kisi, daftar Top 3 Topik Terlemah dengan tombol 1-klik Latih 10 Soal, serta pelacakan streak belajar harian.",
+      "Board Request & Upvote Soal SKB di /tryouts/skb: member kini bisa mengajukan formasi SKB baru dan melakukan upvote agar tim CPNSbisa memprioritaskan paket soal yang paling banyak dicari.",
+      "Simulasi Peluang Lolos SKD ke SKB (Aturan 3x Formasi PermenPANRB) di /calculator: hitung rasio persaingan, slot Top 3x formasi, estimasi skor cutoff aman, dan indeks peluang lolos SKB dari skor SKD kamu.",
+      "Notifikasi pesan baru Chat Komunitas dengan tombol ON/OFF (badge unread, popup preview, & suara ringan) serta kenaikan kuota Mimin AI Tutor member dari 15 menjadi 50 pertanyaan/hari.",
+    ],
+    links: [
+      { label: "Buka Alat Berkas SSCASN", href: "/alat-berkas" },
+      { label: "Ikut Tryout Akbar", href: "/tryout-akbar" },
+      { label: "Lihat Radar Kelemahan", href: "/progress" },
+      { label: "Request Soal SKB", href: "/tryouts/skb#request-skb" },
+      { label: "Simulasi 3x Formasi", href: "/calculator" },
+    ],
+  },
+  {
+    version: "v1.9",
+    date: "Rilis Sebelumnya",
+    title: "Visualisasi 192 Soal TIU ala CAT BKN, 100 Soal Figural, Interpretasi Data & Chat Komunitas",
+    shortTitle: "Visual CAT TIU, 100 Soal Figural & Chat Komunitas",
+    badge: "Fitur Baru",
+    summary:
+      "Upgrade besar pengalaman latihan CAT dengan gambar vektor SVG untuk 192 soal TIU (Figural, Grafik, Tabel, Geometri, Deret), bank soal tembus 1.140 soal, Floating Chat Komunitas 3 channel, perapihan UX dashboard member, serta audit keamanan lanjutan.",
+    highlights: [
+      "Visualisasi SVG bergaya CAT BKN untuk 192 soal TIU: seluruh 110 soal TIU Figural & Spasial tampil dengan diagram tajam + kotak opsi visual A sampai E, 14 tabel perbandingan kuantitatif X/Y & P/Q, 6 sketsa geometri & Diagram Venn, serta 42 kartu deret angka/huruf.",
+      "Ekspansi bank soal tembus 1.140 soal: Mini Drill TIU Figural naik menjadi 100 soal penuh, ditambah paket baru Mini Drill TIU Interpretasi Data (20 soal Grafik Batang, Grafik Garis, Diagram Lingkaran & Tabel Data).",
+      "Floating Chat Komunitas (Lounge Pejuang CPNS 2026) di pojok kanan bawah dengan 3 channel (#umum, #bahas-soal, #formasi-berkas), notifikasi pesan baru (popup, badge & suara ringan yang bisa di-ON/OFF), fitur balas pesan, badge target instansi, anti-spam otomatis, dan moderasi Admin.",
+      "Kuota chat Mimin AI Tutor untuk member dinaikkan menjadi 50 pertanyaan/hari (reset otomatis 00.00 WIB) agar lebih leluasa tanya soal dan pembahasan.",
+      "Penyederhanaan UX member & landing page: pemisahan bagian Tryout SKD Terpadu vs Mini Drill, filter dropdown ringkas (SKB, Custom Drill, Leaderboard), akses 5 alat CASN 2026 langsung di dalam dashboard member, serta Peluang Jurusan di Navbar dan Grid Fitur.",
+      "Audit keamanan v2: proteksi CSRF lintas origin, penguncian kunci jawaban & AI Tutor selama ujian berlangsung, serta perbaikan performa backup AI Tutor.",
+    ],
+    links: [
+      { label: "Coba 100 Soal TIU Figural", href: "/tryouts/skd" },
+      { label: "Cek Peluang Jurusan", href: "/peluang-jurusan" },
+      { label: "Latihan Custom", href: "/drill/custom" },
+    ],
+  },
+  {
+    version: "v1.8",
+    date: "Rilis AI Tutor & Countdown",
+    title: "Mimin AI Tutor CPNS, 23 Logo Resmi Instansi, Live Countdown BKN & Keamanan",
+    shortTitle: "AI Tutor CPNS, 23 Logo Instansi & Live Countdown",
+    badge: "Fitur Baru",
+    summary:
+      "Menghadirkan asisten belajar Mimin AI Tutor khusus member (chat bebas, hint bertahap saat drill, dan tanya soal di pembahasan), 23 logo resmi instansi 2026, top bar live countdown BKN, serta pencatatan kecepatan jawab riil.",
+    highlights: [
+      "Halaman khusus member /ai-tutor: tanya konsep TWK, TIU, TKP, SKB, rumus cepat, hingga tips anti-TMS langsung ke Mimin AI (kuota 15 pertanyaan/hari per member, reset 00.00 WIB).",
+      "Hint AI Bertahap di /drill/custom (1. Konsep/Rumus tanpa bocorkan jawaban, 2. Langkah Awal, 3. Cara Lengkap) serta tombol Tanya AI Soal Ini di Pembahasan Tryout dan Kuis Harian.",
+      "23 logo resmi berwarna instansi CASN Nasional 2026 kini tampil di /formasi, /peluang-jurusan, /statistik-formasi, dan /jadwal, ditambah top bar Live Countdown jadwal BKN di landing page.",
+      "Pencatatan durasi jawab riil per soal saat CAT agar Analisis Kecepatan Jawab di /progress terisi otomatis, plus penguatan rate-limit & anti-race condition hasil audit keamanan.",
+    ],
+    links: [
+      { label: "Coba AI Tutor CPNS", href: "/ai-tutor" },
+      { label: "Latihan Custom + Hint AI", href: "/drill/custom" },
+      { label: "Lihat Formasi Berlogo", href: "/formasi" },
+    ],
+  },
+  {
+    version: "v1.7",
+    date: "Rilis Peluang & Jadwal",
+    title: "Cek Peluang Jurusan, Analisis Kecepatan Jawab, Jadwal 2026 & Contact Us",
+    shortTitle: "Peluang Jurusan, Analisis Tempo & Jadwal 2026",
+    badge: "Fitur Baru",
+    summary:
+      "Menambahkan alat cek peluang formasi berdasarkan jurusan kuliah, analisis tempo menjawab soal dengan 1-klik latihan kelemahan, halaman jadwal & countdown CPNS 2026, serta pop-up Contact Us.",
+    highlights: [
+      "Halaman publik /peluang-jurusan: pilih jurusan pendidikanmu untuk langsung melihat total formasi, kuota, estimasi gaji tertinggi, instansi terbanyak, dan tombol bagikan.",
+      "Analisis Kecepatan Jawab & Diagnosis Kelemahan di /progress dibandingkan standar BKN (54 detik/soal) lengkap dengan tombol 1-klik Latih Kelemahanku langsung ke Custom Drill.",
+      "Halaman publik /jadwal terhubung langsung ke API resmi Rekrutmen BKN untuk menampilkan lini masa dan hitung mundur live penutupan pendaftaran serta H-menuju SKD bagi 22 instansi.",
+      "Section Panduan Video & Tutorial di landing page serta tombol floating pop-up Contact Us untuk saran dan laporan kendala.",
+    ],
+    links: [
+      { label: "Cek Peluang Jurusan", href: "/peluang-jurusan" },
+      { label: "Lihat Jadwal 2026", href: "/jadwal" },
+      { label: "Cek Analisis Tempo", href: "/progress" },
+    ],
+  },
+  {
+    version: "v1.6",
+    date: "Rilis Bank Soal HOTS",
+    title: "Ekspansi 190 Soal Baru Beragam (Tembus 1.050 Soal): TIU Figural, HOTS & SKB Paket 2",
+    shortTitle: "190 Soal Baru Beragam (Total 1.050 Soal)",
+    badge: "Fitur Baru",
+    summary:
+      "Menambah 9 paket latihan baru dengan total 190 soal orisinal untuk memperkaya topik yang sebelumnya masih tipis seperti TIU Figural, Bahasa Negara EYD V, Pilar Negara, Anti Radikalisme, dan SKB lanjutan.",
+    highlights: [
+      "Mini Drill TIU Figural & Spasial (30 soal baru): rotasi sudut, pencerminan, lipatan kertas, jaring-jaring kubus, dadu, matriks 3x3, dan ketidaksamaan pola.",
+      "Mini Drill TIU HOTS Campuran (30 soal baru): penalaran analitis meja bundar dan jadwal bersyarat, modus tollens, analogi kalimat, deret larik ganda, dan soal cerita kuantitatif.",
+      "Mini Drill TWK HOTS (40 soal baru): EYD V, kalimat efektif, ide pokok paragraf, kewenangan lembaga negara pasca-amandemen, UU Tipikor, UU ASN 2023, dan bela negara siber.",
+      "Mini Drill TKP HOTS (40 soal baru): Anti Radikalisme, etika AI dan UU PDP, inklusivitas disabilitas dan daerah 3T, komplain viral, kolaborasi lintas instansi, dan netralitas ASN.",
+      "5 Paket SKB Lanjutan Paket 2 (50 soal baru) untuk Pranata Komputer, Guru & Pedagogik, Perawat, Auditor & Keuangan, serta Analis Kebijakan.",
+    ],
+    links: [
+      { label: "Coba Tryout & Mini Drill SKD", href: "/tryouts/skd" },
+      { label: "Latihan SKB Paket 2", href: "/tryouts/skb" },
+      { label: "Racik di Latihan Custom", href: "/drill/custom" },
+    ],
+  },
+  {
+    version: "v1.5",
+    date: "Rilis Fitur Formasi & Drill",
+    title: "Bandingkan Formasi, Statistik Top Gaji, Checklist Berkas & Latihan Custom",
+    shortTitle: "Bandingkan Formasi, Top Gaji & Checklist Berkas",
+    badge: "Fitur Baru",
+    summary:
+      "Menambahkan rangkaian alat bantu untuk memilih formasi secara lebih terukur, menyiapkan berkas administrasi anti-TMS, dan melatih topik lemah secara spesifik.",
+    highlights: [
+      "Fitur Bandingkan Side-by-Side (maksimal 3 formasi) di halaman /formasi dengan penanda otomatis Gaji Tertinggi dan Kuota Terbanyak.",
+      "Halaman publik /statistik-formasi menampilkan Top 15 formasi estimasi gaji tertinggi, ranking instansi kuota terbanyak, dan 15 jurusan paling banyak dicari.",
+      "Checklist Berkas Administrasi CPNS (/checklist) tanpa login yang bisa langsung mengimpor syarat dokumen resmi dari formasi pilihan.",
+      "Custom Drill Builder (/drill/custom) untuk memilih subtes, topik spesifik, jumlah soal (5 sampai 30), serta timer opsional.",
+      "Tombol Tantang Teman untuk membagikan skor Kuis Harian, Tryout, dan Latihan Custom ke WhatsApp, Threads, dan X.",
+    ],
+    links: [
+      { label: "Buka Statistik & Top Gaji", href: "/statistik-formasi" },
+      { label: "Coba Checklist Berkas", href: "/checklist" },
+      { label: "Bandingkan Formasi", href: "/formasi" },
+    ],
+  },
+  {
+    version: "v1.4",
+    date: "Rilis CASN 2026",
+    title: "Pencarian 21.429+ Formasi CASN 2026 Publik & Penguatan Keamanan",
+    shortTitle: "Pencarian 21.429+ Formasi CASN 2026",
+    badge: "Fitur Baru",
+    summary:
+      "Menghadirkan penjelajah formasi CASN 2026 yang cepat dibuka di HP serta audit keamanan menyeluruh untuk melindungi sesi dan data peserta.",
+    highlights: [
+      "Halaman publik /formasi terhubung ke API terbuka BKN untuk 3 seleksi aktif (Nasional 2026, Sekolah Rakyat, dan Guru Agama Sekolah Rakyat) dengan cache server-side dan deduplikasi teks persyaratan.",
+      "Filter cepat 22 instansi, autocomplete 3.094 jurusan pendidikan, lokasi penempatan, jenis formasi, estimasi penghasilan, dan fitur simpan incaran di browser.",
+      "Leaderboard difokuskan khusus pada 4 paket Tryout SKD Terpadu / Tryout Akbar agar perbandingan peringkat nasional lebih rapi.",
+      "Penguatan keamanan: proteksi atomik anti double-submit ujian, pencabutan sesi JWT otomatis saat reset password, rate-limit endpoint pencarian, dan cache imutabel ikon PWA.",
+    ],
+    links: [
+      { label: "Cari Formasi 2026", href: "/formasi" },
+      { label: "Lihat Leaderboard SKD", href: "/leaderboard" },
+    ],
+  },
+  {
+    version: "v1.3",
+    date: "Rilis Retensi & PWA",
+    title: "Kuis Harian 5 Soal, 52 Flashcard, Kalkulator SKD+SKB & Instalasi Aplikasi",
+    shortTitle: "Kuis Harian, 52 Flashcard & PWA",
+    badge: "Fitur Baru",
+    summary:
+      "Mempermudah pejuang CPNS yang sibuk kerja atau kuliah untuk tetap konsisten belajar setiap hari langsung dari layar utama HP maupun desktop.",
+    highlights: [
+      "Kuis Harian 5 soal (2 TWK, 2 TIU, 1 TKP) dengan pencatatan Streak Harian dan peringkat Top 10 harian.",
+      "52 Flashcard hafalan cepat untuk pasal UUD 1945, EYD V, rumus TIU, dan konsep TKP.",
+      "Kalkulator integrasi nilai akhir SKD (40%) + SKB (60%) untuk menyimulasikan target skor penyalip pesaing.",
+      "Dukungan PWA (Progressive Web App) sehingga CPNSbisa! dapat dipasang langsung ke layar utama Android, iPhone, dan desktop.",
+    ],
+    links: [
+      { label: "Coba Kuis Harian", href: "/daily" },
+      { label: "Buka Kalkulator SKD+SKB", href: "/calculator" },
+    ],
+  },
+  {
+    version: "v1.2",
+    date: "Rilis Bank Soal & Kisi-kisi",
+    title: "31 Modul Kisi-kisi Publik, Mode CAT Fullscreen & Kartu Skor PNG",
+    shortTitle: "31 Modul Kisi-kisi Publik & CAT Fullscreen",
+    badge: "Peningkatan",
+    summary:
+      "Memperluas bank soal terverifikasi dan membuka seluruh rangkuman materi kisi-kisi agar bisa diakses bebas tanpa login.",
+    highlights: [
+      "31 modul kisi-kisi lengkap TWK, TIU, TKP, dan 10 formasi SKB (/kisi-kisi) bisa dibaca publik tanpa akun.",
+      "Mode CAT Fullscreen dengan penghitung pindah tab agar simulasi ujian terasa lebih mendekati ujian resmi.",
+      "Smart Wrong-Question Drill (/drill/wrong) untuk mengulang otomatis soal yang sebelumnya masih salah.",
+      "Ekspor Kartu Skor PNG langsung dari halaman hasil tryout untuk dokumentasi progres belajar.",
+    ],
+    links: [
+      { label: "Baca 31 Modul Kisi-kisi", href: "/kisi-kisi" },
+    ],
+  },
+  {
+    version: "v1.0",
+    date: "Peluncuran Awal",
+    title: "Peluncuran CPNSbisa! Platform Latihan CAT CPNS Gratis",
+    shortTitle: "Peluncuran Perdana CPNSbisa!",
+    badge: "Fitur Baru",
+    summary:
+      "Rilis perdana simulasi CAT CPNS gratis dengan sistem penilaian standar BKN, pembahasan soal, forum diskusi per soal, dan Leaderboard Attempt #1.",
+    highlights: [
+      "18 paket latihan awal (termasuk Tryout Akbar 110 soal, Mini Drill 100 soal, dan 10 paket SKB formasi).",
+      "Penilaian otomatis ambang batas SKD (TWK 65, TIU 80, TKP 166) dan tie-breaker peringkat sesuai aturan BKN.",
+      "Mode terang dan gelap penuh serta navigasi responsif untuk perangkat mobile.",
+    ],
+    links: [
+      { label: "Daftar Gratis Sekarang", href: "/register" },
+    ],
+  },
+];

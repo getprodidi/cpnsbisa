@@ -1,0 +1,390 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id                   String                 @id @default(cuid())
+  name                 String
+  email                String                 @unique
+  passwordHash         String
+  role                 String                 @default("USER") // USER | ADMIN
+  targetInstansi       String?
+  targetFormasiId      String?
+  targetFormasi        Formasi?               @relation(fields: [targetFormasiId], references: [id])
+  dailyTargetQuestions Int                    @default(20)
+  registeredIp         String?
+  lastLoginIp          String?
+  chatMutedUntil       DateTime?
+  createdAt            DateTime               @default(now())
+  updatedAt            DateTime               @updatedAt
+
+  attempts             ExamAttempt[]
+  materialProgress     UserMaterialProgress[]
+  bookmarks            QuestionBookmark[]
+  comments             QuestionComment[]
+  commentUpvotes       CommentUpvote[]
+  reports              QuestionReport[]
+  studyActivities      StudyActivity[]
+  pageViews            PageViewEvent[]
+  dailyQuizzes         DailyQuizAttempt[]
+  aiTutorUsages        AiTutorUsage[]
+  chatMessages         CommunityChatMessage[]
+  skbRequests          SkbRequest[]
+  skbRequestVotes      SkbRequestVote[]
+}
+
+model Formasi {
+  id          String        @id @default(cuid())
+  name        String
+  slug        String        @unique
+  description String
+  iconKey     String        @default("briefcase")
+  createdAt   DateTime      @default(now())
+
+  users       User[]
+  packages    ExamPackage[]
+}
+
+model Subtest {
+  id          String  @id @default(cuid())
+  code        String  @unique // TWK | TIU | TKP | SKB
+  name        String
+  description String
+
+  topics      Topic[]
+}
+
+model Topic {
+  id        String          @id @default(cuid())
+  subtestId String
+  subtest   Subtest         @relation(fields: [subtestId], references: [id], onDelete: Cascade)
+  name      String
+  slug      String          @unique
+
+  questions Question[]
+  materials StudyMaterial[]
+}
+
+model ExamPackage {
+  id               String        @id @default(cuid())
+  title            String
+  slug             String        @unique
+  description      String
+  type             String        // SKD | SKB | MINI_DRILL
+  formasiId        String?
+  formasi          Formasi?      @relation(fields: [formasiId], references: [id])
+  durationMinutes  Int
+  passingGradeJson String        // JSON: { "TWK": 65, "TIU": 80, "TKP": 166 } or { "SKB": 60 }
+  isPublished      Boolean       @default(true)
+  createdAt        DateTime      @default(now())
+
+  questions        Question[]
+  attempts         ExamAttempt[]
+}
+
+model Question {
+  id          String             @id @default(cuid())
+  packageId   String
+  package     ExamPackage        @relation(fields: [packageId], references: [id], onDelete: Cascade)
+  topicId     String
+  topic       Topic              @relation(fields: [topicId], references: [id])
+  orderNumber Int
+  content     String
+  explanation String
+  sourceNote  String             @default("Kisi-kisi Resmi BKN / PermenPANRB")
+  createdAt   DateTime           @default(now())
+
+  options     Option[]
+  answers     AttemptAnswer[]
+  bookmarks   QuestionBookmark[]
+  comments    QuestionComment[]
+  reports     QuestionReport[]
+}
+
+model Option {
+  id          String          @id @default(cuid())
+  questionId  String
+  question    Question        @relation(fields: [questionId], references: [id], onDelete: Cascade)
+  label       String          // A | B | C | D | E
+  content     String
+  scoreWeight Int             // 0 or 5 for TWK/TIU/SKB; 1..5 for TKP
+
+  answers     AttemptAnswer[]
+}
+
+model ExamAttempt {
+  id                String          @id @default(cuid())
+  userId            String
+  user              User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  packageId         String
+  package           ExamPackage     @relation(fields: [packageId], references: [id], onDelete: Cascade)
+  attemptNumber     Int
+  startedAt         DateTime        @default(now())
+  expiresAt         DateTime
+  submittedAt       DateTime?
+  status            String          @default("IN_PROGRESS") // IN_PROGRESS | SUBMITTED | EXPIRED
+  totalScore        Int             @default(0)
+  subtestScoresJson String          @default("{}")
+  isPassed          Boolean         @default(false)
+  strictMode        Boolean         @default(false)
+  violationCount    Int             @default(0)
+  violationLogJson  String          @default("[]")
+  isProctorVerified Boolean         @default(false)
+
+  answers           AttemptAnswer[]
+
+  @@index([packageId, attemptNumber])
+  @@index([packageId, strictMode, isProctorVerified])
+  @@index([userId, status])
+}
+
+model AttemptAnswer {
+  id               String      @id @default(cuid())
+  attemptId        String
+  attempt          ExamAttempt @relation(fields: [attemptId], references: [id], onDelete: Cascade)
+  questionId       String
+  question         Question    @relation(fields: [questionId], references: [id], onDelete: Cascade)
+  selectedOptionId String?
+  selectedOption   Option?     @relation(fields: [selectedOptionId], references: [id])
+  isFlagged        Boolean     @default(false)
+  timeSpentSec     Int         @default(0)
+
+  @@unique([attemptId, questionId])
+}
+
+model StudyMaterial {
+  id               String                 @id @default(cuid())
+  topicId          String
+  topic            Topic                  @relation(fields: [topicId], references: [id], onDelete: Cascade)
+  title            String
+  slug             String                 @unique
+  summary          String
+  contentMarkdown  String
+  estimatedReadMin Int                    @default(5)
+  orderNumber      Int                    @default(1)
+  isPublished      Boolean                @default(true)
+  createdAt        DateTime               @default(now())
+
+  progress         UserMaterialProgress[]
+}
+
+model UserMaterialProgress {
+  id          String        @id @default(cuid())
+  userId      String
+  user        User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  materialId  String
+  material    StudyMaterial @relation(fields: [materialId], references: [id], onDelete: Cascade)
+  isCompleted Boolean       @default(true)
+  completedAt DateTime      @default(now())
+
+  @@unique([userId, materialId])
+}
+
+model QuestionBookmark {
+  id         String   @id @default(cuid())
+  userId     String
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  questionId String
+  question   Question @relation(fields: [questionId], references: [id], onDelete: Cascade)
+  note       String?
+  createdAt  DateTime @default(now())
+
+  @@unique([userId, questionId])
+}
+
+model QuestionComment {
+  id         String            @id @default(cuid())
+  questionId String
+  question   Question          @relation(fields: [questionId], references: [id], onDelete: Cascade)
+  userId     String
+  user       User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  parentId   String?
+  parent     QuestionComment?  @relation("CommentReplies", fields: [parentId], references: [id], onDelete: Cascade)
+  replies    QuestionComment[] @relation("CommentReplies")
+  body       String
+  isPinned   Boolean           @default(false)
+  createdAt  DateTime          @default(now())
+
+  upvotes    CommentUpvote[]
+}
+
+model CommentUpvote {
+  id        String          @id @default(cuid())
+  commentId String
+  comment   QuestionComment @relation(fields: [commentId], references: [id], onDelete: Cascade)
+  userId    String
+  user      User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([commentId, userId])
+}
+
+model QuestionReport {
+  id         String   @id @default(cuid())
+  questionId String
+  question   Question @relation(fields: [questionId], references: [id], onDelete: Cascade)
+  userId     String
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  reason     String
+  status     String   @default("OPEN") // OPEN | RESOLVED
+  createdAt  DateTime @default(now())
+}
+
+model StudyActivity {
+  id                String @id @default(cuid())
+  userId            String
+  user              User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  activityDate      String // YYYY-MM-DD
+  questionsAnswered Int    @default(0)
+  minutesStudied    Int    @default(0)
+
+  @@unique([userId, activityDate])
+}
+
+model PageViewEvent {
+  id          String   @id @default(cuid())
+  path        String
+  sessionHash String
+  userId      String?
+  user        User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+  referrer    String   @default("Direct")
+  deviceType  String   @default("DESKTOP") // MOBILE | DESKTOP
+  ipAddress   String?
+  createdAt   DateTime @default(now())
+
+  @@index([createdAt])
+  @@index([path])
+  @@index([ipAddress])
+}
+
+model Announcement {
+  id        String   @id @default(cuid())
+  title     String
+  body      String
+  badge     String   @default("INFO") // INFO | TRYOUT | JADWAL
+  ctaLabel  String?
+  ctaHref   String?
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model DailyQuizAttempt {
+  id           String   @id @default(cuid())
+  userId       String
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  quizDate     String   // YYYY-MM-DD (WIB)
+  score        Int
+  maxScore     Int      @default(25)
+  correctCount Int
+  answersJson  String   @default("{}")
+  completedAt  DateTime @default(now())
+
+  @@unique([userId, quizDate])
+  @@index([quizDate, score])
+}
+
+model ContactMessage {
+  id        String   @id @default(cuid())
+  name      String
+  contact   String   @default("")
+  category  String   @default("SARAN") // SARAN | BUG | PERTANYAAN | LAINNYA
+  message   String
+  pagePath  String   @default("/")
+  ipAddress String?
+  status    String   @default("NEW") // NEW | RESOLVED
+  createdAt DateTime @default(now())
+
+  @@index([status, createdAt])
+}
+
+model TutorialVideo {
+  id          String   @id @default(cuid())
+  title       String
+  description String   @default("")
+  category    String   @default("PANDUAN") // PANDUAN | TIU | TWK | TKP | SKB | FORMASI
+  youtubeId   String
+  duration    String   @default("1 Menit")
+  orderNumber Int      @default(1)
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([isActive, orderNumber])
+}
+
+model ScheduleStage {
+  id          String   @id @default(cuid())
+  title       String
+  description String   @default("")
+  dateLabel   String
+  targetDate  String?  // Optional YYYY-MM-DD for live countdown
+  status      String   @default("TENTATIVE") // TENTATIVE | UPCOMING | ACTIVE | DONE
+  orderNumber Int      @default(1)
+  isPublished Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([isPublished, orderNumber])
+}
+
+model AiTutorUsage {
+  id         String   @id @default(cuid())
+  userId     String
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  dateKey    String   // YYYY-MM-DD (WIB)
+  mode       String   // hint | explain | chat
+  questionId String?
+  createdAt  DateTime @default(now())
+
+  @@index([userId, dateKey])
+  @@index([createdAt])
+}
+
+model CommunityChatMessage {
+  id        String                 @id @default(cuid())
+  channel   String                 @default("umum") // umum | bahas-soal | formasi-berkas
+  userId    String
+  user      User                   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  replyToId String?
+  replyTo   CommunityChatMessage?  @relation("ChatReplies", fields: [replyToId], references: [id], onDelete: SetNull)
+  replies   CommunityChatMessage[] @relation("ChatReplies")
+  body      String
+  isPinned  Boolean                @default(false)
+  isDeleted Boolean                @default(false)
+  createdAt DateTime               @default(now())
+
+  @@index([channel, isDeleted, createdAt])
+  @@index([userId, createdAt])
+}
+
+model SkbRequest {
+  id        String           @id @default(cuid())
+  title     String
+  instansi  String           @default("")
+  notes     String           @default("")
+  status    String           @default("OPEN") // OPEN | IN_PROGRESS | DONE
+  userId    String
+  user      User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt DateTime         @default(now())
+  updatedAt DateTime         @updatedAt
+
+  votes     SkbRequestVote[]
+
+  @@index([status, createdAt])
+}
+
+model SkbRequestVote {
+  id        String     @id @default(cuid())
+  requestId String
+  request   SkbRequest @relation(fields: [requestId], references: [id], onDelete: Cascade)
+  userId    String
+  user      User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt DateTime   @default(now())
+
+  @@unique([requestId, userId])
+}

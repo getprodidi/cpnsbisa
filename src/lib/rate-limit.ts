@@ -1,0 +1,81 @@
+interface Bucket {
+  count: number;
+  resetAt: number;
+}
+
+const globalStore = globalThis as unknown as {
+  __cpnsRateLimitStore?: Map<string, Bucket>;
+  __cpnsRateLimitLastSweep?: number;
+};
+
+function getStore(): Map<string, Bucket> {
+  if (!globalStore.__cpnsRateLimitStore) {
+    globalStore.__cpnsRateLimitStore = new Map();
+    globalStore.__cpnsRateLimitLastSweep = Date.now();
+  }
+  return globalStore.__cpnsRateLimitStore;
+}
+
+export function getClientIp(req: Request): string {
+  const realIp = req.headers.get("x-real-ip")?.trim();
+  if (realIp) return realIp.slice(0, 64);
+  const forwarded = req.headers.get("x-forwarded-for");
+  if (forwarded) {
+    const first = forwarded.split(",")[0]?.trim();
+    if (first) return first.slice(0, 64);
+  }
+  return "unknown";
+}
+
+const MAX_STORE_SIZE = 10_000;
+
+export function checkRateLimit(params: {
+  key: string;
+  limit: number;
+  windowMs: number;
+}): { allowed: boolean; retryAfterSec: number; remaining: number } {
+  const store = getStore();
+  const now = Date.now();
+
+  // Opportunistic sweep every 60 seconds or when store approaches capacity
+  if (
+    now - (globalStore.__cpnsRateLimitLastSweep ?? 0) > 60_000 ||
+    store.size >= MAX_STORE_SIZE
+  ) {
+    globalStore.__cpnsRateLimitLastSweep = now;
+    for (const [k, b] of store.entries()) {
+      if (b.resetAt <= now) store.delete(k);
+    }
+    // Hard eviction cap to prevent unbounded memory growth under key-flooding DoS
+    while (store.size >= MAX_STORE_SIZE) {
+      const oldestKey = store.keys().next().value;
+      if (!oldestKey) break;
+      store.delete(oldestKey);
+    }
+  }
+
+  const existing = store.get(params.key);
+  if (!existing || existing.resetAt <= now) {
+    store.set(params.key, { count: 1, resetAt: now + params.windowMs });
+    return {
+      allowed: true,
+      retryAfterSec: Math.ceil(params.windowMs / 1000),
+      remaining: Math.max(0, params.limit - 1),
+    };
+  }
+
+  if (existing.count >= params.limit) {
+    return {
+      allowed: false,
+      retryAfterSec: Math.max(1, Math.ceil((existing.resetAt - now) / 1000)),
+      remaining: 0,
+    };
+  }
+
+  existing.count += 1;
+  return {
+    allowed: true,
+    retryAfterSec: Math.max(1, Math.ceil((existing.resetAt - now) / 1000)),
+    remaining: Math.max(0, params.limit - existing.count),
+  };
+}

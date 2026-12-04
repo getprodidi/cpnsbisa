@@ -1,0 +1,80 @@
+import React from "react";
+import { redirect } from "next/navigation";
+import { prisma } from "@/lib/prisma";
+import { requireUser } from "@/lib/auth";
+import { AppShell } from "@/components/AppShell";
+import { ReviewClient } from "./ReviewClient";
+
+export const dynamic = "force-dynamic";
+
+export default async function AttemptReviewPage({
+  params,
+}: {
+  params: Promise<{ attemptId: string }>;
+}) {
+  const user = await requireUser();
+  const { attemptId } = await params;
+
+  const [attempt, bookmarks] = await Promise.all([
+    prisma.examAttempt.findUnique({
+      where: { id: attemptId },
+      include: {
+        package: {
+          include: {
+            questions: {
+              include: {
+                topic: { include: { subtest: true } },
+                options: { orderBy: { label: "asc" } },
+              },
+              orderBy: { orderNumber: "asc" },
+            },
+          },
+        },
+        answers: true,
+      },
+    }),
+    prisma.questionBookmark.findMany({ where: { userId: user.id } }),
+  ]);
+
+  if (!attempt || attempt.userId !== user.id) {
+    redirect("/dashboard");
+  }
+  if (attempt.status === "IN_PROGRESS") {
+    redirect(attempt.strictMode ? "/tryouts/skd" : `/exam/${attempt.id}`);
+  }
+  if (attempt.status !== "SUBMITTED") {
+    redirect("/tryouts/skd");
+  }
+
+  const answerMap = new Map(attempt.answers.map((a) => [a.questionId, a.selectedOptionId]));
+  const bmMap = new Map(bookmarks.map((b) => [b.questionId, b]));
+
+  const questions = attempt.package.questions.map((q) => ({
+    id: q.id,
+    orderNumber: q.orderNumber,
+    subtestCode: q.topic.subtest.code,
+    topicName: q.topic.name,
+    sourceNote: q.sourceNote,
+    content: q.content,
+    explanation: q.explanation,
+    selectedOptionId: answerMap.get(q.id) ?? null,
+    bookmarked: bmMap.has(q.id),
+    bookmarkNote: bmMap.get(q.id)?.note ?? "",
+    options: q.options.map((o) => ({
+      id: o.id,
+      label: o.label,
+      content: o.content,
+      scoreWeight: o.scoreWeight,
+    })),
+  }));
+
+  return (
+    <AppShell user={user} mode="member" title="Pembahasan & Diskusi">
+      <ReviewClient
+        attemptId={attempt.id}
+        packageTitle={attempt.package.title}
+        questions={questions}
+      />
+    </AppShell>
+  );
+}

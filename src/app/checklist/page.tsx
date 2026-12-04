@@ -1,0 +1,91 @@
+import React from "react";
+import Link from "next/link";
+import type { Metadata } from "next";
+import { getSessionUser } from "@/lib/auth";
+import { LandingNavbar } from "@/components/LandingNavbar";
+import { AppShell } from "@/components/AppShell";
+import { ChecklistClient } from "./ChecklistClient";
+
+export const dynamic = "force-dynamic";
+
+export const metadata: Metadata = {
+  title: "Checklist Berkas Administrasi CPNS 2026 Anti-TMS | CPNSbisa!",
+  description:
+    "Pantau kelengkapan dokumen pendaftaran SSCASN CPNS 2026 mulai dari Ijazah, Transkrip, Akreditasi, Pasfoto, hingga syarat khusus formasi incaran kamu secara gratis.",
+  alternates: { canonical: "/checklist" },
+};
+
+export default async function ChecklistPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ imported?: string }>;
+}) {
+  const [user, sp] = await Promise.all([getSessionUser(), searchParams]);
+
+  if (user) {
+    return (
+      <AppShell user={user} mode="member" title="Checklist Berkas">
+        <div className="max-w-5xl space-y-5">
+          <section className="rounded-2xl bg-[#121728] text-white p-5 sm:p-6 space-y-1.5">
+            <span className="inline-block px-2.5 py-0.5 rounded-full bg-[#D9FA4D] text-[#111318] text-[11px] font-extrabold">
+              ANTI-TMS • BERKAS SSCASN 2026
+            </span>
+            <h2 className="text-xl sm:text-2xl font-extrabold tracking-tight">
+              Checklist Berkas Administrasi CPNS 2026
+            </h2>
+            <p className="text-xs sm:text-sm text-slate-300 max-w-2xl">
+              Pantau kelengkapan dokumen wajib dan syarat khusus yang kamu impor dari Cari Formasi
+              2026 sebelum mengunggah ke portal SSCASN.
+            </p>
+            <div className="pt-2">
+              <Link
+                href="/alat-berkas"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[#D9FA4D] hover:bg-[#C8F03A] text-[#111318] text-xs font-extrabold transition-colors"
+              >
+                📸 Kompres Pasfoto (&le;200KB) &amp; Cek PDF SSCASN →
+              </Link>
+            </div>
+          </section>
+          <ChecklistClient justImported={sp.imported === "1"} />
+        </div>
+      </AppShell>
+    );
+  }
+
+  return (
+    <div className="min-h-screen bg-[#F8FAFC] dark:bg-[#0B1120] text-[#111318] dark:text-[#F8FAFC]">
+      <div className="max-w-[1180px] mx-auto px-3 sm:px-6 pt-3 pb-14 space-y-6">
+        <div>
+          <LandingNavbar isLoggedIn={false} isAdmin={false} />
+          <section className="rounded-b-3xl bg-gradient-to-b from-[#CBE0FD] via-[#B2D3FC] to-[#8BC0FB] dark:from-[#122346] dark:via-[#162D5B] dark:to-[#1B356B] border-b border-x border-[#C3DBFA] dark:border-[#243B6B] px-5 sm:px-10 py-7 sm:py-10">
+            <div className="max-w-3xl space-y-3">
+              <span className="inline-block px-3 py-1 rounded-full bg-[#D9FA4D] text-[#111318] text-xs font-extrabold">
+                ANTI-TMS • GRATIS TANPA LOGIN
+              </span>
+              <h1 className="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight text-[#111318] dark:text-white">
+                Checklist Berkas Administrasi CPNS 2026
+              </h1>
+              <p className="text-sm sm:text-base text-[#1E293B] dark:text-[#CBD5E1] leading-relaxed">
+                Pastikan seluruh dokumen wajib sudah siap dan sesuai format sebelum mengunggah ke
+                portal SSCASN. Kamu juga bisa mengimpor langsung daftar syarat khusus dari halaman
+                Formasi 2026.
+              </p>
+              <div className="pt-1">
+                <Link
+                  href="/alat-berkas"
+                  className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-[#121728] hover:bg-[#1E293B] text-[#D9FA4D] text-xs sm:text-sm font-extrabold transition-colors"
+                >
+                  📸 Buka Alat Kompres Pasfoto &amp; Cek PDF SSCASN →
+                </Link>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <main id="main-content">
+          <ChecklistClient justImported={sp.imported === "1"} />
+        </main>
+      </div>
+    </div>
+  );
+}

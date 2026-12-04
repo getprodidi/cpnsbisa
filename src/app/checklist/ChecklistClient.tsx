@@ -1,0 +1,411 @@
+"use client";
+
+import React, { useEffect, useState } from "react";
+import Link from "next/link";
+
+export interface ChecklistItem {
+  id: string;
+  label: string;
+  tip?: string;
+  mandatory: boolean;
+  checked: boolean;
+  group: "core" | "imported" | "custom";
+}
+
+export interface ImportedFormasiChecklist {
+  formasiId: string;
+  namaJabatan: string;
+  instansi: string;
+  importedAt: string;
+}
+
+export const CHECKLIST_STORAGE_KEY = "cpnsbisa_doc_checklist_v1";
+
+const DEFAULT_CORE_ITEMS: ChecklistItem[] = [
+  {
+    id: "core-ktp",
+    label: "e-KTP asli & Kartu Keluarga (KK) terbaru",
+    tip: "Pastikan NIK dan nama di e-KTP/KK sama persis dengan ijazah (cek di Dukcapil jika ada beda huruf).",
+    mandatory: true,
+    checked: false,
+    group: "core",
+  },
+  {
+    id: "core-ijazah",
+    label: "Scan berwarna Ijazah asli (bukan legalisir)",
+    tip: "Format PDF jernih tidak terpotong. Lulusan luar negeri wajib sertakan surat penyetaraan Kemendikbud/Kemenag.",
+    mandatory: true,
+    checked: false,
+    group: "core",
+  },
+  {
+    id: "core-transkrip",
+    label: "Scan berwarna Transkrip Nilai asli memuat IPK",
+    tip: "Gabungkan seluruh halaman transkrip dalam 1 file PDF berurutan sesuai batas ukuran file SSCASN.",
+    mandatory: true,
+    checked: false,
+    group: "core",
+  },
+  {
+    id: "core-akreditasi",
+    label: "Sertifikat / tangkapan layar Akreditasi Kampus & Prodi saat lulus",
+    tip: "Unduh dari BAN-PT, LAM, atau PDDikti sesuai tahun kelulusan yang tertera di ijazah.",
+    mandatory: true,
+    checked: false,
+    group: "core",
+  },
+  {
+    id: "core-pasfoto",
+    label: "Pasfoto formal latar belakang merah (4x6, maks 6 bulan terakhir)",
+    tip: "Pakaian rapi kemeja putih/formal, wajah menghadap depan, bukan swafoto atau hasil crop tidak proporsional.",
+    mandatory: true,
+    checked: false,
+    group: "core",
+  },
+  {
+    id: "core-swafoto",
+    label: "Siapkan pencahayaan untuk Swafoto langsung di portal SSCASN",
+    tip: "Pastikan kamera HP/laptop jernih dan wajah terlihat terang tanpa aksesoris penutup wajah.",
+    mandatory: true,
+    checked: false,
+    group: "core",
+  },
+  {
+    id: "core-lamaran",
+    label: "Surat Lamaran sesuai format instansi + e-Meterai / Meterai Rp10.000",
+    tip: "Perhatikan nama pejabat tujuan surat dan apakah wajib diketik atau ditulis tangan sesuai pengumuman instansi.",
+    mandatory: true,
+    checked: false,
+    group: "core",
+  },
+  {
+    id: "core-pernyataan",
+    label: "Surat Pernyataan Instansi (5 Poin / Kesediaan Penempatan)",
+    tip: "Jangan mengubah redaksi format resmi instansi; tanda tangani dengan pena tinta hitam di atas meterai.",
+    mandatory: true,
+    checked: false,
+    group: "core",
+  },
+  {
+    id: "core-khusus",
+    label: "Dokumen khusus formasi (STR aktif / Serdik / TOEFL / Surat Disabilitas)",
+    tip: "Cek syarat spesifik instansi kamu. Jika melamar tenaga kesehatan tertentu, pastikan STR masih aktif.",
+    mandatory: false,
+    checked: false,
+    group: "core",
+  },
+];
+
+interface StoredState {
+  items: ChecklistItem[];
+  importedMeta: ImportedFormasiChecklist | null;
+}
+
+export function ChecklistClient({ justImported }: { justImported: boolean }) {
+  const [items, setItems] = useState<ChecklistItem[]>(DEFAULT_CORE_ITEMS);
+  const [importedMeta, setImportedMeta] = useState<ImportedFormasiChecklist | null>(null);
+  const [hydrated, setHydrated] = useState(false);
+  const [customText, setCustomText] = useState("");
+
+  useEffect(() => {
+    try {
+      const raw = localStorage.getItem(CHECKLIST_STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw) as StoredState;
+        if (Array.isArray(parsed.items) && parsed.items.length > 0) {
+          setItems(parsed.items);
+        }
+        if (parsed.importedMeta) {
+          setImportedMeta(parsed.importedMeta);
+        }
+      }
+    } catch {
+      // ignore invalid storage
+    } finally {
+      setHydrated(true);
+    }
+  }, []);
+
+  const persist = (nextItems: ChecklistItem[], nextMeta: ImportedFormasiChecklist | null) => {
+    setItems(nextItems);
+    setImportedMeta(nextMeta);
+    try {
+      localStorage.setItem(
+        CHECKLIST_STORAGE_KEY,
+        JSON.stringify({ items: nextItems, importedMeta: nextMeta })
+      );
+    } catch {
+      // ignore storage quota errors
+    }
+  };
+
+  const toggleItem = (id: string) => {
+    const next = items.map((it) => (it.id === id ? { ...it, checked: !it.checked } : it));
+    persist(next, importedMeta);
+  };
+
+  const removeItem = (id: string) => {
+    const next = items.filter((it) => it.id !== id);
+    persist(next, importedMeta);
+  };
+
+  const addCustom = (e: React.FormEvent) => {
+    e.preventDefault();
+    const text = customText.trim().slice(0, 220);
+    if (text.length < 3) return;
+    const next: ChecklistItem[] = [
+      ...items,
+      {
+        id: `custom-${Date.now()}`,
+        label: text,
+        mandatory: false,
+        checked: false,
+        group: "custom",
+      },
+    ];
+    persist(next, importedMeta);
+    setCustomText("");
+  };
+
+  const clearImported = () => {
+    const next = items.filter((it) => it.group !== "imported");
+    persist(next, null);
+  };
+
+  const resetChecks = () => {
+    const next = items.map((it) => ({ ...it, checked: false }));
+    persist(next, importedMeta);
+  };
+
+  const totalCount = items.length;
+  const doneCount = items.filter((it) => it.checked).length;
+  const pct = totalCount > 0 ? Math.round((doneCount / totalCount) * 100) : 0;
+
+  const importedItems = items.filter((it) => it.group === "imported");
+  const coreItems = items.filter((it) => it.group === "core");
+  const customItems = items.filter((it) => it.group === "custom");
+
+  return (
+    <div className="space-y-6">
+      {justImported && importedMeta && (
+        <div className="rounded-2xl bg-[#DCFCE7] dark:bg-emerald-950/60 border border-emerald-300 dark:border-emerald-800 p-4 text-sm font-semibold text-emerald-900 dark:text-emerald-200">
+          Berhasil mengimpor {importedItems.length} syarat dokumen resmi dari formasi{" "}
+          <strong>{importedMeta.namaJabatan}</strong> ({importedMeta.instansi}).
+        </div>
+      )}
+
+      {/* Progress Summary */}
+      <section className="rounded-3xl bg-white dark:bg-[#111827] border border-[#E5E9F8] dark:border-[#263348] p-5 sm:p-6 space-y-4">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <p className="text-xs font-bold uppercase tracking-wider text-[#3445C2] dark:text-[#93B4FF]">
+              Kesiapan Seleksi Administrasi
+            </p>
+            <h2 className="text-xl sm:text-2xl font-extrabold mt-0.5 tabular-nums">
+              {hydrated ? `${doneCount} dari ${totalCount} dokumen siap (${pct}%)` : "Memuat progres..."}
+            </h2>
+          </div>
+          <div className="flex flex-wrap gap-2">
+            <Link
+              href="/formasi"
+              className="inline-flex items-center justify-center min-h-[40px] px-4 rounded-full bg-[#3445C2] hover:bg-[#2837A5] text-white text-xs font-bold"
+            >
+              + Impor Syarat dari /formasi
+            </Link>
+            <button
+              type="button"
+              onClick={resetChecks}
+              className="inline-flex items-center justify-center min-h-[40px] px-4 rounded-full border border-[#DCE4F0] dark:border-[#334155] text-xs font-bold text-[#475569] dark:text-[#CBD5E1] hover:bg-slate-100 dark:hover:bg-slate-800"
+            >
+              Reset Centang
+            </button>
+          </div>
+        </div>
+        <div className="w-full h-3 rounded-full bg-[#EEF2FF] dark:bg-[#1E293B] overflow-hidden">
+          <div
+            className="h-full rounded-full bg-[#15803D] dark:bg-[#D9FA4D] transition-all"
+            style={{ width: `${pct}%` }}
+          />
+        </div>
+        <p className="text-xs text-[#64748B] dark:text-[#94A3B8]">
+          Progres centang disimpan otomatis di browser perangkat kamu (tanpa perlu login).
+        </p>
+      </section>
+
+      {/* Imported Formasi Specific Requirements */}
+      {importedMeta && importedItems.length > 0 && (
+        <section className="rounded-3xl bg-white dark:bg-[#111827] border-2 border-[#3445C2]/40 dark:border-[#93B4FF]/40 p-5 sm:p-6 space-y-4">
+          <div className="flex flex-wrap items-start justify-between gap-3">
+            <div>
+              <span className="inline-block px-2.5 py-0.5 rounded-full bg-[#D9FA4D] text-[#111318] text-[11px] font-extrabold">
+                SYARAT KHUSUS FORMASI INCARAN
+              </span>
+              <h3 className="text-lg font-extrabold mt-1.5">{importedMeta.namaJabatan}</h3>
+              <p className="text-xs font-semibold text-[#475569] dark:text-[#94A3B8]">
+                {importedMeta.instansi} • {importedItems.length} dokumen resmi BKN
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={clearImported}
+              className="text-xs font-bold text-rose-600 dark:text-rose-400 hover:underline"
+            >
+              Hapus daftar impor ini
+            </button>
+          </div>
+
+          <div className="space-y-2.5">
+            {importedItems.map((item) => (
+              <label
+                key={item.id}
+                className={`flex items-start gap-3.5 p-4 rounded-2xl border cursor-pointer transition-colors ${
+                  item.checked
+                    ? "bg-[#F0FDF4] dark:bg-emerald-950/30 border-emerald-300 dark:border-emerald-800"
+                    : "bg-[#F8FAFC] dark:bg-[#0F172A] border-[#E5E9F8] dark:border-[#263348] hover:border-[#3445C2]"
+                }`}
+              >
+                <input
+                  type="checkbox"
+                  checked={item.checked}
+                  onChange={() => toggleItem(item.id)}
+                  className="mt-1 w-5 h-5 rounded accent-[#15803D] shrink-0"
+                />
+                <div className="flex-1 min-w-0 space-y-1">
+                  <p
+                    className={`text-sm leading-relaxed ${
+                      item.checked
+                        ? "line-through text-[#64748B] dark:text-[#94A3B8]"
+                        : "font-medium text-[#111318] dark:text-white"
+                    }`}
+                  >
+                    {item.label}
+                  </p>
+                  <span
+                    className={`inline-block px-2 py-0.5 rounded-full text-[10px] font-extrabold ${
+                      item.mandatory
+                        ? "bg-rose-100 dark:bg-rose-950 text-rose-700 dark:text-rose-300"
+                        : "bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300"
+                    }`}
+                  >
+                    {item.mandatory ? "Wajib" : "Opsional"}
+                  </span>
+                </div>
+              </label>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {/* Core BKN Standard Documents */}
+      <section className="rounded-3xl bg-white dark:bg-[#111827] border border-[#E5E9F8] dark:border-[#263348] p-5 sm:p-6 space-y-4">
+        <div>
+          <h3 className="text-lg font-extrabold">Dokumen Umum Standar SSCASN BKN</h3>
+          <p className="text-xs text-[#64748B] dark:text-[#94A3B8]">
+            Checklist anti-TMS (Tidak Memenuhi Syarat) yang hampir selalu diminta di seluruh instansi CPNS.
+          </p>
+        </div>
+        <div className="space-y-2.5">
+          {coreItems.map((item) => (
+            <label
+              key={item.id}
+              className={`flex items-start gap-3.5 p-4 rounded-2xl border cursor-pointer transition-colors ${
+                item.checked
+                  ? "bg-[#F0FDF4] dark:bg-emerald-950/30 border-emerald-300 dark:border-emerald-800"
+                  : "bg-[#F8FAFC] dark:bg-[#0F172A] border-[#E5E9F8] dark:border-[#263348] hover:border-[#3445C2]"
+              }`}
+            >
+              <input
+                type="checkbox"
+                checked={item.checked}
+                onChange={() => toggleItem(item.id)}
+                className="mt-1 w-5 h-5 rounded accent-[#15803D] shrink-0"
+              />
+              <div className="flex-1 min-w-0 space-y-1">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span
+                    className={`text-sm font-bold ${
+                      item.checked
+                        ? "line-through text-[#64748B] dark:text-[#94A3B8]"
+                        : "text-[#111318] dark:text-white"
+                    }`}
+                  >
+                    {item.label}
+                  </span>
+                  <span
+                    className={`px-2 py-0.5 rounded-full text-[10px] font-extrabold ${
+                      item.mandatory
+                        ? "bg-rose-100 dark:bg-rose-950 text-rose-700 dark:text-rose-300"
+                        : "bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300"
+                    }`}
+                  >
+                    {item.mandatory ? "Wajib" : "Sesuai Formasi"}
+                  </span>
+                </div>
+                {item.tip && (
+                  <p className="text-xs text-[#64748B] dark:text-[#94A3B8] leading-relaxed">
+                    {item.tip}
+                  </p>
+                )}
+              </div>
+            </label>
+          ))}
+        </div>
+      </section>
+
+      {/* Custom User Notes / Checklist Items */}
+      <section className="rounded-3xl bg-white dark:bg-[#111827] border border-[#E5E9F8] dark:border-[#263348] p-5 sm:p-6 space-y-4">
+        <h3 className="text-lg font-extrabold">Catatan &amp; Checklist Tambahan Kamu</h3>
+        <form onSubmit={addCustom} className="flex flex-col sm:flex-row gap-2.5">
+          <input
+            type="text"
+            value={customText}
+            onChange={(e) => setCustomText(e.target.value)}
+            placeholder="Tambah dokumen atau pengingat (mis. Legalisir akreditasi ke kampus)"
+            className="flex-1 min-h-[44px] px-4 rounded-xl bg-[#F8FAFC] dark:bg-[#0F172A] border border-[#DCE4F0] dark:border-[#334155] text-sm"
+          />
+          <button
+            type="submit"
+            className="min-h-[44px] px-5 rounded-xl bg-[#121728] dark:bg-[#D9FA4D] text-white dark:text-[#111318] text-sm font-bold shrink-0"
+          >
+            + Tambah Item
+          </button>
+        </form>
+
+        {customItems.length > 0 && (
+          <div className="space-y-2">
+            {customItems.map((item) => (
+              <div
+                key={item.id}
+                className="flex items-center justify-between gap-3 p-3.5 rounded-2xl bg-[#F8FAFC] dark:bg-[#0F172A] border border-[#E5E9F8] dark:border-[#263348]"
+              >
+                <label className="flex items-center gap-3 flex-1 cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={item.checked}
+                    onChange={() => toggleItem(item.id)}
+                    className="w-5 h-5 rounded accent-[#15803D]"
+                  />
+                  <span
+                    className={`text-sm font-semibold ${
+                      item.checked ? "line-through text-[#64748B]" : ""
+                    }`}
+                  >
+                    {item.label}
+                  </span>
+                </label>
+                <button
+                  type="button"
+                  onClick={() => removeItem(item.id)}
+                  aria-label="Hapus item"
+                  className="text-xs font-bold text-rose-600 dark:text-rose-400 px-2 py-1"
+                >
+                  Hapus
+                </button>
+              </div>
+            ))}
+          </div>
+        )}
+      </section>
+    </div>
+  );
+}

@@ -1,0 +1,596 @@
+import React from "react";
+import Link from "next/link";
+import { prisma } from "@/lib/prisma";
+import { requireUser } from "@/lib/auth";
+import { AppShell } from "@/components/AppShell";
+import {
+  IconBookmark,
+  IconBook,
+  IconChart,
+  IconChat,
+  IconCheckCircle,
+  IconClock,
+  IconExam,
+  IconSearch,
+  IconTrophy,
+  IconUpload,
+} from "@/components/Icons";
+import { computeStreak, formatTodayIso, SubtestScoreMap } from "@/lib/scoring";
+import { getTodayWibIso } from "@/lib/daily-quiz";
+
+export const dynamic = "force-dynamic";
+
+export default async function MemberDashboardPage() {
+  const user = await requireUser();
+  const todayIso = formatTodayIso();
+
+  const [
+    attempts,
+    totalMaterials,
+    completedMaterials,
+    activities,
+    bookmarkCount,
+    unreadMaterials,
+    activeAnnouncements,
+    todayDailyQuiz,
+  ] = await Promise.all([
+    prisma.examAttempt.findMany({
+      where: { userId: user.id },
+      include: { package: { select: { id: true, title: true, type: true } } },
+      orderBy: { startedAt: "desc" },
+      take: 10,
+    }),
+    prisma.studyMaterial.count({ where: { isPublished: true } }),
+    prisma.userMaterialProgress.count({ where: { userId: user.id, isCompleted: true } }),
+    prisma.studyActivity.findMany({
+      where: { userId: user.id },
+      orderBy: { activityDate: "desc" },
+      take: 30,
+    }),
+    prisma.questionBookmark.count({ where: { userId: user.id } }),
+    prisma.studyMaterial.findMany({
+      where: {
+        isPublished: true,
+        progress: { none: { userId: user.id, isCompleted: true } },
+      },
+      include: { topic: { include: { subtest: true } } },
+      orderBy: { orderNumber: "asc" },
+      take: 3,
+    }),
+    prisma.announcement.findMany({
+      where: { isActive: true },
+      orderBy: { createdAt: "desc" },
+      take: 1,
+    }),
+    prisma.dailyQuizAttempt.findUnique({
+      where: { userId_quizDate: { userId: user.id, quizDate: getTodayWibIso() } },
+    }),
+  ]);
+
+  const submittedAttempts = attempts.filter((a) => a.status === "SUBMITTED");
+  const skdAttempts = submittedAttempts.filter((a) => a.package.type === "SKD");
+  const avgSkd =
+    skdAttempts.length > 0
+      ? Math.round(skdAttempts.reduce((s, a) => s + a.totalScore, 0) / skdAttempts.length)
+      : null;
+
+  const passedCount = submittedAttempts.filter((a) => a.isPassed).length;
+  const passRate =
+    submittedAttempts.length > 0
+      ? Math.round((passedCount / submittedAttempts.length) * 100)
+      : 0;
+
+  const activityDates = activities.map((a) => a.activityDate);
+  const streak = computeStreak(activityDates);
+  const todayActivity = activities.find((a) => a.activityDate === todayIso);
+  const todayQuestions = todayActivity?.questionsAnswered ?? 0;
+
+  // Subtest mastery aggregation from submitted attempts
+  const subtestTotals: Record<string, { earned: number; max: number }> = {
+    TWK: { earned: 0, max: 0 },
+    TIU: { earned: 0, max: 0 },
+    TKP: { earned: 0, max: 0 },
+    SKB: { earned: 0, max: 0 },
+  };
+  for (const att of submittedAttempts) {
+    try {
+      const map = JSON.parse(att.subtestScoresJson) as SubtestScoreMap;
+      for (const [code, val] of Object.entries(map)) {
+        if (!subtestTotals[code]) subtestTotals[code] = { earned: 0, max: 0 };
+        subtestTotals[code].earned += val.score;
+        subtestTotals[code].max += val.maxScore;
+      }
+    } catch {
+      // Ignore malformed JSON
+    }
+  }
+
+  // Last 14 calendar days for activity grid
+  const activitySet = new Set(activityDates);
+  const last14Days = Array.from({ length: 14 }, (_, idx) => {
+    const dt = new Date();
+    dt.setDate(dt.getDate() - (13 - idx));
+    const iso = `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, "0")}-${String(dt.getDate()).padStart(2, "0")}`;
+    return {
+      iso,
+      dayNum: dt.getDate(),
+      active: activitySet.has(iso),
+      isToday: iso === todayIso,
+    };
+  });
+
+  const materialPct =
+    totalMaterials > 0 ? Math.round((completedMaterials / totalMaterials) * 100) : 0;
+
+  const donutRadius = 42;
+  const donutCircumference = 2 * Math.PI * donutRadius;
+  const donutOffset = donutCircumference - (passRate / 100) * donutCircumference;
+
+  return (
+    <AppShell user={user} mode="member" title="Dashboard Peserta">
+      <div className="space-y-6">
+        {/* Latest Active Announcement (compact single banner so KPIs stay above the fold) */}
+        {activeAnnouncements.length > 0 && (
+          <section aria-label="Pengumuman terbaru">
+            {activeAnnouncements.map((ann) => (
+              <div
+                key={ann.id}
+                className="rounded-2xl bg-[#121728] text-white p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border border-[#263348]"
+              >
+                <div className="space-y-1 min-w-0">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="px-2.5 py-0.5 rounded-full bg-[#D9FA4D] text-[#111318] text-[11px] font-extrabold">
+                      {ann.badge}
+                    </span>
+                    <h2 className="text-sm sm:text-base font-extrabold">{ann.title}</h2>
+                  </div>
+                  <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">{ann.body}</p>
+                </div>
+                <div className="flex items-center gap-2 shrink-0">
+                  {ann.ctaLabel && ann.ctaHref && (
+                    ann.ctaHref.startsWith("https://") ? (
+                      <a
+                        href={ann.ctaHref}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center justify-center min-h-[44px] px-4 rounded-xl bg-[#D9FA4D] hover:bg-[#C8F03A] text-[#111318] text-xs font-extrabold transition-colors"
+                      >
+                        {ann.ctaLabel}
+                      </a>
+                    ) : (
+                      <Link
+                        href={ann.ctaHref}
+                        prefetch={false}
+                        className="inline-flex items-center justify-center min-h-[44px] px-4 rounded-xl bg-[#D9FA4D] hover:bg-[#C8F03A] text-[#111318] text-xs font-extrabold transition-colors"
+                      >
+                        {ann.ctaLabel}
+                      </Link>
+                    )
+                  )}
+                  <Link
+                    href="/changelog"
+                    className="inline-flex items-center justify-center min-h-[44px] px-3.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-bold transition-colors"
+                  >
+                    Changelog
+                  </Link>
+                </div>
+              </div>
+            ))}
+          </section>
+        )}
+
+        {/* Welcome Banner first for clear personal orientation */}
+        <section className="rounded-2xl bg-[#E8F1FD] dark:bg-[#172554] border border-blue-200 dark:border-blue-900 p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="space-y-1">
+            <p className="text-sm font-medium text-[#174AC0] dark:text-[#60A5FA]">
+              Selamat Datang kembali,
+            </p>
+            <h2 className="text-2xl font-extrabold text-[#0F172A] dark:text-white tracking-tight">
+              {user.name}!
+            </h2>
+            <p className="text-sm text-[#475569] dark:text-slate-300">
+              {user.targetFormasi
+                ? `Target formasi SKB: ${user.targetFormasi.name}${user.targetInstansi ? ` (${user.targetInstansi})` : ""}`
+                : "Atur target instansi & formasi SKB di menu Profil agar rekomendasi makin tepat."}
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-2.5 shrink-0">
+            <Link
+              href="/ai-tutor"
+              className="inline-flex items-center justify-center gap-2 min-h-[44px] px-4 rounded-lg bg-[#121728] dark:bg-[#D9FA4D] text-[#D9FA4D] dark:text-[#111318] text-sm font-extrabold hover:opacity-90 transition-opacity"
+            >
+              <IconChat className="w-4 h-4 shrink-0" />
+              <span>AI Tutor CPNS</span>
+            </Link>
+            <Link
+              href="/progress"
+              className="inline-flex items-center justify-center min-h-[44px] px-4 rounded-lg bg-white dark:bg-[#111827] border border-[#DCE4F0] dark:border-[#263348] text-sm font-semibold hover:border-[#1D5CE5]"
+            >
+              Radar Kelemahan
+            </Link>
+            <Link
+              href="/tryouts/skd"
+              className="inline-flex items-center justify-center min-h-[44px] px-5 rounded-lg bg-[#1D5CE5] hover:bg-[#174AC0] text-white text-sm font-semibold transition-colors"
+            >
+              Mulai Tryout SKD
+            </Link>
+          </div>
+        </section>
+
+        {/* Daily Challenge 5-Question Strip */}
+        <section className="rounded-2xl bg-white dark:bg-[#111827] border border-[#DCE4F0] dark:border-[#263348] p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="space-y-1">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="text-xs font-extrabold text-[#174AC0] dark:text-[#60A5FA]">
+                Kuis harian 5 soal
+              </span>
+              {todayDailyQuiz ? (
+                <span className="text-xs font-bold text-[#15803D] dark:text-[#4ADE80]">
+                  • Selesai hari ini (Skor {todayDailyQuiz.score}/{todayDailyQuiz.maxScore})
+                </span>
+              ) : (
+                <span className="text-xs font-semibold text-[#475569] dark:text-[#94A3B8]">
+                  • 3 menit (2 TWK, 2 TIU, 1 TKP)
+                </span>
+              )}
+            </div>
+            <p className="text-sm font-bold text-[#0F172A] dark:text-white">
+              {todayDailyQuiz
+                ? "Streak harianmu sudah aman! Lihat pembahasan & papan skor hari ini."
+                : "Kerjakan 5 soal harian hari ini untuk menjaga Streak belajarmu!"}
+            </p>
+          </div>
+          <Link
+            href="/daily"
+            prefetch={false}
+            className="inline-flex items-center justify-center min-h-[44px] px-5 rounded-xl bg-[#1D5CE5] hover:bg-[#174AC0] text-white text-xs sm:text-sm font-bold shrink-0 transition-colors"
+          >
+            {todayDailyQuiz ? "Lihat Skor Harian" : "Mulai Kuis Harian"}
+          </Link>
+        </section>
+
+        {/* 5 SRMS KPI Cards (100% real DB metrics) */}
+        <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-3.5">
+          <div className="bg-white dark:bg-[#111827] border border-[#DCE4F0] dark:border-[#263348] rounded-xl p-4 flex items-center gap-3.5">
+            <div className="w-11 h-11 rounded-xl bg-[#E8F1FD] dark:bg-[#172554] text-[#1D5CE5] dark:text-[#60A5FA] flex items-center justify-center shrink-0">
+              <IconExam className="w-5 h-5" />
+            </div>
+            <div className="min-w-0">
+              <p className="text-xs text-[#475569] dark:text-[#94A3B8] truncate">Rata-rata SKD</p>
+              <p className="text-xl font-extrabold tabular-nums">
+                {avgSkd !== null ? avgSkd : "-"}
+              </p>
+              <p className="text-xs font-medium text-[#174AC0] dark:text-[#60A5FA]">
+                {skdAttempts.length} sesi SKD
+              </p>
+            </div>
+          </div>
+
+          <div className="bg-white dark:bg-[#111827] border border-[#DCE4F0] dark:border-[#263348] rounded-xl p-4 flex items-center gap-3.5">
+            <div className="w-11 h-11 rounded-xl bg-[#DCFCE7] dark:bg-green-950/50 text-[#15803D] dark:text-[#4ADE80] flex items-center justify-center shrink-0">
+              <IconBook className="w-5 h-5" />
+            </div>
+            <div className="min-w-0">
+              <p className="text-xs text-[#475569] dark:text-[#94A3B8] truncate">Materi Terbaca</p>
+              <p className="text-xl font-extrabold tabular-nums">
+                {completedMaterials}/{totalMaterials}
+              </p>
+              <p className="text-xs font-medium text-[#15803D] dark:text-[#4ADE80]">
+                {materialPct}% selesai
+              </p>
+            </div>
+          </div>
+
+          <div className="bg-white dark:bg-[#111827] border border-[#DCE4F0] dark:border-[#263348] rounded-xl p-4 flex items-center gap-3.5">
+            <div className="w-11 h-11 rounded-xl bg-indigo-50 dark:bg-indigo-950/50 text-indigo-700 dark:text-indigo-300 flex items-center justify-center shrink-0">
+              <IconCheckCircle className="w-5 h-5" />
+            </div>
+            <div className="min-w-0">
+              <p className="text-xs text-[#475569] dark:text-[#94A3B8] truncate">Tryout Selesai</p>
+              <p className="text-xl font-extrabold tabular-nums">{submittedAttempts.length}</p>
+              <p className="text-xs font-medium text-indigo-700 dark:text-indigo-300">
+                {passedCount} lulus PG
+              </p>
+            </div>
+          </div>
+
+          <div className="bg-white dark:bg-[#111827] border border-[#DCE4F0] dark:border-[#263348] rounded-xl p-4 flex items-center gap-3.5">
+            <div className="w-11 h-11 rounded-xl bg-[#FEF3C7] dark:bg-amber-950/50 text-[#92400E] dark:text-[#FACC15] flex items-center justify-center shrink-0">
+              <IconClock className="w-5 h-5" />
+            </div>
+            <div className="min-w-0">
+              <p className="text-xs text-[#475569] dark:text-[#94A3B8] truncate">Streak Belajar</p>
+              <p className="text-xl font-extrabold tabular-nums">{streak} hari</p>
+              <p className="text-xs font-medium text-[#92400E] dark:text-[#FACC15]">
+                Berturut-turut
+              </p>
+            </div>
+          </div>
+
+          <div className="sm:col-span-2 lg:col-span-1 bg-white dark:bg-[#111827] border border-[#DCE4F0] dark:border-[#263348] rounded-xl p-4 flex items-center gap-3.5">
+            <div className="w-11 h-11 rounded-xl bg-[#FEE2E2] dark:bg-red-950/50 text-[#B91C1C] dark:text-[#F87171] flex items-center justify-center shrink-0">
+              <IconBookmark className="w-5 h-5" />
+            </div>
+            <div className="min-w-0">
+              <p className="text-xs text-[#475569] dark:text-[#94A3B8] truncate">Target Harian</p>
+              <p className="text-xl font-extrabold tabular-nums">
+                {todayQuestions}/{user.dailyTargetQuestions}
+              </p>
+              <p className="text-xs font-medium text-[#475569] dark:text-[#94A3B8]">
+                {bookmarkCount} bookmark
+              </p>
+            </div>
+          </div>
+        </section>
+
+        {/* Middle Row: Recent Results + Notice/Recommendation Board */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <section className="lg:col-span-7 bg-white dark:bg-[#111827] border border-[#DCE4F0] dark:border-[#263348] rounded-2xl p-5 space-y-4">
+            <div className="flex items-center justify-between gap-2">
+              <h3 className="font-bold text-base">Hasil Tryout Terakhir</h3>
+              <Link
+                href="/progress"
+                className="inline-flex items-center min-h-[44px] px-2 text-xs font-semibold text-[#1D5CE5] dark:text-[#60A5FA] hover:underline"
+              >
+                Lihat Semua Riwayat
+              </Link>
+            </div>
+
+            {attempts.length === 0 ? (
+              <div className="p-6 rounded-xl bg-[#F4F7FB] dark:bg-[#1E293B] text-center space-y-3">
+                <p className="text-sm font-semibold">Belum ada riwayat simulasi CAT.</p>
+                <p className="text-xs text-[#475569] dark:text-[#94A3B8]">
+                  Mulai dari Tryout SKD Terpadu untuk mengukur kesiapan TWK, TIU, dan TKP kamu.
+                </p>
+                <Link
+                  href="/tryouts/skd"
+                  className="inline-flex items-center justify-center min-h-[44px] px-4 rounded-lg bg-[#1D5CE5] text-white text-sm font-semibold"
+                >
+                  Mulai Tryout Pertama
+                </Link>
+              </div>
+            ) : (
+              <div className="overflow-x-auto">
+                <table className="w-full text-sm text-left">
+                  <thead className="text-xs text-[#475569] dark:text-[#94A3B8] border-b border-[#DCE4F0] dark:border-[#263348]">
+                    <tr>
+                      <th className="py-2.5 pr-3">Paket Latihan</th>
+                      <th className="py-2.5 px-2">Status</th>
+                      <th className="py-2.5 px-2 text-right">Skor</th>
+                      <th className="py-2.5 pl-2 text-right">Aksi</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-[#DCE4F0] dark:divide-[#263348]">
+                    {attempts.slice(0, 5).map((att) => (
+                      <tr key={att.id}>
+                        <td className="py-3 pr-3">
+                          <p className="font-semibold text-sm">{att.package.title}</p>
+                          <p className="text-xs text-[#475569] dark:text-[#94A3B8]">
+                            Percobaan #{att.attemptNumber} •{" "}
+                            {new Date(att.startedAt).toLocaleDateString("id-ID", {
+                              day: "2-digit",
+                              month: "short",
+                              year: "numeric",
+                            })}
+                          </p>
+                        </td>
+                        <td className="py-3 px-2">
+                          {att.status === "CANCELLED" || (att.status === "IN_PROGRESS" && att.strictMode) ? (
+                            <span className="inline-block px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-xs font-bold">
+                              Tidak Selesai
+                            </span>
+                          ) : att.status === "IN_PROGRESS" ? (
+                            <span className="inline-block px-2 py-0.5 rounded-md bg-[#FEF3C7] dark:bg-amber-950/60 text-[#92400E] dark:text-[#FACC15] text-xs font-bold">
+                              Berlangsung
+                            </span>
+                          ) : att.isPassed ? (
+                            <span className="inline-block px-2 py-0.5 rounded-md bg-[#DCFCE7] dark:bg-green-950/50 text-[#15803D] dark:text-[#4ADE80] text-xs font-bold">
+                              Lulus PG
+                            </span>
+                          ) : (
+                            <span className="inline-block px-2 py-0.5 rounded-md bg-[#FEE2E2] dark:bg-red-950/50 text-[#B91C1C] dark:text-[#F87171] text-xs font-bold">
+                              Belum PG
+                            </span>
+                          )}
+                        </td>
+                        <td className="py-3 px-2 text-right font-extrabold tabular-nums">
+                          {att.status === "SUBMITTED" ? att.totalScore : "-"}
+                        </td>
+                        <td className="py-2 pl-2 text-right">
+                          {att.status === "CANCELLED" || (att.status === "IN_PROGRESS" && att.strictMode) ? (
+                            <span className="text-xs text-[#475569] dark:text-[#94A3B8]">Ditutup</span>
+                          ) : att.status === "IN_PROGRESS" ? (
+                            <Link
+                              href={`/exam/${att.id}`}
+                              className="inline-flex items-center min-h-[44px] px-2 text-xs font-bold text-[#1D5CE5] dark:text-[#60A5FA] hover:underline"
+                            >
+                              Lanjutkan
+                            </Link>
+                          ) : (
+                            <Link
+                              href={`/history/${att.id}/review`}
+                              className="inline-flex items-center min-h-[44px] px-2 text-xs font-bold text-[#1D5CE5] dark:text-[#60A5FA] hover:underline"
+                            >
+                              Pembahasan
+                            </Link>
+                          )}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )}
+          </section>
+
+          {/* Notice Board / Rekomendasi Belajar */}
+          <section className="lg:col-span-5 bg-white dark:bg-[#111827] border border-[#DCE4F0] dark:border-[#263348] rounded-2xl p-5 space-y-4">
+            <div className="flex items-center justify-between gap-2">
+              <h3 className="font-bold text-base">Rekomendasi Materi Berikutnya</h3>
+              <Link
+                href="/materials"
+                className="inline-flex items-center min-h-[44px] px-2 text-xs font-semibold text-[#1D5CE5] dark:text-[#60A5FA] hover:underline"
+              >
+                Semua Materi
+              </Link>
+            </div>
+
+            {unreadMaterials.length === 0 ? (
+              <div className="p-4 rounded-xl bg-[#DCFCE7] dark:bg-green-950/40 text-sm font-semibold text-[#15803D] dark:text-[#4ADE80]">
+                Semua modul rangkuman sudah kamu selesaikan. Fokus pertajam kecepatan di Simulasi CAT!
+              </div>
+            ) : (
+              <ul className="space-y-3">
+                {unreadMaterials.map((m) => (
+                  <li key={m.id}>
+                    <Link
+                      href={`/materials/${m.slug}`}
+                      className="flex items-start gap-3 p-3 rounded-xl bg-[#F4F7FB] dark:bg-[#1E293B] hover:border-[#1D5CE5] border border-transparent transition-colors"
+                    >
+                      <span className="w-9 h-9 rounded-lg bg-[#E8F1FD] dark:bg-[#172554] text-[#174AC0] dark:text-[#60A5FA] font-bold text-xs flex items-center justify-center shrink-0">
+                        {m.topic.subtest.code}
+                      </span>
+                      <div className="min-w-0">
+                        <p className="text-sm font-bold leading-snug">{m.title}</p>
+                        <p className="text-xs text-[#475569] dark:text-[#94A3B8] mt-0.5 line-clamp-2">
+                          {m.summary}
+                        </p>
+                        <p className="text-xs font-semibold text-[#1D5CE5] dark:text-[#60A5FA] mt-1">
+                          Estimasi baca {m.estimatedReadMin} menit
+                        </p>
+                      </div>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </section>
+        </div>
+
+        {/* Bottom Row: Activity Calendar, Quick Access (6 tiles), Performance Overview Donut */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          {/* Study Activity 14-day Calendar */}
+          <section className="bg-white dark:bg-[#111827] border border-[#DCE4F0] dark:border-[#263348] rounded-2xl p-5 space-y-4">
+            <div className="flex items-center justify-between">
+              <h3 className="font-bold text-base">Aktivitas 14 Hari Terakhir</h3>
+              <span className="text-xs font-semibold text-[#1D5CE5] dark:text-[#60A5FA]">
+                {activities.length} hari aktif
+              </span>
+            </div>
+            <div className="grid grid-cols-7 gap-2">
+              {last14Days.map((d) => (
+                <div
+                  key={d.iso}
+                  aria-label={`${d.iso}: ${d.active ? "Aktif belajar" : "Belum ada aktivitas"}`}
+                  title={`${d.iso}: ${d.active ? "Aktif belajar" : "Belum ada aktivitas"}`}
+                  className={`relative h-10 rounded-lg flex flex-col items-center justify-center text-xs font-bold tabular-nums border ${
+                    d.active
+                      ? "bg-[#1D5CE5] border-[#1D5CE5] text-white"
+                      : d.isToday
+                        ? "border-2 border-dashed border-[#1D5CE5] text-[#1D5CE5] dark:text-[#60A5FA] bg-[#E8F1FD] dark:bg-[#172554]"
+                        : "bg-[#F4F7FB] dark:bg-[#1E293B] border-[#DCE4F0] dark:border-[#263348] text-[#475569] dark:text-[#94A3B8]"
+                  }`}
+                >
+                  <span>{d.dayNum}</span>
+                  {d.active && (
+                    <span
+                      aria-hidden="true"
+                      className="w-1.5 h-1.5 rounded-full bg-[#D9FA4D] mt-0.5"
+                    />
+                  )}
+                </div>
+              ))}
+            </div>
+            <p className="text-xs text-[#475569] dark:text-[#94A3B8]">
+              Kotak biru bertitik menandakan hari kamu menyelesaikan materi atau simulasi CAT; garis putus menandai hari ini.
+            </p>
+          </section>
+
+          {/* Quick Access (6 high-value CPNS 2026 tools) */}
+          <section className="bg-white dark:bg-[#111827] border border-[#DCE4F0] dark:border-[#263348] rounded-2xl p-5 space-y-4">
+            <h3 className="font-bold text-base">Akses Cepat 2026</h3>
+            <div className="grid grid-cols-3 gap-2.5">
+              {[
+                { href: "/tryout-akbar", label: "Tryout Akbar", icon: <IconTrophy className="w-5 h-5" />, bg: "bg-[#FEF3C7] dark:bg-amber-950/50 text-[#92400E] dark:text-[#FACC15]" },
+                { href: "/formasi", label: "Cari Formasi", icon: <IconSearch className="w-5 h-5" />, bg: "bg-[#E8F1FD] dark:bg-[#172554] text-[#1D5CE5] dark:text-[#60A5FA]" },
+                { href: "/checklist", label: "Anti-TMS", icon: <IconBookmark className="w-5 h-5" />, bg: "bg-[#DCFCE7] dark:bg-green-950/50 text-[#15803D] dark:text-[#4ADE80]" },
+                { href: "/alat-berkas", label: "Alat Berkas", icon: <IconUpload className="w-5 h-5" />, bg: "bg-indigo-50 dark:bg-indigo-950/50 text-indigo-700 dark:text-indigo-300" },
+                { href: "/calculator", label: "Simulasi 3x", icon: <IconChart className="w-5 h-5" />, bg: "bg-sky-50 dark:bg-sky-950/50 text-sky-700 dark:text-sky-300" },
+                { href: "/ai-tutor", label: "AI Tutor", icon: <IconChat className="w-5 h-5" />, bg: "bg-[#121728] text-[#D9FA4D]" },
+              ].map((tile) => (
+                <Link
+                  key={tile.href}
+                  href={tile.href}
+                  className="p-3 rounded-xl bg-[#F4F7FB] dark:bg-[#1E293B] hover:border-[#1D5CE5] border border-transparent flex flex-col items-center justify-center gap-2 text-center transition-colors min-h-[84px]"
+                >
+                  <span className={`w-9 h-9 rounded-lg flex items-center justify-center ${tile.bg}`}>
+                    {tile.icon}
+                  </span>
+                  <span className="text-xs font-semibold">{tile.label}</span>
+                </Link>
+              ))}
+            </div>
+          </section>
+
+          {/* Performance Overview Donut (SRMS-style) */}
+          <section className="md:col-span-2 lg:col-span-1 bg-white dark:bg-[#111827] border border-[#DCE4F0] dark:border-[#263348] rounded-2xl p-5 space-y-4">
+            <div className="flex items-center justify-between">
+              <h3 className="font-bold text-base">Tingkat Kelulusan PG</h3>
+              <Link
+                href="/progress"
+                className="inline-flex items-center min-h-[44px] px-2 text-xs font-semibold text-[#1D5CE5] dark:text-[#60A5FA] hover:underline"
+              >
+                Detail
+              </Link>
+            </div>
+            <div className="flex items-center gap-5">
+              <div className="relative w-28 h-28 shrink-0">
+                <svg viewBox="0 0 100 100" className="w-full h-full -rotate-90" aria-hidden="true">
+                  <circle
+                    cx="50"
+                    cy="50"
+                    r={donutRadius}
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="10"
+                    className="text-slate-200 dark:text-slate-700"
+                  />
+                  <circle
+                    cx="50"
+                    cy="50"
+                    r={donutRadius}
+                    fill="none"
+                    stroke="#1D5CE5"
+                    strokeWidth="10"
+                    strokeLinecap="round"
+                    strokeDasharray={donutCircumference}
+                    strokeDashoffset={donutOffset}
+                  />
+                </svg>
+                <div className="absolute inset-0 flex flex-col items-center justify-center">
+                  <span className="text-xl font-extrabold tabular-nums">{passRate}%</span>
+                  <span className="text-[11px] text-[#475569] dark:text-[#94A3B8]">Lulus PG</span>
+                </div>
+              </div>
+
+              <div className="flex-1 space-y-2 text-xs">
+                {(["TWK", "TIU", "TKP", "SKB"] as const).map((code) => {
+                  const st = subtestTotals[code];
+                  const pct = st && st.max > 0 ? Math.round((st.earned / st.max) * 100) : null;
+                  return (
+                    <div key={code} className="flex items-center justify-between">
+                      <span className="font-semibold">{code}</span>
+                      <span className="tabular-nums text-[#475569] dark:text-[#94A3B8] font-medium">
+                        {pct !== null ? `${pct}% akurasi` : "Belum dites"}
+                      </span>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </AppShell>
+  );
+}

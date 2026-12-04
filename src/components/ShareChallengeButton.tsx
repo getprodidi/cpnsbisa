@@ -1,0 +1,125 @@
+"use client";
+
+import React, { useState } from "react";
+import { IconCheckCircle, IconClose, IconLink } from "@/components/Icons";
+
+interface ShareChallengeButtonProps {
+  title: string;
+  message: string;
+  url?: string;
+  compact?: boolean;
+}
+
+export function ShareChallengeButton({
+  title,
+  message,
+  url = "https://cpnsbisa.web.id",
+  compact = false,
+}: ShareChallengeButtonProps) {
+  const [open, setOpen] = useState(false);
+  const [copied, setCopied] = useState(false);
+
+  const fullText = `${message}\n${url}`;
+  const waHref = `https://wa.me/?text=${encodeURIComponent(fullText)}`;
+  const threadsHref = `https://www.threads.net/intent/post?text=${encodeURIComponent(fullText)}`;
+  const xHref = `https://twitter.com/intent/tweet?text=${encodeURIComponent(fullText)}`;
+
+  const handleTrigger = async () => {
+    if (typeof navigator !== "undefined" && typeof navigator.share === "function") {
+      try {
+        await navigator.share({ title, text: message, url });
+        return;
+      } catch {
+        // User cancelled or browser rejected; open fallback popover
+      }
+    }
+    setOpen((v) => !v);
+  };
+
+  const handleCopy = async () => {
+    try {
+      await navigator.clipboard.writeText(fullText);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      // ignore clipboard errors
+    }
+  };
+
+  return (
+    <div className="relative inline-block">
+      <button
+        type="button"
+        onClick={handleTrigger}
+        aria-expanded={open}
+        className={`inline-flex items-center justify-center gap-1.5 rounded-lg font-bold transition-colors border ${
+          compact
+            ? "min-h-[44px] px-3.5 text-xs bg-white dark:bg-[#1E293B] hover:border-[#1D5CE5] text-[#0F172A] dark:text-slate-100 border-[#DCE4F0] dark:border-[#263348]"
+            : "min-h-[44px] px-4 text-xs sm:text-sm bg-white dark:bg-[#1E293B] hover:border-[#1D5CE5] text-[#0F172A] dark:text-slate-100 border-[#DCE4F0] dark:border-[#263348]"
+        }`}
+      >
+        <IconLink className="w-4 h-4 shrink-0" />
+        <span>Tantang Teman</span>
+      </button>
+
+      {open && (
+        <div className="absolute right-0 sm:left-0 mt-2 z-40 w-64 rounded-2xl bg-white dark:bg-[#111827] border border-[#DCE4F0] dark:border-[#334155] shadow-xl p-3 space-y-2">
+          <div className="flex items-center justify-between pb-1.5 border-b border-[#E5E9F8] dark:border-[#263348]">
+            <span className="text-xs font-extrabold text-[#111318] dark:text-white">
+              Bagikan Tantangan
+            </span>
+            <button
+              type="button"
+              onClick={() => setOpen(false)}
+              aria-label="Tutup menu bagikan"
+              className="min-h-[44px] min-w-[44px] -my-2 -mr-2 rounded-lg inline-flex items-center justify-center text-[#475569] dark:text-slate-300 hover:bg-[#F4F7FB] dark:hover:bg-[#1E293B]"
+            >
+              <IconClose className="w-4 h-4" />
+            </button>
+          </div>
+          <a
+            href={waHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => setOpen(false)}
+            className="flex items-center justify-between w-full min-h-[44px] px-3 rounded-xl bg-[#ECFDF5] dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 text-xs font-bold hover:bg-emerald-100"
+          >
+            <span>Kirim ke WhatsApp</span>
+          </a>
+          <a
+            href={threadsHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => setOpen(false)}
+            className="flex items-center justify-between w-full min-h-[44px] px-3 rounded-xl bg-[#F4F7FB] dark:bg-[#1E293B] text-[#111318] dark:text-white text-xs font-bold hover:bg-slate-200 dark:hover:bg-slate-700"
+          >
+            <span>Bagikan ke Threads</span>
+          </a>
+          <a
+            href={xHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => setOpen(false)}
+            className="flex items-center justify-between w-full min-h-[44px] px-3 rounded-xl bg-[#F4F7FB] dark:bg-[#1E293B] text-[#111318] dark:text-white text-xs font-bold hover:bg-slate-200 dark:hover:bg-slate-700"
+          >
+            <span>Bagikan ke X / Twitter</span>
+          </a>
+          <button
+            type="button"
+            onClick={handleCopy}
+            className="flex items-center justify-center gap-1.5 w-full min-h-[44px] px-3 rounded-xl bg-[#121728] text-white text-xs font-bold hover:bg-[#1E293B]"
+          >
+            {copied ? (
+              <>
+                <IconCheckCircle className="w-4 h-4 text-[#4ADE80] shrink-0" />
+                <span>Teks Tantangan Disalin</span>
+              </>
+            ) : (
+              <span>Salin Teks Tantangan</span>
+            )}
+          </button>
+        </div>
+      )}
+    </div>
+  );
+}

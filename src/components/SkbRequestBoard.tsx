@@ -1,0 +1,336 @@
+"use client";
+
+import React, { useCallback, useEffect, useState } from "react";
+
+interface SkbRequestItem {
+  id: string;
+  title: string;
+  instansi: string;
+  notes: string;
+  status: "OPEN" | "IN_PROGRESS" | "DONE" | string;
+  createdAt: string;
+  authorName: string;
+  isMine: boolean;
+  voteCount: number;
+  hasVoted: boolean;
+}
+
+const STATUS_BADGE: Record<string, { label: string; cls: string }> = {
+  OPEN: {
+    label: "Terbuka (Vote)",
+    cls: "bg-[#E8F1FD] dark:bg-[#172554] text-[#174AC0] dark:text-[#60A5FA]",
+  },
+  IN_PROGRESS: {
+    label: "Sedang Disusun",
+    cls: "bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300",
+  },
+  DONE: {
+    label: "✓ Sudah Tersedia",
+    cls: "bg-[#DCFCE7] dark:bg-emerald-950/60 text-[#15803D] dark:text-emerald-300",
+  },
+};
+
+export function SkbRequestBoard() {
+  const [items, setItems] = useState<SkbRequestItem[]>([]);
+  const [isAdmin, setIsAdmin] = useState(false);
+  const [loading, setLoading] = useState(true);
+  const [showForm, setShowForm] = useState(false);
+  const [title, setTitle] = useState("");
+  const [instansi, setInstansi] = useState("");
+  const [notes, setNotes] = useState("");
+  const [submitting, setSubmitting] = useState(false);
+  const [busyId, setBusyId] = useState<string | null>(null);
+  const [error, setError] = useState<string | null>(null);
+
+  const loadItems = useCallback(async () => {
+    try {
+      const res = await fetch("/api/skb-requests", { cache: "no-store" });
+      if (!res.ok) return;
+      const data = await res.json();
+      setItems(Array.isArray(data.items) ? data.items : []);
+      setIsAdmin(Boolean(data.isAdmin));
+    } finally {
+      setLoading(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    loadItems();
+  }, [loadItems]);
+
+  async function handleSubmit(e: React.FormEvent) {
+    e.preventDefault();
+    setError(null);
+    if (title.trim().length < 4) {
+      setError("Tulis nama jabatan/formasi minimal 4 karakter.");
+      return;
+    }
+    setSubmitting(true);
+    try {
+      const res = await fetch("/api/skb-requests", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          title: title.trim(),
+          instansi: instansi.trim(),
+          notes: notes.trim(),
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        setError(data.error || "Gagal mengirim request.");
+        return;
+      }
+      setTitle("");
+      setInstansi("");
+      setNotes("");
+      setShowForm(false);
+      await loadItems();
+    } catch {
+      setError("Koneksi bermasalah. Coba lagi.");
+    } finally {
+      setSubmitting(false);
+    }
+  }
+
+  async function handleVote(id: string) {
+    setBusyId(id);
+    setError(null);
+    try {
+      const res = await fetch("/api/skb-requests", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ id, action: "vote" }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        setError(data.error || "Gagal melakukan vote.");
+        return;
+      }
+      setItems((prev) =>
+        prev
+          .map((item) =>
+            item.id === id
+              ? { ...item, hasVoted: Boolean(data.hasVoted), voteCount: Number(data.voteCount) }
+              : item
+          )
+          .sort((a, b) => {
+            if (a.status === "DONE" && b.status !== "DONE") return 1;
+            if (a.status !== "DONE" && b.status === "DONE") return -1;
+            return b.voteCount - a.voteCount;
+          })
+      );
+    } finally {
+      setBusyId(null);
+    }
+  }
+
+  async function handleStatusChange(id: string, status: "OPEN" | "IN_PROGRESS" | "DONE") {
+    setBusyId(id);
+    try {
+      const res = await fetch("/api/skb-requests", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ id, action: "status", status }),
+      });
+      if (res.ok) await loadItems();
+    } finally {
+      setBusyId(null);
+    }
+  }
+
+  async function handleDelete(id: string) {
+    setBusyId(id);
+    try {
+      const res = await fetch(`/api/skb-requests?id=${encodeURIComponent(id)}`, {
+        method: "DELETE",
+      });
+      if (res.ok) {
+        setItems((prev) => prev.filter((item) => item.id !== id));
+      }
+    } finally {
+      setBusyId(null);
+    }
+  }
+
+  return (
+    <section
+      id="request-skb"
+      className="bg-white dark:bg-[#111827] border border-[#DCE4F0] dark:border-[#263348] rounded-2xl p-5 sm:p-6 space-y-5"
+    >
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <span className="inline-block px-2.5 py-0.5 rounded-full bg-[#D9FA4D] text-[#111318] text-[11px] font-extrabold">
+            🗳️ BOARD REQUEST SOAL SKB
+          </span>
+          <h2 className="text-lg font-extrabold mt-1">
+            Formasi SKB Kamu Belum Ada? Request &amp; Upvote di Sini!
+          </h2>
+          <p className="text-xs sm:text-sm text-[#475569] dark:text-[#94A3B8] mt-0.5">
+            Formasi dengan vote terbanyak akan diprioritaskan tim CPNSbisa untuk dibuatkan paket soal
+            SKB lengkap + pembahasannya.
+          </p>
+        </div>
+        <button
+          type="button"
+          onClick={() => setShowForm((v) => !v)}
+          className="inline-flex items-center justify-center min-h-[42px] px-4 rounded-xl bg-[#1D5CE5] hover:bg-[#174AC0] text-white text-xs sm:text-sm font-extrabold shrink-0 transition-colors"
+        >
+          {showForm ? "Tutup Form" : "+ Request Formasi SKB Baru"}
+        </button>
+      </div>
+
+      {error && (
+        <div className="px-4 py-2.5 rounded-xl bg-red-50 dark:bg-red-950/50 border border-red-200 dark:border-red-800 text-xs font-bold text-red-700 dark:text-red-300">
+          {error}
+        </div>
+      )}
+
+      {showForm && (
+        <form
+          onSubmit={handleSubmit}
+          className="rounded-2xl bg-[#F8FAFC] dark:bg-[#0B1120] border border-[#DCE4F0] dark:border-[#263348] p-4 sm:p-5 space-y-3"
+        >
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div className="space-y-1">
+              <label htmlFor="skb-req-title" className="text-xs font-extrabold block">
+                Nama Jabatan / Formasi SKB *
+              </label>
+              <input
+                id="skb-req-title"
+                type="text"
+                required
+                maxLength={90}
+                value={title}
+                onChange={(e) => setTitle(e.target.value)}
+                placeholder="Contoh: Penyuluh Pertanian Ahli Pertama"
+                className="w-full min-h-[42px] px-3 rounded-xl bg-white dark:bg-[#111827] border border-[#CBD5E1] dark:border-[#334155] text-sm"
+              />
+            </div>
+            <div className="space-y-1">
+              <label htmlFor="skb-req-instansi" className="text-xs font-extrabold block">
+                Instansi Target (Opsional)
+              </label>
+              <input
+                id="skb-req-instansi"
+                type="text"
+                maxLength={60}
+                value={instansi}
+                onChange={(e) => setInstansi(e.target.value)}
+                placeholder="Contoh: Kementan / Pemda / Kemenkumham"
+                className="w-full min-h-[42px] px-3 rounded-xl bg-white dark:bg-[#111827] border border-[#CBD5E1] dark:border-[#334155] text-sm"
+              />
+            </div>
+          </div>
+          <div className="space-y-1">
+            <label htmlFor="skb-req-notes" className="text-xs font-extrabold block">
+              Materi / Kisi-kisi yang Diharapkan (Opsional)
+            </label>
+            <input
+              id="skb-req-notes"
+              type="text"
+              maxLength={220}
+              value={notes}
+              onChange={(e) => setNotes(e.target.value)}
+              placeholder="Contoh: UU terkait, studi kasus teknis, atau kisi-kisi PermenPANRB"
+              className="w-full min-h-[42px] px-3 rounded-xl bg-white dark:bg-[#111827] border border-[#CBD5E1] dark:border-[#334155] text-sm"
+            />
+          </div>
+          <div className="flex justify-end">
+            <button
+              type="submit"
+              disabled={submitting}
+              className="min-h-[42px] px-5 rounded-xl bg-[#D9FA4D] hover:bg-[#C8F03A] disabled:opacity-50 text-[#111318] text-xs sm:text-sm font-extrabold"
+            >
+              {submitting ? "Mengirim..." : "Kirim Request & Vote"}
+            </button>
+          </div>
+        </form>
+      )}
+
+      {loading ? (
+        <p className="text-xs text-slate-400 text-center py-6">Memuat daftar request SKB...</p>
+      ) : items.length === 0 ? (
+        <p className="text-xs text-slate-400 text-center py-6">Belum ada request formasi SKB.</p>
+      ) : (
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+          {items.map((item) => {
+            const st = STATUS_BADGE[item.status] ?? STATUS_BADGE.OPEN;
+            return (
+              <div
+                key={item.id}
+                className="rounded-xl bg-[#F8FAFC] dark:bg-[#0B1120] border border-[#DCE4F0] dark:border-[#263348] p-4 flex items-start gap-3.5"
+              >
+                <button
+                  type="button"
+                  disabled={busyId === item.id}
+                  onClick={() => handleVote(item.id)}
+                  aria-pressed={item.hasVoted}
+                  className={`min-w-[54px] py-2 px-2 rounded-xl border flex flex-col items-center justify-center transition-colors shrink-0 ${
+                    item.hasVoted
+                      ? "bg-[#1D5CE5] border-[#1D5CE5] text-white"
+                      : "bg-white dark:bg-[#111827] border-[#DCE4F0] dark:border-[#263348] text-[#0F172A] dark:text-slate-200 hover:border-[#1D5CE5]"
+                  }`}
+                >
+                  <span className="text-xs leading-none">▲</span>
+                  <span className="text-sm font-extrabold tabular-nums mt-0.5">{item.voteCount}</span>
+                </button>
+
+                <div className="flex-1 min-w-0 space-y-1">
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    <span className={`px-2 py-0.5 rounded-md text-[10px] font-extrabold ${st.cls}`}>
+                      {st.label}
+                    </span>
+                    {item.instansi && (
+                      <span className="px-2 py-0.5 rounded-md bg-slate-200/80 dark:bg-slate-800 text-[10px] font-bold text-[#475569] dark:text-slate-300">
+                        {item.instansi}
+                      </span>
+                    )}
+                  </div>
+                  <h3 className="text-sm font-extrabold text-[#0F172A] dark:text-white leading-snug">
+                    {item.title}
+                  </h3>
+                  {item.notes && (
+                    <p className="text-xs text-[#475569] dark:text-slate-400 leading-relaxed">
+                      {item.notes}
+                    </p>
+                  )}
+                  <div className="flex flex-wrap items-center gap-3 pt-1 text-[10px] font-semibold text-slate-400">
+                    <span>Oleh {item.authorName}</span>
+                    {(item.isMine || isAdmin) && (
+                      <button
+                        type="button"
+                        disabled={busyId === item.id}
+                        onClick={() => handleDelete(item.id)}
+                        className="hover:text-red-500"
+                      >
+                        Hapus
+                      </button>
+                    )}
+                    {isAdmin && (
+                      <select
+                        aria-label="Ubah status request SKB"
+                        value={item.status}
+                        onChange={(e) =>
+                          handleStatusChange(
+                            item.id,
+                            e.target.value as "OPEN" | "IN_PROGRESS" | "DONE"
+                          )
+                        }
+                        className="rounded bg-white dark:bg-[#111827] border border-slate-300 dark:border-slate-700 px-1.5 py-0.5 text-[10px] font-bold text-[#0F172A] dark:text-slate-200"
+                      >
+                        <option value="OPEN">OPEN</option>
+                        <option value="IN_PROGRESS">IN_PROGRESS</option>
+                        <option value="DONE">DONE</option>
+                      </select>
+                    )}
+                  </div>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      )}
+    </section>
+  );
+}

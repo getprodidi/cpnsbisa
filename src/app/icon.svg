@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" rx="14" fill="#FFFFFF" />
+  <defs>
+    <clipPath id="fav-shield">
+      <path d="M16 29L32 24.2L48 29V41C48 49.8 40.6 55.2 32 58.2C23.4 55.2 16 49.8 16 41V29Z" />
+    </clipPath>
+  </defs>
+  <g transform="translate(0, 0.5)">
+    <path d="M12.5 14.5V22.5" stroke="#1D5CE5" stroke-width="2" stroke-linecap="round" />
+    <path d="M12.5 21.3L10.4 29H14.6L12.5 21.3Z" fill="#1D5CE5" />
+    <path d="M32 6L8 15.8L16 19V25.6L32 20.8V6Z" fill="#1D5CE5" />
+    <path d="M32 6L56 15.8L48 19V25.6L32 20.8V6Z" fill="#4F5BD5" />
+    <g clip-path="url(#fav-shield)">
+      <rect x="15" y="23" width="17" height="36" fill="#1D5CE5" />
+      <rect x="32" y="23" width="17" height="36" fill="#4F5BD5" />
+      <path d="M32 24.2L48 29L32 42.2V24.2Z" fill="#10B981" />
+      <path d="M21.8 38.4L25 35.2L30.8 41.2L49.5 26L49.5 30.2L31 48.5L21.8 38.4Z" fill="#FFFFFF" />
+    </g>
+    <path d="M47.8 30.4L53 22.4L47.8 35.4V30.4Z" fill="#4F5BD5" />
+  </g>
+</svg>
