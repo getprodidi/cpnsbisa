@@ -1,21 +1,29 @@
 "use client";
 
-import React, { useCallback, useEffect, useRef, useState } from "react";
+import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { InstansiLogo } from "@/components/InstansiLogo";
 import { IconBook } from "@/components/Icons";
+import {
+  BknPelamarBoard,
+  getTightnessBadge,
+  type BknPelamarBoardRow,
+} from "@/components/BknPelamarBoard";
+import { BKN_PELAMAR_2026_SHORT_AS_OF } from "@/lib/bkn-pelamar-2026";
 import { CHECKLIST_STORAGE_KEY, type ChecklistItem } from "@/app/checklist/ChecklistClient";
 import type {
   CasnEvent,
   EventFacets,
   FormasiDetailItem,
   FormasiSummaryItem,
+  InstansiFacet,
 } from "@/lib/casn-formasi";
 
 interface FormasiExplorerProps {
   initialEvents: CasnEvent[];
   initialEventId: string;
+  initialInstansi?: string;
   initialItems: FormasiSummaryItem[];
   initialTotal: number;
   initialTotalKebutuhan: number;
@@ -56,6 +64,13 @@ function formatSalaryShort(min: number | null, max: number | null): string | nul
 
 function formatNumber(n: number): string {
   return new Intl.NumberFormat("id-ID").format(n);
+}
+
+function formatRatio(n: number): string {
+  return new Intl.NumberFormat("id-ID", {
+    minimumFractionDigits: 1,
+    maximumFractionDigits: 1,
+  }).format(n);
 }
 
 interface AsyncComboboxProps {
@@ -203,6 +218,7 @@ function AsyncCombobox({
 export function FormasiExplorer({
   initialEvents,
   initialEventId,
+  initialInstansi = "",
   initialItems,
   initialTotal,
   initialTotalKebutuhan,
@@ -216,7 +232,7 @@ export function FormasiExplorer({
   const [facets, setFacets] = useState<EventFacets>(initialFacets);
 
   // Draft filter inputs
-  const [instansi, setInstansi] = useState("");
+  const [instansi, setInstansi] = useState(initialInstansi);
   const [jabatan, setJabatan] = useState("");
   const [lokasi, setLokasi] = useState("");
   const [jenisFormasi, setJenisFormasi] = useState("");
@@ -226,7 +242,7 @@ export function FormasiExplorer({
 
   // Applied filter summary for pills
   const [appliedFilters, setAppliedFilters] = useState({
-    instansi: "",
+    instansi: initialInstansi,
     jabatan: "",
     lokasi: "",
     jenisFormasi: "",
@@ -262,6 +278,52 @@ export function FormasiExplorer({
 
   const router = useRouter();
   const carouselRef = useRef<HTMLDivElement>(null);
+  const resultsRef = useRef<HTMLDivElement>(null);
+
+  const instansiFacetMap = useMemo(() => {
+    const map = new Map<string, InstansiFacet>();
+    for (const f of facets.instansi) {
+      map.set(f.name, f);
+    }
+    return map;
+  }, [facets.instansi]);
+
+  const pelamarBoardRows = useMemo<BknPelamarBoardRow[]>(() => {
+    return facets.instansi
+      .filter(
+        (f): f is InstansiFacet & {
+          bknLabel: string;
+          pelamar: number;
+          submit: number;
+          submitPct: number;
+          pelamarRank: number;
+          pelamarPerKuota: number;
+          submitPerKuota: number;
+        } =>
+          typeof f.pelamar === "number" &&
+          typeof f.submit === "number" &&
+          typeof f.pelamarRank === "number" &&
+          typeof f.pelamarPerKuota === "number" &&
+          typeof f.submitPerKuota === "number"
+      )
+      .map((f) => ({
+        rank: f.pelamarRank,
+        name: f.name,
+        bknLabel: f.bknLabel,
+        formasiCount: f.count,
+        kebutuhan: f.kebutuhan,
+        pelamar: f.pelamar,
+        submit: f.submit,
+        submitPct: f.submitPct,
+        pelamarPerKuota: f.pelamarPerKuota,
+        submitPerKuota: f.submitPerKuota,
+      }))
+      .sort((a, b) => a.rank - b.rank);
+  }, [facets.instansi]);
+
+  const selectedInstansiFacet = appliedFilters.instansi
+    ? instansiFacetMap.get(appliedFilters.instansi) ?? null
+    : null;
 
   const toggleCompare = useCallback(
     (item: { id: string; eventId: string; namaJabatan: string; instansi: string }, e?: React.MouseEvent) => {
@@ -482,12 +544,14 @@ export function FormasiExplorer({
   // Switch Event Tab
   const handleSelectEvent = (newEventId: string) => {
     if (newEventId === eventId) return;
+    const nextSort = sort === "ketat_asc" || sort === "pelamar_desc" ? "default" : sort;
     setEventId(newEventId);
     setInstansi("");
     setJabatan("");
     setLokasi("");
     setJenisFormasi("");
     setPendidikan("");
+    setSort(nextSort);
     setOnlySaved(false);
     setMobileDetailOpen(false);
     fetchList({
@@ -497,7 +561,7 @@ export function FormasiExplorer({
       lokasiVal: "",
       jenisFormasiVal: "",
       pendidikanVal: "",
-      sortVal: sort,
+      sortVal: nextSort,
       savedMode: false,
       savedList: savedIds,
       targetPage: 1,
@@ -506,8 +570,8 @@ export function FormasiExplorer({
     });
   };
 
-  // Click Instansi Carousel pill (instant filter like SSCASN)
-  const handleSelectInstansi = (name: string) => {
+  // Click Instansi Carousel pill or 22-Instansi Pelamar Board row (instant filter like SSCASN)
+  const handleSelectInstansi = (name: string, scrollToResults = false) => {
     const nextInst = instansi === name ? "" : name;
     setInstansi(nextInst);
     fetchList({
@@ -523,6 +587,11 @@ export function FormasiExplorer({
       targetPage: 1,
       append: false,
     });
+    if (scrollToResults && nextInst) {
+      setTimeout(() => {
+        resultsRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+      }, 60);
+    }
   };
 
   const handleSubmitSearch = (e: React.FormEvent) => {
@@ -785,6 +854,64 @@ export function FormasiExplorer({
           </div>
         </div>
 
+        {/* Official BKN Instansi Applicant & Tightness Snapshot */}
+        {detail.instansiPelamar && (() => {
+          const snap = detail.instansiPelamar;
+          const badge = getTightnessBadge(snap.pelamarPerKuota);
+          return (
+            <div className="rounded-2xl bg-[#E6F4F0]/55 dark:bg-[#102b25]/60 border border-[#BFE0D4] dark:border-[#1F473E] p-4 space-y-3">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <h3 className="text-xs font-extrabold uppercase tracking-wider text-[#0A5042] dark:text-[#5EEAD4]">
+                    Peminat &amp; Keketatan Instansi (BKN)
+                  </h3>
+                  <p className="text-[11px] text-[#49605a] dark:text-[#95ADA5] mt-0.5">
+                    Peringkat #{snap.rank} submit nasional • Data per {snap.asOf}
+                  </p>
+                </div>
+                <span className={`px-2.5 py-0.5 rounded-md text-[11px] font-extrabold ${badge.className}`}>
+                  {badge.label} ({formatRatio(snap.pelamarPerKuota)} : 1)
+                </span>
+              </div>
+
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 tabular-nums">
+                <div className="rounded-xl bg-white dark:bg-[#101b18] border border-[#DDE6E0] dark:border-[#223630] p-2.5">
+                  <p className="text-[10px] font-bold text-[#49605a] dark:text-[#95ADA5]">Pelamar Instansi</p>
+                  <p className="text-sm font-extrabold text-[#0D1F1B] dark:text-white mt-0.5">
+                    {formatNumber(snap.pelamar)}
+                  </p>
+                </div>
+                <div className="rounded-xl bg-white dark:bg-[#101b18] border border-[#DDE6E0] dark:border-[#223630] p-2.5">
+                  <p className="text-[10px] font-bold text-[#49605a] dark:text-[#95ADA5]">
+                    Submit ({formatRatio(snap.submitPct)}%)
+                  </p>
+                  <p className="text-sm font-extrabold text-[#117560] dark:text-[#5EEAD4] mt-0.5">
+                    {formatNumber(snap.submit)}
+                  </p>
+                </div>
+                <div className="rounded-xl bg-white dark:bg-[#101b18] border border-[#DDE6E0] dark:border-[#223630] p-2.5">
+                  <p className="text-[10px] font-bold text-[#49605a] dark:text-[#95ADA5]">Kuota Instansi</p>
+                  <p className="text-sm font-extrabold text-[#0D1F1B] dark:text-white mt-0.5">
+                    {formatNumber(snap.instansiKuota)}
+                  </p>
+                </div>
+                <div className="rounded-xl bg-white dark:bg-[#101b18] border border-[#DDE6E0] dark:border-[#223630] p-2.5">
+                  <p className="text-[10px] font-bold text-[#49605a] dark:text-[#95ADA5]">Submit / Kursi</p>
+                  <p className="text-sm font-extrabold text-[#0D1F1B] dark:text-white mt-0.5">
+                    {formatRatio(snap.submitPerKuota)} : 1
+                  </p>
+                </div>
+              </div>
+
+              <p className="text-[11px] text-[#49605a] dark:text-[#95ADA5] leading-relaxed">
+                Catatan: angka pelamar &amp; submit di atas merupakan total agregat seluruh formasi di{" "}
+                <strong className="text-[#0D1F1B] dark:text-slate-200">{snap.bknLabel}</strong>{" "}
+                sesuai rilis resmi BKN (bukan pelamar per titik jabatan).
+              </p>
+            </div>
+          );
+        })()}
+
         {/* Extra flags */}
         {(detail.isDisabilitas || detail.isButuhStr) && (
           <div className="flex flex-wrap gap-2">
@@ -987,6 +1114,17 @@ export function FormasiExplorer({
         })}
       </div>
 
+      {/* LAYER 1B: Official BKN 2026 Applicant & Submit Board (CASN Nasional 2026) */}
+      {pelamarBoardRows.length > 0 && (
+        <BknPelamarBoard
+          rows={pelamarBoardRows}
+          selectedInstansi={appliedFilters.instansi}
+          onSelectInstansi={(name) => handleSelectInstansi(name, true)}
+          defaultExpanded={false}
+          collapsible
+        />
+      )}
+
       {/* LAYER 2: Horizontal Instansi Carousel */}
       {facets.instansi.length > 0 && (
         <div className="rounded-2xl bg-white dark:bg-[#101b18] border border-[#DDE6E0] dark:border-[#223630] p-3 sm:p-4 space-y-2.5">
@@ -1033,12 +1171,16 @@ export function FormasiExplorer({
 
             {facets.instansi.map((ins) => {
               const selected = instansi === ins.name;
+              const pelamarHint =
+                typeof ins.pelamar === "number"
+                  ? `, ${formatNumber(ins.pelamar)} pelamar, ${formatNumber(ins.submit ?? 0)} submit (BKN ${BKN_PELAMAR_2026_SHORT_AS_OF})`
+                  : "";
               return (
                 <button
                   key={ins.name}
                   type="button"
                   onClick={() => handleSelectInstansi(ins.name)}
-                  title={`${ins.name} (${formatNumber(ins.count)} formasi, ${formatNumber(ins.kebutuhan)} kuota)`}
+                  title={`${ins.name} (${formatNumber(ins.count)} formasi, ${formatNumber(ins.kebutuhan)} kuota${pelamarHint})`}
                   className={`shrink-0 inline-flex items-center gap-2 min-h-[44px] pl-2.5 pr-3.5 py-1.5 rounded-full text-xs font-bold border transition-all ${
                     selected
                       ? "bg-[#E6F4F0] dark:bg-[#153830]/40 border-[#117560] dark:border-[#5EEAD4] text-[#117560] dark:text-white ring-2 ring-[#117560]/25"
@@ -1054,6 +1196,49 @@ export function FormasiExplorer({
               );
             })}
           </div>
+
+          {selectedInstansiFacet &&
+            typeof selectedInstansiFacet.pelamar === "number" &&
+            typeof selectedInstansiFacet.submit === "number" &&
+            typeof selectedInstansiFacet.pelamarPerKuota === "number" && (() => {
+              const badge = getTightnessBadge(selectedInstansiFacet.pelamarPerKuota);
+              return (
+                <div className="pt-2.5 border-t border-[#DDE6E0] dark:border-[#223630] flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 text-xs">
+                  <div className="flex flex-wrap items-center gap-x-3 gap-y-1 tabular-nums">
+                    <span className="font-extrabold text-[#0D1F1B] dark:text-white">
+                      {selectedInstansiFacet.bknLabel || selectedInstansiFacet.name}
+                    </span>
+                    <span className="text-[#49605a] dark:text-[#95ADA5]">
+                      Pelamar:{" "}
+                      <strong className="text-[#0D1F1B] dark:text-white">
+                        {formatNumber(selectedInstansiFacet.pelamar)}
+                      </strong>
+                    </span>
+                    <span className="text-[#49605a] dark:text-[#95ADA5]">
+                      Submit:{" "}
+                      <strong className="text-[#117560] dark:text-[#5EEAD4]">
+                        {formatNumber(selectedInstansiFacet.submit)} (
+                        {formatRatio(selectedInstansiFacet.submitPct ?? 0)}%)
+                      </strong>
+                    </span>
+                    <span className="text-[#49605a] dark:text-[#95ADA5]">
+                      Kuota Instansi:{" "}
+                      <strong className="text-[#0D1F1B] dark:text-white">
+                        {formatNumber(selectedInstansiFacet.kebutuhan)}
+                      </strong>
+                    </span>
+                  </div>
+                  <div className="flex flex-wrap items-center gap-2 shrink-0">
+                    <span className={`px-2.5 py-0.5 rounded-md text-[11px] font-extrabold tabular-nums ${badge.className}`}>
+                      {formatRatio(selectedInstansiFacet.pelamarPerKuota)} pelamar / kursi • {badge.label}
+                    </span>
+                    <span className="text-[11px] text-[#49605a] dark:text-[#95ADA5]">
+                      BKN {BKN_PELAMAR_2026_SHORT_AS_OF}
+                    </span>
+                  </div>
+                </div>
+              );
+            })()}
         </div>
       )}
 
@@ -1143,6 +1328,12 @@ export function FormasiExplorer({
               <option value="default">Default SSCASN</option>
               <option value="kuota_desc">Kuota Terbanyak</option>
               <option value="gaji_desc">Estimasi Gaji Tertinggi</option>
+              {pelamarBoardRows.length > 0 && (
+                <>
+                  <option value="ketat_asc">Instansi Paling Longgar (Rasio Pelamar)</option>
+                  <option value="pelamar_desc">Instansi Pelamar Terbanyak (BKN)</option>
+                </>
+              )}
               <option value="jabatan_asc">Abjad Nama Jabatan (A-Z)</option>
             </select>
 
@@ -1162,7 +1353,7 @@ export function FormasiExplorer({
       </form>
 
       {/* Status Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-2 px-1">
+      <div ref={resultsRef} className="flex flex-wrap items-center justify-between gap-2 px-1 scroll-mt-4">
         <div className="flex flex-wrap items-center gap-2">
           <span className="px-3 py-1 rounded-full bg-[#E6F4F0] dark:bg-[#102B25] text-[#117560] dark:text-[#5EEAD4] text-xs font-extrabold tabular-nums">
             Total {formatNumber(total)} formasi
@@ -1233,6 +1424,11 @@ export function FormasiExplorer({
                 const isSelected = selectedId === item.id;
                 const isSaved = savedIds.includes(item.id);
                 const salShort = formatSalaryShort(item.penghasilanMin, item.penghasilanMax);
+                const instStat = instansiFacetMap.get(item.instansi);
+                const ratioBadge =
+                  typeof instStat?.pelamarPerKuota === "number"
+                    ? getTightnessBadge(instStat.pelamarPerKuota)
+                    : null;
 
                 return (
                   <div
@@ -1300,6 +1496,17 @@ export function FormasiExplorer({
                           {salShort}
                         </span>
                       )}
+                      {instStat &&
+                        typeof instStat.pelamar === "number" &&
+                        typeof instStat.pelamarPerKuota === "number" &&
+                        ratioBadge && (
+                          <span
+                            title={`Agregat instansi (BKN ${BKN_PELAMAR_2026_SHORT_AS_OF}): ${formatNumber(instStat.pelamar)} pelamar, ${formatNumber(instStat.submit ?? 0)} submit untuk ${formatNumber(instStat.kebutuhan)} kursi`}
+                            className={`px-2 py-0.5 rounded-full text-[10px] font-extrabold tabular-nums ${ratioBadge.className}`}
+                          >
+                            Instansi {formatRatio(instStat.pelamarPerKuota)}:1
+                          </span>
+                        )}
                     </div>
                     <div className="pt-1 flex items-center justify-between gap-2 border-t border-[#EDF2EF] dark:border-[#182723]">
                       <span className="text-[11px] font-semibold text-[#536B64] dark:text-[#95ADA5]">
@@ -1475,6 +1682,10 @@ export function FormasiExplorer({
               ) : (() => {
                 const maxSalary = Math.max(...compareDetails.map((d) => d.penghasilanMax ?? 0));
                 const maxQuota = Math.max(...compareDetails.map((d) => d.jumlah));
+                const ratioValues = compareDetails
+                  .map((d) => d.instansiPelamar?.pelamarPerKuota)
+                  .filter((v): v is number => typeof v === "number");
+                const minRatio = ratioValues.length >= 2 ? Math.min(...ratioValues) : null;
                 return (
                   <div className="overflow-x-auto">
                     <table className="w-full text-sm text-left border-collapse">
@@ -1532,6 +1743,47 @@ export function FormasiExplorer({
                             );
                           })}
                         </tr>
+                        {compareDetails.some((d) => Boolean(d.instansiPelamar)) && (
+                          <tr>
+                            <td className="py-3 pr-4 font-bold text-[#536B64]">
+                              Pelamar Instansi
+                              <span className="block text-[10px] font-medium text-[#536B64]/80">
+                                BKN {BKN_PELAMAR_2026_SHORT_AS_OF}
+                              </span>
+                            </td>
+                            {compareDetails.map((d) => {
+                              const snap = d.instansiPelamar;
+                              const isEasiest =
+                                minRatio !== null &&
+                                snap !== null &&
+                                snap.pelamarPerKuota === minRatio;
+                              return (
+                                <td key={d.id} className="py-3 px-3 align-top tabular-nums">
+                                  {snap ? (
+                                    <div className="space-y-0.5">
+                                      <p className="font-extrabold text-[#0D1F1B] dark:text-white">
+                                        {formatNumber(snap.pelamar)} pelamar
+                                      </p>
+                                      <p className="text-[11px] text-[#49605a] dark:text-[#95ADA5]">
+                                        Submit: {formatNumber(snap.submit)} ({formatRatio(snap.submitPct)}%)
+                                      </p>
+                                      <p className="text-[11px] font-bold text-[#117560] dark:text-[#5EEAD4]">
+                                        Rasio {formatRatio(snap.pelamarPerKuota)} : 1
+                                      </p>
+                                      {isEasiest && (
+                                        <span className="inline-block mt-1 px-2 py-0.5 rounded-full bg-[#DCFCE7] dark:bg-emerald-950 text-[#15803D] dark:text-[#4ADE80] text-[10px] font-extrabold">
+                                          Rasio Terlonggar
+                                        </span>
+                                      )}
+                                    </div>
+                                  ) : (
+                                    <span className="text-xs text-[#536B64]">-</span>
+                                  )}
+                                </td>
+                              );
+                            })}
+                          </tr>
+                        )}
                         <tr>
                           <td className="py-3 pr-4 font-bold text-[#536B64]">Jenis / Pengadaan</td>
                           {compareDetails.map((d) => (
@@ -1599,9 +1851,10 @@ export function FormasiExplorer({
       {/* Disclaimer Footer Note */}
       <div className="rounded-2xl bg-[#EDF2EF] dark:bg-[#101b18] border border-[#DDE6E0] dark:border-[#223630] p-4 text-xs text-[#49605a] dark:text-[#95ADA5] leading-relaxed">
         <strong className="text-[#0d1f1b] dark:text-white">Catatan Sumber Data:</strong> Informasi
-        daftar formasi di halaman ini disinkronkan secara berkala dari API portal terbuka BKN
-        sebagai referensi pencarian dan persiapan belajar di CPNSbisa!. Seluruh proses pendaftaran
-        resmi tetap dilakukan melalui portal resmi{" "}
+        daftar formasi di halaman ini disinkronkan secara berkala dari API portal terbuka BKN,
+        sedangkan statistik pelamar &amp; submit 22 instansi CASN Nasional 2026 bersumber dari
+        infografis resmi BKN per {BKN_PELAMAR_2026_SHORT_AS_OF} (rekap agregat tingkat instansi).
+        Seluruh proses pendaftaran resmi tetap dilakukan melalui portal resmi{" "}
         <a
           href="https://sscasn.bkn.go.id/"
           target="_blank"

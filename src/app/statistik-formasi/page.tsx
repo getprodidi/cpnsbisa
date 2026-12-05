@@ -6,6 +6,7 @@ import { getCasnEvents, getCasnFormasiStats } from "@/lib/casn-formasi";
 import { LandingNavbar } from "@/components/LandingNavbar";
 import { AppShell } from "@/components/AppShell";
 import { InstansiLogo } from "@/components/InstansiLogo";
+import { BknPelamarBoard } from "@/components/BknPelamarBoard";
 
 export const dynamic = "force-dynamic";
 
@@ -99,6 +100,15 @@ export default async function StatistikFormasiPage({
           <p className="text-xs mt-1">Dari formasi yang mencantumkan gaji</p>
         </div>
       </section>
+
+      {/* Rekap Pelamar & Submit Resmi BKN (22 Instansi CASN Nasional 2026) */}
+      {stats.pelamarSnapshot && (
+        <BknPelamarBoard
+          rows={stats.pelamarSnapshot.rows}
+          defaultExpanded
+          collapsible={false}
+        />
+      )}
 
       {/* Top 15 Gaji Tertinggi */}
       <section className="rounded-3xl bg-white dark:bg-[#101b18] border border-[#DDE6E0] dark:border-[#223630] p-5 sm:p-6 space-y-4">

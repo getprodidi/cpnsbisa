@@ -20,9 +20,18 @@ export const metadata: Metadata = {
   alternates: { canonical: "/formasi" },
 };
 
-export default async function PublicFormasiPage() {
-  const [user, events] = await Promise.all([getSessionUser(), getCasnEvents()]);
+export default async function PublicFormasiPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ instansi?: string }>;
+}) {
+  const [{ instansi: rawInstansi }, user, events] = await Promise.all([
+    searchParams,
+    getSessionUser(),
+    getCasnEvents(),
+  ]);
   const defaultEventId = events[0]?.event_id ?? "01a1f6d0-b9de-7098-8ffc-ea929f5ad285";
+  const requestedInstansi = typeof rawInstansi === "string" ? rawInstansi.trim().slice(0, 160) : "";
 
   let initialQuery = {
     eventId: defaultEventId,
@@ -43,14 +52,21 @@ export default async function PublicFormasiPage() {
   };
 
   let initialDetail = null;
+  let initialInstansi = "";
 
   try {
     const q = await queryCasnFormasi({
       eventId: defaultEventId,
+      instansi: requestedInstansi || undefined,
       page: 1,
       limit: 20,
       includeFacets: true,
     });
+    const matchedInst = requestedInstansi
+      ? q.facets?.instansi.find((f) => f.name.toLowerCase() === requestedInstansi.toLowerCase())
+      : undefined;
+    initialInstansi = matchedInst?.name ?? "";
+
     initialQuery = {
       eventId: q.eventId,
       total: q.total,
@@ -70,6 +86,7 @@ export default async function PublicFormasiPage() {
     <FormasiExplorer
       initialEvents={events}
       initialEventId={initialQuery.eventId}
+      initialInstansi={initialInstansi}
       initialItems={initialQuery.items}
       initialTotal={initialQuery.total}
       initialTotalKebutuhan={initialQuery.totalKebutuhan}

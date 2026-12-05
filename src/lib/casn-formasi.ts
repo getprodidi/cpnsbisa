@@ -2,6 +2,12 @@ import crypto from "node:crypto";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
+import {
+  BKN_PELAMAR_2026_TOTALS,
+  buildInstansiPelamarSnapshot,
+  isCasnNasional2026Event,
+  type InstansiPelamarSnapshot,
+} from "./bkn-pelamar-2026";
 
 export interface CasnEvent {
   event_id: string;
@@ -102,6 +108,7 @@ export interface FormasiDetailItem extends FormasiSummaryItem {
   recommendedSkbSlug: string | null;
   recommendedSkbLabel: string | null;
   recommendedMaterialSlug: string | null;
+  instansiPelamar: InstansiPelamarSnapshot | null;
 }
 
 export interface BknJabatanCatalogItem {
@@ -121,6 +128,13 @@ export interface InstansiFacet {
   count: number;
   kebutuhan: number;
   abbr: string;
+  bknLabel?: string;
+  pelamar?: number;
+  submit?: number;
+  submitPct?: number;
+  pelamarRank?: number;
+  pelamarPerKuota?: number;
+  submitPerKuota?: number;
 }
 
 export interface EventFacets {
@@ -139,6 +153,7 @@ interface CachedEventDataset {
   fetchedAt: number;
   rows: CompactFormasiRow[];
   byId: Map<string, CompactFormasiRow>;
+  instansiKuotaByName: Map<string, number>;
   persyaratanMap: Map<string, CasnPersyaratan>;
   facets: EventFacets;
   jabatanList: string[];
@@ -647,13 +662,29 @@ function buildEventDataset(eventId: string, rawRows: RawSpfRow[], fetchedAt: num
         byId.set(compact.id, compact);
       }
 
+      const instansiKuotaByName = new Map<string, number>();
       const instansiFacets: InstansiFacet[] = Array.from(instansiAgg.entries())
-        .map(([name, agg]) => ({
-          name,
-          count: agg.count,
-          kebutuhan: agg.kebutuhan,
-          abbr: makeInstansiAbbr(name),
-        }))
+        .map(([name, agg]) => {
+          instansiKuotaByName.set(name, agg.kebutuhan);
+          const snap = buildInstansiPelamarSnapshot(name, agg.kebutuhan, eventId);
+          return {
+            name,
+            count: agg.count,
+            kebutuhan: agg.kebutuhan,
+            abbr: makeInstansiAbbr(name),
+            ...(snap
+              ? {
+                  bknLabel: snap.bknLabel,
+                  pelamar: snap.pelamar,
+                  submit: snap.submit,
+                  submitPct: snap.submitPct,
+                  pelamarRank: snap.rank,
+                  pelamarPerKuota: snap.pelamarPerKuota,
+                  submitPerKuota: snap.submitPerKuota,
+                }
+              : {}),
+          };
+        })
         .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name, "id"));
 
       const jenisFormasiFacets = Array.from(jenisFormasiAgg.entries())
@@ -672,6 +703,7 @@ function buildEventDataset(eventId: string, rawRows: RawSpfRow[], fetchedAt: num
         fetchedAt,
         rows,
         byId,
+        instansiKuotaByName,
         persyaratanMap,
         facets: {
           totalRows: rows.length,
@@ -757,6 +789,23 @@ export async function queryCasnFormasi(params: QueryFormasiParams) {
       filtered.sort((a, b) => (b.penghasilanMax ?? 0) - (a.penghasilanMax ?? 0));
     } else if (sort === "jabatan_asc") {
       filtered.sort((a, b) => a.namaJabatan.localeCompare(b.namaJabatan, "id"));
+    } else if (sort === "ketat_asc" || sort === "pelamar_desc") {
+      const facetByInst = new Map(dataset.facets.instansi.map((f) => [f.name, f]));
+      if (sort === "ketat_asc") {
+        filtered.sort((a, b) => {
+          const ra = facetByInst.get(a.instansi)?.pelamarPerKuota ?? Number.MAX_SAFE_INTEGER;
+          const rb = facetByInst.get(b.instansi)?.pelamarPerKuota ?? Number.MAX_SAFE_INTEGER;
+          if (ra !== rb) return ra - rb;
+          return b.jumlah - a.jumlah;
+        });
+      } else {
+        filtered.sort((a, b) => {
+          const pa = facetByInst.get(a.instansi)?.pelamar ?? -1;
+          const pb = facetByInst.get(b.instansi)?.pelamar ?? -1;
+          if (pa !== pb) return pb - pa;
+          return b.jumlah - a.jumlah;
+        });
+      }
     }
 
     total = filtered.length;
@@ -879,6 +928,11 @@ export async function getCasnFormasiDetail(
     recommendedSkbSlug: rec.slug,
     recommendedSkbLabel: rec.label,
     recommendedMaterialSlug: rec.materialSlug,
+    instansiPelamar: buildInstansiPelamarSnapshot(
+      r.instansi,
+      dataset.instansiKuotaByName.get(r.instansi) ?? r.jumlah,
+      dataset.eventId
+    ),
   };
 }
 
@@ -917,6 +971,25 @@ export interface CasnFormasiStats {
     formasiCount: number;
     kebutuhan: number;
   }>;
+  pelamarSnapshot: {
+    asOf: string;
+    source: string;
+    totalPelamar: number;
+    totalSubmit: number;
+    submitPct: number;
+    rows: Array<{
+      rank: number;
+      name: string;
+      bknLabel: string;
+      formasiCount: number;
+      kebutuhan: number;
+      pelamar: number;
+      submit: number;
+      submitPct: number;
+      pelamarPerKuota: number;
+      submitPerKuota: number;
+    }>;
+  } | null;
 }
 
 export async function getCasnFormasiStats(
@@ -1052,6 +1125,46 @@ export async function getCasnFormasiStats(
     .map(([name, agg]) => ({ name, ...agg }))
     .sort((a, b) => b.kebutuhan - a.kebutuhan);
 
+  let pelamarSnapshot: CasnFormasiStats["pelamarSnapshot"] = null;
+  if (isCasnNasional2026Event(dataset.eventId)) {
+    const rows = dataset.facets.instansi
+      .filter(
+        (f): f is InstansiFacet & {
+          bknLabel: string;
+          pelamar: number;
+          submit: number;
+          submitPct: number;
+          pelamarRank: number;
+          pelamarPerKuota: number;
+          submitPerKuota: number;
+        } => typeof f.pelamar === "number" && typeof f.submit === "number" && typeof f.pelamarRank === "number"
+      )
+      .map((f) => ({
+        rank: f.pelamarRank,
+        name: f.name,
+        bknLabel: f.bknLabel,
+        formasiCount: f.count,
+        kebutuhan: f.kebutuhan,
+        pelamar: f.pelamar,
+        submit: f.submit,
+        submitPct: f.submitPct,
+        pelamarPerKuota: f.pelamarPerKuota,
+        submitPerKuota: f.submitPerKuota,
+      }))
+      .sort((a, b) => a.rank - b.rank);
+
+    if (rows.length > 0) {
+      pelamarSnapshot = {
+        asOf: BKN_PELAMAR_2026_TOTALS.asOf,
+        source: BKN_PELAMAR_2026_TOTALS.source,
+        totalPelamar: BKN_PELAMAR_2026_TOTALS.totalPelamar,
+        totalSubmit: BKN_PELAMAR_2026_TOTALS.totalSubmit,
+        submitPct: BKN_PELAMAR_2026_TOTALS.submitPct,
+        rows,
+      };
+    }
+  }
+
   return {
     eventId: dataset.eventId,
     namaEvent: dataset.rows[0]?.namaEvent || "Seleksi CASN 2026",
@@ -1064,6 +1177,7 @@ export async function getCasnFormasiStats(
     topInstansiByQuota,
     topPendidikan,
     jenisFormasiDist,
+    pelamarSnapshot,
   };
 }
 
