@@ -29,7 +29,10 @@ export default async function LeaderboardPage({
   ]);
 
   const activePackage = packages.find((p) => p.slug === pkgSlug) || packages[0];
-  const activeFormasi = formasiSlug || "all";
+  const matchedFormasi = formasiList.find((f) => f.slug === formasiSlug);
+  const activeFormasi = matchedFormasi ? matchedFormasi.slug : "all";
+  const encodedFormasiParam =
+    activeFormasi !== "all" ? `&formasi=${encodeURIComponent(activeFormasi)}` : "";
 
   const rawAttempts = activePackage
     ? await prisma.examAttempt.findMany({
@@ -105,7 +108,7 @@ export default async function LeaderboardPage({
         {/* 2-Tab Mode Filter: Semua Peserta vs Khusus Mode Ketat */}
         <div className="grid grid-cols-1 sm:flex sm:flex-wrap items-center gap-2">
           <a
-            href={`/leaderboard?package=${activePackage?.slug || ""}${activeFormasi !== "all" ? `&formasi=${activeFormasi}` : ""}`}
+            href={`/leaderboard?package=${encodeURIComponent(activePackage?.slug || "")}${encodedFormasiParam}`}
             className={`w-full sm:w-auto inline-flex items-center justify-center min-h-[44px] px-4 rounded-xl sm:rounded-full text-xs sm:text-sm font-extrabold transition-colors ${
               activeMode === "all"
                 ? "bg-[#117560] text-white"
@@ -115,7 +118,7 @@ export default async function LeaderboardPage({
             Semua Peserta
           </a>
           <a
-            href={`/leaderboard?package=${activePackage?.slug || ""}${activeFormasi !== "all" ? `&formasi=${activeFormasi}` : ""}&mode=strict`}
+            href={`/leaderboard?package=${encodeURIComponent(activePackage?.slug || "")}${encodedFormasiParam}&mode=strict`}
             className={`w-full sm:w-auto inline-flex items-center justify-center gap-1.5 min-h-[44px] px-4 rounded-xl sm:rounded-full text-xs sm:text-sm font-extrabold transition-colors ${
               activeMode === "strict"
                 ? "bg-[#0a1f1b] text-[#5EEAD4] border border-[#5EEAD4]/60"
@@ -134,7 +137,7 @@ export default async function LeaderboardPage({
             {packages.map((p) => (
               <a
                 key={p.id}
-                href={`/leaderboard?package=${p.slug}${activeFormasi !== "all" ? `&formasi=${activeFormasi}` : ""}${activeMode === "strict" ? "&mode=strict" : ""}`}
+                href={`/leaderboard?package=${encodeURIComponent(p.slug)}${encodedFormasiParam}${activeMode === "strict" ? "&mode=strict" : ""}`}
                 className={`shrink-0 whitespace-nowrap sm:whitespace-normal inline-flex items-center min-h-[44px] py-2 px-3.5 rounded-lg text-xs font-bold transition-colors ${
                   activePackage?.id === p.id
                     ? "bg-[#117560] text-white"

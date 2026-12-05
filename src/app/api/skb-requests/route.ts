@@ -1,9 +1,10 @@
 import { NextResponse } from "next/server";
+import { Prisma } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
 import { getSessionUser } from "@/lib/auth";
 import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
 import {
-  sanitizeAndValidateChatBody,
+  checkModerationPolicy,
   stripUnsafeControlChars,
 } from "@/lib/chat-moderation";
 
@@ -187,9 +188,9 @@ export async function POST(req: Request) {
       );
     }
 
-    // Apply shared anti-spam, anti-joki & anti-link filter across all user fields
-    const combinedMod = sanitizeAndValidateChatBody(
-      [title, instansi, notes].filter(Boolean).join(" ").slice(0, 320),
+    // Apply shared anti-spam, anti-joki & anti-link filter across 100% of all user fields
+    const combinedMod = checkModerationPolicy(
+      [title, instansi, notes].filter(Boolean).join(" "),
       isAdmin
     );
     if (!combinedMod.ok) {
@@ -298,17 +299,25 @@ export async function PATCH(req: Request) {
       return NextResponse.json({ ok: true, status: nextStatus });
     }
 
-    // Default action: toggle upvote
+    // Default action: toggle upvote (race-safe under rapid double clicks)
     const existingVote = await prisma.skbRequestVote.findUnique({
       where: { requestId_userId: { requestId: target.id, userId: sessionUser.id } },
     });
 
     if (existingVote) {
-      await prisma.skbRequestVote.delete({ where: { id: existingVote.id } });
-    } else {
-      await prisma.skbRequestVote.create({
-        data: { requestId: target.id, userId: sessionUser.id },
+      await prisma.skbRequestVote.deleteMany({
+        where: { requestId: target.id, userId: sessionUser.id },
       });
+    } else {
+      try {
+        await prisma.skbRequestVote.create({
+          data: { requestId: target.id, userId: sessionUser.id },
+        });
+      } catch (e) {
+        if (!(e instanceof Prisma.PrismaClientKnownRequestError && e.code === "P2002")) {
+          throw e;
+        }
+      }
     }
 
     const voteCount = await prisma.skbRequestVote.count({ where: { requestId: target.id } });

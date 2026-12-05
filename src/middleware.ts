@@ -41,7 +41,7 @@ export function middleware(req: NextRequest) {
   if (origin) {
     try {
       const originHost = new URL(origin).host.toLowerCase();
-      if (host && originHost !== host) {
+      if (!host || originHost !== host) {
         return NextResponse.json(
           { error: "Origin permintaan tidak cocok dengan host server." },
           { status: 403 }
@@ -53,7 +53,7 @@ export function middleware(req: NextRequest) {
   } else if (referer) {
     try {
       const refererHost = new URL(referer).host.toLowerCase();
-      if (host && refererHost !== host) {
+      if (!host || refererHost !== host) {
         return NextResponse.json(
           { error: "Referer permintaan tidak cocok dengan host server." },
           { status: 403 }

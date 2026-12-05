@@ -53,10 +53,36 @@ export function isReservedDisplayName(name: string): boolean {
   );
 }
 
-export function sanitizeAndValidateChatBody(
+function isAllowedCommunityLink(rawMatch: string): boolean {
+  const cleaned = rawMatch.trim().replace(/[.,!?)]+$/, "");
+  if (!cleaned) return false;
+  const withScheme = /^https?:\/\//i.test(cleaned) ? cleaned : `https://${cleaned}`;
+  try {
+    const parsed = new URL(withScheme);
+    if (parsed.protocol !== "https:") return false;
+    if (parsed.username || parsed.password || parsed.port) return false;
+    const host = parsed.hostname.toLowerCase();
+    if (host === "cpnsbisa.web.id" || host === "sscasn.bkn.go.id") {
+      return true;
+    }
+    if (
+      host === "discord.gg" &&
+      parsed.pathname.toLowerCase().replace(/\/+$/, "") === "/eqbhjgkwhn" &&
+      !parsed.search &&
+      !parsed.hash
+    ) {
+      return true;
+    }
+    return false;
+  } catch {
+    return false;
+  }
+}
+
+export function checkModerationPolicy(
   raw: string,
   isAdmin: boolean
-): { ok: true; body: string } | { ok: false; error: string } {
+): { ok: true; cleaned: string } | { ok: false; error: string } {
   const cleaned = stripUnsafeControlChars(raw)
     .replace(/\r\n/g, "\n")
     .replace(/\n{3,}/g, "\n\n")
@@ -65,9 +91,6 @@ export function sanitizeAndValidateChatBody(
 
   if (cleaned.length < 1) {
     return { ok: false, error: "Pesan tidak boleh kosong." };
-  }
-  if (cleaned.length > 320) {
-    return { ok: false, error: "Pesan maksimal 320 karakter agar chat tetap rapi." };
   }
 
   // Normalize NFKC for anti-spam & link inspection (prevents fullwidth/homoglyph evasion)
@@ -89,15 +112,7 @@ export function sanitizeAndValidateChatBody(
     const linkMatches = inspectText.match(EXTERNAL_LINK_RE);
     if (linkMatches) {
       for (const rawMatch of linkMatches) {
-        const matched = rawMatch.toLowerCase().replace(/[.,!?)]+$/, "");
-        const isAllowedInternal =
-          matched === "cpnsbisa.web.id" ||
-          matched.startsWith("https://cpnsbisa.web.id") ||
-          matched === "sscasn.bkn.go.id" ||
-          matched.startsWith("https://sscasn.bkn.go.id") ||
-          matched === "discord.gg/eqbhjgkwhn" ||
-          matched === "https://discord.gg/eqbhjgkwhn";
-        if (!isAllowedInternal) {
+        if (!isAllowedCommunityLink(rawMatch)) {
           return {
             ok: false,
             error: "Link eksternal tidak diizinkan di chat untuk mencegah spam/phishing.",
@@ -107,5 +122,17 @@ export function sanitizeAndValidateChatBody(
     }
   }
 
-  return { ok: true, body: cleaned };
+  return { ok: true, cleaned };
+}
+
+export function sanitizeAndValidateChatBody(
+  raw: string,
+  isAdmin: boolean
+): { ok: true; body: string } | { ok: false; error: string } {
+  const result = checkModerationPolicy(raw, isAdmin);
+  if (!result.ok) return result;
+  if (result.cleaned.length > 320) {
+    return { ok: false, error: "Pesan maksimal 320 karakter agar chat tetap rapi." };
+  }
+  return { ok: true, body: result.cleaned };
 }

@@ -59,7 +59,7 @@ export interface PromoVoiceoverOptions {
 
 export function resolveVoiceId(voice?: string): string {
   const key = (voice || "george").trim();
-  if (key in PROMO_VOICES) {
+  if (Object.prototype.hasOwnProperty.call(PROMO_VOICES, key)) {
     return PROMO_VOICES[key as PromoVoicePreset].id;
   }
   if (/^[A-Za-z0-9]{15,32}$/.test(key)) {

@@ -33,6 +33,12 @@ export async function POST(
     if (attempt.status !== "IN_PROGRESS") {
       return NextResponse.json({ error: "Sesi ujian sudah selesai." }, { status: 400 });
     }
+    if (attempt.strictMode && attempt.violationCount >= 3) {
+      return NextResponse.json(
+        { error: "Batas pelanggaran Mode Ketat telah tercapai. Silakan kumpulkan ujian." },
+        { status: 403 }
+      );
+    }
 
     // Allow 15s grace window for network latency.
     if (Date.now() > attempt.expiresAt.getTime() + 15000) {

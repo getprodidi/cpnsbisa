@@ -37,7 +37,7 @@ export async function GET(
   }
 
   const room = await reconcileDuelRoom(rawRoom);
-  const dto = await buildDuelStateDto(room, user.id);
+  const dto = await buildDuelStateDto(room, user.id, user.role === "ADMIN");
   return NextResponse.json(dto);
 }
 

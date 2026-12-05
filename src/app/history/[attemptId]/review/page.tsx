@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 import { prisma } from "@/lib/prisma";
 import { requireUser } from "@/lib/auth";
 import { orderPackageQuestionsForAttempt } from "@/lib/exam-order";
+import { getLockedQuestionFilters } from "@/lib/question-guard";
 import { AppShell } from "@/components/AppShell";
 import { ReviewClient } from "./ReviewClient";
 
@@ -47,22 +48,27 @@ export default async function AttemptReviewPage({
     redirect("/tryouts/skd");
   }
 
-  // Answer keys of a package stay sealed while the user still has a live attempt on it,
-  // mirroring the locks on bookmarks, drills and comments.
+  // Answer keys stay sealed while the user has a live attempt on this package, or for any
+  // individual questions currently active in a live Duel 1v1 or unsubmitted Daily Quiz.
+  let lockedQuestionIds = new Set<string>();
   if (user.role !== "ADMIN") {
-    const liveAttempt = await prisma.examAttempt.findFirst({
-      where: {
-        userId: user.id,
-        packageId: attempt.packageId,
-        status: "IN_PROGRESS",
-        expiresAt: { gt: new Date() },
-        id: { not: attempt.id },
-      },
-      select: { id: true, strictMode: true },
-    });
+    const [liveAttempt, locks] = await Promise.all([
+      prisma.examAttempt.findFirst({
+        where: {
+          userId: user.id,
+          packageId: attempt.packageId,
+          status: "IN_PROGRESS",
+          expiresAt: { gt: new Date() },
+          id: { not: attempt.id },
+        },
+        select: { id: true, strictMode: true },
+      }),
+      getLockedQuestionFilters(user.id),
+    ]);
     if (liveAttempt) {
       redirect(liveAttempt.strictMode ? "/tryouts/skd" : `/exam/${liveAttempt.id}`);
     }
+    lockedQuestionIds = locks.lockedQuestionIds;
   }
 
   const answerMap = new Map(attempt.answers.map((a) => [a.questionId, a.selectedOptionId]));
@@ -74,7 +80,7 @@ export default async function AttemptReviewPage({
       attemptId: attempt.id,
       packageType: attempt.package.type,
     }
-  );
+  ).filter((q) => !lockedQuestionIds.has(q.id));
 
   const questions = orderedQuestions.map((q) => ({
     id: q.id,

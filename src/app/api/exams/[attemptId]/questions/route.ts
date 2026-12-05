@@ -55,7 +55,8 @@ export async function GET(
     return NextResponse.json({ error: "Waktu ujian telah habis." }, { status: 400 });
   }
 
-  // Record that strict-mode questions were disclosed so cancelling afterwards consumes weekly quota
+  // Record that strict-mode questions were disclosed atomically so cancelling concurrently
+  // cannot delete the attempt and bypass weekly quota.
   if (attempt.strictMode) {
     let logs: Array<{ type: string; detail: string; at: string }> = [];
     try {
@@ -70,10 +71,13 @@ export async function GET(
         detail: "Soal Mode Ketat dimuat setelah verifikasi pre-flight",
         at: new Date().toISOString(),
       });
-      await prisma.examAttempt.update({
-        where: { id: attempt.id },
+      const marked = await prisma.examAttempt.updateMany({
+        where: { id: attempt.id, userId: user.id, status: "IN_PROGRESS" },
         data: { violationLogJson: JSON.stringify(logs) },
       });
+      if (marked.count === 0) {
+        return NextResponse.json({ error: "Sesi ujian tidak lagi aktif." }, { status: 400 });
+      }
     }
   }
 

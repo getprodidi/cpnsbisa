@@ -17,7 +17,7 @@ export async function GET(req: Request) {
   }
 
   const formasi = await prisma.formasi.findMany({
-    include: { _count: { select: { packages: true } } },
+    include: { _count: { select: { packages: { where: { isPublished: true } } } } },
     orderBy: { name: "asc" },
   });
   return NextResponse.json({ formasi });
@@ -40,9 +40,12 @@ export async function POST(req: Request) {
       { status: 429, headers: { "Retry-After": String(rate.retryAfterSec) } }
     );
   }
-  const body = await req.json();
-  const name = String(body.name || "").trim();
-  const description = String(body.description || "").trim();
+  const body = await req.json().catch(() => null);
+  if (!body || typeof body !== "object") {
+    return NextResponse.json({ error: "Format permintaan tidak valid." }, { status: 400 });
+  }
+  const name = String(body.name || "").trim().slice(0, 120);
+  const description = String(body.description || "").trim().slice(0, 500);
   if (name.length < 3) {
     return NextResponse.json({ error: "Nama formasi minimal 3 karakter." }, { status: 400 });
   }

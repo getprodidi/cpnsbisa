@@ -4,6 +4,7 @@ import { getSessionUser } from "@/lib/auth";
 import { checkRateLimit } from "@/lib/rate-limit";
 import { generateReviewPdf } from "@/lib/review-pdf";
 import { orderPackageQuestionsForAttempt } from "@/lib/exam-order";
+import { getLockedQuestionFilters } from "@/lib/question-guard";
 import type { SubtestScoreMap } from "@/lib/scoring";
 
 export const dynamic = "force-dynamic";
@@ -67,16 +68,21 @@ export async function GET(
     );
   }
 
-  // Keep answer keys sealed while the viewer still has a live attempt on the same package.
+  // Keep answer keys sealed while the viewer has a live attempt on the same package,
+  // and exclude any questions currently locked by a live Duel 1v1 or unsubmitted Daily Quiz.
+  let lockedQuestionIds = new Set<string>();
   if (user.role !== "ADMIN") {
-    const liveAttempts = await prisma.examAttempt.count({
-      where: {
-        userId: user.id,
-        packageId: attempt.packageId,
-        status: "IN_PROGRESS",
-        expiresAt: { gt: new Date() },
-      },
-    });
+    const [liveAttempts, locks] = await Promise.all([
+      prisma.examAttempt.count({
+        where: {
+          userId: user.id,
+          packageId: attempt.packageId,
+          status: "IN_PROGRESS",
+          expiresAt: { gt: new Date() },
+        },
+      }),
+      getLockedQuestionFilters(user.id),
+    ]);
     if (liveAttempts > 0) {
       return NextResponse.json(
         {
@@ -86,6 +92,7 @@ export async function GET(
         { status: 403 }
       );
     }
+    lockedQuestionIds = locks.lockedQuestionIds;
   }
 
   const url = new URL(req.url);
@@ -118,7 +125,7 @@ export async function GET(
       attemptId: attempt.id,
       packageType: attempt.package.type,
     }
-  );
+  ).filter((q) => !lockedQuestionIds.has(q.id));
 
   let questions = orderedQuestions.map((q) => ({
     orderNumber: q.orderNumber,

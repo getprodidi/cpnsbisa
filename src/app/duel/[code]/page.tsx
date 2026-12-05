@@ -157,7 +157,7 @@ export default async function DuelRoomPage({
     );
   }
 
-  const initialState = await buildDuelStateDto(room, user.id);
+  const initialState = await buildDuelStateDto(room, user.id, user.role === "ADMIN");
 
   return (
     <AppShell user={user} mode="member" title={`Duel Room ${room.code}`}>

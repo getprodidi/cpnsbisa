@@ -121,8 +121,8 @@ export async function PATCH(req: Request) {
 
   try {
     const body = await req.json();
-    const answered = Math.min(30, Math.max(1, Number(body.answeredCount) || 5));
-    const minutes = Math.min(60, Math.max(1, Number(body.minutesStudied) || 2));
+    const answered = Math.min(30, Math.max(1, Math.round(Number(body.answeredCount) || 5)));
+    const minutes = Math.min(60, Math.max(1, Math.round(Number(body.minutesStudied) || 2)));
     const todayIso = getTodayWibIso();
 
     await prisma.studyActivity.upsert({

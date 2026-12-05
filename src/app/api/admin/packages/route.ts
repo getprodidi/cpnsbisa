@@ -44,7 +44,7 @@ export async function POST(req: Request) {
     const description = String(body.description || "").trim().slice(0, 1000);
     const type = ["SKD", "SKB", "MINI_DRILL"].includes(body.type) ? body.type : "SKD";
     const formasiId = type === "SKB" && body.formasiId ? String(body.formasiId).trim() : null;
-    const durationMinutes = Math.max(5, Math.min(180, Number(body.durationMinutes) || 35));
+    const durationMinutes = Math.max(5, Math.min(180, Math.round(Number(body.durationMinutes) || 35)));
     const passingGrade = sanitizePassingGrade(body.passingGrade, type);
 
     if (title.length < 4) {

@@ -7,39 +7,8 @@ import {
   parseAnswersJson,
   parseQuestionIdsJson,
   reconcileDuelRoom,
+  runDuelUserSerialized,
 } from "@/lib/duel";
-
-const answerQueueStore = globalThis as unknown as {
-  __cpnsDuelAnswerQueues?: Map<string, Promise<void>>;
-};
-
-function getAnswerQueueMap(): Map<string, Promise<void>> {
-  if (!answerQueueStore.__cpnsDuelAnswerQueues) {
-    answerQueueStore.__cpnsDuelAnswerQueues = new Map();
-  }
-  return answerQueueStore.__cpnsDuelAnswerQueues;
-}
-
-async function runSerialized<T>(key: string, fn: () => Promise<T>): Promise<T> {
-  const map = getAnswerQueueMap();
-  const prev = map.get(key) ?? Promise.resolve();
-  let release!: () => void;
-  const current = new Promise<void>((resolve) => {
-    release = resolve;
-  });
-  const chained = prev.then(() => current);
-  map.set(key, chained);
-
-  await prev;
-  try {
-    return await fn();
-  } finally {
-    release();
-    if (map.get(key) === chained) {
-      map.delete(key);
-    }
-  }
-}
 
 export async function PATCH(
   req: Request,
@@ -71,8 +40,7 @@ export async function PATCH(
   const optionId = typeof body.optionId === "string" ? body.optionId : "";
 
   try {
-    const queueKey = `${code.toUpperCase()}:${user.id}`;
-    return await runSerialized(queueKey, async () => {
+    return await runDuelUserSerialized(code, user.id, async () => {
       const rawRoom = await getDuelRoomWithUsersByCode(code);
       if (!rawRoom) {
         return NextResponse.json({ error: "Room tidak ditemukan." }, { status: 404 });
@@ -115,12 +83,20 @@ export async function PATCH(
       const answeredCount = validQuestionIds.filter((qId) => Boolean(currentAnswers[qId])).length;
       const serialized = JSON.stringify(currentAnswers);
 
-      await prisma.duelRoom.update({
-        where: { id: room.id },
+      const updated = await prisma.duelRoom.updateMany({
+        where: {
+          id: room.id,
+          status: "IN_PROGRESS",
+          ...(isHost ? { hostFinishedAt: null } : { opponentFinishedAt: null }),
+        },
         data: isHost
           ? { hostAnswersJson: serialized, hostAnsweredCount: answeredCount }
           : { opponentAnswersJson: serialized, opponentAnsweredCount: answeredCount },
       });
+
+      if (updated.count === 0) {
+        return NextResponse.json({ error: "Duel sudah selesai atau jawaban sudah dikumpulkan." }, { status: 409 });
+      }
 
       return NextResponse.json({ ok: true, answeredCount });
     });

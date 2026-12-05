@@ -54,10 +54,17 @@ export async function POST(
     return NextResponse.json({ error: created.error }, { status: created.status });
   }
 
-  await prisma.duelRoom.updateMany({
+  const linked = await prisma.duelRoom.updateMany({
     where: { id: room.id, rematchCode: null },
     data: { rematchCode: created.code },
   });
+
+  // If the rival concurrently won the rematch race, remove our unused duplicate room.
+  if (linked.count === 0) {
+    await prisma.duelRoom.deleteMany({
+      where: { code: created.code, hostId: user.id, status: "WAITING", opponentId: null },
+    }).catch(() => {});
+  }
 
   const refreshed = await prisma.duelRoom.findUnique({
     where: { id: room.id },

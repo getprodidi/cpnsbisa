@@ -39,7 +39,7 @@ export async function POST(req: Request) {
     const body = await req.json();
     const packageId = String(body.packageId || "");
     const forceNew = Boolean(body.forceNew);
-    const strictMode = Boolean(body.strictMode);
+    const requestedStrictMode = Boolean(body.strictMode);
 
     const pkg = await prisma.examPackage.findUnique({
       where: { id: packageId },
@@ -49,6 +49,8 @@ export async function POST(req: Request) {
     if (!pkg || !pkg.isPublished || pkg._count.questions === 0) {
       return NextResponse.json({ error: "Paket tryout tidak ditemukan atau belum memiliki soal." }, { status: 404 });
     }
+
+    const strictMode = requestedStrictMode && pkg.type === "SKD";
 
     const lockKey = `${user.id}:${pkg.id}`;
     const locks = getStartLockSet();

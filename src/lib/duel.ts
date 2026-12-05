@@ -387,9 +387,51 @@ export interface DuelStateDto {
   questions: DuelQuestionView[];
 }
 
+const duelUserQueueStore = globalThis as unknown as {
+  __cpnsDuelUserQueues?: Map<string, Promise<void>>;
+};
+
+function getDuelUserQueueMap(): Map<string, Promise<void>> {
+  if (!duelUserQueueStore.__cpnsDuelUserQueues) {
+    duelUserQueueStore.__cpnsDuelUserQueues = new Map();
+  }
+  return duelUserQueueStore.__cpnsDuelUserQueues;
+}
+
+/**
+ * Serializes mutating operations (PATCH /answer and POST /submit) per (roomCode, userId)
+ * so rapid last-second clicks and submission cannot interleave or corrupt scored answers.
+ */
+export async function runDuelUserSerialized<T>(
+  code: string,
+  userId: string,
+  fn: () => Promise<T>
+): Promise<T> {
+  const key = `${normalizeDuelCode(code)}:${userId}`;
+  const map = getDuelUserQueueMap();
+  const prev = map.get(key) ?? Promise.resolve();
+  let release!: () => void;
+  const current = new Promise<void>((resolve) => {
+    release = resolve;
+  });
+  const chained = prev.then(() => current);
+  map.set(key, chained);
+
+  await prev;
+  try {
+    return await fn();
+  } finally {
+    release();
+    if (map.get(key) === chained) {
+      map.delete(key);
+    }
+  }
+}
+
 export async function buildDuelStateDto(
   room: DuelRoomWithUsers,
-  viewerUserId: string
+  viewerUserId: string,
+  viewerIsAdmin = false
 ): Promise<DuelStateDto> {
   const nowMs = Date.now();
   const isHost = viewerUserId === room.hostId;
@@ -403,21 +445,36 @@ export async function buildDuelStateDto(
 
   let questions: DuelQuestionView[] = [];
   if (showQuestions) {
-    const rawQuestions = await loadOrderedDuelQuestions(parseQuestionIdsJson(room.questionIdsJson));
-    questions = rawQuestions.map((q) => ({
-      id: q.id,
-      subtestCode: q.topic.subtest.code,
-      topicName: q.topic.name,
-      sourceNote: q.sourceNote,
-      content: q.content,
-      ...(revealSecrets ? { explanation: q.explanation } : {}),
-      options: q.options.map((o) => ({
-        id: o.id,
-        label: o.label,
-        content: o.content,
-        ...(revealSecrets ? { scoreWeight: o.scoreWeight } : {}),
-      })),
-    }));
+    const [rawQuestions, locks] = await Promise.all([
+      loadOrderedDuelQuestions(parseQuestionIdsJson(room.questionIdsJson)),
+      revealSecrets && !viewerIsAdmin
+        ? getLockedQuestionFilters(viewerUserId)
+        : Promise.resolve({
+            lockedPackageIds: new Set<string>(),
+            lockedQuestionIds: new Set<string>(),
+          }),
+    ]);
+
+    questions = rawQuestions.map((q) => {
+      const canRevealItem =
+        revealSecrets &&
+        !locks.lockedPackageIds.has(q.packageId) &&
+        !locks.lockedQuestionIds.has(q.id);
+      return {
+        id: q.id,
+        subtestCode: q.topic.subtest.code,
+        topicName: q.topic.name,
+        sourceNote: q.sourceNote,
+        content: q.content,
+        ...(canRevealItem ? { explanation: q.explanation } : {}),
+        options: q.options.map((o) => ({
+          id: o.id,
+          label: o.label,
+          content: o.content,
+          ...(canRevealItem ? { scoreWeight: o.scoreWeight } : {}),
+        })),
+      };
+    });
   }
 
   const hostAnswers = parseAnswersJson(room.hostAnswersJson);

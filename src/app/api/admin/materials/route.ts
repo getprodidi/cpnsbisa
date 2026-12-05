@@ -20,7 +20,7 @@ export async function POST(req: Request) {
     const title = String(body.title || "").trim().slice(0, 200);
     const summary = String(body.summary || "").trim().slice(0, 500);
     const contentMarkdown = String(body.contentMarkdown || "").trim().slice(0, 100000);
-    const estimatedReadMin = Math.max(1, Math.min(60, Number(body.estimatedReadMin) || 5));
+    const estimatedReadMin = Math.max(1, Math.min(60, Math.round(Number(body.estimatedReadMin) || 5)));
 
     if (!topicId || title.length < 4 || contentMarkdown.length < 20) {
       return NextResponse.json(

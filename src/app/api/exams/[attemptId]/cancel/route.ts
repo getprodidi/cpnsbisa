@@ -57,15 +57,32 @@ export async function POST(
     questionsDisclosed = false;
   }
 
-  // Only delete unstarted attempt if user exited BEFORE questions were disclosed and with 0 answers/violations
+  // Atomic conditional delete: only delete unstarted attempt if still IN_PROGRESS with
+  // zero disclosed logs, zero answers, and zero violations (prevents race with GET /questions).
   if (!questionsDisclosed && attempt._count.answers === 0 && attempt.violationCount === 0) {
-    await prisma.examAttempt.delete({ where: { id: attempt.id } });
-    return NextResponse.json({ ok: true, deleted: true });
+    const deleted = await prisma.examAttempt.deleteMany({
+      where: {
+        id: attempt.id,
+        userId: user.id,
+        status: "IN_PROGRESS",
+        strictMode: true,
+        violationCount: 0,
+        violationLogJson: "[]",
+        answers: { none: {} },
+      },
+    });
+    if (deleted.count > 0) {
+      return NextResponse.json({ ok: true, deleted: true });
+    }
   }
 
   // Otherwise mark it as cancelled/abandoned so it cannot be resumed, while preserving weekly quota count.
-  await prisma.examAttempt.update({
-    where: { id: attempt.id },
+  await prisma.examAttempt.updateMany({
+    where: {
+      id: attempt.id,
+      userId: user.id,
+      status: "IN_PROGRESS",
+    },
     data: {
       status: "CANCELLED",
       expiresAt: new Date(),

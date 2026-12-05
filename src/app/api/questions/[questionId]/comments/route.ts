@@ -3,7 +3,7 @@ import { prisma } from "@/lib/prisma";
 import { getSessionUser } from "@/lib/auth";
 import { checkRateLimit } from "@/lib/rate-limit";
 import { getQuestionLockReason } from "@/lib/question-guard";
-import { sanitizeAndValidateChatBody, stripUnsafeControlChars } from "@/lib/chat-moderation";
+import { checkModerationPolicy, stripUnsafeControlChars } from "@/lib/chat-moderation";
 
 export async function GET(
   _req: Request,
@@ -124,14 +124,9 @@ export async function POST(
       return NextResponse.json({ error: "Komentar maksimal 2.000 karakter." }, { status: 400 });
     }
     if (user.role !== "ADMIN") {
-      // Reuse spam/phishing link moderation in 320-char windows without clipping valid long explanations
-      for (let i = 0; i < text.length; i += 280) {
-        const slice = text.slice(i, i + 320).trim();
-        if (!slice) continue;
-        const mod = sanitizeAndValidateChatBody(slice, false);
-        if (!mod.ok) {
-          return NextResponse.json({ error: mod.error }, { status: 400 });
-        }
+      const mod = checkModerationPolicy(text, false);
+      if (!mod.ok) {
+        return NextResponse.json({ error: mod.error }, { status: 400 });
       }
     }
 

@@ -16,6 +16,18 @@ export async function GET() {
     return NextResponse.json({ error: "Silakan login terlebih dahulu." }, { status: 401 });
   }
 
+  const rate = checkRateLimit({
+    key: `duel:list:user:${user.id}`,
+    limit: 60,
+    windowMs: 60 * 1000,
+  });
+  if (!rate.allowed) {
+    return NextResponse.json(
+      { error: "Terlalu banyak permintaan riwayat duel. Coba sebentar lagi." },
+      { status: 429, headers: { "Retry-After": String(rate.retryAfterSec) } }
+    );
+  }
+
   const rooms = await prisma.duelRoom.findMany({
     where: {
       OR: [{ hostId: user.id }, { opponentId: user.id }],
