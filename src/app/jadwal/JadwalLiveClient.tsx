@@ -166,7 +166,7 @@ export function JadwalLiveClient({ schedule }: { schedule: CasnNasionalSchedule 
               </p>
             </div>
 
-            <div className="grid grid-cols-4 gap-2.5 sm:gap-3 shrink-0">
+            <div className="grid grid-cols-4 gap-2 sm:gap-3 w-full lg:w-auto lg:shrink-0">
               {[
                 { val: primaryCountdown.diff.days, lbl: "Hari" },
                 { val: primaryCountdown.diff.hours, lbl: "Jam" },
@@ -175,9 +175,9 @@ export function JadwalLiveClient({ schedule }: { schedule: CasnNasionalSchedule 
               ].map((box) => (
                 <div
                   key={box.lbl}
-                  className="rounded-2xl bg-white/10 border border-white/15 px-3 sm:px-4 py-3 text-center min-w-[68px]"
+                  className="min-w-0 rounded-2xl bg-white/10 border border-white/15 px-2 sm:px-4 py-2.5 sm:py-3 text-center sm:min-w-[74px]"
                 >
-                  <p className="text-2xl sm:text-3xl font-extrabold tabular-nums text-[#5EEAD4]">
+                  <p className="text-xl sm:text-3xl font-extrabold tabular-nums text-[#5EEAD4]">
                     {String(box.val).padStart(2, "0")}
                   </p>
                   <p className="text-[11px] font-bold text-slate-300 mt-0.5">{box.lbl}</p>

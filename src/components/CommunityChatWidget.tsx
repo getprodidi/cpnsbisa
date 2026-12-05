@@ -164,25 +164,6 @@ export function CommunityChatWidget() {
     "formasi-berkas": 0,
   });
   const [toast, setToast] = useState<ToastPreview | null>(null);
-  const [hasMobileBottomNav, setHasMobileBottomNav] = useState(false);
-
-  useEffect(() => {
-    const sync = () => {
-      setHasMobileBottomNav(
-        Boolean(
-          document.documentElement.dataset.mobileBottomNav ||
-            document.querySelector('nav[aria-label="Navigasi cepat mobile"]')
-        )
-      );
-    };
-    sync();
-    window.addEventListener("cpnsbisa:layoutchange", sync);
-    const id = setTimeout(sync, 120);
-    return () => {
-      clearTimeout(id);
-      window.removeEventListener("cpnsbisa:layoutchange", sync);
-    };
-  }, [pathname]);
 
   const feedRef = useRef<HTMLDivElement | null>(null);
   const shouldStickBottom = useRef(true);
@@ -214,12 +195,13 @@ export function CommunityChatWidget() {
     lastSeenRef.current = readStoredLastSeen();
   }, []);
 
-  // Exclusive to authenticated member pages; never shown on landing page, auth, or active CAT exams
+  // Exclusive to authenticated member pages; never shown on landing, auth, active CAT exams, or printable certificates
   const isHidden =
     pathname === "/" ||
     pathname.startsWith("/exam") ||
     pathname.startsWith("/login") ||
-    pathname.startsWith("/register");
+    pathname.startsWith("/register") ||
+    pathname.startsWith("/sertifikat");
 
   const markChannelSeen = useCallback((ch: ChatChannelId, iso?: string) => {
     const ts = iso || new Date().toISOString();
@@ -560,7 +542,7 @@ export function CommunityChatWidget() {
           role="dialog"
           aria-modal="false"
           aria-labelledby="community-chat-title"
-          className="fixed bottom-4 right-4 left-4 sm:left-auto sm:right-5 sm:bottom-5 z-[60] sm:w-[410px] h-[80vh] max-h-[600px] flex flex-col rounded-3xl bg-white dark:bg-[#101b18] border border-[#DDE6E0] dark:border-[#223630] shadow-2xl overflow-hidden"
+          className="fixed bottom-[var(--fab-bottom)] right-3 left-3 sm:left-auto sm:right-5 md:bottom-5 z-[60] sm:w-[410px] h-[min(78dvh,580px)] flex flex-col rounded-3xl bg-white dark:bg-[#101b18] border border-[#DDE6E0] dark:border-[#223630] shadow-2xl overflow-hidden"
         >
           {/* Header */}
           <div className="bg-[#0a1f1b] text-white px-4 pt-4 pb-3 shrink-0">
@@ -607,7 +589,7 @@ export function CommunityChatWidget() {
             </div>
 
             {/* 3 Channel Switcher Tabs */}
-            <div className="mt-3 flex items-center gap-1.5 overflow-x-auto pb-0.5">
+            <div className="mt-3 flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
               {CHAT_CHANNELS.map((ch) => {
                 const active = ch.id === channel;
                 const chUnread = notifEnabled ? unreadByChannel[ch.id] : 0;
@@ -871,9 +853,7 @@ export function CommunityChatWidget() {
         <div
           role="status"
           aria-live="polite"
-          className={`fixed ${
-            hasMobileBottomNav ? "bottom-[128px] md:bottom-[126px]" : "bottom-[72px] sm:bottom-[126px]"
-          } right-3 sm:right-5 z-40 w-[min(320px,calc(100vw-1.5rem))] rounded-2xl bg-[#0a1f1b] text-white border border-[#5EEAD4]/50 shadow-2xl p-3 transition-all`}
+          className="fixed bottom-[calc(var(--fab-bottom)+3.5rem)] md:bottom-[126px] right-3 sm:right-5 z-40 w-[min(320px,calc(100vw-1.5rem))] rounded-2xl bg-[#0a1f1b] text-white border border-[#5EEAD4]/50 shadow-2xl p-3 transition-all"
         >
           <div className="flex items-start justify-between gap-2">
             <button
@@ -918,7 +898,7 @@ export function CommunityChatWidget() {
         </div>
       )}
 
-      {/* Floating Trigger Pill (Sits side-by-side in 1 compact row beside ContactUs on mobile) */}
+      {/* Floating Trigger: matched 44x44 circle beside ContactUs on mobile; full pill above ContactUs on md+ */}
       {!open && (
         <button
           type="button"
@@ -929,18 +909,16 @@ export function CommunityChatWidget() {
               ? `Buka Chat Komunitas CPNSbisa (${totalUnread} pesan baru)`
               : "Buka Chat Komunitas CPNSbisa"
           }
-          className={`fixed ${
-            hasMobileBottomNav
-              ? pathname.startsWith("/admin")
-                ? "bottom-[76px] right-3 md:bottom-5 md:right-5 md:pr-4"
-                : "bottom-[76px] right-[68px] md:bottom-[74px] md:right-5 md:pr-4"
-              : "bottom-4 right-[68px] sm:bottom-[74px] sm:right-5 sm:pr-4"
-          } z-40 inline-flex items-center gap-2 min-h-[44px] px-3.5 rounded-full bg-[#117560] hover:bg-[#0A5042] text-white text-xs sm:text-sm font-extrabold shadow-lg border border-white/20 transition-all`}
+          className={`fixed bottom-[var(--fab-bottom)] ${
+            pathname.startsWith("/admin")
+              ? "right-3 md:bottom-5 md:right-5"
+              : "right-[64px] md:bottom-[74px] md:right-5"
+          } z-40 inline-flex items-center justify-center gap-2 w-11 h-11 md:w-auto md:min-h-[44px] md:px-4 rounded-full bg-[#117560] hover:bg-[#0A5042] text-white text-xs md:text-sm font-extrabold shadow-lg border border-white/20 transition-colors`}
         >
           <svg
             aria-hidden="true"
             viewBox="0 0 24 24"
-            className="w-4 h-4 shrink-0"
+            className="w-5 h-5 md:w-4 md:h-4 shrink-0"
             fill="none"
             stroke="currentColor"
             strokeWidth={2.2}
@@ -951,10 +929,9 @@ export function CommunityChatWidget() {
               d="M8 10h8M8 14h5m-9 6 1.6-3.9A7.5 7.5 0 1 1 19.5 12a7.5 7.5 0 0 1-7.5 7.5c-1.5 0-2.9-.4-4.1-1.2L4 20Z"
             />
           </svg>
-          <span className={hasMobileBottomNav ? "md:hidden" : "sm:hidden"}>Chat</span>
-          <span className={hasMobileBottomNav ? "hidden md:inline" : "hidden sm:inline"}>Chat Komunitas</span>
+          <span className="hidden md:inline">Chat Komunitas</span>
           {totalUnread > 0 && (
-            <span className="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-rose-500 text-white text-[11px] font-extrabold leading-none shadow-sm">
+            <span className="absolute -top-1 -right-1 md:static inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-rose-500 text-white text-[11px] font-extrabold leading-none shadow-sm">
               {totalUnread > 9 ? "9+" : totalUnread}
             </span>
           )}

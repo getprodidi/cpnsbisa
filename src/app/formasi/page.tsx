@@ -97,16 +97,16 @@ export default async function PublicFormasiPage() {
                 Cek estimasi gaji serta impor syarat berkas langsung ke Checklist Berkas.
               </p>
             </div>
-            <div className="flex flex-wrap gap-2 shrink-0">
+            <div className="grid grid-cols-2 sm:flex sm:flex-wrap gap-2 w-full lg:w-auto lg:shrink-0">
               <Link
                 href="/peluang-jurusan"
-                className="inline-flex items-center justify-center min-h-[44px] px-4 rounded-xl bg-[#5EEAD4] hover:bg-[#2DD4BF] text-[#0d1f1b] text-xs font-extrabold transition-colors"
+                className="inline-flex items-center justify-center min-h-[44px] px-3.5 sm:px-4 rounded-xl bg-[#5EEAD4] hover:bg-[#2DD4BF] text-[#0d1f1b] text-xs font-extrabold transition-colors text-center"
               >
                 Peluang Jurusan
               </Link>
               <Link
                 href="/statistik-formasi"
-                className="inline-flex items-center justify-center min-h-[44px] px-4 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-bold transition-colors"
+                className="inline-flex items-center justify-center min-h-[44px] px-3.5 sm:px-4 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-bold transition-colors text-center"
               >
                 Statistik &amp; Top Gaji
               </Link>

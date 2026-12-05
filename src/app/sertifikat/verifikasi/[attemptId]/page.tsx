@@ -44,24 +44,26 @@ export default async function CertificateVerificationPage({
   return (
     <div className="min-h-screen bg-[#F5F8F6] dark:bg-[#08110F] text-[#0D1F1B] dark:text-[#F8FAF9] flex flex-col">
       <header className="bg-white dark:bg-[#101b18] border-b border-[#DDE6E0] dark:border-[#223630]">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
-          <Link href="/" className="flex items-center gap-2.5 min-w-0">
+        <div className="max-w-4xl mx-auto px-3.5 sm:px-6 h-16 flex items-center justify-between gap-2 sm:gap-3">
+          <Link href="/" className="flex items-center gap-2 sm:gap-2.5 min-w-0">
             <CpnsLogoMark className="w-8 h-8 shrink-0" />
             <div className="min-w-0">
-              <p className="text-base font-extrabold tracking-tight leading-tight">CPNSbisa!</p>
+              <p className="text-sm sm:text-base font-extrabold tracking-tight leading-tight">CPNSbisa!</p>
               <p className="text-[11px] font-semibold text-[#49605a] dark:text-[#95ADA5] truncate">
-                Verifikasi Sertifikat Digital
+                <span className="sm:hidden">Verifikasi QR</span>
+                <span className="hidden sm:inline">Verifikasi Sertifikat Digital</span>
               </p>
             </div>
           </Link>
 
-          <div className="flex items-center gap-2 shrink-0">
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
             <ThemeToggle compact />
             <Link
               href="/register"
-              className="inline-flex items-center justify-center min-h-[44px] px-4 rounded-lg bg-[#117560] hover:bg-[#0A5042] text-white text-xs sm:text-sm font-bold transition-colors"
+              className="inline-flex items-center justify-center min-h-[44px] px-3 sm:px-4 rounded-xl sm:rounded-lg bg-[#117560] hover:bg-[#0A5042] text-white text-xs sm:text-sm font-bold transition-colors whitespace-nowrap"
             >
-              Coba Tryout Gratis
+              <span className="sm:hidden">Coba Gratis</span>
+              <span className="hidden sm:inline">Coba Tryout Gratis</span>
             </Link>
           </div>
         </div>

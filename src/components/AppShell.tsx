@@ -317,17 +317,17 @@ export function AppShell({ user, mode, title, children }: AppShellProps) {
       {/* Main Column */}
       <div className="flex-1 min-w-0 flex flex-col">
         {/* Top Bar */}
-        <header className="sticky top-0 z-30 bg-white dark:bg-[#101b18] border-b border-[#DDE6E0] dark:border-[#223630] px-3 sm:px-4 lg:px-6 h-14 sm:h-16 flex items-center justify-between gap-2 sm:gap-3">
-          <div className="flex items-center gap-2 sm:gap-3 min-w-0">
+        <header className="sticky top-0 z-30 bg-white dark:bg-[#101b18] border-b border-[#DDE6E0] dark:border-[#223630] px-2.5 sm:px-4 lg:px-6 h-14 sm:h-16 flex items-center justify-between gap-2 sm:gap-3">
+          <div className="flex items-center gap-2 sm:gap-3 min-w-0 flex-1">
             <button
               ref={triggerRef}
               type="button"
               onClick={() => setMobileOpen(true)}
               aria-label="Buka menu navigasi"
               aria-expanded={mobileOpen}
-              className="lg:hidden inline-flex items-center gap-1.5 min-h-[44px] px-2.5 rounded-lg border border-[#DDE6E0] dark:border-[#223630] text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 active:bg-slate-200 dark:active:bg-slate-700 text-xs sm:text-sm font-semibold shrink-0 transition-colors"
+              className="lg:hidden inline-flex items-center gap-1 min-h-[44px] px-2.5 rounded-lg border border-[#DDE6E0] dark:border-[#223630] text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 active:bg-slate-200 dark:active:bg-slate-700 text-xs sm:text-sm font-semibold shrink-0 transition-colors"
             >
-              <IconMenu className="w-5 h-5" />
+              <IconMenu className="w-4 h-4 sm:w-5 sm:h-5" />
               <span>Menu</span>
             </button>
 
@@ -341,10 +341,10 @@ export function AppShell({ user, mode, title, children }: AppShellProps) {
               <IconMenu className="w-5 h-5" />
             </button>
 
-            <h1 className="text-sm sm:text-lg font-extrabold tracking-tight truncate">{title}</h1>
+            <h1 className="text-[14px] sm:text-lg font-extrabold tracking-tight truncate">{title}</h1>
           </div>
 
-          <div className="flex items-center gap-1.5 sm:gap-3 shrink-0">
+          <div className="flex items-center gap-1 sm:gap-3 shrink-0">
             <form onSubmit={handleSearchSubmit} className="hidden lg:flex items-center relative">
               <label htmlFor="topbar-search" className="sr-only">
                 Cari paket latihan
@@ -387,12 +387,13 @@ export function AppShell({ user, mode, title, children }: AppShellProps) {
         </header>
 
         {/* Page Content (expanded to 1600px on 1920x1080, generous bottom clearance for mobile nav + compact corner dock) */}
-        <main id="main-content" className="flex-1 p-4 sm:p-6 xl:px-8 2xl:px-10 pb-36 md:pb-10 max-w-[1600px] w-full mx-auto">
+        <main id="main-content" className="flex-1 px-3.5 py-4 sm:p-6 xl:px-8 2xl:px-10 pb-36 md:pb-10 max-w-[1600px] w-full mx-auto">
           {children}
         </main>
 
         {/* Mobile Bottom Navigation Bar (< 768px) for 1-thumb access to primary destinations */}
         <nav
+          data-mobile-bottom-nav="1"
           aria-label="Navigasi cepat mobile"
           className="md:hidden fixed bottom-0 inset-x-0 z-30 bg-white dark:bg-[#101b18] border-t border-[#DDE6E0] dark:border-[#223630] px-2 pt-1.5 pb-[max(0.45rem,env(safe-area-inset-bottom))]"
         >

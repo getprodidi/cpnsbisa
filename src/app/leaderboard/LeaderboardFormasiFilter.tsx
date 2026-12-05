@@ -35,7 +35,7 @@ export function LeaderboardFormasiFilter({
           id="leaderboard-formasi-select"
           value={activeFormasi}
           onChange={(e) => navigateFormasi(e.target.value)}
-          className="w-full min-h-[44px] pl-3.5 pr-9 rounded-xl text-xs sm:text-sm font-semibold bg-[#F5F8F6] dark:bg-[#182723] border border-[#DDE6E0] dark:border-[#223630] text-[#0D1F1B] dark:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#117560] dark:focus-visible:ring-[#5EEAD4] focus-visible:border-[#117560] cursor-pointer"
+          className="w-full min-h-[44px] py-2.5 pl-3.5 pr-9 rounded-xl text-xs sm:text-sm font-semibold bg-[#F5F8F6] dark:bg-[#182723] border border-[#DDE6E0] dark:border-[#223630] text-[#0D1F1B] dark:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#117560] dark:focus-visible:ring-[#5EEAD4] focus-visible:border-[#117560] cursor-pointer"
         >
           <option value="all">Semua Peserta ({formasiList.length} formasi)</option>
           {formasiList.map((f) => (

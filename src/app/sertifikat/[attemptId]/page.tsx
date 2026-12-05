@@ -162,7 +162,7 @@ export default async function CertificatePage({
         verifyUrl={cert.verifyUrl}
       />
 
-      <main className="cert-stage max-w-5xl mx-auto px-3 sm:px-6 py-6 sm:py-8 space-y-4">
+      <main className="cert-stage max-w-5xl mx-auto px-3 sm:px-6 py-4 sm:py-8 space-y-4">
         {/* Printable Formal Certificate Sheet */}
         <article
           aria-label={`Sertifikat Kelulusan Tryout ${cert.userName}`}
@@ -179,9 +179,9 @@ export default async function CertificatePage({
           />
 
           {/* Inner Double Formal Frame */}
-          <div className="pl-6 sm:pl-9 pr-3 sm:pr-6 py-3 sm:py-6">
-            <div className="border-2 border-[#117560] p-1.5 sm:p-2">
-              <div className="border border-[#DDE6E0] px-4 sm:px-8 py-5 sm:py-7 space-y-6">
+          <div className="pl-5 sm:pl-9 pr-2.5 sm:pr-6 py-2.5 sm:py-6">
+            <div className="border-2 border-[#117560] p-1 sm:p-2">
+              <div className="border border-[#DDE6E0] px-3.5 sm:px-8 py-4 sm:py-7 space-y-5 sm:space-y-6">
                 {/* Header */}
                 <header className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4 pb-4 border-b border-[#DDE6E0]">
                   <div className="flex items-center gap-3">

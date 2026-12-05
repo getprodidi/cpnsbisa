@@ -39,7 +39,7 @@ export function SkbFormasiFilter({
           id="skb-formasi-select"
           value={activeSlug}
           onChange={(e) => handleSelect(e.target.value)}
-          className="w-full min-h-[44px] pl-3.5 pr-9 rounded-xl text-sm font-semibold bg-[#F5F8F6] dark:bg-[#182723] border border-[#DDE6E0] dark:border-[#223630] text-[#0D1F1B] dark:text-white focus-visible:outline-2 focus-visible:outline-[#117560] focus-visible:outline-offset-2 focus-visible:border-[#117560] transition-colors cursor-pointer"
+          className="w-full min-h-[44px] py-2.5 pl-3.5 pr-9 rounded-xl text-sm font-semibold bg-[#F5F8F6] dark:bg-[#182723] border border-[#DDE6E0] dark:border-[#223630] text-[#0D1F1B] dark:text-white focus-visible:outline-2 focus-visible:outline-[#117560] focus-visible:outline-offset-2 focus-visible:border-[#117560] transition-colors cursor-pointer"
         >
           <option value="all">Semua Formasi ({formasiList.length})</option>
           {formasiList.map((f) => (

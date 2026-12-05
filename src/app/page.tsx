@@ -182,16 +182,16 @@ export default async function HomePage() {
                   terupdate rutin.
                 </p>
 
-                {/* Primary Lime Pill CTA + Secondary Action */}
-                <div className="flex flex-wrap items-center gap-3 pt-1">
+                {/* Primary Mint Pill CTA + Secondary Action (full-width aligned on mobile, pill pair on sm+) */}
+                <div className="grid grid-cols-1 sm:flex sm:flex-wrap items-center gap-2.5 sm:gap-3 pt-1">
                   <Link
                     href={primaryCtaHref}
-                    className="inline-flex items-center justify-center gap-3 min-h-[50px] pl-6 pr-2.5 rounded-full bg-[#5EEAD4] hover:bg-[#2DD4BF] text-[#0d1f1b] text-sm sm:text-base font-bold transition-colors shadow-sm"
+                    className="w-full sm:w-auto inline-flex items-center justify-between sm:justify-center gap-3 min-h-[50px] pl-6 pr-2.5 rounded-full bg-[#5EEAD4] hover:bg-[#2DD4BF] text-[#0d1f1b] text-sm sm:text-base font-bold transition-colors shadow-sm"
                   >
                     <span>{user ? "Lanjut ke Dashboard" : "Mulai Latihan Gratis"}</span>
                     <span
                       aria-hidden="true"
-                      className="w-8 h-8 rounded-full bg-[#0a1f1b] text-white inline-flex items-center justify-center text-sm"
+                      className="w-8 h-8 rounded-full bg-[#0a1f1b] text-white inline-flex items-center justify-center text-sm shrink-0"
                     >
                       →
                     </span>
@@ -199,12 +199,12 @@ export default async function HomePage() {
 
                   <a
                     href="#pratinjau-cat"
-                    className="inline-flex items-center justify-center gap-2.5 min-h-[50px] px-5 rounded-full bg-white/80 hover:bg-white dark:bg-[#101b18]/80 dark:hover:bg-[#101b18] text-[#0d1f1b] dark:text-white text-sm font-semibold transition-colors"
+                    className="w-full sm:w-auto inline-flex items-center justify-between sm:justify-center gap-2.5 min-h-[50px] px-5 rounded-full bg-white/85 hover:bg-white dark:bg-[#101b18]/80 dark:hover:bg-[#101b18] border border-white/80 dark:border-white/15 text-[#0d1f1b] dark:text-white text-sm font-semibold transition-colors"
                   >
                     <span>Coba Soal CAT</span>
                     <span
                       aria-hidden="true"
-                      className="w-6 h-6 rounded-full border border-[#0d1f1b]/25 dark:border-white/30 inline-flex items-center justify-center text-[10px]"
+                      className="w-6 h-6 rounded-full border border-[#0d1f1b]/25 dark:border-white/30 inline-flex items-center justify-center text-[10px] shrink-0"
                     >
                       ▶
                     </span>

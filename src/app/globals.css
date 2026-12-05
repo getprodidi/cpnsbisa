@@ -13,6 +13,13 @@
   --brand-accent: #5eead4;
   --brand-accent-hover: #2dd4bf;
   --focus-ring: #117560;
+  --fab-bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
+}
+
+@media (max-width: 767px) {
+  body:has(nav[data-mobile-bottom-nav="1"]) {
+    --fab-bottom: calc(4.75rem + env(safe-area-inset-bottom, 0px));
+  }
 }
 
 .dark {
@@ -51,6 +58,12 @@
   [role="tab"],
   [role="switch"] {
     cursor: pointer;
+  }
+
+  select:not([multiple]):not([size]) {
+    padding-top: 0.625rem;
+    padding-bottom: 0.625rem;
+    line-height: 1.4;
   }
 
   button:disabled,

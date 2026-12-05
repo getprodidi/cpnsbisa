@@ -967,7 +967,7 @@ export function FormasiExplorer({
   return (
     <div className="space-y-5">
       {/* LAYER 1: Segmented Event Tabs */}
-      <div className="flex items-center gap-2 overflow-x-auto pb-1">
+      <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5 -mx-0.5 px-0.5">
         {events.map((ev) => {
           const active = ev.event_id === eventId;
           return (
@@ -1016,7 +1016,7 @@ export function FormasiExplorer({
 
           <div
             ref={carouselRef}
-            className="flex items-center gap-2 overflow-x-auto pb-1 scroll-smooth"
+            className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5 scroll-smooth"
           >
             <button
               type="button"
@@ -1092,7 +1092,7 @@ export function FormasiExplorer({
               id="filter-jenis-formasi"
               value={jenisFormasi}
               onChange={(e) => setJenisFormasi(e.target.value)}
-              className="w-full min-h-[44px] px-3.5 rounded-xl bg-[#F8FAF9] dark:bg-[#0D1F1B] border border-[#DDE6E0] dark:border-[#2d423c] text-sm text-[#0d1f1b] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#117560]"
+              className="w-full min-h-[44px] py-2.5 px-3.5 rounded-xl bg-[#F8FAF9] dark:bg-[#0D1F1B] border border-[#DDE6E0] dark:border-[#2d423c] text-sm text-[#0d1f1b] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#117560]"
             >
               <option value="">-- Semua Jenis Formasi --</option>
               {facets.jenisFormasi.map((jf) => (
@@ -1138,7 +1138,7 @@ export function FormasiExplorer({
               id="sort-formasi"
               value={sort}
               onChange={(e) => handleChangeSort(e.target.value)}
-              className="min-h-[44px] px-3.5 rounded-full bg-[#F8FAF9] dark:bg-[#0D1F1B] border border-[#DDE6E0] dark:border-[#2d423c] text-xs font-bold text-[#0d1f1b] dark:text-white"
+              className="min-h-[44px] py-2.5 px-3.5 rounded-full bg-[#F8FAF9] dark:bg-[#0D1F1B] border border-[#DDE6E0] dark:border-[#2d423c] text-xs font-bold text-[#0d1f1b] dark:text-white"
             >
               <option value="default">Default SSCASN</option>
               <option value="kuota_desc">Kuota Terbanyak</option>

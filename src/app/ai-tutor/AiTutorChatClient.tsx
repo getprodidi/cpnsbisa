@@ -182,12 +182,12 @@ export function AiTutorChatClient({
           )}
         </div>
 
-        {/* Messages / Empty Starter Grid */}
+        {/* Messages / Empty Starter Grid (avoid nested scroll container while showing starter prompts) */}
         <div
-          className={`p-5 space-y-4 overflow-y-auto ${
-            showPrefillNotice && messages.length === 0
-              ? "min-h-[190px] max-h-[360px]"
-              : "min-h-[380px] max-h-[540px]"
+          className={`p-4 sm:p-5 space-y-4 ${
+            messages.length === 0
+              ? ""
+              : "overflow-y-auto min-h-[300px] max-h-[520px]"
           }`}
         >
           {messages.length === 0 ? (

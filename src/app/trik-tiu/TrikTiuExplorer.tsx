@@ -103,16 +103,16 @@ export function TrikTiuExplorer({
               Hitung Cepat
             </span>
           </div>
-          <div className="grid grid-cols-4 gap-1.5 text-center">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center">
             {TIU_QUICK_TABLES.pecahanPer8.map((cell) => (
               <div
                 key={cell.pct}
-                className="rounded-lg bg-[#F5F8F6] dark:bg-[#182723] border border-[#DDE6E0] dark:border-[#223630] py-1.5 px-1 tabular-nums"
+                className="rounded-lg bg-[#F5F8F6] dark:bg-[#182723] border border-[#DDE6E0] dark:border-[#223630] py-2 px-1.5 tabular-nums"
               >
-                <span className="block text-[11px] font-extrabold text-[#0A5042] dark:text-[#5EEAD4]">
+                <span className="block text-xs font-extrabold text-[#0A5042] dark:text-[#5EEAD4]">
                   {cell.pct}
                 </span>
-                <span className="block text-xs font-bold text-[#0D1F1B] dark:text-white">
+                <span className="block text-xs font-bold text-[#0D1F1B] dark:text-white mt-0.5">
                   {cell.frac}
                 </span>
               </div>

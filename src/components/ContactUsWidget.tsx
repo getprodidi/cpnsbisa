@@ -22,29 +22,11 @@ export function ContactUsWidget() {
   const [error, setError] = useState<string | null>(null);
   const [sent, setSent] = useState(false);
 
-  const [hasMobileBottomNav, setHasMobileBottomNav] = useState(false);
-
-  // Hide during active CAT exams and inside admin pages
-  const isHidden = pathname.startsWith("/exam") || pathname.startsWith("/admin");
-
-  // Dynamically detect whether AppShell mobile bottom nav is active (covers /formasi, /jadwal, etc. when signed in)
-  useEffect(() => {
-    const sync = () => {
-      setHasMobileBottomNav(
-        Boolean(
-          document.documentElement.dataset.mobileBottomNav ||
-            document.querySelector('nav[aria-label="Navigasi cepat mobile"]')
-        )
-      );
-    };
-    sync();
-    window.addEventListener("cpnsbisa:layoutchange", sync);
-    const id = setTimeout(sync, 120);
-    return () => {
-      clearTimeout(id);
-      window.removeEventListener("cpnsbisa:layoutchange", sync);
-    };
-  }, [pathname]);
+  // Hide during active CAT exams, inside admin pages, and on printable/QR certificate pages
+  const isHidden =
+    pathname.startsWith("/exam") ||
+    pathname.startsWith("/admin") ||
+    pathname.startsWith("/sertifikat");
 
   useEffect(() => {
     if (!open) return;
@@ -121,7 +103,7 @@ export function ContactUsWidget() {
           role="dialog"
           aria-modal="false"
           aria-labelledby="contact-popup-title"
-          className="fixed bottom-20 right-4 left-4 sm:left-auto sm:right-5 sm:bottom-22 z-[60] sm:w-[390px] max-h-[82vh] overflow-y-auto rounded-3xl bg-white dark:bg-[#101b18] border border-[#DDE6E0] dark:border-[#223630] shadow-2xl"
+          className="fixed bottom-[calc(var(--fab-bottom)+3.25rem)] right-3 left-3 sm:left-auto sm:right-5 md:bottom-20 z-[60] sm:w-[390px] max-h-[78dvh] overflow-y-auto rounded-3xl bg-white dark:bg-[#101b18] border border-[#DDE6E0] dark:border-[#223630] shadow-2xl"
         >
           {/* Header */}
           <div className="bg-[#0a1f1b] text-white px-5 py-4 rounded-t-3xl flex items-start justify-between gap-3">
@@ -260,7 +242,7 @@ export function ContactUsWidget() {
                     id="contact-category"
                     value={category}
                     onChange={(e) => setCategory(e.target.value)}
-                    className="w-full min-h-[44px] px-3 rounded-xl border border-[#DDE6E0] dark:border-[#2d423c] bg-[#F8FAF9] dark:bg-[#0D1F1B] text-xs font-semibold text-[#0d1f1b] dark:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#117560] focus-visible:border-[#117560]"
+                    className="w-full min-h-[44px] py-2.5 px-3 rounded-xl border border-[#DDE6E0] dark:border-[#2d423c] bg-[#F8FAF9] dark:bg-[#0D1F1B] text-xs font-semibold text-[#0d1f1b] dark:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#117560] focus-visible:border-[#117560]"
                   >
                     {CATEGORIES.map((c) => (
                       <option key={c.value} value={c.value}>
@@ -308,17 +290,13 @@ export function ContactUsWidget() {
         </div>
       )}
 
-      {/* Floating Trigger Button (compact 44x44 icon circle on mobile beside Chat pill; full pill on sm+) */}
+      {/* Floating Trigger Button: CSS --fab-bottom keeps it strictly above mobile bottom nav with zero JS race */}
       <button
         type="button"
         onClick={() => setOpen((prev) => !prev)}
         aria-expanded={open}
         aria-label={open ? "Tutup Contact Us" : "Buka Contact Us"}
-        className={`fixed ${
-          hasMobileBottomNav
-            ? "bottom-[76px] right-3 md:bottom-5 md:right-5 px-2.5 md:pl-4 md:pr-4.5 md:justify-start"
-            : "bottom-4 right-3 sm:bottom-5 sm:right-5 px-2.5 sm:pl-4 sm:pr-4.5 sm:justify-start"
-        } z-40 inline-flex items-center justify-center gap-2 min-h-[44px] min-w-[44px] rounded-full bg-[#0a1f1b] hover:bg-[#102B25] dark:bg-[#182723] dark:hover:bg-[#1F332D] text-white dark:text-[#F2FAF7] text-xs sm:text-sm font-extrabold shadow-lg border border-white/15 dark:border-[#2DD4BF]/40 transition-all`}
+        className={`fixed bottom-[var(--fab-bottom)] right-3 md:bottom-5 md:right-5 z-40 inline-flex items-center justify-center md:justify-start gap-2 w-11 h-11 md:w-auto md:min-h-[44px] md:pl-3.5 md:pr-4 rounded-full bg-[#0a1f1b] hover:bg-[#102B25] dark:bg-[#182723] dark:hover:bg-[#1F332D] text-white dark:text-[#F2FAF7] text-xs md:text-sm font-extrabold shadow-lg border border-white/15 dark:border-[#2DD4BF]/40 transition-colors`}
       >
         <span
           aria-hidden="true"
@@ -336,7 +314,7 @@ export function ContactUsWidget() {
             </svg>
           )}
         </span>
-        <span className={hasMobileBottomNav ? "hidden md:inline" : "hidden sm:inline"}>
+        <span className="hidden md:inline">
           {open ? "Tutup" : "Contact Us"}
         </span>
       </button>

@@ -834,29 +834,30 @@ export function DuelRoomClient({ initialState, currentUserId }: DuelRoomClientPr
           </div>
         </div>
 
-        {/* Result CTAs */}
-        <div className="flex flex-wrap items-center gap-2.5 pt-1">
+        {/* Result CTAs (balanced full-width grid on mobile, inline flex on sm+) */}
+        <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2.5 pt-1">
           {isCompleted && isParticipant && (
             <button
               type="button"
               disabled={actionBusy}
               onClick={handleRematch}
-              className="min-h-[44px] px-5 rounded-xl bg-[#5EEAD4] hover:bg-[#2DD4BF] text-[#0d1f1b] text-xs sm:text-sm font-extrabold transition-colors"
+              className="col-span-2 sm:col-span-1 w-full sm:w-auto min-h-[46px] sm:min-h-[44px] px-5 rounded-xl bg-[#5EEAD4] hover:bg-[#2DD4BF] text-[#0d1f1b] text-xs sm:text-sm font-extrabold transition-colors"
             >
               {actionBusy ? "Menyiapkan..." : "Tantang Ulang (Rematch)"}
             </button>
           )}
 
           <ShareChallengeButton
+            fullWidthMobile
             title={`Hasil Duel CPNSbisa Room ${state.code}`}
             message={shareMessage}
             url="https://cpnsbisa.web.id/duel"
-            label="Bagikan Teks / Link"
+            label="Bagikan Link"
           />
 
           <Link
             href="/duel"
-            className="inline-flex items-center justify-center min-h-[44px] px-4 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs sm:text-sm font-bold transition-colors"
+            className="w-full sm:w-auto inline-flex items-center justify-center min-h-[44px] px-4 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs sm:text-sm font-bold transition-colors text-center"
           >
             Buat Room Baru
           </Link>

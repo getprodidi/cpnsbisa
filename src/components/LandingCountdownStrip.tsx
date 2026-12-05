@@ -97,9 +97,9 @@ export function LandingCountdownStrip({
       {/* Mobile & Small Tablet: compact single-bar link (~56px tall instead of ~220px) */}
       <Link
         href="/jadwal"
-        className="flex lg:hidden items-center justify-between gap-2.5 min-h-[48px] rounded-xl bg-[#0a1f1b] text-white border border-[#182723] hover:border-[#117560] px-3 py-2 shadow-xs transition-colors"
+        className="flex lg:hidden items-center justify-between gap-2 min-h-[52px] rounded-xl bg-[#0a1f1b] text-white border border-[#182723] hover:border-[#117560] px-3 py-2.5 shadow-xs transition-colors"
       >
-        <div className="min-w-0 flex-1">
+        <div className="min-w-0 flex-1 space-y-1">
           <div className="flex items-center gap-1.5 min-w-0">
             <span className="px-1.5 py-0.5 rounded bg-[#102B25] border border-[#2DD4BF]/35 text-[#5EEAD4] text-[10px] font-extrabold leading-none shrink-0">
               BKN 2026
@@ -114,18 +114,18 @@ export function LandingCountdownStrip({
               </span>
             )}
           </div>
-          <p className="text-xs font-extrabold text-white truncate mt-1">
+          <p className="text-[11px] sm:text-xs font-extrabold text-white truncate leading-tight">
             {info.primary.mode === "CLOSING"
               ? `Sisa Waktu ${info.primary.nama}`
               : `Menuju ${info.primary.nama}`}
           </p>
         </div>
 
-        <div className="flex items-center gap-2 shrink-0">
-          <span className="rounded-lg bg-white/10 border border-white/15 px-2 py-1 font-mono text-xs font-extrabold tabular-nums text-[#5EEAD4]">
+        <div className="flex items-center gap-1.5 shrink-0">
+          <span className="rounded-lg bg-white/10 border border-white/15 px-2 py-1.5 font-mono text-[11px] sm:text-xs font-extrabold tabular-nums text-[#5EEAD4] leading-none">
             {compactTimer}
           </span>
-          <span className="px-2.5 py-1.5 rounded-full bg-white/15 border border-white/20 text-white text-[11px] font-bold whitespace-nowrap">
+          <span className="px-2.5 py-1.5 rounded-full bg-white/15 border border-white/20 text-white text-[11px] font-bold whitespace-nowrap leading-none">
             Jadwal
           </span>
         </div>

@@ -126,9 +126,9 @@ export function FlashcardsClient() {
           </div>
         </div>
 
-        {/* Category Tabs + Controls */}
-        <div className="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-[#DDE6E0] dark:border-[#223630]">
-          <div className="flex flex-wrap gap-1.5">
+        {/* Category Tabs + Controls (single horizontal swipe strip on mobile so flashcard stays above the fold) */}
+        <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center justify-between gap-2.5 pt-3 border-t border-[#DDE6E0] dark:border-[#223630]">
+          <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5 -mx-1 px-1 sm:flex-wrap sm:overflow-visible sm:pb-0 sm:mx-0 sm:px-0">
             {CATEGORIES.map((c) => (
               <button
                 key={c.code}
@@ -138,7 +138,7 @@ export function FlashcardsClient() {
                   setIdx(0);
                   setFlipped(false);
                 }}
-                className={`min-h-[44px] px-3.5 rounded-lg text-xs font-bold transition-colors ${
+                className={`shrink-0 whitespace-nowrap min-h-[44px] px-3.5 rounded-lg text-xs font-bold transition-colors ${
                   category === c.code
                     ? "bg-[#117560] text-white"
                     : "bg-[#F5F8F6] dark:bg-[#182723] text-[#2d423c] dark:text-[#C3D2C8] hover:border-[#117560]"
@@ -149,7 +149,7 @@ export function FlashcardsClient() {
             ))}
           </div>
 
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2 w-full sm:w-auto">
             <button
               type="button"
               onClick={() => {
@@ -157,18 +157,18 @@ export function FlashcardsClient() {
                 setIdx(0);
                 setFlipped(false);
               }}
-              className={`min-h-[44px] px-3.5 rounded-lg border text-xs font-bold transition-colors ${
+              className={`w-full sm:w-auto min-h-[44px] px-3 rounded-lg border text-xs font-bold transition-colors ${
                 onlyUnmastered
                   ? "bg-[#5EEAD4] border-[#0d1f1b]/20 text-[#0d1f1b]"
                   : "border-[#DDE6E0] dark:border-[#223630] text-[#49605a] dark:text-[#95ADA5]"
               }`}
             >
-              {onlyUnmastered ? "Filter: Belum Hafal" : "Tampilkan Belum Hafal"}
+              {onlyUnmastered ? "Filter: Belum Hafal" : "Belum Hafal"}
             </button>
             <button
               type="button"
               onClick={handleShuffle}
-              className="min-h-[44px] px-3.5 rounded-lg border border-[#DDE6E0] dark:border-[#223630] text-xs font-bold hover:border-[#117560]"
+              className="w-full sm:w-auto min-h-[44px] px-3.5 rounded-lg border border-[#DDE6E0] dark:border-[#223630] text-xs font-bold hover:border-[#117560]"
             >
               Acak Kartu
             </button>
@@ -248,24 +248,12 @@ export function FlashcardsClient() {
             </div>
           </button>
 
-          {/* Bottom Controls */}
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <button
-              type="button"
-              disabled={safeIdx === 0}
-              onClick={() => {
-                setIdx((i) => Math.max(0, i - 1));
-                setFlipped(false);
-              }}
-              className="min-h-[44px] px-4 rounded-xl border border-[#DDE6E0] dark:border-[#223630] bg-white dark:bg-[#101b18] text-sm font-semibold disabled:opacity-40"
-            >
-              ← Sebelumnya
-            </button>
-
+          {/* Bottom Controls (symmetric grid on mobile, 3-way row on sm+) */}
+          <div className="grid grid-cols-2 sm:flex sm:items-center sm:justify-between gap-2.5">
             <button
               type="button"
               onClick={() => handleToggleMastered(card.id)}
-              className={`min-h-[44px] px-5 rounded-xl text-sm font-bold transition-colors ${
+              className={`col-span-2 sm:col-span-1 sm:order-2 w-full sm:w-auto min-h-[44px] px-5 rounded-xl text-sm font-bold transition-colors ${
                 masteredSet.has(card.id)
                   ? "bg-[#DCFCE7] dark:bg-green-950/50 border border-green-300 dark:border-green-800 text-[#15803D] dark:text-[#4ADE80]"
                   : "bg-[#5EEAD4] hover:bg-[#2DD4BF] text-[#0d1f1b]"
@@ -276,14 +264,26 @@ export function FlashcardsClient() {
 
             <button
               type="button"
+              disabled={safeIdx === 0}
+              onClick={() => {
+                setIdx((i) => Math.max(0, i - 1));
+                setFlipped(false);
+              }}
+              className="sm:order-1 w-full sm:w-auto min-h-[44px] px-4 rounded-xl border border-[#DDE6E0] dark:border-[#223630] bg-white dark:bg-[#101b18] text-xs sm:text-sm font-semibold disabled:opacity-40"
+            >
+              ← Sebelumnya
+            </button>
+
+            <button
+              type="button"
               disabled={safeIdx >= deck.length - 1}
               onClick={() => {
                 setIdx((i) => Math.min(deck.length - 1, i + 1));
                 setFlipped(false);
               }}
-              className="min-h-[44px] px-5 rounded-xl bg-[#117560] hover:bg-[#0A5042] text-white text-sm font-semibold disabled:opacity-40"
+              className="sm:order-3 w-full sm:w-auto min-h-[44px] px-4 sm:px-5 rounded-xl bg-[#117560] hover:bg-[#0A5042] text-white text-xs sm:text-sm font-semibold disabled:opacity-40"
             >
-              Kartu Berikutnya →
+              Berikutnya →
             </button>
           </div>
         </div>

@@ -471,7 +471,7 @@ export function ScoreCardExporter({
         type="button"
         onClick={handleDownloadStory9x16}
         disabled={downloadingFormat !== null}
-        className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-3.5 rounded-lg bg-[#5EEAD4] hover:bg-[#2DD4BF] text-[#0d1f1b] text-xs sm:text-sm font-extrabold transition-colors"
+        className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 min-h-[44px] px-3.5 rounded-xl sm:rounded-lg bg-[#5EEAD4] hover:bg-[#2DD4BF] text-[#0d1f1b] text-xs sm:text-sm font-extrabold transition-colors"
       >
         <DownloadRingIcon
           state={
@@ -495,7 +495,7 @@ export function ScoreCardExporter({
         type="button"
         onClick={handleDownloadFeed4x5}
         disabled={downloadingFormat !== null}
-        className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-3.5 rounded-lg bg-[#0a1f1b] hover:bg-[#182723] text-white text-xs sm:text-sm font-bold transition-colors"
+        className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 min-h-[44px] px-3.5 rounded-xl sm:rounded-lg bg-[#0a1f1b] hover:bg-[#182723] text-white text-xs sm:text-sm font-bold transition-colors"
       >
         <DownloadRingIcon
           state={
@@ -518,7 +518,7 @@ export function ScoreCardExporter({
       <button
         type="button"
         onClick={handleCopySummary}
-        className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-3.5 rounded-lg border border-[#DDE6E0] dark:border-[#223630] bg-white dark:bg-[#182723] text-[#0D1F1B] dark:text-slate-100 hover:border-[#117560] text-xs sm:text-sm font-semibold transition-colors"
+        className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 min-h-[44px] px-3.5 rounded-xl sm:rounded-lg border border-[#DDE6E0] dark:border-[#223630] bg-white dark:bg-[#182723] text-[#0D1F1B] dark:text-slate-100 hover:border-[#117560] text-xs sm:text-sm font-semibold transition-colors"
       >
         <CopyMorphIcon
           copied={copied}

@@ -540,12 +540,12 @@ export function DuelScoreCardExporter(props: DuelScoreCardProps) {
 
   return (
     <div className="space-y-3">
-      <div className="flex flex-wrap items-center gap-2.5">
+      <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2">
         <button
           type="button"
           onClick={handleSharePng}
           disabled={busyMode !== null}
-          className="inline-flex items-center justify-center gap-2 min-h-[44px] px-4 rounded-xl bg-[#5EEAD4] hover:bg-[#2DD4BF] disabled:opacity-60 text-[#0d1f1b] text-xs sm:text-sm font-extrabold transition-colors"
+          className="col-span-2 sm:col-span-1 w-full sm:w-auto inline-flex items-center justify-center gap-2 min-h-[46px] sm:min-h-[44px] px-4 rounded-xl bg-[#5EEAD4] hover:bg-[#2DD4BF] disabled:opacity-60 text-[#0d1f1b] text-xs sm:text-sm font-extrabold transition-colors"
         >
           <IconLink className="w-4 h-4 shrink-0" />
           <span>{busyMode === "share" ? "Membuat Gambar..." : "Bagikan Hasil (PNG)"}</span>
@@ -555,26 +555,26 @@ export function DuelScoreCardExporter(props: DuelScoreCardProps) {
           type="button"
           onClick={() => handleDownload("story")}
           disabled={busyMode !== null}
-          className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-3.5 rounded-xl bg-white/15 hover:bg-white/25 disabled:opacity-60 text-white text-xs sm:text-sm font-bold transition-colors"
+          className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 min-h-[44px] px-3 sm:px-3.5 rounded-xl bg-white/15 hover:bg-white/25 disabled:opacity-60 text-white text-xs sm:text-sm font-bold transition-colors"
         >
           <DownloadRingIcon
             state={busyMode === "story" ? "loading" : doneMode === "story" ? "done" : "idle"}
             className={`w-4 h-4 shrink-0 ${doneMode === "story" ? "text-[#5EEAD4]" : ""}`}
           />
-          <span>{doneMode === "story" ? "Story Terunduh" : "Story 9:16 (PNG)"}</span>
+          <span>{doneMode === "story" ? "Story Terunduh" : "Story 9:16"}</span>
         </button>
 
         <button
           type="button"
           onClick={() => handleDownload("feed")}
           disabled={busyMode !== null}
-          className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-3.5 rounded-xl bg-white/15 hover:bg-white/25 disabled:opacity-60 text-white text-xs sm:text-sm font-bold transition-colors"
+          className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 min-h-[44px] px-3 sm:px-3.5 rounded-xl bg-white/15 hover:bg-white/25 disabled:opacity-60 text-white text-xs sm:text-sm font-bold transition-colors"
         >
           <DownloadRingIcon
             state={busyMode === "feed" ? "loading" : doneMode === "feed" ? "done" : "idle"}
             className={`w-4 h-4 shrink-0 ${doneMode === "feed" ? "text-[#5EEAD4]" : ""}`}
           />
-          <span>{doneMode === "feed" ? "Kartu Terunduh" : "Kartu 4:5 (PNG)"}</span>
+          <span>{doneMode === "feed" ? "Kartu Terunduh" : "Kartu 4:5"}</span>
         </button>
 
         <button
@@ -586,7 +586,7 @@ export function DuelScoreCardExporter(props: DuelScoreCardProps) {
               generatePreview(previewFormat);
             }
           }}
-          className="inline-flex items-center justify-center min-h-[44px] px-3.5 rounded-xl border border-white/25 hover:bg-white/10 text-white text-xs font-bold transition-colors"
+          className="col-span-2 sm:col-span-1 w-full sm:w-auto inline-flex items-center justify-center min-h-[44px] px-3.5 rounded-xl border border-white/25 hover:bg-white/10 text-white text-xs font-bold transition-colors"
         >
           {previewDataUrl ? "Tutup Preview PNG" : "Lihat Preview PNG"}
         </button>

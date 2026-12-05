@@ -34,21 +34,32 @@ export function CertificateActions({
   }
 
   return (
-    <div className="no-print sticky top-0 z-30 bg-white/95 dark:bg-[#101b18]/95 border-b border-[#DDE6E0] dark:border-[#223630] backdrop-blur-xs">
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
-        <Link
-          href={`/history/${attemptId}/result`}
-          className="inline-flex items-center gap-2 min-h-[44px] px-3 rounded-lg border border-[#DDE6E0] dark:border-[#223630] text-xs sm:text-sm font-semibold text-[#0D1F1B] dark:text-slate-100 hover:border-[#117560] transition-colors self-start"
-        >
-          <IconArrowLeft className="w-4 h-4 shrink-0" />
-          <span>Kembali ke Hasil</span>
-        </Link>
+    <div className="no-print sm:sticky sm:top-0 z-30 bg-white/95 dark:bg-[#101b18]/95 border-b border-[#DDE6E0] dark:border-[#223630] backdrop-blur-xs">
+      <div className="max-w-5xl mx-auto px-3 sm:px-6 py-2.5 sm:py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+        <div className="grid grid-cols-2 sm:flex sm:items-center gap-2 w-full sm:w-auto">
+          <Link
+            href={`/history/${attemptId}/result`}
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 min-h-[44px] px-3 rounded-xl sm:rounded-lg border border-[#DDE6E0] dark:border-[#223630] text-xs sm:text-sm font-semibold text-[#0D1F1B] dark:text-slate-100 hover:border-[#117560] transition-colors"
+          >
+            <IconArrowLeft className="w-4 h-4 shrink-0" />
+            <span>Kembali</span>
+          </Link>
 
-        <div className="flex flex-wrap items-center gap-2">
           <a
             href={`/api/sertifikat/${attemptId}/pdf`}
             download={fileName}
-            className="inline-flex items-center justify-center gap-2 min-h-[44px] px-4 rounded-lg bg-[#117560] hover:bg-[#0A5042] text-white text-xs sm:text-sm font-bold transition-colors"
+            className="sm:hidden w-full inline-flex items-center justify-center gap-1.5 min-h-[44px] px-3 rounded-xl bg-[#117560] hover:bg-[#0A5042] text-white text-xs font-bold transition-colors"
+          >
+            <IconDownload className="w-4 h-4 shrink-0" />
+            <span>Unduh PDF (A4)</span>
+          </a>
+        </div>
+
+        <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2 w-full sm:w-auto">
+          <a
+            href={`/api/sertifikat/${attemptId}/pdf`}
+            download={fileName}
+            className="hidden sm:inline-flex items-center justify-center gap-2 min-h-[44px] px-4 rounded-lg bg-[#117560] hover:bg-[#0A5042] text-white text-sm font-bold transition-colors"
           >
             <IconDownload className="w-4 h-4 shrink-0" />
             <span>Unduh PDF (A4)</span>
@@ -57,7 +68,7 @@ export function CertificateActions({
           <button
             type="button"
             onClick={() => window.print()}
-            className="inline-flex items-center justify-center gap-2 min-h-[44px] px-4 rounded-lg border border-[#DDE6E0] dark:border-[#223630] bg-white dark:bg-[#182723] text-[#0D1F1B] dark:text-slate-100 hover:border-[#117560] text-xs sm:text-sm font-semibold transition-colors"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 min-h-[44px] px-3 sm:px-4 rounded-xl sm:rounded-lg border border-[#DDE6E0] dark:border-[#223630] bg-white dark:bg-[#182723] text-[#0D1F1B] dark:text-slate-100 hover:border-[#117560] text-xs sm:text-sm font-semibold transition-colors"
           >
             <IconPrinter className="w-4 h-4 shrink-0" />
             <span>Cetak</span>
@@ -67,7 +78,7 @@ export function CertificateActions({
             type="button"
             onClick={handleCopyVerifyLink}
             aria-live="polite"
-            className={`inline-flex items-center justify-center gap-2 min-h-[44px] px-4 rounded-lg border text-xs sm:text-sm font-semibold transition-colors ${
+            className={`w-full sm:w-auto inline-flex items-center justify-center gap-1.5 min-h-[44px] px-3 sm:px-4 rounded-xl sm:rounded-lg border text-xs sm:text-sm font-semibold transition-colors ${
               copied
                 ? "border-[#15803D] bg-[#DCFCE7] dark:bg-green-950/50 text-[#15803D] dark:text-[#4ADE80]"
                 : "border-[#DDE6E0] dark:border-[#223630] bg-white dark:bg-[#182723] text-[#0D1F1B] dark:text-slate-100 hover:border-[#117560]"
@@ -76,12 +87,12 @@ export function CertificateActions({
             {copied ? (
               <>
                 <IconCheckCircle className="w-4 h-4 shrink-0" />
-                <span>Link Verifikasi Disalin</span>
+                <span>Tersalin</span>
               </>
             ) : (
               <>
                 <IconLink className="w-4 h-4 shrink-0" />
-                <span>Salin Link Verifikasi</span>
+                <span>Salin Link</span>
               </>
             )}
           </button>

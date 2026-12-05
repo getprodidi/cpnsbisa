@@ -54,16 +54,16 @@ export default async function PublicKisiKisiPage() {
                 Baca ringkasan terstruktur TWK, TIU, TKP, dan {formasiCount} Formasi SKB sesuai PermenPANRB
                 lengkap dengan tabel pasal UUD 1945, rumus hitung cepat, dan pola jebakan CAT BKN.
               </p>
-              <div className="flex flex-wrap gap-3 pt-1">
+              <div className="grid grid-cols-1 sm:flex sm:flex-wrap gap-2.5 sm:gap-3 pt-1">
                 <Link
                   href={user ? "/tryouts/skd" : "/register"}
-                  className="inline-flex items-center justify-center min-h-[46px] px-6 rounded-full bg-[#5EEAD4] hover:bg-[#2DD4BF] active:scale-[0.99] text-[#0d1f1b] text-sm font-bold transition-colors"
+                  className="w-full sm:w-auto inline-flex items-center justify-center min-h-[46px] px-6 rounded-full bg-[#5EEAD4] hover:bg-[#2DD4BF] active:scale-[0.99] text-[#0d1f1b] text-sm font-bold transition-colors text-center"
                 >
                   {user ? "Langsung Latihan CAT" : "Daftar Gratis untuk Tryout CAT"}
                 </Link>
                 <Link
                   href="/trik-tiu"
-                  className="inline-flex items-center justify-center min-h-[46px] px-5 rounded-full bg-white/95 dark:bg-[#101b18] hover:bg-white dark:hover:bg-[#182723] border border-[#0A5042]/25 dark:border-[#2d423c] text-[#0A5042] dark:text-[#5EEAD4] text-sm font-bold transition-colors"
+                  className="w-full sm:w-auto inline-flex items-center justify-center min-h-[46px] px-5 rounded-full bg-white/95 dark:bg-[#101b18] hover:bg-white dark:hover:bg-[#182723] border border-[#0A5042]/25 dark:border-[#2d423c] text-[#0A5042] dark:text-[#5EEAD4] text-sm font-bold transition-colors text-center"
                 >
                   Trik Cepat TIU (12 Rumus)
                 </Link>

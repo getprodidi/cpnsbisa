@@ -10,6 +10,7 @@ interface ShareChallengeButtonProps {
   url?: string;
   compact?: boolean;
   label?: string;
+  fullWidthMobile?: boolean;
 }
 
 export function ShareChallengeButton({
@@ -18,6 +19,7 @@ export function ShareChallengeButton({
   url = "https://cpnsbisa.web.id",
   compact = false,
   label = "Tantang Teman",
+  fullWidthMobile = false,
 }: ShareChallengeButtonProps) {
   const [open, setOpen] = useState(false);
   const [copied, setCopied] = useState(false);
@@ -50,12 +52,12 @@ export function ShareChallengeButton({
   };
 
   return (
-    <div className="relative inline-block">
+    <div className={`relative ${fullWidthMobile ? "w-full sm:w-auto sm:inline-block" : "inline-block"}`}>
       <button
         type="button"
         onClick={handleTrigger}
         aria-expanded={open}
-        className={`inline-flex items-center justify-center gap-1.5 rounded-lg font-bold transition-colors border ${
+        className={`${fullWidthMobile ? "w-full sm:w-auto " : ""}inline-flex items-center justify-center gap-1.5 rounded-lg font-bold transition-colors border ${
           compact
             ? "min-h-[44px] px-3.5 text-xs bg-white dark:bg-[#182723] hover:border-[#117560] text-[#0D1F1B] dark:text-slate-100 border-[#DDE6E0] dark:border-[#223630]"
             : "min-h-[44px] px-4 text-xs sm:text-sm bg-white dark:bg-[#182723] hover:border-[#117560] text-[#0D1F1B] dark:text-slate-100 border-[#DDE6E0] dark:border-[#223630]"
@@ -66,7 +68,7 @@ export function ShareChallengeButton({
       </button>
 
       {open && (
-        <div className="absolute right-0 sm:left-0 mt-2 z-40 w-64 rounded-2xl bg-white dark:bg-[#101b18] border border-[#DDE6E0] dark:border-[#2d423c] shadow-xl p-3 space-y-2">
+        <div className="absolute left-0 sm:left-0 mt-2 z-40 w-[min(16rem,calc(100vw-2rem))] rounded-2xl bg-white dark:bg-[#101b18] border border-[#DDE6E0] dark:border-[#2d423c] shadow-xl p-3 space-y-2">
           <div className="flex items-center justify-between pb-1.5 border-b border-[#DDE6E0] dark:border-[#223630]">
             <span className="text-xs font-extrabold text-[#0d1f1b] dark:text-white">
               Bagikan Tantangan

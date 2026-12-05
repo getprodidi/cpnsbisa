@@ -156,7 +156,7 @@ export function PeluangJurusanClient({
           <p className="text-xs font-bold text-[#536B64] dark:text-[#95ADA5]">
             Jurusan populer di CASN 2026:
           </p>
-          <div className="flex flex-wrap gap-2">
+          <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5 -mx-1 px-1 sm:flex-wrap sm:overflow-visible sm:pb-0 sm:mx-0 sm:px-0">
             {popularMajors.map((m) => {
               const active = data.jurusan.toLowerCase() === m.toLowerCase();
               return (
@@ -164,7 +164,7 @@ export function PeluangJurusanClient({
                   key={m}
                   type="button"
                   onClick={() => runCheck(m)}
-                  className={`min-h-[44px] px-3.5 py-2 rounded-full text-xs font-bold border transition-colors ${
+                  className={`shrink-0 whitespace-nowrap min-h-[44px] px-3.5 py-2 rounded-full text-xs font-bold border transition-colors ${
                     active
                       ? "bg-[#0a1f1b] dark:bg-[#5EEAD4] text-white dark:text-[#0d1f1b] border-[#0a1f1b] dark:border-[#5EEAD4]"
                       : "bg-[#F5F8F6] dark:bg-[#182723] text-[#2d423c] dark:text-[#C3D2C8] border-[#DDE6E0] dark:border-[#2d423c] hover:border-[#117560]"
@@ -181,29 +181,30 @@ export function PeluangJurusanClient({
       </section>
 
       {/* Result Summary Hero Card */}
-      <section className="rounded-3xl bg-[#0a1f1b] text-white p-6 sm:p-8 space-y-6 border border-[#182723]">
+      <section className="rounded-3xl bg-[#0a1f1b] text-white p-4 sm:p-8 space-y-5 sm:space-y-6 border border-[#182723]">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-          <div className="space-y-1.5">
+          <div className="space-y-1.5 min-w-0">
             <span className="inline-block px-3 py-1 rounded-full bg-[#5EEAD4] text-[#0d1f1b] text-[11px] font-extrabold uppercase tracking-wide">
               RINGKASAN PELUANG • {data.namaEvent}
             </span>
-            <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
+            <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight break-words">
               {data.jurusan}
             </h2>
-            <p className="text-xs sm:text-sm text-slate-300">
+            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
               {data.totalFormasi > 0
                 ? `Ditemukan ${fmtNum(data.totalFormasi)} formasi terbuka dengan total ${fmtNum(data.totalKebutuhan)} kebutuhan di ${data.instansiCount} instansi.`
                 : "Belum ditemukan formasi pada kata kunci jurusan tersebut. Coba pakai kata kunci lebih singkat (misal 'Akuntansi' atau 'Informatika')."}
             </p>
           </div>
-          <div className="flex flex-wrap items-center gap-2.5">
+          <div className="grid grid-cols-1 sm:flex sm:flex-wrap items-center gap-2.5 w-full lg:w-auto lg:shrink-0">
             <Link
               href={`/formasi?pendidikan=${encodeURIComponent(data.jurusan)}`}
-              className="inline-flex items-center justify-center min-h-[44px] px-5 rounded-full bg-[#5EEAD4] hover:bg-[#2DD4BF] text-[#0d1f1b] text-xs sm:text-sm font-extrabold transition-colors"
+              className="w-full sm:w-auto inline-flex items-center justify-center min-h-[44px] px-5 rounded-full bg-[#5EEAD4] hover:bg-[#2DD4BF] text-[#0d1f1b] text-xs sm:text-sm font-extrabold transition-colors"
             >
               Lihat Semua di /formasi →
             </Link>
             <ShareChallengeButton
+              fullWidthMobile
               title={`Peluang Jurusan ${data.jurusan} di CASN 2026`}
               message={shareText}
               url={`https://cpnsbisa.web.id/peluang-jurusan?jurusan=${encodeURIComponent(data.jurusan)}`}
@@ -211,28 +212,28 @@ export function PeluangJurusanClient({
           </div>
         </div>
 
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
-          <div className="rounded-2xl bg-white/10 border border-white/10 p-4">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3.5">
+          <div className="min-w-0 rounded-2xl bg-white/10 border border-white/10 p-3.5 sm:p-4">
             <p className="text-[11px] font-semibold text-slate-300">Total Formasi</p>
-            <p className="text-2xl sm:text-3xl font-extrabold tabular-nums mt-1 text-[#5EEAD4]">
+            <p className="text-2xl sm:text-3xl font-extrabold tabular-nums mt-1 text-[#5EEAD4] leading-tight">
               {fmtNum(data.totalFormasi)}
             </p>
           </div>
-          <div className="rounded-2xl bg-white/10 border border-white/10 p-4">
+          <div className="min-w-0 rounded-2xl bg-white/10 border border-white/10 p-3.5 sm:p-4">
             <p className="text-[11px] font-semibold text-slate-300">Total Kuota (Kebutuhan)</p>
-            <p className="text-2xl sm:text-3xl font-extrabold tabular-nums mt-1">
+            <p className="text-2xl sm:text-3xl font-extrabold tabular-nums mt-1 leading-tight">
               {fmtNum(data.totalKebutuhan)}
             </p>
           </div>
-          <div className="rounded-2xl bg-white/10 border border-white/10 p-4">
+          <div className="min-w-0 rounded-2xl bg-white/10 border border-white/10 p-3.5 sm:p-4">
             <p className="text-[11px] font-semibold text-slate-300">Instansi Membuka</p>
-            <p className="text-2xl sm:text-3xl font-extrabold tabular-nums mt-1">
+            <p className="text-2xl sm:text-3xl font-extrabold tabular-nums mt-1 leading-tight">
               {fmtNum(data.instansiCount)}
             </p>
           </div>
-          <div className="rounded-2xl bg-white/10 border border-white/10 p-4">
+          <div className="min-w-0 rounded-2xl bg-white/10 border border-white/10 p-3.5 sm:p-4">
             <p className="text-[11px] font-semibold text-slate-300">Estimasi Gaji Tertinggi</p>
-            <p className="text-xl sm:text-2xl font-extrabold tabular-nums mt-1 text-[#5EEAD4]">
+            <p className="text-[clamp(0.95rem,4.1vw,1.35rem)] sm:text-2xl font-extrabold tabular-nums tracking-tight mt-1 text-[#5EEAD4] leading-tight break-words">
               {fmtRp(data.highestSalaryMax)}
             </p>
           </div>

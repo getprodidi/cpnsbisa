@@ -251,11 +251,11 @@ export function ReviewClient({ attemptId, packageTitle, questions }: ReviewClien
           <p className="text-xs font-semibold text-[#49605a] dark:text-[#95ADA5]">{packageTitle}</p>
           <h2 className="text-lg font-extrabold">Pembahasan &amp; Forum Diskusi Soal</h2>
         </div>
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2 w-full md:w-auto">
           <a
             href={`/api/history/${attemptId}/review-pdf`}
             download
-            className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-3.5 rounded-lg bg-[#117560] hover:bg-[#0A5042] text-white text-xs sm:text-sm font-bold transition-colors"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 min-h-[44px] px-3.5 rounded-xl sm:rounded-lg bg-[#117560] hover:bg-[#0A5042] text-white text-xs sm:text-sm font-bold transition-colors"
           >
             <IconDownload className="w-4 h-4 shrink-0" />
             <span>PDF Lengkap</span>
@@ -263,14 +263,14 @@ export function ReviewClient({ attemptId, packageTitle, questions }: ReviewClien
           <a
             href={`/api/history/${attemptId}/review-pdf?onlyWrong=1`}
             download
-            className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-3.5 rounded-lg border border-[#DDE6E0] dark:border-[#223630] bg-white dark:bg-[#182723] text-[#0D1F1B] dark:text-slate-100 hover:border-[#117560] text-xs sm:text-sm font-semibold transition-colors"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 min-h-[44px] px-3.5 rounded-xl sm:rounded-lg border border-[#DDE6E0] dark:border-[#223630] bg-white dark:bg-[#182723] text-[#0D1F1B] dark:text-slate-100 hover:border-[#117560] text-xs sm:text-sm font-semibold transition-colors"
           >
             <IconDownload className="w-4 h-4 shrink-0" />
             <span>PDF Soal Salah</span>
           </a>
           <Link
             href={`/history/${attemptId}/result`}
-            className="inline-flex items-center justify-center min-h-[44px] px-4 rounded-lg border border-[#DDE6E0] dark:border-[#223630] bg-white dark:bg-[#101b18] text-[#0D1F1B] dark:text-slate-100 text-xs sm:text-sm font-semibold hover:border-[#117560] transition-colors"
+            className="col-span-2 sm:col-span-1 w-full sm:w-auto inline-flex items-center justify-center min-h-[44px] px-4 rounded-xl sm:rounded-lg border border-[#DDE6E0] dark:border-[#223630] bg-white dark:bg-[#101b18] text-[#0D1F1B] dark:text-slate-100 text-xs sm:text-sm font-semibold hover:border-[#117560] transition-colors"
           >
             Kembali ke Skor
           </Link>
@@ -306,7 +306,7 @@ export function ReviewClient({ attemptId, packageTitle, questions }: ReviewClien
                 setSubtestFilter(e.target.value);
                 setTopicFilter("ALL");
               }}
-              className="w-full min-h-[44px] px-3 rounded-lg bg-[#F5F8F6] dark:bg-[#08110F] border border-[#DDE6E0] dark:border-[#223630] text-xs sm:text-sm font-semibold text-[#0D1F1B] dark:text-white"
+              className="w-full min-h-[44px] py-2.5 px-3 rounded-lg bg-[#F5F8F6] dark:bg-[#08110F] border border-[#DDE6E0] dark:border-[#223630] text-xs sm:text-sm font-semibold text-[#0D1F1B] dark:text-white"
             >
               <option value="ALL">Semua Subtes</option>
               {availableSubtests.map((code) => (
@@ -325,7 +325,7 @@ export function ReviewClient({ attemptId, packageTitle, questions }: ReviewClien
               id="review-topic-filter"
               value={topicFilter}
               onChange={(e) => setTopicFilter(e.target.value)}
-              className="w-full min-h-[44px] px-3 rounded-lg bg-[#F5F8F6] dark:bg-[#08110F] border border-[#DDE6E0] dark:border-[#223630] text-xs sm:text-sm font-semibold text-[#0D1F1B] dark:text-white"
+              className="w-full min-h-[44px] py-2.5 px-3 rounded-lg bg-[#F5F8F6] dark:bg-[#08110F] border border-[#DDE6E0] dark:border-[#223630] text-xs sm:text-sm font-semibold text-[#0D1F1B] dark:text-white"
             >
               <option value="ALL">Semua Topik ({availableTopics.length})</option>
               {availableTopics.map((topic) => (
@@ -337,8 +337,8 @@ export function ReviewClient({ attemptId, packageTitle, questions }: ReviewClien
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
-          <div className="flex flex-wrap items-center gap-2" role="tablist" aria-label="Filter status jawaban">
+        <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center justify-between gap-2.5 pt-1">
+          <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5 -mx-1 px-1 sm:flex-wrap sm:overflow-visible sm:pb-0 sm:mx-0 sm:px-0" role="tablist" aria-label="Filter status jawaban">
             {[
               { id: "all" as const, label: "Semua" },
               { id: "wrong" as const, label: "Salah / Belum Maksimal" },
@@ -352,7 +352,7 @@ export function ReviewClient({ attemptId, packageTitle, questions }: ReviewClien
                 role="tab"
                 aria-selected={statusFilter === tab.id}
                 onClick={() => setStatusFilter(tab.id)}
-                className={`inline-flex items-center justify-center min-h-[44px] px-3.5 rounded-lg text-xs font-bold border transition-colors ${
+                className={`shrink-0 whitespace-nowrap inline-flex items-center justify-center min-h-[44px] px-3.5 rounded-lg text-xs font-bold border transition-colors ${
                   statusFilter === tab.id
                     ? "bg-[#117560] border-[#117560] text-white"
                     : "bg-[#F5F8F6] dark:bg-[#182723] border-[#DDE6E0] dark:border-[#223630] text-[#0D1F1B] dark:text-slate-200 hover:border-[#117560]"
@@ -525,36 +525,38 @@ export function ReviewClient({ attemptId, packageTitle, questions }: ReviewClien
                     return (
                       <div
                         key={opt.id}
-                        className={`p-3.5 rounded-xl border text-sm flex flex-wrap items-center justify-between gap-2 ${boxCls}`}
+                        className={`p-3.5 rounded-xl border text-sm flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 ${boxCls}`}
                       >
                         <div className="flex items-start gap-2.5 flex-1 min-w-0">
-                          <span className="font-bold">{opt.label}.</span>
-                          <span className="leading-relaxed">{opt.content}</span>
+                          <span className="font-bold shrink-0">{opt.label}.</span>
+                          <span className="leading-relaxed break-words">{opt.content}</span>
                         </div>
-                        <div className="flex items-center gap-1.5 shrink-0">
-                          {isUser && (
-                            <span className="px-2 py-0.5 rounded bg-[#E6F4F0] dark:bg-[#102b25] text-[#0A5042] dark:text-[#5EEAD4] text-xs font-bold">
-                              Jawabanmu
-                            </span>
-                          )}
-                          {q.subtestCode === "TKP" ? (
-                            <span
-                              className={`px-2 py-0.5 rounded text-xs font-bold tabular-nums ${
-                                isBest
-                                  ? "bg-[#15803D] text-white"
-                                  : "bg-slate-100 dark:bg-slate-800 text-[#49605a] dark:text-[#95ADA5]"
-                              }`}
-                            >
-                              Poin {opt.scoreWeight}
-                            </span>
-                          ) : (
-                            isBest && (
-                              <span className="px-2 py-0.5 rounded bg-[#15803D] text-white text-xs font-bold">
-                                Kunci (+5)
+                        {(isUser || isBest || q.subtestCode === "TKP") && (
+                          <div className="flex flex-wrap items-center gap-1.5 pl-6 sm:pl-0 shrink-0">
+                            {isUser && (
+                              <span className="px-2 py-0.5 rounded bg-[#E6F4F0] dark:bg-[#102b25] text-[#0A5042] dark:text-[#5EEAD4] text-xs font-bold">
+                                Jawabanmu
                               </span>
-                            )
-                          )}
-                        </div>
+                            )}
+                            {q.subtestCode === "TKP" ? (
+                              <span
+                                className={`px-2 py-0.5 rounded text-xs font-bold tabular-nums ${
+                                  isBest
+                                    ? "bg-[#15803D] text-white"
+                                    : "bg-slate-100 dark:bg-slate-800 text-[#49605a] dark:text-[#95ADA5]"
+                                }`}
+                              >
+                                Poin {opt.scoreWeight}
+                              </span>
+                            ) : (
+                              isBest && (
+                                <span className="px-2 py-0.5 rounded bg-[#15803D] text-white text-xs font-bold">
+                                  Kunci (+5)
+                                </span>
+                              )
+                            )}
+                          </div>
+                        )}
                       </div>
                     );
                   })}
@@ -562,11 +564,11 @@ export function ReviewClient({ attemptId, packageTitle, questions }: ReviewClien
               );
             })()}
 
-            <div className="p-4 rounded-xl bg-[#E6F4F0] dark:bg-[#102b25]/70 border border-[#B8DDD2] dark:border-[#1F473E] space-y-1.5">
-              <p className="text-xs font-extrabold text-[#0A5042] dark:text-[#5EEAD4]">
-                Pembahasan Resmi ({q.sourceNote})
+            <div className="p-4 rounded-xl bg-[#E6F4F0] dark:bg-[#102b25]/70 border border-[#B8DDD2] dark:border-[#1F473E] space-y-1.5 overflow-hidden">
+              <p className="text-xs font-extrabold text-[#0A5042] dark:text-[#5EEAD4] break-words [overflow-wrap:anywhere]">
+                Pembahasan Resmi ({q.sourceNote.replace(/_/g, " ")})
               </p>
-              <p className="text-sm leading-relaxed text-[#0D1F1B] dark:text-slate-100">
+              <p className="text-sm leading-relaxed text-[#0D1F1B] dark:text-slate-100 break-words">
                 {q.explanation}
               </p>
             </div>
@@ -578,7 +580,7 @@ export function ReviewClient({ attemptId, packageTitle, questions }: ReviewClien
               selectedOptionId={q.selectedOptionId}
             />
 
-            <div className="flex items-center justify-between pt-2">
+            <div className="grid grid-cols-2 sm:flex sm:items-center sm:justify-between gap-2.5 pt-2">
               <button
                 type="button"
                 disabled={activeFilteredPos <= 0}
@@ -586,7 +588,7 @@ export function ReviewClient({ attemptId, packageTitle, questions }: ReviewClien
                   const prevEntry = filteredEntries[activeFilteredPos - 1];
                   if (prevEntry) setIdx(prevEntry.originalIdx);
                 }}
-                className="min-h-[44px] px-4 rounded-lg border border-[#DDE6E0] dark:border-[#223630] disabled:opacity-45 text-sm font-semibold"
+                className="w-full sm:w-auto min-h-[44px] px-3.5 sm:px-4 rounded-xl sm:rounded-lg border border-[#DDE6E0] dark:border-[#223630] disabled:opacity-45 text-xs sm:text-sm font-semibold"
               >
                 Soal Sebelumnya
               </button>
@@ -599,7 +601,7 @@ export function ReviewClient({ attemptId, packageTitle, questions }: ReviewClien
                   const nextEntry = filteredEntries[activeFilteredPos + 1];
                   if (nextEntry) setIdx(nextEntry.originalIdx);
                 }}
-                className="min-h-[44px] px-4 rounded-lg bg-[#117560] hover:bg-[#0A5042] disabled:opacity-45 text-white text-sm font-semibold"
+                className="w-full sm:w-auto min-h-[44px] px-3.5 sm:px-4 rounded-xl sm:rounded-lg bg-[#117560] hover:bg-[#0A5042] disabled:opacity-45 text-white text-xs sm:text-sm font-semibold"
               >
                 Soal Berikutnya
               </button>

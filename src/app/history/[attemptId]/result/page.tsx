@@ -366,15 +366,15 @@ export default async function AttemptResultPage({
         {/* Separated 2-Column Utility Deck: Certificate vs Social Sharing */}
         <section className="grid grid-cols-1 lg:grid-cols-2 gap-4">
           {/* Card A: Official Digital Certificate */}
-          <div className="bg-white dark:bg-[#101b18] border border-[#DDE6E0] dark:border-[#223630] rounded-2xl p-5 flex flex-col justify-between gap-4">
+          <div className="bg-white dark:bg-[#101b18] border border-[#DDE6E0] dark:border-[#223630] rounded-2xl p-4 sm:p-5 flex flex-col justify-between gap-4">
             <div className="space-y-1.5">
-              <div className="flex items-center justify-between gap-2">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 sm:gap-2">
                 <h3 className="text-sm font-extrabold flex items-center gap-2">
                   <IconAward className="w-4 h-4 text-[#117560] dark:text-[#5EEAD4] shrink-0" />
                   <span>Sertifikat Kelulusan Digital</span>
                 </h3>
                 {attempt.isPassed && (
-                  <span className="font-mono text-[11px] font-bold text-[#117560] dark:text-[#5EEAD4]">
+                  <span className="font-mono text-[11px] font-bold text-[#117560] dark:text-[#5EEAD4] break-all">
                     {certificateNo}
                   </span>
                 )}
@@ -387,10 +387,10 @@ export default async function AttemptResultPage({
             </div>
 
             {attempt.isPassed ? (
-              <div className="flex flex-wrap items-center gap-2">
+              <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2">
                 <Link
                   href={`/sertifikat/${attempt.id}`}
-                  className="inline-flex items-center justify-center gap-2 min-h-[44px] px-4 rounded-lg bg-[#0a1f1b] dark:bg-[#5EEAD4] text-[#5EEAD4] dark:text-[#0d1f1b] text-xs sm:text-sm font-extrabold hover:opacity-90 transition-opacity"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 min-h-[44px] px-3.5 sm:px-4 rounded-xl sm:rounded-lg bg-[#0a1f1b] dark:bg-[#5EEAD4] text-[#5EEAD4] dark:text-[#0d1f1b] text-xs sm:text-sm font-extrabold hover:opacity-90 transition-opacity"
                 >
                   <IconAward className="w-4 h-4 shrink-0" />
                   <span>Lihat Sertifikat</span>
@@ -398,7 +398,7 @@ export default async function AttemptResultPage({
                 <a
                   href={`/api/sertifikat/${attempt.id}/pdf`}
                   download
-                  className="inline-flex items-center justify-center gap-2 min-h-[44px] px-4 rounded-lg border border-[#15803D]/40 bg-[#DCFCE7] dark:bg-green-950/50 text-[#15803D] dark:text-[#4ADE80] hover:border-[#15803D] text-xs sm:text-sm font-bold transition-colors"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 min-h-[44px] px-3.5 sm:px-4 rounded-xl sm:rounded-lg border border-[#15803D]/40 bg-[#DCFCE7] dark:bg-green-950/50 text-[#15803D] dark:text-[#4ADE80] hover:border-[#15803D] text-xs sm:text-sm font-bold transition-colors"
                 >
                   <IconDownload className="w-4 h-4 shrink-0" />
                   <span>Unduh PDF (A4)</span>
@@ -412,7 +412,7 @@ export default async function AttemptResultPage({
           </div>
 
           {/* Card B: Social Score Card & Challenge Share */}
-          <div className="bg-white dark:bg-[#101b18] border border-[#DDE6E0] dark:border-[#223630] rounded-2xl p-5 flex flex-col justify-between gap-4">
+          <div className="bg-white dark:bg-[#101b18] border border-[#DDE6E0] dark:border-[#223630] rounded-2xl p-4 sm:p-5 flex flex-col justify-between gap-4">
             <div className="space-y-1.5">
               <h3 className="text-sm font-extrabold flex items-center gap-2">
                 <IconChart className="w-4 h-4 text-[#117560] dark:text-[#5EEAD4] shrink-0" />
@@ -423,7 +423,7 @@ export default async function AttemptResultPage({
               </p>
             </div>
 
-            <div className="flex flex-wrap items-center gap-2">
+            <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2">
               <ScoreCardExporter
                 userName={user.name}
                 packageTitle={attempt.package.title}
@@ -445,6 +445,7 @@ export default async function AttemptResultPage({
                 }))}
               />
               <ShareChallengeButton
+                fullWidthMobile
                 title={`Hasil ${attempt.package.title} di CPNSbisa!`}
                 message={`Skor ${attempt.package.title} aku di CPNSbisa! tembus ${attempt.totalScore}/${maxTotal} (${attempt.isPassed ? "Lulus Passing Grade" : "lagi ngejar Passing Grade"}). Yuk adu skor di tryout gratis ini!`}
                 url={`https://cpnsbisa.web.id/leaderboard?package=${attempt.package.slug}`}
@@ -452,7 +453,7 @@ export default async function AttemptResultPage({
               <a
                 href={`/api/history/${attempt.id}/review-pdf`}
                 download
-                className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-3.5 rounded-lg border border-[#DDE6E0] dark:border-[#223630] bg-[#F8FAF9] dark:bg-[#182723] text-[#117560] dark:text-[#5EEAD4] hover:border-[#117560] text-xs sm:text-sm font-bold transition-colors"
+                className="col-span-2 sm:col-span-1 w-full sm:w-auto inline-flex items-center justify-center gap-1.5 min-h-[44px] px-3.5 rounded-xl sm:rounded-lg border border-[#DDE6E0] dark:border-[#223630] bg-[#F8FAF9] dark:bg-[#182723] text-[#117560] dark:text-[#5EEAD4] hover:border-[#117560] text-xs sm:text-sm font-bold transition-colors"
               >
                 <IconDownload className="w-4 h-4 shrink-0" />
                 <span>PDF Pembahasan</span>

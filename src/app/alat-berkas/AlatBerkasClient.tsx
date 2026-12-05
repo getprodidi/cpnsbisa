@@ -366,12 +366,12 @@ export function AlatBerkasClient() {
         </Link>
       </div>
 
-      {/* Mode Switcher Tabs */}
-      <div className="flex flex-wrap items-center gap-2">
+      {/* Mode Switcher Tabs (clean full-width stacked buttons on mobile, inline pills on sm+) */}
+      <div className="grid grid-cols-1 sm:flex sm:flex-wrap items-center gap-2">
         <button
           type="button"
           onClick={() => setActiveTab("image")}
-          className={`min-h-[44px] px-5 rounded-full text-xs sm:text-sm font-extrabold transition-colors ${
+          className={`w-full sm:w-auto min-h-[44px] px-4 sm:px-5 rounded-xl sm:rounded-full text-xs sm:text-sm font-extrabold transition-colors text-left sm:text-center ${
             activeTab === "image"
               ? "bg-[#0a1f1b] text-[#5EEAD4] shadow-sm"
               : "bg-white dark:bg-[#101b18] border border-[#DDE6E0] dark:border-[#223630] text-[#49605a] dark:text-slate-300 hover:border-[#117560]"
@@ -382,7 +382,7 @@ export function AlatBerkasClient() {
         <button
           type="button"
           onClick={() => setActiveTab("pdf")}
-          className={`min-h-[44px] px-5 rounded-full text-xs sm:text-sm font-extrabold transition-colors ${
+          className={`w-full sm:w-auto min-h-[44px] px-4 sm:px-5 rounded-xl sm:rounded-full text-xs sm:text-sm font-extrabold transition-colors text-left sm:text-center ${
             activeTab === "pdf"
               ? "bg-[#0a1f1b] text-[#5EEAD4] shadow-sm"
               : "bg-white dark:bg-[#101b18] border border-[#DDE6E0] dark:border-[#223630] text-[#49605a] dark:text-slate-300 hover:border-[#117560]"
@@ -616,7 +616,7 @@ export function AlatBerkasClient() {
                 id="pdf-rule-select"
                 value={pdfRuleId}
                 onChange={(e) => setPdfRuleId(e.target.value)}
-                className="w-full min-h-[42px] px-3 rounded-xl bg-[#F8FAF9] dark:bg-[#08110F] border border-[#DDE6E0] dark:border-[#223630] text-sm font-bold"
+                className="w-full min-h-[44px] py-2.5 px-3 rounded-xl bg-[#F8FAF9] dark:bg-[#08110F] border border-[#DDE6E0] dark:border-[#223630] text-sm font-bold"
               >
                 {PDF_RULES.map((r) => (
                   <option key={r.id} value={r.id}>
