@@ -10,10 +10,22 @@ interface BestSkdPreset {
   packageTitle: string;
 }
 
-export function CalculatorClient({ bestSkd }: { bestSkd: BestSkdPreset | null }) {
-  const [twk, setTwk] = useState(bestSkd?.twk ?? 105);
-  const [tiu, setTiu] = useState(bestSkd?.tiu ?? 130);
-  const [tkp, setTkp] = useState(bestSkd?.tkp ?? 185);
+interface InitialScoreOverride {
+  twk: number;
+  tiu: number;
+  tkp: number;
+}
+
+export function CalculatorClient({
+  bestSkd,
+  initialOverride = null,
+}: {
+  bestSkd: BestSkdPreset | null;
+  initialOverride?: InitialScoreOverride | null;
+}) {
+  const [twk, setTwk] = useState(initialOverride?.twk ?? bestSkd?.twk ?? 105);
+  const [tiu, setTiu] = useState(initialOverride?.tiu ?? bestSkd?.tiu ?? 130);
+  const [tkp, setTkp] = useState(initialOverride?.tkp ?? bestSkd?.tkp ?? 185);
   const [skbCat, setSkbCat] = useState(76);
   const [useAdditionalSkb, setUseAdditionalSkb] = useState(false);
   const [skbCatWeightPct, setSkbCatWeightPct] = useState(75);
@@ -94,6 +106,11 @@ export function CalculatorClient({ bestSkd }: { bestSkd: BestSkdPreset | null })
           <p className="text-sm text-[#475569] dark:text-[#94A3B8] mt-1">
             Hitung skor akhir sesuai rumus resmi PermenPANRB dan simulasikan target skor SKB untuk menyalip pesaing formasi.
           </p>
+          {initialOverride && (
+            <p className="mt-2 inline-flex flex-wrap items-center gap-1.5 rounded-lg bg-[#E8F1FD] dark:bg-[#172554] px-3 py-1.5 text-xs font-semibold text-[#174AC0] dark:text-[#93C5FD]">
+              Terisi otomatis dari hasil Tryout SKD kamu (TWK {initialOverride.twk}, TIU {initialOverride.tiu}, TKP {initialOverride.tkp}).
+            </p>
+          )}
         </div>
         {bestSkd && (
           <button
@@ -103,7 +120,7 @@ export function CalculatorClient({ bestSkd }: { bestSkd: BestSkdPreset | null })
               setTiu(bestSkd.tiu);
               setTkp(bestSkd.tkp);
             }}
-            className="min-h-[42px] px-4 rounded-xl bg-[#D9FA4D] hover:bg-[#C8F03A] text-[#111318] text-xs font-extrabold shrink-0"
+            className="min-h-[44px] px-4 rounded-xl bg-[#D9FA4D] hover:bg-[#C8F03A] active:scale-[0.99] text-[#111318] text-xs font-extrabold shrink-0 transition-colors cursor-pointer"
           >
             Isi dari SKD Terbaik Saya ({bestSkd.total})
           </button>
@@ -140,7 +157,7 @@ export function CalculatorClient({ bestSkd }: { bestSkd: BestSkdPreset | null })
                   max={150}
                   value={twk}
                   onChange={(e) => setTwk(Number(e.target.value))}
-                  className="w-full min-h-[42px] px-3 rounded-lg bg-[#F4F7FB] dark:bg-[#0B1120] border border-[#DCE4F0] dark:border-[#263348] text-sm font-bold tabular-nums"
+                  className="w-full min-h-[44px] px-3 rounded-lg bg-[#F4F7FB] dark:bg-[#0B1120] border border-[#DCE4F0] dark:border-[#263348] text-sm font-bold tabular-nums"
                 />
               </div>
               <div className="space-y-1">
@@ -154,7 +171,7 @@ export function CalculatorClient({ bestSkd }: { bestSkd: BestSkdPreset | null })
                   max={175}
                   value={tiu}
                   onChange={(e) => setTiu(Number(e.target.value))}
-                  className="w-full min-h-[42px] px-3 rounded-lg bg-[#F4F7FB] dark:bg-[#0B1120] border border-[#DCE4F0] dark:border-[#263348] text-sm font-bold tabular-nums"
+                  className="w-full min-h-[44px] px-3 rounded-lg bg-[#F4F7FB] dark:bg-[#0B1120] border border-[#DCE4F0] dark:border-[#263348] text-sm font-bold tabular-nums"
                 />
               </div>
               <div className="space-y-1">
@@ -168,7 +185,7 @@ export function CalculatorClient({ bestSkd }: { bestSkd: BestSkdPreset | null })
                   max={225}
                   value={tkp}
                   onChange={(e) => setTkp(Number(e.target.value))}
-                  className="w-full min-h-[42px] px-3 rounded-lg bg-[#F4F7FB] dark:bg-[#0B1120] border border-[#DCE4F0] dark:border-[#263348] text-sm font-bold tabular-nums"
+                  className="w-full min-h-[44px] px-3 rounded-lg bg-[#F4F7FB] dark:bg-[#0B1120] border border-[#DCE4F0] dark:border-[#263348] text-sm font-bold tabular-nums"
                 />
               </div>
             </div>
@@ -178,11 +195,12 @@ export function CalculatorClient({ bestSkd }: { bestSkd: BestSkdPreset | null })
           <section className="bg-white dark:bg-[#111827] border border-[#DCE4F0] dark:border-[#263348] rounded-2xl p-5 space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <h3 className="font-bold text-base">2. Skor SKB (Bobot 60%)</h3>
-              <label className="inline-flex items-center gap-2 text-xs font-semibold">
+              <label className="inline-flex items-center gap-2 min-h-[44px] text-xs font-semibold cursor-pointer">
                 <input
                   type="checkbox"
                   checked={useAdditionalSkb}
                   onChange={(e) => setUseAdditionalSkb(e.target.checked)}
+                  className="w-4 h-4 cursor-pointer"
                 />
                 Ada SKB Tambahan (Wawancara/Praktik)
               </label>
@@ -201,7 +219,7 @@ export function CalculatorClient({ bestSkd }: { bestSkd: BestSkdPreset | null })
                   step="0.5"
                   value={skbCat}
                   onChange={(e) => setSkbCat(Number(e.target.value))}
-                  className="w-full min-h-[42px] px-3 rounded-lg bg-[#F4F7FB] dark:bg-[#0B1120] border border-[#DCE4F0] dark:border-[#263348] text-sm font-bold tabular-nums"
+                  className="w-full min-h-[44px] px-3 rounded-lg bg-[#F4F7FB] dark:bg-[#0B1120] border border-[#DCE4F0] dark:border-[#263348] text-sm font-bold tabular-nums"
                 />
               </div>
 
@@ -218,7 +236,7 @@ export function CalculatorClient({ bestSkd }: { bestSkd: BestSkdPreset | null })
                       max={100}
                       value={skbCatWeightPct}
                       onChange={(e) => setSkbCatWeightPct(Number(e.target.value))}
-                      className="w-full min-h-[42px] px-3 rounded-lg bg-[#F4F7FB] dark:bg-[#0B1120] border border-[#DCE4F0] dark:border-[#263348] text-sm font-bold tabular-nums"
+                      className="w-full min-h-[44px] px-3 rounded-lg bg-[#F4F7FB] dark:bg-[#0B1120] border border-[#DCE4F0] dark:border-[#263348] text-sm font-bold tabular-nums"
                     />
                   </div>
                   <div className="space-y-1 sm:col-span-2">
@@ -233,7 +251,7 @@ export function CalculatorClient({ bestSkd }: { bestSkd: BestSkdPreset | null })
                       step="0.5"
                       value={skbExtra}
                       onChange={(e) => setSkbExtra(Number(e.target.value))}
-                      className="w-full min-h-[42px] px-3 rounded-lg bg-[#F4F7FB] dark:bg-[#0B1120] border border-[#DCE4F0] dark:border-[#263348] text-sm font-bold tabular-nums"
+                      className="w-full min-h-[44px] px-3 rounded-lg bg-[#F4F7FB] dark:bg-[#0B1120] border border-[#DCE4F0] dark:border-[#263348] text-sm font-bold tabular-nums"
                     />
                   </div>
                 </>
@@ -256,7 +274,7 @@ export function CalculatorClient({ bestSkd }: { bestSkd: BestSkdPreset | null })
                   max={550}
                   value={rivalSkdTotal}
                   onChange={(e) => setRivalSkdTotal(Number(e.target.value))}
-                  className="w-full min-h-[42px] px-3 rounded-lg bg-[#F4F7FB] dark:bg-[#0B1120] border border-[#DCE4F0] dark:border-[#263348] text-sm font-bold tabular-nums"
+                  className="w-full min-h-[44px] px-3 rounded-lg bg-[#F4F7FB] dark:bg-[#0B1120] border border-[#DCE4F0] dark:border-[#263348] text-sm font-bold tabular-nums"
                 />
               </div>
               <div className="space-y-1">
@@ -271,7 +289,7 @@ export function CalculatorClient({ bestSkd }: { bestSkd: BestSkdPreset | null })
                   step="0.5"
                   value={rivalSkbScore}
                   onChange={(e) => setRivalSkbScore(Number(e.target.value))}
-                  className="w-full min-h-[42px] px-3 rounded-lg bg-[#F4F7FB] dark:bg-[#0B1120] border border-[#DCE4F0] dark:border-[#263348] text-sm font-bold tabular-nums"
+                  className="w-full min-h-[44px] px-3 rounded-lg bg-[#F4F7FB] dark:bg-[#0B1120] border border-[#DCE4F0] dark:border-[#263348] text-sm font-bold tabular-nums"
                 />
               </div>
             </div>
@@ -348,8 +366,8 @@ export function CalculatorClient({ bestSkd }: { bestSkd: BestSkdPreset | null })
       <section className="rounded-2xl bg-white dark:bg-[#111827] border border-[#DCE4F0] dark:border-[#263348] p-5 sm:p-6 space-y-5">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
-            <span className="inline-block px-2.5 py-0.5 rounded-full bg-[#D9FA4D] text-[#111318] text-[11px] font-extrabold">
-              📊 SIMULASI ATURAN 3× FORMASI BKN
+            <span className="inline-block px-2.5 py-0.5 rounded-md bg-[#D9FA4D] text-[#111318] text-[11px] font-extrabold">
+              SIMULASI ATURAN 3× FORMASI BKN
             </span>
             <h3 className="text-lg font-extrabold mt-1">
               Simulasi Peluang Lolos SKD ke Tahap SKB
@@ -376,7 +394,7 @@ export function CalculatorClient({ bestSkd }: { bestSkd: BestSkdPreset | null })
               max={5000}
               value={formasiKuota}
               onChange={(e) => setFormasiKuota(Number(e.target.value))}
-              className="w-full min-h-[42px] px-3 rounded-lg bg-[#F4F7FB] dark:bg-[#0B1120] border border-[#DCE4F0] dark:border-[#263348] text-sm font-bold tabular-nums"
+              className="w-full min-h-[44px] px-3 rounded-lg bg-[#F4F7FB] dark:bg-[#0B1120] border border-[#DCE4F0] dark:border-[#263348] text-sm font-bold tabular-nums"
             />
           </div>
           <div className="space-y-1">
@@ -390,7 +408,7 @@ export function CalculatorClient({ bestSkd }: { bestSkd: BestSkdPreset | null })
               max={200000}
               value={totalPelamarMs}
               onChange={(e) => setTotalPelamarMs(Number(e.target.value))}
-              className="w-full min-h-[42px] px-3 rounded-lg bg-[#F4F7FB] dark:bg-[#0B1120] border border-[#DCE4F0] dark:border-[#263348] text-sm font-bold tabular-nums"
+              className="w-full min-h-[44px] px-3 rounded-lg bg-[#F4F7FB] dark:bg-[#0B1120] border border-[#DCE4F0] dark:border-[#263348] text-sm font-bold tabular-nums"
             />
           </div>
           <div className="space-y-1">
@@ -404,7 +422,7 @@ export function CalculatorClient({ bestSkd }: { bestSkd: BestSkdPreset | null })
               max={95}
               value={pgPassRatePct}
               onChange={(e) => setPgPassRatePct(Number(e.target.value))}
-              className="w-full min-h-[42px] px-3 rounded-lg bg-[#F4F7FB] dark:bg-[#0B1120] border border-[#DCE4F0] dark:border-[#263348] text-sm font-bold tabular-nums"
+              className="w-full min-h-[44px] px-3 rounded-lg bg-[#F4F7FB] dark:bg-[#0B1120] border border-[#DCE4F0] dark:border-[#263348] text-sm font-bold tabular-nums"
             />
           </div>
         </div>

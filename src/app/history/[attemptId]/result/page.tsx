@@ -16,6 +16,7 @@ import {
 import { StartExamButton } from "@/components/StartExamButton";
 import { ScoreCardExporter } from "@/components/ScoreCardExporter";
 import { ShareChallengeButton } from "@/components/ShareChallengeButton";
+import { SkdTargetAnalysisCard } from "@/components/SkdTargetAnalysisCard";
 import { TryoutReviewCard } from "@/components/TryoutReviewCard";
 import { SubtestScoreMap } from "@/lib/scoring";
 import { getCurrentWeeklyAkbarWindow } from "@/lib/tryout-akbar";
@@ -78,17 +79,44 @@ export default async function AttemptResultPage({
       : unverifiedText.other;
 
   let strictRemaining: number | undefined = undefined;
+  let previousBestScore: number | null = null;
+  let recommendedNextPackageTitle: string | null = null;
   if (attempt.package.type === "SKD") {
     const weekly = getCurrentWeeklyAkbarWindow();
-    const usedStrictThisWeek = await prisma.examAttempt.count({
-      where: {
-        userId: user.id,
-        packageId: attempt.package.id,
-        strictMode: true,
-        startedAt: { gte: weekly.startUtc, lte: weekly.endUtc },
-      },
-    });
+    const [usedStrictThisWeek, prevBestAttempt, otherSkdPackages] = await Promise.all([
+      prisma.examAttempt.count({
+        where: {
+          userId: user.id,
+          packageId: attempt.package.id,
+          strictMode: true,
+          startedAt: { gte: weekly.startUtc, lte: weekly.endUtc },
+        },
+      }),
+      prisma.examAttempt.findFirst({
+        where: {
+          userId: user.id,
+          status: "SUBMITTED",
+          id: { not: attempt.id },
+          package: { type: "SKD" },
+          ...(attempt.submittedAt ? { submittedAt: { lt: attempt.submittedAt } } : {}),
+        },
+        orderBy: { totalScore: "desc" },
+        select: { totalScore: true },
+      }),
+      prisma.examPackage.findMany({
+        where: {
+          isPublished: true,
+          type: "SKD",
+          id: { not: attempt.package.id },
+        },
+        orderBy: [{ durationMinutes: "desc" }, { createdAt: "desc" }],
+        select: { id: true, title: true },
+        take: 3,
+      }),
+    ]);
     strictRemaining = Math.max(0, 3 - usedStrictThisWeek);
+    previousBestScore = prevBestAttempt ? prevBestAttempt.totalScore : null;
+    recommendedNextPackageTitle = otherSkdPackages[0]?.title ?? null;
   }
 
   const sevenDaysAgo = new Date();
@@ -315,6 +343,24 @@ export default async function AttemptResultPage({
               </span>
             </div>
           </section>
+        )}
+
+        {/* SKD Target Instansi & Cutoff 3x Formasi Analysis */}
+        {attempt.package.type === "SKD" && (
+          <SkdTargetAnalysisCard
+            totalScore={attempt.totalScore}
+            maxTotal={maxTotal}
+            isPassed={attempt.isPassed}
+            targetInstansi={user.targetInstansi}
+            targetFormasiName={user.targetFormasi?.name ?? null}
+            previousBestScore={previousBestScore}
+            recommendedNextPackageTitle={recommendedNextPackageTitle}
+            subtests={{
+              TWK: subtestScores.TWK,
+              TIU: subtestScores.TIU,
+              TKP: subtestScores.TKP,
+            }}
+          />
         )}
 
         {/* Separated 2-Column Utility Deck: Certificate vs Social Sharing */}

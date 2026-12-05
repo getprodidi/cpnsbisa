@@ -228,12 +228,20 @@ export default async function TryoutsSkdPage({
                 Mode Standar bebas diulang. <strong>Mode Ketat BKN</strong> (maks 3x/minggu per paket, wajib Fullscreen &amp; On-Cam lokal) memberi badge Terverifikasi pada pengumpulan pertama.
               </p>
             </div>
-            <Link
-              href="/materials"
-              className="w-full md:w-auto inline-flex items-center justify-center min-h-[44px] px-4 rounded-xl border border-[#CBD5E1] dark:border-[#334155] bg-[#F8FAFC] dark:bg-[#1E293B] hover:border-[#1D5CE5] active:bg-[#E8F1FD] dark:active:bg-[#172554] text-sm font-semibold transition-colors shrink-0"
-            >
-              Baca Rangkuman Dulu
-            </Link>
+            <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2 shrink-0">
+              <Link
+                href="/trik-tiu"
+                className="inline-flex items-center justify-center min-h-[44px] px-3.5 sm:px-4 rounded-xl bg-[#E8F1FD] dark:bg-[#172554] hover:bg-[#DBEAFE] dark:hover:bg-[#1E3A8A] border border-[#BFD6F9] dark:border-[#2A4A8A] text-[#174AC0] dark:text-[#93C5FD] text-xs sm:text-sm font-bold transition-colors"
+              >
+                Trik Cepat TIU
+              </Link>
+              <Link
+                href="/materials"
+                className="inline-flex items-center justify-center min-h-[44px] px-3.5 sm:px-4 rounded-xl border border-[#CBD5E1] dark:border-[#334155] bg-[#F8FAFC] dark:bg-[#1E293B] hover:border-[#1D5CE5] active:bg-[#E8F1FD] dark:active:bg-[#172554] text-xs sm:text-sm font-semibold transition-colors"
+              >
+                Baca Rangkuman
+              </Link>
+            </div>
           </div>
 
           {/* Subtest Filter Tabs (single horizontal swipe row on mobile to keep first card above the fold) */}

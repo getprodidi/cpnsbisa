@@ -11,8 +11,28 @@ export interface ReleaseItem {
 
 export const CHANGELOG_RELEASES: ReleaseItem[] = [
   {
-    version: "v2.5",
+    version: "v2.6",
     date: "Pembaruan Terbaru",
+    title: "Cheat Sheet & 12 Trik Cepat TIU Interaktif (/trik-tiu) serta Analisis Skor vs Target Cutoff 3x Formasi di Hasil Tryout SKD",
+    shortTitle: "Cheat Sheet 12 Trik Cepat TIU & Analisis Cutoff Target SKD",
+    badge: "Fitur Baru",
+    summary:
+      "Rilis v2.6 menambahkan halaman Cheat Sheet & 12 Trik Cepat TIU (/trik-tiu) dengan latihan interaktif 1 soal per kartu yang bisa diakses gratis tanpa login, serta kartu Analisis Target Instansi & Estimasi Cutoff 3x Formasi langsung di halaman Hasil Tryout SKD lengkap dengan pre-fill otomatis ke Kalkulator SKD+SKB.",
+    highlights: [
+      "Cheat Sheet & 12 Trik Cepat TIU (/trik-tiu): rangkuman 12 rumus cepat terverifikasi (berhitung pecahan per-8, perbandingan senilai/berbalik nilai, berpapasan vs menyusul, E-J-O-T-Y deret huruf, silogisme & penalaran analitis, sampai figural spasial dengan diagram WebP asli), dilengkapi 3 tabel hafalan instan, latihan 1 soal interaktif per trik, dan tombol 1-klik Drill 10 Soal Topik Ini.",
+      "Analisis Target Instansi & Estimasi Cutoff 3x Formasi di Hasil Tryout SKD (/history/[attemptId]/result): membandingkan skor SKD kamu terhadap Passing Grade (311) dan 3 tingkat persaingan simulasi (Sedang 370, Ketat 405, Favorit 435), menampilkan progres dari skor terbaik sebelumnya, subtes prioritas tercepat untuk dikejar, serta tombol pre-fill langsung ke Kalkulator SKD+SKB.",
+      "Pre-fill otomatis Kalkulator Integrasi (/calculator?twk=...&tiu=...&tkp=...): membawa skor TWK, TIU, dan TKP langsung dari hasil tryout SKD ke simulasi 40% SKD + 60% SKB dan aturan 3x formasi.",
+      "Perapihan UI Mobile Dashboard, Tryout, dan Footer Media Sosial: tombol mulai tryout lebih tegas di layar HP 360px-414px dan tautan Discord, TikTok, serta Threads di footer mobile kini rapi sejajar tanpa terpotong tombol mengambang.",
+    ],
+    links: [
+      { label: "Buka 12 Trik Cepat TIU", href: "/trik-tiu" },
+      { label: "Coba Tryout SKD & Cek Analisis Target", href: "/tryouts/skd" },
+      { label: "Buka Kalkulator SKD+SKB", href: "/calculator" },
+    ],
+  },
+  {
+    version: "v2.5",
+    date: "Rilis Sebelumnya",
     title: "Mabar Duel 1v1 Tryout Cepat + Kartu Hasil PNG, Kuesioner Review Tryout & Perapihan UI Mobile",
     shortTitle: "Mabar Duel 1v1 (Share Link + Kartu PNG) & Review Pasca-Tryout",
     badge: "Fitur Baru",

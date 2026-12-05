@@ -56,9 +56,15 @@ export default async function PublicKisiKisiPage() {
               <div className="flex flex-wrap gap-3 pt-1">
                 <Link
                   href={user ? "/tryouts/skd" : "/register"}
-                  className="inline-flex items-center justify-center min-h-[46px] px-6 rounded-full bg-[#D9FA4D] hover:bg-[#C8F03A] text-[#111318] text-sm font-bold transition-colors"
+                  className="inline-flex items-center justify-center min-h-[46px] px-6 rounded-full bg-[#D9FA4D] hover:bg-[#C8F03A] active:scale-[0.99] text-[#111318] text-sm font-bold transition-colors"
                 >
-                  {user ? "Langsung Latihan CAT →" : "Daftar Gratis untuk Tryout CAT →"}
+                  {user ? "Langsung Latihan CAT" : "Daftar Gratis untuk Tryout CAT"}
+                </Link>
+                <Link
+                  href="/trik-tiu"
+                  className="inline-flex items-center justify-center min-h-[46px] px-5 rounded-full bg-white/95 dark:bg-[#111827] hover:bg-white dark:hover:bg-[#1E293B] border border-[#174AC0]/25 dark:border-[#334155] text-[#174AC0] dark:text-[#93C5FD] text-sm font-bold transition-colors"
+                >
+                  Trik Cepat TIU (12 Rumus)
                 </Link>
               </div>
             </div>

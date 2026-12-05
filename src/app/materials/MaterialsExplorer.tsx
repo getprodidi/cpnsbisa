@@ -165,6 +165,19 @@ export function MaterialsExplorer({
           </div>
         </div>
 
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 rounded-xl bg-[#F4F7FB] dark:bg-[#0B1120] border border-[#DCE4F0] dark:border-[#263348] px-3.5 py-2.5">
+          <p className="text-xs sm:text-sm text-[#1E293B] dark:text-[#E2E8F0]">
+            Butuh rumus instan sebelum drill TIU? Buka{" "}
+            <strong>Cheat Sheet &amp; 12 Trik Cepat TIU</strong> lengkap dengan latihan 1 soal per kartu.
+          </p>
+          <Link
+            href="/trik-tiu"
+            className="w-full sm:w-auto inline-flex items-center justify-center min-h-[44px] px-4 rounded-xl bg-[#D9FA4D] hover:bg-[#C8F03A] active:scale-[0.99] text-[#111318] text-xs font-extrabold transition-colors shrink-0"
+          >
+            Buka Trik Cepat TIU
+          </Link>
+        </div>
+
         {/* Subtest Tabs */}
         <div className="flex flex-wrap gap-2 pt-2 border-t border-[#DCE4F0] dark:border-[#263348]" role="tablist" aria-label="Filter kategori materi">
           {TABS.map((t) => {

@@ -100,6 +100,7 @@ export function AppShell({ user, mode, title, children }: AppShellProps) {
         { href: "/tryouts/skb", label: "Latihan SKB", icon: <IconBriefcase className="w-5 h-5" /> },
         { href: "/drill/custom", label: "Latihan Custom", icon: <IconExam className="w-5 h-5" /> },
         { href: "/materials", label: "Materi Bacaan", icon: <IconBook className="w-5 h-5" /> },
+        { href: "/trik-tiu", label: "Trik Cepat TIU", icon: <IconBook className="w-5 h-5" /> },
         { href: "/flashcards", label: "Flashcard Hafalan", icon: <IconBookmark className="w-5 h-5" /> },
       ],
     },
@@ -405,7 +406,7 @@ export function AppShell({ user, mode, title, children }: AppShellProps) {
                 ]
               : [
                   { href: "/dashboard", label: "Beranda", icon: <IconDashboard className="w-5 h-5" />, exact: true, prefixes: [] as string[] },
-                  { href: "/materials", label: "Materi", icon: <IconBook className="w-5 h-5" />, exact: false, prefixes: ["/flashcards"] },
+                  { href: "/materials", label: "Materi", icon: <IconBook className="w-5 h-5" />, exact: false, prefixes: ["/flashcards", "/trik-tiu"] },
                   { href: "/tryouts/skd", label: "Tryout", icon: <IconExam className="w-5 h-5" />, exact: false, prefixes: ["/tryouts", "/tryout-akbar", "/drill", "/daily", "/duel"] },
                   { href: "/leaderboard", label: "Peringkat", icon: <IconTrophy className="w-5 h-5" />, exact: false, prefixes: ["/progress", "/history"] },
                 ]
