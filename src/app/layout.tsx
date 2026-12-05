@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Plus_Jakarta_Sans } from "next/font/google";
+import { Plus_Jakarta_Sans, Source_Serif_4 } from "next/font/google";
 import "./globals.css";
 import { PageViewTracker } from "@/components/PageViewTracker";
 import { ContactUsWidget } from "@/components/ContactUsWidget";
@@ -11,10 +11,18 @@ const jakarta = Plus_Jakarta_Sans({
   display: "swap",
 });
 
+const editorialSerif = Source_Serif_4({
+  subsets: ["latin"],
+  weight: ["400", "600", "700"],
+  style: ["normal", "italic"],
+  variable: "--font-editorial",
+  display: "swap",
+});
+
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#117560" },
-    { media: "(prefers-color-scheme: dark)", color: "#08110F" },
+    { media: "(prefers-color-scheme: light)", color: "#FAF9F5" },
+    { media: "(prefers-color-scheme: dark)", color: "#0C100F" },
   ],
 };
 
@@ -86,7 +94,7 @@ export default function RootLayout({
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
-      <body className={`${jakarta.variable} antialiased min-h-screen overflow-x-hidden`}>
+      <body className={`${jakarta.variable} ${editorialSerif.variable} antialiased min-h-screen overflow-x-hidden`}>
         <a
           href="#main-content"
           className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:rounded-lg focus:bg-[#117560] focus:text-white focus:font-semibold"

@@ -24,7 +24,7 @@ export function AkbarCountdown({ endsAtIso }: { endsAtIso: string }) {
   }, [endsAtIso]);
 
   return (
-    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-xs font-extrabold text-[#5EEAD4] tabular-nums">
+    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-[#EBF3EF] dark:bg-[#172420] border border-[#C6DED4] dark:border-[#2A423A] text-xs font-bold text-[#0F6855] dark:text-[#7FD9C8] tabular-nums">
       <IconClock className="w-3.5 h-3.5 shrink-0" />
       <span>Tutup dalam {label}</span>
     </span>

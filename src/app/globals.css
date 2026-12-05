@@ -2,16 +2,16 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --bg-canvas: #f5f8f6;
+  --bg-canvas: #faf9f5;
   --bg-card: #ffffff;
-  --bg-subtle: #e6f4f0;
-  --text-primary: #0d1f1b;
-  --text-muted: #49605a;
-  --border-color: #dde6e0;
+  --bg-subtle: #f3f2ec;
+  --text-primary: #101a17;
+  --text-muted: #525e59;
+  --border-color: #e5e3db;
   --brand-primary: #117560;
-  --brand-hover: #0a5042;
+  --brand-hover: #0d5d4c;
   --brand-accent: #5eead4;
-  --brand-accent-hover: #2dd4bf;
+  --brand-accent-hover: #34d8c1;
   --focus-ring: #117560;
   --fab-bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
 }
@@ -23,17 +23,17 @@
 }
 
 .dark {
-  --bg-canvas: #08110f;
-  --bg-card: #101b18;
-  --bg-subtle: #102b25;
-  --text-primary: #f2faf7;
-  --text-muted: #95ada5;
-  --border-color: #223630;
+  --bg-canvas: #0c100f;
+  --bg-card: #131917;
+  --bg-subtle: #1b2320;
+  --text-primary: #f1f5f3;
+  --text-muted: #99aba4;
+  --border-color: #25302c;
   --brand-primary: #117560;
-  --brand-hover: #0d5e4d;
+  --brand-hover: #0d5d4c;
   --brand-accent: #5eead4;
-  --brand-accent-hover: #2dd4bf;
-  --focus-ring: #5eead4;
+  --brand-accent-hover: #34d8c1;
+  --focus-ring: #6ee0cc;
 }
 
 @layer base {
@@ -64,6 +64,19 @@
     padding-top: 0.625rem;
     padding-bottom: 0.625rem;
     line-height: 1.4;
+  }
+
+  /* WCAG 1.4.11 non-text contrast (>= 3:1) on interactive form controls in both themes */
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="hidden"]),
+  select,
+  textarea {
+    border-color: #7b8c84;
+  }
+
+  .dark input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="hidden"]),
+  .dark select,
+  .dark textarea {
+    border-color: #62786f;
   }
 
   button:disabled,
@@ -101,6 +114,10 @@
 
 .no-scrollbar::-webkit-scrollbar {
   display: none;
+}
+
+.font-editorial {
+  font-family: var(--font-editorial), Georgia, Cambria, "Times New Roman", serif;
 }
 
 /* CPNSbisa UI Moments: functional micro-interactions (all respect prefers-reduced-motion above) */

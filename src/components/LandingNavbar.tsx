@@ -2,6 +2,7 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { CpnsLogoMark, IconClose, IconMenu } from "./Icons";
 import { ThemeToggle } from "./ThemeToggle";
 
@@ -11,6 +12,7 @@ interface LandingNavbarProps {
 }
 
 export function LandingNavbar({ isLoggedIn, isAdmin }: LandingNavbarProps) {
+  const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const triggerRef = useRef<HTMLButtonElement>(null);
 
@@ -35,134 +37,154 @@ export function LandingNavbar({ isLoggedIn, isAdmin }: LandingNavbarProps) {
     { href: "/#faq", label: "FAQ" },
   ];
 
+  function isLinkActive(href: string) {
+    if (href.startsWith("/#")) return false;
+    return pathname === href || pathname.startsWith(`${href}/`);
+  }
+
   return (
-    <header className="rounded-t-3xl sm:rounded-t-[32px] 2xl:rounded-t-[40px] bg-gradient-to-b from-[#ECF8F4] to-[#E4F5EF] dark:from-[#0A1A17] dark:to-[#0c211d] border-t border-x border-[#BFE0D4] dark:border-[#1F473E] px-4 sm:px-8 lg:px-12 2xl:px-16 pt-4 pb-3 sm:pt-5 sm:pb-4">
-      <div className="flex items-center justify-between gap-3 sm:gap-4">
-        <Link
-          href="/"
-          className="flex items-center gap-2.5 min-h-[44px] text-[#0d1f1b] dark:text-white rounded-lg shrink-0"
-        >
-          <span className="w-9 h-9 rounded-xl bg-[#0a1f1b] dark:bg-[#5EEAD4] text-[#5EEAD4] dark:text-[#0d1f1b] flex items-center justify-center">
-            <CpnsLogoMark className="w-6 h-6" />
-          </span>
-          <span className="text-lg xl:text-xl font-extrabold tracking-tight">
-            CPNS<span className="text-[#117560] dark:text-[#5EEAD4]">bisa!</span>
-          </span>
-        </Link>
-
-        {/* Tablet & Desktop nav links */}
-        <nav aria-label="Navigasi utama" className="hidden lg:flex items-center gap-5 xl:gap-8">
-          {navLinks.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              className="text-sm font-medium text-[#182723] dark:text-[#C3D2C8] hover:text-[#117560] dark:hover:text-white py-2 transition-colors whitespace-nowrap"
-            >
-              {item.label}
-            </Link>
-          ))}
-        </nav>
-
-        <div className="hidden md:flex items-center gap-2.5 shrink-0">
-          <ThemeToggle compact />
-          {!isLoggedIn && (
-            <Link
-              href="/login"
-              className="inline-flex items-center justify-center min-h-[44px] px-4 rounded-full text-sm font-semibold text-[#0d1f1b] dark:text-white hover:bg-white/60 dark:hover:bg-white/10 transition-colors whitespace-nowrap"
-            >
-              Masuk
-            </Link>
-          )}
+    <header className="w-full bg-white dark:bg-[#131917] border-b border-[#E5E3DB] dark:border-[#25302C]">
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-3">
+        <div className="flex items-center justify-between gap-3 sm:gap-4">
           <Link
-            href={isLoggedIn ? (isAdmin ? "/admin" : "/dashboard") : "/register"}
-            className="inline-flex items-center justify-center gap-2 min-h-[44px] pl-5 pr-2 rounded-full bg-[#5EEAD4] hover:bg-[#2DD4BF] text-[#0d1f1b] text-sm font-bold transition-colors whitespace-nowrap shadow-xs"
+            href="/"
+            className="flex items-center gap-2.5 min-h-[44px] text-[#101A17] dark:text-[#F2F7F4] rounded-lg shrink-0"
           >
-            <span>{isLoggedIn ? (isAdmin ? "Panel Admin" : "Dashboard") : "Daftar Gratis"}</span>
-            <span
-              aria-hidden="true"
-              className="w-7 h-7 rounded-full bg-[#0a1f1b] text-white inline-flex items-center justify-center text-xs"
-            >
-              ↗
+            <span className="w-8 h-8 rounded-lg bg-[#117560] text-white flex items-center justify-center">
+              <CpnsLogoMark className="w-5 h-5" />
+            </span>
+            <span className="text-lg font-extrabold tracking-tight">
+              CPNS<span className="text-[#0F6855] dark:text-[#6EE0CC]">bisa!</span>
             </span>
           </Link>
-        </div>
 
-        {/* Mobile & Small Tablet controls (< 768px) */}
-        <div className="flex md:hidden items-center gap-2">
-          <ThemeToggle compact />
-          <button
-            ref={triggerRef}
-            type="button"
-            onClick={() => setOpen((v) => !v)}
-            aria-expanded={open}
-            aria-label={open ? "Tutup menu" : "Buka menu"}
-            className="inline-flex items-center gap-1.5 min-h-[44px] px-3 rounded-full bg-white/80 dark:bg-[#101b18] border border-slate-200 dark:border-slate-700 text-sm font-semibold text-[#0d1f1b] dark:text-white"
-          >
-            {open ? <IconClose className="w-5 h-5" /> : <IconMenu className="w-5 h-5" />}
-            <span>Menu</span>
-          </button>
-        </div>
-      </div>
+          {/* Desktop nav links */}
+          <nav aria-label="Navigasi utama" className="hidden lg:flex items-center gap-6 xl:gap-7">
+            {navLinks.map((item) => {
+              const active = isLinkActive(item.href);
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  aria-current={active ? "page" : undefined}
+                  className={`text-sm py-2 transition-colors whitespace-nowrap ${
+                    active
+                      ? "font-semibold text-[#0F6855] dark:text-[#6EE0CC]"
+                      : "font-medium text-[#525E59] dark:text-[#9FB2AA] hover:text-[#101A17] dark:hover:text-[#F2F7F4]"
+                  }`}
+                >
+                  {item.label}
+                </Link>
+              );
+            })}
+          </nav>
 
-      {/* Tablet medium quick nav bar (768px - 1023px) */}
-      <nav
-        aria-label="Navigasi tablet"
-        className="hidden md:flex lg:hidden items-center justify-center flex-wrap gap-x-5 gap-y-1 pt-3 mt-3 border-t border-[#0d1f1b]/10 dark:border-white/10"
-      >
-        {navLinks.map((item) => (
-          <Link
-            key={item.href}
-            href={item.href}
-            className="text-sm font-medium text-[#182723] dark:text-[#C3D2C8] hover:text-[#117560] dark:hover:text-white py-1"
-          >
-            {item.label}
-          </Link>
-        ))}
-      </nav>
-
-      {/* Mobile Drawer */}
-      {open && (
-        <div className="md:hidden mt-3 p-3 rounded-2xl bg-white dark:bg-[#101b18] border border-[#DDE6E0] dark:border-[#223630] shadow-md space-y-1.5">
-          {navLinks.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              onClick={() => setOpen(false)}
-              className="flex items-center min-h-[44px] px-3 rounded-xl text-sm font-semibold text-[#0d1f1b] dark:text-white hover:bg-[#E6F4F0] dark:hover:bg-[#182723]"
-            >
-              {item.label}
-            </Link>
-          ))}
-          <div className="pt-2.5 border-t border-[#DDE6E0] dark:border-[#223630] grid grid-cols-2 gap-2">
-            {isLoggedIn ? (
+          <div className="hidden md:flex items-center gap-2.5 shrink-0">
+            <ThemeToggle compact />
+            {!isLoggedIn && (
               <Link
-                href={isAdmin ? "/admin" : "/dashboard"}
-                onClick={() => setOpen(false)}
-                className="col-span-2 flex items-center justify-center min-h-[44px] px-4 rounded-full bg-[#5EEAD4] text-[#0d1f1b] text-sm font-bold"
+                href="/login"
+                className="inline-flex items-center justify-center min-h-[40px] px-3.5 rounded-xl text-sm font-semibold text-[#3B4A45] dark:text-[#D8E2DD] hover:bg-[#F3F2EC] dark:hover:bg-[#1B2320] transition-colors whitespace-nowrap"
               >
-                {isAdmin ? "Buka Panel Admin" : "Masuk Dashboard"}
+                Masuk
               </Link>
-            ) : (
-              <>
-                <Link
-                  href="/login"
-                  onClick={() => setOpen(false)}
-                  className="flex items-center justify-center min-h-[44px] px-4 rounded-full border border-[#DDE6E0] dark:border-[#223630] text-sm font-semibold"
-                >
-                  Masuk
-                </Link>
-                <Link
-                  href="/register"
-                  onClick={() => setOpen(false)}
-                  className="flex items-center justify-center min-h-[44px] px-4 rounded-full bg-[#5EEAD4] text-[#0d1f1b] text-sm font-bold"
-                >
-                  Daftar Gratis
-                </Link>
-              </>
             )}
+            <Link
+              href={isLoggedIn ? (isAdmin ? "/admin" : "/dashboard") : "/register"}
+              className="inline-flex items-center justify-center min-h-[40px] px-4 rounded-xl bg-[#117560] hover:bg-[#0D5D4C] dark:bg-[#5EEAD4] dark:hover:bg-[#34D8C1] text-white dark:text-[#0C100F] text-sm font-semibold transition-colors whitespace-nowrap"
+            >
+              {isLoggedIn ? (isAdmin ? "Panel Admin" : "Dashboard") : "Daftar Gratis"}
+            </Link>
+          </div>
+
+          {/* Mobile & Small Tablet controls (< 768px) */}
+          <div className="flex md:hidden items-center gap-2">
+            <ThemeToggle compact />
+            <button
+              ref={triggerRef}
+              type="button"
+              onClick={() => setOpen((v) => !v)}
+              aria-expanded={open}
+              aria-label={open ? "Tutup menu" : "Buka menu"}
+              className="inline-flex items-center gap-1.5 min-h-[44px] px-3 rounded-xl bg-white dark:bg-[#1B2320] border border-[#E5E3DB] dark:border-[#25302C] text-sm font-semibold text-[#101A17] dark:text-[#F2F7F4]"
+            >
+              {open ? <IconClose className="w-5 h-5" /> : <IconMenu className="w-5 h-5" />}
+              <span>Menu</span>
+            </button>
           </div>
         </div>
-      )}
+
+        {/* Tablet medium quick nav bar (768px - 1023px) */}
+        <nav
+          aria-label="Navigasi tablet"
+          className="hidden md:flex lg:hidden items-center justify-center flex-wrap gap-x-5 gap-y-1 pt-2.5 mt-2.5 border-t border-[#E5E3DB] dark:border-[#25302C]"
+        >
+          {navLinks.map((item) => {
+            const active = isLinkActive(item.href);
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                className={`text-sm py-1 ${
+                  active
+                    ? "font-semibold text-[#0F6855] dark:text-[#6EE0CC]"
+                    : "font-medium text-[#525E59] dark:text-[#9FB2AA] hover:text-[#101A17] dark:hover:text-[#F2F7F4]"
+                }`}
+              >
+                {item.label}
+              </Link>
+            );
+          })}
+        </nav>
+
+        {/* Mobile Drawer */}
+        {open && (
+          <div className="md:hidden mt-3 p-3 rounded-2xl bg-[#FAF9F5] dark:bg-[#1B2320] border border-[#E5E3DB] dark:border-[#25302C] space-y-1">
+            {navLinks.map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                onClick={() => setOpen(false)}
+                className={`flex items-center min-h-[44px] px-3 rounded-xl text-sm font-semibold ${
+                  isLinkActive(item.href)
+                    ? "bg-[#EBF3EF] dark:bg-[#172420] text-[#0F6855] dark:text-[#7FD9C8]"
+                    : "text-[#101A17] dark:text-[#F2F7F4] hover:bg-white dark:hover:bg-[#131917]"
+                }`}
+              >
+                {item.label}
+              </Link>
+            ))}
+            <div className="pt-2.5 mt-1 border-t border-[#E5E3DB] dark:border-[#25302C] grid grid-cols-2 gap-2">
+              {isLoggedIn ? (
+                <Link
+                  href={isAdmin ? "/admin" : "/dashboard"}
+                  onClick={() => setOpen(false)}
+                  className="col-span-2 flex items-center justify-center min-h-[44px] px-4 rounded-xl bg-[#117560] dark:bg-[#5EEAD4] text-white dark:text-[#0C100F] text-sm font-semibold"
+                >
+                  {isAdmin ? "Buka Panel Admin" : "Masuk Dashboard"}
+                </Link>
+              ) : (
+                <>
+                  <Link
+                    href="/login"
+                    onClick={() => setOpen(false)}
+                    className="flex items-center justify-center min-h-[44px] px-4 rounded-xl bg-white dark:bg-[#131917] border border-[#DDDAD0] dark:border-[#25302C] text-sm font-semibold text-[#101A17] dark:text-[#F2F7F4]"
+                  >
+                    Masuk
+                  </Link>
+                  <Link
+                    href="/register"
+                    onClick={() => setOpen(false)}
+                    className="flex items-center justify-center min-h-[44px] px-4 rounded-xl bg-[#117560] dark:bg-[#5EEAD4] text-white dark:text-[#0C100F] text-sm font-semibold"
+                  >
+                    Daftar Gratis
+                  </Link>
+                </>
+              )}
+            </div>
+          </div>
+        )}
+      </div>
     </header>
   );
 }

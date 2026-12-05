@@ -19,7 +19,7 @@ interface SkbRequestItem {
 const STATUS_BADGE: Record<string, { label: string; cls: string }> = {
   OPEN: {
     label: "Terbuka (Vote)",
-    cls: "bg-[#E6F4F0] dark:bg-[#102b25] text-[#0A5042] dark:text-[#5EEAD4]",
+    cls: "bg-[#EBF3EF] dark:bg-[#172420] text-[#0F6855] dark:text-[#5EEAD4]",
   },
   IN_PROGRESS: {
     label: "Sedang Disusun",
@@ -159,17 +159,17 @@ export function SkbRequestBoard() {
   return (
     <section
       id="request-skb"
-      className="bg-white dark:bg-[#101b18] border border-[#DDE6E0] dark:border-[#223630] rounded-2xl p-5 sm:p-6 space-y-5"
+      className="bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] rounded-2xl p-5 sm:p-6 space-y-5"
     >
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <span className="inline-block px-2.5 py-0.5 rounded-full bg-[#5EEAD4] text-[#0d1f1b] text-[11px] font-extrabold">
+          <span className="inline-block px-2.5 py-0.5 rounded-lg bg-[#EBF3EF] dark:bg-[#172420] border border-[#C6DED4] dark:border-[#2C5248] text-[#0F6855] dark:text-[#7FD9C8] text-[11px] font-bold">
             BOARD REQUEST SOAL SKB
           </span>
           <h2 className="text-lg font-extrabold mt-1">
             Formasi SKB Kamu Belum Ada? Request &amp; Upvote di Sini!
           </h2>
-          <p className="text-xs sm:text-sm text-[#49605a] dark:text-[#95ADA5] mt-0.5">
+          <p className="text-xs sm:text-sm text-[#3B4A45] dark:text-[#9FB2AA] mt-0.5">
             Formasi dengan vote terbanyak akan diprioritaskan tim CPNSbisa untuk dibuatkan paket soal
             SKB lengkap + pembahasannya.
           </p>
@@ -177,7 +177,7 @@ export function SkbRequestBoard() {
         <button
           type="button"
           onClick={() => setShowForm((v) => !v)}
-          className="w-full sm:w-auto inline-flex items-center justify-center min-h-[44px] px-4 rounded-xl bg-[#117560] hover:bg-[#0A5042] active:bg-[#0A5042] active:scale-[0.99] text-white text-xs sm:text-sm font-extrabold shrink-0 transition-all"
+          className="w-full sm:w-auto inline-flex items-center justify-center min-h-[44px] px-4 rounded-xl bg-[#117560] hover:bg-[#0D5D4C] active:bg-[#0D5D4C] active:scale-[0.99] text-white text-xs sm:text-sm font-extrabold shrink-0 transition-all"
         >
           {showForm ? "Tutup Form" : "+ Request Formasi SKB Baru"}
         </button>
@@ -192,7 +192,7 @@ export function SkbRequestBoard() {
       {showForm && (
         <form
           onSubmit={handleSubmit}
-          className="rounded-2xl bg-[#F8FAF9] dark:bg-[#08110F] border border-[#DDE6E0] dark:border-[#223630] p-4 sm:p-5 space-y-3"
+          className="rounded-2xl bg-[#FAF9F5] dark:bg-[#0C100F] border border-[#E5E3DB] dark:border-[#25302C] p-4 sm:p-5 space-y-3"
         >
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div className="space-y-1">
@@ -207,7 +207,7 @@ export function SkbRequestBoard() {
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
                 placeholder="Contoh: Penyuluh Pertanian Ahli Pertama"
-                className="w-full min-h-[44px] px-3 rounded-xl bg-white dark:bg-[#101b18] border border-[#C3D2C8] dark:border-[#2d423c] text-sm"
+                className="w-full min-h-[44px] px-3 rounded-xl bg-white dark:bg-[#131917] border border-[#7B8C84] dark:border-[#62786F] text-sm"
               />
             </div>
             <div className="space-y-1">
@@ -221,7 +221,7 @@ export function SkbRequestBoard() {
                 value={instansi}
                 onChange={(e) => setInstansi(e.target.value)}
                 placeholder="Contoh: Kementan / Pemda / Kemenkumham"
-                className="w-full min-h-[44px] px-3 rounded-xl bg-white dark:bg-[#101b18] border border-[#C3D2C8] dark:border-[#2d423c] text-sm"
+                className="w-full min-h-[44px] px-3 rounded-xl bg-white dark:bg-[#131917] border border-[#7B8C84] dark:border-[#62786F] text-sm"
               />
             </div>
           </div>
@@ -236,14 +236,14 @@ export function SkbRequestBoard() {
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
               placeholder="Contoh: UU terkait, studi kasus teknis, atau kisi-kisi PermenPANRB"
-              className="w-full min-h-[44px] px-3 rounded-xl bg-white dark:bg-[#101b18] border border-[#C3D2C8] dark:border-[#2d423c] text-sm"
+              className="w-full min-h-[44px] px-3 rounded-xl bg-white dark:bg-[#131917] border border-[#7B8C84] dark:border-[#62786F] text-sm"
             />
           </div>
           <div className="flex justify-end">
             <button
               type="submit"
               disabled={submitting}
-              className="w-full sm:w-auto min-h-[44px] px-5 rounded-xl bg-[#5EEAD4] hover:bg-[#2DD4BF] active:bg-[#14B8A6] disabled:opacity-50 text-[#0d1f1b] text-xs sm:text-sm font-extrabold transition-colors"
+              className="w-full sm:w-auto min-h-[44px] px-5 rounded-xl bg-[#117560] hover:bg-[#0D5D4C] dark:bg-[#5EEAD4] dark:hover:bg-[#34D8C1] disabled:opacity-50 text-white dark:text-[#0C100F] text-xs sm:text-sm font-semibold transition-colors"
             >
               {submitting ? "Mengirim..." : "Kirim Request & Vote"}
             </button>
@@ -252,9 +252,9 @@ export function SkbRequestBoard() {
       )}
 
       {loading ? (
-        <p className="text-xs text-[#49605a] dark:text-[#95ADA5] text-center py-6">Memuat daftar request SKB...</p>
+        <p className="text-xs text-[#3B4A45] dark:text-[#9FB2AA] text-center py-6">Memuat daftar request SKB...</p>
       ) : items.length === 0 ? (
-        <p className="text-xs text-[#49605a] dark:text-[#95ADA5] text-center py-6">Belum ada request formasi SKB.</p>
+        <p className="text-xs text-[#3B4A45] dark:text-[#9FB2AA] text-center py-6">Belum ada request formasi SKB.</p>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
           {items.map((item) => {
@@ -262,7 +262,7 @@ export function SkbRequestBoard() {
             return (
               <div
                 key={item.id}
-                className="rounded-xl bg-[#F8FAF9] dark:bg-[#08110F] border border-[#DDE6E0] dark:border-[#223630] p-4 flex items-start gap-3.5"
+                className="rounded-xl bg-[#FAF9F5] dark:bg-[#0C100F] border border-[#E5E3DB] dark:border-[#25302C] p-4 flex items-start gap-3.5"
               >
                 <button
                   type="button"
@@ -273,7 +273,7 @@ export function SkbRequestBoard() {
                   className={`min-w-[56px] min-h-[54px] py-2 px-2 rounded-xl border flex flex-col items-center justify-center transition-colors shrink-0 active:scale-[0.97] ${
                     item.hasVoted
                       ? "bg-[#117560] border-[#117560] text-white"
-                      : "bg-white dark:bg-[#101b18] border-[#DDE6E0] dark:border-[#223630] text-[#0D1F1B] dark:text-slate-200 hover:border-[#117560]"
+                      : "bg-white dark:bg-[#131917] border-[#E5E3DB] dark:border-[#25302C] text-[#101A17] dark:text-slate-200 hover:border-[#117560]"
                   }`}
                 >
                   <VoteBurstIndicator
@@ -290,20 +290,20 @@ export function SkbRequestBoard() {
                       {st.label}
                     </span>
                     {item.instansi && (
-                      <span className="px-2 py-0.5 rounded-md bg-slate-200/80 dark:bg-slate-800 text-[10px] font-bold text-[#49605a] dark:text-slate-300">
+                      <span className="px-2 py-0.5 rounded-md bg-slate-200/80 dark:bg-slate-800 text-[10px] font-bold text-[#3B4A45] dark:text-slate-300">
                         {item.instansi}
                       </span>
                     )}
                   </div>
-                  <h3 className="text-sm font-extrabold text-[#0D1F1B] dark:text-white leading-snug">
+                  <h3 className="text-sm font-extrabold text-[#101A17] dark:text-white leading-snug">
                     {item.title}
                   </h3>
                   {item.notes && (
-                    <p className="text-xs text-[#49605a] dark:text-slate-400 leading-relaxed">
+                    <p className="text-xs text-[#3B4A45] dark:text-slate-400 leading-relaxed">
                       {item.notes}
                     </p>
                   )}
-                  <div className="flex flex-wrap items-center gap-3 pt-1 text-[11px] font-semibold text-[#49605a] dark:text-[#95ADA5]">
+                  <div className="flex flex-wrap items-center gap-3 pt-1 text-[11px] font-semibold text-[#3B4A45] dark:text-[#9FB2AA]">
                     <span>Oleh {item.authorName}</span>
                     {(item.isMine || isAdmin) && (
                       <button
@@ -325,7 +325,7 @@ export function SkbRequestBoard() {
                             e.target.value as "OPEN" | "IN_PROGRESS" | "DONE"
                           )
                         }
-                        className="min-h-[44px] rounded-lg bg-white dark:bg-[#101b18] border border-slate-300 dark:border-slate-700 px-2.5 py-1.5 text-xs font-bold text-[#0D1F1B] dark:text-slate-200"
+                        className="min-h-[44px] rounded-lg bg-white dark:bg-[#131917] border border-slate-300 dark:border-slate-700 px-2.5 py-1.5 text-xs font-bold text-[#101A17] dark:text-slate-200"
                       >
                         <option value="OPEN">OPEN</option>
                         <option value="IN_PROGRESS">IN_PROGRESS</option>

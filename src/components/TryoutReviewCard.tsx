@@ -120,8 +120,8 @@ export function TryoutReviewCard({
 
   if (dismissed && !savedReview) {
     return (
-      <section className="bg-white dark:bg-[#101b18] border border-[#DDE6E0] dark:border-[#223630] rounded-2xl px-5 py-3.5 flex flex-wrap items-center justify-between gap-3">
-        <p className="text-xs sm:text-sm text-[#49605a] dark:text-[#95ADA5]">
+      <section className="bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] rounded-2xl px-5 py-3.5 flex flex-wrap items-center justify-between gap-3">
+        <p className="text-xs sm:text-sm text-[#3B4A45] dark:text-[#9FB2AA]">
           Punya masukan soal atau tampilan CAT untuk paket ini?
         </p>
         <button
@@ -130,7 +130,7 @@ export function TryoutReviewCard({
             setDismissed(false);
             setIsExpanded(true);
           }}
-          className="inline-flex items-center justify-center min-h-[44px] px-4 rounded-lg border border-[#DDE6E0] dark:border-[#223630] bg-[#F8FAF9] dark:bg-[#182723] text-xs font-bold text-[#117560] dark:text-[#5EEAD4] hover:border-[#117560] transition-colors"
+          className="inline-flex items-center justify-center min-h-[44px] px-4 rounded-lg border border-[#E5E3DB] dark:border-[#25302C] bg-[#FAF9F5] dark:bg-[#1B2320] text-xs font-bold text-[#117560] dark:text-[#5EEAD4] hover:border-[#117560] transition-colors"
         >
           Beri Ulasan Singkat
         </button>
@@ -149,17 +149,17 @@ export function TryoutReviewCard({
             <span className="inline-flex items-center px-2.5 py-0.5 rounded-md bg-[#15803D] text-white text-[11px] font-extrabold">
               ULASAN TERKIRIM
             </span>
-            <span className="text-sm font-extrabold text-[#0D1F1B] dark:text-white tabular-nums">
+            <span className="text-sm font-extrabold text-[#101A17] dark:text-white tabular-nums">
               {savedReview.rating}/5 Bintang
             </span>
           </div>
-          <p className="text-xs sm:text-sm text-[#2d423c] dark:text-slate-300 leading-relaxed">
+          <p className="text-xs sm:text-sm text-[#24322D] dark:text-slate-300 leading-relaxed">
             {justSaved
               ? "Terima kasih! Masukan kamu langsung tercatat untuk evaluasi kualitas soal CPNSbisa."
               : "Kamu sudah mengisi kuesioner ulasan untuk percobaan tryout ini."}
           </p>
           {savedReview.comment && (
-            <p className="text-xs text-[#49605a] dark:text-[#95ADA5] italic">
+            <p className="text-xs text-[#3B4A45] dark:text-[#9FB2AA] italic">
               &ldquo;{savedReview.comment}&rdquo;
             </p>
           )}
@@ -167,7 +167,7 @@ export function TryoutReviewCard({
         <button
           type="button"
           onClick={() => setIsExpanded(true)}
-          className="inline-flex items-center justify-center min-h-[44px] px-4 rounded-lg border border-green-400/70 dark:border-green-700 bg-white dark:bg-[#101b18] text-xs font-bold text-[#15803D] dark:text-[#4ADE80] hover:border-[#15803D] transition-colors shrink-0 self-start sm:self-auto"
+          className="inline-flex items-center justify-center min-h-[44px] px-4 rounded-lg border border-green-400/70 dark:border-green-700 bg-white dark:bg-[#131917] text-xs font-bold text-[#15803D] dark:text-[#4ADE80] hover:border-[#15803D] transition-colors shrink-0 self-start sm:self-auto"
         >
           Ubah Ulasan
         </button>
@@ -177,19 +177,19 @@ export function TryoutReviewCard({
 
   if (!isExpanded && hasRecentReviewElsewhere) {
     return (
-      <section className="bg-white dark:bg-[#101b18] border border-[#DDE6E0] dark:border-[#223630] rounded-2xl px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <section className="bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] rounded-2xl px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <h3 className="text-sm font-extrabold text-[#0D1F1B] dark:text-white">
+          <h3 className="text-sm font-extrabold text-[#101A17] dark:text-white">
             Kuesioner Kualitas Tryout (Opsional)
           </h3>
-          <p className="text-xs text-[#49605a] dark:text-[#95ADA5] mt-0.5">
+          <p className="text-xs text-[#3B4A45] dark:text-[#9FB2AA] mt-0.5">
             Kamu sudah memberi ulasan minggu ini. Tetap ingin menilai paket {packageTitle}?
           </p>
         </div>
         <button
           type="button"
           onClick={() => setIsExpanded(true)}
-          className="inline-flex items-center justify-center min-h-[44px] px-4 rounded-lg border border-[#DDE6E0] dark:border-[#223630] bg-[#F8FAF9] dark:bg-[#182723] text-xs font-bold text-[#117560] dark:text-[#5EEAD4] hover:border-[#117560] transition-colors shrink-0 self-start sm:self-auto"
+          className="inline-flex items-center justify-center min-h-[44px] px-4 rounded-lg border border-[#E5E3DB] dark:border-[#25302C] bg-[#FAF9F5] dark:bg-[#1B2320] text-xs font-bold text-[#117560] dark:text-[#5EEAD4] hover:border-[#117560] transition-colors shrink-0 self-start sm:self-auto"
         >
           Isi Kuesioner (10 Detik)
         </button>
@@ -202,25 +202,25 @@ export function TryoutReviewCard({
   return (
     <section
       aria-labelledby="tryout-review-heading"
-      className="bg-white dark:bg-[#101b18] border border-[#DDE6E0] dark:border-[#223630] rounded-2xl p-5 sm:p-6 space-y-4"
+      className="bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] rounded-2xl p-5 sm:p-6 space-y-4"
     >
       <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
         <div>
           <div className="flex flex-wrap items-center gap-2">
-            <span className="inline-flex items-center px-2.5 py-0.5 rounded-md bg-[#E6F4F0] dark:bg-[#102b25] text-[#117560] dark:text-[#5EEAD4] text-[11px] font-extrabold">
+            <span className="inline-flex items-center px-2.5 py-0.5 rounded-md bg-[#EBF3EF] dark:bg-[#172420] text-[#117560] dark:text-[#5EEAD4] text-[11px] font-extrabold">
               KUESIONER 10 DETIK
             </span>
-            <span className="text-xs font-semibold text-[#49605a] dark:text-[#95ADA5]">
+            <span className="text-xs font-semibold text-[#3B4A45] dark:text-[#9FB2AA]">
               Opsional
             </span>
           </div>
           <h3
             id="tryout-review-heading"
-            className="text-base font-extrabold text-[#0D1F1B] dark:text-white mt-1.5"
+            className="text-base font-extrabold text-[#101A17] dark:text-white mt-1.5"
           >
             Bagaimana kualitas soal &amp; pengalaman CAT di paket ini?
           </h3>
-          <p className="text-xs text-[#49605a] dark:text-[#95ADA5] mt-0.5">
+          <p className="text-xs text-[#3B4A45] dark:text-[#9FB2AA] mt-0.5">
             Ulasan peserta membantu kami memperbaiki soal, pembahasan, dan tampilan ujian.
           </p>
         </div>
@@ -234,7 +234,7 @@ export function TryoutReviewCard({
               setDismissed(true);
             }
           }}
-          className="inline-flex items-center justify-center min-h-[44px] px-3 rounded-lg text-xs font-semibold text-[#49605a] dark:text-[#95ADA5] hover:text-[#0D1F1B] dark:hover:text-white transition-colors shrink-0 self-start"
+          className="inline-flex items-center justify-center min-h-[44px] px-3 rounded-lg text-xs font-semibold text-[#3B4A45] dark:text-[#9FB2AA] hover:text-[#101A17] dark:hover:text-white transition-colors shrink-0 self-start"
         >
           {savedReview ? "Batal" : "Nanti saja"}
         </button>
@@ -243,7 +243,7 @@ export function TryoutReviewCard({
       <form onSubmit={handleSubmit} className="space-y-4">
         {/* Star Rating Row */}
         <div className="space-y-1.5">
-          <p className="text-xs font-bold text-[#2d423c] dark:text-slate-300">
+          <p className="text-xs font-bold text-[#24322D] dark:text-slate-300">
             1. Rating keseluruhan (wajib)
           </p>
           <div className="flex flex-wrap items-center gap-1.5">
@@ -265,7 +265,7 @@ export function TryoutReviewCard({
                   className={`inline-flex items-center justify-center min-w-[44px] min-h-[44px] rounded-xl border transition-all hover:-translate-y-0.5 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#117560] ${
                     filled
                       ? "border-amber-400/70 bg-amber-50/70 dark:bg-amber-950/30"
-                      : "border-[#DDE6E0] dark:border-[#223630] bg-[#F8FAF9] dark:bg-[#08110F] hover:border-amber-400"
+                      : "border-[#E5E3DB] dark:border-[#25302C] bg-[#FAF9F5] dark:bg-[#0C100F] hover:border-amber-400"
                   }`}
                 >
                   <span
@@ -278,7 +278,7 @@ export function TryoutReviewCard({
                 </button>
               );
             })}
-            <span className="ml-2 text-xs sm:text-sm font-bold text-[#0D1F1B] dark:text-slate-100">
+            <span className="ml-2 text-xs sm:text-sm font-bold text-[#101A17] dark:text-slate-100">
               {displayRating > 0
                 ? `${displayRating}/5 (${RATING_LABELS[displayRating]})`
                 : "Pilih jumlah bintang"}
@@ -288,7 +288,7 @@ export function TryoutReviewCard({
 
         {/* Quick Feedback Tags */}
         <div className="space-y-2">
-          <p className="text-xs font-bold text-[#2d423c] dark:text-slate-300">
+          <p className="text-xs font-bold text-[#24322D] dark:text-slate-300">
             2. Hal yang paling terasa (pilih cepat, boleh lebih dari satu)
           </p>
           <div className="flex flex-wrap gap-2">
@@ -307,7 +307,7 @@ export function TryoutReviewCard({
                   className={`inline-flex items-center justify-center min-h-[44px] px-3.5 rounded-lg border text-xs font-bold transition-colors ${
                     active
                       ? activeClasses
-                      : "bg-[#F8FAF9] dark:bg-[#182723] border-[#DDE6E0] dark:border-[#2d423c] text-[#0D1F1B] dark:text-slate-200 hover:border-[#117560]"
+                      : "bg-[#FAF9F5] dark:bg-[#1B2320] border-[#E5E3DB] dark:border-[#25302C] text-[#101A17] dark:text-slate-200 hover:border-[#117560]"
                   }`}
                 >
                   {tag.label}
@@ -322,11 +322,11 @@ export function TryoutReviewCard({
           <div className="flex items-center justify-between gap-2">
             <label
               htmlFor="tryout-review-comment"
-              className="text-xs font-bold text-[#2d423c] dark:text-slate-300"
+              className="text-xs font-bold text-[#24322D] dark:text-slate-300"
             >
               3. Kesan, saran, atau request fitur (opsional)
             </label>
-            <span className="text-[11px] font-semibold text-[#536B64] tabular-nums">
+            <span className="text-[11px] font-semibold text-[#525E59] tabular-nums">
               {comment.length}/400
             </span>
           </div>
@@ -337,18 +337,18 @@ export function TryoutReviewCard({
             value={comment}
             onChange={(e) => setComment(e.target.value)}
             placeholder="Contoh: Soal figural dan pembahasannya jelas banget, tolong tambah paket SKB Analis Kebijakan."
-            className="w-full rounded-xl border border-[#DDE6E0] dark:border-[#223630] bg-[#F8FAF9] dark:bg-[#08110F] px-3.5 py-2.5 text-sm text-[#0D1F1B] dark:text-slate-100 placeholder:text-[#536B64] focus:outline-none focus:ring-2 focus:ring-[#117560]"
+            className="w-full rounded-xl border border-[#7B8C84] dark:border-[#62786F] bg-[#FAF9F5] dark:bg-[#131917] px-3.5 py-2.5 text-sm text-[#101A17] dark:text-[#F2F7F4] placeholder:text-[#525E59] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#117560]"
           />
         </div>
 
         {/* Consent + Submit */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
-          <label className="inline-flex items-center gap-2.5 min-h-[44px] cursor-pointer text-xs text-[#2d423c] dark:text-slate-300">
+          <label className="inline-flex items-center gap-2.5 min-h-[44px] cursor-pointer text-xs text-[#24322D] dark:text-slate-300">
             <input
               type="checkbox"
               checked={allowPublic}
               onChange={(e) => setAllowPublic(e.target.checked)}
-              className="w-4 h-4 rounded border-[#C3D2C8] text-[#117560] focus:ring-[#117560]"
+              className="w-4 h-4 rounded border-[#7B8C84] text-[#117560] focus:ring-[#117560]"
             />
             <span>Boleh tampilkan ulasan saya di Beranda (nama otomatis disingkat)</span>
           </label>
@@ -356,7 +356,7 @@ export function TryoutReviewCard({
           <button
             type="submit"
             disabled={submitting || rating < 1}
-            className="inline-flex items-center justify-center min-h-[44px] px-5 rounded-lg bg-[#117560] hover:bg-[#0A5042] disabled:opacity-50 text-white text-sm font-bold transition-colors shrink-0"
+            className="inline-flex items-center justify-center min-h-[44px] px-5 rounded-lg bg-[#117560] hover:bg-[#0D5D4C] disabled:opacity-50 text-white text-sm font-bold transition-colors shrink-0"
           >
             {submitting ? "Mengirim..." : savedReview ? "Simpan Perubahan" : "Kirim Ulasan"}
           </button>

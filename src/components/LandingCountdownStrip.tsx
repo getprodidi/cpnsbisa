@@ -92,92 +92,86 @@ export function LandingCountdownStrip({
     <div
       role="region"
       aria-label="Hitung mundur resmi CASN Nasional 2026"
-      className="mb-2 sm:mb-3"
+      className="w-full bg-[#F3F2EC] dark:bg-[#101514] border-b border-[#E5E3DB] dark:border-[#25302C]"
     >
-      {/* Mobile & Small Tablet: compact single-bar link (~56px tall instead of ~220px) */}
-      <Link
-        href="/jadwal"
-        className="flex lg:hidden items-center justify-between gap-2 min-h-[52px] rounded-xl bg-[#0a1f1b] text-white border border-[#182723] hover:border-[#117560] px-3 py-2.5 shadow-xs transition-colors"
-      >
-        <div className="min-w-0 flex-1 space-y-1">
-          <div className="flex items-center gap-1.5 min-w-0">
-            <span className="px-1.5 py-0.5 rounded bg-[#102B25] border border-[#2DD4BF]/35 text-[#5EEAD4] text-[10px] font-extrabold leading-none shrink-0">
-              BKN 2026
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Mobile & Small Tablet: Northline-style compact single-row ticker */}
+        <Link
+          href="/jadwal"
+          className="flex lg:hidden items-center justify-between gap-2 min-h-[46px] py-2"
+        >
+          <div className="min-w-0 flex items-center gap-2">
+            <span className="text-[11px] font-bold text-[#0F6855] dark:text-[#6EE0CC] shrink-0">
+              {info.skdDays !== null ? `H-${info.skdDays} SKD` : "BKN 2026"}
             </span>
-            {info.skdDays !== null ? (
-              <span className="px-1.5 py-0.5 rounded bg-[#117560] text-white text-[10px] font-bold leading-none tabular-nums truncate">
-                H-{info.skdDays} SKD
+            <span aria-hidden="true" className="text-[#C6C2B5] dark:text-[#3A4A44]">
+              •
+            </span>
+            <p className="text-xs font-medium text-[#24322D] dark:text-[#D8E2DD] truncate">
+              {info.primary.mode === "CLOSING"
+                ? `Sisa Waktu ${info.primary.nama}`
+                : `Menuju ${info.primary.nama}`}
+            </p>
+          </div>
+
+          <div className="flex items-center gap-2 shrink-0">
+            <span className="font-mono text-xs font-bold tabular-nums text-[#101A17] dark:text-[#F2F7F4]">
+              {compactTimer}
+            </span>
+            <span className="text-xs font-semibold text-[#0F6855] dark:text-[#6EE0CC]">
+              Jadwal
+            </span>
+          </div>
+        </Link>
+
+        {/* Desktop: Northline-inspired quiet tabular ticker */}
+        <div className="hidden lg:flex items-center justify-between gap-4 py-2 text-xs">
+          <div className="flex items-center gap-3 min-w-0">
+            <span className="px-2 py-0.5 rounded-md bg-white dark:bg-[#1B2320] border border-[#E5E3DB] dark:border-[#25302C] text-[#525E59] dark:text-[#9FB2AA] font-semibold shrink-0">
+              Live BKN • CASN 2026
+            </span>
+            <p className="font-semibold text-[#101A17] dark:text-[#F2F7F4] truncate">
+              {info.primary.mode === "CLOSING"
+                ? `Sisa Waktu ${info.primary.nama} Serentak`
+                : `Menuju ${info.primary.nama}`}
+              <span className="font-normal text-[#525E59] dark:text-[#9FB2AA] ml-1.5">
+                ({info.primary.dateLabel})
               </span>
-            ) : (
-              <span className="text-[10px] font-semibold text-slate-300 truncate">
-                {info.primary.dateLabel}
+            </p>
+            {info.skdDays !== null && (
+              <span className="px-2 py-0.5 rounded-md bg-[#EBF3EF] dark:bg-[#172420] border border-[#C6DED4] dark:border-[#2A423A] text-[#0F6855] dark:text-[#7FD9C8] font-semibold tabular-nums shrink-0">
+                H-{info.skdDays} SKD ({formatShortDate(info.skdStartIso || "")})
               </span>
             )}
           </div>
-          <p className="text-[11px] sm:text-xs font-extrabold text-white truncate leading-tight">
-            {info.primary.mode === "CLOSING"
-              ? `Sisa Waktu ${info.primary.nama}`
-              : `Menuju ${info.primary.nama}`}
-          </p>
-        </div>
 
-        <div className="flex items-center gap-1.5 shrink-0">
-          <span className="rounded-lg bg-white/10 border border-white/15 px-2 py-1.5 font-mono text-[11px] sm:text-xs font-extrabold tabular-nums text-[#5EEAD4] leading-none">
-            {compactTimer}
-          </span>
-          <span className="px-2.5 py-1.5 rounded-full bg-white/15 border border-white/20 text-white text-[11px] font-bold whitespace-nowrap leading-none">
-            Jadwal
-          </span>
-        </div>
-      </Link>
+          <div className="flex items-center gap-3 shrink-0">
+            <div className="flex items-center gap-2 tabular-nums divide-x divide-[#E5E3DB] dark:divide-[#25302C]">
+              {[
+                { val: days, lbl: "Hari" },
+                { val: hours, lbl: "Jam" },
+                { val: minutes, lbl: "Mnt" },
+                { val: seconds, lbl: "Dtk" },
+              ].map((b, idx) => (
+                <div
+                  key={b.lbl}
+                  className={idx === 0 ? "flex items-baseline gap-1" : "pl-2 flex items-baseline gap-1"}
+                >
+                  <span className="text-sm font-bold text-[#101A17] dark:text-[#F2F7F4]">
+                    {String(b.val).padStart(2, "0")}
+                  </span>
+                  <span className="text-[11px] text-[#525E59] dark:text-[#9FB2AA]">{b.lbl}</span>
+                </div>
+              ))}
+            </div>
 
-      {/* Desktop: full horizontal strip with 4 timer tiles */}
-      <div className="hidden lg:flex items-center justify-between gap-3 rounded-[20px] bg-[#0a1f1b] text-white border border-[#182723] px-6 py-2.5 shadow-xs">
-        <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 min-w-0">
-          <span className="px-2.5 py-0.5 rounded-full bg-[#102B25] border border-[#2DD4BF]/35 text-[#5EEAD4] text-[11px] font-extrabold shrink-0">
-            LIVE BKN • CASN 2026
-          </span>
-          <p className="text-sm font-extrabold text-white leading-snug">
-            {info.primary.mode === "CLOSING"
-              ? `Sisa Waktu ${info.primary.nama} Serentak`
-              : `Menuju ${info.primary.nama}`}
-            <span className="font-medium text-slate-300 ml-1.5">
-              ({info.primary.dateLabel})
-            </span>
-          </p>
-          {info.skdDays !== null && (
-            <span className="px-2.5 py-0.5 rounded-full bg-[#117560] text-white text-[11px] font-extrabold tabular-nums shrink-0">
-              H-{info.skdDays} SKD ({formatShortDate(info.skdStartIso || "")})
-            </span>
-          )}
-        </div>
-
-        <div className="flex items-center gap-3 shrink-0">
-          <div className="flex items-center gap-1.5">
-            {[
-              { val: days, lbl: "Hari" },
-              { val: hours, lbl: "Jam" },
-              { val: minutes, lbl: "Mnt" },
-              { val: seconds, lbl: "Dtk" },
-            ].map((b) => (
-              <div
-                key={b.lbl}
-                className="rounded-lg bg-white/10 border border-white/15 px-2.5 py-1 flex items-baseline gap-1"
-              >
-                <span className="text-base font-extrabold tabular-nums text-[#5EEAD4]">
-                  {String(b.val).padStart(2, "0")}
-                </span>
-                <span className="text-[10px] font-bold text-slate-300">{b.lbl}</span>
-              </div>
-            ))}
+            <Link
+              href="/jadwal"
+              className="inline-flex items-center justify-center min-h-[34px] px-3 rounded-lg bg-white dark:bg-[#1B2320] hover:bg-[#FAF9F5] dark:hover:bg-[#24302C] border border-[#DDDAD0] dark:border-[#25302C] text-[#0F6855] dark:text-[#6EE0CC] font-semibold transition-colors whitespace-nowrap"
+            >
+              Lihat jadwal
+            </Link>
           </div>
-
-          <Link
-            href="/jadwal"
-            className="inline-flex items-center justify-center min-h-[44px] px-4 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-white text-xs font-bold transition-colors whitespace-nowrap"
-          >
-            Lihat Jadwal
-          </Link>
         </div>
       </div>
     </div>

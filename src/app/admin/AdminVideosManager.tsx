@@ -106,15 +106,15 @@ export function AdminVideosManager({ initialItems }: { initialItems: AdminVideoI
   }
 
   return (
-    <section className="bg-white dark:bg-[#101b18] border border-[#DDE6E0] dark:border-[#223630] rounded-2xl p-5 space-y-5">
+    <section className="bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] rounded-2xl p-5 space-y-5">
       <div>
         <h3 className="font-bold text-base">Video Panduan &amp; Tutorial YouTube ({items.length})</h3>
-        <p className="text-xs text-[#49605a] dark:text-[#95ADA5]">
+        <p className="text-xs text-[#3B4A45] dark:text-[#9FB2AA]">
           Tempel link YouTube (normal, youtu.be, atau Shorts) agar langsung tampil sebagai pemutar ringan (Lite Embed) di landing page tanpa membebani disk VPS.
         </p>
       </div>
 
-      <form onSubmit={handleCreate} className="grid grid-cols-1 md:grid-cols-2 gap-3 p-4 rounded-xl bg-[#F8FAF9] dark:bg-[#0D1F1B] border border-[#DDE6E0] dark:border-[#223630]">
+      <form onSubmit={handleCreate} className="grid grid-cols-1 md:grid-cols-2 gap-3 p-4 rounded-xl bg-[#FAF9F5] dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C]">
         <div>
           <label htmlFor="video-youtube-url" className="block text-xs font-bold mb-1">
             Link atau ID YouTube *
@@ -126,7 +126,7 @@ export function AdminVideosManager({ initialItems }: { initialItems: AdminVideoI
             value={youtubeUrl}
             onChange={(e) => setYoutubeUrl(e.target.value)}
             placeholder="https://youtu.be/... atau https://youtube.com/watch?v=..."
-            className="w-full min-h-[44px] px-3 rounded-lg border border-[#DDE6E0] dark:border-[#2d423c] bg-white dark:bg-[#101b18] text-xs"
+            className="w-full min-h-[44px] px-3 rounded-lg border border-[#7B8C84] dark:border-[#62786F] bg-white dark:bg-[#131917] text-xs"
           />
         </div>
         <div>
@@ -140,7 +140,7 @@ export function AdminVideosManager({ initialItems }: { initialItems: AdminVideoI
             value={title}
             onChange={(e) => setTitle(e.target.value)}
             placeholder="Contoh: Panduan Pakai CPNSbisa! dalam 1 Menit"
-            className="w-full min-h-[44px] px-3 rounded-lg border border-[#DDE6E0] dark:border-[#2d423c] bg-white dark:bg-[#101b18] text-xs"
+            className="w-full min-h-[44px] px-3 rounded-lg border border-[#7B8C84] dark:border-[#62786F] bg-white dark:bg-[#131917] text-xs"
           />
         </div>
         <div className="grid grid-cols-2 gap-2.5">
@@ -152,7 +152,7 @@ export function AdminVideosManager({ initialItems }: { initialItems: AdminVideoI
               id="video-category"
               value={category}
               onChange={(e) => setCategory(e.target.value)}
-              className="w-full min-h-[44px] px-3 rounded-lg border border-[#DDE6E0] dark:border-[#2d423c] bg-white dark:bg-[#101b18] text-xs font-semibold"
+              className="w-full min-h-[44px] px-3 rounded-lg border border-[#7B8C84] dark:border-[#62786F] bg-white dark:bg-[#131917] text-xs font-semibold"
             >
               {CATEGORIES.map((c) => (
                 <option key={c.value} value={c.value}>
@@ -171,7 +171,7 @@ export function AdminVideosManager({ initialItems }: { initialItems: AdminVideoI
               value={duration}
               onChange={(e) => setDuration(e.target.value)}
               placeholder="1 Menit"
-              className="w-full min-h-[44px] px-3 rounded-lg border border-[#DDE6E0] dark:border-[#2d423c] bg-white dark:bg-[#101b18] text-xs"
+              className="w-full min-h-[44px] px-3 rounded-lg border border-[#7B8C84] dark:border-[#62786F] bg-white dark:bg-[#131917] text-xs"
             />
           </div>
         </div>
@@ -185,7 +185,7 @@ export function AdminVideosManager({ initialItems }: { initialItems: AdminVideoI
             value={description}
             onChange={(e) => setDescription(e.target.value)}
             placeholder="Cara cek formasi 2026, checklist berkas, dan mulai Tryout CAT gratis."
-            className="w-full min-h-[44px] px-3 rounded-lg border border-[#DDE6E0] dark:border-[#2d423c] bg-white dark:bg-[#101b18] text-xs"
+            className="w-full min-h-[44px] px-3 rounded-lg border border-[#7B8C84] dark:border-[#62786F] bg-white dark:bg-[#131917] text-xs"
           />
         </div>
 
@@ -202,14 +202,14 @@ export function AdminVideosManager({ initialItems }: { initialItems: AdminVideoI
               {msg.text}
             </p>
           ) : (
-            <span className="text-[11px] text-[#49605a] dark:text-[#95ADA5]">
+            <span className="text-[11px] text-[#3B4A45] dark:text-[#9FB2AA]">
               Upload video MP4 ke YouTube (Public/Unlisted), lalu tempel linknya di sini.
             </span>
           )}
           <button
             type="submit"
             disabled={submitting}
-            className="min-h-[44px] px-4 rounded-lg bg-[#117560] hover:bg-[#0A5042] active:scale-[0.99] disabled:opacity-60 text-white text-xs font-bold transition-colors"
+            className="min-h-[44px] px-4 rounded-lg bg-[#117560] hover:bg-[#0D5D4C] active:scale-[0.99] disabled:opacity-60 text-white text-xs font-bold transition-colors"
           >
             {submitting ? "Menyimpan..." : "+ Tambah Video Panduan"}
           </button>
@@ -217,7 +217,7 @@ export function AdminVideosManager({ initialItems }: { initialItems: AdminVideoI
       </form>
 
       {items.length === 0 ? (
-        <p className="text-xs text-[#49605a] dark:text-[#95ADA5]">
+        <p className="text-xs text-[#3B4A45] dark:text-[#9FB2AA]">
           Belum ada link YouTube disimpan. Landing page otomatis menampilkan panduan 4 langkah interaktif sampai video pertama ditambahkan.
         </p>
       ) : (
@@ -225,7 +225,7 @@ export function AdminVideosManager({ initialItems }: { initialItems: AdminVideoI
           {items.map((v) => (
             <div
               key={v.id}
-              className="flex gap-3 p-3 rounded-xl border border-[#DDE6E0] dark:border-[#223630] bg-[#F8FAF9] dark:bg-[#0D1F1B]"
+              className="flex gap-3 p-3 rounded-xl border border-[#E5E3DB] dark:border-[#25302C] bg-[#FAF9F5] dark:bg-[#131917]"
             >
               <img
                 src={`https://i.ytimg.com/vi/${v.youtubeId}/hqdefault.jpg`}
@@ -238,26 +238,26 @@ export function AdminVideosManager({ initialItems }: { initialItems: AdminVideoI
               <div className="min-w-0 flex-1 flex flex-col justify-between gap-1.5">
                 <div>
                   <div className="flex items-center gap-1.5 flex-wrap">
-                    <span className="px-2 py-0.5 rounded bg-[#E6F4F0] dark:bg-[#102B25] text-[#0A5042] dark:text-[#5EEAD4] text-[10px] font-bold">
+                    <span className="px-2 py-0.5 rounded bg-[#EBF3EF] dark:bg-[#172420] text-[#0F6855] dark:text-[#5EEAD4] text-[10px] font-bold">
                       {v.category}
                     </span>
-                    <span className="text-[10px] text-[#49605a] dark:text-[#95ADA5] font-semibold">
+                    <span className="text-[10px] text-[#3B4A45] dark:text-[#9FB2AA] font-semibold">
                       {v.duration}
                     </span>
                     <span
                       className={`text-[10px] font-extrabold ${
                         v.isActive
                           ? "text-[#15803D] dark:text-[#4ADE80]"
-                          : "text-[#49605a] dark:text-[#95ADA5]"
+                          : "text-[#3B4A45] dark:text-[#9FB2AA]"
                       }`}
                     >
                       • {v.isActive ? "Aktif" : "Nonaktif"}
                     </span>
                   </div>
-                  <p className="text-xs font-bold text-[#0d1f1b] dark:text-white line-clamp-1 mt-1">
+                  <p className="text-xs font-bold text-[#101A17] dark:text-white line-clamp-1 mt-1">
                     {v.title}
                   </p>
-                  <p className="text-[11px] font-mono text-[#49605a] dark:text-[#95ADA5] truncate">
+                  <p className="text-[11px] font-mono text-[#3B4A45] dark:text-[#9FB2AA] truncate">
                     youtu.be/{v.youtubeId}
                   </p>
                 </div>
@@ -266,7 +266,7 @@ export function AdminVideosManager({ initialItems }: { initialItems: AdminVideoI
                     type="button"
                     disabled={busyId === v.id}
                     onClick={() => toggleActive(v)}
-                    className="min-h-[44px] px-3 rounded-lg border border-[#DDE6E0] dark:border-[#2d423c] bg-white dark:bg-[#182723] hover:border-[#117560] text-xs font-bold disabled:opacity-50"
+                    className="min-h-[44px] px-3 rounded-lg border border-[#E5E3DB] dark:border-[#25302C] bg-white dark:bg-[#1B2320] hover:border-[#117560] text-xs font-bold disabled:opacity-50"
                   >
                     {v.isActive ? "Sembunyikan" : "Tampilkan"}
                   </button>

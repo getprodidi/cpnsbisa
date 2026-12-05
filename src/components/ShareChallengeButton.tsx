@@ -59,8 +59,8 @@ export function ShareChallengeButton({
         aria-expanded={open}
         className={`${fullWidthMobile ? "w-full sm:w-auto " : ""}inline-flex items-center justify-center gap-1.5 rounded-lg font-bold transition-colors border ${
           compact
-            ? "min-h-[44px] px-3.5 text-xs bg-white dark:bg-[#182723] hover:border-[#117560] text-[#0D1F1B] dark:text-slate-100 border-[#DDE6E0] dark:border-[#223630]"
-            : "min-h-[44px] px-4 text-xs sm:text-sm bg-white dark:bg-[#182723] hover:border-[#117560] text-[#0D1F1B] dark:text-slate-100 border-[#DDE6E0] dark:border-[#223630]"
+            ? "min-h-[44px] px-3.5 text-xs bg-white dark:bg-[#1B2320] hover:border-[#117560] text-[#101A17] dark:text-slate-100 border-[#E5E3DB] dark:border-[#25302C]"
+            : "min-h-[44px] px-4 text-xs sm:text-sm bg-white dark:bg-[#1B2320] hover:border-[#117560] text-[#101A17] dark:text-slate-100 border-[#E5E3DB] dark:border-[#25302C]"
         }`}
       >
         <IconLink className="w-4 h-4 shrink-0" />
@@ -68,16 +68,16 @@ export function ShareChallengeButton({
       </button>
 
       {open && (
-        <div className="absolute left-0 sm:left-0 mt-2 z-40 w-[min(16rem,calc(100vw-2rem))] rounded-2xl bg-white dark:bg-[#101b18] border border-[#DDE6E0] dark:border-[#2d423c] shadow-xl p-3 space-y-2">
-          <div className="flex items-center justify-between pb-1.5 border-b border-[#DDE6E0] dark:border-[#223630]">
-            <span className="text-xs font-extrabold text-[#0d1f1b] dark:text-white">
+        <div className="absolute left-0 sm:left-0 mt-2 z-40 w-[min(16rem,calc(100vw-2rem))] rounded-2xl bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] shadow-xl p-3 space-y-2">
+          <div className="flex items-center justify-between pb-1.5 border-b border-[#E5E3DB] dark:border-[#25302C]">
+            <span className="text-xs font-extrabold text-[#101A17] dark:text-white">
               Bagikan Tantangan
             </span>
             <button
               type="button"
               onClick={() => setOpen(false)}
               aria-label="Tutup menu bagikan"
-              className="min-h-[44px] min-w-[44px] -my-2 -mr-2 rounded-lg inline-flex items-center justify-center text-[#49605a] dark:text-slate-300 hover:bg-[#F5F8F6] dark:hover:bg-[#182723]"
+              className="min-h-[44px] min-w-[44px] -my-2 -mr-2 rounded-lg inline-flex items-center justify-center text-[#3B4A45] dark:text-slate-300 hover:bg-[#F3F2EC] dark:hover:bg-[#1B2320]"
             >
               <IconClose className="w-4 h-4" />
             </button>
@@ -96,7 +96,7 @@ export function ShareChallengeButton({
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => setOpen(false)}
-            className="flex items-center justify-between w-full min-h-[44px] px-3 rounded-xl bg-[#F5F8F6] dark:bg-[#182723] text-[#0d1f1b] dark:text-white text-xs font-bold hover:bg-slate-200 dark:hover:bg-slate-700"
+            className="flex items-center justify-between w-full min-h-[44px] px-3 rounded-xl bg-[#F3F2EC] dark:bg-[#1B2320] text-[#101A17] dark:text-white text-xs font-bold hover:bg-slate-200 dark:hover:bg-slate-700"
           >
             <span>Bagikan ke Threads</span>
           </a>
@@ -105,18 +105,18 @@ export function ShareChallengeButton({
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => setOpen(false)}
-            className="flex items-center justify-between w-full min-h-[44px] px-3 rounded-xl bg-[#F5F8F6] dark:bg-[#182723] text-[#0d1f1b] dark:text-white text-xs font-bold hover:bg-slate-200 dark:hover:bg-slate-700"
+            className="flex items-center justify-between w-full min-h-[44px] px-3 rounded-xl bg-[#F3F2EC] dark:bg-[#1B2320] text-[#101A17] dark:text-white text-xs font-bold hover:bg-slate-200 dark:hover:bg-slate-700"
           >
             <span>Bagikan ke X / Twitter</span>
           </a>
           <button
             type="button"
             onClick={handleCopy}
-            className="flex items-center justify-center gap-2 w-full min-h-[44px] px-3 rounded-xl bg-[#0a1f1b] text-white text-xs font-bold hover:bg-[#182723] transition-colors"
+            className="flex items-center justify-center gap-2 w-full min-h-[44px] px-3 rounded-xl bg-[#117560] hover:bg-[#0D5D4C] dark:bg-[#5EEAD4] dark:hover:bg-[#34D8C1] text-white dark:text-[#0C100F] text-xs font-semibold transition-colors"
           >
             <CopyMorphIcon
               copied={copied}
-              className={`w-4 h-4 ${copied ? "text-[#4ADE80]" : "text-white"}`}
+              className={`w-4 h-4 ${copied ? "text-white dark:text-[#0C100F]" : "text-white dark:text-[#0C100F]"}`}
             />
             <span>{copied ? "Teks Tantangan Disalin" : "Salin Teks Tantangan"}</span>
           </button>

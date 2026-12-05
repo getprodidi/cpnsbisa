@@ -76,18 +76,18 @@ export function AdminContactInbox({ initialItems }: { initialItems: ContactInbox
   }
 
   return (
-    <section className="bg-white dark:bg-[#101b18] border border-[#DDE6E0] dark:border-[#223630] rounded-2xl p-5 space-y-4">
+    <section className="bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] rounded-2xl p-5 space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h3 className="font-bold text-base flex items-center gap-2">
             <span>Kotak Masuk Contact Us ({items.length})</span>
             {unreadCount > 0 && (
-              <span className="px-2.5 py-0.5 rounded-full bg-[#5EEAD4] text-[#0d1f1b] text-xs font-extrabold">
+              <span className="px-2.5 py-0.5 rounded-lg bg-[#EBF3EF] dark:bg-[#172420] border border-[#C6DED4] dark:border-[#2C5248] text-[#0F6855] dark:text-[#7FD9C8] text-xs font-bold">
                 {unreadCount} Baru
               </span>
             )}
           </h3>
-          <p className="text-xs text-[#49605a] dark:text-[#95ADA5]">
+          <p className="text-xs text-[#3B4A45] dark:text-[#9FB2AA]">
             Pesan, saran fitur, dan laporan kendala yang dikirim pengunjung melalui pop-up Contact Us.
           </p>
         </div>
@@ -103,7 +103,7 @@ export function AdminContactInbox({ initialItems }: { initialItems: ContactInbox
       )}
 
       {items.length === 0 ? (
-        <p className="text-sm text-[#49605a] dark:text-[#95ADA5]">
+        <p className="text-sm text-[#3B4A45] dark:text-[#9FB2AA]">
           Belum ada pesan masuk dari pengunjung.
         </p>
       ) : (
@@ -115,13 +115,13 @@ export function AdminContactInbox({ initialItems }: { initialItems: ContactInbox
                 key={item.id}
                 className={`rounded-xl border p-4 space-y-2 ${
                   isNew
-                    ? "bg-[#F8FAF9] dark:bg-[#0c211d] border-[#B8DDD2] dark:border-[#153830]"
-                    : "bg-[#F8FAF9] dark:bg-[#0D1F1B] border-[#DDE6E0] dark:border-[#223630] opacity-80"
+                    ? "bg-[#FAF9F5] dark:bg-[#172420] border-[#C6DED4] dark:border-[#2A423A]"
+                    : "bg-[#FAF9F5] dark:bg-[#131917] border-[#E5E3DB] dark:border-[#25302C] opacity-80"
                 }`}
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="font-bold text-sm text-[#0d1f1b] dark:text-white">
+                    <span className="font-bold text-sm text-[#101A17] dark:text-white">
                       {item.name}
                     </span>
                     {item.contact && (
@@ -129,30 +129,30 @@ export function AdminContactInbox({ initialItems }: { initialItems: ContactInbox
                         ({item.contact})
                       </span>
                     )}
-                    <span className="px-2 py-0.5 rounded-full bg-slate-200 dark:bg-slate-800 text-[11px] font-bold text-[#2d423c] dark:text-slate-200">
+                    <span className="px-2 py-0.5 rounded-full bg-slate-200 dark:bg-slate-800 text-[11px] font-bold text-[#24322D] dark:text-slate-200">
                       {CATEGORY_LABEL[item.category] || item.category}
                     </span>
                     <span
-                      className={`px-2 py-0.5 rounded-full text-[11px] font-extrabold ${
+                      className={`px-2 py-0.5 rounded-lg text-[11px] font-bold ${
                         isNew
-                          ? "bg-[#5EEAD4] text-[#0d1f1b]"
+                          ? "bg-[#117560] text-white"
                           : "bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300"
                       }`}
                     >
                       {isNew ? "BARU" : "SELESAI"}
                     </span>
                   </div>
-                  <span className="text-[11px] text-[#49605a] dark:text-[#95ADA5]">
+                  <span className="text-[11px] text-[#3B4A45] dark:text-[#9FB2AA]">
                     {item.createdAtLabel} • <span className="font-mono">{item.pagePath}</span>
                   </span>
                 </div>
 
-                <p className="text-sm text-[#2d423c] dark:text-[#C3D2C8] whitespace-pre-wrap leading-relaxed">
+                <p className="text-sm text-[#24322D] dark:text-[#D8E2DD] whitespace-pre-wrap leading-relaxed">
                   {item.message}
                 </p>
 
                 <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
-                  <span className="text-[11px] font-mono text-[#49605a] dark:text-[#95ADA5]">
+                  <span className="text-[11px] font-mono text-[#3B4A45] dark:text-[#9FB2AA]">
                     IP: {item.ipAddress || "-"}
                   </span>
                   <div className="flex items-center gap-2">
@@ -160,7 +160,7 @@ export function AdminContactInbox({ initialItems }: { initialItems: ContactInbox
                       type="button"
                       disabled={busyId === item.id}
                       onClick={() => toggleStatus(item)}
-                      className="min-h-[44px] px-3.5 rounded-lg border border-[#DDE6E0] dark:border-[#2d423c] bg-white dark:bg-[#182723] hover:border-[#117560] text-xs font-bold transition-colors disabled:opacity-50"
+                      className="min-h-[44px] px-3.5 rounded-lg border border-[#E5E3DB] dark:border-[#25302C] bg-white dark:bg-[#1B2320] hover:border-[#117560] text-xs font-bold transition-colors disabled:opacity-50"
                     >
                       {isNew ? "Tandai Selesai" : "Buka Lagi"}
                     </button>

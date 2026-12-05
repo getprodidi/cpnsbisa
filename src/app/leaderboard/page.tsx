@@ -91,14 +91,19 @@ export default async function LeaderboardPage({
 
   const content = (
     <div className="space-y-6">
-      <div className="bg-white dark:bg-[#101b18] border border-[#DDE6E0] dark:border-[#223630] rounded-2xl p-5 space-y-4">
+      <div className="bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] rounded-2xl p-5 sm:p-6 space-y-4">
         <div>
-          <h2 className="text-xl font-extrabold">
-            {activeMode === "strict"
-              ? "Leaderboard Khusus Mode Ujian Ketat BKN"
-              : "Leaderboard Nasional (Attempt #1)"}
-          </h2>
-          <p className="text-sm text-[#49605a] dark:text-[#95ADA5] mt-0.5">
+          {(() => {
+            const HeadingTag = user ? "h2" : "h1";
+            return (
+              <HeadingTag className="font-editorial text-2xl sm:text-3xl font-semibold tracking-[-0.015em] text-[#101A17] dark:text-[#F2F7F4]">
+                {activeMode === "strict"
+                  ? "Leaderboard Khusus Mode Ujian Ketat BKN"
+                  : "Leaderboard Nasional (Attempt #1)"}
+              </HeadingTag>
+            );
+          })()}
+          <p className="text-sm text-[#525E59] dark:text-[#9FB2AA] mt-1 leading-relaxed">
             {activeMode === "strict"
               ? "Peringkat prestisius khusus peserta yang lulus pengawasan Mode Ketat BKN (On-Cam aktif, 0 pelanggaran pindah tab, dan hanya untuk pengumpulan pertama di paket ini)."
               : "Peringkat dihitung hanya dari percobaan pertama setiap peserta agar adil, mengikuti urutan tie-breaker BKN: Status Lulus PG, Total Skor, TKP, TIU, lalu TWK."}
@@ -109,20 +114,20 @@ export default async function LeaderboardPage({
         <div className="grid grid-cols-1 sm:flex sm:flex-wrap items-center gap-2">
           <a
             href={`/leaderboard?package=${encodeURIComponent(activePackage?.slug || "")}${encodedFormasiParam}`}
-            className={`w-full sm:w-auto inline-flex items-center justify-center min-h-[44px] px-4 rounded-xl sm:rounded-full text-xs sm:text-sm font-extrabold transition-colors ${
+            className={`w-full sm:w-auto inline-flex items-center justify-center min-h-[42px] px-4 rounded-xl text-xs sm:text-sm font-semibold transition-colors ${
               activeMode === "all"
-                ? "bg-[#117560] text-white"
-                : "bg-[#F5F8F6] dark:bg-[#182723] border border-[#DDE6E0] dark:border-[#223630] hover:border-[#117560]"
+                ? "bg-[#117560] dark:bg-[#5EEAD4] text-white dark:text-[#0C100F]"
+                : "bg-[#F3F2EC] dark:bg-[#1B2320] text-[#3B4A45] dark:text-[#D8E2DD] border border-[#E5E3DB] dark:border-[#25302C] hover:border-[#117560]"
             }`}
           >
             Semua Peserta
           </a>
           <a
             href={`/leaderboard?package=${encodeURIComponent(activePackage?.slug || "")}${encodedFormasiParam}&mode=strict`}
-            className={`w-full sm:w-auto inline-flex items-center justify-center gap-1.5 min-h-[44px] px-4 rounded-xl sm:rounded-full text-xs sm:text-sm font-extrabold transition-colors ${
+            className={`w-full sm:w-auto inline-flex items-center justify-center gap-1.5 min-h-[42px] px-4 rounded-xl text-xs sm:text-sm font-semibold transition-colors ${
               activeMode === "strict"
-                ? "bg-[#0a1f1b] text-[#5EEAD4] border border-[#5EEAD4]/60"
-                : "bg-[#F5F8F6] dark:bg-[#182723] border border-[#DDE6E0] dark:border-[#223630] hover:border-[#0a1f1b]"
+                ? "bg-[#117560] dark:bg-[#5EEAD4] text-white dark:text-[#0C100F] border border-transparent"
+                : "bg-[#F3F2EC] dark:bg-[#1B2320] text-[#3B4A45] dark:text-[#D8E2DD] border border-[#E5E3DB] dark:border-[#25302C] hover:border-[#117560]"
             }`}
           >
             <IconShield className="w-4 h-4 shrink-0" />
@@ -130,18 +135,18 @@ export default async function LeaderboardPage({
           </a>
         </div>
 
-        {/* Package Filter (horizontal swipe strip on mobile so rankings stay above the fold) */}
+        {/* Package Filter */}
         <div className="space-y-2">
-          <p className="text-xs font-bold text-[#49605a] dark:text-[#95ADA5]">Pilih Paket Tryout:</p>
+          <p className="text-xs font-semibold text-[#525E59] dark:text-[#9FB2AA]">Pilih Paket Tryout:</p>
           <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5 -mx-1 px-1 sm:flex-wrap sm:overflow-visible sm:pb-0 sm:mx-0 sm:px-0">
             {packages.map((p) => (
               <a
                 key={p.id}
                 href={`/leaderboard?package=${encodeURIComponent(p.slug)}${encodedFormasiParam}${activeMode === "strict" ? "&mode=strict" : ""}`}
-                className={`shrink-0 whitespace-nowrap sm:whitespace-normal inline-flex items-center min-h-[44px] py-2 px-3.5 rounded-lg text-xs font-bold transition-colors ${
+                className={`shrink-0 whitespace-nowrap sm:whitespace-normal inline-flex items-center min-h-[42px] py-2 px-3.5 rounded-xl text-xs font-semibold transition-colors ${
                   activePackage?.id === p.id
-                    ? "bg-[#117560] text-white"
-                    : "bg-[#F5F8F6] dark:bg-[#182723] border border-[#DDE6E0] dark:border-[#223630] hover:border-[#117560]"
+                    ? "bg-[#117560] dark:bg-[#5EEAD4] text-white dark:text-[#0C100F]"
+                    : "bg-[#F3F2EC] dark:bg-[#1B2320] text-[#3B4A45] dark:text-[#D8E2DD] border border-[#E5E3DB] dark:border-[#25302C] hover:border-[#117560]"
                 }`}
               >
                 {p.title}
@@ -151,8 +156,8 @@ export default async function LeaderboardPage({
         </div>
 
         {/* Formasi Filter (Compact Dropdown) */}
-        <div className="space-y-2 pt-3 border-t border-[#DDE6E0] dark:border-[#223630]">
-          <p className="text-xs font-bold text-[#49605a] dark:text-[#95ADA5]">Filter Target Formasi:</p>
+        <div className="space-y-2 pt-3 border-t border-[#E5E3DB] dark:border-[#25302C]">
+          <p className="text-xs font-semibold text-[#525E59] dark:text-[#9FB2AA]">Filter Target Formasi:</p>
           <LeaderboardFormasiFilter
             packageSlug={activePackage?.slug || ""}
             activeFormasi={activeFormasi}
@@ -167,11 +172,11 @@ export default async function LeaderboardPage({
       </div>
 
       {/* Ranking Table (responsive cards on mobile, full table on md+) */}
-      <div className="bg-white dark:bg-[#101b18] border border-[#DDE6E0] dark:border-[#223630] rounded-2xl p-4 sm:p-5">
+      <div className="bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] rounded-2xl p-4 sm:p-5">
         {ranked.length === 0 ? (
           <div className="p-8 text-center space-y-3">
             <p className="font-bold text-base">Belum ada peserta yang menyelesaikan Attempt #1 untuk filter ini.</p>
-            <p className="text-sm text-[#49605a] dark:text-[#95ADA5]">
+            <p className="text-sm text-[#3B4A45] dark:text-[#9FB2AA]">
               Jadilah peserta pertama yang mencetak skor di papan peringkat paket ini!
             </p>
             <Link
@@ -192,18 +197,18 @@ export default async function LeaderboardPage({
                     key={row.id}
                     className={`rounded-xl border p-3.5 space-y-3 ${
                       isMe
-                        ? "bg-[#E6F4F0]/60 dark:bg-[#102b25]/60 border-[#117560]/40 dark:border-[#5EEAD4]/40"
-                        : "bg-[#F8FAF9] dark:bg-[#0D1F1B] border-[#DDE6E0] dark:border-[#223630]"
+                        ? "bg-[#EBF3EF]/60 dark:bg-[#172420]/60 border-[#117560]/40 dark:border-[#5EEAD4]/40"
+                        : "bg-[#FAF9F5] dark:bg-[#131917] border-[#E5E3DB] dark:border-[#25302C]"
                     }`}
                   >
                     <div className="flex items-start justify-between gap-3">
                       <div className="flex items-start gap-2.5 min-w-0">
-                        <span className="inline-flex items-center justify-center min-w-[34px] h-8 px-1.5 rounded-lg bg-[#0a1f1b] dark:bg-[#182723] text-[#5EEAD4] text-xs font-extrabold tabular-nums shrink-0">
+                        <span className="inline-flex items-center justify-center min-w-[34px] h-8 px-1.5 rounded-lg bg-[#F3F2EC] dark:bg-[#1B2320] border border-[#E5E3DB] dark:border-[#25302C] text-[#101A17] dark:text-[#F2F7F4] text-xs font-bold tabular-nums shrink-0">
                           #{idx + 1}
                         </span>
                         <div className="min-w-0 space-y-1">
                           <div className="flex flex-wrap items-center gap-1.5">
-                            <p className="text-sm font-extrabold text-[#0D1F1B] dark:text-white leading-tight break-words">
+                            <p className="text-sm font-extrabold text-[#101A17] dark:text-white leading-tight break-words">
                               {row.user.name} {isMe ? "(Kamu)" : ""}
                             </p>
                             {row.isProctorVerified && (
@@ -216,14 +221,14 @@ export default async function LeaderboardPage({
                               </span>
                             )}
                           </div>
-                          <p className="text-xs text-[#49605a] dark:text-[#95ADA5] truncate">
+                          <p className="text-xs text-[#3B4A45] dark:text-[#9FB2AA] truncate">
                             {row.user.targetFormasi?.name || row.user.targetInstansi || "Umum"}
                           </p>
                         </div>
                       </div>
 
                       <div className="text-right shrink-0 space-y-1">
-                        <p className="text-xl font-extrabold tabular-nums leading-none text-[#0D1F1B] dark:text-white">
+                        <p className="text-xl font-extrabold tabular-nums leading-none text-[#101A17] dark:text-white">
                           {row.totalScore}
                         </p>
                         <span
@@ -239,7 +244,7 @@ export default async function LeaderboardPage({
                     </div>
 
                     {isSkd && (
-                      <div className="grid grid-cols-3 gap-2 pt-2.5 border-t border-[#DDE6E0] dark:border-[#223630] text-center">
+                      <div className="grid grid-cols-3 gap-2 pt-2.5 border-t border-[#E5E3DB] dark:border-[#25302C] text-center">
                         {[
                           { label: "TWK", val: row.subtestScores.TWK?.score ?? 0 },
                           { label: "TIU", val: row.subtestScores.TIU?.score ?? 0 },
@@ -247,12 +252,12 @@ export default async function LeaderboardPage({
                         ].map((s) => (
                           <div
                             key={s.label}
-                            className="rounded-lg bg-white dark:bg-[#101b18] border border-[#DDE6E0] dark:border-[#223630] py-1.5 px-2"
+                            className="rounded-lg bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] py-1.5 px-2"
                           >
-                            <span className="block text-[10px] font-bold text-[#49605a] dark:text-[#95ADA5]">
+                            <span className="block text-[10px] font-bold text-[#3B4A45] dark:text-[#9FB2AA]">
                               {s.label}
                             </span>
-                            <span className="block text-sm font-extrabold tabular-nums text-[#0D1F1B] dark:text-white">
+                            <span className="block text-sm font-extrabold tabular-nums text-[#101A17] dark:text-white">
                               {s.val}
                             </span>
                           </div>
@@ -267,7 +272,7 @@ export default async function LeaderboardPage({
             {/* Desktop Full Table (>= 768px) */}
             <div className="hidden md:block overflow-x-auto">
               <table className="w-full text-sm text-left">
-                <thead className="text-xs text-[#49605a] dark:text-[#95ADA5] border-b border-[#DDE6E0] dark:border-[#223630]">
+                <thead className="text-xs text-[#3B4A45] dark:text-[#9FB2AA] border-b border-[#E5E3DB] dark:border-[#25302C]">
                   <tr>
                     <th className="py-2.5 pr-3">Peringkat</th>
                     <th className="py-2.5 px-2">Peserta</th>
@@ -283,13 +288,13 @@ export default async function LeaderboardPage({
                     <th className="py-2.5 pl-2 text-right">Status PG</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#DDE6E0] dark:divide-[#223630]">
+                <tbody className="divide-y divide-[#E5E3DB] dark:divide-[#25302C]">
                   {ranked.map((row, idx) => {
                     const isMe = user && row.user.id === user.id;
                     return (
                       <tr
                         key={row.id}
-                        className={isMe ? "bg-[#E6F4F0]/60 dark:bg-[#102b25]/50 font-semibold" : ""}
+                        className={isMe ? "bg-[#EBF3EF]/60 dark:bg-[#172420]/50 font-semibold" : ""}
                       >
                         <td className="py-3 pr-3 font-extrabold tabular-nums">#{idx + 1}</td>
                         <td className="py-3 px-2">
@@ -308,7 +313,7 @@ export default async function LeaderboardPage({
                             )}
                           </div>
                         </td>
-                        <td className="py-3 px-2 text-xs text-[#49605a] dark:text-[#95ADA5]">
+                        <td className="py-3 px-2 text-xs text-[#3B4A45] dark:text-[#9FB2AA]">
                           {row.user.targetFormasi?.name || row.user.targetInstansi || "Umum"}
                         </td>
                         {isSkd && (
@@ -359,7 +364,7 @@ export default async function LeaderboardPage({
   }
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F5F8F6] dark:bg-[#08110F] text-[#0D1F1B] dark:text-[#F8FAF9]">
+    <div className="min-h-screen flex flex-col bg-[#FAF9F5] dark:bg-[#0C100F] text-[#101A17] dark:text-[#F2F7F4]">
       <LandingNavbar isLoggedIn={false} isAdmin={false} />
       <main id="main-content" className="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-8">
         {content}

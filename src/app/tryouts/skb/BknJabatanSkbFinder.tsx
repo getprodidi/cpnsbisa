@@ -76,27 +76,27 @@ export function BknJabatanSkbFinder({
   return (
     <section
       aria-labelledby="bkn-jabatan-finder-heading"
-      className="bg-white dark:bg-[#101b18] border border-[#DDE6E0] dark:border-[#223630] rounded-2xl p-4 sm:p-5 space-y-4"
+      className="bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] rounded-2xl p-4 sm:p-5 space-y-4"
     >
       <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
         <div className="space-y-1">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="px-2.5 py-0.5 rounded-md bg-[#E6F4F0] dark:bg-[#102b25] text-[#0A5042] dark:text-[#5EEAD4] text-[11px] font-extrabold tracking-wide">
+            <span className="px-2.5 py-0.5 rounded-md bg-[#EBF3EF] dark:bg-[#172420] text-[#0F6855] dark:text-[#5EEAD4] text-[11px] font-extrabold tracking-wide">
               SINKRON API BKN 2026
             </span>
             {items.length > 0 && (
-              <span className="px-2.5 py-0.5 rounded-md bg-[#EDF2EF] dark:bg-[#182723] text-[#2d423c] dark:text-[#C3D2C8] text-[11px] font-bold tabular-nums">
+              <span className="px-2.5 py-0.5 rounded-md bg-[#F3F2EC] dark:bg-[#1B2320] text-[#24322D] dark:text-[#D8E2DD] text-[11px] font-bold tabular-nums">
                 {formatNumber(items.length)} Jabatan • {formatNumber(totalKuota)} Kuota
               </span>
             )}
           </div>
           <h3
             id="bkn-jabatan-finder-heading"
-            className="text-base sm:text-lg font-extrabold text-[#0D1F1B] dark:text-white leading-snug"
+            className="text-base sm:text-lg font-extrabold text-[#101A17] dark:text-white leading-snug"
           >
             Cari Jabatan Resmi BKN &amp; Cocokkan Paket SKB
           </h3>
-          <p className="text-xs sm:text-sm text-[#49605a] dark:text-[#95ADA5] leading-relaxed">
+          <p className="text-xs sm:text-sm text-[#3B4A45] dark:text-[#9FB2AA] leading-relaxed">
             Ketik nama jabatan persis dari SSCASN/BKN untuk langsung menuju paket SKB yang cocok,
             membaca modul kisi-kisi, atau membuat 5 soal spesifik berbasis uraian tugas resmi via AI
             Tutor.
@@ -105,21 +105,21 @@ export function BknJabatanSkbFinder({
 
         <Link
           href="/formasi"
-          className="inline-flex items-center justify-center min-h-[44px] px-4 rounded-xl border border-[#DDE6E0] dark:border-[#223630] bg-[#F8FAF9] dark:bg-[#0D1F1B] hover:border-[#117560] text-xs font-bold text-[#0A5042] dark:text-[#5EEAD4] shrink-0 transition-colors"
+          className="inline-flex items-center justify-center min-h-[44px] px-4 rounded-xl border border-[#E5E3DB] dark:border-[#25302C] bg-[#FAF9F5] dark:bg-[#131917] hover:border-[#117560] text-xs font-semibold text-[#0F6855] dark:text-[#5EEAD4] shrink-0 transition-colors"
         >
-          Buka Explorer BKN →
+          Buka Explorer BKN
         </Link>
       </div>
 
       {items.length === 0 ? (
-        <div className="rounded-xl border border-[#DDE6E0] dark:border-[#223630] bg-[#F8FAF9] dark:bg-[#08110F] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <p className="text-xs sm:text-sm text-[#49605a] dark:text-[#95ADA5]">
+        <div className="rounded-xl border border-[#E5E3DB] dark:border-[#25302C] bg-[#FAF9F5] dark:bg-[#0C100F] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <p className="text-xs sm:text-sm text-[#3B4A45] dark:text-[#9FB2AA]">
             Katalog jabatan live API BKN sedang disinkronkan. Kamu tetap bisa memilih seluruh 22
             rumpun SKB lewat filter di atas atau latihan jabatan spesifik lewat AI Tutor.
           </p>
           <Link
             href="/ai-tutor"
-            className="inline-flex items-center justify-center min-h-[44px] px-4 rounded-xl bg-[#117560] hover:bg-[#0A5042] text-white text-xs font-extrabold shrink-0 transition-colors"
+            className="inline-flex items-center justify-center min-h-[44px] px-4 rounded-xl bg-[#117560] hover:bg-[#0D5D4C] text-white text-xs font-extrabold shrink-0 transition-colors"
           >
             Buka AI Tutor SKB
           </Link>
@@ -129,7 +129,7 @@ export function BknJabatanSkbFinder({
           <div className="space-y-1.5">
             <label
               htmlFor="bkn-jabatan-search"
-              className="block text-xs font-bold text-[#2d423c] dark:text-[#C3D2C8]"
+              className="block text-xs font-bold text-[#24322D] dark:text-[#D8E2DD]"
             >
               Nama Jabatan atau Instansi BKN 2026
             </label>
@@ -140,13 +140,13 @@ export function BknJabatanSkbFinder({
                 value={query}
                 onChange={(e) => handleQueryChange(e.target.value)}
                 placeholder="Contoh: Polisi Kehutanan, Statistisi, Wali Asuh, Jaksa, Radiografer, Apoteker..."
-                className="flex-1 min-h-[44px] px-3.5 py-2 rounded-xl border border-[#C3D2C8] dark:border-[#2d423c] bg-[#F8FAF9] dark:bg-[#08110F] text-sm text-[#0D1F1B] dark:text-white placeholder:text-[#536B64] dark:placeholder:text-[#95ADA5] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#117560] dark:focus-visible:ring-[#5EEAD4] focus-visible:border-[#117560]"
+                className="flex-1 min-h-[44px] px-3.5 py-2 rounded-xl border border-[#7B8C84] dark:border-[#62786F] bg-[#FAF9F5] dark:bg-[#131917] text-sm text-[#101A17] dark:text-white placeholder:text-[#525E59] dark:placeholder:text-[#9FB2AA] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#117560] dark:focus-visible:ring-[#5EEAD4] focus-visible:border-[#117560]"
               />
               {trimmed.length > 0 && (
                 <button
                   type="button"
                   onClick={handleReset}
-                  className="min-h-[44px] px-4 rounded-xl border border-[#C3D2C8] dark:border-[#2d423c] bg-white dark:bg-[#0D1F1B] hover:border-[#117560] text-xs font-bold text-[#2d423c] dark:text-[#DDE6E0] shrink-0 transition-colors"
+                  className="min-h-[44px] px-4 rounded-xl border border-[#E5E3DB] dark:border-[#25302C] bg-white dark:bg-[#131917] hover:border-[#117560] text-xs font-bold text-[#24322D] dark:text-[#D8E2DD] shrink-0 transition-colors"
                 >
                   Reset Pencarian
                 </button>
@@ -156,7 +156,7 @@ export function BknJabatanSkbFinder({
 
           {!trimmed ? (
             <div className="space-y-2">
-              <p className="text-xs font-semibold text-[#49605a] dark:text-[#95ADA5]">
+              <p className="text-xs font-semibold text-[#3B4A45] dark:text-[#9FB2AA]">
                 Jabatan kuota besar yang sering dicari:
               </p>
               <div className="flex flex-wrap gap-2">
@@ -165,7 +165,7 @@ export function BknJabatanSkbFinder({
                     key={pick}
                     type="button"
                     onClick={() => handleQueryChange(pick)}
-                    className="min-h-[44px] px-3.5 py-2 rounded-full border border-[#DDE6E0] dark:border-[#2d423c] bg-[#F8FAF9] dark:bg-[#0D1F1B] hover:border-[#117560] hover:text-[#0A5042] dark:hover:text-[#5EEAD4] text-xs font-bold text-[#2d423c] dark:text-[#DDE6E0] transition-colors"
+                    className="min-h-[44px] px-3.5 py-2 rounded-xl border border-[#E5E3DB] dark:border-[#25302C] bg-[#FAF9F5] dark:bg-[#131917] hover:border-[#117560] hover:text-[#0F6855] dark:hover:text-[#5EEAD4] text-xs font-semibold text-[#24322D] dark:text-[#D8E2DD] transition-colors"
                   >
                     {pick}
                   </button>
@@ -174,10 +174,10 @@ export function BknJabatanSkbFinder({
             </div>
           ) : (
             <div className="space-y-3" aria-live="polite">
-              <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#49605a] dark:text-[#95ADA5]">
+              <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#3B4A45] dark:text-[#9FB2AA]">
                 <p className="font-semibold">
                   Ditemukan{" "}
-                  <strong className="text-[#0D1F1B] dark:text-white tabular-nums">
+                  <strong className="text-[#101A17] dark:text-white tabular-nums">
                     {formatNumber(matches.length)}
                   </strong>{" "}
                   jabatan BKN untuk &ldquo;{trimmed}&rdquo;
@@ -190,12 +190,12 @@ export function BknJabatanSkbFinder({
               </div>
 
               {matches.length === 0 ? (
-                <div className="rounded-xl border border-[#DDE6E0] dark:border-[#223630] bg-[#F8FAF9] dark:bg-[#08110F] p-4 sm:p-5 space-y-3">
+                <div className="rounded-xl border border-[#E5E3DB] dark:border-[#25302C] bg-[#FAF9F5] dark:bg-[#0C100F] p-4 sm:p-5 space-y-3">
                   <div className="space-y-1">
-                    <p className="text-sm font-extrabold text-[#0D1F1B] dark:text-white">
+                    <p className="text-sm font-extrabold text-[#101A17] dark:text-white">
                       Jabatan &ldquo;{trimmed}&rdquo; belum muncul di daftar API BKN saat ini
                     </p>
-                    <p className="text-xs text-[#49605a] dark:text-[#95ADA5] leading-relaxed">
+                    <p className="text-xs text-[#3B4A45] dark:text-[#9FB2AA] leading-relaxed">
                       Coba kata kunci yang lebih singkat (misalnya &ldquo;Kehutanan&rdquo;,
                       &ldquo;Statistisi&rdquo;, &ldquo;Analis&rdquo;, atau &ldquo;Dokter&rdquo;),
                       atau langsung minta AI Tutor membuatkan 5 soal SKB khusus jabatan tersebut.
@@ -205,13 +205,13 @@ export function BknJabatanSkbFinder({
                     <button
                       type="button"
                       onClick={handleReset}
-                      className="inline-flex items-center justify-center min-h-[44px] px-4 rounded-xl border border-[#C3D2C8] dark:border-[#2d423c] bg-white dark:bg-[#101b18] text-xs font-bold text-[#0D1F1B] dark:text-white hover:border-[#117560] transition-colors"
+                      className="inline-flex items-center justify-center min-h-[44px] px-4 rounded-xl border border-[#E5E3DB] dark:border-[#25302C] bg-white dark:bg-[#131917] text-xs font-bold text-[#101A17] dark:text-white hover:border-[#117560] transition-colors"
                     >
                       Reset Pencarian
                     </button>
                     <Link
                       href={`/ai-tutor?jabatan=${encodeURIComponent(trimmed)}&prompt=${encodeURIComponent(buildAiSkbPrompt(trimmed))}`}
-                      className="inline-flex items-center justify-center min-h-[44px] px-4 rounded-xl bg-[#0a1f1b] dark:bg-[#5EEAD4] text-[#5EEAD4] dark:text-[#0d1f1b] text-xs font-extrabold transition-colors hover:opacity-90"
+                      className="inline-flex items-center justify-center min-h-[44px] px-4 rounded-xl bg-[#117560] hover:bg-[#0D5D4C] dark:bg-[#5EEAD4] dark:hover:bg-[#34D8C1] text-white dark:text-[#0C100F] text-xs font-semibold transition-colors"
                     >
                       Tetap Latih via AI Tutor
                     </Link>
@@ -227,51 +227,51 @@ export function BknJabatanSkbFinder({
                       return (
                         <div
                           key={item.namaJabatan}
-                          className="rounded-xl border border-[#DDE6E0] dark:border-[#223630] bg-[#F8FAF9] dark:bg-[#08110F] p-3.5 sm:p-4 flex flex-col justify-between gap-3"
+                          className="rounded-xl border border-[#E5E3DB] dark:border-[#25302C] bg-[#FAF9F5] dark:bg-[#0C100F] p-3.5 sm:p-4 flex flex-col justify-between gap-3"
                         >
                           <div className="space-y-2">
                             <div className="flex flex-wrap items-center justify-between gap-1.5">
-                              <span className="px-2 py-0.5 rounded-md bg-[#E6F4F0] dark:bg-[#102b25] text-[#0A5042] dark:text-[#5EEAD4] text-[11px] font-bold">
+                              <span className="px-2 py-0.5 rounded-md bg-[#EBF3EF] dark:bg-[#172420] text-[#0F6855] dark:text-[#5EEAD4] text-[11px] font-bold">
                                 {item.recommendedSkbLabel}
                               </span>
-                              <span className="text-[11px] font-bold text-[#2d423c] dark:text-[#C3D2C8] tabular-nums">
+                              <span className="text-[11px] font-bold text-[#24322D] dark:text-[#D8E2DD] tabular-nums">
                                 {formatNumber(item.totalKuota)} kuota • {item.instansiCount} instansi
                               </span>
                             </div>
 
-                            <h4 className="text-sm font-extrabold text-[#0D1F1B] dark:text-white leading-snug">
+                            <h4 className="text-sm font-extrabold text-[#101A17] dark:text-white leading-snug">
                               {item.namaJabatan}
                             </h4>
 
                             {item.sampleInstansi.length > 0 && (
-                              <p className="text-[11px] font-medium text-[#49605a] dark:text-[#95ADA5] truncate">
+                              <p className="text-[11px] font-medium text-[#3B4A45] dark:text-[#9FB2AA] truncate">
                                 Contoh instansi: {item.sampleInstansi.join(", ")}
                               </p>
                             )}
 
                             {item.jobdescSnippet && (
-                              <p className="text-xs text-[#49605a] dark:text-[#95ADA5] leading-relaxed line-clamp-2">
+                              <p className="text-xs text-[#3B4A45] dark:text-[#9FB2AA] leading-relaxed line-clamp-2">
                                 {item.jobdescSnippet}
                               </p>
                             )}
                           </div>
 
-                          <div className="pt-2 border-t border-[#DDE6E0] dark:border-[#223630] flex flex-wrap gap-2">
+                          <div className="pt-2 border-t border-[#E5E3DB] dark:border-[#25302C] flex flex-wrap gap-2">
                             <Link
                               href={`/tryouts/skb?formasi=${item.recommendedSkbSlug}`}
-                              className="inline-flex items-center justify-center min-h-[44px] px-3.5 rounded-xl bg-[#117560] hover:bg-[#0A5042] text-white text-xs font-extrabold transition-colors"
+                              className="inline-flex items-center justify-center min-h-[44px] px-3.5 rounded-xl bg-[#117560] hover:bg-[#0D5D4C] text-white text-xs font-extrabold transition-colors"
                             >
                               {isCurrentFilter ? "Paket SKB Aktif" : "Lihat Paket SKB"}
                             </Link>
                             <Link
                               href={`/materials/${item.materialSlug}`}
-                              className="inline-flex items-center justify-center min-h-[44px] px-3.5 rounded-xl border border-[#C3D2C8] dark:border-[#2d423c] bg-white dark:bg-[#101b18] hover:border-[#117560] text-xs font-bold text-[#0D1F1B] dark:text-white transition-colors"
+                              className="inline-flex items-center justify-center min-h-[44px] px-3.5 rounded-xl border border-[#E5E3DB] dark:border-[#25302C] bg-white dark:bg-[#131917] hover:border-[#117560] text-xs font-bold text-[#101A17] dark:text-white transition-colors"
                             >
                               Baca Kisi-kisi
                             </Link>
                             <Link
                               href={aiHref}
-                              className="inline-flex items-center justify-center min-h-[44px] px-3.5 rounded-xl bg-[#0a1f1b] dark:bg-[#5EEAD4] text-[#5EEAD4] dark:text-[#0d1f1b] hover:opacity-90 text-xs font-extrabold transition-colors"
+                              className="inline-flex items-center justify-center min-h-[44px] px-3.5 rounded-xl bg-[#EBF3EF] dark:bg-[#172420] border border-[#C6DED4] dark:border-[#2C5248] text-[#0F6855] dark:text-[#7FD9C8] hover:border-[#117560] text-xs font-semibold transition-colors"
                             >
                               Latih 5 Soal AI
                             </Link>
@@ -286,7 +286,7 @@ export function BknJabatanSkbFinder({
                       <button
                         type="button"
                         onClick={() => setShowAll(true)}
-                        className="inline-flex items-center justify-center min-h-[44px] px-5 rounded-xl border border-[#C3D2C8] dark:border-[#2d423c] bg-white dark:bg-[#0D1F1B] hover:border-[#117560] text-xs font-bold text-[#0A5042] dark:text-[#5EEAD4] transition-colors"
+                        className="inline-flex items-center justify-center min-h-[44px] px-5 rounded-xl border border-[#E5E3DB] dark:border-[#25302C] bg-white dark:bg-[#131917] hover:border-[#117560] text-xs font-bold text-[#0F6855] dark:text-[#5EEAD4] transition-colors"
                       >
                         Tampilkan semua {formatNumber(matches.length)} jabatan cocok
                       </button>

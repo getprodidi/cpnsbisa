@@ -85,26 +85,26 @@ export function DailyQuizClient({
     <div className="max-w-5xl grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
       <div className="lg:col-span-8 space-y-5">
         {/* Header Card */}
-        <section className="rounded-2xl bg-[#0a1f1b] text-white p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <section className="rounded-2xl bg-[#EBF3EF] dark:bg-[#172420] border border-[#C6DED4] dark:border-[#2A423A] text-[#101A17] dark:text-[#F2F7F4] p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="space-y-1">
-            <span className="inline-block px-3 py-0.5 rounded-full bg-[#5EEAD4] text-[#0d1f1b] text-xs font-extrabold">
+            <span className="inline-block px-3 py-0.5 rounded-lg bg-white dark:bg-[#131917] border border-[#C6DED4] dark:border-[#2C5248] text-[#0F6855] dark:text-[#7FD9C8] text-xs font-bold">
               KUIS HARIAN • {quizDateLabel}
             </span>
-            <h2 className="text-xl sm:text-2xl font-extrabold">
+            <h2 className="font-editorial text-xl sm:text-2xl font-semibold text-[#101A17] dark:text-[#F2F7F4]">
               Tantangan 5 Soal Hari Ini (2 TWK, 2 TIU, 1 TKP)
             </h2>
-            <p className="text-xs sm:text-sm text-slate-300">
+            <p className="text-xs sm:text-sm text-[#3B4A45] dark:text-[#9FB2AA]">
               Selesaikan 5 soal singkat setiap hari untuk menjaga Streak belajarmu tetap menyala!
             </p>
           </div>
           {completedAttempt && (
-            <div className="rounded-2xl bg-white/10 px-5 py-3 text-center shrink-0 space-y-2">
+            <div className="rounded-xl bg-white dark:bg-[#131917] border border-[#C6DED4] dark:border-[#25302C] px-5 py-3 text-center shrink-0 space-y-2">
               <div>
-                <p className="text-xs text-slate-300">Skor Hari Ini</p>
-                <p className="text-3xl font-extrabold text-[#5EEAD4] tabular-nums">
+                <p className="text-xs text-[#525E59] dark:text-[#9FB2AA]">Skor Hari Ini</p>
+                <p className="font-editorial text-3xl font-semibold text-[#0F6855] dark:text-[#5EEAD4] tabular-nums">
                   {completedAttempt.score} / {completedAttempt.maxScore}
                 </p>
-                <p className="text-[11px] text-slate-300">
+                <p className="text-[11px] text-[#525E59] dark:text-[#9FB2AA]">
                   Poin Penuh: {completedAttempt.correctCount}/{questions.length}
                 </p>
               </div>
@@ -137,14 +137,14 @@ export function DailyQuizClient({
             return (
               <article
                 key={q.id}
-                className="bg-white dark:bg-[#101b18] border border-[#DDE6E0] dark:border-[#223630] rounded-2xl p-5 space-y-4"
+                className="bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] rounded-2xl p-5 space-y-4"
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex items-center gap-2">
                     <span className="w-7 h-7 rounded-lg bg-[#117560] text-white text-xs font-extrabold inline-flex items-center justify-center tabular-nums">
                       {idx + 1}
                     </span>
-                    <span className="px-2.5 py-0.5 rounded bg-[#E6F4F0] dark:bg-[#102b25] text-[#0A5042] dark:text-[#5EEAD4] text-xs font-bold">
+                    <span className="px-2.5 py-0.5 rounded bg-[#EBF3EF] dark:bg-[#172420] text-[#0F6855] dark:text-[#5EEAD4] text-xs font-bold">
                       {q.subtestCode}: {q.topicName}
                     </span>
                   </div>
@@ -163,7 +163,7 @@ export function DailyQuizClient({
                         {q.options.map((opt, oIdx) => {
                           const isPicked = pickedId === opt.id;
                           let cls =
-                            "border-[#DDE6E0] dark:border-[#223630] bg-[#F8FAF9] dark:bg-[#08110F] hover:border-[#117560]";
+                            "border-[#E5E3DB] dark:border-[#25302C] bg-[#FAF9F5] dark:bg-[#0C100F] hover:border-[#117560]";
                           let tone: "default" | "selected" | "correct" | "wrong" = "default";
                           if (completedAttempt) {
                             const isBest = opt.scoreWeight === 5;
@@ -175,7 +175,7 @@ export function DailyQuizClient({
                               tone = "wrong";
                             }
                           } else if (isPicked) {
-                            cls = "border-[#117560] bg-[#E6F4F0] dark:bg-[#102b25] ring-2 ring-[#117560]";
+                            cls = "border-[#117560] bg-[#EBF3EF] dark:bg-[#172420] ring-2 ring-[#117560]";
                             tone = "selected";
                           }
                           return (
@@ -209,7 +209,7 @@ export function DailyQuizClient({
                       {q.options.map((opt) => {
                         const isPicked = pickedId === opt.id;
                         let cls =
-                          "border-[#DDE6E0] dark:border-[#223630] bg-[#F8FAF9] dark:bg-[#08110F] hover:border-[#117560]";
+                          "border-[#E5E3DB] dark:border-[#25302C] bg-[#FAF9F5] dark:bg-[#0C100F] hover:border-[#117560]";
                         if (completedAttempt) {
                           const isBest = opt.scoreWeight === 5;
                           if (isBest) {
@@ -221,7 +221,7 @@ export function DailyQuizClient({
                           }
                         } else if (isPicked) {
                           cls =
-                            "border-[#117560] bg-[#E6F4F0] dark:bg-[#102b25] ring-1 ring-[#117560] font-semibold";
+                            "border-[#117560] bg-[#EBF3EF] dark:bg-[#172420] ring-1 ring-[#117560] font-semibold";
                         }
 
                         return (
@@ -249,8 +249,8 @@ export function DailyQuizClient({
                 })()}
 
                 {completedAttempt && q.explanation && (
-                  <div className="rounded-xl bg-[#E6F4F0] dark:bg-[#102b25]/70 border border-[#E4F5EF] dark:border-[#153830] p-3.5 text-xs sm:text-sm leading-relaxed text-[#182723] dark:text-slate-200">
-                    <strong className="text-[#0A5042] dark:text-[#5EEAD4]">Pembahasan: </strong>
+                  <div className="rounded-xl bg-[#EBF3EF] dark:bg-[#172420]/70 border border-[#E4F5EF] dark:border-[#2A423A] p-3.5 text-xs sm:text-sm leading-relaxed text-[#24322D] dark:text-slate-200">
+                    <strong className="text-[#0F6855] dark:text-[#5EEAD4]">Pembahasan: </strong>
                     {q.explanation}
                   </div>
                 )}
@@ -268,15 +268,15 @@ export function DailyQuizClient({
         </div>
 
         {!completedAttempt && (
-          <div className="flex items-center justify-between gap-3 bg-white dark:bg-[#101b18] border border-[#DDE6E0] dark:border-[#223630] rounded-2xl p-4">
-            <span className="text-xs sm:text-sm font-semibold text-[#49605a] dark:text-[#95ADA5] tabular-nums">
+          <div className="flex items-center justify-between gap-3 bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] rounded-2xl p-4">
+            <span className="text-xs sm:text-sm font-semibold text-[#3B4A45] dark:text-[#9FB2AA] tabular-nums">
               Terjawab: {answeredCount} / {questions.length} soal
             </span>
             <button
               type="button"
               onClick={handleSubmit}
               disabled={submitting}
-              className="min-h-[46px] px-6 rounded-xl bg-[#117560] hover:bg-[#0A5042] disabled:opacity-60 text-white text-sm font-bold transition-colors"
+              className="min-h-[46px] px-6 rounded-xl bg-[#117560] hover:bg-[#0D5D4C] disabled:opacity-60 text-white text-sm font-bold transition-colors"
             >
               {submitting ? "Menilai Jawaban..." : "Kumpulkan Kuis Harian"}
             </button>
@@ -285,16 +285,16 @@ export function DailyQuizClient({
       </div>
 
       {/* Right Column: Today's Daily Leaderboard */}
-      <aside className="lg:col-span-4 bg-white dark:bg-[#101b18] border border-[#DDE6E0] dark:border-[#223630] rounded-2xl p-5 space-y-4">
+      <aside className="lg:col-span-4 bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] rounded-2xl p-5 space-y-4">
         <div>
           <h3 className="font-extrabold text-base">Papan Skor Hari Ini</h3>
-          <p className="text-xs text-[#49605a] dark:text-[#95ADA5]">
+          <p className="text-xs text-[#3B4A45] dark:text-[#9FB2AA]">
             Peserta dengan skor Kuis Harian tertinggi pada {quizDateLabel}.
           </p>
         </div>
 
         {todayRanking.length === 0 ? (
-          <p className="text-xs text-[#49605a] dark:text-[#95ADA5] p-4 rounded-xl bg-[#F5F8F6] dark:bg-[#08110F] text-center">
+          <p className="text-xs text-[#3B4A45] dark:text-[#9FB2AA] p-4 rounded-xl bg-[#F3F2EC] dark:bg-[#0C100F] text-center">
             Jadilah peserta pertama yang menyelesaikan Kuis Harian hari ini!
           </p>
         ) : (
@@ -304,12 +304,12 @@ export function DailyQuizClient({
                 key={`${row.rank}-${row.name}`}
                 className={`p-3 rounded-xl border flex items-center justify-between gap-2 text-xs sm:text-sm ${
                   row.isMe
-                    ? "bg-[#E6F4F0] dark:bg-[#102b25] border-[#117560]"
-                    : "bg-[#F8FAF9] dark:bg-[#08110F] border-[#DDE6E0] dark:border-[#223630]"
+                    ? "bg-[#EBF3EF] dark:bg-[#172420] border-[#117560]"
+                    : "bg-[#FAF9F5] dark:bg-[#0C100F] border-[#E5E3DB] dark:border-[#25302C]"
                 }`}
               >
                 <div className="flex items-center gap-2.5 min-w-0">
-                  <span className="w-6 h-6 rounded-full bg-[#0a1f1b] dark:bg-[#5EEAD4] text-white dark:text-[#0d1f1b] text-xs font-extrabold inline-flex items-center justify-center shrink-0 tabular-nums">
+                  <span className="w-6 h-6 rounded-full bg-[#117560] dark:bg-[#5EEAD4] text-white dark:text-[#0C100F] text-xs font-bold inline-flex items-center justify-center shrink-0 tabular-nums">
                     {row.rank}
                   </span>
                   <span className="font-bold truncate">

@@ -25,7 +25,7 @@ export function renderInlineFormatting(text: string): React.ReactNode[] {
   return parts.map((part, i) => {
     if (part.startsWith("**") && part.endsWith("**")) {
       return (
-        <strong key={i} className="font-bold text-[#0D1F1B] dark:text-white">
+        <strong key={i} className="font-semibold text-[#101A17] dark:text-[#F2F7F4]">
           {part.slice(2, -2)}
         </strong>
       );
@@ -34,14 +34,18 @@ export function renderInlineFormatting(text: string): React.ReactNode[] {
       return (
         <code
           key={i}
-          className="px-1.5 py-0.5 rounded bg-[#E6F4F0] dark:bg-[#102b25] text-[#0A5042] dark:text-[#5EEAD4] text-xs font-mono"
+          className="px-1.5 py-0.5 rounded bg-[#EDF4F0] dark:bg-[#17211E] text-[#0F6855] dark:text-[#7FD9C8] text-[13.5px] font-mono"
         >
           {part.slice(1, -1)}
         </code>
       );
     }
     if (part.startsWith("*") && part.endsWith("*")) {
-      return <em key={i}>{part.slice(1, -1)}</em>;
+      return (
+        <em key={i} className="italic">
+          {part.slice(1, -1)}
+        </em>
+      );
     }
     return <React.Fragment key={i}>{part}</React.Fragment>;
   });
@@ -60,7 +64,7 @@ export function renderMarkdownBlocks(markdown: string) {
     }
 
     if (line === "---") {
-      blocks.push(<hr key={i} className="my-4 border-[#DDE6E0] dark:border-[#223630]" />);
+      blocks.push(<hr key={i} className="my-6 border-[#E5E3DB] dark:border-[#25302C]" />);
       i++;
     } else if (line.startsWith("## ")) {
       const text = line.slice(3).trim();
@@ -68,7 +72,7 @@ export function renderMarkdownBlocks(markdown: string) {
         <h2
           key={i}
           id={`sec-${slugifyHeading(text)}`}
-          className="text-lg sm:text-xl font-extrabold pt-4 scroll-mt-20 text-[#0D1F1B] dark:text-white border-b border-[#E6F4F0] dark:border-[#182723] pb-1.5"
+          className="font-editorial text-[22px] sm:text-[26px] font-bold tracking-[-0.015em] leading-[1.28] pt-7 pb-2.5 scroll-mt-24 text-[#101A17] dark:text-[#F2F7F4] border-b border-[#E5E3DB] dark:border-[#25302C]"
         >
           {text}
         </h2>
@@ -76,7 +80,10 @@ export function renderMarkdownBlocks(markdown: string) {
       i++;
     } else if (line.startsWith("### ")) {
       blocks.push(
-        <h3 key={i} className="text-base font-bold pt-2 text-[#0A5042] dark:text-[#5EEAD4]">
+        <h3
+          key={i}
+          className="text-[16.5px] sm:text-[18px] font-bold pt-4 text-[#0F6855] dark:text-[#7FD9C8] leading-snug"
+        >
           {line.slice(4)}
         </h3>
       );
@@ -90,7 +97,7 @@ export function renderMarkdownBlocks(markdown: string) {
       blocks.push(
         <blockquote
           key={`bq-${i}`}
-          className="my-2 rounded-xl bg-[#E6F4F0] dark:bg-[#102b25]/70 border border-[#E4F5EF] dark:border-[#153830] p-4 space-y-1.5 text-sm leading-relaxed text-[#182723] dark:text-slate-200"
+          className="my-4 rounded-r-2xl bg-[#F4F5F0] dark:bg-[#17211E] border-l-[3px] border-[#117560] dark:border-[#6EE0CC] px-4 sm:px-5 py-3.5 sm:py-4 space-y-2 text-[15px] sm:text-[15.5px] leading-[1.78] text-[#24322D] dark:text-[#D8E2DD]"
         >
           {quoteLines.map((ql, idx) => (
             <p key={idx}>{renderInlineFormatting(ql)}</p>
@@ -113,25 +120,31 @@ export function renderMarkdownBlocks(markdown: string) {
         );
       if (parsed.length > 0) {
         blocks.push(
-          <div key={`tbl-${i}`} className="overflow-x-auto my-2">
-            <table className="w-full text-sm border border-[#DDE6E0] dark:border-[#223630] rounded-lg">
-              <thead className="bg-[#F5F8F6] dark:bg-[#182723]">
+          <div
+            key={`tbl-${i}`}
+            className="overflow-x-auto my-4 rounded-xl border border-[#E5E3DB] dark:border-[#25302C]"
+          >
+            <table className="w-full text-[14.5px] leading-[1.65]">
+              <thead className="bg-[#F3F2EC] dark:bg-[#1B2320]">
                 <tr>
                   {parsed[0].map((h, hi) => (
                     <th
                       key={hi}
-                      className="px-3 py-2 text-left font-bold border-b border-[#DDE6E0] dark:border-[#223630] text-[#0D1F1B] dark:text-white"
+                      className="px-3.5 py-2.5 text-left font-bold border-b border-[#E5E3DB] dark:border-[#25302C] text-[#101A17] dark:text-[#F2F7F4]"
                     >
                       {h}
                     </th>
                   ))}
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#DDE6E0] dark:divide-[#223630]">
+              <tbody className="divide-y divide-[#E5E3DB] dark:divide-[#25302C]">
                 {parsed.slice(1).map((row, ri) => (
-                  <tr key={ri} className="even:bg-[#F8FAF9] dark:even:bg-[#0D1F1B]/40">
+                  <tr key={ri} className="even:bg-[#FAF9F5] dark:even:bg-[#0F1513]">
                     {row.map((cell, ci) => (
-                      <td key={ci} className="px-3 py-2 align-top text-[#182723] dark:text-slate-200">
+                      <td
+                        key={ci}
+                        className="px-3.5 py-2.5 align-top text-[#24322D] dark:text-[#D8E2DD]"
+                      >
                         {renderInlineFormatting(cell)}
                       </td>
                     ))}
@@ -151,7 +164,7 @@ export function renderMarkdownBlocks(markdown: string) {
       blocks.push(
         <ul
           key={`ul-${i}`}
-          className="list-disc pl-5 space-y-1.5 text-sm leading-relaxed text-[#182723] dark:text-slate-200"
+          className="list-disc pl-5 sm:pl-6 space-y-2 text-[15.5px] sm:text-[16.5px] leading-[1.82] text-[#24322D] dark:text-[#D8E2DD] marker:text-[#117560] dark:marker:text-[#6EE0CC]"
         >
           {items.map((item, idx) => (
             <li key={idx}>{renderInlineFormatting(item)}</li>
@@ -167,7 +180,7 @@ export function renderMarkdownBlocks(markdown: string) {
       blocks.push(
         <ol
           key={`ol-${i}`}
-          className="list-decimal pl-5 space-y-1.5 text-sm leading-relaxed text-[#182723] dark:text-slate-200"
+          className="list-decimal pl-5 sm:pl-6 space-y-2 text-[15.5px] sm:text-[16.5px] leading-[1.82] text-[#24322D] dark:text-[#D8E2DD] marker:font-semibold marker:text-[#0F6855] dark:marker:text-[#6EE0CC]"
         >
           {items.map((item, idx) => (
             <li key={idx}>{renderInlineFormatting(item)}</li>
@@ -176,7 +189,10 @@ export function renderMarkdownBlocks(markdown: string) {
       );
     } else {
       blocks.push(
-        <p key={i} className="text-sm leading-relaxed text-[#182723] dark:text-slate-200">
+        <p
+          key={i}
+          className="text-[15.5px] sm:text-[16.5px] leading-[1.82] text-[#24322D] dark:text-[#D8E2DD]"
+        >
           {renderInlineFormatting(line)}
         </p>
       );

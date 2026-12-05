@@ -54,25 +54,25 @@ export function LandingTestimonialsSection({
       <div className="space-y-6">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
           <div className="space-y-2 max-w-2xl">
-            <span className="inline-flex items-center px-3 py-1 rounded-full bg-[#DCFCE7] dark:bg-green-950/60 text-[#15803D] dark:text-[#4ADE80] text-xs font-extrabold">
-              Ulasan Peserta Tryout Terverifikasi
-            </span>
+            <p className="text-xs font-semibold text-[#0F6855] dark:text-[#6EE0CC]">
+              Ulasan peserta tryout terverifikasi
+            </p>
             <h2
               id="testimonials-heading"
-              className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#0d1f1b] dark:text-white"
+              className="font-editorial text-2xl sm:text-3xl font-bold tracking-[-0.015em] text-[#101A17] dark:text-[#F2F7F4]"
             >
               Kata Pejuang yang Sudah Selesai Simulasi CAT
             </h2>
-            <p className="text-sm text-[#49605a] dark:text-[#95ADA5] leading-relaxed">
+            <p className="text-[15px] text-[#3B4A45] dark:text-[#9FB2AA] leading-[1.72]">
               Setiap ulasan di bawah hanya bisa dikirim oleh peserta yang benar-benar telah menyelesaikan sesi tryout di CPNSbisa.
             </p>
           </div>
 
           {totalReviewCount > 0 && (
-            <div className="inline-flex items-center gap-3 px-4 py-3 rounded-2xl border border-[#DDE6E0] dark:border-[#223630] bg-[#F8FAF9] dark:bg-[#101b18] shrink-0 self-start md:self-auto">
-              <div className="text-2xl font-extrabold tabular-nums text-[#0D1F1B] dark:text-white leading-none">
+            <div className="inline-flex items-center gap-3 px-4 py-3 rounded-2xl border border-[#E5E3DB] dark:border-[#25302C] bg-white dark:bg-[#131917] shrink-0 self-start md:self-auto">
+              <div className="font-editorial text-2xl font-bold tabular-nums text-[#101A17] dark:text-[#F2F7F4] leading-none">
                 {averageRating.toFixed(1)}
-                <span className="text-xs font-semibold text-[#536B64]">/5</span>
+                <span className="font-sans text-xs font-semibold text-[#525E59] dark:text-[#9FB2AA]">/5</span>
               </div>
               <div className="space-y-0.5">
                 <div className="flex items-center gap-0.5" aria-label={`Rata-rata ${averageRating.toFixed(1)} dari 5 bintang`}>
@@ -80,7 +80,7 @@ export function LandingTestimonialsSection({
                     <SmallStarSvg key={s} filled={s <= Math.round(averageRating)} />
                   ))}
                 </div>
-                <p className="text-[11px] font-semibold text-[#49605a] dark:text-[#95ADA5] tabular-nums">
+                <p className="text-[11px] font-semibold text-[#525E59] dark:text-[#9FB2AA] tabular-nums">
                   Dari {totalReviewCount.toLocaleString("id-ID")} ulasan peserta
                 </p>
               </div>
@@ -92,7 +92,7 @@ export function LandingTestimonialsSection({
           {items.map((item) => (
             <article
               key={item.id}
-              className="rounded-2xl border border-[#DDE6E0] dark:border-[#223630] bg-white dark:bg-[#101b18] p-5 flex flex-col justify-between gap-4"
+              className="rounded-2xl border border-[#E5E3DB] dark:border-[#25302C] bg-white dark:bg-[#131917] p-5 sm:p-6 flex flex-col justify-between gap-4"
             >
               <div className="space-y-3">
                 <div className="flex items-center justify-between gap-2">
@@ -104,12 +104,12 @@ export function LandingTestimonialsSection({
                       <SmallStarSvg key={s} filled={s <= item.rating} />
                     ))}
                   </div>
-                  <span className="text-[11px] font-semibold text-[#536B64] tabular-nums">
+                  <span className="text-[11px] font-semibold text-[#525E59] dark:text-[#9FB2AA] tabular-nums">
                     {item.dateLabel}
                   </span>
                 </div>
 
-                <p className="text-sm text-[#182723] dark:text-slate-100 leading-relaxed">
+                <p className="text-[15px] text-[#24322D] dark:text-[#D8E2DD] leading-[1.75]">
                   &ldquo;{item.comment}&rdquo;
                 </p>
 
@@ -121,7 +121,7 @@ export function LandingTestimonialsSection({
                       return (
                         <span
                           key={tagId}
-                          className="px-2.5 py-0.5 rounded-md bg-[#F5F8F6] dark:bg-[#182723] text-[11px] font-bold text-[#117560] dark:text-[#5EEAD4]"
+                          className="px-2.5 py-0.5 rounded-md bg-[#F3F2EC] dark:bg-[#1B2320] text-[11px] font-semibold text-[#24322D] dark:text-[#D8E2DD]"
                         >
                           {meta.label}
                         </span>
@@ -131,17 +131,17 @@ export function LandingTestimonialsSection({
                 )}
               </div>
 
-              <div className="pt-3 border-t border-[#DDE6E0] dark:border-[#223630] flex items-center justify-between gap-2">
+              <div className="pt-3 border-t border-[#E5E3DB] dark:border-[#25302C] flex items-center justify-between gap-2">
                 <div className="min-w-0">
-                  <p className="text-xs font-extrabold text-[#0D1F1B] dark:text-white truncate">
+                  <p className="text-xs font-extrabold text-[#101A17] dark:text-[#F2F7F4] truncate">
                     {item.displayName}
                   </p>
-                  <p className="text-[11px] text-[#49605a] dark:text-[#95ADA5] truncate">
+                  <p className="text-[11px] text-[#525E59] dark:text-[#9FB2AA] truncate">
                     {item.targetInstansi ? `Target ${item.targetInstansi}` : item.packageTitle}
                   </p>
                 </div>
                 {item.isPassed && (
-                  <span className="px-2 py-0.5 rounded-md bg-[#DCFCE7] dark:bg-green-950/60 text-[#15803D] dark:text-[#4ADE80] text-[10px] font-extrabold shrink-0">
+                  <span className="px-2 py-0.5 rounded-md bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200/80 dark:border-emerald-800/60 text-emerald-800 dark:text-emerald-300 text-[10px] font-bold shrink-0">
                     Lulus PG
                   </span>
                 )}

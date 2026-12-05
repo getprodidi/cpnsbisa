@@ -196,7 +196,7 @@ export function ChecklistClient({ justImported }: { justImported: boolean }) {
       )}
 
       {/* Progress Summary */}
-      <section className="rounded-3xl bg-white dark:bg-[#101b18] border border-[#DDE6E0] dark:border-[#223630] p-5 sm:p-6 space-y-4">
+      <section className="rounded-2xl bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] p-5 sm:p-6 space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="flex items-center gap-4 min-w-0">
             <TideProgressBadge pct={hydrated ? pct : 0} />
@@ -212,40 +212,40 @@ export function ChecklistClient({ justImported }: { justImported: boolean }) {
           <div className="flex flex-wrap gap-2">
             <Link
               href="/formasi"
-              className="inline-flex items-center justify-center min-h-[44px] px-4 rounded-full bg-[#117560] hover:bg-[#0A5042] text-white text-xs font-bold"
+              className="inline-flex items-center justify-center min-h-[44px] px-4 rounded-xl bg-[#117560] hover:bg-[#0D5D4C] dark:bg-[#5EEAD4] dark:hover:bg-[#34D8C1] text-white dark:text-[#0C100F] text-xs font-semibold transition-colors"
             >
-              + Impor Syarat dari /formasi
+              Impor Syarat dari Formasi
             </Link>
             <button
               type="button"
               onClick={resetChecks}
-              className="inline-flex items-center justify-center min-h-[44px] px-4 rounded-full border border-[#DDE6E0] dark:border-[#2d423c] text-xs font-bold text-[#49605a] dark:text-[#C3D2C8] hover:bg-slate-100 dark:hover:bg-slate-800"
+              className="inline-flex items-center justify-center min-h-[44px] px-4 rounded-xl border border-[#E5E3DB] dark:border-[#25302C] text-xs font-semibold text-[#3B4A45] dark:text-[#D8E2DD] hover:bg-[#F3F2EC] dark:hover:bg-[#1B2320] transition-colors"
             >
               Reset Centang
             </button>
           </div>
         </div>
-        <div className="w-full h-3 rounded-full bg-[#E6F4F0] dark:bg-[#182723] overflow-hidden">
+        <div className="w-full h-3 rounded-full bg-[#EBF3EF] dark:bg-[#1B2320] overflow-hidden">
           <div
             className="h-full rounded-full bg-[#15803D] dark:bg-[#5EEAD4] transition-all"
             style={{ width: `${pct}%` }}
           />
         </div>
-        <p className="text-xs text-[#536B64] dark:text-[#95ADA5]">
+        <p className="text-xs text-[#525E59] dark:text-[#9FB2AA]">
           Progres centang disimpan otomatis di browser perangkat kamu (tanpa perlu login).
         </p>
       </section>
 
       {/* Imported Formasi Specific Requirements */}
       {importedMeta && importedItems.length > 0 && (
-        <section className="rounded-3xl bg-white dark:bg-[#101b18] border-2 border-[#117560]/40 dark:border-[#5EEAD4]/40 p-5 sm:p-6 space-y-4">
+        <section className="rounded-2xl bg-white dark:bg-[#131917] border border-[#117560]/40 dark:border-[#6EE0CC]/35 p-5 sm:p-6 space-y-4">
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div>
-              <span className="inline-block px-2.5 py-0.5 rounded-full bg-[#5EEAD4] text-[#0d1f1b] text-[11px] font-extrabold">
-                SYARAT KHUSUS FORMASI INCARAN
-              </span>
-              <h3 className="text-lg font-extrabold mt-1.5">{importedMeta.namaJabatan}</h3>
-              <p className="text-xs font-semibold text-[#49605a] dark:text-[#95ADA5]">
+              <p className="text-xs font-semibold text-[#0F6855] dark:text-[#7FD9C8]">
+                Syarat khusus formasi incaran
+              </p>
+              <h3 className="text-lg font-extrabold mt-1">{importedMeta.namaJabatan}</h3>
+              <p className="text-xs font-semibold text-[#3B4A45] dark:text-[#9FB2AA]">
                 {importedMeta.instansi} • {importedItems.length} dokumen resmi BKN
               </p>
             </div>
@@ -265,7 +265,7 @@ export function ChecklistClient({ justImported }: { justImported: boolean }) {
                 className={`flex items-start gap-3.5 p-4 rounded-2xl border cursor-pointer transition-colors ${
                   item.checked
                     ? "bg-[#F0FDF4] dark:bg-emerald-950/30 border-emerald-300 dark:border-emerald-800"
-                    : "bg-[#F8FAF9] dark:bg-[#0D1F1B] border-[#DDE6E0] dark:border-[#223630] hover:border-[#117560]"
+                    : "bg-[#FAF9F5] dark:bg-[#131917] border-[#E5E3DB] dark:border-[#25302C] hover:border-[#117560]"
                 }`}
               >
                 <input
@@ -280,8 +280,8 @@ export function ChecklistClient({ justImported }: { justImported: boolean }) {
                     <span
                       className={`cpns-stroke-strike ${
                         item.checked
-                          ? "cpns-stroke-strike-checked text-[#536B64] dark:text-[#95ADA5]"
-                          : "font-medium text-[#0d1f1b] dark:text-white"
+                          ? "cpns-stroke-strike-checked text-[#525E59] dark:text-[#9FB2AA]"
+                          : "font-medium text-[#101A17] dark:text-white"
                       }`}
                     >
                       {item.label}
@@ -304,10 +304,10 @@ export function ChecklistClient({ justImported }: { justImported: boolean }) {
       )}
 
       {/* Core BKN Standard Documents */}
-      <section className="rounded-3xl bg-white dark:bg-[#101b18] border border-[#DDE6E0] dark:border-[#223630] p-5 sm:p-6 space-y-4">
+      <section className="rounded-2xl bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] p-5 sm:p-6 space-y-4">
         <div>
           <h3 className="text-lg font-extrabold">Dokumen Umum Standar SSCASN BKN</h3>
-          <p className="text-xs text-[#536B64] dark:text-[#95ADA5]">
+          <p className="text-xs text-[#525E59] dark:text-[#9FB2AA]">
             Checklist anti-TMS (Tidak Memenuhi Syarat) yang hampir selalu diminta di seluruh instansi CPNS.
           </p>
         </div>
@@ -318,7 +318,7 @@ export function ChecklistClient({ justImported }: { justImported: boolean }) {
               className={`flex items-start gap-3.5 p-4 rounded-2xl border cursor-pointer transition-colors ${
                 item.checked
                   ? "bg-[#F0FDF4] dark:bg-emerald-950/30 border-emerald-300 dark:border-emerald-800"
-                  : "bg-[#F8FAF9] dark:bg-[#0D1F1B] border-[#DDE6E0] dark:border-[#223630] hover:border-[#117560]"
+                  : "bg-[#FAF9F5] dark:bg-[#131917] border-[#E5E3DB] dark:border-[#25302C] hover:border-[#117560]"
               }`}
             >
               <input
@@ -334,8 +334,8 @@ export function ChecklistClient({ justImported }: { justImported: boolean }) {
                     <span
                       className={`cpns-stroke-strike ${
                         item.checked
-                          ? "cpns-stroke-strike-checked text-[#536B64] dark:text-[#95ADA5]"
-                          : "text-[#0d1f1b] dark:text-white"
+                          ? "cpns-stroke-strike-checked text-[#525E59] dark:text-[#9FB2AA]"
+                          : "text-[#101A17] dark:text-white"
                       }`}
                     >
                       {item.label}
@@ -352,7 +352,7 @@ export function ChecklistClient({ justImported }: { justImported: boolean }) {
                   </span>
                 </div>
                 {item.tip && (
-                  <p className="text-xs text-[#536B64] dark:text-[#95ADA5] leading-relaxed">
+                  <p className="text-xs text-[#525E59] dark:text-[#9FB2AA] leading-relaxed">
                     {item.tip}
                   </p>
                 )}
@@ -363,7 +363,7 @@ export function ChecklistClient({ justImported }: { justImported: boolean }) {
       </section>
 
       {/* Custom User Notes / Checklist Items */}
-      <section className="rounded-3xl bg-white dark:bg-[#101b18] border border-[#DDE6E0] dark:border-[#223630] p-5 sm:p-6 space-y-4">
+      <section className="rounded-2xl bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] p-5 sm:p-6 space-y-4">
         <h3 className="text-lg font-extrabold">Catatan &amp; Checklist Tambahan Kamu</h3>
         <form onSubmit={addCustom} className="flex flex-col sm:flex-row gap-2.5">
           <input
@@ -371,11 +371,11 @@ export function ChecklistClient({ justImported }: { justImported: boolean }) {
             value={customText}
             onChange={(e) => setCustomText(e.target.value)}
             placeholder="Tambah dokumen atau pengingat (mis. Legalisir akreditasi ke kampus)"
-            className="flex-1 min-h-[44px] px-4 rounded-xl bg-[#F8FAF9] dark:bg-[#0D1F1B] border border-[#DDE6E0] dark:border-[#2d423c] text-sm"
+            className="flex-1 min-h-[44px] px-4 rounded-xl bg-[#FAF9F5] dark:bg-[#131917] border border-[#7B8C84] dark:border-[#62786F] text-sm"
           />
           <button
             type="submit"
-            className="min-h-[44px] px-5 rounded-xl bg-[#0a1f1b] dark:bg-[#5EEAD4] text-white dark:text-[#0d1f1b] text-sm font-bold shrink-0"
+            className="min-h-[44px] px-5 rounded-xl bg-[#117560] hover:bg-[#0D5D4C] dark:bg-[#5EEAD4] dark:hover:bg-[#34D8C1] text-white dark:text-[#0C100F] text-sm font-semibold shrink-0 transition-colors"
           >
             + Tambah Item
           </button>
@@ -386,7 +386,7 @@ export function ChecklistClient({ justImported }: { justImported: boolean }) {
             {customItems.map((item) => (
               <div
                 key={item.id}
-                className="flex items-center justify-between gap-3 p-3.5 rounded-2xl bg-[#F8FAF9] dark:bg-[#0D1F1B] border border-[#DDE6E0] dark:border-[#223630]"
+                className="flex items-center justify-between gap-3 p-3.5 rounded-2xl bg-[#FAF9F5] dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C]"
               >
                 <label className="flex items-center gap-3 flex-1 min-h-[44px] cursor-pointer">
                   <input
@@ -399,7 +399,7 @@ export function ChecklistClient({ justImported }: { justImported: boolean }) {
                   <p className="text-sm font-semibold leading-snug">
                     <span
                       className={`cpns-stroke-strike ${
-                        item.checked ? "cpns-stroke-strike-checked text-[#536B64] dark:text-[#95ADA5]" : ""
+                        item.checked ? "cpns-stroke-strike-checked text-[#525E59] dark:text-[#9FB2AA]" : ""
                       }`}
                     >
                       {item.label}

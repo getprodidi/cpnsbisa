@@ -628,7 +628,7 @@ export function CatExamClient({
   // While in Strict Pre-Flight, render ONLY the verification modal (never expose exam questions behind it)
   if (strictMode && !strictReady) {
     return (
-      <div className="min-h-screen bg-[#08110F]">
+      <div className="min-h-screen bg-[#0C100F]">
         <StrictPreFlightModal
           packageTitle={packageTitle}
           strictBadgeEligible={strictBadgeEligible}
@@ -662,22 +662,33 @@ export function CatExamClient({
 
   if (!currentQuestion) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-[#F5F8F6] dark:bg-[#08110F] p-6">
-        <p className="text-sm font-bold text-[#49605a] dark:text-slate-300">Menyiapkan soal ujian...</p>
+      <div className="min-h-screen flex items-center justify-center bg-[#FAF9F5] dark:bg-[#0C100F] p-6">
+        <p className="text-sm font-bold text-[#3B4A45] dark:text-slate-300">Menyiapkan soal ujian...</p>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F5F8F6] dark:bg-[#08110F] text-[#0D1F1B] dark:text-[#F8FAF9]">
-      {/* Sticky Exam Topbar */}
-      <header className="sticky top-0 z-30 bg-white dark:bg-[#101b18] border-b border-[#DDE6E0] dark:border-[#223630] px-3 sm:px-6 py-2 md:py-0 md:h-16 flex flex-col md:flex-row md:items-center md:justify-between gap-2 md:gap-3">
+    <div className="min-h-screen flex flex-col bg-[#FAF9F5] dark:bg-[#0C100F] text-[#101A17] dark:text-[#F2F7F4]">
+      {/* Sticky Exam Topbar with subtle 2px completion progress bar */}
+      <header className="sticky top-0 z-30 bg-white dark:bg-[#131917] border-b border-[#E5E3DB] dark:border-[#25302C] px-3 sm:px-6 py-2 md:py-0 md:h-16 flex flex-col md:flex-row md:items-center md:justify-between gap-2 md:gap-3">
+        <div
+          aria-hidden="true"
+          className="absolute bottom-0 left-0 right-0 h-[2px] bg-[#F3F2EC] dark:bg-[#1B2320]"
+        >
+          <div
+            className="h-full bg-[#117560] dark:bg-[#6EE0CC] transition-all duration-300"
+            style={{
+              width: `${questions.length > 0 ? Math.round((answeredCount / questions.length) * 100) : 0}%`,
+            }}
+          />
+        </div>
         <div className="flex items-center justify-between gap-2 min-w-0 w-full md:w-auto md:flex-1">
           <div className="flex items-center gap-2.5 min-w-0 flex-1">
-            <CpnsLogoMark className="w-7 h-7 sm:w-8 sm:h-8 text-[#117560] dark:text-[#5EEAD4] shrink-0" />
+            <CpnsLogoMark className="w-7 h-7 sm:w-8 sm:h-8 text-[#117560] dark:text-[#6EE0CC] shrink-0" />
             <div className="min-w-0 flex-1">
               <h1 className="text-sm sm:text-base font-bold truncate">{packageTitle}</h1>
-              <p className="text-xs text-[#49605a] dark:text-[#95ADA5] truncate">
+              <p className="text-xs text-[#525E59] dark:text-[#9FB2AA] truncate">
                 Simulasi CAT CPNSbisa! (Percobaan #{attemptNumber})
               </p>
             </div>
@@ -685,10 +696,10 @@ export function CatExamClient({
 
           {strictMode && (
             <span
-              className={`md:hidden inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-extrabold tabular-nums shrink-0 ${
+              className={`md:hidden inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-bold tabular-nums shrink-0 border ${
                 violationCount === 0
-                  ? "bg-[#0a1f1b] text-[#5EEAD4] border border-[#5EEAD4]/40"
-                  : "bg-rose-600 text-white"
+                  ? "bg-[#EBF3EF] dark:bg-[#172420] text-[#0F6855] dark:text-[#7FD9C8] border-[#C6DED4] dark:border-[#2C5248]"
+                  : "bg-rose-600 border-rose-600 text-white"
               }`}
             >
               <IconShield className="w-3.5 h-3.5 shrink-0" />
@@ -700,10 +711,10 @@ export function CatExamClient({
         <div className="flex items-center justify-between md:justify-end gap-2 sm:gap-2.5 w-full md:w-auto shrink-0">
           {strictMode && (
             <span
-              className={`hidden md:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-extrabold tabular-nums ${
+              className={`hidden md:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-bold tabular-nums border ${
                 violationCount === 0
-                  ? "bg-[#0a1f1b] text-[#5EEAD4] border border-[#5EEAD4]/40"
-                  : "bg-rose-600 text-white"
+                  ? "bg-[#EBF3EF] dark:bg-[#172420] text-[#0F6855] dark:text-[#7FD9C8] border-[#C6DED4] dark:border-[#2C5248]"
+                  : "bg-rose-600 border-rose-600 text-white"
               }`}
             >
               <IconShield className="w-3.5 h-3.5 shrink-0" />
@@ -726,7 +737,7 @@ export function CatExamClient({
             className={`inline-flex items-center justify-center gap-1.5 min-h-[44px] px-2.5 sm:px-3 rounded-lg border text-xs font-bold transition-colors whitespace-nowrap ${
               scratchOpen
                 ? "bg-[#117560] border-[#117560] text-white"
-                : "border-[#DDE6E0] dark:border-[#223630] hover:border-[#117560]"
+                : "border-[#E5E3DB] dark:border-[#25302C] hover:border-[#117560]"
             }`}
           >
             <IconExam className="w-4 h-4 shrink-0" />
@@ -737,7 +748,7 @@ export function CatExamClient({
             <button
               type="button"
               onClick={toggleFullscreen}
-              className="hidden lg:inline-flex items-center justify-center min-h-[44px] px-3 rounded-lg border border-[#DDE6E0] dark:border-[#223630] text-xs font-semibold hover:border-[#117560] whitespace-nowrap"
+              className="hidden lg:inline-flex items-center justify-center min-h-[44px] px-3 rounded-lg border border-[#E5E3DB] dark:border-[#25302C] text-xs font-semibold hover:border-[#117560] whitespace-nowrap"
             >
               {isFullscreen ? "Keluar Fullscreen" : "Layar Penuh"}
             </button>
@@ -746,11 +757,11 @@ export function CatExamClient({
             aria-live="off"
             className={`inline-flex items-center gap-1.5 min-h-[44px] px-2.5 sm:px-3 rounded-lg border font-mono text-xs sm:text-base font-bold tabular-nums shrink-0 ${
               secondsLeft <= 600
-                ? "bg-[#FEE2E2] dark:bg-red-950/60 border-red-400 dark:border-red-700 text-[#B91C1C] dark:text-[#F87171]"
-                : "bg-[#E6F4F0] dark:bg-[#102b25] border-[#B8DDD2] dark:border-[#1F473E] text-[#0A5042] dark:text-[#5EEAD4]"
+                ? "bg-rose-50 dark:bg-rose-950/50 border-rose-300 dark:border-rose-700 text-rose-700 dark:text-rose-300"
+                : "bg-[#F3F2EC] dark:bg-[#1B2320] border-[#E5E3DB] dark:border-[#25302C] text-[#101A17] dark:text-[#F2F7F4]"
             }`}
           >
-            <IconClock className="w-4 h-4 shrink-0" />
+            <IconClock className="w-4 h-4 text-[#117560] dark:text-[#6EE0CC] shrink-0" />
             <span>
               {hh}:{mm}:{ss}
             </span>
@@ -762,7 +773,7 @@ export function CatExamClient({
               setReviewTab(emptyCount > 0 ? "empty" : flaggedCount > 0 ? "flagged" : "all");
               setConfirmOpen(true);
             }}
-            className="min-h-[44px] px-3 sm:px-3.5 rounded-lg bg-[#15803D] hover:bg-green-800 text-white text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap shrink-0"
+            className="min-h-[44px] px-3 sm:px-3.5 rounded-lg bg-[#117560] hover:bg-[#0D5D4C] text-white text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap shrink-0"
           >
             <span className="sm:hidden">Selesai</span>
             <span className="hidden sm:inline">Selesai Ujian</span>
@@ -784,17 +795,17 @@ export function CatExamClient({
       {/* Exam Workspace (1-col Mobile + drawer, 7+5 Tablet, 8+4 Desktop & 1920x1080) */}
       <main id="main-content" className="flex-1 max-w-[1600px] w-full mx-auto p-3.5 sm:p-6 xl:px-8 grid grid-cols-1 md:grid-cols-12 gap-5">
         {/* Left: Question Panel */}
-        <section className="md:col-span-7 lg:col-span-8 bg-white dark:bg-[#101b18] border border-[#DDE6E0] dark:border-[#223630] rounded-2xl p-4 sm:p-6 xl:p-8 flex flex-col justify-between gap-6">
+        <section className="md:col-span-7 lg:col-span-8 bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] rounded-2xl p-4 sm:p-6 xl:p-8 flex flex-col justify-between gap-6">
           <div className="space-y-5">
-            <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-[#DDE6E0] dark:border-[#223630]">
+            <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-[#E5E3DB] dark:border-[#25302C]">
               <div className="flex flex-wrap items-center gap-2">
                 <span className="text-sm font-extrabold">
                   Soal No. {currentQuestion.orderNumber} dari {questions.length}
                 </span>
-                <span className="px-2.5 py-0.5 rounded-md bg-[#E6F4F0] dark:bg-[#102b25] text-[#0A5042] dark:text-[#5EEAD4] text-xs font-bold">
+                <span className="px-2.5 py-0.5 rounded-md bg-[#EBF3EF] dark:bg-[#172420] text-[#0F6855] dark:text-[#7FD9C8] text-xs font-bold">
                   {currentQuestion.subtestCode}
                 </span>
-                <span className="text-xs text-[#49605a] dark:text-[#95ADA5]">
+                <span className="text-xs text-[#525E59] dark:text-[#9FB2AA]">
                   {currentQuestion.topicName}
                 </span>
               </div>
@@ -802,11 +813,11 @@ export function CatExamClient({
                 <button
                   type="button"
                   onClick={() => setMobileNavOpen(true)}
-                  className="md:hidden min-h-[44px] px-3.5 rounded-lg bg-[#E6F4F0] dark:bg-[#102b25] text-[#0A5042] dark:text-[#5EEAD4] text-xs font-bold"
+                  className="md:hidden min-h-[44px] px-3.5 rounded-lg bg-[#EBF3EF] dark:bg-[#172420] text-[#0F6855] dark:text-[#5EEAD4] text-xs font-bold"
                 >
                   Nomor ({answeredCount}/{questions.length})
                 </button>
-                <span className="text-xs font-medium text-[#49605a] dark:text-[#95ADA5]">
+                <span className="text-xs font-medium text-[#3B4A45] dark:text-[#9FB2AA]">
                   {saveState === "saving"
                     ? "Menyimpan..."
                     : saveState === "offline"
@@ -818,7 +829,7 @@ export function CatExamClient({
 
             <QuestionStem
               content={currentQuestion.content}
-              textClassName="text-base xl:text-lg leading-relaxed font-medium text-[#0D1F1B] dark:text-slate-100 whitespace-pre-line"
+              textClassName="text-base xl:text-lg leading-relaxed font-medium text-[#101A17] dark:text-slate-100 whitespace-pre-line"
             />
 
             {(() => {
@@ -839,8 +850,8 @@ export function CatExamClient({
                           onClick={() => handleSelectOption(opt.id)}
                           className={`p-2.5 rounded-xl border transition-all cursor-pointer ${
                             selected
-                              ? "border-[#117560] bg-[#E6F4F0] dark:bg-[#102b25] ring-2 ring-[#117560]"
-                              : "border-[#DDE6E0] dark:border-[#223630] bg-white dark:bg-[#101b18] hover:border-[#117560]"
+                              ? "border-[#117560] bg-[#EBF3EF] dark:bg-[#172420] ring-2 ring-[#117560]"
+                              : "border-[#E5E3DB] dark:border-[#25302C] bg-white dark:bg-[#131917] hover:border-[#117560]"
                           }`}
                         >
                           <VisualOptionContent
@@ -869,15 +880,15 @@ export function CatExamClient({
                         onClick={() => handleSelectOption(opt.id)}
                         className={`w-full text-left min-h-[52px] px-4 py-3 rounded-xl border flex items-start gap-3 transition-colors ${
                           selected
-                            ? "border-[#117560] bg-[#E6F4F0] dark:bg-[#102b25] ring-1 ring-[#117560]"
-                            : "border-[#DDE6E0] dark:border-[#223630] bg-white dark:bg-[#101b18] hover:border-[#117560]"
+                            ? "border-[#117560] bg-[#EBF3EF] dark:bg-[#172420] ring-1 ring-[#117560]"
+                            : "border-[#E5E3DB] dark:border-[#25302C] bg-white dark:bg-[#131917] hover:border-[#117560]"
                         }`}
                       >
                         <span
                           className={`w-7 h-7 rounded-lg flex items-center justify-center text-xs font-bold shrink-0 ${
                             selected
                               ? "bg-[#117560] text-white"
-                              : "bg-[#F5F8F6] dark:bg-[#182723] border border-[#DDE6E0] dark:border-[#223630]"
+                              : "bg-[#F3F2EC] dark:bg-[#1B2320] border border-[#E5E3DB] dark:border-[#25302C]"
                           }`}
                         >
                           {opt.label}
@@ -891,7 +902,7 @@ export function CatExamClient({
             })()}
           </div>
 
-          <div className="pt-4 border-t border-[#DDE6E0] dark:border-[#223630] flex flex-col sm:flex-row sm:flex-wrap sm:items-center sm:justify-between gap-2.5">
+          <div className="pt-4 border-t border-[#E5E3DB] dark:border-[#25302C] flex flex-col sm:flex-row sm:flex-wrap sm:items-center sm:justify-between gap-2.5">
             {/* Utility tools row on mobile; inline group on sm+ */}
             <div className="flex flex-wrap items-center gap-2 sm:order-2">
               <button
@@ -899,7 +910,7 @@ export function CatExamClient({
                 disabled={undoStack.length === 0}
                 onClick={handleUndo}
                 title="Kembalikan perubahan jawaban terakhir (Ctrl+Z atau U)"
-                className="flex-1 sm:flex-none inline-flex items-center justify-center min-h-[44px] px-3.5 rounded-xl border border-[#DDE6E0] dark:border-[#223630] bg-white dark:bg-[#182723] text-[#0D1F1B] dark:text-slate-100 hover:border-[#117560] active:bg-[#EDF2EF] dark:active:bg-[#1F473E] disabled:opacity-45 text-xs sm:text-sm font-semibold transition-colors"
+                className="flex-1 sm:flex-none inline-flex items-center justify-center min-h-[44px] px-3.5 rounded-xl border border-[#E5E3DB] dark:border-[#25302C] bg-white dark:bg-[#1B2320] text-[#101A17] dark:text-slate-100 hover:border-[#117560] active:bg-[#F3F2EC] dark:active:bg-[#1E312B] disabled:opacity-45 text-xs sm:text-sm font-semibold transition-colors"
               >
                 Undo{undoStack.length > 0 ? ` (${undoStack.length})` : ""}
               </button>
@@ -909,7 +920,7 @@ export function CatExamClient({
                   type="button"
                   onClick={handleClearOption}
                   title="Kosongkan pilihan pada soal ini (Backspace)"
-                  className="flex-1 sm:flex-none inline-flex items-center justify-center min-h-[44px] px-3.5 rounded-xl border border-[#DDE6E0] dark:border-[#223630] bg-white dark:bg-[#182723] text-[#49605a] dark:text-slate-300 hover:border-rose-400 hover:text-[#B91C1C] dark:hover:text-[#F87171] active:bg-rose-50 dark:active:bg-rose-950/40 text-xs sm:text-sm font-semibold transition-colors"
+                  className="flex-1 sm:flex-none inline-flex items-center justify-center min-h-[44px] px-3.5 rounded-xl border border-[#E5E3DB] dark:border-[#25302C] bg-white dark:bg-[#1B2320] text-[#3B4A45] dark:text-slate-300 hover:border-rose-400 hover:text-[#B91C1C] dark:hover:text-[#F87171] active:bg-rose-50 dark:active:bg-rose-950/40 text-xs sm:text-sm font-semibold transition-colors"
                 >
                   Kosongkan
                 </button>
@@ -922,7 +933,7 @@ export function CatExamClient({
                 className={`flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 min-h-[44px] px-3.5 sm:px-4 rounded-xl border text-xs sm:text-sm font-semibold transition-colors active:scale-[0.99] ${
                   currentState.isFlagged
                     ? "bg-[#FEF3C7] dark:bg-amber-950/60 border-amber-400 text-[#92400E] dark:text-[#FACC15]"
-                    : "border-[#DDE6E0] dark:border-[#223630] hover:border-amber-400"
+                    : "border-[#E5E3DB] dark:border-[#25302C] hover:border-amber-400"
                 }`}
               >
                 <IconFlag aria-hidden="true" className="w-4 h-4 shrink-0" />
@@ -936,7 +947,7 @@ export function CatExamClient({
                 type="button"
                 disabled={currentIdx === 0}
                 onClick={() => setCurrentIdx((i) => Math.max(0, i - 1))}
-                className="sm:order-1 inline-flex items-center justify-center min-h-[46px] sm:min-h-[44px] px-4 rounded-xl border border-[#C3D2C8] dark:border-[#2d423c] bg-white dark:bg-[#182723] hover:border-[#117560] active:bg-[#EDF2EF] dark:active:bg-[#1F473E] disabled:opacity-45 text-sm font-semibold transition-colors"
+                className="sm:order-1 inline-flex items-center justify-center min-h-[46px] sm:min-h-[44px] px-4 rounded-xl border border-[#E5E3DB] dark:border-[#25302C] bg-white dark:bg-[#1B2320] hover:border-[#117560] active:bg-[#F3F2EC] dark:active:bg-[#1E312B] disabled:opacity-45 text-sm font-semibold transition-colors"
               >
                 Sebelumnya
               </button>
@@ -945,7 +956,7 @@ export function CatExamClient({
                 <button
                   type="button"
                   onClick={() => setCurrentIdx((i) => Math.min(questions.length - 1, i + 1))}
-                  className="sm:order-3 inline-flex items-center justify-center min-h-[46px] sm:min-h-[44px] px-4 sm:px-5 rounded-xl bg-[#117560] hover:bg-[#0A5042] active:bg-[#0A5042] active:scale-[0.99] text-white text-sm font-semibold transition-all"
+                  className="sm:order-3 inline-flex items-center justify-center min-h-[46px] sm:min-h-[44px] px-4 sm:px-5 rounded-xl bg-[#117560] hover:bg-[#0D5D4C] active:bg-[#0D5D4C] active:scale-[0.99] text-white text-sm font-semibold transition-all"
                 >
                   Simpan &amp; Lanjut
                 </button>
@@ -966,7 +977,7 @@ export function CatExamClient({
         </section>
 
         {/* Right: Navigation Grid (visible on Tablet md+ and Desktop; drawer on Mobile) */}
-        <aside className="hidden md:block md:col-span-5 lg:col-span-4 bg-white dark:bg-[#101b18] border border-[#DDE6E0] dark:border-[#223630] rounded-2xl p-5 space-y-5 h-fit sticky top-20">
+        <aside className="hidden md:block md:col-span-5 lg:col-span-4 bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] rounded-2xl p-5 space-y-5 h-fit sticky top-20">
           <div className="grid grid-cols-3 gap-2 text-center">
             <div className="p-2.5 rounded-xl bg-[#E0F2FE] dark:bg-sky-950/50">
               <p className="text-lg font-extrabold tabular-nums text-[#0369A1] dark:text-[#38BDF8]">
@@ -980,11 +991,11 @@ export function CatExamClient({
               </p>
               <p className="text-xs font-medium text-[#92400E] dark:text-[#FACC15]">Ragu</p>
             </div>
-            <div className="p-2.5 rounded-xl bg-[#F5F8F6] dark:bg-[#182723]">
-              <p className="text-lg font-extrabold tabular-nums text-[#49605a] dark:text-[#95ADA5]">
+            <div className="p-2.5 rounded-xl bg-[#F3F2EC] dark:bg-[#1B2320]">
+              <p className="text-lg font-extrabold tabular-nums text-[#3B4A45] dark:text-[#9FB2AA]">
                 {emptyCount}
               </p>
-              <p className="text-xs font-medium text-[#49605a] dark:text-[#95ADA5]">Kosong</p>
+              <p className="text-xs font-medium text-[#3B4A45] dark:text-[#9FB2AA]">Kosong</p>
             </div>
           </div>
 
@@ -994,7 +1005,7 @@ export function CatExamClient({
               {questions.map((q, idx) => {
                 const st = answers[q.id];
                 let styleCls =
-                  "bg-[#F5F8F6] dark:bg-[#182723] border-[#DDE6E0] dark:border-[#223630] text-[#0D1F1B] dark:text-slate-200";
+                  "bg-[#F3F2EC] dark:bg-[#1B2320] border-[#E5E3DB] dark:border-[#25302C] text-[#101A17] dark:text-slate-200";
                 if (st?.isFlagged) {
                   styleCls =
                     "bg-[#FEF3C7] dark:bg-amber-900/60 border-amber-400 text-[#92400E] dark:text-[#FACC15]";
@@ -1003,7 +1014,7 @@ export function CatExamClient({
                 }
                 const activeCls =
                   idx === currentIdx
-                    ? "ring-2 ring-[#117560] dark:ring-[#5EEAD4] ring-offset-2 ring-offset-white dark:ring-offset-[#101b18]"
+                    ? "ring-2 ring-[#117560] dark:ring-[#5EEAD4] ring-offset-2 ring-offset-white dark:ring-offset-[#131917]"
                     : "";
                 return (
                   <button
@@ -1021,8 +1032,8 @@ export function CatExamClient({
             </div>
           </div>
 
-          <div className="pt-3 border-t border-[#DDE6E0] dark:border-[#223630] text-xs text-[#49605a] dark:text-[#95ADA5] space-y-1">
-            <p className="font-semibold text-[#0D1F1B] dark:text-slate-200">Pintasan Keyboard:</p>
+          <div className="pt-3 border-t border-[#E5E3DB] dark:border-[#25302C] text-xs text-[#3B4A45] dark:text-[#9FB2AA] space-y-1">
+            <p className="font-semibold text-[#101A17] dark:text-slate-200">Pintasan Keyboard:</p>
             <p>
               A sampai E pilih jawaban, U / Ctrl+Z untuk Undo, Backspace untuk kosongkan, R untuk
               ragu-ragu, Panah Kiri/Kanan pindah soal.
@@ -1039,13 +1050,13 @@ export function CatExamClient({
           aria-modal="true"
           aria-label="Navigasi nomor soal"
         >
-          <div className="w-full max-h-[80vh] overflow-y-auto bg-white dark:bg-[#101b18] rounded-t-2xl p-5 space-y-4">
+          <div className="w-full max-h-[80vh] overflow-y-auto bg-white dark:bg-[#131917] rounded-t-2xl p-5 space-y-4">
             <div className="flex items-center justify-between">
               <h2 className="text-base font-extrabold">Navigasi Nomor Soal</h2>
               <button
                 type="button"
                 onClick={() => setMobileNavOpen(false)}
-                className="min-h-[44px] px-3 rounded-lg border border-[#DDE6E0] dark:border-[#223630] text-xs font-bold"
+                className="min-h-[44px] px-3 rounded-lg border border-[#E5E3DB] dark:border-[#25302C] text-xs font-bold"
               >
                 Tutup
               </button>
@@ -1054,7 +1065,7 @@ export function CatExamClient({
               {questions.map((q, idx) => {
                 const st = answers[q.id];
                 let styleCls =
-                  "bg-[#F5F8F6] dark:bg-[#182723] border-[#DDE6E0] dark:border-[#223630] text-[#0D1F1B] dark:text-slate-200";
+                  "bg-[#F3F2EC] dark:bg-[#1B2320] border-[#E5E3DB] dark:border-[#25302C] text-[#101A17] dark:text-slate-200";
                 if (st?.isFlagged) {
                   styleCls =
                     "bg-[#FEF3C7] dark:bg-amber-900/60 border-amber-400 text-[#92400E] dark:text-[#FACC15]";
@@ -1111,13 +1122,13 @@ export function CatExamClient({
             aria-modal="true"
             aria-labelledby="confirm-submit-title"
           >
-            <div className="w-full max-w-2xl max-h-[88vh] flex flex-col bg-white dark:bg-[#101b18] border border-[#DDE6E0] dark:border-[#223630] rounded-2xl shadow-xl overflow-hidden">
-              <div className="px-5 py-4 border-b border-[#DDE6E0] dark:border-[#223630] flex items-center justify-between gap-3">
+            <div className="w-full max-w-2xl max-h-[88vh] flex flex-col bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] rounded-2xl shadow-xl overflow-hidden">
+              <div className="px-5 py-4 border-b border-[#E5E3DB] dark:border-[#25302C] flex items-center justify-between gap-3">
                 <div>
                   <h2 id="confirm-submit-title" className="text-base sm:text-lg font-extrabold">
                     Review Jawaban Sebelum Kumpulkan
                   </h2>
-                  <p className="text-xs text-[#49605a] dark:text-[#95ADA5] mt-0.5">
+                  <p className="text-xs text-[#3B4A45] dark:text-[#9FB2AA] mt-0.5">
                     Klik nomor soal di bawah jika ingin memeriksa atau mengubah jawaban sebelum dinilai.
                     {attemptNumber === 1 && " Percobaan #1 tercatat di Leaderboard."}
                   </p>
@@ -1127,7 +1138,7 @@ export function CatExamClient({
                   disabled={submitting}
                   onClick={() => setConfirmOpen(false)}
                   aria-label="Tutup ringkasan jawaban"
-                  className="min-h-[44px] min-w-[44px] rounded-lg border border-[#DDE6E0] dark:border-[#223630] inline-flex items-center justify-center text-[#49605a] dark:text-slate-300 hover:border-[#117560] shrink-0"
+                  className="min-h-[44px] min-w-[44px] rounded-lg border border-[#E5E3DB] dark:border-[#25302C] inline-flex items-center justify-center text-[#3B4A45] dark:text-slate-300 hover:border-[#117560] shrink-0"
                 >
                   <IconClose className="w-4 h-4" />
                 </button>
@@ -1152,11 +1163,11 @@ export function CatExamClient({
                       Ragu-ragu
                     </p>
                   </div>
-                  <div className="p-3 rounded-xl bg-[#F5F8F6] dark:bg-[#182723]">
-                    <p className="text-xl font-extrabold tabular-nums text-[#49605a] dark:text-[#95ADA5]">
+                  <div className="p-3 rounded-xl bg-[#F3F2EC] dark:bg-[#1B2320]">
+                    <p className="text-xl font-extrabold tabular-nums text-[#3B4A45] dark:text-[#9FB2AA]">
                       {emptyCount}
                     </p>
-                    <p className="text-xs font-semibold text-[#49605a] dark:text-[#95ADA5]">
+                    <p className="text-xs font-semibold text-[#3B4A45] dark:text-[#9FB2AA]">
                       Kosong
                     </p>
                   </div>
@@ -1179,7 +1190,7 @@ export function CatExamClient({
                       className={`inline-flex items-center justify-center min-h-[44px] px-3.5 rounded-lg text-xs font-bold border transition-colors ${
                         reviewTab === tab.id
                           ? "bg-[#117560] border-[#117560] text-white"
-                          : "bg-[#F5F8F6] dark:bg-[#182723] border-[#DDE6E0] dark:border-[#223630] text-[#0D1F1B] dark:text-slate-200 hover:border-[#117560]"
+                          : "bg-[#F3F2EC] dark:bg-[#1B2320] border-[#E5E3DB] dark:border-[#25302C] text-[#101A17] dark:text-slate-200 hover:border-[#117560]"
                       }`}
                     >
                       {tab.label}
@@ -1189,7 +1200,7 @@ export function CatExamClient({
 
                 {/* Clickable Question Jump Grid */}
                 {reviewList.length === 0 ? (
-                  <div className="p-6 rounded-xl bg-[#F5F8F6] dark:bg-[#182723] text-center text-xs font-semibold text-[#49605a] dark:text-[#95ADA5]">
+                  <div className="p-6 rounded-xl bg-[#F3F2EC] dark:bg-[#1B2320] text-center text-xs font-semibold text-[#3B4A45] dark:text-[#9FB2AA]">
                     Tidak ada soal pada kategori ini.
                   </div>
                 ) : (
@@ -1207,14 +1218,14 @@ export function CatExamClient({
                             ? "bg-[#FEF3C7]/60 dark:bg-amber-950/40 border-amber-300 dark:border-amber-700"
                             : item.chosenLabel
                               ? "bg-[#DCFCE7]/50 dark:bg-green-950/30 border-green-300 dark:border-green-800"
-                              : "bg-[#F8FAF9] dark:bg-[#182723] border-[#DDE6E0] dark:border-[#223630]"
+                              : "bg-[#FAF9F5] dark:bg-[#1B2320] border-[#E5E3DB] dark:border-[#25302C]"
                         }`}
                       >
                         <div className="min-w-0">
-                          <p className="text-xs font-extrabold tabular-nums text-[#0D1F1B] dark:text-white">
+                          <p className="text-xs font-extrabold tabular-nums text-[#101A17] dark:text-white">
                             No. {item.q.orderNumber}
                           </p>
-                          <p className="text-[10px] font-semibold text-[#49605a] dark:text-[#95ADA5] truncate">
+                          <p className="text-[10px] font-semibold text-[#3B4A45] dark:text-[#9FB2AA] truncate">
                             {item.q.subtestCode}
                           </p>
                         </div>
@@ -1222,7 +1233,7 @@ export function CatExamClient({
                           className={`px-2 py-0.5 rounded text-[11px] font-extrabold tabular-nums shrink-0 ${
                             item.chosenLabel
                               ? "bg-[#15803D] text-white"
-                              : "bg-slate-200 dark:bg-slate-700 text-[#49605a] dark:text-slate-200"
+                              : "bg-slate-200 dark:bg-slate-700 text-[#3B4A45] dark:text-slate-200"
                           }`}
                         >
                           {item.chosenLabel ? item.chosenLabel : "-"}
@@ -1239,12 +1250,12 @@ export function CatExamClient({
                 )}
               </div>
 
-              <div className="px-5 py-4 border-t border-[#DDE6E0] dark:border-[#223630] flex flex-wrap items-center justify-between gap-2.5 bg-[#F8FAF9] dark:bg-[#08110F]">
+              <div className="px-5 py-4 border-t border-[#E5E3DB] dark:border-[#25302C] flex flex-wrap items-center justify-between gap-2.5 bg-[#FAF9F5] dark:bg-[#0C100F]">
                 <button
                   type="button"
                   disabled={submitting}
                   onClick={() => setConfirmOpen(false)}
-                  className="min-h-[44px] px-4 rounded-lg border border-[#DDE6E0] dark:border-[#223630] bg-white dark:bg-[#182723] text-[#0D1F1B] dark:text-slate-100 text-sm font-semibold"
+                  className="min-h-[44px] px-4 rounded-lg border border-[#E5E3DB] dark:border-[#25302C] bg-white dark:bg-[#1B2320] text-[#101A17] dark:text-slate-100 text-sm font-semibold"
                 >
                   Kembali Kerjakan
                 </button>
@@ -1274,7 +1285,7 @@ export function CatExamClient({
       {/* Strict Mode: Floating Local Webcam Monitor (Bottom-Right) */}
       {strictMode && strictReady && (
         <div
-          className={`fixed bottom-4 right-4 z-40 w-40 sm:w-48 rounded-2xl overflow-hidden bg-[#0a1f1b] border-2 shadow-2xl pointer-events-none ${
+          className={`fixed bottom-4 right-4 z-40 w-40 sm:w-48 rounded-2xl overflow-hidden bg-[#131917] border-2 shadow-2xl pointer-events-none ${
             cameraBlankSec >= 10 ? "border-amber-400" : "border-emerald-500"
           }`}
         >
@@ -1292,7 +1303,7 @@ export function CatExamClient({
             </span>
           </div>
           {cameraBlankSec >= 10 && (
-            <div className="px-2 py-1 bg-amber-500 text-[#0d1f1b] text-[10px] font-extrabold leading-tight">
+            <div className="px-2 py-1 bg-amber-500 text-[#101A17] text-[10px] font-extrabold leading-tight">
               Kamera gelap/blank! Perbaiki dalam {Math.max(0, 60 - cameraBlankSec)} dtk
             </div>
           )}
@@ -1312,19 +1323,19 @@ export function CatExamClient({
           aria-modal="true"
           className="fixed inset-0 z-50 bg-rose-950/85 backdrop-blur-xs flex items-center justify-center p-4"
         >
-          <div className="w-full max-w-md rounded-3xl bg-white dark:bg-[#101b18] border-2 border-rose-500 p-6 space-y-4 shadow-2xl text-center">
+          <div className="w-full max-w-md rounded-2xl bg-white dark:bg-[#131917] border-2 border-rose-500 p-6 space-y-4 shadow-2xl text-center">
             <div className="inline-flex items-center justify-center gap-1.5 px-3 py-1 rounded-full bg-rose-600 text-white text-xs font-extrabold">
               <IconShield className="w-3.5 h-3.5 shrink-0" />
               <span>PELANGGARAN MODE KETAT ({violationAlert.count}/3)</span>
             </div>
-            <h2 className="text-lg font-extrabold text-[#0D1F1B] dark:text-white">
+            <h2 className="text-lg font-extrabold text-[#101A17] dark:text-white">
               {violationAlert.autoSubmitting
                 ? "Batas Pelanggaran Tercapai!"
                 : violationAlert.count === 2
                 ? "Peringatan Terakhir!"
                 : "Fokus Kembali ke Ruang Ujian!"}
             </h2>
-            <p className="text-sm text-[#49605a] dark:text-slate-300 leading-relaxed">
+            <p className="text-sm text-[#3B4A45] dark:text-slate-300 leading-relaxed">
               {violationAlert.reason}
             </p>
             {violationAlert.autoSubmitting ? (
@@ -1340,7 +1351,7 @@ export function CatExamClient({
                     await toggleFullscreen();
                   }
                 }}
-                className="w-full min-h-[44px] rounded-xl bg-[#0a1f1b] hover:bg-[#182723] text-[#5EEAD4] text-sm font-extrabold"
+                className="w-full min-h-[44px] rounded-xl bg-[#117560] hover:bg-[#0D5D4C] dark:bg-[#5EEAD4] dark:hover:bg-[#34D8C1] text-white dark:text-[#0C100F] text-sm font-semibold transition-colors"
               >
                 Kembali ke Layar Penuh &amp; Lanjutkan Ujian
               </button>

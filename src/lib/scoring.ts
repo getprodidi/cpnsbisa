@@ -109,30 +109,34 @@ export function getInitials(name: string): string {
   return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
 }
 
-export function formatTodayIso(): string {
-  const now = new Date();
-  const y = now.getFullYear();
-  const m = String(now.getMonth() + 1).padStart(2, "0");
-  const d = String(now.getDate()).padStart(2, "0");
+const WIB_OFFSET_MS = 7 * 60 * 60 * 1000;
+
+function formatWibDateFromUtcMs(utcMs: number): string {
+  const wib = new Date(utcMs + WIB_OFFSET_MS);
+  const y = wib.getUTCFullYear();
+  const m = String(wib.getUTCMonth() + 1).padStart(2, "0");
+  const d = String(wib.getUTCDate()).padStart(2, "0");
   return `${y}-${m}-${d}`;
+}
+
+export function formatTodayIso(): string {
+  return formatWibDateFromUtcMs(Date.now());
 }
 
 export function computeStreak(activityDates: string[]): number {
   if (activityDates.length === 0) return 0;
   const set = new Set(activityDates);
-  const cursor = new Date();
+  const oneDayMs = 24 * 60 * 60 * 1000;
+  let cursorMs = Date.now();
   let streak = 0;
 
-  const formatDate = (dt: Date) =>
-    `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, "0")}-${String(dt.getDate()).padStart(2, "0")}`;
-
-  if (!set.has(formatDate(cursor))) {
-    cursor.setDate(cursor.getDate() - 1);
+  if (!set.has(formatWibDateFromUtcMs(cursorMs))) {
+    cursorMs -= oneDayMs;
   }
 
-  while (set.has(formatDate(cursor))) {
+  while (set.has(formatWibDateFromUtcMs(cursorMs))) {
     streak += 1;
-    cursor.setDate(cursor.getDate() - 1);
+    cursorMs -= oneDayMs;
   }
 
   return streak;

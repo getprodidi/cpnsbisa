@@ -51,27 +51,33 @@ export function LoginClient({ nextPath }: LoginClientProps) {
   }
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F5F8F6] dark:bg-[#08110F] text-[#0D1F1B] dark:text-[#F8FAF9]">
-      <header className="px-4 sm:px-6 h-16 flex items-center justify-between max-w-5xl w-full mx-auto">
-        <Link href="/" className="flex items-center gap-2 min-h-[44px] text-[#117560] dark:text-[#5EEAD4]">
-          <CpnsLogoMark className="w-8 h-8" />
-          <span className="font-extrabold text-lg text-[#0D1F1B] dark:text-white">
-            CPNS<span className="text-[#117560] dark:text-[#5EEAD4]">bisa!</span>
-          </span>
-        </Link>
-        <ThemeToggle />
+    <div className="min-h-screen flex flex-col bg-[#FAF9F5] dark:bg-[#0C100F] text-[#101A17] dark:text-[#F2F7F4]">
+      <header className="w-full bg-white dark:bg-[#131917] border-b border-[#E5E3DB] dark:border-[#25302C]">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+          <Link href="/" className="flex items-center gap-2.5 min-h-[44px] text-[#101A17] dark:text-[#F2F7F4]">
+            <span className="w-8 h-8 rounded-lg bg-[#117560] text-white inline-flex items-center justify-center">
+              <CpnsLogoMark className="w-5 h-5" />
+            </span>
+            <span className="font-extrabold text-lg">
+              CPNS<span className="text-[#0F6855] dark:text-[#6EE0CC]">bisa!</span>
+            </span>
+          </Link>
+          <ThemeToggle compact />
+        </div>
       </header>
 
-      <main id="main-content" className="flex-1 flex items-center justify-center px-4 py-8">
-        <div className="w-full max-w-md bg-white dark:bg-[#101b18] border border-[#DDE6E0] dark:border-[#223630] rounded-2xl p-6 sm:p-8 shadow-sm space-y-6">
-          <div>
+      <main id="main-content" className="flex-1 flex items-center justify-center px-4 py-10">
+        <div className="w-full max-w-md bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] rounded-2xl p-6 sm:p-8 shadow-xs space-y-6">
+          <div className="space-y-1.5">
             {nextPath.startsWith("/duel/") && (
-              <span className="inline-block mb-2 px-3 py-1 rounded-full bg-[#E6F4F0] dark:bg-[#102b25] text-[#0A5042] dark:text-[#5EEAD4] text-xs font-extrabold">
+              <span className="inline-block mb-1.5 px-2.5 py-0.5 rounded-md bg-[#EBF3EF] dark:bg-[#172420] text-[#0F6855] dark:text-[#7FD9C8] text-xs font-semibold">
                 Undangan Duel 1v1 • Masuk untuk Gabung
               </span>
             )}
-            <h1 className="text-2xl font-extrabold tracking-tight">Masuk ke CPNSbisa!</h1>
-            <p className="text-sm text-[#49605a] dark:text-[#95ADA5] mt-1">
+            <h1 className="font-editorial text-2xl sm:text-[28px] font-bold tracking-[-0.015em] text-[#101A17] dark:text-[#F2F7F4]">
+              Masuk ke CPNSbisa!
+            </h1>
+            <p className="text-sm text-[#525E59] dark:text-[#9FB2AA]">
               Lanjutkan progres latihan SKD, SKB, dan pantau peringkatmu.
             </p>
           </div>
@@ -79,7 +85,7 @@ export function LoginClient({ nextPath }: LoginClientProps) {
           {error && (
             <div
               role="alert"
-              className="p-3.5 rounded-lg bg-[#FEE2E2] dark:bg-red-950/50 border border-red-300 dark:border-red-800 text-sm font-medium text-[#B91C1C] dark:text-[#F87171]"
+              className="p-3.5 rounded-xl bg-rose-50 dark:bg-rose-950/50 border border-rose-300 dark:border-rose-800 text-sm font-medium text-rose-700 dark:text-rose-300"
             >
               {error}
             </div>
@@ -87,7 +93,7 @@ export function LoginClient({ nextPath }: LoginClientProps) {
 
           <form onSubmit={handleSubmit} className="space-y-4">
             <div className="space-y-1.5">
-              <label htmlFor="login-email" className="block text-sm font-semibold">
+              <label htmlFor="login-email" className="block text-sm font-semibold text-[#101A17] dark:text-[#F2F7F4]">
                 Alamat Email
               </label>
               <input
@@ -98,12 +104,12 @@ export function LoginClient({ nextPath }: LoginClientProps) {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="nama@email.com"
-                className="w-full min-h-[44px] px-3.5 rounded-lg text-sm bg-[#F5F8F6] dark:bg-[#182723] border border-[#DDE6E0] dark:border-[#223630]"
+                className="w-full min-h-[44px] px-3.5 rounded-xl text-sm bg-white dark:bg-[#131917] border border-[#7B8C84] dark:border-[#62786F] text-[#101A17] dark:text-[#F2F7F4] placeholder:text-[#525E59] dark:placeholder:text-[#9FB2AA]"
               />
             </div>
 
             <div className="space-y-1.5">
-              <label htmlFor="login-password" className="block text-sm font-semibold">
+              <label htmlFor="login-password" className="block text-sm font-semibold text-[#101A17] dark:text-[#F2F7F4]">
                 Kata Sandi
               </label>
               <input
@@ -114,22 +120,22 @@ export function LoginClient({ nextPath }: LoginClientProps) {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="Masukkan kata sandi"
-                className="w-full min-h-[44px] px-3.5 rounded-lg text-sm bg-[#F5F8F6] dark:bg-[#182723] border border-[#DDE6E0] dark:border-[#223630]"
+                className="w-full min-h-[44px] px-3.5 rounded-xl text-sm bg-white dark:bg-[#131917] border border-[#7B8C84] dark:border-[#62786F] text-[#101A17] dark:text-[#F2F7F4] placeholder:text-[#525E59] dark:placeholder:text-[#9FB2AA]"
               />
             </div>
 
             <button
               type="submit"
               disabled={loading}
-              className="w-full min-h-[46px] rounded-lg bg-[#117560] hover:bg-[#0A5042] disabled:opacity-60 text-white text-sm font-semibold transition-colors"
+              className="w-full min-h-[46px] rounded-xl bg-[#117560] hover:bg-[#0D5D4C] dark:bg-[#5EEAD4] dark:hover:bg-[#34D8C1] disabled:opacity-60 text-white dark:text-[#0C100F] text-sm font-semibold transition-colors"
             >
               {loading ? "Memverifikasi akun..." : "Masuk Sekarang"}
             </button>
           </form>
 
-          <p className="text-sm text-center text-[#49605a] dark:text-[#95ADA5]">
+          <p className="text-sm text-center text-[#525E59] dark:text-[#9FB2AA]">
             Belum punya akun?{" "}
-            <Link href={registerHref} className="font-semibold text-[#117560] dark:text-[#5EEAD4] hover:underline">
+            <Link href={registerHref} className="font-semibold text-[#0F6855] dark:text-[#6EE0CC] hover:underline">
               Daftar akun gratis
             </Link>
           </p>

@@ -371,10 +371,10 @@ export function AlatBerkasClient() {
         <button
           type="button"
           onClick={() => setActiveTab("image")}
-          className={`w-full sm:w-auto min-h-[44px] px-4 sm:px-5 rounded-xl sm:rounded-full text-xs sm:text-sm font-extrabold transition-colors text-left sm:text-center ${
+          className={`w-full sm:w-auto min-h-[44px] px-4 sm:px-5 rounded-xl text-xs sm:text-sm font-semibold transition-colors text-left sm:text-center border ${
             activeTab === "image"
-              ? "bg-[#0a1f1b] text-[#5EEAD4] shadow-sm"
-              : "bg-white dark:bg-[#101b18] border border-[#DDE6E0] dark:border-[#223630] text-[#49605a] dark:text-slate-300 hover:border-[#117560]"
+              ? "bg-[#117560] dark:bg-[#5EEAD4] text-white dark:text-[#0C100F] border-[#117560] dark:border-[#5EEAD4]"
+              : "bg-white dark:bg-[#131917] border-[#E5E3DB] dark:border-[#25302C] text-[#3B4A45] dark:text-[#D8E2DD] hover:border-[#117560]"
           }`}
         >
           1. Kompres &amp; Crop Pasfoto / KTP (JPG)
@@ -382,10 +382,10 @@ export function AlatBerkasClient() {
         <button
           type="button"
           onClick={() => setActiveTab("pdf")}
-          className={`w-full sm:w-auto min-h-[44px] px-4 sm:px-5 rounded-xl sm:rounded-full text-xs sm:text-sm font-extrabold transition-colors text-left sm:text-center ${
+          className={`w-full sm:w-auto min-h-[44px] px-4 sm:px-5 rounded-xl text-xs sm:text-sm font-semibold transition-colors text-left sm:text-center border ${
             activeTab === "pdf"
-              ? "bg-[#0a1f1b] text-[#5EEAD4] shadow-sm"
-              : "bg-white dark:bg-[#101b18] border border-[#DDE6E0] dark:border-[#223630] text-[#49605a] dark:text-slate-300 hover:border-[#117560]"
+              ? "bg-[#117560] dark:bg-[#5EEAD4] text-white dark:text-[#0C100F] border-[#117560] dark:border-[#5EEAD4]"
+              : "bg-white dark:bg-[#131917] border-[#E5E3DB] dark:border-[#25302C] text-[#3B4A45] dark:text-[#D8E2DD] hover:border-[#117560]"
           }`}
         >
           2. Cek Validitas &amp; Ukuran PDF SSCASN
@@ -396,10 +396,10 @@ export function AlatBerkasClient() {
       {activeTab === "image" && (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
           {/* Controls */}
-          <section className="lg:col-span-5 bg-white dark:bg-[#101b18] border border-[#DDE6E0] dark:border-[#223630] rounded-2xl p-5 space-y-5">
+          <section className="lg:col-span-5 bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] rounded-2xl p-5 space-y-5">
             <div>
               <h2 className="text-base font-extrabold">Pilih Preset Resmi SSCASN</h2>
-              <p className="text-xs text-[#49605a] dark:text-slate-400 mt-0.5">
+              <p className="text-xs text-[#3B4A45] dark:text-slate-400 mt-0.5">
                 Otomatis atur dimensi, rasio, dan kompresi ke bawah batas maksimal KB SSCASN.
               </p>
             </div>
@@ -414,17 +414,17 @@ export function AlatBerkasClient() {
                     onClick={() => handlePresetChange(p.id)}
                     className={`text-left p-3.5 rounded-xl border transition-all ${
                       selected
-                        ? "bg-[#E6F4F0] dark:bg-[#102b25]/60 border-[#117560] dark:border-[#5EEAD4]"
-                        : "bg-[#F8FAF9] dark:bg-[#08110F] border-[#DDE6E0] dark:border-[#223630] hover:border-[#117560]"
+                        ? "bg-[#EBF3EF] dark:bg-[#172420]/60 border-[#117560] dark:border-[#5EEAD4]"
+                        : "bg-[#FAF9F5] dark:bg-[#0C100F] border-[#E5E3DB] dark:border-[#25302C] hover:border-[#117560]"
                     }`}
                   >
                     <div className="flex items-center justify-between gap-2">
                       <span className="text-sm font-extrabold">{p.label}</span>
-                      <span className="px-2 py-0.5 rounded-md bg-[#0a1f1b] text-[#5EEAD4] text-[11px] font-extrabold tabular-nums">
+                      <span className="px-2 py-0.5 rounded-md bg-[#EBF3EF] dark:bg-[#172420] border border-[#C6DED4] dark:border-[#2A423A] text-[#0F6855] dark:text-[#7FD9C8] text-[11px] font-bold tabular-nums">
                         &le; {p.maxKb} KB
                       </span>
                     </div>
-                    <p className="text-xs text-[#49605a] dark:text-slate-400 mt-1">{p.desc}</p>
+                    <p className="text-xs text-[#3B4A45] dark:text-slate-400 mt-1">{p.desc}</p>
                   </button>
                 );
               })}
@@ -434,15 +434,15 @@ export function AlatBerkasClient() {
             <div className="space-y-2">
               <label
                 htmlFor="sscasn-img-input"
-                className="block w-full cursor-pointer rounded-2xl border-2 border-dashed border-[#117560]/50 hover:border-[#117560] bg-[#F8FAF9] dark:bg-[#08110F] p-6 text-center transition-colors"
+                className="block w-full cursor-pointer rounded-2xl border-2 border-dashed border-[#117560]/50 hover:border-[#117560] bg-[#FAF9F5] dark:bg-[#0C100F] p-6 text-center transition-colors"
               >
-                <div className="w-10 h-10 mx-auto mb-2 rounded-xl bg-[#E6F4F0] dark:bg-[#102b25] text-[#117560] dark:text-[#5EEAD4] flex items-center justify-center" aria-hidden="true">
+                <div className="w-10 h-10 mx-auto mb-2 rounded-xl bg-[#EBF3EF] dark:bg-[#172420] text-[#117560] dark:text-[#5EEAD4] flex items-center justify-center" aria-hidden="true">
                   <IconUpload className="w-5 h-5" />
                 </div>
                 <p className="text-sm font-extrabold text-[#117560] dark:text-[#5EEAD4]">
                   {origFile ? "Ganti Foto / Gambar Lain" : "Pilih Pasfoto / Scan KTP dari HP atau Laptop"}
                 </p>
-                <p className="text-xs text-[#49605a] dark:text-slate-400 mt-1">
+                <p className="text-xs text-[#3B4A45] dark:text-slate-400 mt-1">
                   Mendukung JPG, JPEG, PNG, WEBP • Hasil otomatis diubah ke JPG SSCASN
                 </p>
                 <input
@@ -460,7 +460,7 @@ export function AlatBerkasClient() {
 
             {/* Crop vertical offset control when aspect ratio preset is active */}
             {preset.aspectRatio && origFile && (
-              <div className="space-y-1.5 pt-1 border-t border-[#DDE6E0] dark:border-[#223630]">
+              <div className="space-y-1.5 pt-1 border-t border-[#E5E3DB] dark:border-[#25302C]">
                 <div className="flex items-center justify-between text-xs font-bold">
                   <label htmlFor="crop-offset">Posisi Crop Vertikal (Atas / Bawah)</label>
                   <span className="tabular-nums text-[#117560] dark:text-[#5EEAD4]">
@@ -476,7 +476,7 @@ export function AlatBerkasClient() {
                   onChange={(e) => handleOffsetChange(Number(e.target.value))}
                   className="w-full accent-[#117560]"
                 />
-                <p className="text-[11px] text-[#49605a] dark:text-slate-400">
+                <p className="text-[11px] text-[#3B4A45] dark:text-slate-400">
                   Geser jika kepala atau bahu terlalu terpotong pada rasio {preset.label}.
                 </p>
               </div>
@@ -484,14 +484,14 @@ export function AlatBerkasClient() {
           </section>
 
           {/* Preview & Download */}
-          <section className="lg:col-span-7 bg-white dark:bg-[#101b18] border border-[#DDE6E0] dark:border-[#223630] rounded-2xl p-5 flex flex-col justify-between gap-5">
+          <section className="lg:col-span-7 bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] rounded-2xl p-5 flex flex-col justify-between gap-5">
             {!origFile ? (
               <div className="flex-1 flex flex-col items-center justify-center text-center py-12 px-4 space-y-3">
-                <div className="w-16 h-16 rounded-2xl bg-[#E6F4F0] dark:bg-[#102b25] text-[#117560] dark:text-[#5EEAD4] flex items-center justify-center" aria-hidden="true">
+                <div className="w-16 h-16 rounded-2xl bg-[#EBF3EF] dark:bg-[#172420] text-[#117560] dark:text-[#5EEAD4] flex items-center justify-center" aria-hidden="true">
                   <IconShield className="w-8 h-8" />
                 </div>
                 <h3 className="text-base font-extrabold">Siap Kompres Berkas Anti-TMS</h3>
-                <p className="text-xs sm:text-sm text-[#49605a] dark:text-slate-400 max-w-md">
+                <p className="text-xs sm:text-sm text-[#3B4A45] dark:text-slate-400 max-w-md">
                   Upload pasfoto atau KTP kamu di sebelah kiri untuk langsung melihat perbandingan
                   ukuran sebelum dan sesudah kompresi ke batas resmi SSCASN.
                 </p>
@@ -500,9 +500,9 @@ export function AlatBerkasClient() {
               <>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   {/* Original */}
-                  <div className="rounded-xl bg-[#F8FAF9] dark:bg-[#08110F] border border-[#DDE6E0] dark:border-[#223630] p-3.5 space-y-2.5">
+                  <div className="rounded-xl bg-[#FAF9F5] dark:bg-[#0C100F] border border-[#E5E3DB] dark:border-[#25302C] p-3.5 space-y-2.5">
                     <div className="flex items-center justify-between text-xs font-bold">
-                      <span className="text-[#49605a] dark:text-slate-400">FILE ASLI</span>
+                      <span className="text-[#3B4A45] dark:text-slate-400">FILE ASLI</span>
                       <span className="tabular-nums">{formatKb(origFile.size)}</span>
                     </div>
                     {origPreviewUrl && (
@@ -518,14 +518,14 @@ export function AlatBerkasClient() {
                       </div>
                     )}
                     {origDims && (
-                      <p className="text-[11px] text-center text-[#49605a] dark:text-slate-400 tabular-nums">
+                      <p className="text-[11px] text-center text-[#3B4A45] dark:text-slate-400 tabular-nums">
                         {origDims.w} × {origDims.h} px
                       </p>
                     )}
                   </div>
 
                   {/* Compressed Output */}
-                  <div className="rounded-xl bg-[#F8FAF9] dark:bg-[#08110F] border-2 border-[#117560]/50 dark:border-[#5EEAD4]/50 p-3.5 space-y-2.5">
+                  <div className="rounded-xl bg-[#FAF9F5] dark:bg-[#0C100F] border-2 border-[#117560]/50 dark:border-[#5EEAD4]/50 p-3.5 space-y-2.5">
                     <div className="flex items-center justify-between text-xs font-extrabold">
                       <span className="text-[#117560] dark:text-[#5EEAD4]">HASIL SIAP SSCASN</span>
                       <span
@@ -551,7 +551,7 @@ export function AlatBerkasClient() {
                       </div>
                     )}
                     {outDims && (
-                      <p className="text-[11px] text-center text-[#49605a] dark:text-slate-400 tabular-nums">
+                      <p className="text-[11px] text-center text-[#3B4A45] dark:text-slate-400 tabular-nums">
                         {outDims.w} × {outDims.h} px • Kualitas JPG {outQuality}%
                       </p>
                     )}
@@ -559,25 +559,25 @@ export function AlatBerkasClient() {
                 </div>
 
                 {/* Result Status & Download Button */}
-                <div className="rounded-xl bg-[#0a1f1b] text-white p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div className="rounded-xl bg-[#EBF3EF] dark:bg-[#172420] border border-[#C6DED4] dark:border-[#2A423A] text-[#101A17] dark:text-[#F2F7F4] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                   <div>
                     <div className="flex items-center gap-2">
                       <span
-                        className={`px-2 py-0.5 rounded text-[11px] font-extrabold ${
+                        className={`px-2 py-0.5 rounded-md text-[11px] font-bold ${
                           isOutputUnderLimit
-                            ? "bg-[#5EEAD4] text-[#0d1f1b]"
-                            : "bg-rose-500 text-white"
+                            ? "bg-[#15803D] text-white"
+                            : "bg-rose-600 text-white"
                         }`}
                       >
                         {isOutputUnderLimit ? "LOLOS BATAS SSCASN" : "MASIH DI ATAS BATAS"}
                       </span>
                       {outSize !== null && origFile.size > outSize && (
-                        <span className="text-xs font-bold text-emerald-300 tabular-nums">
+                        <span className="text-xs font-bold text-[#0F6855] dark:text-[#7FD9C8] tabular-nums">
                           Hemat {Math.round(((origFile.size - outSize) / origFile.size) * 100)}%
                         </span>
                       )}
                     </div>
-                    <p className="text-xs text-slate-300 mt-1">
+                    <p className="text-xs text-[#3B4A45] dark:text-[#9FB2AA] mt-1">
                       Target {preset.label}: maksimal {preset.maxKb} KB format JPG.
                     </p>
                   </div>
@@ -585,7 +585,7 @@ export function AlatBerkasClient() {
                     type="button"
                     disabled={processingImg || !outUrl}
                     onClick={handleDownloadCompressed}
-                    className="min-h-[44px] px-5 rounded-xl bg-[#5EEAD4] hover:bg-[#2DD4BF] disabled:opacity-50 text-[#0d1f1b] text-sm font-extrabold transition-colors shrink-0"
+                    className="min-h-[44px] px-5 rounded-xl bg-[#117560] hover:bg-[#0D5D4C] dark:bg-[#5EEAD4] dark:hover:bg-[#34D8C1] disabled:opacity-50 text-white dark:text-[#0C100F] text-sm font-semibold transition-colors shrink-0"
                   >
                     {processingImg ? "Memproses..." : "Unduh JPG Siap Upload"}
                   </button>
@@ -599,10 +599,10 @@ export function AlatBerkasClient() {
       {/* TAB 2: PDF VALIDATOR SSCASN */}
       {activeTab === "pdf" && (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
-          <section className="lg:col-span-5 bg-white dark:bg-[#101b18] border border-[#DDE6E0] dark:border-[#223630] rounded-2xl p-5 space-y-4">
+          <section className="lg:col-span-5 bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] rounded-2xl p-5 space-y-4">
             <div>
               <h2 className="text-base font-extrabold">Cek Validitas &amp; Ukuran PDF SSCASN</h2>
-              <p className="text-xs text-[#49605a] dark:text-slate-400 mt-0.5">
+              <p className="text-xs text-[#3B4A45] dark:text-slate-400 mt-0.5">
                 Pastikan file PDF tidak korup (header %PDF valid) dan tidak melewati batas KB portal
                 SSCASN agar terhindar dari gagal unggah / TMS.
               </p>
@@ -616,7 +616,7 @@ export function AlatBerkasClient() {
                 id="pdf-rule-select"
                 value={pdfRuleId}
                 onChange={(e) => setPdfRuleId(e.target.value)}
-                className="w-full min-h-[44px] py-2.5 px-3 rounded-xl bg-[#F8FAF9] dark:bg-[#08110F] border border-[#DDE6E0] dark:border-[#223630] text-sm font-bold"
+                className="w-full min-h-[44px] py-2.5 px-3 rounded-xl bg-[#FAF9F5] dark:bg-[#131917] border border-[#7B8C84] dark:border-[#62786F] text-sm font-bold"
               >
                 {PDF_RULES.map((r) => (
                   <option key={r.id} value={r.id}>
@@ -624,22 +624,22 @@ export function AlatBerkasClient() {
                   </option>
                 ))}
               </select>
-              <p className="text-xs text-[#49605a] dark:text-slate-400 leading-relaxed">
+              <p className="text-xs text-[#3B4A45] dark:text-slate-400 leading-relaxed">
                 {activePdfRule.note}
               </p>
             </div>
 
             <label
               htmlFor="sscasn-pdf-input"
-              className="block w-full cursor-pointer rounded-2xl border-2 border-dashed border-[#117560]/50 hover:border-[#117560] bg-[#F8FAF9] dark:bg-[#08110F] p-6 text-center transition-colors"
+              className="block w-full cursor-pointer rounded-2xl border-2 border-dashed border-[#117560]/50 hover:border-[#117560] bg-[#FAF9F5] dark:bg-[#0C100F] p-6 text-center transition-colors"
             >
-              <div className="w-10 h-10 mx-auto mb-2 rounded-xl bg-[#E6F4F0] dark:bg-[#102b25] text-[#117560] dark:text-[#5EEAD4] flex items-center justify-center" aria-hidden="true">
+              <div className="w-10 h-10 mx-auto mb-2 rounded-xl bg-[#EBF3EF] dark:bg-[#172420] text-[#117560] dark:text-[#5EEAD4] flex items-center justify-center" aria-hidden="true">
                 <IconBook className="w-5 h-5" />
               </div>
               <p className="text-sm font-extrabold text-[#117560] dark:text-[#5EEAD4]">
                 Pilih 1 atau Beberapa File PDF untuk Dicek
               </p>
-              <p className="text-xs text-[#49605a] dark:text-slate-400 mt-1">
+              <p className="text-xs text-[#3B4A45] dark:text-slate-400 mt-1">
                 Cek instan tanpa upload ke internet (100% lokal di perangkatmu)
               </p>
               <input
@@ -653,7 +653,7 @@ export function AlatBerkasClient() {
             </label>
           </section>
 
-          <section className="lg:col-span-7 bg-white dark:bg-[#101b18] border border-[#DDE6E0] dark:border-[#223630] rounded-2xl p-5 space-y-4">
+          <section className="lg:col-span-7 bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] rounded-2xl p-5 space-y-4">
             <div className="flex items-center justify-between gap-2">
               <h3 className="text-base font-extrabold">Hasil Pengecekan Berkas PDF</h3>
               {pdfResults.length > 0 && (
@@ -668,9 +668,9 @@ export function AlatBerkasClient() {
             </div>
 
             {pdfResults.length === 0 ? (
-              <div className="rounded-xl bg-[#F8FAF9] dark:bg-[#08110F] border border-[#DDE6E0] dark:border-[#223630] p-8 text-center space-y-2">
+              <div className="rounded-xl bg-[#FAF9F5] dark:bg-[#0C100F] border border-[#E5E3DB] dark:border-[#25302C] p-8 text-center space-y-2">
                 <p className="text-sm font-bold">Belum ada file PDF dicek.</p>
-                <p className="text-xs text-[#49605a] dark:text-slate-400">
+                <p className="text-xs text-[#3B4A45] dark:text-slate-400">
                   Pilih file PDF Ijazah, Transkrip, Surat Lamaran, atau Akreditasi kamu untuk cek
                   status kelayakan SSCASN secara instan.
                 </p>
@@ -698,7 +698,7 @@ export function AlatBerkasClient() {
                           {ok ? "✓ SIAP UPLOAD" : "✕ PERLU PERBAIKAN"}
                         </span>
                       </div>
-                      <div className="flex flex-wrap items-center gap-3 text-xs font-semibold text-[#49605a] dark:text-slate-300">
+                      <div className="flex flex-wrap items-center gap-3 text-xs font-semibold text-[#3B4A45] dark:text-slate-300">
                         <span>Kategori: {res.ruleLabel}</span>
                         <span className="tabular-nums">
                           Ukuran: <strong>{formatKb(res.sizeBytes)}</strong> (Maks {res.maxKb} KB)

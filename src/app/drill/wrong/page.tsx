@@ -100,9 +100,9 @@ export default async function WrongDrillPage() {
       <div className="space-y-4">
         <Link
           href="/bookmarks"
-          className="inline-flex items-center text-sm font-semibold text-[#117560] dark:text-[#5EEAD4] hover:underline"
+          className="inline-flex items-center min-h-[44px] text-sm font-semibold text-[#117560] dark:text-[#5EEAD4] hover:underline"
         >
-          ← Kembali ke Bookmark &amp; Soal Salah
+          Kembali ke Bookmark &amp; Soal Salah
         </Link>
         <WrongDrillClient questions={Array.from(seen.values())} />
       </div>

@@ -47,20 +47,20 @@ export function getTightnessBadge(pelamarPerKuota: number): {
     return {
       label: "Sangat Ketat",
       className:
-        "bg-[#FEE2E2] dark:bg-rose-950/60 text-[#B91C1C] dark:text-[#F87171] border border-rose-200 dark:border-rose-800/60",
+        "bg-rose-50 dark:bg-rose-950/35 text-rose-700 dark:text-rose-300 border border-rose-200/80 dark:border-rose-800/50",
     };
   }
   if (pelamarPerKuota >= 5) {
     return {
       label: "Menengah",
       className:
-        "bg-[#FEF3C7] dark:bg-amber-950/60 text-[#92400E] dark:text-[#FACC15] border border-amber-200 dark:border-amber-800/60",
+        "bg-amber-50 dark:bg-amber-950/35 text-amber-800 dark:text-amber-300 border border-amber-200/80 dark:border-amber-800/50",
     };
   }
   return {
     label: "Relatif Longgar",
     className:
-      "bg-[#DCFCE7] dark:bg-emerald-950/60 text-[#15803D] dark:text-[#4ADE80] border border-emerald-200 dark:border-emerald-800/60",
+      "bg-emerald-50 dark:bg-emerald-950/35 text-emerald-800 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/50",
   };
 }
 
@@ -102,23 +102,23 @@ export function BknPelamarBoard({
   return (
     <section
       aria-label="Statistik Pelamar dan Submit Resmi BKN 2026"
-      className="rounded-2xl sm:rounded-3xl bg-white dark:bg-[#101b18] border border-[#DDE6E0] dark:border-[#223630] overflow-hidden"
+      className="rounded-2xl bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] overflow-hidden"
     >
       {/* Top Summary Bar */}
-      <div className="p-4 sm:p-5 bg-[#F8FAF9] dark:bg-[#0D1F1B] border-b border-[#DDE6E0] dark:border-[#223630] flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+      <div className="p-4 sm:p-5 bg-[#FCFBF8] dark:bg-[#161E1B] border-b border-[#E5E3DB] dark:border-[#25302C] flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div className="space-y-1.5 min-w-0">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="px-2.5 py-0.5 rounded-md bg-[#0a1f1b] dark:bg-[#5EEAD4] text-[#5EEAD4] dark:text-[#0d1f1b] text-[11px] font-extrabold tracking-wide uppercase">
-              DATA RESMI BKN
+            <span className="px-2 py-0.5 rounded-md bg-[#EBF3EF] dark:bg-[#172420] border border-[#C6DED4] dark:border-[#2A423A] text-[#0F6855] dark:text-[#7FD9C8] text-[11px] font-semibold">
+              Data resmi BKN
             </span>
-            <span className="text-xs font-semibold text-[#49605a] dark:text-[#95ADA5]">
+            <span className="text-xs font-medium text-[#525E59] dark:text-[#9FB2AA]">
               Per {BKN_PELAMAR_2026_TOTALS.asOf}
             </span>
           </div>
-          <h2 className="text-base sm:text-lg font-extrabold text-[#0D1F1B] dark:text-white leading-snug">
+          <h2 className="font-editorial text-lg sm:text-xl font-bold text-[#101A17] dark:text-[#F2F7F4] leading-snug">
             Jumlah Pelamar &amp; Submit CASN Nasional 2026 ({rows.length} Instansi)
           </h2>
-          <p className="text-xs text-[#49605a] dark:text-[#95ADA5] leading-relaxed">
+          <p className="text-xs text-[#525E59] dark:text-[#9FB2AA] leading-relaxed">
             Bandingkan jumlah pelamar, progres submit, dan estimasi keketatan per kursi dari seluruh
             instansi pusat sebelum mengunci pilihan formasi.
           </p>
@@ -126,17 +126,17 @@ export function BknPelamarBoard({
 
         <div className="flex flex-col sm:flex-row sm:items-center gap-3 shrink-0">
           <div className="grid grid-cols-2 gap-2.5 sm:gap-3">
-            <div className="rounded-xl bg-white dark:bg-[#101b18] border border-[#DDE6E0] dark:border-[#223630] px-3.5 py-2.5">
-              <p className="text-[11px] font-bold text-[#49605a] dark:text-[#95ADA5]">Total Pelamar</p>
-              <p className="text-lg sm:text-xl font-extrabold tabular-nums text-[#0D1F1B] dark:text-white leading-tight mt-0.5">
+            <div className="rounded-xl bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] px-3.5 py-2.5">
+              <p className="text-[11px] font-semibold text-[#525E59] dark:text-[#9FB2AA]">Total Pelamar</p>
+              <p className="text-lg sm:text-xl font-extrabold tabular-nums text-[#101A17] dark:text-[#F2F7F4] leading-tight mt-0.5">
                 {fmtNum(BKN_PELAMAR_2026_TOTALS.totalPelamar)}
               </p>
             </div>
-            <div className="rounded-xl bg-white dark:bg-[#101b18] border border-[#DDE6E0] dark:border-[#223630] px-3.5 py-2.5">
-              <p className="text-[11px] font-bold text-[#49605a] dark:text-[#95ADA5]">
+            <div className="rounded-xl bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] px-3.5 py-2.5">
+              <p className="text-[11px] font-semibold text-[#525E59] dark:text-[#9FB2AA]">
                 Sudah Submit ({fmtRatio(BKN_PELAMAR_2026_TOTALS.submitPct)}%)
               </p>
-              <p className="text-lg sm:text-xl font-extrabold tabular-nums text-[#117560] dark:text-[#5EEAD4] leading-tight mt-0.5">
+              <p className="text-lg sm:text-xl font-extrabold tabular-nums text-[#101A17] dark:text-[#F2F7F4] leading-tight mt-0.5">
                 {fmtNum(BKN_PELAMAR_2026_TOTALS.totalSubmit)}
               </p>
             </div>
@@ -147,7 +147,7 @@ export function BknPelamarBoard({
               type="button"
               onClick={() => setExpanded((prev) => !prev)}
               aria-expanded={expanded}
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 min-h-[44px] px-4 rounded-xl bg-[#117560] hover:bg-[#0A5042] active:bg-[#0A5042] text-white text-xs sm:text-sm font-extrabold transition-colors whitespace-nowrap"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 min-h-[44px] px-4 rounded-xl bg-[#117560] hover:bg-[#0D5D4C] dark:bg-[#5EEAD4] dark:hover:bg-[#34D8C1] text-white dark:text-[#0C100F] text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap"
             >
               <span>{expanded ? "Tutup Tabel 22 Instansi" : "Lihat Peta 22 Instansi"}</span>
               <span aria-hidden="true">{expanded ? "▴" : "▾"}</span>
@@ -173,10 +173,10 @@ export function BknPelamarBoard({
                     type="button"
                     onClick={() => setSortBy(opt.id)}
                     aria-pressed={active}
-                    className={`shrink-0 min-h-[40px] px-3.5 rounded-xl text-xs font-bold border transition-colors whitespace-nowrap ${
+                    className={`shrink-0 min-h-[40px] px-3.5 rounded-xl text-xs font-semibold border transition-colors whitespace-nowrap ${
                       active
-                        ? "bg-[#0a1f1b] dark:bg-[#5EEAD4] text-white dark:text-[#0d1f1b] border-transparent"
-                        : "bg-[#F8FAF9] dark:bg-[#0D1F1B] text-[#2d423c] dark:text-[#C3D2C8] border-[#DDE6E0] dark:border-[#223630] hover:border-[#117560]"
+                        ? "bg-[#117560] dark:bg-[#5EEAD4] text-white dark:text-[#0C100F] border-transparent"
+                        : "bg-[#F3F2EC] dark:bg-[#1B2320] text-[#3B4A45] dark:text-[#D8E2DD] border-[#E5E3DB] dark:border-[#25302C] hover:border-[#117560]/50"
                     }`}
                   >
                     {opt.label}
@@ -184,7 +184,7 @@ export function BknPelamarBoard({
                 );
               })}
             </div>
-            <p className="text-[11px] text-[#49605a] dark:text-[#95ADA5]">
+            <p className="text-[11px] text-[#525E59] dark:text-[#9FB2AA]">
               Rasio dihitung dari total pelamar instansi dibagi total kuota instansi di CASN Nasional 2026.
             </p>
           </div>
@@ -199,65 +199,65 @@ export function BknPelamarBoard({
                   key={row.name}
                   className={`rounded-2xl border p-3.5 space-y-3 ${
                     isSelected
-                      ? "bg-[#E6F4F0]/60 dark:bg-[#102b25]/60 border-[#117560] dark:border-[#5EEAD4]"
-                      : "bg-[#F8FAF9] dark:bg-[#0D1F1B] border-[#DDE6E0] dark:border-[#223630]"
+                      ? "bg-[#EBF3EF] dark:bg-[#172420] border-[#117560] dark:border-[#6EE0CC]/60"
+                      : "bg-[#FAF9F5] dark:bg-[#161E1B] border-[#E5E3DB] dark:border-[#25302C]"
                   }`}
                 >
                   <div className="flex items-start justify-between gap-2.5">
                     <div className="flex items-start gap-2.5 min-w-0">
-                      <span className="inline-flex items-center justify-center min-w-[28px] h-7 px-1.5 rounded-lg bg-[#0a1f1b] dark:bg-[#182723] text-[#5EEAD4] text-[11px] font-extrabold tabular-nums shrink-0">
+                      <span className="inline-flex items-center justify-center min-w-[28px] h-7 px-1.5 rounded-lg bg-[#F3F2EC] dark:bg-[#1B2320] border border-[#E5E3DB] dark:border-[#25302C] text-[#24322D] dark:text-[#D8E2DD] text-[11px] font-bold tabular-nums shrink-0">
                         #{idx + 1}
                       </span>
                       <InstansiLogo name={row.name} size="xs" />
                       <div className="min-w-0">
-                        <h3 className="text-sm font-extrabold text-[#0D1F1B] dark:text-white leading-snug break-words">
+                        <h3 className="text-sm font-bold text-[#101A17] dark:text-[#F2F7F4] leading-snug break-words">
                           {row.bknLabel}
                         </h3>
-                        <p className="text-[11px] text-[#49605a] dark:text-[#95ADA5] tabular-nums">
+                        <p className="text-[11px] text-[#525E59] dark:text-[#9FB2AA] tabular-nums">
                           {fmtNum(row.formasiCount)} titik formasi • Submit {fmtRatio(row.submitPct)}%
                         </p>
                       </div>
                     </div>
                     <span
-                      className={`shrink-0 px-2 py-0.5 rounded-md text-[10px] font-extrabold ${badge.className}`}
+                      className={`shrink-0 px-2 py-0.5 rounded-md text-[10px] font-bold ${badge.className}`}
                     >
                       {badge.label}
                     </span>
                   </div>
 
                   <div className="grid grid-cols-3 gap-2 text-center tabular-nums">
-                    <div className="rounded-xl bg-white dark:bg-[#101b18] border border-[#DDE6E0] dark:border-[#223630] py-2 px-1.5">
-                      <p className="text-[10px] font-bold text-[#49605a] dark:text-[#95ADA5]">Pelamar</p>
-                      <p className="text-xs font-extrabold text-[#0D1F1B] dark:text-white mt-0.5">
+                    <div className="rounded-xl bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] py-2 px-1.5">
+                      <p className="text-[10px] font-semibold text-[#525E59] dark:text-[#9FB2AA]">Pelamar</p>
+                      <p className="text-xs font-extrabold text-[#101A17] dark:text-[#F2F7F4] mt-0.5">
                         {fmtNum(row.pelamar)}
                       </p>
                     </div>
-                    <div className="rounded-xl bg-white dark:bg-[#101b18] border border-[#DDE6E0] dark:border-[#223630] py-2 px-1.5">
-                      <p className="text-[10px] font-bold text-[#49605a] dark:text-[#95ADA5]">Submit</p>
-                      <p className="text-xs font-extrabold text-[#117560] dark:text-[#5EEAD4] mt-0.5">
+                    <div className="rounded-xl bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] py-2 px-1.5">
+                      <p className="text-[10px] font-semibold text-[#525E59] dark:text-[#9FB2AA]">Submit</p>
+                      <p className="text-xs font-extrabold text-[#101A17] dark:text-[#F2F7F4] mt-0.5">
                         {fmtNum(row.submit)}
                       </p>
                     </div>
-                    <div className="rounded-xl bg-white dark:bg-[#101b18] border border-[#DDE6E0] dark:border-[#223630] py-2 px-1.5">
-                      <p className="text-[10px] font-bold text-[#49605a] dark:text-[#95ADA5]">Kuota</p>
-                      <p className="text-xs font-extrabold text-[#0D1F1B] dark:text-white mt-0.5">
+                    <div className="rounded-xl bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] py-2 px-1.5">
+                      <p className="text-[10px] font-semibold text-[#525E59] dark:text-[#9FB2AA]">Kuota</p>
+                      <p className="text-xs font-extrabold text-[#101A17] dark:text-[#F2F7F4] mt-0.5">
                         {fmtNum(row.kebutuhan)}
                       </p>
                     </div>
                   </div>
 
                   <div className="flex items-center justify-between gap-2 pt-1">
-                    <span className="text-xs font-bold text-[#2d423c] dark:text-[#C3D2C8] tabular-nums">
+                    <span className="text-xs font-semibold text-[#24322D] dark:text-[#D8E2DD] tabular-nums">
                       Rasio: <strong>{fmtRatio(row.pelamarPerKuota)}</strong> pelamar / kursi
                     </span>
                     {onSelectInstansi ? (
                       <button
                         type="button"
                         onClick={() => onSelectInstansi(row.name)}
-                        className={`inline-flex items-center justify-center min-h-[44px] px-3.5 rounded-xl text-xs font-extrabold transition-colors shrink-0 ${
+                        className={`inline-flex items-center justify-center min-h-[44px] px-3.5 rounded-xl text-xs font-semibold transition-colors shrink-0 ${
                           isSelected
-                            ? "bg-[#0a1f1b] dark:bg-[#5EEAD4] text-white dark:text-[#0d1f1b]"
-                            : "bg-[#117560] hover:bg-[#0A5042] text-white"
+                            ? "bg-[#117560] dark:bg-[#5EEAD4] text-white dark:text-[#0C100F]"
+                            : "bg-white dark:bg-[#1B2320] border border-[#DDDAD0] dark:border-[#25302C] text-[#101A17] dark:text-[#F2F7F4] hover:border-[#117560]"
                         }`}
                       >
                         {isSelected ? "Sedang Difilter" : "Filter Formasi"}
@@ -265,7 +265,7 @@ export function BknPelamarBoard({
                     ) : (
                       <Link
                         href={`/formasi?instansi=${encodeURIComponent(row.name)}`}
-                        className="inline-flex items-center justify-center min-h-[44px] px-3.5 rounded-xl bg-[#117560] hover:bg-[#0A5042] text-white text-xs font-extrabold transition-colors shrink-0"
+                        className="inline-flex items-center justify-center min-h-[44px] px-3.5 rounded-xl bg-white dark:bg-[#1B2320] border border-[#E5E3DB] dark:border-[#25302C] text-[#101A17] dark:text-[#F2F7F4] hover:border-[#117560] text-xs font-bold transition-colors shrink-0"
                       >
                         Lihat Formasi
                       </Link>
@@ -280,7 +280,7 @@ export function BknPelamarBoard({
           <div className="hidden md:block overflow-x-auto">
             <table className="w-full text-sm text-left border-collapse">
               <thead>
-                <tr className="border-b border-[#DDE6E0] dark:border-[#223630] text-[11px] font-extrabold uppercase tracking-wide text-[#49605a] dark:text-[#95ADA5]">
+                <tr className="border-b border-[#E5E3DB] dark:border-[#25302C] text-[11px] font-semibold uppercase tracking-wide text-[#525E59] dark:text-[#9FB2AA]">
                   <th className="py-2.5 pr-3 w-10">#</th>
                   <th className="py-2.5 px-2">Instansi (CASN Nasional 2026)</th>
                   <th className="py-2.5 px-2 text-right">Kuota</th>
@@ -290,7 +290,7 @@ export function BknPelamarBoard({
                   <th className="py-2.5 pl-3 text-right">Aksi</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#DDE6E0] dark:divide-[#223630]">
+              <tbody className="divide-y divide-[#E5E3DB] dark:divide-[#25302C]">
                 {sortedRows.map((row, idx) => {
                   const isSelected = selectedInstansi === row.name;
                   const badge = getTightnessBadge(row.pelamarPerKuota);
@@ -299,42 +299,52 @@ export function BknPelamarBoard({
                       key={row.name}
                       className={
                         isSelected
-                          ? "bg-[#E6F4F0]/70 dark:bg-[#102b25]/60"
-                          : "hover:bg-[#F8FAF9] dark:hover:bg-[#0D1F1B]/60 transition-colors"
+                          ? "bg-[#EBF3EF] dark:bg-[#172420]"
+                          : "hover:bg-[#FAF9F5] dark:hover:bg-[#161E1B] transition-colors"
                       }
                     >
-                      <td className="py-3 pr-3 font-extrabold tabular-nums text-[#117560] dark:text-[#5EEAD4]">
+                      <td className="py-3 pr-3 font-semibold tabular-nums text-[#525E59] dark:text-[#9FB2AA]">
                         {idx + 1}
                       </td>
                       <td className="py-3 px-2">
                         <div className="flex items-center gap-2.5 min-w-0">
                           <InstansiLogo name={row.name} size="xs" />
                           <div className="min-w-0">
-                            <p className="font-bold text-[#0D1F1B] dark:text-white leading-snug">
+                            <p className="font-bold text-[#101A17] dark:text-[#F2F7F4] leading-snug">
                               {row.bknLabel}
                             </p>
-                            <p className="text-[11px] text-[#49605a] dark:text-[#95ADA5] tabular-nums">
+                            <p className="text-[11px] text-[#525E59] dark:text-[#9FB2AA] tabular-nums">
                               {fmtNum(row.formasiCount)} titik formasi • Submit {fmtRatio(row.submitPct)}%
                             </p>
                           </div>
                         </div>
                       </td>
-                      <td className="py-3 px-2 text-right font-bold tabular-nums whitespace-nowrap text-[#0D1F1B] dark:text-slate-100">
+                      <td className="py-3 px-2 text-right font-semibold tabular-nums whitespace-nowrap text-[#24322D] dark:text-[#D8E2DD]">
                         {fmtNum(row.kebutuhan)}
                       </td>
-                      <td className="py-3 px-2 text-right font-extrabold tabular-nums whitespace-nowrap text-[#0D1F1B] dark:text-white">
+                      <td className="py-3 px-2 text-right font-bold tabular-nums whitespace-nowrap text-[#101A17] dark:text-[#F2F7F4]">
                         {fmtNum(row.pelamar)}
                       </td>
-                      <td className="py-3 px-2 text-right font-extrabold tabular-nums whitespace-nowrap text-[#117560] dark:text-[#5EEAD4]">
-                        {fmtNum(row.submit)}
+                      <td className="py-3 px-2 text-right whitespace-nowrap">
+                        <div className="inline-flex flex-col items-end gap-1">
+                          <span className="font-semibold tabular-nums text-[#101A17] dark:text-[#F2F7F4]">
+                            {fmtNum(row.submit)}
+                          </span>
+                          <div className="w-20 h-1.5 rounded-full bg-[#E8EFEA] dark:bg-[#1E2925] overflow-hidden" title={`Progres submit ${fmtRatio(row.submitPct)}%`}>
+                            <div
+                              className="h-full rounded-full bg-[#117560] dark:bg-[#6EE0CC]"
+                              style={{ width: `${Math.min(100, Math.max(4, Math.round(row.submitPct)))}%` }}
+                            />
+                          </div>
+                        </div>
                       </td>
                       <td className="py-3 px-2 text-right whitespace-nowrap">
                         <div className="inline-flex flex-col items-end gap-0.5">
-                          <span className="text-xs font-extrabold tabular-nums text-[#0D1F1B] dark:text-white">
+                          <span className="text-xs font-bold tabular-nums text-[#101A17] dark:text-[#F2F7F4]">
                             {fmtRatio(row.pelamarPerKuota)} : 1
                           </span>
                           <span
-                            className={`px-2 py-0.5 rounded-md text-[10px] font-extrabold ${badge.className}`}
+                            className={`px-2 py-0.5 rounded-md text-[10px] font-bold ${badge.className}`}
                           >
                             {badge.label}
                           </span>
@@ -345,10 +355,10 @@ export function BknPelamarBoard({
                           <button
                             type="button"
                             onClick={() => onSelectInstansi(row.name)}
-                            className={`inline-flex items-center justify-center min-h-[38px] px-3.5 rounded-lg text-xs font-bold transition-colors ${
+                            className={`inline-flex items-center justify-center min-h-[38px] px-3.5 rounded-lg text-xs font-semibold transition-colors ${
                               isSelected
-                                ? "bg-[#0a1f1b] dark:bg-[#5EEAD4] text-white dark:text-[#0d1f1b]"
-                                : "bg-[#E6F4F0] dark:bg-[#182723] hover:bg-[#117560] text-[#0A5042] dark:text-[#5EEAD4] hover:text-white dark:hover:text-white"
+                                ? "bg-[#117560] text-white"
+                                : "bg-[#F3F2EC] dark:bg-[#1B2320] hover:bg-[#117560] text-[#24322D] dark:text-[#D8E2DD] hover:text-white border border-[#E5E3DB] dark:border-[#25302C]"
                             }`}
                           >
                             {isSelected ? "Aktif" : "Filter"}
@@ -356,7 +366,7 @@ export function BknPelamarBoard({
                         ) : (
                           <Link
                             href={`/formasi?instansi=${encodeURIComponent(row.name)}`}
-                            className="inline-flex items-center justify-center min-h-[38px] px-3.5 rounded-lg bg-[#E6F4F0] dark:bg-[#182723] hover:bg-[#117560] text-[#0A5042] dark:text-[#5EEAD4] hover:text-white text-xs font-bold transition-colors"
+                            className="inline-flex items-center justify-center min-h-[38px] px-3.5 rounded-lg bg-[#F3F2EC] dark:bg-[#1B2320] hover:bg-[#117560] text-[#24322D] dark:text-[#D8E2DD] hover:text-white border border-[#E5E3DB] dark:border-[#25302C] text-xs font-semibold transition-colors"
                           >
                             Lihat Formasi
                           </Link>
@@ -369,10 +379,26 @@ export function BknPelamarBoard({
             </table>
           </div>
 
-          <p className="text-[11px] text-[#49605a] dark:text-[#95ADA5] pt-2 border-t border-[#DDE6E0] dark:border-[#223630]">
-            Sumber: {BKN_PELAMAR_2026_TOTALS.source}, data hingga {BKN_PELAMAR_2026_TOTALS.asOf}.
-            Angka pelamar &amp; submit merupakan rekap agregat tingkat instansi (bukan per titik jabatan).
-          </p>
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[11px] text-[#525E59] dark:text-[#9FB2AA] pt-3 border-t border-[#E5E3DB] dark:border-[#25302C]">
+            <p>
+              Sumber: {BKN_PELAMAR_2026_TOTALS.source}, data hingga {BKN_PELAMAR_2026_TOTALS.asOf}.
+              Angka pelamar &amp; submit merupakan agregat tingkat instansi.
+            </p>
+            <div className="flex flex-wrap items-center gap-2 shrink-0">
+              <span className="inline-flex items-center gap-1">
+                <span aria-hidden="true" className="w-2 h-2 rounded-full bg-emerald-500" />
+                &lt;5:1 Longgar
+              </span>
+              <span className="inline-flex items-center gap-1">
+                <span aria-hidden="true" className="w-2 h-2 rounded-full bg-amber-500" />
+                5-19:1 Menengah
+              </span>
+              <span className="inline-flex items-center gap-1">
+                <span aria-hidden="true" className="w-2 h-2 rounded-full bg-rose-500" />
+                &ge;20:1 Ketat
+              </span>
+            </div>
+          </div>
         </div>
       )}
     </section>

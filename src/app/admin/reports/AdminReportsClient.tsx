@@ -55,10 +55,10 @@ export function AdminReportsClient({ reports, comments }: AdminReportsClientProp
   return (
     <div className="space-y-8">
       {/* Reported Questions */}
-      <section className="bg-white dark:bg-[#101b18] border border-[#DDE6E0] dark:border-[#223630] rounded-2xl p-5 space-y-4">
+      <section className="bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] rounded-2xl p-5 space-y-4">
         <h2 className="text-base font-extrabold">Laporan Soal dari Peserta ({reports.length})</h2>
         {reports.length === 0 ? (
-          <p className="text-sm text-[#49605a] dark:text-[#95ADA5]">
+          <p className="text-sm text-[#3B4A45] dark:text-[#9FB2AA]">
             Belum ada laporan soal masuk. Semua soal dalam kondisi bersih.
           </p>
         ) : (
@@ -66,7 +66,7 @@ export function AdminReportsClient({ reports, comments }: AdminReportsClientProp
             {reports.map((r) => (
               <div
                 key={r.id}
-                className="p-4 rounded-xl bg-[#F5F8F6] dark:bg-[#182723] flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+                className="p-4 rounded-xl bg-[#F3F2EC] dark:bg-[#1B2320] flex flex-col sm:flex-row sm:items-center justify-between gap-3"
               >
                 <div className="space-y-1">
                   <div className="flex items-center gap-2">
@@ -79,19 +79,19 @@ export function AdminReportsClient({ reports, comments }: AdminReportsClientProp
                     >
                       {r.status}
                     </span>
-                    <span className="text-xs font-semibold text-[#49605a] dark:text-[#95ADA5]">
+                    <span className="text-xs font-semibold text-[#3B4A45] dark:text-[#9FB2AA]">
                       Pelapor: {r.reporterName}
                     </span>
                   </div>
                   <p className="text-sm font-bold">{r.reason}</p>
-                  <p className="text-xs text-[#49605a] dark:text-[#95ADA5] line-clamp-1">
+                  <p className="text-xs text-[#3B4A45] dark:text-[#9FB2AA] line-clamp-1">
                     Soal: {r.questionSnippet}
                   </p>
                 </div>
                 <button
                   type="button"
                   onClick={() => toggleReportStatus(r.id, r.status)}
-                  className="min-h-[40px] px-4 rounded-lg bg-[#117560] hover:bg-[#0A5042] text-white text-xs font-semibold shrink-0"
+                  className="min-h-[40px] px-4 rounded-lg bg-[#117560] hover:bg-[#0D5D4C] text-white text-xs font-semibold shrink-0"
                 >
                   {r.status === "OPEN" ? "Tandai Selesai" : "Buka Kembali"}
                 </button>
@@ -102,28 +102,28 @@ export function AdminReportsClient({ reports, comments }: AdminReportsClientProp
       </section>
 
       {/* Forum Discussion Moderation */}
-      <section className="bg-white dark:bg-[#101b18] border border-[#DDE6E0] dark:border-[#223630] rounded-2xl p-5 space-y-4">
+      <section className="bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] rounded-2xl p-5 space-y-4">
         <h2 className="text-base font-extrabold">Moderasi Komentar Forum Diskusi ({comments.length})</h2>
         {comments.length === 0 ? (
-          <p className="text-sm text-[#49605a] dark:text-[#95ADA5]">Belum ada komentar forum.</p>
+          <p className="text-sm text-[#3B4A45] dark:text-[#9FB2AA]">Belum ada komentar forum.</p>
         ) : (
           <div className="space-y-3">
             {comments.map((c) => (
               <div
                 key={c.id}
-                className="p-4 rounded-xl bg-[#F5F8F6] dark:bg-[#182723] flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+                className="p-4 rounded-xl bg-[#F3F2EC] dark:bg-[#1B2320] flex flex-col sm:flex-row sm:items-center justify-between gap-3"
               >
                 <div className="space-y-1">
                   <div className="flex items-center gap-2">
                     <span className="text-sm font-bold">{c.authorName}</span>
                     {c.isPinned && (
-                      <span className="px-2 py-0.5 rounded bg-[#E6F4F0] dark:bg-[#102b25] text-[#0A5042] dark:text-[#5EEAD4] text-xs font-bold">
+                      <span className="px-2 py-0.5 rounded bg-[#EBF3EF] dark:bg-[#172420] text-[#0F6855] dark:text-[#5EEAD4] text-xs font-bold">
                         Disematkan
                       </span>
                     )}
                   </div>
                   <p className="text-sm">{c.body}</p>
-                  <p className="text-xs text-[#49605a] dark:text-[#95ADA5] line-clamp-1">
+                  <p className="text-xs text-[#3B4A45] dark:text-[#9FB2AA] line-clamp-1">
                     Pada soal: {c.questionSnippet}
                   </p>
                 </div>
@@ -131,7 +131,7 @@ export function AdminReportsClient({ reports, comments }: AdminReportsClientProp
                   <button
                     type="button"
                     onClick={() => togglePinComment(c.id, c.isPinned)}
-                    className="min-h-[38px] px-3 rounded-lg border border-[#DDE6E0] dark:border-[#223630] bg-white dark:bg-[#101b18] text-xs font-semibold hover:border-[#117560]"
+                    className="min-h-[38px] px-3 rounded-lg border border-[#E5E3DB] dark:border-[#25302C] bg-white dark:bg-[#131917] text-xs font-semibold hover:border-[#117560]"
                   >
                     {c.isPinned ? "Lepas Pin" : "Pin Komentar"}
                   </button>

@@ -16,68 +16,67 @@ export const metadata: Metadata = {
 
 function badgeStyle(badge: ReleaseItem["badge"]): string {
   if (badge === "Fitur Baru") {
-    return "bg-[#5EEAD4] text-[#0d1f1b]";
+    return "bg-[#EBF3EF] dark:bg-[#172420] text-[#0F6855] dark:text-[#7FD9C8] border border-[#C6DED4] dark:border-[#2A423A]";
   }
   if (badge === "Keamanan") {
-    return "bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300";
+    return "bg-emerald-50 dark:bg-emerald-950/35 text-emerald-800 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/50";
   }
-  return "bg-[#E6F4F0] dark:bg-[#102B25] text-[#117560] dark:text-[#5EEAD4]";
+  return "bg-[#F3F2EC] dark:bg-[#1B2320] text-[#3B4A45] dark:text-[#D8E2DD] border border-[#E5E3DB] dark:border-[#25302C]";
 }
 
 export default async function ChangelogPage() {
   const user = await getSessionUser();
 
   return (
-    <div className="min-h-screen bg-[#F8FAF9] dark:bg-[#08110F] text-[#0d1f1b] dark:text-[#F8FAF9]">
-      <div className="max-w-[1440px] mx-auto px-3 sm:px-6 pt-3 pb-16 space-y-8">
-        <div>
-          <LandingNavbar isLoggedIn={Boolean(user)} isAdmin={user?.role === "ADMIN"} />
-          <section className="rounded-b-3xl bg-gradient-to-b from-[#E4F5EF] via-[#D8EFE7] to-[#CBEAE0] dark:from-[#0c211d] dark:via-[#102B25] dark:to-[#14342D] border-b border-x border-[#BFE0D4] dark:border-[#1F473E] px-5 sm:px-10 py-8 sm:py-11">
-            <div className="max-w-2xl space-y-3">
-              <span className="inline-block px-3 py-1 rounded-full bg-[#5EEAD4] text-[#0d1f1b] text-xs font-extrabold">
-                CHANGELOG • CATATAN PEMBARUAN
-              </span>
-              <h1 className="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight text-[#0d1f1b] dark:text-white">
-                Riwayat Pembaruan CPNSbisa!
-              </h1>
-              <p className="text-sm sm:text-base text-[#182723] dark:text-[#C3D2C8] leading-relaxed">
-                Daftar fitur baru, penyempurnaan pengalaman belajar, dan peningkatan keamanan yang
-                sudah dirilis di CPNSbisa!.
-              </p>
-            </div>
-          </section>
+    <div className="min-h-screen bg-[#FAF9F5] dark:bg-[#0C100F] text-[#101A17] dark:text-[#F2F7F4]">
+      <LandingNavbar isLoggedIn={Boolean(user)} isAdmin={user?.role === "ADMIN"} />
+      <section className="bg-[#FCFBF8] dark:bg-[#101514] border-b border-[#E5E3DB] dark:border-[#25302C]">
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-11">
+          <div className="max-w-2xl space-y-2.5">
+            <p className="text-xs font-semibold text-[#0F6855] dark:text-[#6EE0CC]">
+              Changelog • Catatan pembaruan
+            </p>
+            <h1 className="font-editorial text-3xl sm:text-[42px] font-bold tracking-[-0.02em] leading-[1.12] text-[#101A17] dark:text-[#F2F7F4]">
+              Riwayat Pembaruan CPNSbisa!
+            </h1>
+            <p className="text-[15.5px] sm:text-base text-[#3B4A45] dark:text-[#B3C3BC] leading-[1.72]">
+              Daftar fitur baru, penyempurnaan pengalaman belajar, dan peningkatan keamanan yang
+              sudah dirilis di CPNSbisa!.
+            </p>
+          </div>
         </div>
+      </section>
 
-        <main id="main-content" className="max-w-[960px] mx-auto space-y-5">
+      <main id="main-content" className="max-w-[960px] mx-auto px-4 sm:px-6 lg:px-8 py-8 pb-16 space-y-5">
           {CHANGELOG_RELEASES.map((rel) => (
             <article
               key={rel.version}
-              className="rounded-3xl bg-white dark:bg-[#101b18] border border-[#DDE6E0] dark:border-[#223630] p-5 sm:p-7 space-y-4"
+              className="rounded-2xl bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] p-6 sm:p-8 space-y-4"
             >
               <div className="flex flex-wrap items-center gap-2.5">
-                <span className="px-3 py-1 rounded-full bg-[#0a1f1b] dark:bg-white text-white dark:text-[#0d1f1b] text-xs font-extrabold font-mono">
+                <span className="px-2.5 py-0.5 rounded-md bg-[#EBF3EF] dark:bg-[#172420] text-[#0F6855] dark:text-[#7FD9C8] text-xs font-bold font-mono">
                   {rel.version}
                 </span>
-                <span className={`px-2.5 py-1 rounded-full text-xs font-extrabold ${badgeStyle(rel.badge)}`}>
+                <span className={`px-2.5 py-1 rounded-full text-xs font-bold ${badgeStyle(rel.badge)}`}>
                   {rel.badge}
                 </span>
-                <span className="text-xs font-semibold text-[#536B64] dark:text-[#95ADA5]">
+                <span className="text-xs font-medium text-[#525E59] dark:text-[#9FB2AA]">
                   {rel.date}
                 </span>
               </div>
 
               <div className="space-y-1.5">
-                <h2 className="text-lg sm:text-xl font-extrabold leading-snug text-[#0d1f1b] dark:text-white">
+                <h2 className="font-editorial text-xl sm:text-2xl font-bold leading-snug text-[#101A17] dark:text-[#F2F7F4]">
                   {rel.title}
                 </h2>
-                <p className="text-sm text-[#49605a] dark:text-[#95ADA5] leading-relaxed">
+                <p className="text-[15px] text-[#3B4A45] dark:text-[#9FB2AA] leading-[1.72]">
                   {rel.summary}
                 </p>
               </div>
 
-              <ul className="space-y-2 text-sm text-[#2d423c] dark:text-[#C3D2C8] list-disc pl-5">
+              <ul className="space-y-2 text-[15px] text-[#24322D] dark:text-[#D8E2DD] list-disc pl-5">
                 {rel.highlights.map((item) => (
-                  <li key={item} className="leading-relaxed">
+                  <li key={item} className="leading-[1.75]">
                     {item}
                   </li>
                 ))}
@@ -92,7 +91,7 @@ export default async function ChangelogPage() {
                         href={lnk.href}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center min-h-[44px] px-4 rounded-full bg-[#4752C4] hover:bg-[#3B44A8] text-xs font-bold text-white transition-colors"
+                        className="inline-flex items-center min-h-[42px] px-4 rounded-xl bg-[#117560] hover:bg-[#0D5D4C] dark:bg-[#5EEAD4] dark:hover:bg-[#34D8C1] text-xs font-semibold text-white dark:text-[#0C100F] transition-colors"
                       >
                         {lnk.label}
                       </a>
@@ -100,7 +99,7 @@ export default async function ChangelogPage() {
                       <Link
                         key={lnk.href}
                         href={lnk.href}
-                        className="inline-flex items-center min-h-[44px] px-4 rounded-full bg-[#F5F8F6] dark:bg-[#182723] border border-[#DDE6E0] dark:border-[#2d423c] hover:border-[#117560] text-xs font-bold text-[#0d1f1b] dark:text-white transition-colors"
+                        className="inline-flex items-center min-h-[42px] px-4 rounded-xl bg-[#F3F2EC] dark:bg-[#1B2320] border border-[#E5E3DB] dark:border-[#25302C] hover:border-[#117560] text-xs font-semibold text-[#101A17] dark:text-[#F2F7F4] transition-colors"
                       >
                         {lnk.label}
                       </Link>
@@ -110,8 +109,7 @@ export default async function ChangelogPage() {
               )}
             </article>
           ))}
-        </main>
-      </div>
+      </main>
     </div>
   );
 }

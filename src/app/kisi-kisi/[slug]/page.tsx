@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { prisma } from "@/lib/prisma";
 import { getSessionUser } from "@/lib/auth";
 import { LandingNavbar } from "@/components/LandingNavbar";
+import { ReadingProgressBar } from "@/components/ReadingProgressBar";
 import { extractHeadings, renderMarkdownBlocks } from "@/lib/markdown";
 
 export const dynamic = "force-dynamic";
@@ -84,7 +85,8 @@ export default async function PublicKisiKisiDetailPage({
   };
 
   return (
-    <div className="min-h-screen bg-[#F8FAF9] dark:bg-[#08110F] text-[#0d1f1b] dark:text-[#F8FAF9]">
+    <div className="min-h-screen bg-[#FAF9F5] dark:bg-[#0C100F] text-[#101A17] dark:text-[#F2F7F4]">
+      <ReadingProgressBar />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -92,103 +94,166 @@ export default async function PublicKisiKisiDetailPage({
         }}
       />
 
-      <div className="max-w-[1440px] mx-auto px-3 sm:px-6 pt-3 pb-14 space-y-6">
-        <LandingNavbar isLoggedIn={Boolean(user)} isAdmin={user?.role === "ADMIN"} />
+      <LandingNavbar isLoggedIn={Boolean(user)} isAdmin={user?.role === "ADMIN"} />
 
-        <main id="main-content" className="max-w-4xl mx-auto space-y-5">
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-16">
+        <main id="main-content" className="max-w-5xl mx-auto space-y-6">
           <div className="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
             <Link
               href="/kisi-kisi"
               prefetch={false}
-              className="font-semibold text-[#117560] dark:text-[#5EEAD4] hover:underline"
+              className="inline-flex items-center min-h-[44px] font-semibold text-[#0F6855] dark:text-[#6EE0CC] hover:underline"
             >
-              ← Kembali ke Semua Kisi-kisi ({orderedList.length} Modul)
+              Kembali ke Semua Kisi-kisi ({orderedList.length} Modul)
             </Link>
-            <span className="text-[#49605a] dark:text-[#95ADA5] font-semibold tabular-nums">
+            <span className="text-[#525E59] dark:text-[#9FB2AA] font-medium tabular-nums">
               Modul {currentIdx + 1} dari {orderedList.length}
             </span>
           </div>
 
-          <article className="bg-white dark:bg-[#101b18] border border-[#DDE6E0] dark:border-[#223630] rounded-3xl p-6 sm:p-9 space-y-5 shadow-xs">
-            <div className="space-y-2.5 pb-4 border-b border-[#DDE6E0] dark:border-[#223630]">
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="px-2.5 py-0.5 rounded-md bg-[#E6F4F0] dark:bg-[#102B25] text-[#117560] dark:text-[#5EEAD4] text-xs font-bold">
-                  {material.topic.subtest.code}: {material.topic.name}
-                </span>
-                <span className="text-xs text-[#49605a] dark:text-[#95ADA5]">
-                  Estimasi baca {material.estimatedReadMin} menit
-                </span>
+          <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_256px] gap-6 lg:gap-8 items-start">
+            {/* Primary Editorial Reading Sheet */}
+            <article className="bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] rounded-2xl p-6 sm:p-10 lg:p-11 space-y-6">
+              <header className="space-y-3.5 pb-6 border-b border-[#E5E3DB] dark:border-[#25302C] max-w-[68ch]">
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs">
+                  <span className="font-semibold text-[#0F6855] dark:text-[#6EE0CC]">
+                    {material.topic.subtest.code} · {material.topic.name}
+                  </span>
+                  <span aria-hidden="true" className="text-[#B5BEB9] dark:text-[#3A4A44]">
+                    •
+                  </span>
+                  <span className="text-[#525E59] dark:text-[#9FB2AA] tabular-nums">
+                    Estimasi baca {material.estimatedReadMin} menit
+                  </span>
+                </div>
+                <h1 className="font-editorial text-[28px] sm:text-[36px] font-bold tracking-[-0.02em] leading-[1.18] text-[#101A17] dark:text-[#F2F7F4]">
+                  {material.title}
+                </h1>
+                <p className="text-[16px] sm:text-[17px] text-[#3B4A45] dark:text-[#B3C3BC] leading-[1.72]">
+                  {material.summary}
+                </p>
+              </header>
+
+              {/* Mobile / Tablet Inline Collapsible TOC */}
+              {headings.length >= 2 && (
+                <details className="lg:hidden rounded-2xl bg-[#FAF9F5] dark:bg-[#1B2320] border border-[#E5E3DB] dark:border-[#25302C] p-4">
+                  <summary className="text-xs font-bold text-[#101A17] dark:text-[#F2F7F4] list-none flex items-center justify-between gap-2">
+                    <span>Daftar isi rangkuman ({headings.length} bagian)</span>
+                    <span className="text-[#0F6855] dark:text-[#6EE0CC] text-[11px] font-semibold">
+                      Buka / tutup
+                    </span>
+                  </summary>
+                  <ol className="mt-3 pt-3 border-t border-[#E5E3DB] dark:border-[#25302C] space-y-1.5 text-sm">
+                    {headings.map((h) => (
+                      <li key={h.id}>
+                        <a
+                          href={`#${h.id}`}
+                          className="block py-1 text-[#0F6855] dark:text-[#6EE0CC] hover:underline font-medium"
+                        >
+                          {h.text}
+                        </a>
+                      </li>
+                    ))}
+                  </ol>
+                </details>
+              )}
+
+              {/* Optimal 68ch Reading Prose Column */}
+              <div className="max-w-[68ch] space-y-4">
+                {renderMarkdownBlocks(material.contentMarkdown)}
               </div>
-              <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight leading-snug">
-                {material.title}
-              </h1>
-              <p className="text-sm sm:text-base text-[#49605a] dark:text-[#95ADA5] leading-relaxed">
-                {material.summary}
-              </p>
-            </div>
 
-            {headings.length >= 2 && (
-              <nav
-                aria-label="Daftar isi rangkuman"
-                className="rounded-xl bg-[#F5F8F6] dark:bg-[#08110F] border border-[#DDE6E0] dark:border-[#223630] p-4 space-y-2"
-              >
-                <p className="text-xs font-extrabold text-[#2d423c] dark:text-[#C3D2C8]">
-                  Daftar Isi Rangkuman
-                </p>
-                <ol className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-xs">
-                  {headings.map((h) => (
-                    <li key={h.id}>
-                      <a
-                        href={`#${h.id}`}
-                        className="text-[#117560] dark:text-[#5EEAD4] hover:underline font-medium"
-                      >
-                        {h.text}
-                      </a>
-                    </li>
-                  ))}
-                </ol>
-              </nav>
-            )}
-
-            <div className="space-y-3">{renderMarkdownBlocks(material.contentMarkdown)}</div>
-
-            {/* Conversion CTA Banner */}
-            <div className="mt-8 rounded-2xl bg-[#0a1f1b] text-white p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-              <div className="space-y-1">
-                <p className="text-xs font-bold text-[#5EEAD4]">SIAP UJI PEMAHAMANMU?</p>
-                <p className="text-base sm:text-lg font-extrabold">
-                  Kerjakan Simulasi CAT {material.topic.subtest.code} Lengkap dengan Pembahasan Gratis
-                </p>
-                <p className="text-xs text-slate-300">
-                  Akses {skdPackageCount} Paket Tryout SKD, Mini Drill, Kuis Harian, &amp; Flashcard.
-                </p>
+              {/* Conversion CTA Banner (Soft Botanical Wash instead of black box) */}
+              <div className="mt-8 rounded-2xl bg-[#EBF3EF] dark:bg-[#172420] text-[#101A17] dark:text-[#F2F7F4] border border-[#C6DED4] dark:border-[#2A423A] p-6 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div className="space-y-1.5">
+                  <p className="text-xs font-semibold text-[#0F6855] dark:text-[#7FD9C8]">
+                    Siap uji pemahamanmu?
+                  </p>
+                  <p className="font-editorial text-xl sm:text-2xl font-bold leading-snug">
+                    Kerjakan Simulasi CAT {material.topic.subtest.code} Lengkap dengan Pembahasan
+                  </p>
+                  <p className="text-xs sm:text-sm text-[#3B4A45] dark:text-[#B3C3BC]">
+                    Akses {skdPackageCount} Paket Tryout SKD, Mini Drill, Kuis Harian, &amp;
+                    Flashcard secara gratis.
+                  </p>
+                </div>
+                <Link
+                  href={
+                    user
+                      ? material.topic.subtest.code === "SKB"
+                        ? "/tryouts/skb"
+                        : "/tryouts/skd"
+                      : "/register"
+                  }
+                  className="inline-flex items-center justify-center min-h-[46px] px-5 rounded-xl bg-[#117560] hover:bg-[#0D5D4C] dark:bg-[#5EEAD4] dark:hover:bg-[#34D8C1] text-white dark:text-[#0C100F] text-sm font-semibold shrink-0 transition-colors"
+                >
+                  {user ? "Mulai Latihan CAT" : "Daftar Gratis Sekarang"}
+                </Link>
               </div>
-              <Link
-                href={
-                  user
-                    ? material.topic.subtest.code === "SKB"
-                      ? "/tryouts/skb"
-                      : "/tryouts/skd"
-                    : "/register"
-                }
-                className="inline-flex items-center justify-center min-h-[46px] px-6 rounded-full bg-[#5EEAD4] hover:bg-[#2DD4BF] text-[#0d1f1b] text-sm font-bold shrink-0 transition-colors"
-              >
-                {user ? "Mulai Latihan CAT →" : "Daftar Gratis Sekarang →"}
-              </Link>
-            </div>
-          </article>
+            </article>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            {/* Sticky Desktop Editorial TOC & Reading Rail */}
+            <aside className="hidden lg:block lg:sticky lg:top-8 space-y-6">
+              {headings.length >= 2 && (
+                <nav
+                  aria-label="Daftar isi rangkuman"
+                  className="space-y-3"
+                >
+                  <p className="text-xs font-bold text-[#101A17] dark:text-[#F2F7F4]">
+                    Daftar isi
+                  </p>
+                  <ol className="border-l border-[#E5E3DB] dark:border-[#25302C] pl-3.5 space-y-2 text-[13px] leading-snug">
+                    {headings.map((h) => (
+                      <li key={h.id}>
+                        <a
+                          href={`#${h.id}`}
+                          className="block py-0.5 text-[#525E59] dark:text-[#9FB2AA] hover:text-[#0F6855] dark:hover:text-[#6EE0CC] transition-colors"
+                        >
+                          {h.text}
+                        </a>
+                      </li>
+                    ))}
+                  </ol>
+                </nav>
+              )}
+
+              <div className="rounded-2xl bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] p-4 space-y-3">
+                <p className="text-xs font-semibold text-[#525E59] dark:text-[#9FB2AA]">
+                  Langkah selanjutnya
+                </p>
+                <p className="text-xs text-[#24322D] dark:text-[#D8E2DD] leading-relaxed">
+                  Langsung praktikkan pemahaman {material.topic.subtest.code} di simulasi CAT
+                  ber-timer dengan pembahasan tiap nomor.
+                </p>
+                <Link
+                  href={
+                    user
+                      ? material.topic.subtest.code === "SKB"
+                        ? "/tryouts/skb"
+                        : "/tryouts/skd"
+                      : "/register"
+                  }
+                  className="w-full inline-flex items-center justify-center min-h-[42px] px-4 rounded-xl bg-[#117560] hover:bg-[#0D5D4C] dark:bg-[#5EEAD4] dark:hover:bg-[#34D8C1] text-white dark:text-[#0C100F] text-xs font-bold transition-colors"
+                >
+                  Latihan CAT {material.topic.subtest.code}
+                </Link>
+              </div>
+            </aside>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 max-w-[calc(100%-0px)] lg:pr-[288px]">
             {prevItem ? (
               <Link
                 href={`/kisi-kisi/${prevItem.slug}`}
                 prefetch={false}
-                className="rounded-xl bg-white dark:bg-[#101b18] border border-[#DDE6E0] dark:border-[#223630] hover:border-[#117560] p-4 space-y-1 transition-colors"
+                className="group rounded-2xl bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] hover:border-[#117560] dark:hover:border-[#6EE0CC]/50 p-4 sm:p-5 space-y-1 transition-colors"
               >
-                <p className="text-xs font-semibold text-[#49605a] dark:text-[#95ADA5]">
-                  ← Kisi-kisi Sebelumnya
+                <p className="text-xs font-medium text-[#525E59] dark:text-[#9FB2AA]">
+                  Kisi-kisi sebelumnya
                 </p>
-                <p className="text-sm font-bold line-clamp-1">{prevItem.title}</p>
+                <p className="font-editorial text-base font-bold text-[#101A17] dark:text-[#F2F7F4] group-hover:text-[#0F6855] dark:group-hover:text-[#6EE0CC] line-clamp-1">
+                  {prevItem.title}
+                </p>
               </Link>
             ) : (
               <div />
@@ -197,12 +262,14 @@ export default async function PublicKisiKisiDetailPage({
               <Link
                 href={`/kisi-kisi/${nextItem.slug}`}
                 prefetch={false}
-                className="rounded-xl bg-white dark:bg-[#101b18] border border-[#DDE6E0] dark:border-[#223630] hover:border-[#117560] p-4 space-y-1 text-left sm:text-right transition-colors"
+                className="group rounded-2xl bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] hover:border-[#117560] dark:hover:border-[#6EE0CC]/50 p-4 sm:p-5 space-y-1 text-left sm:text-right transition-colors"
               >
-                <p className="text-xs font-semibold text-[#49605a] dark:text-[#95ADA5]">
-                  Kisi-kisi Berikutnya →
+                <p className="text-xs font-medium text-[#525E59] dark:text-[#9FB2AA]">
+                  Kisi-kisi berikutnya
                 </p>
-                <p className="text-sm font-bold line-clamp-1">{nextItem.title}</p>
+                <p className="font-editorial text-base font-bold text-[#101A17] dark:text-[#F2F7F4] group-hover:text-[#0F6855] dark:group-hover:text-[#6EE0CC] line-clamp-1">
+                  {nextItem.title}
+                </p>
               </Link>
             )}
           </div>

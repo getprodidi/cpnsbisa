@@ -84,31 +84,31 @@ export default async function CertificatePage({
     const failedSubtests = cert.subtests.filter((s) => !s.passed);
     return (
       <AppShell user={user} mode="member" title="Sertifikat Kelulusan Tryout">
-        <div className="max-w-2xl mx-auto bg-white dark:bg-[#101b18] border border-[#DDE6E0] dark:border-[#223630] rounded-2xl p-6 sm:p-8 space-y-5">
+        <div className="max-w-2xl mx-auto bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] rounded-2xl p-6 sm:p-8 space-y-5">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-[#FEF3C7] dark:bg-amber-950/60 text-[#92400E] dark:text-[#FACC15] text-xs font-extrabold">
             <IconAward className="w-4 h-4 shrink-0" />
             <span>BELUM MEMENUHI SYARAT SERTIFIKAT</span>
           </div>
 
           <div className="space-y-2">
-            <h1 className="text-xl sm:text-2xl font-extrabold text-[#0D1F1B] dark:text-white">
+            <h1 className="text-xl sm:text-2xl font-extrabold text-[#101A17] dark:text-white">
               Sertifikat Kelulusan Terbuka Setelah Lulus Passing Grade
             </h1>
-            <p className="text-sm text-[#49605a] dark:text-[#95ADA5] leading-relaxed">
+            <p className="text-sm text-[#3B4A45] dark:text-[#9FB2AA] leading-relaxed">
               Sertifikat digital CPNSbisa! khusus diterbitkan untuk percobaan yang memenuhi seluruh
               Nilai Ambang Batas pada <strong>{cert.packageTitle}</strong>.
             </p>
           </div>
 
           {failedSubtests.length > 0 && (
-            <div className="rounded-xl bg-[#F5F8F6] dark:bg-[#182723] border border-[#DDE6E0] dark:border-[#223630] p-4 space-y-2">
-              <p className="text-xs font-extrabold text-[#0D1F1B] dark:text-slate-100">
+            <div className="rounded-xl bg-[#F3F2EC] dark:bg-[#1B2320] border border-[#E5E3DB] dark:border-[#25302C] p-4 space-y-2">
+              <p className="text-xs font-extrabold text-[#101A17] dark:text-slate-100">
                 Subtes yang perlu ditingkatkan:
               </p>
-              <ul className="space-y-1.5 text-sm text-[#49605a] dark:text-slate-300">
+              <ul className="space-y-1.5 text-sm text-[#3B4A45] dark:text-slate-300">
                 {failedSubtests.map((st) => (
                   <li key={st.code} className="flex items-center justify-between gap-2 tabular-nums">
-                    <span className="font-bold text-[#0D1F1B] dark:text-white">{st.code}</span>
+                    <span className="font-bold text-[#101A17] dark:text-white">{st.code}</span>
                     <span>
                       Skor <strong>{st.score}</strong> / Ambang Batas <strong>{st.passingGrade}</strong>{" "}
                       (kurang {Math.max(1, st.passingGrade - st.score)} poin)
@@ -122,13 +122,13 @@ export default async function CertificatePage({
           <div className="flex flex-wrap items-center gap-3 pt-1">
             <Link
               href={`/history/${attempt.id}/review`}
-              className="inline-flex items-center justify-center min-h-[44px] px-5 rounded-lg bg-[#117560] hover:bg-[#0A5042] text-white text-sm font-semibold transition-colors"
+              className="inline-flex items-center justify-center min-h-[44px] px-5 rounded-lg bg-[#117560] hover:bg-[#0D5D4C] text-white text-sm font-semibold transition-colors"
             >
               Pelajari Pembahasan Soal
             </Link>
             <Link
               href={`/history/${attempt.id}/result`}
-              className="inline-flex items-center justify-center min-h-[44px] px-4 rounded-lg border border-[#DDE6E0] dark:border-[#223630] text-sm font-semibold text-[#0D1F1B] dark:text-slate-100 hover:border-[#117560]"
+              className="inline-flex items-center justify-center min-h-[44px] px-4 rounded-lg border border-[#E5E3DB] dark:border-[#25302C] text-sm font-semibold text-[#101A17] dark:text-slate-100 hover:border-[#117560]"
             >
               Kembali ke Halaman Hasil
             </Link>
@@ -153,7 +153,7 @@ export default async function CertificatePage({
         : "sm:grid-cols-3";
 
   return (
-    <div className="min-h-screen bg-[#F5F8F6] dark:bg-[#08110F] text-[#0D1F1B] dark:text-[#F8FAF9]">
+    <div className="min-h-screen bg-[#FAF9F5] dark:bg-[#0C100F] text-[#101A17] dark:text-[#F2F7F4]">
       <style>{printStyles}</style>
 
       <CertificateActions
@@ -166,7 +166,7 @@ export default async function CertificatePage({
         {/* Printable Formal Certificate Sheet */}
         <article
           aria-label={`Sertifikat Kelulusan Tryout ${cert.userName}`}
-          className="cert-sheet relative bg-white text-[#0D1F1B] rounded-2xl shadow-lg border border-[#DDE6E0] overflow-hidden"
+          className="cert-sheet relative bg-white text-[#101A17] rounded-2xl shadow-lg border border-[#E5E3DB] overflow-hidden"
         >
           {/* Left CPNSbisa! Signature Brand Motif */}
           <div
@@ -181,16 +181,16 @@ export default async function CertificatePage({
           {/* Inner Double Formal Frame */}
           <div className="pl-5 sm:pl-9 pr-2.5 sm:pr-6 py-2.5 sm:py-6">
             <div className="border-2 border-[#117560] p-1 sm:p-2">
-              <div className="border border-[#DDE6E0] px-3.5 sm:px-8 py-4 sm:py-7 space-y-5 sm:space-y-6">
+              <div className="border border-[#E5E3DB] px-3.5 sm:px-8 py-4 sm:py-7 space-y-5 sm:space-y-6">
                 {/* Header */}
-                <header className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4 pb-4 border-b border-[#DDE6E0]">
+                <header className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4 pb-4 border-b border-[#E5E3DB]">
                   <div className="flex items-center gap-3">
                     <CpnsLogoMark className="w-10 h-10 shrink-0" />
                     <div>
-                      <p className="text-lg font-extrabold tracking-tight text-[#0a1f1b] leading-tight">
+                      <p className="text-lg font-extrabold tracking-tight text-[#101A17] leading-tight">
                         CPNSbisa!
                       </p>
-                      <p className="text-[11px] font-bold tracking-wider uppercase text-[#49605a]">
+                      <p className="text-[11px] font-bold tracking-wider uppercase text-[#3B4A45]">
                         Platform Simulasi CAT CPNS Indonesia
                       </p>
                     </div>
@@ -198,7 +198,7 @@ export default async function CertificatePage({
 
                   <div className="sm:text-right space-y-1.5">
                     <div>
-                      <p className="text-[10px] font-bold tracking-wider uppercase text-[#49605a]">
+                      <p className="text-[10px] font-bold tracking-wider uppercase text-[#3B4A45]">
                         No. Sertifikat
                       </p>
                       <p className="font-mono text-xs sm:text-sm font-extrabold text-[#117560] break-all">
@@ -209,7 +209,7 @@ export default async function CertificatePage({
                       className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[11px] font-extrabold border ${
                         cert.isProctorVerified
                           ? "bg-[#DCFCE7] border-[#15803D]/30 text-[#15803D]"
-                          : "bg-[#E6F4F0] border-[#117560]/30 text-[#117560]"
+                          : "bg-[#EBF3EF] border-[#117560]/30 text-[#117560]"
                       }`}
                     >
                       <IconShield className="w-3.5 h-3.5 shrink-0" />
@@ -227,35 +227,35 @@ export default async function CertificatePage({
                     <div className="w-28 h-0.5 bg-[#B45309] mx-auto" />
                   </div>
 
-                  <p className="text-xs sm:text-sm text-[#49605a] pt-1">Diberikan kepada:</p>
+                  <p className="text-xs sm:text-sm text-[#3B4A45] pt-1">Diberikan kepada:</p>
 
-                  <h1 className="text-2xl sm:text-4xl font-extrabold text-[#0D1F1B] tracking-tight pb-2 border-b border-[#DDE6E0] max-w-xl mx-auto break-words">
+                  <h1 className="font-editorial text-2xl sm:text-4xl font-semibold text-[#101A17] tracking-tight pb-2 border-b border-[#E5E3DB] max-w-xl mx-auto break-words">
                     {cert.userName}
                   </h1>
 
-                  <p className="text-xs sm:text-sm text-[#49605a] max-w-2xl mx-auto leading-relaxed">
+                  <p className="text-xs sm:text-sm text-[#3B4A45] max-w-2xl mx-auto leading-relaxed">
                     Telah menyelesaikan dan dinyatakan{" "}
                     <strong className="text-[#15803D]">
                       LULUS NILAI AMBANG BATAS (Passing Grade)
                     </strong>{" "}
                     pada:
                   </p>
-                  <p className="text-sm sm:text-lg font-extrabold text-[#0D1F1B]">
+                  <p className="text-sm sm:text-lg font-extrabold text-[#101A17]">
                     {cert.packageTitle} (Percobaan #{cert.attemptNumber})
                   </p>
                 </section>
 
                 {/* Score Summary + Even Subtest Grid */}
-                <section className="rounded-xl bg-[#F8FAF9] border border-[#DDE6E0] p-3.5 sm:p-4 grid grid-cols-1 lg:grid-cols-12 gap-3.5 items-stretch">
-                  <div className="lg:col-span-4 rounded-xl bg-[#0a1f1b] text-white p-4 flex flex-col justify-between gap-3">
-                    <p className="text-[11px] font-extrabold tracking-wider uppercase text-[#5EEAD4]">
+                <section className="rounded-xl bg-[#FAF9F5] border border-[#E5E3DB] p-3.5 sm:p-4 grid grid-cols-1 lg:grid-cols-12 gap-3.5 items-stretch">
+                  <div className="lg:col-span-4 rounded-xl bg-[#117560] text-white p-4 flex flex-col justify-between gap-3">
+                    <p className="text-[11px] font-bold tracking-wider uppercase text-[#EBF3EF]">
                       Total Skor Akhir
                     </p>
-                    <p className="text-3xl sm:text-4xl font-extrabold tabular-nums leading-none">
+                    <p className="font-editorial text-3xl sm:text-4xl font-semibold tabular-nums leading-none">
                       {cert.totalScore}
-                      <span className="text-base font-bold text-slate-300"> / {cert.maxTotal}</span>
+                      <span className="text-base font-semibold text-[#EBF3EF]/85"> / {cert.maxTotal}</span>
                     </p>
-                    <span className="inline-flex items-center gap-1.5 self-start px-2.5 py-1 rounded-md bg-[#15803D] text-white text-[11px] font-extrabold">
+                    <span className="inline-flex items-center gap-1.5 self-start px-2.5 py-1 rounded-md bg-white text-[#0F6855] text-[11px] font-bold">
                       <IconAward className="w-3.5 h-3.5 shrink-0" />
                       <span>LULUS AMBANG BATAS</span>
                     </span>
@@ -265,7 +265,7 @@ export default async function CertificatePage({
                     {cert.subtests.map((st) => (
                       <div
                         key={st.code}
-                        className="rounded-xl bg-white border border-[#DDE6E0] border-t-4 border-t-[#15803D] p-3.5 flex flex-col justify-between gap-2"
+                        className="rounded-xl bg-white border border-[#E5E3DB] border-t-4 border-t-[#15803D] p-3.5 flex flex-col justify-between gap-2"
                       >
                         <div className="flex items-center justify-between gap-2">
                           <span className="text-sm font-extrabold text-[#117560]">{st.code}</span>
@@ -273,14 +273,14 @@ export default async function CertificatePage({
                             LULUS PG
                           </span>
                         </div>
-                        <p className="text-2xl font-extrabold tabular-nums text-[#0D1F1B]">
+                        <p className="text-2xl font-extrabold tabular-nums text-[#101A17]">
                           {st.score}
-                          <span className="text-xs font-semibold text-[#49605a]">
+                          <span className="text-xs font-semibold text-[#3B4A45]">
                             {" "}
                             / {st.maxScore}
                           </span>
                         </p>
-                        <p className="text-xs text-[#49605a] tabular-nums">
+                        <p className="text-xs text-[#3B4A45] tabular-nums">
                           Ambang Batas: <strong>{st.passingGrade}</strong>
                         </p>
                       </div>
@@ -291,16 +291,16 @@ export default async function CertificatePage({
                 {/* Official Footer: Date, Seal/Signature, QR Verification */}
                 <footer className="pt-2 grid grid-cols-1 md:grid-cols-12 gap-5 items-end">
                   <div className="md:col-span-4 space-y-1">
-                    <p className="text-[10px] font-bold uppercase tracking-wider text-[#49605a]">
+                    <p className="text-[10px] font-bold uppercase tracking-wider text-[#3B4A45]">
                       Diterbitkan Secara Digital
                     </p>
-                    <p className="text-sm font-extrabold text-[#0D1F1B]">
+                    <p className="text-sm font-extrabold text-[#101A17]">
                       {cert.submittedDateLabel}
                     </p>
-                    <p className="text-xs text-[#49605a] tabular-nums">
+                    <p className="text-xs text-[#3B4A45] tabular-nums">
                       Durasi pengerjaan: <strong>{cert.durationLabel}</strong>
                     </p>
-                    <p className="text-[11px] text-[#49605a] pt-1 leading-snug">
+                    <p className="text-[11px] text-[#3B4A45] pt-1 leading-snug">
                       Bukti hasil latihan mandiri di CPNSbisa!. Bukan dokumen resmi kelulusan
                       seleksi BKN.
                     </p>
@@ -309,7 +309,7 @@ export default async function CertificatePage({
                   <div className="md:col-span-4 flex items-center gap-3 md:justify-center">
                     <div
                       aria-hidden="true"
-                      className="w-14 h-14 rounded-full bg-[#E6F4F0] border-2 border-[#117560] flex flex-col items-center justify-center shrink-0"
+                      className="w-14 h-14 rounded-full bg-[#EBF3EF] border-2 border-[#117560] flex flex-col items-center justify-center shrink-0"
                     >
                       <span className="text-[8px] font-extrabold tracking-wider text-[#117560]">
                         CPNSBISA
@@ -317,11 +317,11 @@ export default async function CertificatePage({
                       <span className="text-[10px] font-extrabold text-[#15803D]">VALID</span>
                     </div>
                     <div className="min-w-0">
-                      <div className="w-36 border-b border-[#0D1F1B] mb-1.5" />
-                      <p className="text-xs font-extrabold text-[#0D1F1B]">
+                      <div className="w-36 border-b border-[#101A17] mb-1.5" />
+                      <p className="text-xs font-extrabold text-[#101A17]">
                         Tim Akademik CPNSbisa!
                       </p>
-                      <p className="text-[11px] text-[#49605a]">Penyelenggara Simulasi CAT</p>
+                      <p className="text-[11px] text-[#3B4A45]">Penyelenggara Simulasi CAT</p>
                     </div>
                   </div>
 
@@ -330,7 +330,7 @@ export default async function CertificatePage({
                       <p className="text-[10px] font-extrabold tracking-wider uppercase text-[#117560]">
                         Verifikasi Keaslian
                       </p>
-                      <p className="text-[11px] text-[#49605a] leading-snug">
+                      <p className="text-[11px] text-[#3B4A45] leading-snug">
                         Pindai QR untuk cek skor asli di server CPNSbisa!
                       </p>
                       <Link
@@ -340,7 +340,7 @@ export default async function CertificatePage({
                         Buka halaman verifikasi
                       </Link>
                     </div>
-                    <div className="p-1.5 rounded-lg bg-white border border-[#DDE6E0] shrink-0">
+                    <div className="p-1.5 rounded-lg bg-white border border-[#E5E3DB] shrink-0">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img
                         src={qrDataUrl}
@@ -357,7 +357,7 @@ export default async function CertificatePage({
           </div>
         </article>
 
-        <p className="no-print text-center text-xs text-[#49605a] dark:text-[#95ADA5]">
+        <p className="no-print text-center text-xs text-[#3B4A45] dark:text-[#9FB2AA]">
           Gunakan tombol <strong>Unduh PDF (A4)</strong> di atas untuk mendapatkan dokumen PDF
           vektor siap cetak di HP maupun komputer.
         </p>

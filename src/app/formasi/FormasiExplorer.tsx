@@ -137,15 +137,21 @@ function AsyncCombobox({
   return (
     <div ref={wrapRef} className="relative">
       <div className="flex items-center justify-between mb-1.5">
-        <label className="text-xs font-bold text-[#2d423c] dark:text-[#C3D2C8]">{label}</label>
+        <label
+          htmlFor={`filter-combobox-${field}`}
+          className="text-xs font-bold text-[#2C3C37] dark:text-[#D8E2DD]"
+        >
+          {label}
+        </label>
         {typeof countHint === "number" && countHint > 0 && (
-          <span className="text-[11px] text-[#536B64] dark:text-[#95ADA5] tabular-nums">
+          <span className="text-[11px] text-[#525E59] dark:text-[#9FB2AA] tabular-nums">
             {formatNumber(countHint)} opsi
           </span>
         )}
       </div>
       <div className="relative">
         <input
+          id={`filter-combobox-${field}`}
           type="text"
           value={value}
           onFocus={() => setOpen(true)}
@@ -159,7 +165,7 @@ function AsyncCombobox({
             setOpen(true);
           }}
           placeholder={placeholder}
-          className="w-full min-h-[44px] pl-3.5 pr-9 rounded-xl bg-[#F8FAF9] dark:bg-[#0D1F1B] border border-[#DDE6E0] dark:border-[#2d423c] text-sm text-[#0d1f1b] dark:text-white placeholder:text-[#95ADA5] focus:outline-none focus:ring-2 focus:ring-[#117560] dark:focus:ring-[#5EEAD4]"
+          className="w-full min-h-[44px] pl-3.5 pr-9 rounded-xl bg-white dark:bg-[#131917] border border-[#7B8C84] dark:border-[#62786F] text-sm text-[#101A17] dark:text-[#F2F7F4] placeholder:text-[#525E59] dark:placeholder:text-[#9FB2AA] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#117560] dark:focus-visible:ring-[#6EE0CC]"
         />
         {value ? (
           <button
@@ -184,7 +190,7 @@ function AsyncCombobox({
       </div>
 
       {open && (
-        <div className="absolute z-40 mt-1.5 w-full max-h-64 overflow-y-auto rounded-2xl bg-white dark:bg-[#101b18] border border-[#DDE6E0] dark:border-[#2d423c] shadow-xl py-1.5">
+        <div className="absolute z-40 mt-1.5 w-full max-h-64 overflow-y-auto rounded-2xl bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] shadow-xl py-1.5">
           {loading ? (
             <p className="px-3.5 py-2.5 text-xs text-slate-500 dark:text-slate-400">
               Mencari opsi...
@@ -202,7 +208,7 @@ function AsyncCombobox({
                   onChange(opt);
                   setOpen(false);
                 }}
-                className="w-full text-left px-3.5 py-2 text-xs sm:text-sm text-[#182723] dark:text-[#DDE6E0] hover:bg-[#E6F4F0] dark:hover:bg-[#182723] transition-colors truncate"
+                className="w-full text-left px-3.5 py-2 text-xs sm:text-sm text-[#24322D] dark:text-[#D8E2DD] hover:bg-[#EBF3EF] dark:hover:bg-[#1B2320] transition-colors truncate"
                 title={opt}
               >
                 {opt}
@@ -634,6 +640,61 @@ export function FormasiExplorer({
     });
   };
 
+  const handleClearSingleFilter = (
+    key: "instansi" | "jabatan" | "lokasi" | "jenisFormasi" | "pendidikan" | "saved"
+  ) => {
+    const nextInst = key === "instansi" ? "" : appliedFilters.instansi;
+    const nextJab = key === "jabatan" ? "" : appliedFilters.jabatan;
+    const nextLok = key === "lokasi" ? "" : appliedFilters.lokasi;
+    const nextJf = key === "jenisFormasi" ? "" : appliedFilters.jenisFormasi;
+    const nextPend = key === "pendidikan" ? "" : appliedFilters.pendidikan;
+    const nextSaved = key === "saved" ? false : onlySaved;
+
+    if (key === "instansi") setInstansi("");
+    if (key === "jabatan") setJabatan("");
+    if (key === "lokasi") setLokasi("");
+    if (key === "jenisFormasi") setJenisFormasi("");
+    if (key === "pendidikan") setPendidikan("");
+    if (key === "saved") setOnlySaved(false);
+
+    fetchList({
+      targetEventId: eventId,
+      instansiVal: nextInst,
+      jabatanVal: nextJab,
+      lokasiVal: nextLok,
+      jenisFormasiVal: nextJf,
+      pendidikanVal: nextPend,
+      sortVal: sort,
+      savedMode: nextSaved,
+      savedList: savedIds,
+      targetPage: 1,
+      append: false,
+    });
+  };
+
+  const activeFilterChips: Array<{
+    key: "instansi" | "jabatan" | "lokasi" | "jenisFormasi" | "pendidikan" | "saved";
+    label: string;
+    value: string;
+  }> = [
+    ...(appliedFilters.instansi
+      ? [{ key: "instansi" as const, label: "Instansi", value: appliedFilters.instansi }]
+      : []),
+    ...(appliedFilters.jabatan
+      ? [{ key: "jabatan" as const, label: "Jabatan", value: appliedFilters.jabatan }]
+      : []),
+    ...(appliedFilters.lokasi
+      ? [{ key: "lokasi" as const, label: "Lokasi", value: appliedFilters.lokasi }]
+      : []),
+    ...(appliedFilters.jenisFormasi
+      ? [{ key: "jenisFormasi" as const, label: "Jenis", value: appliedFilters.jenisFormasi }]
+      : []),
+    ...(appliedFilters.pendidikan
+      ? [{ key: "pendidikan" as const, label: "Pendidikan", value: appliedFilters.pendidikan }]
+      : []),
+    ...(onlySaved ? [{ key: "saved" as const, label: "Mode", value: "Tersimpan" }] : []),
+  ];
+
   const handleChangeSort = (newSort: string) => {
     setSort(newSort);
     fetchList({
@@ -686,15 +747,6 @@ export function FormasiExplorer({
     });
   };
 
-  const activeFilterCount = [
-    appliedFilters.instansi,
-    appliedFilters.jabatan,
-    appliedFilters.lokasi,
-    appliedFilters.jenisFormasi,
-    appliedFilters.pendidikan,
-    onlySaved ? "saved" : "",
-  ].filter(Boolean).length;
-
   const scrollCarousel = (dir: -1 | 1) => {
     carouselRef.current?.scrollBy({ left: dir * 320, behavior: "smooth" });
   };
@@ -702,7 +754,7 @@ export function FormasiExplorer({
   const renderDetailContent = () => {
     if (loadingDetail) {
       return (
-        <div className="p-6 space-y-5 animate-pulse">
+        <div className="p-6 space-y-5 motion-safe:animate-pulse">
           <div className="flex items-start gap-4">
             <div className="w-14 h-14 rounded-2xl bg-slate-200 dark:bg-slate-800 shrink-0" />
             <div className="flex-1 space-y-2">
@@ -724,13 +776,13 @@ export function FormasiExplorer({
     if (!detail) {
       return (
         <div className="p-10 text-center space-y-3">
-          <div className="w-14 h-14 mx-auto rounded-2xl bg-[#E6F4F0] dark:bg-[#182723] text-[#117560] dark:text-[#5EEAD4] flex items-center justify-center">
+          <div className="w-14 h-14 mx-auto rounded-2xl bg-[#EBF3EF] dark:bg-[#1B2320] text-[#117560] dark:text-[#5EEAD4] flex items-center justify-center">
             <IconBook className="w-7 h-7" aria-hidden="true" />
           </div>
-          <h3 className="text-base font-extrabold text-[#0d1f1b] dark:text-white">
+          <h3 className="text-base font-extrabold text-[#101A17] dark:text-white">
             Pilih Formasi
           </h3>
-          <p className="text-sm text-[#536B64] dark:text-[#95ADA5] max-w-xs mx-auto">
+          <p className="text-sm text-[#525E59] dark:text-[#9FB2AA] max-w-xs mx-auto">
             Klik salah satu kartu formasi di sebelah kiri untuk melihat estimasi gaji, kualifikasi
             pendidikan, uraian tugas, dan persyaratan administrasi lengkap.
           </p>
@@ -743,25 +795,25 @@ export function FormasiExplorer({
     return (
       <div className="p-5 sm:p-6 space-y-6">
         {/* Header */}
-        <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 pb-5 border-b border-[#DDE6E0] dark:border-[#223630]">
+        <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 pb-5 border-b border-[#E5E3DB] dark:border-[#25302C]">
           <div className="flex items-start gap-3.5 min-w-0">
             <InstansiLogo name={detail.instansi} size="lg" />
             <div className="min-w-0 space-y-1.5">
-              <h2 className="text-lg sm:text-xl font-extrabold text-[#0d1f1b] dark:text-white leading-snug">
+              <h2 className="text-lg sm:text-xl font-extrabold text-[#101A17] dark:text-white leading-snug">
                 {detail.namaJabatan}
               </h2>
-              <p className="text-sm font-semibold text-[#49605a] dark:text-[#95ADA5]">
+              <p className="text-sm font-semibold text-[#3B4A45] dark:text-[#9FB2AA]">
                 {detail.instansi}
               </p>
               <div className="flex flex-wrap items-center gap-1.5 pt-0.5">
-                <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#E6F4F0] dark:bg-[#102B25] text-[#117560] dark:text-[#5EEAD4]">
+                <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#F3F2EC] dark:bg-[#1B2320] border border-[#E5E3DB] dark:border-[#25302C] text-[#24322D] dark:text-[#D8E2DD]">
                   {detail.namaEvent}
                 </span>
-                <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-rose-100 dark:bg-rose-950/80 text-rose-700 dark:text-rose-300">
+                <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#F3F2EC] dark:bg-[#1B2320] border border-[#E5E3DB] dark:border-[#25302C] text-[#24322D] dark:text-[#D8E2DD]">
                   {detail.jenisPengadaan}
                 </span>
                 {detail.jabatanKode && (
-                  <span className="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+                  <span className="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-semibold bg-[#F3F2EC] dark:bg-[#1B2320] text-[#525E59] dark:text-[#9FB2AA]">
                     {detail.jabatanKode}
                   </span>
                 )}
@@ -774,22 +826,21 @@ export function FormasiExplorer({
                 href="https://daftar-sscasn.bkn.go.id/login"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-4 rounded-full bg-[#117560] hover:bg-[#0A5042] text-white text-xs sm:text-sm font-bold transition-colors shadow-xs whitespace-nowrap"
+                className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-4 rounded-xl bg-[#117560] hover:bg-[#0D5D4C] dark:bg-[#5EEAD4] dark:hover:bg-[#34D8C1] text-white dark:text-[#0C100F] text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap"
               >
                 <span>Daftar di SSCASN</span>
-                <span aria-hidden="true">↗</span>
               </a>
               <div className="flex items-center gap-1.5">
                 <button
                   type="button"
                   onClick={() => toggleSave(detail.id)}
-                  className={`inline-flex items-center gap-1 min-h-[44px] px-3.5 rounded-full text-xs font-bold border transition-colors whitespace-nowrap ${
+                  className={`inline-flex items-center gap-1 min-h-[44px] px-3.5 rounded-xl text-xs font-semibold border transition-colors whitespace-nowrap ${
                     isSaved
-                      ? "bg-[#5EEAD4] border-[#2DD4BF] text-[#0d1f1b]"
-                      : "bg-white dark:bg-[#0D1F1B] border-[#DDE6E0] dark:border-[#2d423c] text-[#2d423c] dark:text-[#C3D2C8] hover:border-[#117560]"
+                      ? "bg-[#EBF3EF] dark:bg-[#172420] border-[#117560]/35 dark:border-[#2C5248] text-[#0F6855] dark:text-[#7FD9C8]"
+                      : "bg-white dark:bg-[#131917] border-[#E5E3DB] dark:border-[#25302C] text-[#3B4A45] dark:text-[#D8E2DD] hover:border-[#117560]"
                   }`}
                 >
-                  <span>{isSaved ? "★ Tersimpan" : "☆ Simpan"}</span>
+                  <span>{isSaved ? "Tersimpan" : "Simpan"}</span>
                 </button>
                 <button
                   type="button"
@@ -802,10 +853,10 @@ export function FormasiExplorer({
                     })
                   }
                   disabled={!compareItems.some((c) => c.id === detail.id) && compareItems.length >= 3}
-                  className={`inline-flex items-center gap-1 min-h-[44px] px-3.5 rounded-full text-xs font-bold border transition-colors whitespace-nowrap disabled:opacity-45 ${
+                  className={`inline-flex items-center gap-1 min-h-[44px] px-3.5 rounded-xl text-xs font-semibold border transition-colors whitespace-nowrap disabled:opacity-45 ${
                     compareItems.some((c) => c.id === detail.id)
-                      ? "bg-[#0a1f1b] dark:bg-[#5EEAD4] border-transparent text-white dark:text-[#0D1F1B]"
-                      : "bg-white dark:bg-[#0D1F1B] border-[#DDE6E0] dark:border-[#2d423c] text-[#2d423c] dark:text-[#C3D2C8] hover:border-[#117560]"
+                      ? "bg-[#117560] dark:bg-[#5EEAD4] border-transparent text-white dark:text-[#0C100F]"
+                      : "bg-white dark:bg-[#131917] border-[#E5E3DB] dark:border-[#25302C] text-[#3B4A45] dark:text-[#D8E2DD] hover:border-[#117560]"
                   }`}
                 >
                   <span>
@@ -818,34 +869,34 @@ export function FormasiExplorer({
 
         {/* 2x2 KPI Summary Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div className="rounded-2xl bg-[#F8FAF9] dark:bg-[#0D1F1B] border border-[#DDE6E0] dark:border-[#223630] p-3.5">
-            <p className="text-[11px] font-bold uppercase tracking-wider text-[#536B64] dark:text-[#95ADA5]">
+          <div className="rounded-2xl bg-[#FAF9F5] dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] p-3.5">
+            <p className="text-[11px] font-bold uppercase tracking-wider text-[#525E59] dark:text-[#9FB2AA]">
               Kebutuhan Kuota
             </p>
-            <p className="text-base font-extrabold text-[#0d1f1b] dark:text-white mt-1 tabular-nums">
+            <p className="text-base font-extrabold text-[#101A17] dark:text-white mt-1 tabular-nums">
               {formatNumber(detail.jumlah)} orang
             </p>
           </div>
-          <div className="rounded-2xl bg-[#F8FAF9] dark:bg-[#0D1F1B] border border-[#DDE6E0] dark:border-[#223630] p-3.5">
-            <p className="text-[11px] font-bold uppercase tracking-wider text-[#536B64] dark:text-[#95ADA5]">
+          <div className="rounded-2xl bg-[#FAF9F5] dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] p-3.5">
+            <p className="text-[11px] font-bold uppercase tracking-wider text-[#525E59] dark:text-[#9FB2AA]">
               Jenis Formasi
             </p>
-            <p className="text-base font-extrabold text-[#0d1f1b] dark:text-white mt-1">
+            <p className="text-base font-extrabold text-[#101A17] dark:text-white mt-1">
               {detail.jenisFormasi}
             </p>
           </div>
-          <div className="rounded-2xl bg-[#F8FAF9] dark:bg-[#0D1F1B] border border-[#DDE6E0] dark:border-[#223630] p-3.5">
-            <p className="text-[11px] font-bold uppercase tracking-wider text-[#536B64] dark:text-[#95ADA5]">
+          <div className="rounded-2xl bg-[#FAF9F5] dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] p-3.5">
+            <p className="text-[11px] font-bold uppercase tracking-wider text-[#525E59] dark:text-[#9FB2AA]">
               Rentang Usia
             </p>
-            <p className="text-base font-extrabold text-[#0d1f1b] dark:text-white mt-1 tabular-nums">
+            <p className="text-base font-extrabold text-[#101A17] dark:text-white mt-1 tabular-nums">
               {detail.usiaMin && detail.usiaMax
                 ? `${detail.usiaMin} - ${detail.usiaMax} tahun`
                 : "Sesuai ketentuan instansi"}
             </p>
           </div>
-          <div className="rounded-2xl bg-[#F8FAF9] dark:bg-[#0D1F1B] border border-[#DDE6E0] dark:border-[#223630] p-3.5">
-            <p className="text-[11px] font-bold uppercase tracking-wider text-[#536B64] dark:text-[#95ADA5]">
+          <div className="rounded-2xl bg-[#FAF9F5] dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] p-3.5">
+            <p className="text-[11px] font-bold uppercase tracking-wider text-[#525E59] dark:text-[#9FB2AA]">
               Estimasi Penghasilan
             </p>
             <p className="text-sm sm:text-base font-extrabold text-emerald-700 dark:text-emerald-400 mt-1 tabular-nums">
@@ -859,53 +910,53 @@ export function FormasiExplorer({
           const snap = detail.instansiPelamar;
           const badge = getTightnessBadge(snap.pelamarPerKuota);
           return (
-            <div className="rounded-2xl bg-[#E6F4F0]/55 dark:bg-[#102b25]/60 border border-[#BFE0D4] dark:border-[#1F473E] p-4 space-y-3">
+            <div className="rounded-2xl bg-[#F7FAF8] dark:bg-[#161E1B] border border-[#E5E3DB] dark:border-[#25302C] p-4 space-y-3">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
-                  <h3 className="text-xs font-extrabold uppercase tracking-wider text-[#0A5042] dark:text-[#5EEAD4]">
+                  <h3 className="text-xs font-bold uppercase tracking-wider text-[#0F6855] dark:text-[#7FD9C8]">
                     Peminat &amp; Keketatan Instansi (BKN)
                   </h3>
-                  <p className="text-[11px] text-[#49605a] dark:text-[#95ADA5] mt-0.5">
+                  <p className="text-[11px] text-[#525E59] dark:text-[#9FB2AA] mt-0.5">
                     Peringkat #{snap.rank} submit nasional • Data per {snap.asOf}
                   </p>
                 </div>
-                <span className={`px-2.5 py-0.5 rounded-md text-[11px] font-extrabold ${badge.className}`}>
+                <span className={`px-2.5 py-0.5 rounded-md text-[11px] font-bold ${badge.className}`}>
                   {badge.label} ({formatRatio(snap.pelamarPerKuota)} : 1)
                 </span>
               </div>
 
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 tabular-nums">
-                <div className="rounded-xl bg-white dark:bg-[#101b18] border border-[#DDE6E0] dark:border-[#223630] p-2.5">
-                  <p className="text-[10px] font-bold text-[#49605a] dark:text-[#95ADA5]">Pelamar Instansi</p>
-                  <p className="text-sm font-extrabold text-[#0D1F1B] dark:text-white mt-0.5">
+                <div className="rounded-xl bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] p-2.5">
+                  <p className="text-[10px] font-semibold text-[#525E59] dark:text-[#9FB2AA]">Pelamar Instansi</p>
+                  <p className="text-sm font-extrabold text-[#101A17] dark:text-[#F2F7F4] mt-0.5">
                     {formatNumber(snap.pelamar)}
                   </p>
                 </div>
-                <div className="rounded-xl bg-white dark:bg-[#101b18] border border-[#DDE6E0] dark:border-[#223630] p-2.5">
-                  <p className="text-[10px] font-bold text-[#49605a] dark:text-[#95ADA5]">
+                <div className="rounded-xl bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] p-2.5">
+                  <p className="text-[10px] font-semibold text-[#525E59] dark:text-[#9FB2AA]">
                     Submit ({formatRatio(snap.submitPct)}%)
                   </p>
-                  <p className="text-sm font-extrabold text-[#117560] dark:text-[#5EEAD4] mt-0.5">
+                  <p className="text-sm font-extrabold text-[#101A17] dark:text-[#F2F7F4] mt-0.5">
                     {formatNumber(snap.submit)}
                   </p>
                 </div>
-                <div className="rounded-xl bg-white dark:bg-[#101b18] border border-[#DDE6E0] dark:border-[#223630] p-2.5">
-                  <p className="text-[10px] font-bold text-[#49605a] dark:text-[#95ADA5]">Kuota Instansi</p>
-                  <p className="text-sm font-extrabold text-[#0D1F1B] dark:text-white mt-0.5">
+                <div className="rounded-xl bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] p-2.5">
+                  <p className="text-[10px] font-semibold text-[#525E59] dark:text-[#9FB2AA]">Kuota Instansi</p>
+                  <p className="text-sm font-extrabold text-[#101A17] dark:text-[#F2F7F4] mt-0.5">
                     {formatNumber(snap.instansiKuota)}
                   </p>
                 </div>
-                <div className="rounded-xl bg-white dark:bg-[#101b18] border border-[#DDE6E0] dark:border-[#223630] p-2.5">
-                  <p className="text-[10px] font-bold text-[#49605a] dark:text-[#95ADA5]">Submit / Kursi</p>
-                  <p className="text-sm font-extrabold text-[#0D1F1B] dark:text-white mt-0.5">
+                <div className="rounded-xl bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] p-2.5">
+                  <p className="text-[10px] font-semibold text-[#525E59] dark:text-[#9FB2AA]">Submit / Kursi</p>
+                  <p className="text-sm font-extrabold text-[#101A17] dark:text-[#F2F7F4] mt-0.5">
                     {formatRatio(snap.submitPerKuota)} : 1
                   </p>
                 </div>
               </div>
 
-              <p className="text-[11px] text-[#49605a] dark:text-[#95ADA5] leading-relaxed">
+              <p className="text-[11px] text-[#525E59] dark:text-[#9FB2AA] leading-relaxed">
                 Catatan: angka pelamar &amp; submit di atas merupakan total agregat seluruh formasi di{" "}
-                <strong className="text-[#0D1F1B] dark:text-slate-200">{snap.bknLabel}</strong>{" "}
+                <strong className="text-[#101A17] dark:text-[#F2F7F4]">{snap.bknLabel}</strong>{" "}
                 sesuai rilis resmi BKN (bukan pelamar per titik jabatan).
               </p>
             </div>
@@ -933,7 +984,7 @@ export function FormasiExplorer({
           <h3 className="text-xs font-extrabold uppercase tracking-wider text-[#117560] dark:text-[#5EEAD4]">
             Lokasi Penempatan
           </h3>
-          <div className="rounded-2xl bg-[#F8FAF9] dark:bg-[#0D1F1B] border border-[#DDE6E0] dark:border-[#223630] p-3.5 flex flex-wrap items-center gap-1.5 text-sm text-[#182723] dark:text-[#DDE6E0]">
+          <div className="rounded-2xl bg-[#FAF9F5] dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] p-3.5 flex flex-wrap items-center gap-1.5 text-sm text-[#24322D] dark:text-[#D8E2DD]">
             {detail.lokasiParts.length > 0 ? (
               detail.lokasiParts.map((part, idx) => (
                 <React.Fragment key={`${part}-${idx}`}>
@@ -958,7 +1009,7 @@ export function FormasiExplorer({
               Kualifikasi Pendidikan
             </h3>
             {detail.groupPendidikan && (
-              <span className="text-[11px] font-semibold text-[#536B64] dark:text-[#95ADA5]">
+              <span className="text-[11px] font-semibold text-[#525E59] dark:text-[#9FB2AA]">
                 {detail.groupPendidikan.replaceAll("|", "•")}
               </span>
             )}
@@ -968,14 +1019,14 @@ export function FormasiExplorer({
               {detail.pendidikanList.map((pend) => (
                 <span
                   key={pend}
-                  className="px-2.5 py-1 rounded-lg text-xs font-semibold bg-[#E6F4F0] dark:bg-[#182723] text-[#182723] dark:text-[#DDE6E0] border border-[#DDE6E0] dark:border-[#2d423c]"
+                  className="px-2.5 py-1 rounded-lg text-xs font-semibold bg-[#EBF3EF] dark:bg-[#1B2320] text-[#24322D] dark:text-[#D8E2DD] border border-[#E5E3DB] dark:border-[#25302C]"
                 >
                   {pend}
                 </span>
               ))}
             </div>
           ) : (
-            <p className="text-sm text-[#536B64] dark:text-[#95ADA5]">
+            <p className="text-sm text-[#525E59] dark:text-[#9FB2AA]">
               Mengikuti ketentuan kualifikasi pada pengumuman resmi instansi.
             </p>
           )}
@@ -987,7 +1038,7 @@ export function FormasiExplorer({
             <h3 className="text-xs font-extrabold uppercase tracking-wider text-[#117560] dark:text-[#5EEAD4]">
               Uraian Tugas / Deskripsi Pekerjaan
             </h3>
-            <p className="text-sm text-[#2d423c] dark:text-[#C3D2C8] leading-relaxed rounded-2xl bg-[#F8FAF9] dark:bg-[#0D1F1B] border border-[#DDE6E0] dark:border-[#223630] p-4">
+            <p className="text-sm text-[#24322D] dark:text-[#D8E2DD] leading-relaxed rounded-2xl bg-[#FAF9F5] dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] p-4">
               {detail.jobdesc}
             </p>
           </div>
@@ -1008,23 +1059,23 @@ export function FormasiExplorer({
               <button
                 type="button"
                 onClick={() => handleImportChecklist(detail)}
-                className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-[#ECFDF5] dark:bg-emerald-950/60 border border-emerald-300 dark:border-emerald-800 text-emerald-800 dark:text-emerald-300 text-[11px] font-extrabold hover:bg-emerald-100 transition-colors"
+                className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-[#EBF3EF] dark:bg-[#172420] border border-[#C6DED4] dark:border-[#2C5248] text-[#0F6855] dark:text-[#7FD9C8] text-[11px] font-bold hover:bg-[#DFEDE6] dark:hover:bg-[#1E312B] transition-colors"
               >
-                ✓ Impor ke Checklist Berkas
+                Impor ke Checklist Berkas
               </button>
             </div>
             <ol className="space-y-2">
               {detail.persyaratan.map((req, idx) => (
                 <li
                   key={req.id}
-                  className="rounded-2xl bg-[#F8FAF9] dark:bg-[#0D1F1B] border border-[#DDE6E0] dark:border-[#223630] p-3.5 flex items-start gap-3"
+                  className="rounded-2xl bg-[#FAF9F5] dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] p-3.5 flex items-start gap-3"
                 >
                   <span className="w-6 h-6 rounded-full bg-[#117560]/10 dark:bg-[#5EEAD4]/15 text-[#117560] dark:text-[#5EEAD4] text-xs font-extrabold flex items-center justify-center shrink-0 mt-0.5">
                     {idx + 1}
                   </span>
                   <div className="flex-1 min-w-0 space-y-1.5">
-                    <p className="text-xs sm:text-sm text-[#2d423c] dark:text-[#C3D2C8] leading-relaxed">
-                      {req.nama}
+                    <p className="text-xs sm:text-sm text-[#24322D] dark:text-[#D8E2DD] leading-relaxed">
+                      {req.nama.replace(/<\/?[a-z][^>]*>/gi, "").replace(/\s{2,}/g, " ").trim()}
                     </p>
                     <span
                       className={`inline-block px-2 py-0.5 rounded-full text-[10px] font-extrabold ${
@@ -1042,16 +1093,16 @@ export function FormasiExplorer({
           </div>
         )}
 
-        {/* CPNSbisa! Study Bridge Card */}
-        <div className="rounded-2xl bg-gradient-to-br from-[#0a1f1b] to-[#102B25] text-white p-5 space-y-3.5">
+        {/* Study bridge card */}
+        <div className="rounded-2xl bg-[#EBF3EF] dark:bg-[#172420] text-[#101A17] dark:text-[#F2F7F4] border border-[#C6DED4] dark:border-[#2A423A] p-5 space-y-3.5">
           <div className="space-y-1">
-            <span className="inline-block px-2.5 py-0.5 rounded-full bg-[#5EEAD4] text-[#0d1f1b] text-[11px] font-extrabold">
-              PERSIAPAN CPNSBISA! • 100% GRATIS
-            </span>
-            <h3 className="text-base font-extrabold">
-              Siap Lolos Formasi Ini? Mulai Latihan CAT Sekarang!
+            <p className="text-xs font-semibold text-[#0F6855] dark:text-[#7FD9C8]">
+              Persiapan CPNSbisa! • Gratis
+            </p>
+            <h3 className="font-editorial text-lg font-semibold text-[#101A17] dark:text-[#F2F7F4]">
+              Siap Lolos Formasi Ini? Mulai Latihan CAT Sekarang
             </h3>
-            <p className="text-xs text-slate-300 leading-relaxed">
+            <p className="text-xs text-[#3B4A45] dark:text-[#9FB2AA] leading-relaxed">
               Latih soal SKD 110 soal standar BKN, baca 43 modul kisi-kisi (termasuk 22 rumpun SKB),
               dan simulasikan peluang nilai SKD 40% + SKB 60%.
             </p>
@@ -1059,7 +1110,7 @@ export function FormasiExplorer({
           <div className="flex flex-wrap gap-2">
             <Link
               href={isLoggedIn ? "/tryouts/skd" : "/register"}
-              className="inline-flex items-center justify-center min-h-[44px] px-4 rounded-full bg-[#5EEAD4] hover:bg-[#2DD4BF] text-[#0d1f1b] text-xs font-extrabold transition-colors"
+              className="inline-flex items-center justify-center min-h-[44px] px-4 rounded-xl bg-[#117560] hover:bg-[#0D5D4C] dark:bg-[#5EEAD4] dark:hover:bg-[#34D8C1] text-white dark:text-[#0C100F] text-xs font-semibold transition-colors"
             >
               {isLoggedIn ? "Mulai Tryout SKD" : "Daftar & Coba CAT Gratis"}
             </Link>
@@ -1073,7 +1124,7 @@ export function FormasiExplorer({
                       : "/kisi-kisi"
                   : "/kisi-kisi"
               }
-              className="inline-flex items-center justify-center min-h-[44px] px-4 rounded-full bg-white/10 hover:bg-white/20 text-white text-xs font-bold transition-colors"
+              className="inline-flex items-center justify-center min-h-[44px] px-4 rounded-xl bg-white dark:bg-[#131917] hover:bg-[#F3F2EC] dark:hover:bg-[#1B2320] border border-[#E5E3DB] dark:border-[#25302C] text-[#24322D] dark:text-[#D8E2DD] text-xs font-semibold transition-colors"
             >
               {detail.recommendedSkbLabel
                 ? `Pelajari ${detail.recommendedSkbLabel}`
@@ -1081,7 +1132,7 @@ export function FormasiExplorer({
             </Link>
             <Link
               href={isLoggedIn ? "/calculator" : "/register"}
-              className="inline-flex items-center justify-center min-h-[44px] px-4 rounded-full bg-white/10 hover:bg-white/20 text-white text-xs font-bold transition-colors"
+              className="inline-flex items-center justify-center min-h-[44px] px-4 rounded-xl bg-white dark:bg-[#131917] hover:bg-[#F3F2EC] dark:hover:bg-[#1B2320] border border-[#E5E3DB] dark:border-[#25302C] text-[#24322D] dark:text-[#D8E2DD] text-xs font-semibold transition-colors"
             >
               Kalkulator SKD + SKB
             </Link>
@@ -1093,8 +1144,8 @@ export function FormasiExplorer({
 
   return (
     <div className="space-y-5">
-      {/* LAYER 1: Segmented Event Tabs */}
-      <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5 -mx-0.5 px-0.5">
+      {/* Segmented event tabs */}
+      <div className="flex flex-wrap items-center gap-2">
         {events.map((ev) => {
           const active = ev.event_id === eventId;
           return (
@@ -1102,10 +1153,10 @@ export function FormasiExplorer({
               key={ev.event_id}
               type="button"
               onClick={() => handleSelectEvent(ev.event_id)}
-              className={`shrink-0 min-h-[44px] px-4 sm:px-5 rounded-full text-xs sm:text-sm font-bold transition-all border ${
+              className={`shrink-0 min-h-[44px] px-4 sm:px-5 rounded-xl text-xs sm:text-sm font-semibold transition-colors border ${
                 active
-                  ? "bg-[#117560] text-white border-[#117560] shadow-sm"
-                  : "bg-white dark:bg-[#101b18] text-[#2d423c] dark:text-[#C3D2C8] border-[#DDE6E0] dark:border-[#223630] hover:border-[#117560]"
+                  ? "bg-[#117560] dark:bg-[#5EEAD4] text-white dark:text-[#0C100F] border-[#117560] dark:border-[#5EEAD4]"
+                  : "bg-white dark:bg-[#131917] text-[#3B4A45] dark:text-[#D8E2DD] border-[#E5E3DB] dark:border-[#25302C] hover:border-[#117560]"
               }`}
             >
               {ev.nama_event}
@@ -1114,7 +1165,7 @@ export function FormasiExplorer({
         })}
       </div>
 
-      {/* LAYER 1B: Official BKN 2026 Applicant & Submit Board (CASN Nasional 2026) */}
+      {/* Official BKN 2026 applicant and submit board */}
       {pelamarBoardRows.length > 0 && (
         <BknPelamarBoard
           rows={pelamarBoardRows}
@@ -1125,11 +1176,11 @@ export function FormasiExplorer({
         />
       )}
 
-      {/* LAYER 2: Horizontal Instansi Carousel */}
+      {/* Horizontal instansi carousel */}
       {facets.instansi.length > 0 && (
-        <div className="rounded-2xl bg-white dark:bg-[#101b18] border border-[#DDE6E0] dark:border-[#223630] p-3 sm:p-4 space-y-2.5">
+        <div className="rounded-2xl bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] p-3 sm:p-4 space-y-2.5">
           <div className="flex items-center justify-between gap-2">
-            <p className="text-xs font-bold text-[#49605a] dark:text-[#95ADA5]">
+            <p className="text-xs font-bold text-[#3B4A45] dark:text-[#9FB2AA]">
               Filter Cepat Instansi ({facets.instansi.length} instansi)
             </p>
             <div className="flex items-center gap-1.5">
@@ -1137,7 +1188,7 @@ export function FormasiExplorer({
                 type="button"
                 onClick={() => scrollCarousel(-1)}
                 aria-label="Geser instansi ke kiri"
-                className="w-11 h-11 inline-flex items-center justify-center rounded-full border border-[#DDE6E0] dark:border-[#2d423c] text-sm font-bold hover:bg-slate-100 dark:hover:bg-slate-800"
+                className="w-11 h-11 inline-flex items-center justify-center rounded-full border border-[#E5E3DB] dark:border-[#25302C] text-sm font-bold hover:bg-slate-100 dark:hover:bg-slate-800"
               >
                 ‹
               </button>
@@ -1145,7 +1196,7 @@ export function FormasiExplorer({
                 type="button"
                 onClick={() => scrollCarousel(1)}
                 aria-label="Geser instansi ke kanan"
-                className="w-11 h-11 inline-flex items-center justify-center rounded-full border border-[#DDE6E0] dark:border-[#2d423c] text-sm font-bold hover:bg-slate-100 dark:hover:bg-slate-800"
+                className="w-11 h-11 inline-flex items-center justify-center rounded-full border border-[#E5E3DB] dark:border-[#25302C] text-sm font-bold hover:bg-slate-100 dark:hover:bg-slate-800"
               >
                 ›
               </button>
@@ -1159,10 +1210,10 @@ export function FormasiExplorer({
             <button
               type="button"
               onClick={() => handleSelectInstansi("")}
-              className={`shrink-0 inline-flex items-center gap-2 min-h-[44px] px-3.5 py-2 rounded-full text-xs font-bold border transition-all ${
+              className={`shrink-0 inline-flex items-center gap-2 min-h-[44px] px-3.5 py-2 rounded-xl text-xs font-semibold border transition-colors ${
                 instansi === ""
-                  ? "bg-[#0a1f1b] dark:bg-[#5EEAD4] text-white dark:text-[#0d1f1b] border-transparent"
-                  : "bg-[#F8FAF9] dark:bg-[#0D1F1B] text-[#2d423c] dark:text-[#C3D2C8] border-[#DDE6E0] dark:border-[#2d423c] hover:border-[#117560]"
+                  ? "bg-[#117560] dark:bg-[#5EEAD4] text-white dark:text-[#0C100F] border-[#117560] dark:border-[#5EEAD4]"
+                  : "bg-[#FAF9F5] dark:bg-[#131917] text-[#3B4A45] dark:text-[#D8E2DD] border-[#E5E3DB] dark:border-[#25302C] hover:border-[#117560]"
               }`}
             >
               <span>Semua Instansi</span>
@@ -1183,8 +1234,8 @@ export function FormasiExplorer({
                   title={`${ins.name} (${formatNumber(ins.count)} formasi, ${formatNumber(ins.kebutuhan)} kuota${pelamarHint})`}
                   className={`shrink-0 inline-flex items-center gap-2 min-h-[44px] pl-2.5 pr-3.5 py-1.5 rounded-full text-xs font-bold border transition-all ${
                     selected
-                      ? "bg-[#E6F4F0] dark:bg-[#153830]/40 border-[#117560] dark:border-[#5EEAD4] text-[#117560] dark:text-white ring-2 ring-[#117560]/25"
-                      : "bg-[#F8FAF9] dark:bg-[#0D1F1B] border-[#DDE6E0] dark:border-[#2d423c] text-[#182723] dark:text-[#DDE6E0] hover:border-[#117560]"
+                      ? "bg-[#EBF3EF] dark:bg-[#153830]/40 border-[#117560] dark:border-[#5EEAD4] text-[#117560] dark:text-white ring-2 ring-[#117560]/25"
+                      : "bg-[#FAF9F5] dark:bg-[#131917] border-[#E5E3DB] dark:border-[#25302C] text-[#24322D] dark:text-[#D8E2DD] hover:border-[#117560]"
                   }`}
                 >
                   <InstansiLogo name={ins.name} size="xs" />
@@ -1203,27 +1254,27 @@ export function FormasiExplorer({
             typeof selectedInstansiFacet.pelamarPerKuota === "number" && (() => {
               const badge = getTightnessBadge(selectedInstansiFacet.pelamarPerKuota);
               return (
-                <div className="pt-2.5 border-t border-[#DDE6E0] dark:border-[#223630] flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 text-xs">
+                <div className="pt-2.5 border-t border-[#E5E3DB] dark:border-[#25302C] flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 text-xs">
                   <div className="flex flex-wrap items-center gap-x-3 gap-y-1 tabular-nums">
-                    <span className="font-extrabold text-[#0D1F1B] dark:text-white">
+                    <span className="font-extrabold text-[#101A17] dark:text-white">
                       {selectedInstansiFacet.bknLabel || selectedInstansiFacet.name}
                     </span>
-                    <span className="text-[#49605a] dark:text-[#95ADA5]">
+                    <span className="text-[#3B4A45] dark:text-[#9FB2AA]">
                       Pelamar:{" "}
-                      <strong className="text-[#0D1F1B] dark:text-white">
+                      <strong className="text-[#101A17] dark:text-white">
                         {formatNumber(selectedInstansiFacet.pelamar)}
                       </strong>
                     </span>
-                    <span className="text-[#49605a] dark:text-[#95ADA5]">
+                    <span className="text-[#3B4A45] dark:text-[#9FB2AA]">
                       Submit:{" "}
                       <strong className="text-[#117560] dark:text-[#5EEAD4]">
                         {formatNumber(selectedInstansiFacet.submit)} (
                         {formatRatio(selectedInstansiFacet.submitPct ?? 0)}%)
                       </strong>
                     </span>
-                    <span className="text-[#49605a] dark:text-[#95ADA5]">
+                    <span className="text-[#3B4A45] dark:text-[#9FB2AA]">
                       Kuota Instansi:{" "}
-                      <strong className="text-[#0D1F1B] dark:text-white">
+                      <strong className="text-[#101A17] dark:text-white">
                         {formatNumber(selectedInstansiFacet.kebutuhan)}
                       </strong>
                     </span>
@@ -1232,7 +1283,7 @@ export function FormasiExplorer({
                     <span className={`px-2.5 py-0.5 rounded-md text-[11px] font-extrabold tabular-nums ${badge.className}`}>
                       {formatRatio(selectedInstansiFacet.pelamarPerKuota)} pelamar / kursi • {badge.label}
                     </span>
-                    <span className="text-[11px] text-[#49605a] dark:text-[#95ADA5]">
+                    <span className="text-[11px] text-[#3B4A45] dark:text-[#9FB2AA]">
                       BKN {BKN_PELAMAR_2026_SHORT_AS_OF}
                     </span>
                   </div>
@@ -1242,10 +1293,10 @@ export function FormasiExplorer({
         </div>
       )}
 
-      {/* LAYER 3: 4-Column Searchable Combobox Filter Card */}
+      {/* 4-column searchable combobox filter card */}
       <form
         onSubmit={handleSubmitSearch}
-        className="rounded-3xl bg-white dark:bg-[#101b18] border border-[#DDE6E0] dark:border-[#223630] p-4 sm:p-5 shadow-xs space-y-4"
+        className="rounded-2xl bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] p-4 sm:p-5 shadow-xs space-y-4"
       >
         <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-[1fr_1fr_1fr_1fr_auto] gap-3.5 items-end">
           <AsyncCombobox
@@ -1269,7 +1320,7 @@ export function FormasiExplorer({
           <div>
             <label
               htmlFor="filter-jenis-formasi"
-              className="block text-xs font-bold text-[#2d423c] dark:text-[#C3D2C8] mb-1.5"
+              className="block text-xs font-bold text-[#24322D] dark:text-[#D8E2DD] mb-1.5"
             >
               Jenis Formasi
             </label>
@@ -1277,7 +1328,7 @@ export function FormasiExplorer({
               id="filter-jenis-formasi"
               value={jenisFormasi}
               onChange={(e) => setJenisFormasi(e.target.value)}
-              className="w-full min-h-[44px] py-2.5 px-3.5 rounded-xl bg-[#F8FAF9] dark:bg-[#0D1F1B] border border-[#DDE6E0] dark:border-[#2d423c] text-sm text-[#0d1f1b] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#117560]"
+              className="w-full min-h-[44px] py-2.5 px-3.5 rounded-xl bg-white dark:bg-[#131917] border border-[#7B8C84] dark:border-[#62786F] text-sm text-[#101A17] dark:text-[#F2F7F4] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#117560]"
             >
               <option value="">-- Semua Jenis Formasi --</option>
               {facets.jenisFormasi.map((jf) => (
@@ -1300,30 +1351,30 @@ export function FormasiExplorer({
             <button
               type="button"
               onClick={handleReset}
-              className="min-h-[44px] px-4 rounded-xl border border-[#DDE6E0] dark:border-[#2d423c] text-xs sm:text-sm font-bold text-[#49605a] dark:text-[#C3D2C8] hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+              className="min-h-[44px] px-4 rounded-xl border border-[#E5E3DB] dark:border-[#25302C] text-xs sm:text-sm font-bold text-[#3B4A45] dark:text-[#D8E2DD] hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
             >
               Reset
             </button>
             <button
               type="submit"
               disabled={loadingList}
-              className="flex-1 xl:flex-none min-h-[44px] px-5 rounded-xl bg-[#117560] hover:bg-[#0A5042] disabled:opacity-60 text-white text-xs sm:text-sm font-extrabold transition-colors shadow-xs whitespace-nowrap"
+              className="flex-1 xl:flex-none min-h-[44px] px-5 rounded-xl bg-[#117560] hover:bg-[#0D5D4C] disabled:opacity-60 text-white text-xs sm:text-sm font-extrabold transition-colors shadow-xs whitespace-nowrap"
             >
               {loadingList ? "Mencari..." : "Cari Formasi"}
             </button>
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-[#DDE6E0] dark:border-[#223630]">
+        <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-[#E5E3DB] dark:border-[#25302C]">
           <div className="flex flex-wrap items-center gap-2">
-            <label htmlFor="sort-formasi" className="text-xs font-bold text-[#49605a] dark:text-[#95ADA5]">
+            <label htmlFor="sort-formasi" className="text-xs font-bold text-[#3B4A45] dark:text-[#9FB2AA]">
               Urutkan:
             </label>
             <select
               id="sort-formasi"
               value={sort}
               onChange={(e) => handleChangeSort(e.target.value)}
-              className="min-h-[44px] py-2.5 px-3.5 rounded-full bg-[#F8FAF9] dark:bg-[#0D1F1B] border border-[#DDE6E0] dark:border-[#2d423c] text-xs font-bold text-[#0d1f1b] dark:text-white"
+              className="min-h-[44px] py-2.5 px-3.5 rounded-xl bg-white dark:bg-[#131917] border border-[#7B8C84] dark:border-[#62786F] text-xs font-semibold text-[#101A17] dark:text-[#F2F7F4]"
             >
               <option value="default">Default SSCASN</option>
               <option value="kuota_desc">Kuota Terbanyak</option>
@@ -1340,36 +1391,62 @@ export function FormasiExplorer({
             <button
               type="button"
               onClick={handleToggleSavedMode}
-              className={`min-h-[44px] px-4 rounded-full text-xs font-bold border transition-colors ${
+              className={`min-h-[44px] px-4 rounded-xl text-xs font-semibold border transition-colors ${
                 onlySaved
-                  ? "bg-[#5EEAD4] border-[#2DD4BF] text-[#0d1f1b]"
-                  : "bg-[#F8FAF9] dark:bg-[#0D1F1B] border-[#DDE6E0] dark:border-[#2d423c] text-[#2d423c] dark:text-[#C3D2C8] hover:border-[#117560]"
+                  ? "bg-[#117560] dark:bg-[#5EEAD4] border-[#117560] dark:border-[#5EEAD4] text-white dark:text-[#0C100F]"
+                  : "bg-[#FAF9F5] dark:bg-[#131917] border-[#E5E3DB] dark:border-[#25302C] text-[#3B4A45] dark:text-[#D8E2DD] hover:border-[#117560]"
               }`}
             >
-              ★ Tersimpan ({savedIds.length})
+              Tersimpan ({savedIds.length})
             </button>
           </div>
         </div>
       </form>
 
-      {/* Status Bar */}
-      <div ref={resultsRef} className="flex flex-wrap items-center justify-between gap-2 px-1 scroll-mt-4">
-        <div className="flex flex-wrap items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-[#E6F4F0] dark:bg-[#102B25] text-[#117560] dark:text-[#5EEAD4] text-xs font-extrabold tabular-nums">
-            Total {formatNumber(total)} formasi
-          </span>
-          <span className="px-3 py-1 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 text-xs font-extrabold tabular-nums">
-            {formatNumber(totalKebutuhan)} total kebutuhan
-          </span>
-          {activeFilterCount > 0 && (
-            <span className="px-3 py-1 rounded-full bg-rose-100 dark:bg-rose-950 text-rose-700 dark:text-rose-300 text-xs font-extrabold">
-              {activeFilterCount} filter aktif
+      {/* Status Bar + Dismissible Active Filter Chips (Pollwise-inspired clarity) */}
+      <div ref={resultsRef} className="space-y-2.5 px-1 scroll-mt-4">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="px-3 py-1 rounded-lg bg-white dark:bg-[#1B2320] border border-[#E5E3DB] dark:border-[#25302C] text-[#101A17] dark:text-[#F2F7F4] text-xs font-bold tabular-nums">
+              Total {formatNumber(total)} formasi
             </span>
-          )}
+            <span className="px-3 py-1 rounded-lg bg-white dark:bg-[#1B2320] border border-[#E5E3DB] dark:border-[#25302C] text-[#525E59] dark:text-[#D8E2DD] text-xs font-semibold tabular-nums">
+              {formatNumber(totalKebutuhan)} total kebutuhan
+            </span>
+          </div>
+          <p className="text-xs text-[#525E59] dark:text-[#9FB2AA] tabular-nums">
+            Menampilkan {formatNumber(items.length)} dari {formatNumber(total)} formasi
+          </p>
         </div>
-        <p className="text-xs text-[#536B64] dark:text-[#95ADA5]">
-          Menampilkan {formatNumber(items.length)} dari {formatNumber(total)} formasi
-        </p>
+
+        {activeFilterChips.length > 0 && (
+          <div className="flex flex-wrap items-center gap-1.5" aria-label="Filter aktif">
+            {activeFilterChips.map((chip) => (
+              <button
+                key={chip.key}
+                type="button"
+                onClick={() => handleClearSingleFilter(chip.key)}
+                title={`Hapus filter ${chip.label}`}
+                className="inline-flex items-center gap-1.5 min-h-[36px] px-3 rounded-lg bg-[#EBF3EF] dark:bg-[#172420] border border-[#C6DED4] dark:border-[#2A423A] text-xs font-semibold text-[#0F6855] dark:text-[#7FD9C8] hover:border-[#117560] transition-colors max-w-full"
+              >
+                <span className="text-[#525E59] dark:text-[#9FB2AA] font-medium">{chip.label}:</span>
+                <span className="truncate max-w-[200px]">{chip.value}</span>
+                <span aria-hidden="true" className="text-[11px] opacity-75">
+                  ✕
+                </span>
+              </button>
+            ))}
+            {activeFilterChips.length > 1 && (
+              <button
+                type="button"
+                onClick={handleReset}
+                className="min-h-[34px] px-2.5 text-xs font-semibold text-[#525E59] dark:text-[#9FB2AA] hover:text-[#101A17] dark:hover:text-[#F2F7F4] underline underline-offset-2"
+              >
+                Reset semua
+              </button>
+            )}
+          </div>
+        )}
       </div>
 
       {/* Error banner */}
@@ -1379,7 +1456,7 @@ export function FormasiExplorer({
         </div>
       )}
 
-      {/* LAYER 4: 2-Column Master-Detail Split View */}
+      {/* 2-column master-detail split view */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
         {/* LEFT COLUMN: Card List */}
         <div className="lg:col-span-5 space-y-3">
@@ -1387,7 +1464,7 @@ export function FormasiExplorer({
             Array.from({ length: 5 }).map((_, i) => (
               <div
                 key={i}
-                className="rounded-2xl bg-white dark:bg-[#101b18] border border-[#DDE6E0] dark:border-[#223630] p-4 animate-pulse space-y-3"
+                className="rounded-2xl bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] p-4 motion-safe:animate-pulse space-y-3"
               >
                 <div className="flex items-start gap-3">
                   <div className="w-11 h-11 rounded-xl bg-slate-200 dark:bg-slate-800 shrink-0" />
@@ -1400,20 +1477,20 @@ export function FormasiExplorer({
               </div>
             ))
           ) : items.length === 0 ? (
-            <div className="rounded-3xl bg-white dark:bg-[#101b18] border border-[#DDE6E0] dark:border-[#223630] p-8 text-center space-y-3">
-              <p className="text-base font-extrabold text-[#0d1f1b] dark:text-white">
+            <div className="rounded-2xl bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] p-8 text-center space-y-3">
+              <p className="text-base font-extrabold text-[#101A17] dark:text-white">
                 {onlySaved
                   ? "Belum ada formasi tersimpan di seleksi ini"
                   : "Tidak ada formasi yang cocok dengan filter"}
               </p>
-              <p className="text-xs text-[#536B64] dark:text-[#95ADA5]">
+              <p className="text-xs text-[#525E59] dark:text-[#9FB2AA]">
                 Coba kurangi kata kunci, ganti jurusan pendidikan, atau klik Reset untuk melihat
                 semua formasi.
               </p>
               <button
                 type="button"
                 onClick={handleReset}
-                className="inline-flex items-center justify-center min-h-[40px] px-5 rounded-full bg-[#117560] text-white text-xs font-bold"
+                className="inline-flex items-center justify-center min-h-[44px] px-5 rounded-xl bg-[#117560] hover:bg-[#0D5D4C] dark:bg-[#5EEAD4] dark:hover:bg-[#34D8C1] text-white dark:text-[#0C100F] text-xs font-semibold transition-colors"
               >
                 Reset Semua Filter
               </button>
@@ -1444,18 +1521,18 @@ export function FormasiExplorer({
                     }}
                     className={`group rounded-2xl p-4 border text-left cursor-pointer transition-all space-y-2.5 ${
                       isSelected
-                        ? "bg-[#F4F7FF] dark:bg-[#102b25]/50 border-[#117560] dark:border-[#5EEAD4] shadow-sm ring-1 ring-[#117560]/30"
-                        : "bg-white dark:bg-[#101b18] border-[#DDE6E0] dark:border-[#223630] hover:border-[#117560]/60"
+                        ? "bg-[#F3F2EC] dark:bg-[#172320] border-[#117560] dark:border-[#6EE0CC]/60 ring-1 ring-[#117560]/20"
+                        : "bg-white dark:bg-[#131917] border-[#E5E3DB] dark:border-[#25302C] hover:border-[#117560]/60"
                     }`}
                   >
                     <div className="flex items-start justify-between gap-2.5">
                       <div className="flex items-start gap-3 min-w-0">
                         <InstansiLogo name={item.instansi} size="md" />
                         <div className="min-w-0">
-                          <h3 className="text-sm font-extrabold text-[#0d1f1b] dark:text-white leading-snug line-clamp-2 group-hover:text-[#117560] dark:group-hover:text-[#5EEAD4] transition-colors">
+                          <h3 className="text-sm font-extrabold text-[#101A17] dark:text-white leading-snug line-clamp-2 group-hover:text-[#117560] dark:group-hover:text-[#5EEAD4] transition-colors">
                             {item.namaJabatan}
                           </h3>
-                          <p className="text-xs font-semibold text-[#49605a] dark:text-[#95ADA5] truncate mt-0.5">
+                          <p className="text-xs font-semibold text-[#3B4A45] dark:text-[#9FB2AA] truncate mt-0.5">
                             {item.instansi}
                           </p>
                         </div>
@@ -1464,35 +1541,43 @@ export function FormasiExplorer({
                         type="button"
                         onClick={(e) => toggleSave(item.id, e)}
                         aria-label={isSaved ? "Hapus dari simpanan" : "Simpan formasi"}
-                        className={`w-11 h-11 rounded-full flex items-center justify-center text-base shrink-0 transition-colors ${
+                        className={`w-11 h-11 rounded-xl flex items-center justify-center text-base shrink-0 border transition-colors ${
                           isSaved
-                            ? "bg-[#5EEAD4] text-[#0d1f1b]"
-                            : "text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-700"
+                            ? "bg-[#EBF3EF] dark:bg-[#172420] border-[#117560]/30 dark:border-[#2C5248] text-[#0F6855] dark:text-[#7FD9C8]"
+                            : "border-transparent text-[#525E59] hover:bg-[#F3F2EC] dark:hover:bg-[#1B2320] hover:text-[#101A17] dark:hover:text-[#F2F7F4]"
                         }`}
                       >
-                        {isSaved ? "★" : "☆"}
+                        {isSaved ? (
+                          <svg aria-hidden="true" viewBox="0 0 20 20" fill="currentColor" className="w-4 h-4">
+                            <path d="M5 4a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v14l-5-3-5 3V4Z" />
+                          </svg>
+                        ) : (
+                          <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.6" className="w-4 h-4">
+                            <path d="M5 4a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v14l-5-3-5 3V4Z" />
+                          </svg>
+                        )}
                       </button>
                     </div>
 
                     <p
-                      className="text-xs text-[#536B64] dark:text-[#95ADA5] line-clamp-2 leading-relaxed"
+                      className="text-xs text-[#525E59] dark:text-[#9FB2AA] line-clamp-2 leading-relaxed"
                       title={item.lokasiFormasi}
                     >
                       Lokasi: {item.lokasiFormasi}
                     </p>
 
                     <div className="flex flex-wrap items-center gap-1.5 pt-0.5">
-                      <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-100 dark:bg-rose-950 text-rose-700 dark:text-rose-300">
+                      <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-[#F3F2EC] dark:bg-[#1B2320] border border-[#E5E3DB] dark:border-[#25302C] text-[#24322D] dark:text-[#D8E2DD]">
                         {item.jenisPengadaan}
                       </span>
-                      <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
+                      <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-[#F3F2EC] dark:bg-[#1B2320] border border-[#E5E3DB] dark:border-[#25302C] text-[#24322D] dark:text-[#D8E2DD]">
                         {item.jenisFormasi}
                       </span>
-                      <span className="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-[#E6F4F0] dark:bg-[#102B25] text-[#117560] dark:text-[#5EEAD4] tabular-nums">
+                      <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-[#F3F2EC] dark:bg-[#1B2320] border border-[#E5E3DB] dark:border-[#25302C] text-[#101A17] dark:text-[#F2F7F4] tabular-nums">
                         {formatNumber(item.jumlah)} kebutuhan
                       </span>
                       {salShort && (
-                        <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 tabular-nums">
+                        <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-[#F3F2EC] dark:bg-[#1B2320] border border-[#E5E3DB] dark:border-[#25302C] text-[#101A17] dark:text-[#F2F7F4] tabular-nums">
                           {salShort}
                         </span>
                       )}
@@ -1502,14 +1587,14 @@ export function FormasiExplorer({
                         ratioBadge && (
                           <span
                             title={`Agregat instansi (BKN ${BKN_PELAMAR_2026_SHORT_AS_OF}): ${formatNumber(instStat.pelamar)} pelamar, ${formatNumber(instStat.submit ?? 0)} submit untuk ${formatNumber(instStat.kebutuhan)} kursi`}
-                            className={`px-2 py-0.5 rounded-full text-[10px] font-extrabold tabular-nums ${ratioBadge.className}`}
+                            className={`px-2 py-0.5 rounded-full text-[10px] font-bold tabular-nums ${ratioBadge.className}`}
                           >
                             Instansi {formatRatio(instStat.pelamarPerKuota)}:1
                           </span>
                         )}
                     </div>
-                    <div className="pt-1 flex items-center justify-between gap-2 border-t border-[#EDF2EF] dark:border-[#182723]">
-                      <span className="text-[11px] font-semibold text-[#536B64] dark:text-[#95ADA5]">
+                    <div className="pt-1 flex items-center justify-between gap-2 border-t border-[#EDF2EF] dark:border-[#25302C]">
+                      <span className="text-[11px] font-semibold text-[#525E59] dark:text-[#9FB2AA]">
                         Ketuk kartu untuk rincian
                       </span>
                       <button
@@ -1526,10 +1611,10 @@ export function FormasiExplorer({
                           )
                         }
                         disabled={!compareItems.some((c) => c.id === item.id) && compareItems.length >= 3}
-                        className={`min-h-[44px] px-3.5 rounded-xl text-xs font-extrabold border transition-colors disabled:opacity-40 ${
+                        className={`min-h-[44px] px-3.5 rounded-xl text-xs font-semibold border transition-colors disabled:opacity-40 ${
                           compareItems.some((c) => c.id === item.id)
-                            ? "bg-[#0a1f1b] dark:bg-[#5EEAD4] text-white dark:text-[#0d1f1b] border-transparent"
-                            : "bg-white dark:bg-[#0D1F1B] border-[#DDE6E0] dark:border-[#2d423c] text-[#49605a] dark:text-[#C3D2C8] hover:border-[#117560]"
+                            ? "bg-[#117560] dark:bg-[#5EEAD4] text-white dark:text-[#0C100F] border-transparent"
+                            : "bg-white dark:bg-[#131917] border-[#E5E3DB] dark:border-[#25302C] text-[#3B4A45] dark:text-[#D8E2DD] hover:border-[#117560]"
                         }`}
                       >
                         {compareItems.some((c) => c.id === item.id) ? "✓ Bandingkan" : "+ Bandingkan"}
@@ -1544,7 +1629,7 @@ export function FormasiExplorer({
                   type="button"
                   onClick={handleLoadMore}
                   disabled={loadingMore}
-                  className="w-full min-h-[46px] rounded-2xl bg-white dark:bg-[#101b18] border border-[#DDE6E0] dark:border-[#2d423c] hover:border-[#117560] text-sm font-bold text-[#117560] dark:text-[#5EEAD4] transition-colors disabled:opacity-60"
+                  className="w-full min-h-[46px] rounded-2xl bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] hover:border-[#117560] text-sm font-bold text-[#117560] dark:text-[#5EEAD4] transition-colors disabled:opacity-60"
                 >
                   {loadingMore
                     ? "Memuat formasi lainnya..."
@@ -1557,23 +1642,23 @@ export function FormasiExplorer({
 
         {/* RIGHT COLUMN: Sticky Detail Panel (Desktop) */}
         <div className="hidden lg:block lg:col-span-7 sticky top-5">
-          <div className="rounded-3xl bg-white dark:bg-[#101b18] border border-[#DDE6E0] dark:border-[#223630] shadow-xs max-h-[calc(100vh-2.5rem)] overflow-y-auto">
+          <div className="rounded-2xl bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] shadow-xs max-h-[calc(100vh-2.5rem)] overflow-y-auto">
             {renderDetailContent()}
           </div>
         </div>
       </div>
 
-      {/* MOBILE DETAIL SLIDE-UP MODAL */}
+      {/* Mobile detail slide-up modal */}
       {mobileDetailOpen && (
         <div
           className="lg:hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-end justify-center"
           onClick={() => setMobileDetailOpen(false)}
         >
           <div
-            className="w-full max-h-[90vh] rounded-t-3xl bg-white dark:bg-[#101b18] border-t border-[#DDE6E0] dark:border-[#223630] overflow-y-auto shadow-2xl"
+            className="w-full max-h-[90vh] rounded-t-2xl bg-white dark:bg-[#131917] border-t border-[#E5E3DB] dark:border-[#25302C] overflow-y-auto shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="sticky top-0 z-10 flex items-center justify-between px-5 py-3.5 bg-white/95 dark:bg-[#101b18]/95 backdrop-blur-sm border-b border-[#DDE6E0] dark:border-[#223630]">
+            <div className="sticky top-0 z-10 flex items-center justify-between px-5 py-3.5 bg-white/95 dark:bg-[#131917]/95 backdrop-blur-sm border-b border-[#E5E3DB] dark:border-[#25302C]">
               <button
                 type="button"
                 onClick={() => setMobileDetailOpen(false)}
@@ -1595,11 +1680,11 @@ export function FormasiExplorer({
         </div>
       )}
 
-      {/* FLOATING COMPARE TRAY */}
+      {/* Floating compare tray */}
       {compareItems.length > 0 && (
-        <div className="fixed bottom-4 left-1/2 -translate-x-1/2 z-40 w-[calc(100%-1.5rem)] max-w-3xl rounded-2xl bg-[#0a1f1b] text-white border border-slate-700 shadow-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+        <div className="fixed bottom-4 left-1/2 -translate-x-1/2 z-40 w-[calc(100%-1.5rem)] max-w-3xl rounded-2xl bg-[#131917] text-[#F2F7F4] border border-[#25302C] shadow-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-3">
           <div className="flex flex-wrap items-center gap-2 min-w-0">
-            <span className="px-2.5 py-1 rounded-full bg-[#5EEAD4] text-[#0d1f1b] text-xs font-extrabold shrink-0">
+            <span className="px-2.5 py-1 rounded-full bg-white/10 text-[#7FD9C8] text-xs font-bold shrink-0">
               Bandingkan ({compareItems.length}/3)
             </span>
             <div className="flex flex-wrap gap-1.5">
@@ -1633,30 +1718,30 @@ export function FormasiExplorer({
               type="button"
               onClick={openCompareModal}
               disabled={compareItems.length < 2}
-              className="min-h-[44px] px-4 rounded-full bg-[#5EEAD4] hover:bg-[#2DD4BF] disabled:opacity-45 text-[#0d1f1b] text-xs font-extrabold transition-colors"
+              className="min-h-[44px] px-4 rounded-xl bg-[#5EEAD4] hover:bg-[#34D8C1] disabled:opacity-45 text-[#0C100F] text-xs font-semibold transition-colors"
             >
-              {compareItems.length < 2 ? "Pilih min. 2 formasi" : "Lihat Perbandingan →"}
+              {compareItems.length < 2 ? "Pilih min. 2 formasi" : "Lihat Perbandingan"}
             </button>
           </div>
         </div>
       )}
 
-      {/* SIDE-BY-SIDE COMPARISON MODAL */}
+      {/* Side-by-side comparison modal */}
       {compareOpen && (
         <div
           className="fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6"
           onClick={() => setCompareOpen(false)}
         >
           <div
-            className="w-full max-w-5xl max-h-[90vh] rounded-3xl bg-white dark:bg-[#101b18] border border-[#DDE6E0] dark:border-[#223630] shadow-2xl overflow-hidden flex flex-col"
+            className="w-full max-w-5xl max-h-[90vh] rounded-2xl bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] shadow-2xl overflow-hidden flex flex-col"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="px-5 sm:px-6 py-4 border-b border-[#DDE6E0] dark:border-[#223630] flex items-center justify-between gap-3">
+            <div className="px-5 sm:px-6 py-4 border-b border-[#E5E3DB] dark:border-[#25302C] flex items-center justify-between gap-3">
               <div>
                 <h2 className="text-base sm:text-lg font-extrabold">
                   Perbandingan Formasi Side-by-Side ({compareItems.length} Formasi)
                 </h2>
-                <p className="text-xs text-[#536B64] dark:text-[#95ADA5]">
+                <p className="text-xs text-[#525E59] dark:text-[#9FB2AA]">
                   Bandingkan estimasi gaji, kuota, rentang usia, lokasi, dan syarat dokumen secara langsung.
                 </p>
               </div>
@@ -1672,7 +1757,7 @@ export function FormasiExplorer({
 
             <div className="p-5 sm:p-6 overflow-auto">
               {loadingCompare ? (
-                <p className="py-12 text-center text-sm text-[#536B64]">
+                <p className="py-12 text-center text-sm text-[#525E59]">
                   Memuat detail perbandingan formasi...
                 </p>
               ) : compareDetails.length === 0 ? (
@@ -1690,25 +1775,25 @@ export function FormasiExplorer({
                   <div className="overflow-x-auto">
                     <table className="w-full text-sm text-left border-collapse">
                       <thead>
-                        <tr className="border-b border-[#DDE6E0] dark:border-[#223630]">
-                          <th className="py-3 pr-4 text-xs font-bold text-[#536B64] w-36 align-top">
+                        <tr className="border-b border-[#E5E3DB] dark:border-[#25302C]">
+                          <th className="py-3 pr-4 text-xs font-bold text-[#525E59] w-36 align-top">
                             Kriteria
                           </th>
                           {compareDetails.map((d) => (
                             <th key={d.id} className="py-3 px-3 align-top min-w-[220px]">
-                              <p className="text-sm font-extrabold text-[#0d1f1b] dark:text-white leading-snug">
+                              <p className="text-sm font-extrabold text-[#101A17] dark:text-white leading-snug">
                                 {d.namaJabatan}
                               </p>
-                              <p className="text-xs font-semibold text-[#49605a] dark:text-[#95ADA5] mt-0.5">
+                              <p className="text-xs font-semibold text-[#3B4A45] dark:text-[#9FB2AA] mt-0.5">
                                 {d.instansi}
                               </p>
                             </th>
                           ))}
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-[#DDE6E0] dark:divide-[#223630] text-xs sm:text-sm">
+                      <tbody className="divide-y divide-[#E5E3DB] dark:divide-[#25302C] text-xs sm:text-sm">
                         <tr>
-                          <td className="py-3 pr-4 font-bold text-[#536B64]">Estimasi Gaji</td>
+                          <td className="py-3 pr-4 font-bold text-[#525E59]">Estimasi Gaji</td>
                           {compareDetails.map((d) => {
                             const isBest = maxSalary > 0 && (d.penghasilanMax ?? 0) === maxSalary;
                             return (
@@ -1726,7 +1811,7 @@ export function FormasiExplorer({
                           })}
                         </tr>
                         <tr>
-                          <td className="py-3 pr-4 font-bold text-[#536B64]">Kebutuhan Kuota</td>
+                          <td className="py-3 pr-4 font-bold text-[#525E59]">Kebutuhan Kuota</td>
                           {compareDetails.map((d) => {
                             const isBest = maxQuota > 0 && d.jumlah === maxQuota;
                             return (
@@ -1735,7 +1820,7 @@ export function FormasiExplorer({
                                   {formatNumber(d.jumlah)} orang
                                 </p>
                                 {isBest && (
-                                  <span className="inline-block mt-1 px-2 py-0.5 rounded-full bg-[#E6F4F0] dark:bg-[#102B25] text-[#117560] dark:text-[#5EEAD4] text-[10px] font-extrabold">
+                                  <span className="inline-block mt-1 px-2 py-0.5 rounded-full bg-[#EBF3EF] dark:bg-[#172420] text-[#117560] dark:text-[#5EEAD4] text-[10px] font-extrabold">
                                     Kuota Terbanyak
                                   </span>
                                 )}
@@ -1745,9 +1830,9 @@ export function FormasiExplorer({
                         </tr>
                         {compareDetails.some((d) => Boolean(d.instansiPelamar)) && (
                           <tr>
-                            <td className="py-3 pr-4 font-bold text-[#536B64]">
+                            <td className="py-3 pr-4 font-bold text-[#525E59]">
                               Pelamar Instansi
-                              <span className="block text-[10px] font-medium text-[#536B64]/80">
+                              <span className="block text-[10px] font-medium text-[#525E59]/80">
                                 BKN {BKN_PELAMAR_2026_SHORT_AS_OF}
                               </span>
                             </td>
@@ -1761,10 +1846,10 @@ export function FormasiExplorer({
                                 <td key={d.id} className="py-3 px-3 align-top tabular-nums">
                                   {snap ? (
                                     <div className="space-y-0.5">
-                                      <p className="font-extrabold text-[#0D1F1B] dark:text-white">
+                                      <p className="font-extrabold text-[#101A17] dark:text-white">
                                         {formatNumber(snap.pelamar)} pelamar
                                       </p>
-                                      <p className="text-[11px] text-[#49605a] dark:text-[#95ADA5]">
+                                      <p className="text-[11px] text-[#3B4A45] dark:text-[#9FB2AA]">
                                         Submit: {formatNumber(snap.submit)} ({formatRatio(snap.submitPct)}%)
                                       </p>
                                       <p className="text-[11px] font-bold text-[#117560] dark:text-[#5EEAD4]">
@@ -1777,7 +1862,7 @@ export function FormasiExplorer({
                                       )}
                                     </div>
                                   ) : (
-                                    <span className="text-xs text-[#536B64]">-</span>
+                                    <span className="text-xs text-[#525E59]">-</span>
                                   )}
                                 </td>
                               );
@@ -1785,7 +1870,7 @@ export function FormasiExplorer({
                           </tr>
                         )}
                         <tr>
-                          <td className="py-3 pr-4 font-bold text-[#536B64]">Jenis / Pengadaan</td>
+                          <td className="py-3 pr-4 font-bold text-[#525E59]">Jenis / Pengadaan</td>
                           {compareDetails.map((d) => (
                             <td key={d.id} className="py-3 px-3 align-top">
                               <span className="font-bold">{d.jenisPengadaan}</span> • {d.jenisFormasi}
@@ -1793,7 +1878,7 @@ export function FormasiExplorer({
                           ))}
                         </tr>
                         <tr>
-                          <td className="py-3 pr-4 font-bold text-[#536B64]">Rentang Usia</td>
+                          <td className="py-3 pr-4 font-bold text-[#525E59]">Rentang Usia</td>
                           {compareDetails.map((d) => (
                             <td key={d.id} className="py-3 px-3 align-top tabular-nums">
                               {d.usiaMin && d.usiaMax ? `${d.usiaMin} - ${d.usiaMax} tahun` : "-"}
@@ -1801,7 +1886,7 @@ export function FormasiExplorer({
                           ))}
                         </tr>
                         <tr>
-                          <td className="py-3 pr-4 font-bold text-[#536B64]">Lokasi Penempatan</td>
+                          <td className="py-3 pr-4 font-bold text-[#525E59]">Lokasi Penempatan</td>
                           {compareDetails.map((d) => (
                             <td key={d.id} className="py-3 px-3 align-top text-xs leading-relaxed">
                               {d.lokasiFormasi}
@@ -1809,7 +1894,7 @@ export function FormasiExplorer({
                           ))}
                         </tr>
                         <tr>
-                          <td className="py-3 pr-4 font-bold text-[#536B64]">Syarat Dokumen</td>
+                          <td className="py-3 pr-4 font-bold text-[#525E59]">Syarat Dokumen</td>
                           {compareDetails.map((d) => (
                             <td key={d.id} className="py-3 px-3 align-top">
                               <p className="font-bold">{d.persyaratan.length} dokumen</p>
@@ -1824,16 +1909,16 @@ export function FormasiExplorer({
                           ))}
                         </tr>
                         <tr>
-                          <td className="py-3 pr-4 font-bold text-[#536B64]">Aksi</td>
+                          <td className="py-3 pr-4 font-bold text-[#525E59]">Aksi</td>
                           {compareDetails.map((d) => (
                             <td key={d.id} className="py-3 px-3 align-top">
                               <a
                                 href="https://daftar-sscasn.bkn.go.id/login"
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="inline-flex items-center justify-center min-h-[38px] px-4 rounded-full bg-[#117560] hover:bg-[#0A5042] text-white text-xs font-bold"
+                                className="inline-flex items-center justify-center min-h-[40px] px-4 rounded-xl bg-[#117560] hover:bg-[#0D5D4C] dark:bg-[#5EEAD4] dark:hover:bg-[#34D8C1] text-white dark:text-[#0C100F] text-xs font-semibold transition-colors"
                               >
-                                Daftar di SSCASN ↗
+                                Daftar di SSCASN
                               </a>
                             </td>
                           ))}
@@ -1849,8 +1934,8 @@ export function FormasiExplorer({
       )}
 
       {/* Disclaimer Footer Note */}
-      <div className="rounded-2xl bg-[#EDF2EF] dark:bg-[#101b18] border border-[#DDE6E0] dark:border-[#223630] p-4 text-xs text-[#49605a] dark:text-[#95ADA5] leading-relaxed">
-        <strong className="text-[#0d1f1b] dark:text-white">Catatan Sumber Data:</strong> Informasi
+      <div className="rounded-2xl bg-[#F3F2EC] dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] p-4 text-xs text-[#3B4A45] dark:text-[#9FB2AA] leading-relaxed">
+        <strong className="text-[#101A17] dark:text-white">Catatan Sumber Data:</strong> Informasi
         daftar formasi di halaman ini disinkronkan secara berkala dari API portal terbuka BKN,
         sedangkan statistik pelamar &amp; submit 22 instansi CASN Nasional 2026 bersumber dari
         infografis resmi BKN per {BKN_PELAMAR_2026_SHORT_AS_OF} (rekap agregat tingkat instansi).

@@ -116,14 +116,14 @@ export default async function TryoutAkbarPage({
   const content = (
     <div className="max-w-5xl mx-auto w-full space-y-6">
       {/* Weekly Event Hero */}
-      <section className="rounded-2xl sm:rounded-3xl bg-[#0a1f1b] text-white p-4 sm:p-8 border border-[#223630] space-y-5 sm:space-y-6">
+      <section className="rounded-2xl bg-white dark:bg-[#131917] text-[#101A17] dark:text-[#F2F7F4] p-5 sm:p-8 border border-[#E5E3DB] dark:border-[#25302C] space-y-5 sm:space-y-6">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#5EEAD4] text-[#0d1f1b] text-xs font-extrabold">
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#EBF3EF] dark:bg-[#172420] border border-[#C6DED4] dark:border-[#2A423A] text-[#0F6855] dark:text-[#7FD9C8] text-xs font-semibold">
               <IconTrophy aria-hidden="true" className="w-3.5 h-3.5 shrink-0" />
-              <span>TRYOUT AKBAR #{weekly.editionNumber}</span>
+              <span>Tryout Akbar #{weekly.editionNumber}</span>
             </span>
-            <span className="px-3 py-1 rounded-full bg-white/10 text-slate-200 text-xs font-semibold">
+            <span className="px-2.5 py-1 rounded-lg bg-[#F3F2EC] dark:bg-[#1B2320] text-[#3B4A45] dark:text-[#D8E2DD] text-xs font-medium">
               {weekly.rangeLabel}
             </span>
           </div>
@@ -131,10 +131,10 @@ export default async function TryoutAkbarPage({
         </div>
 
         <div className="space-y-2">
-          <h1 className="text-xl sm:text-3xl font-extrabold tracking-tight leading-snug">
+          <h1 className="font-editorial text-2xl sm:text-4xl font-bold tracking-[-0.02em] leading-[1.15]">
             {featuredPkg ? featuredPkg.title : "Tryout Akbar SKD CPNS 2026"}
           </h1>
-          <p className="text-xs sm:text-sm text-slate-300 max-w-2xl leading-relaxed">
+          <p className="text-[15px] text-[#3B4A45] dark:text-[#B3C3BC] max-w-2xl leading-[1.72]">
             Kerjakan paket SKD serentak bersama peserta CPNS se-Indonesia minggu ini, pantau
             peringkat nasional mingguan secara real-time, lalu unduh Sertifikat Kelulusan PDF A4
             dan Kartu Skor 9:16.
@@ -144,9 +144,9 @@ export default async function TryoutAkbarPage({
         {/* Structured 4-Tile Event Metrics */}
         {featuredPkg && (
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3">
-            <div className="rounded-xl bg-white/[0.06] border border-white/10 p-3 sm:p-3.5 space-y-1">
-              <p className="text-[11px] font-semibold text-slate-300 inline-flex items-center gap-1.5">
-                <IconExam aria-hidden="true" className="w-3.5 h-3.5 text-[#5EEAD4] shrink-0" />
+            <div className="rounded-xl bg-[#FAF9F5] dark:bg-[#1B2320] border border-[#E5E3DB] dark:border-[#25302C] p-3 sm:p-3.5 space-y-1">
+              <p className="text-[11px] font-semibold text-[#525E59] dark:text-[#9FB2AA] inline-flex items-center gap-1.5">
+                <IconExam aria-hidden="true" className="w-3.5 h-3.5 text-[#0F6855] dark:text-[#6EE0CC] shrink-0" />
                 <span>Jumlah Soal</span>
               </p>
               <p className="text-base sm:text-lg font-extrabold tabular-nums">
@@ -154,9 +154,9 @@ export default async function TryoutAkbarPage({
               </p>
             </div>
 
-            <div className="rounded-xl bg-white/[0.06] border border-white/10 p-3 sm:p-3.5 space-y-1">
-              <p className="text-[11px] font-semibold text-slate-300 inline-flex items-center gap-1.5">
-                <IconClock aria-hidden="true" className="w-3.5 h-3.5 text-[#5EEAD4] shrink-0" />
+            <div className="rounded-xl bg-[#FAF9F5] dark:bg-[#1B2320] border border-[#E5E3DB] dark:border-[#25302C] p-3 sm:p-3.5 space-y-1">
+              <p className="text-[11px] font-semibold text-[#525E59] dark:text-[#9FB2AA] inline-flex items-center gap-1.5">
+                <IconClock aria-hidden="true" className="w-3.5 h-3.5 text-[#0F6855] dark:text-[#6EE0CC] shrink-0" />
                 <span>Durasi CAT</span>
               </p>
               <p className="text-base sm:text-lg font-extrabold tabular-nums">
@@ -164,9 +164,9 @@ export default async function TryoutAkbarPage({
               </p>
             </div>
 
-            <div className="rounded-xl bg-white/[0.06] border border-white/10 p-3 sm:p-3.5 space-y-1">
-              <p className="text-[11px] font-semibold text-slate-300 inline-flex items-center gap-1.5">
-                <IconUser aria-hidden="true" className="w-3.5 h-3.5 text-[#5EEAD4] shrink-0" />
+            <div className="rounded-xl bg-[#FAF9F5] dark:bg-[#1B2320] border border-[#E5E3DB] dark:border-[#25302C] p-3 sm:p-3.5 space-y-1">
+              <p className="text-[11px] font-semibold text-[#525E59] dark:text-[#9FB2AA] inline-flex items-center gap-1.5">
+                <IconUser aria-hidden="true" className="w-3.5 h-3.5 text-[#0F6855] dark:text-[#6EE0CC] shrink-0" />
                 <span>Peserta Minggu Ini</span>
               </p>
               <p className="text-base sm:text-lg font-extrabold tabular-nums">
@@ -175,35 +175,34 @@ export default async function TryoutAkbarPage({
             </div>
 
             {user ? (
-              <div className="rounded-xl bg-[#5EEAD4]/10 border border-[#5EEAD4]/30 p-3 sm:p-3.5 space-y-1">
-                <p className="text-[11px] font-semibold text-[#5EEAD4] inline-flex items-center gap-1.5">
-                  <IconShield aria-hidden="true" className="w-3.5 h-3.5 shrink-0" />
+              <div className="rounded-xl bg-[#FAF9F5] dark:bg-[#1B2320] border border-[#E5E3DB] dark:border-[#25302C] p-3 sm:p-3.5 space-y-1">
+                <p className="text-[11px] font-semibold text-[#525E59] dark:text-[#9FB2AA] inline-flex items-center gap-1.5">
+                  <IconShield aria-hidden="true" className="w-3.5 h-3.5 text-[#0F6855] dark:text-[#6EE0CC] shrink-0" />
                   <span>Kuota Mode Ketat</span>
                 </p>
-                <p className="text-base sm:text-lg font-extrabold tabular-nums text-[#5EEAD4]">
+                <p className="text-base sm:text-lg font-extrabold tabular-nums">
                   {strictRemaining} / 3 Sisa
                 </p>
               </div>
             ) : (
-              <div className="rounded-xl bg-emerald-500/15 border border-emerald-400/30 p-3 sm:p-3.5 space-y-1">
-                <p className="text-[11px] font-semibold text-emerald-300 inline-flex items-center gap-1.5">
-                  <IconCheckCircle aria-hidden="true" className="w-3.5 h-3.5 shrink-0" />
+              <div className="rounded-xl bg-[#FAF9F5] dark:bg-[#1B2320] border border-[#E5E3DB] dark:border-[#25302C] p-3 sm:p-3.5 space-y-1">
+                <p className="text-[11px] font-semibold text-[#525E59] dark:text-[#9FB2AA] inline-flex items-center gap-1.5">
+                  <IconCheckCircle aria-hidden="true" className="w-3.5 h-3.5 text-[#0F6855] dark:text-[#6EE0CC] shrink-0" />
                   <span>Akses Event</span>
                 </p>
-                <p className="text-base sm:text-lg font-extrabold text-emerald-300">100% Gratis</p>
+                <p className="text-base sm:text-lg font-extrabold">100% Gratis</p>
               </div>
             )}
           </div>
         )}
 
-        <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-2.5 pt-3 border-t border-white/10">
+        <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-2.5 pt-3 border-t border-[#E5E3DB] dark:border-[#25302C]">
           {featuredPkg && user ? (
             <>
               <StartExamButton
                 packageId={featuredPkg.id}
                 label={myEntry ? "Perbaiki Skor (Standar)" : "Ikut Tryout Akbar (Standar)"}
                 forceNew={Boolean(myEntry)}
-                surface="dark"
                 allowStrictMode
                 strictRemaining={strictRemaining}
                 strictBadgeEligible={submittedOnFeatured === 0}
@@ -211,7 +210,7 @@ export default async function TryoutAkbarPage({
               {myEntry && (
                 <Link
                   href={`/history/${myEntry.id}/result`}
-                  className="w-full sm:w-auto inline-flex items-center justify-center min-h-[44px] px-4 rounded-xl bg-white/10 hover:bg-white/15 active:bg-white/20 border border-white/20 text-white text-sm font-bold transition-colors"
+                  className="w-full sm:w-auto inline-flex items-center justify-center min-h-[44px] px-4 rounded-xl bg-white dark:bg-[#131917] hover:bg-[#F3F2EC] dark:hover:bg-[#1B2320] border border-[#DDDAD0] dark:border-[#25302C] text-[#101A17] dark:text-[#F2F7F4] text-sm font-semibold transition-colors"
                 >
                   Lihat Hasil &amp; Kartu Skor
                 </Link>
@@ -219,7 +218,7 @@ export default async function TryoutAkbarPage({
               {myEntry?.isPassed && (
                 <Link
                   href={`/sertifikat/${myEntry.id}`}
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 min-h-[44px] px-4 rounded-xl bg-[#5EEAD4] hover:bg-[#2DD4BF] active:bg-[#14B8A6] text-[#0d1f1b] text-sm font-extrabold transition-colors"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 min-h-[44px] px-4 rounded-xl bg-[#EBF3EF] dark:bg-[#172420] hover:bg-[#DDECE4] border border-[#C6DED4] dark:border-[#2A423A] text-[#0F6855] dark:text-[#7FD9C8] text-sm font-semibold transition-colors"
                 >
                   <IconAward aria-hidden="true" className="w-4 h-4 shrink-0" />
                   <span>Sertifikat PDF</span>
@@ -230,13 +229,13 @@ export default async function TryoutAkbarPage({
             <>
               <Link
                 href="/register"
-                className="w-full sm:w-auto inline-flex items-center justify-center min-h-[46px] sm:min-h-[44px] px-5 rounded-xl bg-[#5EEAD4] hover:bg-[#2DD4BF] active:bg-[#14B8A6] text-[#0d1f1b] text-sm font-extrabold transition-colors text-center"
+                className="w-full sm:w-auto inline-flex items-center justify-center min-h-[46px] sm:min-h-[44px] px-5 rounded-xl bg-[#117560] hover:bg-[#0D5D4C] dark:bg-[#5EEAD4] dark:hover:bg-[#34D8C1] text-white dark:text-[#0C100F] text-sm font-semibold transition-colors text-center"
               >
                 Daftar Gratis untuk Ikut Tryout Akbar
               </Link>
               <Link
                 href="/login"
-                className="w-full sm:w-auto inline-flex items-center justify-center min-h-[44px] px-4 rounded-xl border border-white/20 bg-white/10 hover:bg-white/15 active:bg-white/20 text-white text-sm font-semibold transition-colors text-center"
+                className="w-full sm:w-auto inline-flex items-center justify-center min-h-[44px] px-4 rounded-xl border border-[#DDDAD0] dark:border-[#25302C] bg-white dark:bg-[#131917] hover:bg-[#F3F2EC] dark:hover:bg-[#1B2320] text-[#101A17] dark:text-[#F2F7F4] text-sm font-semibold transition-colors text-center"
               >
                 Sudah Punya Akun? Masuk
               </Link>
@@ -247,15 +246,15 @@ export default async function TryoutAkbarPage({
 
       {/* User Personal Weekly Rank Summary */}
       {myEntry && (
-        <section className="rounded-2xl bg-[#DCFCE7] dark:bg-emerald-950/40 border border-emerald-300 dark:border-emerald-800 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <section className="rounded-2xl bg-[#F3F2EC] dark:bg-[#161F1C] border border-[#E5E3DB] dark:border-[#26342F] p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="space-y-0.5">
-            <p className="text-xs font-extrabold text-[#15803D] dark:text-emerald-300 uppercase tracking-wide">
+            <p className="text-xs font-bold text-[#0F6855] dark:text-[#7FD9C8] uppercase tracking-wide">
               Posisimu di Tryout Akbar #{weekly.editionNumber}
             </p>
-            <p className="text-base sm:text-lg font-extrabold text-[#0D1F1B] dark:text-white tabular-nums">
+            <p className="text-base sm:text-lg font-extrabold text-[#101A17] dark:text-[#F2F7F4] tabular-nums">
               Peringkat #{myIndex + 1} dari {ranked.length} peserta{" "}
               {myPercentile !== null && (
-                <span className="text-sm font-bold text-[#15803D] dark:text-emerald-300">
+                <span className="text-sm font-bold text-[#0F6855] dark:text-[#7FD9C8]">
                   (Top {Math.max(1, 100 - myPercentile + 1)}%)
                 </span>
               )}
@@ -263,24 +262,24 @@ export default async function TryoutAkbarPage({
           </div>
           <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-2.5 sm:gap-3 w-full sm:w-auto">
             <div className="sm:text-right sm:pr-1 flex sm:block items-baseline justify-between">
-              <p className="text-xs text-[#49605a] dark:text-slate-300 font-semibold">
+              <p className="text-xs text-[#525E59] dark:text-[#9FB2AA] font-semibold">
                 Skor Terbaikmu
               </p>
-              <p className="text-2xl font-extrabold tabular-nums text-[#0D1F1B] dark:text-white leading-tight">
+              <p className="text-2xl font-extrabold tabular-nums text-[#101A17] dark:text-[#F2F7F4] leading-tight">
                 {myEntry.totalScore}
               </p>
             </div>
             <div className={`grid ${myEntry.isPassed ? "grid-cols-2" : "grid-cols-1"} sm:flex gap-2 w-full sm:w-auto`}>
               <Link
                 href={`/history/${myEntry.id}/result`}
-                className="inline-flex items-center justify-center min-h-[44px] px-4 rounded-xl bg-[#0a1f1b] text-[#5EEAD4] text-xs font-extrabold hover:bg-[#182723] active:bg-[#08110F] transition-colors text-center"
+                className="inline-flex items-center justify-center min-h-[44px] px-4 rounded-xl bg-white dark:bg-[#1B2320] border border-[#E5E3DB] dark:border-[#25302C] text-[#101A17] dark:text-[#F2F7F4] text-xs font-bold hover:border-[#117560] transition-colors text-center"
               >
                 Hasil &amp; Kartu
               </Link>
               {myEntry.isPassed && (
                 <Link
                   href={`/sertifikat/${myEntry.id}`}
-                  className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-4 rounded-xl bg-[#15803D] hover:bg-green-800 active:bg-green-900 text-white text-xs font-bold transition-colors text-center"
+                  className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-4 rounded-xl bg-[#117560] hover:bg-[#0D5D4C] text-white text-xs font-bold transition-colors text-center"
                 >
                   <IconAward aria-hidden="true" className="w-4 h-4 shrink-0" />
                   <span>Sertifikat</span>
@@ -292,8 +291,8 @@ export default async function TryoutAkbarPage({
       )}
 
       {/* Weekly Leaderboard Table */}
-      <section className="bg-white dark:bg-[#101b18] border border-[#DDE6E0] dark:border-[#223630] rounded-2xl overflow-hidden">
-        <div className="px-4 sm:px-5 py-4 border-b border-[#DDE6E0] dark:border-[#223630] space-y-3.5">
+      <section className="bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] rounded-2xl overflow-hidden">
+        <div className="px-4 sm:px-5 py-4 border-b border-[#E5E3DB] dark:border-[#25302C] space-y-3.5">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div>
               <div className="flex flex-wrap items-center gap-2">
@@ -301,12 +300,12 @@ export default async function TryoutAkbarPage({
                   Peringkat Nasional Tryout Akbar #{weekly.editionNumber}
                 </h2>
                 {ranked.length > 0 && (
-                  <span className="px-2 py-0.5 rounded-md bg-[#E6F4F0] dark:bg-[#102b25] text-[#0A5042] dark:text-[#5EEAD4] text-xs font-bold tabular-nums">
+                  <span className="px-2 py-0.5 rounded-md bg-[#EBF3EF] dark:bg-[#172420] text-[#0F6855] dark:text-[#5EEAD4] text-xs font-bold tabular-nums">
                     {passedCount} Lulus PG
                   </span>
                 )}
               </div>
-              <p className="text-xs text-[#49605a] dark:text-slate-400 mt-0.5">
+              <p className="text-xs text-[#3B4A45] dark:text-slate-400 mt-0.5">
                 Diurutkan berdasarkan status Lulus Passing Grade, lalu Total Skor tertinggi minggu ini.
               </p>
             </div>
@@ -325,7 +324,7 @@ export default async function TryoutAkbarPage({
               className={`inline-flex items-center justify-center min-h-[44px] px-3 sm:px-4 rounded-xl text-xs font-extrabold border transition-colors text-center ${
                 activeMode === "all"
                   ? "bg-[#117560] border-[#117560] text-white"
-                  : "bg-[#F5F8F6] dark:bg-[#182723] border-[#DDE6E0] dark:border-[#223630] text-[#0D1F1B] dark:text-slate-200 hover:border-[#117560]"
+                  : "bg-[#F3F2EC] dark:bg-[#1B2320] border-[#E5E3DB] dark:border-[#25302C] text-[#101A17] dark:text-slate-200 hover:border-[#117560]"
               }`}
             >
               Semua Peserta
@@ -333,10 +332,10 @@ export default async function TryoutAkbarPage({
             <Link
               href="/tryout-akbar?mode=strict"
               aria-current={activeMode === "strict" ? "page" : undefined}
-              className={`inline-flex items-center justify-center gap-1.5 min-h-[44px] px-3 sm:px-4 rounded-xl text-xs font-extrabold border transition-colors text-center ${
+              className={`inline-flex items-center justify-center gap-1.5 min-h-[44px] px-3 sm:px-4 rounded-xl text-xs font-bold border transition-colors text-center ${
                 activeMode === "strict"
-                  ? "bg-[#0a1f1b] dark:bg-[#182723] text-[#5EEAD4] border-[#5EEAD4]/65"
-                  : "bg-[#F5F8F6] dark:bg-[#182723] border-[#DDE6E0] dark:border-[#223630] text-[#0D1F1B] dark:text-slate-200 hover:border-[#117560]"
+                  ? "bg-[#117560] dark:bg-[#5EEAD4] border-[#117560] dark:border-[#5EEAD4] text-white dark:text-[#0C100F]"
+                  : "bg-[#FAF9F5] dark:bg-[#131917] border-[#E5E3DB] dark:border-[#25302C] text-[#24322D] dark:text-[#D8E2DD] hover:border-[#117560]"
               }`}
             >
               <IconShield aria-hidden="true" className="w-3.5 h-3.5 shrink-0" />
@@ -351,14 +350,14 @@ export default async function TryoutAkbarPage({
               Belum ada peserta selesai untuk Edisi #{weekly.editionNumber}
               {activeMode === "strict" ? " (Mode Ketat)" : ""} minggu ini.
             </p>
-            <p className="text-xs text-[#49605a] dark:text-slate-400">
+            <p className="text-xs text-[#3B4A45] dark:text-slate-400">
               Mulai kerjakan paket di atas untuk menjadi peringkat #1 pertama minggu ini.
             </p>
           </div>
         ) : (
           <>
             {/* Mobile Stacked Leaderboard Cards (< sm) so Total & Status PG never clip */}
-            <ul className="sm:hidden divide-y divide-[#DDE6E0] dark:divide-[#223630]">
+            <ul className="sm:hidden divide-y divide-[#E5E3DB] dark:divide-[#25302C]">
               {ranked.slice(0, 25).map((row, idx) => {
                 let sub: SubtestScoreMap = {};
                 try {
@@ -374,12 +373,12 @@ export default async function TryoutAkbarPage({
                       ? "bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-300 dark:border-slate-600"
                       : idx === 2
                         ? "bg-orange-50 dark:bg-orange-950/60 text-orange-800 dark:text-orange-300 border border-orange-200 dark:border-orange-800"
-                        : "bg-[#F5F8F6] dark:bg-[#182723] text-[#49605a] dark:text-slate-300 border border-[#DDE6E0] dark:border-[#223630]";
+                        : "bg-[#F3F2EC] dark:bg-[#1B2320] text-[#3B4A45] dark:text-slate-300 border border-[#E5E3DB] dark:border-[#25302C]";
                 return (
                   <li
                     key={row.id}
                     className={`p-4 space-y-2.5 ${
-                      isMe ? "bg-[#E6F4F0] dark:bg-[#102b25]/40" : ""
+                      isMe ? "bg-[#EBF3EF] dark:bg-[#172420]/40" : ""
                     }`}
                   >
                     <div className="flex items-start justify-between gap-2">
@@ -390,7 +389,7 @@ export default async function TryoutAkbarPage({
                           #{idx + 1}
                         </span>
                         <div className="min-w-0">
-                          <div className="flex flex-wrap items-center gap-1.5 font-bold text-sm text-[#0D1F1B] dark:text-white">
+                          <div className="flex flex-wrap items-center gap-1.5 font-bold text-sm text-[#101A17] dark:text-white">
                             <span className="truncate">
                               {row.user.name}
                               {isMe && (
@@ -407,7 +406,7 @@ export default async function TryoutAkbarPage({
                             )}
                           </div>
                           {row.user.targetInstansi && (
-                            <p className="text-[11px] text-[#49605a] dark:text-slate-400 truncate">
+                            <p className="text-[11px] text-[#3B4A45] dark:text-slate-400 truncate">
                               {row.user.targetInstansi}
                             </p>
                           )}
@@ -424,21 +423,21 @@ export default async function TryoutAkbarPage({
                       </span>
                     </div>
 
-                    <div className="grid grid-cols-4 gap-1.5 rounded-xl bg-[#F8FAF9] dark:bg-[#08110F] border border-[#DDE6E0] dark:border-[#223630] p-2 text-center tabular-nums">
+                    <div className="grid grid-cols-4 gap-1.5 rounded-xl bg-[#FAF9F5] dark:bg-[#0C100F] border border-[#E5E3DB] dark:border-[#25302C] p-2 text-center tabular-nums">
                       <div>
-                        <p className="text-[10px] font-semibold text-[#49605a] dark:text-slate-400">TWK</p>
-                        <p className="text-xs font-bold text-[#0D1F1B] dark:text-white">{sub.TWK?.score ?? "-"}</p>
+                        <p className="text-[10px] font-semibold text-[#3B4A45] dark:text-slate-400">TWK</p>
+                        <p className="text-xs font-bold text-[#101A17] dark:text-white">{sub.TWK?.score ?? "-"}</p>
                       </div>
                       <div>
-                        <p className="text-[10px] font-semibold text-[#49605a] dark:text-slate-400">TIU</p>
-                        <p className="text-xs font-bold text-[#0D1F1B] dark:text-white">{sub.TIU?.score ?? "-"}</p>
+                        <p className="text-[10px] font-semibold text-[#3B4A45] dark:text-slate-400">TIU</p>
+                        <p className="text-xs font-bold text-[#101A17] dark:text-white">{sub.TIU?.score ?? "-"}</p>
                       </div>
                       <div>
-                        <p className="text-[10px] font-semibold text-[#49605a] dark:text-slate-400">TKP</p>
-                        <p className="text-xs font-bold text-[#0D1F1B] dark:text-white">{sub.TKP?.score ?? "-"}</p>
+                        <p className="text-[10px] font-semibold text-[#3B4A45] dark:text-slate-400">TKP</p>
+                        <p className="text-xs font-bold text-[#101A17] dark:text-white">{sub.TKP?.score ?? "-"}</p>
                       </div>
                       <div>
-                        <p className="text-[10px] font-semibold text-[#0A5042] dark:text-[#5EEAD4]">TOTAL</p>
+                        <p className="text-[10px] font-semibold text-[#0F6855] dark:text-[#5EEAD4]">TOTAL</p>
                         <p className="text-xs font-extrabold text-[#117560] dark:text-[#5EEAD4]">{row.totalScore}</p>
                       </div>
                     </div>
@@ -451,7 +450,7 @@ export default async function TryoutAkbarPage({
             <div className="hidden sm:block overflow-x-auto">
               <table className="w-full text-left border-collapse text-sm">
               <thead>
-                <tr className="bg-[#F8FAF9] dark:bg-[#08110F] border-b border-[#DDE6E0] dark:border-[#223630] text-[11px] font-extrabold uppercase text-[#49605a] dark:text-slate-400">
+                <tr className="bg-[#FAF9F5] dark:bg-[#0C100F] border-b border-[#E5E3DB] dark:border-[#25302C] text-[11px] font-extrabold uppercase text-[#3B4A45] dark:text-slate-400">
                   <th className="py-3 px-4">Rank</th>
                   <th className="py-3 px-4">Peserta</th>
                   <th className="py-3 px-4 text-center">TWK</th>
@@ -461,7 +460,7 @@ export default async function TryoutAkbarPage({
                   <th className="py-3 px-4 text-right">Status PG</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#DDE6E0] dark:divide-[#223630]">
+              <tbody className="divide-y divide-[#E5E3DB] dark:divide-[#25302C]">
                 {ranked.slice(0, 25).map((row, idx) => {
                   let sub: SubtestScoreMap = {};
                   try {
@@ -477,14 +476,14 @@ export default async function TryoutAkbarPage({
                         ? "bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-300 dark:border-slate-600"
                         : idx === 2
                           ? "bg-orange-50 dark:bg-orange-950/60 text-orange-800 dark:text-orange-300 border border-orange-200 dark:border-orange-800"
-                          : "text-[#49605a] dark:text-slate-400";
+                          : "text-[#3B4A45] dark:text-slate-400";
                   return (
                     <tr
                       key={row.id}
                       className={
                         isMe
-                          ? "bg-[#E6F4F0] dark:bg-[#102b25]/40 font-bold"
-                          : "hover:bg-[#F8FAF9] dark:hover:bg-[#08110F]/60"
+                          ? "bg-[#EBF3EF] dark:bg-[#172420]/40 font-bold"
+                          : "hover:bg-[#FAF9F5] dark:hover:bg-[#0C100F]/60"
                       }
                     >
                       <td className="py-3 px-4 whitespace-nowrap">
@@ -495,7 +494,7 @@ export default async function TryoutAkbarPage({
                         </span>
                       </td>
                       <td className="py-3 px-4">
-                        <div className="flex flex-wrap items-center gap-1.5 font-bold text-[#0D1F1B] dark:text-white">
+                        <div className="flex flex-wrap items-center gap-1.5 font-bold text-[#101A17] dark:text-white">
                           <span>
                             {row.user.name}{" "}
                             {isMe && (
@@ -512,7 +511,7 @@ export default async function TryoutAkbarPage({
                           )}
                         </div>
                         {row.user.targetInstansi && (
-                          <div className="text-[11px] text-[#49605a] dark:text-slate-400">
+                          <div className="text-[11px] text-[#3B4A45] dark:text-slate-400">
                             {row.user.targetInstansi}
                           </div>
                         )}
@@ -561,11 +560,11 @@ export default async function TryoutAkbarPage({
   }
 
   return (
-    <div className="min-h-screen bg-[#F8FAF9] dark:bg-[#08110F] text-[#0d1f1b] dark:text-[#F8FAF9]">
-      <div className="max-w-[1180px] mx-auto px-3 sm:px-6 pt-3 pb-14 space-y-6">
-        <LandingNavbar isLoggedIn={false} isAdmin={false} />
+    <div className="min-h-screen bg-[#FAF9F5] dark:bg-[#0C100F] text-[#101A17] dark:text-[#F2F7F4]">
+      <LandingNavbar isLoggedIn={false} isAdmin={false} />
+      <main id="main-content" className="max-w-[1180px] mx-auto px-4 sm:px-6 lg:px-8 py-6 pb-14">
         {content}
-      </div>
+      </main>
     </div>
   );
 }

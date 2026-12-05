@@ -35,15 +35,26 @@ export function middleware(req: NextRequest) {
   // Trust only Host (explicitly overwritten by Nginx `proxy_set_header Host $host`),
   // never client-spoofable X-Forwarded-Host.
   const host = (req.headers.get("host") || "").split(",")[0].trim().toLowerCase();
+  const forwardedProto = (req.headers.get("x-forwarded-proto") || "")
+    .split(",")[0]
+    .trim()
+    .toLowerCase();
   const origin = req.headers.get("origin");
   const referer = req.headers.get("referer");
 
   if (origin) {
     try {
-      const originHost = new URL(origin).host.toLowerCase();
+      const originUrl = new URL(origin);
+      const originHost = originUrl.host.toLowerCase();
       if (!host || originHost !== host) {
         return NextResponse.json(
           { error: "Origin permintaan tidak cocok dengan host server." },
+          { status: 403 }
+        );
+      }
+      if (forwardedProto === "https" && originUrl.protocol !== "https:") {
+        return NextResponse.json(
+          { error: "Protokol Origin tidak sesuai dengan koneksi HTTPS server." },
           { status: 403 }
         );
       }
@@ -52,10 +63,17 @@ export function middleware(req: NextRequest) {
     }
   } else if (referer) {
     try {
-      const refererHost = new URL(referer).host.toLowerCase();
+      const refererUrl = new URL(referer);
+      const refererHost = refererUrl.host.toLowerCase();
       if (!host || refererHost !== host) {
         return NextResponse.json(
           { error: "Referer permintaan tidak cocok dengan host server." },
+          { status: 403 }
+        );
+      }
+      if (forwardedProto === "https" && refererUrl.protocol !== "https:") {
+        return NextResponse.json(
+          { error: "Protokol Referer tidak sesuai dengan koneksi HTTPS server." },
           { status: 403 }
         );
       }

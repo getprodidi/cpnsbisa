@@ -109,49 +109,49 @@ export default async function TryoutsSkdPage({
     return (
       <article
         key={pkg.id}
-        className="bg-white dark:bg-[#101b18] border border-[#DDE6E0] dark:border-[#223630] rounded-2xl p-4 sm:p-6 flex flex-col justify-between gap-4 sm:gap-5"
+        className="bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] rounded-2xl p-4 sm:p-6 flex flex-col justify-between gap-4 sm:gap-5"
       >
         <div className="space-y-2.5 sm:space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <span
-              className={`px-2.5 py-0.5 rounded-md text-xs font-bold ${
+              className={`px-2.5 py-0.5 rounded-md text-xs font-semibold ${
                 isMini
-                  ? "bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300"
-                  : "bg-[#E6F4F0] dark:bg-[#102b25] text-[#0A5042] dark:text-[#5EEAD4]"
+                  ? "bg-[#F3F2EC] dark:bg-[#1B2320] text-[#24322D] dark:text-[#D8E2DD] border border-[#E5E3DB] dark:border-[#25302C]"
+                  : "bg-[#EBF3EF] dark:bg-[#172420] text-[#0F6855] dark:text-[#7FD9C8]"
               }`}
             >
               {isMini ? "MINI DRILL" : "SKD TERPADU"}
             </span>
             {bestSubmitted ? (
-              <span className="px-2.5 py-0.5 rounded-md bg-[#DCFCE7] dark:bg-green-950/50 text-[#15803D] dark:text-[#4ADE80] text-xs font-bold tabular-nums">
+              <span className="px-2.5 py-0.5 rounded-md bg-emerald-50 dark:bg-emerald-950/35 text-emerald-800 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/50 text-xs font-bold tabular-nums">
                 Skor Terbaik: {bestSubmitted.totalScore}
               </span>
             ) : (
-              <span className="px-2.5 py-0.5 rounded-md bg-[#DCFCE7] dark:bg-green-950/50 text-[#15803D] dark:text-[#4ADE80] text-xs font-bold">
+              <span className="px-2.5 py-0.5 rounded-md bg-[#F3F2EC] dark:bg-[#1B2320] text-[#525E59] dark:text-[#9FB2AA] border border-[#E5E3DB] dark:border-[#25302C] text-xs font-semibold">
                 GRATIS
               </span>
             )}
           </div>
 
           <h3 className="text-base sm:text-lg font-extrabold leading-snug">{pkg.title}</h3>
-          <p className="text-xs sm:text-sm text-[#49605a] dark:text-[#95ADA5] leading-relaxed">
+          <p className="text-xs sm:text-sm text-[#3B4A45] dark:text-[#9FB2AA] leading-relaxed">
             {pkg.description}
           </p>
 
-          <div className="flex flex-wrap gap-1.5 sm:gap-2 pt-0.5 text-xs font-medium text-[#49605a] dark:text-[#95ADA5]">
-            <span className="px-2.5 py-1 rounded-lg bg-[#F5F8F6] dark:bg-[#182723]">
+          <div className="flex flex-wrap gap-1.5 sm:gap-2 pt-0.5 text-xs font-medium text-[#3B4A45] dark:text-[#9FB2AA]">
+            <span className="px-2.5 py-1 rounded-lg bg-[#F3F2EC] dark:bg-[#1B2320]">
               {pkg._count.questions} soal
             </span>
-            <span className="px-2.5 py-1 rounded-lg bg-[#F5F8F6] dark:bg-[#182723]">
+            <span className="px-2.5 py-1 rounded-lg bg-[#F3F2EC] dark:bg-[#1B2320]">
               {pkg.durationMinutes} menit
             </span>
             {Object.entries(pg).map(([k, v]) => (
-              <span key={k} className="px-2.5 py-1 rounded-lg bg-[#F5F8F6] dark:bg-[#182723]">
+              <span key={k} className="px-2.5 py-1 rounded-lg bg-[#F3F2EC] dark:bg-[#1B2320]">
                 PG {k}: {v}
               </span>
             ))}
             {!isMini && openAttempt && (
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#0a1f1b] dark:bg-[#182723] border border-[#0a1f1b] dark:border-[#5EEAD4]/50 text-[#5EEAD4] font-bold tabular-nums">
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#EBF3EF] dark:bg-[#172420] border border-[#C6DED4] dark:border-[#2C5248] text-[#0F6855] dark:text-[#7FD9C8] font-bold tabular-nums">
                 <IconShield aria-hidden="true" className="w-3.5 h-3.5 shrink-0" />
                 <span>Ketat: {pkgStrictRemaining}/3</span>
               </span>
@@ -159,7 +159,7 @@ export default async function TryoutsSkdPage({
           </div>
         </div>
 
-        <div className="pt-3.5 sm:pt-4 border-t border-[#DDE6E0] dark:border-[#223630] flex flex-col sm:flex-row sm:flex-wrap sm:items-center sm:justify-between gap-2.5 sm:gap-3">
+        <div className="pt-3.5 sm:pt-4 border-t border-[#E5E3DB] dark:border-[#25302C] flex flex-col sm:flex-row sm:flex-wrap sm:items-center sm:justify-between gap-2.5 sm:gap-3">
           {openAttempt ? (
             <Link
               href={`/exam/${openAttempt.id}`}
@@ -181,7 +181,7 @@ export default async function TryoutsSkdPage({
           {bestSubmitted && (
             <Link
               href={`/history/${bestSubmitted.id}/review`}
-              className="w-full sm:w-auto inline-flex items-center justify-center min-h-[44px] px-4 rounded-xl border border-[#DDE6E0] dark:border-[#223630] bg-[#F8FAF9] dark:bg-[#182723] hover:border-[#117560] active:bg-[#E6F4F0] dark:active:bg-[#102b25] text-sm font-semibold text-[#117560] dark:text-[#5EEAD4] transition-colors sm:border-0 sm:bg-transparent sm:dark:bg-transparent sm:px-2 sm:hover:underline"
+              className="w-full sm:w-auto inline-flex items-center justify-center min-h-[44px] px-4 rounded-xl border border-[#E5E3DB] dark:border-[#25302C] bg-[#FAF9F5] dark:bg-[#1B2320] hover:border-[#117560] active:bg-[#EBF3EF] dark:active:bg-[#172420] text-sm font-semibold text-[#117560] dark:text-[#5EEAD4] transition-colors sm:border-0 sm:bg-transparent sm:dark:bg-transparent sm:px-2 sm:hover:underline"
             >
               Pembahasan Terakhir
             </Link>
@@ -195,49 +195,49 @@ export default async function TryoutsSkdPage({
     <AppShell user={user} mode="member" title="Tryout SKD & Mini Drill">
       <div className="space-y-4 sm:space-y-6">
         {/* Banner Tryout Akbar Mingguan */}
-        <section className="rounded-2xl bg-[#0a1f1b] text-white p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3.5 sm:gap-4 border border-[#223630]">
+        <section className="rounded-2xl bg-[#131917] text-[#F2F7F4] p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3.5 sm:gap-4 border border-[#25302C]">
           <div className="space-y-1">
-            <span className="inline-block px-2.5 py-0.5 rounded-full bg-[#5EEAD4] text-[#0d1f1b] text-[11px] font-extrabold">
+            <span className="inline-block px-2.5 py-0.5 rounded-full bg-white/[0.08] border border-white/10 text-[#7FD9C8] text-[11px] font-bold">
               EVENT SERENTAK MINGGUAN
             </span>
             <h2 className="text-base sm:text-lg font-extrabold leading-snug">
               Tryout Akbar Nasional CPNS 2026 + Kartu Skor 9:16
             </h2>
-            <p className="text-xs text-slate-300 leading-relaxed">
+            <p className="text-xs text-[#9FB2AA] leading-relaxed">
               Adu skor serentak minggu ini, pantau peringkat nasional mingguan, dan unduh kartu skor siap share ke IG Story / TikTok.
             </p>
           </div>
           <Link
             href="/tryout-akbar"
-            className="w-full sm:w-auto inline-flex items-center justify-center min-h-[44px] px-4 rounded-xl bg-[#5EEAD4] hover:bg-[#2DD4BF] active:bg-[#14B8A6] text-[#0d1f1b] text-xs sm:text-sm font-extrabold shrink-0 transition-colors"
+            className="w-full sm:w-auto inline-flex items-center justify-center min-h-[44px] px-4 rounded-xl bg-white hover:bg-[#EBF3EF] text-[#101A17] text-xs sm:text-sm font-bold shrink-0 transition-colors"
           >
             Buka Tryout Akbar
           </Link>
         </section>
 
-        <div className="bg-white dark:bg-[#101b18] border border-[#DDE6E0] dark:border-[#223630] rounded-2xl p-4 sm:p-5 space-y-3.5 sm:space-y-4">
+        <div className="bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] rounded-2xl p-4 sm:p-5 space-y-3.5 sm:space-y-4">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 sm:gap-4">
             <div className="space-y-1.5">
               <div className="flex flex-wrap items-center gap-2">
                 <h2 className="text-base sm:text-lg font-extrabold">Paket Simulasi CAT SKD (100% Gratis)</h2>
-                <span className="px-2.5 py-0.5 rounded-md bg-[#DCFCE7] dark:bg-emerald-950/60 text-[#15803D] dark:text-emerald-300 text-[11px] font-extrabold">
+                <span className="px-2.5 py-0.5 rounded-md bg-[#F3F2EC] dark:bg-[#1B2320] border border-[#E5E3DB] dark:border-[#25302C] text-[#24322D] dark:text-[#D8E2DD] text-[11px] font-semibold">
                   Update +100 Soal / 07.00 WIB
                 </span>
               </div>
-              <p className="text-xs sm:text-sm text-[#49605a] dark:text-[#95ADA5] leading-relaxed">
+              <p className="text-xs sm:text-sm text-[#525E59] dark:text-[#9FB2AA] leading-relaxed">
                 Mode Standar bebas diulang. <strong>Mode Ketat BKN</strong> (maks 3x/minggu per paket, wajib Fullscreen &amp; On-Cam lokal) memberi badge Terverifikasi pada pengumpulan pertama.
               </p>
             </div>
             <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2 shrink-0">
               <Link
                 href="/trik-tiu"
-                className="inline-flex items-center justify-center min-h-[44px] px-3.5 sm:px-4 rounded-xl bg-[#E6F4F0] dark:bg-[#102b25] hover:bg-[#E6F4F0] dark:hover:bg-[#153830] border border-[#BFD6F9] dark:border-[#2A4A8A] text-[#0A5042] dark:text-[#5EEAD4] text-xs sm:text-sm font-bold transition-colors"
+                className="inline-flex items-center justify-center min-h-[44px] px-3.5 sm:px-4 rounded-xl bg-[#EBF3EF] dark:bg-[#172420] hover:bg-[#DFEDE6] dark:hover:bg-[#1B2320] border border-[#C6DED4] dark:border-[#2A423A] text-[#0F6855] dark:text-[#7FD9C8] text-xs sm:text-sm font-bold transition-colors"
               >
                 Trik Cepat TIU
               </Link>
               <Link
                 href="/materials"
-                className="inline-flex items-center justify-center min-h-[44px] px-3.5 sm:px-4 rounded-xl border border-[#C3D2C8] dark:border-[#2d423c] bg-[#F8FAF9] dark:bg-[#182723] hover:border-[#117560] active:bg-[#E6F4F0] dark:active:bg-[#102b25] text-xs sm:text-sm font-semibold transition-colors"
+                className="inline-flex items-center justify-center min-h-[44px] px-3.5 sm:px-4 rounded-xl border border-[#E5E3DB] dark:border-[#25302C] bg-[#FAF9F5] dark:bg-[#1B2320] hover:border-[#117560] active:bg-[#EBF3EF] dark:active:bg-[#172420] text-xs sm:text-sm font-semibold transition-colors"
               >
                 Baca Rangkuman
               </Link>
@@ -247,7 +247,7 @@ export default async function TryoutsSkdPage({
           {/* Subtest Filter Tabs (single horizontal swipe row on mobile to keep first card above the fold) */}
           <nav
             aria-label="Filter kategori tryout SKD"
-            className="flex items-center gap-2 pt-3 border-t border-[#DDE6E0] dark:border-[#223630] overflow-x-auto no-scrollbar pb-0.5 -mx-1 px-1 sm:flex-wrap sm:overflow-visible sm:pb-0 sm:mx-0 sm:px-0"
+            className="flex items-center gap-2 pt-3 border-t border-[#E5E3DB] dark:border-[#25302C] overflow-x-auto no-scrollbar pb-0.5 -mx-1 px-1 sm:flex-wrap sm:overflow-visible sm:pb-0 sm:mx-0 sm:px-0"
           >
             {[
               { id: "all", label: `Semua (${tabCounts.all})` },
@@ -272,10 +272,10 @@ export default async function TryoutsSkdPage({
                   key={item.id}
                   href={href}
                   aria-current={isAct ? "page" : undefined}
-                  className={`shrink-0 whitespace-nowrap inline-flex items-center min-h-[44px] px-3.5 rounded-full text-xs font-extrabold transition-colors active:scale-[0.98] ${
+                  className={`shrink-0 whitespace-nowrap inline-flex items-center min-h-[44px] px-3.5 rounded-xl text-xs font-semibold transition-colors ${
                     isAct
-                      ? "bg-[#117560] text-white"
-                      : "bg-[#F5F8F6] dark:bg-[#182723] text-[#2d423c] dark:text-slate-200 border border-[#DDE6E0] dark:border-[#223630] hover:border-[#117560]"
+                      ? "bg-[#117560] dark:bg-[#5EEAD4] text-white dark:text-[#0C100F]"
+                      : "bg-[#F3F2EC] dark:bg-[#1B2320] text-[#24322D] dark:text-[#D8E2DD] border border-[#E5E3DB] dark:border-[#25302C] hover:border-[#117560]"
                   }`}
                 >
                   {item.label}
@@ -300,7 +300,7 @@ export default async function TryoutsSkdPage({
         )}
 
         {filtered.length === 0 ? (
-          <div className="bg-white dark:bg-[#101b18] border border-[#DDE6E0] dark:border-[#223630] rounded-2xl p-6 sm:p-8 text-center space-y-2">
+          <div className="bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] rounded-2xl p-6 sm:p-8 text-center space-y-2">
             <p className="font-bold">Tidak ada paket yang cocok dengan kata kunci tersebut.</p>
             <Link
               href="/tryouts/skd"
@@ -316,14 +316,14 @@ export default async function TryoutsSkdPage({
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div>
                     <div className="flex items-center gap-2.5">
-                      <h3 className="text-base sm:text-lg font-extrabold tracking-tight text-[#0D1F1B] dark:text-white">
+                      <h3 className="text-base sm:text-lg font-extrabold tracking-tight text-[#101A17] dark:text-white">
                         Tryout SKD Terpadu
                       </h3>
-                      <span className="px-2 py-0.5 rounded-full bg-[#E6F4F0] dark:bg-[#102b25] text-[#0A5042] dark:text-[#5EEAD4] text-xs font-bold tabular-nums">
+                      <span className="px-2 py-0.5 rounded-full bg-[#EBF3EF] dark:bg-[#172420] text-[#0F6855] dark:text-[#5EEAD4] text-xs font-bold tabular-nums">
                         {skdTerpaduPackages.length} Paket
                       </span>
                     </div>
-                    <p className="text-xs sm:text-sm text-[#49605a] dark:text-[#95ADA5] mt-0.5">
+                    <p className="text-xs sm:text-sm text-[#3B4A45] dark:text-[#9FB2AA] mt-0.5">
                       Simulasi CAT gabungan TWK, TIU, dan TKP lengkap dengan Passing Grade resmi &amp; Leaderboard Nasional.
                     </p>
                   </div>
@@ -336,11 +336,11 @@ export default async function TryoutsSkdPage({
 
             {skdTerpaduPackages.length > 0 && miniDrillPackages.length > 0 && (
               <div className="relative flex items-center py-1">
-                <div className="flex-grow border-t border-[#DDE6E0] dark:border-[#223630]" />
-                <span className="mx-3 text-[11px] font-bold uppercase tracking-wider text-[#49605a] dark:text-[#95ADA5]">
+                <div className="flex-grow border-t border-[#E5E3DB] dark:border-[#25302C]" />
+                <span className="mx-3 text-[11px] font-bold uppercase tracking-wider text-[#3B4A45] dark:text-[#9FB2AA]">
                   Latihan Tambahan
                 </span>
-                <div className="flex-grow border-t border-[#DDE6E0] dark:border-[#223630]" />
+                <div className="flex-grow border-t border-[#E5E3DB] dark:border-[#25302C]" />
               </div>
             )}
 
@@ -349,14 +349,14 @@ export default async function TryoutsSkdPage({
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div>
                     <div className="flex items-center gap-2.5">
-                      <h3 className="text-base sm:text-lg font-extrabold tracking-tight text-[#0D1F1B] dark:text-white">
+                      <h3 className="text-base sm:text-lg font-extrabold tracking-tight text-[#101A17] dark:text-white">
                         Mini Drill &amp; Latihan Fokus
                       </h3>
                       <span className="px-2 py-0.5 rounded-full bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 text-xs font-bold tabular-nums">
                         {miniDrillPackages.length} Paket
                       </span>
                     </div>
-                    <p className="text-xs sm:text-sm text-[#49605a] dark:text-[#95ADA5] mt-0.5">
+                    <p className="text-xs sm:text-sm text-[#3B4A45] dark:text-[#9FB2AA] mt-0.5">
                       Paket latihan cepat untuk mengasah kecepatan tempo (54 detik/soal) dan ketajaman per subtes.
                     </p>
                   </div>

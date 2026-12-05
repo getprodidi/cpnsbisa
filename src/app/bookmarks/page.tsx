@@ -67,15 +67,15 @@ export default async function BookmarksPage() {
         <section className="space-y-4">
           <div>
             <h2 className="text-lg font-extrabold">Soal Tersimpan (Bookmark)</h2>
-            <p className="text-sm text-[#49605a] dark:text-[#95ADA5]">
+            <p className="text-sm text-[#3B4A45] dark:text-[#9FB2AA]">
               Simpan soal penting dari halaman Pembahasan agar mudah diulang sebelum hari ujian.
             </p>
           </div>
 
           {bookmarks.length === 0 ? (
-            <div className="bg-white dark:bg-[#101b18] border border-[#DDE6E0] dark:border-[#223630] rounded-2xl p-6 text-center space-y-2">
+            <div className="bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] rounded-2xl p-6 text-center space-y-2">
               <p className="text-sm font-semibold">Belum ada soal yang disimpan ke Bookmark.</p>
-              <p className="text-xs text-[#49605a] dark:text-[#95ADA5]">
+              <p className="text-xs text-[#3B4A45] dark:text-[#9FB2AA]">
                 Klik tombol Bookmark pada halaman pembahasan soal setelah menyelesaikan simulasi CAT.
               </p>
             </div>
@@ -86,9 +86,9 @@ export default async function BookmarksPage() {
                 return (
                   <article
                     key={bm.id}
-                    className="bg-white dark:bg-[#101b18] border border-[#DDE6E0] dark:border-[#223630] rounded-2xl p-5 space-y-2.5"
+                    className="bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] rounded-2xl p-5 space-y-2.5"
                   >
-                    <span className="inline-block px-2.5 py-0.5 rounded bg-[#E6F4F0] dark:bg-[#102b25] text-[#0A5042] dark:text-[#5EEAD4] text-xs font-bold">
+                    <span className="inline-block px-2.5 py-0.5 rounded bg-[#EBF3EF] dark:bg-[#172420] text-[#0F6855] dark:text-[#5EEAD4] text-xs font-bold">
                       {bm.question.topic.subtest.code}: {bm.question.topic.name}
                     </span>
                     <QuestionStem
@@ -100,7 +100,7 @@ export default async function BookmarksPage() {
                         Kunci (+5): {bestOpt.label}. {bestOpt.content}
                       </p>
                     )}
-                    <p className="text-xs text-[#49605a] dark:text-[#95ADA5] leading-relaxed">
+                    <p className="text-xs text-[#3B4A45] dark:text-[#9FB2AA] leading-relaxed">
                       {bm.question.explanation}
                     </p>
                   </article>
@@ -115,7 +115,7 @@ export default async function BookmarksPage() {
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
               <h2 className="text-lg font-extrabold">Bank Ulang Soal yang Pernah Salah / Belum Poin 5</h2>
-              <p className="text-sm text-[#49605a] dark:text-[#95ADA5]">
+              <p className="text-sm text-[#3B4A45] dark:text-[#9FB2AA]">
                 Otomatis dikumpulkan dari riwayat tryout kamu untuk dipelajari kembali.
               </p>
             </div>
@@ -124,7 +124,7 @@ export default async function BookmarksPage() {
                 <Link
                   href="/drill/wrong"
                   prefetch={false}
-                  className="inline-flex items-center justify-center min-h-[44px] px-4 rounded-lg bg-[#5EEAD4] hover:bg-[#2DD4BF] text-[#0d1f1b] text-xs font-extrabold transition-colors"
+                  className="inline-flex items-center justify-center min-h-[44px] px-4 rounded-xl bg-[#117560] hover:bg-[#0D5D4C] dark:bg-[#5EEAD4] dark:hover:bg-[#34D8C1] text-white dark:text-[#0C100F] text-xs font-semibold transition-colors"
                 >
                   Mulai Smart Drill Soal Salah &amp; Bookmark
                 </Link>
@@ -139,7 +139,7 @@ export default async function BookmarksPage() {
           </div>
 
           {uniqueWrong.length === 0 ? (
-            <div className="bg-white dark:bg-[#101b18] border border-[#DDE6E0] dark:border-[#223630] rounded-2xl p-6 text-center">
+            <div className="bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] rounded-2xl p-6 text-center">
               <p className="text-sm font-semibold">Belum ada daftar soal salah yang perlu diulang.</p>
             </div>
           ) : (
@@ -149,10 +149,10 @@ export default async function BookmarksPage() {
                 return (
                   <article
                     key={item.id}
-                    className="bg-white dark:bg-[#101b18] border border-[#DDE6E0] dark:border-[#223630] rounded-2xl p-5 space-y-2.5"
+                    className="bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] rounded-2xl p-5 space-y-2.5"
                   >
                     <div className="flex flex-wrap items-center justify-between gap-2">
-                      <span className="px-2.5 py-0.5 rounded bg-[#E6F4F0] dark:bg-[#102b25] text-[#0A5042] dark:text-[#5EEAD4] text-xs font-bold">
+                      <span className="px-2.5 py-0.5 rounded bg-[#EBF3EF] dark:bg-[#172420] text-[#0F6855] dark:text-[#5EEAD4] text-xs font-bold">
                         {item.question.topic.subtest.code}: {item.question.topic.name}
                       </span>
                       <span className="px-2.5 py-0.5 rounded bg-[#FEE2E2] dark:bg-red-950/50 text-[#B91C1C] dark:text-[#F87171] text-xs font-bold">
@@ -168,7 +168,7 @@ export default async function BookmarksPage() {
                         Jawaban Terbaik (+5): {bestOpt.label}. {bestOpt.content}
                       </p>
                     )}
-                    <p className="text-xs text-[#49605a] dark:text-[#95ADA5] leading-relaxed">
+                    <p className="text-xs text-[#3B4A45] dark:text-[#9FB2AA] leading-relaxed">
                       {item.question.explanation}
                     </p>
                   </article>

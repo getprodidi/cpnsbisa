@@ -105,10 +105,10 @@ export function AiQuestionHelper({
         <button
           type="button"
           onClick={() => setOpen((v) => !v)}
-          className={`inline-flex items-center gap-2 min-h-[44px] px-3.5 rounded-xl border text-xs font-extrabold transition-colors ${
+          className={`inline-flex items-center gap-2 min-h-[44px] px-3.5 rounded-xl border text-xs font-semibold transition-colors ${
             open
-              ? "bg-[#0a1f1b] text-[#5EEAD4] border-[#0a1f1b] dark:bg-[#5EEAD4] dark:text-[#0d1f1b] dark:border-[#5EEAD4]"
-              : "bg-[#F8FAF9] dark:bg-[#0D1F1B] border-[#C3D2C8] dark:border-[#2d423c] text-[#0A5042] dark:text-[#5EEAD4] hover:border-[#117560]"
+              ? "bg-[#117560] text-white border-[#117560] dark:bg-[#5EEAD4] dark:text-[#0C100F] dark:border-[#5EEAD4]"
+              : "bg-[#FAF9F5] dark:bg-[#131917] border-[#E5E3DB] dark:border-[#25302C] text-[#0F6855] dark:text-[#7FD9C8] hover:border-[#117560]"
           }`}
         >
           <IconChat className="w-4 h-4 shrink-0" aria-hidden="true" />
@@ -124,22 +124,22 @@ export function AiQuestionHelper({
         </button>
 
         {quotaInfo && (
-          <span className="text-[11px] font-semibold text-[#49605a] dark:text-[#95ADA5] tabular-nums">
+          <span className="text-[11px] font-semibold text-[#3B4A45] dark:text-[#9FB2AA] tabular-nums">
             Sisa kuota AI hari ini: {quotaInfo.remainingToday}/{quotaInfo.dailyLimit}
           </span>
         )}
       </div>
 
       {open && (
-        <div className="mt-3 rounded-2xl border border-[#E4F5EF] dark:border-[#153830] bg-[#F8FBFF] dark:bg-[#0B1224] p-4 space-y-3">
+        <div className="mt-3 rounded-2xl border border-[#E4F5EF] dark:border-[#2A423A] bg-[#F8FBFF] dark:bg-[#0B1224] p-4 space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <p className="text-xs font-extrabold text-[#0A5042] dark:text-[#5EEAD4]">
+              <p className="text-xs font-extrabold text-[#0F6855] dark:text-[#5EEAD4]">
                 {mode === "hint"
                   ? "Mimin AI • Petunjuk Bertahap (Tanpa Langsung Bocor)"
                   : "Mimin AI • Pembahasan Interaktif Soal Ini"}
               </p>
-              <p className="text-[11px] text-[#49605a] dark:text-[#95ADA5]">
+              <p className="text-[11px] text-[#3B4A45] dark:text-[#9FB2AA]">
                 {mode === "hint"
                   ? "Mulai dari Hint 1 (rumus/konsep) biar kamu tetap terlatih nemu jawabannya sendiri."
                   : "AI sudah otomatis membaca soal, opsi A-E, dan kunci benarnya."}
@@ -161,7 +161,7 @@ export function AiQuestionHelper({
                       "Beri saya Hint 1: konsep atau rumus kunci untuk mengerjakan soal ini tanpa membocorkan jawaban.",
                   })
                 }
-                className="min-h-[36px] px-3 rounded-lg bg-[#E6F4F0] dark:bg-[#102b25] hover:bg-[#D8E7FC] text-[#0A5042] dark:text-[#5EEAD4] text-xs font-bold disabled:opacity-50 transition-colors"
+                className="min-h-[36px] px-3 rounded-lg bg-[#EBF3EF] dark:bg-[#172420] hover:bg-[#D8E7FC] text-[#0F6855] dark:text-[#5EEAD4] text-xs font-bold disabled:opacity-50 transition-colors"
               >
                 1. Konsep / Rumus
               </button>
@@ -210,7 +210,7 @@ export function AiQuestionHelper({
                   type="button"
                   disabled={loading}
                   onClick={() => askAi({ prompt: chip })}
-                  className="min-h-[34px] px-3 rounded-full bg-white dark:bg-[#101b18] border border-[#C3D2C8] dark:border-[#2d423c] hover:border-[#117560] text-xs font-semibold text-[#182723] dark:text-slate-200 disabled:opacity-50 transition-colors"
+                  className="min-h-[44px] px-3.5 rounded-xl bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] hover:border-[#117560] text-xs font-semibold text-[#24322D] dark:text-slate-200 disabled:opacity-50 transition-colors"
                 >
                   {chip}
                 </button>
@@ -227,7 +227,7 @@ export function AiQuestionHelper({
                   className={
                     turn.role === "user"
                       ? "ml-auto max-w-[88%] rounded-xl bg-[#117560] text-white px-3.5 py-2 text-xs font-semibold"
-                      : "rounded-xl bg-white dark:bg-[#101b18] border border-[#DDE6E0] dark:border-[#223630] p-3.5"
+                      : "rounded-xl bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] p-3.5"
                   }
                 >
                   {turn.role === "user" ? (
@@ -265,12 +265,12 @@ export function AiQuestionHelper({
                 maxLength={500}
                 aria-label="Tanya bagian soal yang masih membingungkan"
                 placeholder="Tanya bagian yang masih bikin bingung..."
-                className="flex-1 min-h-[44px] px-3.5 rounded-xl border border-[#C3D2C8] dark:border-[#2d423c] bg-white dark:bg-[#101b18] text-xs sm:text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#117560] dark:focus-visible:ring-[#5EEAD4] focus-visible:border-[#117560]"
+                className="flex-1 min-h-[44px] px-3.5 rounded-xl border border-[#7B8C84] dark:border-[#62786F] bg-white dark:bg-[#131917] text-xs sm:text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#117560] dark:focus-visible:ring-[#5EEAD4] focus-visible:border-[#117560]"
               />
               <button
                 type="submit"
                 disabled={loading || !input.trim()}
-                className="min-h-[44px] px-4 rounded-xl bg-[#117560] hover:bg-[#0A5042] disabled:opacity-50 text-white text-xs font-bold shrink-0 transition-colors"
+                className="min-h-[44px] px-4 rounded-xl bg-[#117560] hover:bg-[#0D5D4C] disabled:opacity-50 text-white text-xs font-bold shrink-0 transition-colors"
               >
                 Kirim
               </button>

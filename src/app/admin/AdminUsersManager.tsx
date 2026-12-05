@@ -129,11 +129,11 @@ export function AdminUsersManager({ currentAdminId, initialUsers }: AdminUsersMa
   }
 
   return (
-    <section className="bg-white dark:bg-[#101b18] border border-[#DDE6E0] dark:border-[#223630] rounded-2xl p-5 space-y-4">
+    <section className="bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] rounded-2xl p-5 space-y-4">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
           <h3 className="font-bold text-base">Daftar Akun Terdaftar ({users.length})</h3>
-          <p className="text-xs text-[#49605a] dark:text-[#95ADA5]">
+          <p className="text-xs text-[#3B4A45] dark:text-[#9FB2AA]">
             Cari peserta, reset kata sandi jika lupa, ubah role, atau hapus akun spam.
           </p>
         </div>
@@ -147,7 +147,7 @@ export function AdminUsersManager({ currentAdminId, initialUsers }: AdminUsersMa
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Cari nama, email, IP..."
-            className="w-full min-h-[44px] px-3 rounded-lg bg-[#F5F8F6] dark:bg-[#08110F] border border-[#DDE6E0] dark:border-[#223630] text-xs sm:text-sm"
+            className="w-full min-h-[44px] px-3 rounded-lg bg-[#F3F2EC] dark:bg-[#131917] border border-[#7B8C84] dark:border-[#62786F] text-xs sm:text-sm"
           />
         </div>
       </div>
@@ -168,7 +168,7 @@ export function AdminUsersManager({ currentAdminId, initialUsers }: AdminUsersMa
       {resetTarget && (
         <form
           onSubmit={handleResetPassword}
-          className="p-4 rounded-xl bg-[#E6F4F0] dark:bg-[#102b25]/70 border border-[#E4F5EF] dark:border-[#153830] flex flex-col sm:flex-row sm:items-end gap-3"
+          className="p-4 rounded-xl bg-[#EBF3EF] dark:bg-[#172420]/70 border border-[#E4F5EF] dark:border-[#2A423A] flex flex-col sm:flex-row sm:items-end gap-3"
         >
           <div className="flex-1 space-y-1">
             <label htmlFor="admin-reset-pw" className="text-xs font-bold block">
@@ -182,14 +182,14 @@ export function AdminUsersManager({ currentAdminId, initialUsers }: AdminUsersMa
               value={newPassword}
               onChange={(e) => setNewPassword(e.target.value)}
               placeholder="Contoh: CpnsBaru2026!"
-              className="w-full min-h-[44px] px-3 rounded-lg bg-white dark:bg-[#08110F] border border-[#DDE6E0] dark:border-[#223630] text-sm"
+              className="w-full min-h-[44px] px-3 rounded-lg bg-white dark:bg-[#131917] border border-[#7B8C84] dark:border-[#62786F] text-sm"
             />
           </div>
           <div className="flex gap-2">
             <button
               type="submit"
               disabled={busyId === resetTarget.id}
-              className="min-h-[44px] px-4 rounded-lg bg-[#117560] hover:bg-[#0A5042] text-white text-xs font-bold disabled:opacity-50"
+              className="min-h-[44px] px-4 rounded-lg bg-[#117560] hover:bg-[#0D5D4C] text-white text-xs font-bold disabled:opacity-50"
             >
               Simpan Password
             </button>
@@ -199,7 +199,7 @@ export function AdminUsersManager({ currentAdminId, initialUsers }: AdminUsersMa
                 setResetTarget(null);
                 setNewPassword("");
               }}
-              className="min-h-[44px] px-3.5 rounded-lg border border-[#DDE6E0] dark:border-[#223630] bg-white dark:bg-[#101b18] text-xs font-semibold"
+              className="min-h-[44px] px-3.5 rounded-lg border border-[#E5E3DB] dark:border-[#25302C] bg-white dark:bg-[#131917] text-xs font-semibold"
             >
               Batal
             </button>
@@ -208,13 +208,13 @@ export function AdminUsersManager({ currentAdminId, initialUsers }: AdminUsersMa
       )}
 
       {filtered.length === 0 ? (
-        <p className="text-sm text-[#49605a] dark:text-[#95ADA5]">
+        <p className="text-sm text-[#3B4A45] dark:text-[#9FB2AA]">
           Tidak ada akun yang cocok dengan pencarian.
         </p>
       ) : (
         <div className="overflow-x-auto">
           <table className="w-full text-sm text-left">
-            <thead className="text-xs text-[#49605a] dark:text-[#95ADA5] border-b border-[#DDE6E0] dark:border-[#223630]">
+            <thead className="text-xs text-[#3B4A45] dark:text-[#9FB2AA] border-b border-[#E5E3DB] dark:border-[#25302C]">
               <tr>
                 <th className="py-2 pr-3">Nama &amp; Email</th>
                 <th className="py-2 px-2">Role</th>
@@ -225,39 +225,39 @@ export function AdminUsersManager({ currentAdminId, initialUsers }: AdminUsersMa
                 <th className="py-2 pl-2 text-right">Aksi</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#DDE6E0] dark:divide-[#223630]">
+            <tbody className="divide-y divide-[#E5E3DB] dark:divide-[#25302C]">
               {filtered.map((u) => {
                 const isSelf = u.id === currentAdminId;
                 return (
                   <tr key={u.id}>
                     <td className="py-2.5 pr-3">
-                      <p className="font-semibold text-[#0D1F1B] dark:text-white">{u.name}</p>
-                      <p className="text-xs text-[#49605a] dark:text-[#95ADA5]">{u.email}</p>
+                      <p className="font-semibold text-[#101A17] dark:text-white">{u.name}</p>
+                      <p className="text-xs text-[#3B4A45] dark:text-[#9FB2AA]">{u.email}</p>
                     </td>
                     <td className="py-2.5 px-2">
                       <span
                         className={`inline-block px-2 py-0.5 rounded-md text-[11px] font-bold ${
                           u.role === "ADMIN"
-                            ? "bg-[#0a1f1b] dark:bg-[#5EEAD4] text-white dark:text-[#0d1f1b]"
-                            : "bg-[#E6F4F0] dark:bg-[#102b25] text-[#0A5042] dark:text-[#5EEAD4]"
+                            ? "bg-[#117560] dark:bg-[#5EEAD4] text-white dark:text-[#0C100F]"
+                            : "bg-[#EBF3EF] dark:bg-[#172420] text-[#0F6855] dark:text-[#7FD9C8]"
                         }`}
                       >
                         {u.role}
                       </span>
                     </td>
-                    <td className="py-2.5 px-2 text-xs text-[#2d423c] dark:text-slate-300">
+                    <td className="py-2.5 px-2 text-xs text-[#24322D] dark:text-slate-300">
                       <p className="font-medium">{u.targetFormasiName || "-"}</p>
                       {u.targetInstansi && (
-                        <p className="text-[#49605a] dark:text-[#95ADA5]">{u.targetInstansi}</p>
+                        <p className="text-[#3B4A45] dark:text-[#9FB2AA]">{u.targetInstansi}</p>
                       )}
                     </td>
-                    <td className="py-2.5 px-2 font-mono text-xs tabular-nums text-[#2d423c] dark:text-slate-300">
+                    <td className="py-2.5 px-2 font-mono text-xs tabular-nums text-[#24322D] dark:text-slate-300">
                       {u.lastIp || "-"}
                     </td>
                     <td className="py-2.5 px-2 text-right font-bold tabular-nums">
                       {u.attemptsCount}
                     </td>
-                    <td className="py-2.5 px-2 text-right text-xs tabular-nums text-[#49605a] dark:text-[#95ADA5] whitespace-nowrap">
+                    <td className="py-2.5 px-2 text-right text-xs tabular-nums text-[#3B4A45] dark:text-[#9FB2AA] whitespace-nowrap">
                       {u.createdAtLabel}
                     </td>
                     <td className="py-2.5 pl-2 text-right whitespace-nowrap">
@@ -269,7 +269,7 @@ export function AdminUsersManager({ currentAdminId, initialUsers }: AdminUsersMa
                             setNewPassword("");
                           }}
                           disabled={busyId === u.id}
-                          className="min-h-[44px] px-3 rounded-lg border border-[#DDE6E0] dark:border-[#223630] text-xs font-semibold hover:border-[#117560] disabled:opacity-50"
+                          className="min-h-[44px] px-3 rounded-lg border border-[#E5E3DB] dark:border-[#25302C] text-xs font-semibold hover:border-[#117560] disabled:opacity-50"
                         >
                           Reset PW
                         </button>
@@ -279,7 +279,7 @@ export function AdminUsersManager({ currentAdminId, initialUsers }: AdminUsersMa
                               type="button"
                               onClick={() => handleToggleRole(u)}
                               disabled={busyId === u.id}
-                              className="min-h-[44px] px-3 rounded-lg border border-[#DDE6E0] dark:border-[#223630] text-xs font-semibold hover:border-[#117560] disabled:opacity-50"
+                              className="min-h-[44px] px-3 rounded-lg border border-[#E5E3DB] dark:border-[#25302C] text-xs font-semibold hover:border-[#117560] disabled:opacity-50"
                             >
                               {u.role === "ADMIN" ? "Jadikan User" : "Jadikan Admin"}
                             </button>

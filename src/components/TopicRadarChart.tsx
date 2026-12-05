@@ -18,7 +18,7 @@ export function TopicRadarChart({ topics }: { topics: RadarTopicPoint[] }) {
   // Show 3..6 representative axes (weakest + strongest mix for balanced diagnostic radar)
   if (topics.length < 3) {
     return (
-      <div className="rounded-xl bg-[#F8FAF9] dark:bg-[#08110F] border border-[#DDE6E0] dark:border-[#223630] p-6 text-center text-xs text-[#49605a] dark:text-slate-400">
+      <div className="rounded-xl bg-[#FAF9F5] dark:bg-[#0C100F] border border-[#E5E3DB] dark:border-[#25302C] p-6 text-center text-xs text-[#3B4A45] dark:text-[#9FB2AA]">
         Kerjakan minimal 3 topik berbeda untuk menampilkan grafik Radar Penguasaan Topik.
       </div>
     );
@@ -82,7 +82,7 @@ export function TopicRadarChart({ topics }: { topics: RadarTopicPoint[] }) {
               stroke="currentColor"
               strokeOpacity={lv === 100 ? 0.28 : 0.16}
               strokeWidth="1.2"
-              className="text-slate-400 dark:text-slate-500"
+              className="text-[#525E59] dark:text-[#7F948B]"
             />
           );
         })}
@@ -100,7 +100,7 @@ export function TopicRadarChart({ topics }: { topics: RadarTopicPoint[] }) {
               stroke="currentColor"
               strokeOpacity="0.18"
               strokeWidth="1"
-              className="text-slate-400 dark:text-slate-500"
+              className="text-[#525E59] dark:text-[#7F948B]"
             />
           );
         })}
@@ -136,7 +136,7 @@ export function TopicRadarChart({ topics }: { topics: RadarTopicPoint[] }) {
               y={pos.y}
               textAnchor={pos.anchor}
               dominantBaseline="middle"
-              className="fill-[#0D1F1B] dark:fill-slate-200 text-[10px] font-bold"
+              className="fill-[#101A17] dark:fill-[#F2F7F4] text-[10px] font-bold"
             >
               <tspan x={pos.x} dy="-4">
                 {truncateLabel(t.label, 15)}
@@ -159,7 +159,7 @@ export function TopicRadarChart({ topics }: { topics: RadarTopicPoint[] }) {
         })}
       </svg>
 
-      <div className="flex flex-wrap items-center justify-center gap-3 text-[11px] font-semibold text-[#49605a] dark:text-slate-400 mt-1">
+      <div className="flex flex-wrap items-center justify-center gap-3 text-[11px] font-semibold text-[#3B4A45] dark:text-[#9FB2AA] mt-1">
         <span className="inline-flex items-center gap-1">
           <span className="w-2.5 h-2.5 rounded-full bg-rose-500" /> Perlu Dikejar (&lt;60%)
         </span>

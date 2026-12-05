@@ -155,10 +155,16 @@ export async function POST(
     if (parentId) {
       const parent = await prisma.questionComment.findFirst({
         where: { id: parentId, questionId },
-        select: { id: true },
+        select: { id: true, parentId: true },
       });
       if (!parent) {
         return NextResponse.json({ error: "Komentar induk tidak ditemukan." }, { status: 404 });
+      }
+      if (parent.parentId) {
+        return NextResponse.json(
+          { error: "Balasan hanya dapat ditujukan ke komentar utama." },
+          { status: 400 }
+        );
       }
     }
 

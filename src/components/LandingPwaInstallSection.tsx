@@ -103,54 +103,54 @@ export function LandingPwaInstallSection() {
     <section
       id="install-aplikasi"
       aria-label="Pasang aplikasi CPNSbisa di HP dan Desktop"
-      className="px-4 sm:px-8 lg:px-12 2xl:px-16 pb-12 sm:pb-16"
+      className="py-6 sm:py-10"
     >
-      <div className="rounded-3xl bg-[#0a1f1b] text-white border border-[#243252] p-6 sm:p-8 lg:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+      <div className="rounded-2xl bg-white dark:bg-[#131917] text-[#101A17] dark:text-[#F2F7F4] border border-[#E5E3DB] dark:border-[#25302C] p-6 sm:p-8 lg:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
         {/* Left: Brand App Showcase & 1-Click Install CTA */}
         <div className="lg:col-span-6 space-y-5">
           <div className="flex items-center gap-3.5">
-            <div className="w-14 h-14 rounded-2xl bg-[#5EEAD4] text-[#0d1f1b] flex items-center justify-center text-2xl font-black shadow-sm shrink-0">
+            <div className="w-12 h-12 rounded-xl bg-[#117560] text-white flex items-center justify-center text-xl font-extrabold shrink-0">
               C!
             </div>
             <div>
-              <p className="text-xs font-bold text-[#5EEAD4]">
+              <p className="text-xs font-semibold text-[#0F6855] dark:text-[#6EE0CC]">
                 Aplikasi web (PWA), tanpa Play Store
               </p>
-              <p className="text-sm font-bold text-slate-200 mt-0.5">
+              <p className="text-sm font-bold text-[#101A17] dark:text-[#F2F7F4] mt-0.5">
                 CPNSbisa! untuk HP Android, iPhone &amp; Desktop
               </p>
             </div>
           </div>
 
-          <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight leading-snug">
-            Pasang <span className="text-[#5EEAD4]">CPNSbisa!</span> langsung ke layar utama HP &amp;
+          <h2 className="font-editorial text-2xl sm:text-3xl font-bold tracking-[-0.015em] leading-[1.18] text-[#101A17] dark:text-[#F2F7F4]">
+            Pasang <span className="italic text-[#117560] dark:text-[#6EE0CC]">CPNSbisa!</span> langsung ke layar utama HP &amp;
             laptopmu.
           </h2>
 
-          <p className="text-sm text-slate-300 leading-relaxed max-w-xl">
+          <p className="text-[15px] text-[#3B4A45] dark:text-[#B3C3BC] leading-[1.72] max-w-xl">
             Belajar lebih cepat tanpa perlu mengetik alamat web berulang kali. Aplikasi terbuka
             layar penuh, ringan tanpa makan memori besar, dan langsung sinkron dengan progres CAT
             serta Kuis Harian kamu.
           </p>
 
-          <ul className="space-y-2 text-xs sm:text-sm text-slate-200">
+          <ul className="space-y-2 text-xs sm:text-sm text-[#24322D] dark:text-[#D8E2DD]">
             <li className="flex items-center gap-2">
-              <IconCheckCircle className="w-4 h-4 text-[#5EEAD4] shrink-0" />
+              <IconCheckCircle className="w-4 h-4 text-[#0F6855] dark:text-[#6EE0CC] shrink-0" />
               <span>Tampilan layar penuh layaknya aplikasi native di Android, iOS &amp; PC</span>
             </li>
             <li className="flex items-center gap-2">
-              <IconCheckCircle className="w-4 h-4 text-[#5EEAD4] shrink-0" />
+              <IconCheckCircle className="w-4 h-4 text-[#0F6855] dark:text-[#6EE0CC] shrink-0" />
               <span>Tanpa unduh file besar, selalu otomatis memakai bank soal terbaru</span>
             </li>
             <li className="flex items-center gap-2">
-              <IconCheckCircle className="w-4 h-4 text-[#5EEAD4] shrink-0" />
+              <IconCheckCircle className="w-4 h-4 text-[#0F6855] dark:text-[#6EE0CC] shrink-0" />
               <span>Akses 1 ketukan ke Tryout SKD, Kuis Harian 5 Soal &amp; Flashcard</span>
             </li>
           </ul>
 
           <div className="flex flex-wrap items-center gap-3 pt-1">
             {installed ? (
-              <span className="inline-flex items-center gap-2 min-h-[48px] px-5 rounded-full bg-[#DCFCE7] text-[#14532D] text-sm font-extrabold">
+              <span className="inline-flex items-center gap-2 min-h-[46px] px-5 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800/60 text-emerald-800 dark:text-emerald-300 text-sm font-bold">
                 <IconCheckCircle className="w-4 h-4" />
                 Aplikasi CPNSbisa! Sudah Terpasang
               </span>
@@ -158,26 +158,20 @@ export function LandingPwaInstallSection() {
               <button
                 type="button"
                 onClick={handleInstallClick}
-                className="inline-flex items-center justify-center gap-3 min-h-[48px] pl-6 pr-3 rounded-full bg-[#5EEAD4] hover:bg-[#2DD4BF] text-[#0d1f1b] text-sm font-extrabold transition-colors"
+                className="inline-flex items-center justify-center min-h-[46px] px-5 rounded-xl bg-[#117560] hover:bg-[#0D5D4C] dark:bg-[#5EEAD4] dark:hover:bg-[#34D8C1] text-white dark:text-[#0C100F] text-sm font-semibold transition-colors"
               >
-                <span>
-                  {deferredPrompt ? "Install Aplikasi Sekarang" : "Lihat Cara Install di Perangkatmu"}
-                </span>
-                <span
-                  aria-hidden="true"
-                  className="w-7 h-7 rounded-full bg-[#0a1f1b] text-white inline-flex items-center justify-center text-xs"
-                >
-                  ↓
-                </span>
+                {deferredPrompt ? "Install Aplikasi Sekarang" : "Lihat Cara Install di Perangkatmu"}
               </button>
             )}
           </div>
         </div>
 
-        {/* Right: Interactive 3-Platform Quick Guide */}
-        <div className="lg:col-span-6 rounded-2xl bg-white/5 border border-white/10 p-5 sm:p-6 space-y-4">
+        {/* Right: Interactive 3-Platform Quick Guide (Warm Stone Well) */}
+        <div className="lg:col-span-6 rounded-2xl bg-[#F3F2EC] dark:bg-[#1B2320] border border-[#E5E3DB] dark:border-[#25302C] p-5 sm:p-6 space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <p className="text-xs font-extrabold text-[#5EEAD4]">PANDUAN PASANG CEPAT (10 DETIK)</p>
+            <p className="text-xs font-semibold text-[#525E59] dark:text-[#9FB2AA]">
+              Panduan pasang cepat (10 detik)
+            </p>
             <div className="flex flex-wrap gap-1.5" role="tablist" aria-label="Pilih perangkat">
               {(["android", "ios", "desktop"] as const).map((tabKey) => {
                 const selected = activeTab === tabKey;
@@ -191,10 +185,10 @@ export function LandingPwaInstallSection() {
                       setActiveTab(tabKey);
                       setGuideHint(false);
                     }}
-                    className={`min-h-[44px] px-3.5 rounded-full text-xs font-bold transition-colors ${
+                    className={`min-h-[40px] px-3.5 rounded-xl text-xs font-semibold transition-colors ${
                       selected
-                        ? "bg-[#5EEAD4] text-[#0d1f1b]"
-                        : "bg-white/10 text-slate-200 hover:bg-white/20"
+                        ? "bg-[#117560] dark:bg-[#5EEAD4] text-white dark:text-[#0C100F]"
+                        : "bg-white dark:bg-[#131917] text-[#3B4A45] dark:text-[#D8E2DD] border border-[#E5E3DB] dark:border-[#25302C] hover:border-[#117560]/50"
                     }`}
                   >
                     {GUIDES[tabKey].label}
@@ -205,15 +199,19 @@ export function LandingPwaInstallSection() {
           </div>
 
           <div
-            className={`rounded-xl bg-[#08110F] border p-4 sm:p-5 space-y-3 transition-colors ${
-              guideHint ? "border-[#5EEAD4]" : "border-white/10"
+            className={`rounded-xl bg-white dark:bg-[#131917] border p-4 sm:p-5 space-y-3 transition-colors ${
+              guideHint
+                ? "border-[#117560] dark:border-[#5EEAD4]"
+                : "border-[#E5E3DB] dark:border-[#25302C]"
             }`}
           >
-            <h3 className="text-sm sm:text-base font-bold text-white">{currentGuide.title}</h3>
-            <ol className="space-y-2.5 text-xs sm:text-sm text-slate-200">
+            <h3 className="text-sm sm:text-base font-bold text-[#101A17] dark:text-[#F2F7F4]">
+              {currentGuide.title}
+            </h3>
+            <ol className="space-y-2.5 text-xs sm:text-sm text-[#24322D] dark:text-[#D8E2DD]">
               {currentGuide.steps.map((step, i) => (
                 <li key={i} className="flex items-start gap-3">
-                  <span className="w-6 h-6 rounded-full bg-[#117560] text-white text-xs font-extrabold inline-flex items-center justify-center shrink-0 mt-0.5 tabular-nums">
+                  <span className="w-6 h-6 rounded-lg bg-[#EBF3EF] dark:bg-[#172420] text-[#0F6855] dark:text-[#7FD9C8] text-xs font-bold inline-flex items-center justify-center shrink-0 mt-0.5 tabular-nums">
                     {i + 1}
                   </span>
                   <span className="leading-relaxed">{step}</span>

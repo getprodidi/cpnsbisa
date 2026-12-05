@@ -10,45 +10,40 @@ export function LandingFaqSection({ items }: { items: LandingFaqItem[] }) {
     <section
       id="faq"
       aria-labelledby="faq-heading"
-      className="scroll-mt-10 px-4 sm:px-8 lg:px-12 2xl:px-16 pb-10 sm:pb-14 xl:pb-16"
+      className="scroll-mt-10 px-4 sm:px-8 lg:px-12 2xl:px-16 py-10 sm:py-14 xl:py-16"
     >
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
         {/* Left editorial header */}
         <div className="lg:col-span-4 lg:sticky lg:top-24 space-y-3">
-          <p className="text-xs font-bold text-[#117560] dark:text-[#5EEAD4]">
+          <p className="text-xs font-semibold text-[#0F6855] dark:text-[#6EE0CC]">
             Pertanyaan yang sering diajukan
           </p>
           <h2
             id="faq-heading"
-            className="text-2xl sm:text-3xl font-extrabold tracking-tight leading-tight text-[#0d1f1b] dark:text-white"
+            className="font-editorial text-2xl sm:text-3xl font-bold tracking-[-0.015em] leading-[1.18] text-[#101A17] dark:text-[#F2F7F4]"
           >
             Hal yang sering ditanyakan sebelum mulai latihan
           </h2>
-          <p className="text-sm text-[#49605a] dark:text-[#95ADA5] leading-relaxed">
+          <p className="text-[15px] text-[#3B4A45] dark:text-[#9FB2AA] leading-[1.75]">
             Jawaban singkat soal biaya, privasi kamera Mode Ketat BKN, jadwal penambahan bank soal,
             dan cara kerja ranking di CPNSbisa!.
           </p>
-          <p className="text-xs text-[#49605a] dark:text-[#95ADA5] pt-1 leading-relaxed">
-            Punya pertanyaan lain? Klik tombol <strong className="text-[#0d1f1b] dark:text-white">Contact Us</strong> di pojok kanan bawah.
+          <p className="text-xs text-[#525E59] dark:text-[#9FB2AA] pt-1 leading-relaxed">
+            Punya pertanyaan lain? Klik tombol{" "}
+            <strong className="text-[#101A17] dark:text-[#F2F7F4]">Contact Us</strong> di pojok
+            kanan bawah.
           </p>
         </div>
 
-        {/* Right accessible accordion */}
-        <div className="lg:col-span-8 space-y-3">
+        {/* Right hairline-divided editorial accordion (adapted from HyperUI Divided FAQ, MIT) */}
+        <div className="lg:col-span-8 border-y border-[#E5E3DB] dark:border-[#25302C] divide-y divide-[#E5E3DB] dark:divide-[#25302C]">
           {items.map((item) => {
             const isOpen = openId === item.id;
             const buttonId = `faq-btn-${item.id}`;
             const panelId = `faq-panel-${item.id}`;
 
             return (
-              <div
-                key={item.id}
-                className={`rounded-2xl border bg-white dark:bg-[#101b18] transition-colors ${
-                  isOpen
-                    ? "border-[#117560] dark:border-[#5EEAD4]"
-                    : "border-[#DDE6E0] dark:border-[#223630] hover:border-[#95ADA5] dark:hover:border-[#49605a]"
-                }`}
-              >
+              <div key={item.id} className="transition-colors">
                 <h3 className="m-0">
                   <button
                     id={buttonId}
@@ -56,31 +51,33 @@ export function LandingFaqSection({ items }: { items: LandingFaqItem[] }) {
                     aria-expanded={isOpen}
                     aria-controls={panelId}
                     onClick={() => setOpenId(isOpen ? null : item.id)}
-                    className="w-full min-h-[56px] px-5 py-4 text-left flex items-center justify-between gap-4 rounded-2xl"
+                    className="group w-full min-h-[58px] py-4 sm:py-5 text-left flex items-center justify-between gap-4"
                   >
-                    <span className="text-sm sm:text-base font-bold text-[#0d1f1b] dark:text-white leading-snug">
-                      {item.question}
-                    </span>
                     <span
-                      aria-hidden="true"
-                      className={`w-8 h-8 rounded-full inline-flex items-center justify-center shrink-0 transition-colors ${
+                      className={`text-[15.5px] sm:text-[17px] font-bold leading-snug transition-colors ${
                         isOpen
-                          ? "bg-[#0a1f1b] dark:bg-[#5EEAD4] text-white dark:text-[#0d1f1b]"
-                          : "bg-[#E6F4F0] dark:bg-[#182723] text-[#117560] dark:text-[#5EEAD4]"
+                          ? "text-[#0F6855] dark:text-[#6EE0CC]"
+                          : "text-[#101A17] dark:text-[#F2F7F4] group-hover:text-[#0F6855] dark:group-hover:text-[#6EE0CC]"
                       }`}
                     >
-                      <svg
-                        viewBox="0 0 20 20"
-                        className="w-4 h-4"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="2.2"
-                        strokeLinecap="round"
-                      >
-                        <path d="M5 10h10" />
-                        {!isOpen && <path d="M10 5v10" />}
-                      </svg>
+                      {item.question}
                     </span>
+                    <svg
+                      aria-hidden="true"
+                      viewBox="0 0 20 20"
+                      className={`w-5 h-5 shrink-0 transition-transform duration-200 ${
+                        isOpen
+                          ? "rotate-180 text-[#0F6855] dark:text-[#6EE0CC]"
+                          : "text-[#525E59] dark:text-[#9FB2AA] group-hover:text-[#0F6855] dark:group-hover:text-[#6EE0CC]"
+                      }`}
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    >
+                      <path d="M5 7.5L10 12.5L15 7.5" />
+                    </svg>
                   </button>
                 </h3>
                 {isOpen && (
@@ -88,7 +85,7 @@ export function LandingFaqSection({ items }: { items: LandingFaqItem[] }) {
                     id={panelId}
                     role="region"
                     aria-labelledby={buttonId}
-                    className="px-5 pb-5 pt-0.5 text-sm text-[#2d423c] dark:text-[#C3D2C8] leading-relaxed"
+                    className="pb-5 pr-8 text-[15px] sm:text-[15.5px] text-[#24322D] dark:text-[#D8E2DD] leading-[1.8] max-w-[66ch]"
                   >
                     {item.answer}
                   </div>

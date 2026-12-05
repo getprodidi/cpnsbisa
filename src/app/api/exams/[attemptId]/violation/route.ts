@@ -72,20 +72,30 @@ export async function POST(
   logs.push({ type, detail, at: new Date().toISOString() });
   if (logs.length > 12) logs = logs.slice(-12);
 
-  // Atomic increment prevents concurrent violation reports from overwriting each other
-  const updated = await prisma.examAttempt.update({
-    where: { id: attempt.id },
+  // Atomic state-guarded increment ensures post-submit beacons cannot clear isProctorVerified
+  const updated = await prisma.examAttempt.updateMany({
+    where: {
+      id: attempt.id,
+      userId: user.id,
+      status: "IN_PROGRESS",
+      strictMode: true,
+    },
     data: {
       violationCount: { increment: 1 },
       violationLogJson: JSON.stringify(logs),
       isProctorVerified: false,
     },
-    select: { violationCount: true },
   });
 
+  const latest = await prisma.examAttempt.findUnique({
+    where: { id: attempt.id },
+    select: { violationCount: true },
+  });
+  const violationCount = latest?.violationCount ?? attempt.violationCount;
+
   return NextResponse.json({
-    violationCount: updated.violationCount,
+    violationCount,
     maxViolations: MAX_VIOLATIONS,
-    autoSubmitRequired: updated.violationCount >= MAX_VIOLATIONS,
+    autoSubmitRequired: updated.count > 0 && violationCount >= MAX_VIOLATIONS,
   });
 }

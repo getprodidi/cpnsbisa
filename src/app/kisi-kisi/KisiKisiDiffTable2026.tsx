@@ -161,20 +161,20 @@ export function KisiKisiDiffTable2026() {
   const badgeFor = (status: DiffRow["status"]) => {
     if (status === "baru") {
       return (
-        <span className="inline-flex items-center px-2 py-0.5 rounded-full bg-[#DCFCE7] dark:bg-[#052E16] text-[#15803D] dark:text-[#4ADE80] text-[11px] font-extrabold">
+        <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200/80 dark:border-emerald-800/60 text-emerald-800 dark:text-emerald-300 text-[11px] font-bold">
           Materi Baru 2026
         </span>
       );
     }
     if (status === "diperbarui") {
       return (
-        <span className="inline-flex items-center px-2 py-0.5 rounded-full bg-[#E6F4F0] dark:bg-[#102B25] text-[#0A5042] dark:text-[#5EEAD4] text-[11px] font-extrabold">
+        <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-[#EDF4F0] dark:bg-[#17211E] border border-[#C6DED4] dark:border-[#2A423A] text-[#0F6855] dark:text-[#7FD9C8] text-[11px] font-bold">
           Diperbarui
         </span>
       );
     }
     return (
-      <span className="inline-flex items-center px-2 py-0.5 rounded-full bg-[#F5F8F6] dark:bg-[#182723] text-[#49605a] dark:text-[#95ADA5] text-[11px] font-bold">
+      <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-[#F3F2EC] dark:bg-[#1B2320] text-[#525E59] dark:text-[#9FB2AA] text-[11px] font-semibold">
         Tetap
       </span>
     );
@@ -183,25 +183,25 @@ export function KisiKisiDiffTable2026() {
   return (
     <section
       aria-labelledby="diff-2026-heading"
-      className="rounded-2xl sm:rounded-3xl bg-white dark:bg-[#101b18] border border-[#DDE6E0] dark:border-[#223630] p-4 sm:p-6 space-y-4"
+      className="rounded-2xl bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] p-5 sm:p-6 space-y-4"
     >
-      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-3">
-        <div className="space-y-1">
-          <span className="inline-block px-2.5 py-0.5 rounded-full bg-[#0a1f1b] dark:bg-[#5EEAD4] text-[#5EEAD4] dark:text-[#0d1f1b] text-[11px] font-extrabold tracking-wide">
-            UPDATE RESMI KEPMENPANRB 674/2026
-          </span>
-          <h2 id="diff-2026-heading" className="text-lg sm:text-2xl font-extrabold tracking-tight">
+      <div className="flex flex-col xl:flex-row xl:items-end justify-between gap-4">
+        <div className="space-y-1 min-w-0 max-w-2xl">
+          <p className="text-xs font-semibold text-[#0F6855] dark:text-[#6EE0CC]">
+            Update resmi KepmenPANRB 674/2026
+          </p>
+          <h2 id="diff-2026-heading" className="font-editorial text-xl sm:text-2xl font-bold tracking-[-0.015em] text-[#101A17] dark:text-[#F2F7F4]">
             Peta Perubahan Kisi-Kisi SKD CPNS 2024 vs 2026
           </h2>
-          <p className="text-xs sm:text-sm text-[#49605a] dark:text-[#95ADA5] leading-relaxed">
+          <p className="text-sm text-[#3B4A45] dark:text-[#9FB2AA] leading-relaxed">
             Seluruh modul rangkuman, trik cepat TIU, dan bank soal terbaru CPNSbisa! sudah diselaraskan dengan kisi-kisi SKD 2026. Teks{" "}
-            <span className="font-bold text-[#15803D] dark:text-[#4ADE80]">hijau</span> menandai materi baru/diperbarui, sedangkan teks{" "}
-            <span className="line-through text-[#B91C1C] dark:text-[#FCA5A5] font-semibold">merah dicoret</span> menandai cakupan 2024 yang dihapus.
+            <span className="font-bold text-emerald-800 dark:text-emerald-300">hijau</span> menandai materi baru/diperbarui, sedangkan teks{" "}
+            <span className="line-through text-rose-700 dark:text-rose-300 font-semibold">merah dicoret</span> menandai cakupan 2024 yang dihapus.
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
-          <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+        <div className="flex flex-wrap items-center gap-2 shrink-0">
+          <div className="flex flex-wrap items-center gap-1.5">
             {FILTERS.map((f) => {
               const active = subFilter === f;
               return (
@@ -210,10 +210,10 @@ export function KisiKisiDiffTable2026() {
                   type="button"
                   onClick={() => setSubFilter(f)}
                   aria-pressed={active}
-                  className={`shrink-0 min-h-[40px] px-3.5 rounded-xl text-xs font-extrabold transition-colors ${
+                  className={`shrink-0 min-h-[44px] px-3.5 rounded-xl text-xs font-bold transition-colors ${
                     active
-                      ? "bg-[#117560] text-white"
-                      : "bg-[#F5F8F6] dark:bg-[#182723] text-[#2d423c] dark:text-[#C3D2C8] border border-[#DDE6E0] dark:border-[#223630] hover:border-[#117560]"
+                      ? "bg-[#117560] dark:bg-[#5EEAD4] text-white dark:text-[#0C100F]"
+                      : "bg-[#F3F2EC] dark:bg-[#1B2320] text-[#24322D] dark:text-[#D8E2DD] border border-transparent hover:border-[#117560]/40"
                   }`}
                 >
                   {f === "ALL" ? "Semua Subtes" : f}
@@ -225,10 +225,10 @@ export function KisiKisiDiffTable2026() {
             type="button"
             onClick={() => setOnlyChanged((v) => !v)}
             aria-pressed={onlyChanged}
-            className={`min-h-[40px] px-3.5 rounded-xl text-xs font-bold border transition-colors ${
+            className={`min-h-[44px] px-3.5 rounded-xl text-xs font-bold border transition-colors ${
               onlyChanged
-                ? "bg-[#DCFCE7] dark:bg-[#052E16] border-[#15803D] dark:border-[#4ADE80] text-[#15803D] dark:text-[#4ADE80]"
-                : "bg-white dark:bg-[#08110F] border-[#C3D2C8] dark:border-[#2d423c] text-[#2d423c] dark:text-[#C3D2C8]"
+                ? "bg-emerald-50 dark:bg-emerald-950/50 border-emerald-600 dark:border-emerald-500 text-emerald-800 dark:text-emerald-300"
+                : "bg-white dark:bg-[#131917] border-[#7B8C84] dark:border-[#62786F] text-[#24322D] dark:text-[#D8E2DD]"
             }`}
           >
             {onlyChanged ? "Hanya yang Berubah" : "Tampilkan Semua"}
@@ -241,39 +241,39 @@ export function KisiKisiDiffTable2026() {
         {visibleRows.map((row) => (
           <div
             key={row.id}
-            className="rounded-xl bg-[#F8FAF9] dark:bg-[#08110F] border border-[#DDE6E0] dark:border-[#223630] p-3.5 space-y-2"
+            className="rounded-xl bg-[#FAF9F5] dark:bg-[#0F1513] border border-[#E5E3DB] dark:border-[#25302C] p-3.5 space-y-2"
           >
             <div className="flex items-center justify-between gap-2 flex-wrap">
               <div className="flex items-center gap-1.5">
-                <span className="px-2 py-0.5 rounded-md bg-[#0a1f1b] dark:bg-[#182723] text-white dark:text-[#5EEAD4] text-[11px] font-extrabold">
+                <span className="px-2 py-0.5 rounded-md bg-[#EDF4F0] dark:bg-[#17211E] text-[#0F6855] dark:text-[#6EE0CC] text-[11px] font-bold">
                   {row.subtest}
                 </span>
-                <span className="text-xs font-bold text-[#0D1F1B] dark:text-white">{row.group}</span>
+                <span className="text-xs font-bold text-[#101A17] dark:text-[#F2F7F4]">{row.group}</span>
               </div>
               {badgeFor(row.status)}
             </div>
             <div className="grid grid-cols-1 gap-1.5 text-xs leading-relaxed">
-              <div className="rounded-lg bg-white dark:bg-[#101b18] border border-[#DDE6E0] dark:border-[#223630] px-2.5 py-2">
-                <span className="block text-[10px] font-bold uppercase tracking-wide text-[#49605a] dark:text-[#95ADA5]">
+              <div className="rounded-lg bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] px-2.5 py-2">
+                <span className="block text-[11px] font-semibold text-[#525E59] dark:text-[#9FB2AA]">
                   SKD 2024 (Lama)
                 </span>
-                <p className="mt-0.5 text-[#2d423c] dark:text-[#C3D2C8]">
+                <p className="mt-0.5 text-[#3B4A45] dark:text-[#D8E2DD]">
                   {row.old2024}
                   {row.removed2024 && (
-                    <span className="line-through text-[#B91C1C] dark:text-[#FCA5A5] font-semibold">
+                    <span className="line-through text-rose-700 dark:text-rose-300 font-semibold">
                       {row.removed2024}
                     </span>
                   )}
                 </p>
               </div>
-              <div className="rounded-lg bg-white dark:bg-[#101b18] border border-[#B8DDD2] dark:border-[#1F473E] px-2.5 py-2">
-                <span className="block text-[10px] font-bold uppercase tracking-wide text-[#0A5042] dark:text-[#5EEAD4]">
+              <div className="rounded-lg bg-white dark:bg-[#131917] border border-[#C6DED4] dark:border-[#2A423A] px-2.5 py-2">
+                <span className="block text-[11px] font-semibold text-[#0F6855] dark:text-[#6EE0CC]">
                   SKD 2026 (Baru)
                 </span>
-                <p className="mt-0.5 text-[#0D1F1B] dark:text-slate-100">
+                <p className="mt-0.5 text-[#101A17] dark:text-[#F2F7F4]">
                   {row.new2026}
                   {row.added2026 && (
-                    <span className="font-extrabold text-[#15803D] dark:text-[#4ADE80]">
+                    <span className="font-bold text-emerald-800 dark:text-emerald-300">
                       {row.added2026}
                     </span>
                   )}
@@ -285,14 +285,14 @@ export function KisiKisiDiffTable2026() {
       </div>
 
       {/* Desktop precision comparison table */}
-      <div className="hidden md:block overflow-hidden rounded-2xl border border-[#DDE6E0] dark:border-[#223630]">
-        <table className="w-full text-left text-xs sm:text-sm border-collapse">
+      <div className="hidden md:block overflow-hidden rounded-2xl border border-[#E5E3DB] dark:border-[#25302C]">
+        <table className="w-full text-left text-[13.5px] sm:text-sm border-collapse">
           <thead>
-            <tr className="bg-[#0a1f1b] text-white">
-              <th className="py-3 px-4 font-extrabold w-44">Subtes &amp; Ruang Lingkup</th>
-              <th className="py-3 px-4 font-extrabold">SKD 2024 (Lama)</th>
-              <th className="py-3 px-4 font-extrabold">SKD 2026 (KepmenPANRB 674/2026)</th>
-              <th className="py-3 px-4 font-extrabold text-right w-36">Status</th>
+            <tr className="bg-[#F3F2EC] dark:bg-[#1B2320] text-[#101A17] dark:text-[#F2F7F4]">
+              <th className="py-3 px-4 font-bold w-48">Subtes &amp; Ruang Lingkup</th>
+              <th className="py-3 px-4 font-bold">SKD 2024 (Lama)</th>
+              <th className="py-3 px-4 font-bold">SKD 2026 (KepmenPANRB 674/2026)</th>
+              <th className="py-3 px-4 font-bold text-right w-40">Status</th>
             </tr>
           </thead>
           <tbody>
@@ -301,35 +301,35 @@ export function KisiKisiDiffTable2026() {
                 key={row.id}
                 className={
                   idx % 2 === 0
-                    ? "bg-white dark:bg-[#101b18]"
-                    : "bg-[#F8FAF9] dark:bg-[#0D1714]"
+                    ? "bg-white dark:bg-[#131917]"
+                    : "bg-[#FAF9F5] dark:bg-[#0F1513]"
                 }
               >
-                <td className="py-3 px-4 border-t border-[#DDE6E0] dark:border-[#223630] align-top">
-                  <span className="inline-block px-2 py-0.5 rounded bg-[#E6F4F0] dark:bg-[#102B25] text-[#0A5042] dark:text-[#5EEAD4] text-[11px] font-extrabold mb-1">
+                <td className="py-3 px-4 border-t border-[#E5E3DB] dark:border-[#25302C] align-top">
+                  <span className="inline-block px-2 py-0.5 rounded bg-[#EDF4F0] dark:bg-[#17211E] text-[#0F6855] dark:text-[#6EE0CC] text-[11px] font-bold mb-1">
                     {row.subtest}
                   </span>
-                  <div className="font-bold text-[#0D1F1B] dark:text-white leading-snug">
+                  <div className="font-bold text-[#101A17] dark:text-[#F2F7F4] leading-snug">
                     {row.group}
                   </div>
                 </td>
-                <td className="py-3 px-4 border-t border-[#DDE6E0] dark:border-[#223630] align-top text-[#2d423c] dark:text-[#C3D2C8] leading-relaxed">
+                <td className="py-3 px-4 border-t border-[#E5E3DB] dark:border-[#25302C] align-top text-[#3B4A45] dark:text-[#D8E2DD] leading-relaxed">
                   {row.old2024}
                   {row.removed2024 && (
-                    <span className="line-through text-[#B91C1C] dark:text-[#FCA5A5] font-semibold">
+                    <span className="line-through text-rose-700 dark:text-rose-300 font-semibold">
                       {row.removed2024}
                     </span>
                   )}
                 </td>
-                <td className="py-3 px-4 border-t border-[#DDE6E0] dark:border-[#223630] align-top text-[#0D1F1B] dark:text-slate-100 leading-relaxed">
+                <td className="py-3 px-4 border-t border-[#E5E3DB] dark:border-[#25302C] align-top text-[#101A17] dark:text-[#F2F7F4] leading-relaxed">
                   {row.new2026}
                   {row.added2026 && (
-                    <span className="font-extrabold text-[#15803D] dark:text-[#4ADE80]">
+                    <span className="font-bold text-emerald-800 dark:text-emerald-300">
                       {row.added2026}
                     </span>
                   )}
                 </td>
-                <td className="py-3 px-4 border-t border-[#DDE6E0] dark:border-[#223630] align-top text-right whitespace-nowrap">
+                <td className="py-3 px-4 border-t border-[#E5E3DB] dark:border-[#25302C] align-top text-right whitespace-nowrap">
                   {badgeFor(row.status)}
                 </td>
               </tr>

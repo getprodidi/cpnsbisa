@@ -47,7 +47,7 @@ export function PwaInstallButton() {
     <button
       type="button"
       onClick={handleInstall}
-      className="hidden sm:inline-flex items-center justify-center min-h-[44px] px-3.5 rounded-lg bg-[#5EEAD4] hover:bg-[#2DD4BF] active:bg-[#14B8A6] text-[#0d1f1b] text-xs font-extrabold transition-colors shrink-0"
+      className="hidden sm:inline-flex items-center justify-center min-h-[44px] px-3.5 rounded-xl bg-[#117560] hover:bg-[#0D5D4C] active:bg-[#09473A] dark:bg-[#5EEAD4] dark:hover:bg-[#34D8C1] text-white dark:text-[#0C100F] text-xs font-semibold transition-colors shrink-0"
     >
       Install App
     </button>

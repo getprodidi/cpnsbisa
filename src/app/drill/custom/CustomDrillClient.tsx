@@ -148,16 +148,16 @@ export function CustomDrillClient({
   if (questions.length === 0) {
     return (
       <div className="max-w-4xl space-y-6">
-        <section className="rounded-2xl bg-[#0a1f1b] text-white p-6 space-y-2">
-          <span className="inline-block px-3 py-0.5 rounded-full bg-[#5EEAD4] text-[#0d1f1b] text-xs font-extrabold">
+        <section className="rounded-2xl bg-[#EBF3EF] dark:bg-[#172420] border border-[#C6DED4] dark:border-[#2A423A] text-[#101A17] dark:text-[#F2F7F4] p-6 space-y-2">
+          <span className="inline-block px-3 py-0.5 rounded-lg bg-white dark:bg-[#131917] border border-[#C6DED4] dark:border-[#2C5248] text-[#0F6855] dark:text-[#7FD9C8] text-xs font-bold">
             LATIHAN CUSTOM • PILIH TOPIK SENDIRI
           </span>
-          <h2 className="text-xl sm:text-2xl font-extrabold">
+          <h2 className="font-editorial text-xl sm:text-2xl font-semibold text-[#101A17] dark:text-[#F2F7F4]">
             Rancang Sesi Latihan Cepat Sesuai Topik Lemahmu
           </h2>
-          <p className="text-xs sm:text-sm text-slate-300">
+          <p className="text-xs sm:text-sm text-[#3B4A45] dark:text-[#9FB2AA]">
             Pilih subtes, topik spesifik, jumlah soal (5 sampai 30), dan timer opsional langsung
-            dari bank 1.050 soal aktif. Tersedia juga bantuan Hint AI bertahap jika menemui soal
+            dari bank soal aktif. Tersedia juga bantuan Hint AI bertahap jika menemui soal
             sulit.
           </p>
         </section>
@@ -168,10 +168,10 @@ export function CustomDrillClient({
           </div>
         )}
 
-        <section className="bg-white dark:bg-[#101b18] border border-[#DDE6E0] dark:border-[#223630] rounded-2xl p-5 sm:p-6 space-y-6">
+        <section className="bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] rounded-2xl p-5 sm:p-6 space-y-6">
           {/* 1. Subtest */}
           <div className="space-y-2.5">
-            <p className="text-xs font-extrabold uppercase tracking-wider text-[#49605a] dark:text-[#95ADA5]">
+            <p className="text-xs font-extrabold uppercase tracking-wider text-[#3B4A45] dark:text-[#9FB2AA]">
               1. Pilih Subtes
             </p>
             <div className="flex flex-wrap gap-2">
@@ -186,7 +186,7 @@ export function CustomDrillClient({
                   className={`min-h-[44px] px-4 rounded-xl text-xs sm:text-sm font-bold border transition-colors ${
                     subtest === code
                       ? "bg-[#117560] text-white border-[#117560]"
-                      : "bg-[#F8FAF9] dark:bg-[#0D1F1B] border-[#DDE6E0] dark:border-[#2d423c] hover:border-[#117560]"
+                      : "bg-[#FAF9F5] dark:bg-[#131917] border-[#E5E3DB] dark:border-[#25302C] hover:border-[#117560]"
                   }`}
                 >
                   {code === "ALL" ? "Semua Subtes" : code}
@@ -198,7 +198,7 @@ export function CustomDrillClient({
           {/* 2. Topics compact selector */}
           <div className="space-y-2.5">
             <div className="flex items-center justify-between gap-2">
-              <p className="text-xs font-extrabold uppercase tracking-wider text-[#49605a] dark:text-[#95ADA5]">
+              <p className="text-xs font-extrabold uppercase tracking-wider text-[#3B4A45] dark:text-[#9FB2AA]">
                 2. Filter Topik Spesifik (Opsional)
               </p>
               {selectedTopicIds.length > 0 && (
@@ -226,7 +226,7 @@ export function CustomDrillClient({
                       toggleTopic(id);
                     }
                   }}
-                  className="w-full min-h-[44px] pl-3.5 pr-9 rounded-xl text-sm font-semibold bg-[#F8FAF9] dark:bg-[#0D1F1B] border border-[#DDE6E0] dark:border-[#2d423c] text-[#0D1F1B] dark:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#117560] dark:focus-visible:ring-[#5EEAD4] focus-visible:border-[#117560] cursor-pointer"
+                  className="w-full min-h-[44px] pl-3.5 pr-9 rounded-xl text-sm font-semibold bg-[#FAF9F5] dark:bg-[#131917] border border-[#7B8C84] dark:border-[#62786F] text-[#101A17] dark:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#117560] dark:focus-visible:ring-[#5EEAD4] focus-visible:border-[#117560] cursor-pointer"
                 >
                   <option value="">
                     {selectedTopicIds.length === 0
@@ -242,7 +242,7 @@ export function CustomDrillClient({
                     ))}
                 </select>
               </div>
-              <p className="text-xs text-[#536B64] dark:text-[#95ADA5]">
+              <p className="text-xs text-[#525E59] dark:text-[#9FB2AA]">
                 Kosongkan untuk acak semua topik {subtest === "ALL" ? "" : subtest}.
               </p>
             </div>
@@ -257,7 +257,7 @@ export function CustomDrillClient({
                       key={t.id}
                       type="button"
                       onClick={() => toggleTopic(t.id)}
-                      className="inline-flex items-center gap-1.5 min-h-[44px] px-3.5 py-2 rounded-xl bg-[#5EEAD4] border border-[#2DD4BF] text-[#0d1f1b] text-xs font-extrabold hover:bg-[#2DD4BF] transition-colors"
+                      className="inline-flex items-center gap-1.5 min-h-[44px] px-3.5 py-2 rounded-xl bg-[#117560] hover:bg-[#0D5D4C] dark:bg-[#5EEAD4] dark:hover:bg-[#34D8C1] text-white dark:text-[#0C100F] text-xs font-semibold transition-colors"
                       title="Klik untuk hapus topik"
                     >
                       <span className="opacity-70">[{t.subtestCode}]</span>
@@ -271,9 +271,9 @@ export function CustomDrillClient({
           </div>
 
           {/* 3. Count & Timer */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 pt-2 border-t border-[#DDE6E0] dark:border-[#223630]">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 pt-2 border-t border-[#E5E3DB] dark:border-[#25302C]">
             <div className="space-y-2.5">
-              <p className="text-xs font-extrabold uppercase tracking-wider text-[#49605a] dark:text-[#95ADA5]">
+              <p className="text-xs font-extrabold uppercase tracking-wider text-[#3B4A45] dark:text-[#9FB2AA]">
                 3. Jumlah Soal (5 sampai 30)
               </p>
               <div className="flex flex-wrap items-center gap-2.5">
@@ -294,10 +294,10 @@ export function CustomDrillClient({
                       type="button"
                       aria-pressed={count === n}
                       onClick={() => setCount(n)}
-                      className={`min-h-[44px] px-3 rounded-xl text-xs font-bold border tabular-nums transition-colors ${
+                      className={`min-h-[44px] px-3 rounded-xl text-xs font-semibold border tabular-nums transition-colors ${
                         count === n
-                          ? "bg-[#0a1f1b] dark:bg-[#5EEAD4] text-white dark:text-[#0d1f1b] border-transparent"
-                          : "bg-[#F8FAF9] dark:bg-[#0D1F1B] border-[#DDE6E0] dark:border-[#2d423c] hover:border-[#117560]"
+                          ? "bg-[#117560] dark:bg-[#5EEAD4] text-white dark:text-[#0C100F] border-transparent"
+                          : "bg-[#FAF9F5] dark:bg-[#131917] border-[#E5E3DB] dark:border-[#25302C] text-[#3B4A45] dark:text-[#D8E2DD] hover:border-[#117560]"
                       }`}
                     >
                       {n}
@@ -308,7 +308,7 @@ export function CustomDrillClient({
             </div>
 
             <div className="space-y-2">
-              <p className="text-xs font-extrabold uppercase tracking-wider text-[#49605a] dark:text-[#95ADA5]">
+              <p className="text-xs font-extrabold uppercase tracking-wider text-[#3B4A45] dark:text-[#9FB2AA]">
                 4. Batas Waktu (Opsional)
               </p>
               <div className="flex flex-wrap gap-2">
@@ -322,10 +322,10 @@ export function CustomDrillClient({
                     key={opt.min}
                     type="button"
                     onClick={() => setTimerMin(opt.min)}
-                    className={`min-h-[44px] px-3.5 rounded-xl text-xs font-bold border ${
+                    className={`min-h-[44px] px-3.5 rounded-xl text-xs font-semibold border transition-colors ${
                       timerMin === opt.min
-                        ? "bg-[#0a1f1b] dark:bg-[#5EEAD4] text-white dark:text-[#0d1f1b] border-transparent"
-                        : "bg-[#F8FAF9] dark:bg-[#0D1F1B] border-[#DDE6E0] dark:border-[#2d423c]"
+                        ? "bg-[#117560] dark:bg-[#5EEAD4] text-white dark:text-[#0C100F] border-transparent"
+                        : "bg-[#FAF9F5] dark:bg-[#131917] border-[#E5E3DB] dark:border-[#25302C] text-[#3B4A45] dark:text-[#D8E2DD] hover:border-[#117560]"
                     }`}
                   >
                     {opt.label}
@@ -340,7 +340,7 @@ export function CustomDrillClient({
               type="button"
               onClick={handleStart}
               disabled={loading}
-              className="w-full sm:w-auto min-h-[48px] px-7 rounded-full bg-[#5EEAD4] hover:bg-[#2DD4BF] disabled:opacity-60 text-[#0d1f1b] text-sm font-extrabold transition-colors"
+              className="w-full sm:w-auto min-h-[48px] px-7 rounded-xl bg-[#117560] hover:bg-[#0D5D4C] dark:bg-[#5EEAD4] dark:hover:bg-[#34D8C1] disabled:opacity-60 text-white dark:text-[#0C100F] text-sm font-semibold transition-colors"
             >
               {loading ? "Menyiapkan Soal..." : `Mulai Latihan Custom (${count} Soal)`}
             </button>
@@ -353,9 +353,9 @@ export function CustomDrillClient({
   // STEP 2: Active Drill / Results View
   return (
     <div className="max-w-4xl space-y-5">
-      <div className="sticky top-2 z-20 rounded-2xl bg-[#0a1f1b] text-white p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3 shadow-lg">
+      <div className="sticky top-2 z-20 rounded-2xl bg-white/95 dark:bg-[#131917]/95 backdrop-blur-sm border border-[#E5E3DB] dark:border-[#25302C] text-[#101A17] dark:text-[#F2F7F4] p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3 shadow-sm">
         <div>
-          <p className="text-xs font-bold text-[#5EEAD4]">
+          <p className="text-xs font-bold text-[#0F6855] dark:text-[#7FD9C8]">
             LATIHAN CUSTOM • {subtest === "ALL" ? "CAMPURAN" : subtest}
           </p>
           <p className="text-sm sm:text-base font-extrabold tabular-nums">
@@ -364,15 +364,15 @@ export function CustomDrillClient({
         </div>
         <div className="flex flex-wrap items-center gap-2.5">
           {secondsLeft !== null && !submitted && (
-            <span className="px-3 py-1.5 rounded-lg bg-white/10 font-mono text-sm font-extrabold text-[#5EEAD4] tabular-nums">
-              ⏱ {formatTimer(secondsLeft)}
+            <span className="px-3 py-1.5 rounded-xl bg-[#EBF3EF] dark:bg-[#172420] border border-[#C6DED4] dark:border-[#2A423A] font-mono text-sm font-bold text-[#0F6855] dark:text-[#5EEAD4] tabular-nums">
+              {formatTimer(secondsLeft)}
             </span>
           )}
           {!submitted ? (
             <button
               type="button"
               onClick={finishDrill}
-              className="min-h-[40px] px-5 rounded-full bg-[#5EEAD4] hover:bg-[#2DD4BF] text-[#0d1f1b] text-xs sm:text-sm font-extrabold"
+              className="min-h-[40px] px-5 rounded-xl bg-[#117560] hover:bg-[#0D5D4C] dark:bg-[#5EEAD4] dark:hover:bg-[#34D8C1] text-white dark:text-[#0C100F] text-xs sm:text-sm font-semibold transition-colors"
             >
               Selesai &amp; Lihat Pembahasan
             </button>
@@ -384,9 +384,9 @@ export function CustomDrillClient({
                 setSubmitted(false);
                 setAnswers({});
               }}
-              className="min-h-[40px] px-4 rounded-full bg-white/15 hover:bg-white/25 text-white text-xs sm:text-sm font-bold"
+              className="min-h-[40px] px-4 rounded-xl bg-[#F3F2EC] dark:bg-[#1B2320] hover:bg-[#E5E3DB] dark:hover:bg-[#25302C] border border-[#E5E3DB] dark:border-[#25302C] text-[#24322D] dark:text-[#D8E2DD] text-xs sm:text-sm font-semibold transition-colors"
             >
-              ← Buat Sesi Baru
+              Buat Sesi Baru
             </button>
           )}
         </div>
@@ -398,7 +398,7 @@ export function CustomDrillClient({
             <p className="text-xs font-extrabold uppercase text-emerald-800 dark:text-emerald-300">
               Latihan Custom Selesai • Streak Harian Tercatat
             </p>
-            <h3 className="text-2xl font-extrabold text-[#0D1F1B] dark:text-white tabular-nums mt-0.5">
+            <h3 className="text-2xl font-extrabold text-[#101A17] dark:text-white tabular-nums mt-0.5">
               Skor: {score} / {maxScore} ({fullPoints} dari {questions.length} poin penuh)
             </h3>
           </div>
@@ -416,13 +416,13 @@ export function CustomDrillClient({
           return (
             <article
               key={q.id}
-              className="bg-white dark:bg-[#101b18] border border-[#DDE6E0] dark:border-[#223630] rounded-2xl p-5 space-y-4"
+              className="bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] rounded-2xl p-5 space-y-4"
             >
               <div className="flex items-center gap-2">
                 <span className="w-7 h-7 rounded-lg bg-[#117560] text-white text-xs font-extrabold inline-flex items-center justify-center tabular-nums">
                   {idx + 1}
                 </span>
-                <span className="px-2.5 py-0.5 rounded bg-[#E6F4F0] dark:bg-[#102b25] text-[#0A5042] dark:text-[#5EEAD4] text-xs font-bold">
+                <span className="px-2.5 py-0.5 rounded bg-[#EBF3EF] dark:bg-[#172420] text-[#0F6855] dark:text-[#5EEAD4] text-xs font-bold">
                   {q.subtestCode}: {q.topicName}
                 </span>
               </div>
@@ -440,7 +440,7 @@ export function CustomDrillClient({
                       {q.options.map((opt, oIdx) => {
                         const isPicked = pickedId === opt.id;
                         let cls =
-                          "border-[#DDE6E0] dark:border-[#223630] bg-[#F8FAF9] dark:bg-[#08110F] hover:border-[#117560]";
+                          "border-[#E5E3DB] dark:border-[#25302C] bg-[#FAF9F5] dark:bg-[#0C100F] hover:border-[#117560]";
                         let tone: "default" | "selected" | "correct" | "wrong" = "default";
                         if (submitted) {
                           if (opt.scoreWeight === 5) {
@@ -451,7 +451,7 @@ export function CustomDrillClient({
                             tone = "wrong";
                           }
                         } else if (isPicked) {
-                          cls = "border-[#117560] bg-[#E6F4F0] dark:bg-[#102b25] ring-2 ring-[#117560]";
+                          cls = "border-[#117560] bg-[#EBF3EF] dark:bg-[#172420] ring-2 ring-[#117560]";
                           tone = "selected";
                         }
                         return (
@@ -487,7 +487,7 @@ export function CustomDrillClient({
                     {q.options.map((opt) => {
                       const isPicked = pickedId === opt.id;
                       let cls =
-                        "border-[#DDE6E0] dark:border-[#223630] bg-[#F8FAF9] dark:bg-[#08110F] hover:border-[#117560]";
+                        "border-[#E5E3DB] dark:border-[#25302C] bg-[#FAF9F5] dark:bg-[#0C100F] hover:border-[#117560]";
                       if (submitted) {
                         if (opt.scoreWeight === 5) {
                           cls =
@@ -498,7 +498,7 @@ export function CustomDrillClient({
                         }
                       } else if (isPicked) {
                         cls =
-                          "border-[#117560] bg-[#E6F4F0] dark:bg-[#102b25] text-[#0D1F1B] dark:text-white font-semibold";
+                          "border-[#117560] bg-[#EBF3EF] dark:bg-[#172420] text-[#101A17] dark:text-white font-semibold";
                       }
 
                       return (
@@ -526,9 +526,9 @@ export function CustomDrillClient({
               })()}
 
               {submitted && q.explanation && (
-                <div className="rounded-xl bg-[#F5F8F6] dark:bg-[#182723] p-4 text-xs sm:text-sm leading-relaxed space-y-1">
+                <div className="rounded-xl bg-[#F3F2EC] dark:bg-[#1B2320] p-4 text-xs sm:text-sm leading-relaxed space-y-1">
                   <p className="font-extrabold text-[#117560] dark:text-[#5EEAD4]">Pembahasan:</p>
-                  <p className="text-[#2d423c] dark:text-slate-200 whitespace-pre-line">
+                  <p className="text-[#24322D] dark:text-slate-200 whitespace-pre-line">
                     {q.explanation}
                   </p>
                 </div>

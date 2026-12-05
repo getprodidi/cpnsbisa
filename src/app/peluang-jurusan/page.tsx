@@ -34,14 +34,14 @@ export default async function PeluangJurusanPage({
     return (
       <AppShell user={user} mode="member" title="Peluang Jurusan">
         <div className="space-y-5">
-          <section className="rounded-2xl bg-[#0a1f1b] text-white p-5 sm:p-6 space-y-1.5">
-            <span className="inline-block px-2.5 py-0.5 rounded-full bg-[#5EEAD4] text-[#0d1f1b] text-[11px] font-extrabold">
-              DATA LIVE BKN 2026
-            </span>
-            <h2 className="text-xl sm:text-2xl font-extrabold tracking-tight">
+          <section className="rounded-2xl bg-[#EBF3EF] dark:bg-[#172420] text-[#101A17] dark:text-[#F2F7F4] border border-[#C6DED4] dark:border-[#2A423A] p-5 sm:p-6 space-y-1.5">
+            <p className="text-xs font-semibold text-[#0F6855] dark:text-[#7FD9C8]">
+              Data live BKN 2026
+            </p>
+            <h2 className="font-editorial text-xl sm:text-2xl font-bold tracking-[-0.015em]">
               Cek Peluang Jurusanmu di CASN 2026
             </h2>
-            <p className="text-xs sm:text-sm text-slate-300 max-w-2xl">
+            <p className="text-xs sm:text-sm text-[#3B4A45] dark:text-[#B3C3BC] max-w-2xl">
               Ketik atau pilih jurusan pendidikanmu untuk melihat jumlah formasi terbuka, estimasi
               gaji tertinggi, dan instansi dengan kuota terbanyak.
             </p>
@@ -53,33 +53,31 @@ export default async function PeluangJurusanPage({
   }
 
   return (
-    <div className="min-h-screen bg-[#F8FAF9] dark:bg-[#08110F] text-[#0d1f1b] dark:text-[#F8FAF9]">
-      <div className="max-w-[1440px] mx-auto px-3 sm:px-6 pt-3 pb-16 space-y-6">
-        <div>
-          <LandingNavbar isLoggedIn={false} isAdmin={false} />
-          <section className="rounded-b-3xl bg-gradient-to-b from-[#E4F5EF] via-[#D8EFE7] to-[#CBEAE0] dark:from-[#0c211d] dark:via-[#102B25] dark:to-[#14342D] border-b border-x border-[#BFE0D4] dark:border-[#1F473E] px-5 sm:px-10 py-8 sm:py-10">
-            <div className="max-w-3xl space-y-3">
-              <span className="inline-block px-3 py-1 rounded-full bg-[#5EEAD4] text-[#0d1f1b] text-xs font-extrabold">
-                GRATIS TANPA LOGIN • DATA LIVE BKN 2026
-              </span>
-              <h1 className="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight text-[#0d1f1b] dark:text-white">
-                Cek Peluang Jurusanmu di CASN 2026
-              </h1>
-              <p className="text-sm sm:text-base text-[#182723] dark:text-[#C3D2C8] leading-relaxed">
-                Ketik atau pilih jurusan pendidikanmu untuk langsung melihat berapa banyak formasi
-                terbuka, estimasi gaji tertinggi, dan instansi mana yang paling banyak membuka kuota.
-              </p>
-            </div>
-          </section>
+    <div className="min-h-screen bg-[#FAF9F5] dark:bg-[#0C100F] text-[#101A17] dark:text-[#F2F7F4]">
+      <LandingNavbar isLoggedIn={false} isAdmin={false} />
+      <section className="bg-[#FCFBF8] dark:bg-[#101514] border-b border-[#E5E3DB] dark:border-[#25302C]">
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+          <div className="max-w-3xl space-y-2.5">
+            <p className="text-xs font-semibold text-[#0F6855] dark:text-[#6EE0CC]">
+              Gratis tanpa login • Data live BKN 2026
+            </p>
+            <h1 className="font-editorial text-3xl sm:text-[42px] font-bold tracking-[-0.02em] leading-[1.12] text-[#101A17] dark:text-[#F2F7F4]">
+              Cek Peluang Jurusanmu di CASN 2026
+            </h1>
+            <p className="text-[15.5px] sm:text-base text-[#3B4A45] dark:text-[#B3C3BC] leading-[1.72] max-w-[60ch]">
+              Ketik atau pilih jurusan pendidikanmu untuk langsung melihat berapa banyak formasi
+              terbuka, estimasi gaji tertinggi, dan instansi mana yang paling banyak membuka kuota.
+            </p>
+          </div>
         </div>
+      </section>
 
-        <main id="main-content">
-          <PeluangJurusanClient
-            popularMajors={popularMajors}
-            initialData={initialData}
-          />
-        </main>
-      </div>
+      <main id="main-content" className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-6 pb-16">
+        <PeluangJurusanClient
+          popularMajors={popularMajors}
+          initialData={initialData}
+        />
+      </main>
     </div>
   );
 }

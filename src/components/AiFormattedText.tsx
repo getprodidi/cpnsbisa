@@ -7,7 +7,7 @@ function renderInline(line: string): React.ReactNode[] {
   return parts.map((part, idx) => {
     if (part.startsWith("**") && part.endsWith("**") && part.length > 4) {
       return (
-        <strong key={idx} className="font-extrabold text-[#0D1F1B] dark:text-white">
+        <strong key={idx} className="font-extrabold text-[#101A17] dark:text-white">
           {part.slice(2, -2)}
         </strong>
       );
@@ -30,7 +30,7 @@ export function AiFormattedText({ text }: { text: string }) {
   const lines = text.split(/\r?\n/);
 
   return (
-    <div className="space-y-1.5 text-xs sm:text-sm leading-relaxed text-[#182723] dark:text-slate-200">
+    <div className="space-y-1.5 text-xs sm:text-sm leading-relaxed text-[#24322D] dark:text-slate-200">
       {lines.map((raw, i) => {
         const line = raw.trim();
         if (!line) return <div key={i} className="h-1" />;

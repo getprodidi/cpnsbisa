@@ -248,14 +248,14 @@ export function ReviewClient({ attemptId, packageTitle, questions }: ReviewClien
     <div className="space-y-5">
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
         <div>
-          <p className="text-xs font-semibold text-[#49605a] dark:text-[#95ADA5]">{packageTitle}</p>
+          <p className="text-xs font-semibold text-[#3B4A45] dark:text-[#9FB2AA]">{packageTitle}</p>
           <h2 className="text-lg font-extrabold">Pembahasan &amp; Forum Diskusi Soal</h2>
         </div>
         <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2 w-full md:w-auto">
           <a
             href={`/api/history/${attemptId}/review-pdf`}
             download
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 min-h-[44px] px-3.5 rounded-xl sm:rounded-lg bg-[#117560] hover:bg-[#0A5042] text-white text-xs sm:text-sm font-bold transition-colors"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 min-h-[44px] px-3.5 rounded-xl sm:rounded-lg bg-[#117560] hover:bg-[#0D5D4C] text-white text-xs sm:text-sm font-bold transition-colors"
           >
             <IconDownload className="w-4 h-4 shrink-0" />
             <span>PDF Lengkap</span>
@@ -263,14 +263,14 @@ export function ReviewClient({ attemptId, packageTitle, questions }: ReviewClien
           <a
             href={`/api/history/${attemptId}/review-pdf?onlyWrong=1`}
             download
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 min-h-[44px] px-3.5 rounded-xl sm:rounded-lg border border-[#DDE6E0] dark:border-[#223630] bg-white dark:bg-[#182723] text-[#0D1F1B] dark:text-slate-100 hover:border-[#117560] text-xs sm:text-sm font-semibold transition-colors"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 min-h-[44px] px-3.5 rounded-xl sm:rounded-lg border border-[#E5E3DB] dark:border-[#25302C] bg-white dark:bg-[#1B2320] text-[#101A17] dark:text-slate-100 hover:border-[#117560] text-xs sm:text-sm font-semibold transition-colors"
           >
             <IconDownload className="w-4 h-4 shrink-0" />
             <span>PDF Soal Salah</span>
           </a>
           <Link
             href={`/history/${attemptId}/result`}
-            className="col-span-2 sm:col-span-1 w-full sm:w-auto inline-flex items-center justify-center min-h-[44px] px-4 rounded-xl sm:rounded-lg border border-[#DDE6E0] dark:border-[#223630] bg-white dark:bg-[#101b18] text-[#0D1F1B] dark:text-slate-100 text-xs sm:text-sm font-semibold hover:border-[#117560] transition-colors"
+            className="col-span-2 sm:col-span-1 w-full sm:w-auto inline-flex items-center justify-center min-h-[44px] px-4 rounded-xl sm:rounded-lg border border-[#E5E3DB] dark:border-[#25302C] bg-white dark:bg-[#131917] text-[#101A17] dark:text-slate-100 text-xs sm:text-sm font-semibold hover:border-[#117560] transition-colors"
           >
             Kembali ke Skor
           </Link>
@@ -278,20 +278,20 @@ export function ReviewClient({ attemptId, packageTitle, questions }: ReviewClien
       </div>
 
       {/* Filter & Search Bar for Questions */}
-      <section className="bg-white dark:bg-[#101b18] border border-[#DDE6E0] dark:border-[#223630] rounded-2xl p-4 space-y-3">
+      <section className="bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] rounded-2xl p-4 space-y-3">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-2.5">
           <div className="md:col-span-5 relative">
             <label htmlFor="review-search" className="sr-only">
               Cari kata kunci soal, topik, atau pembahasan
             </label>
-            <IconSearch className="w-4 h-4 text-[#49605a] dark:text-[#95ADA5] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <IconSearch className="w-4 h-4 text-[#3B4A45] dark:text-[#9FB2AA] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
               id="review-search"
               type="search"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Cari teks soal, topik, atau pembahasan..."
-              className="w-full min-h-[44px] pl-10 pr-3 rounded-lg bg-[#F5F8F6] dark:bg-[#08110F] border border-[#DDE6E0] dark:border-[#223630] text-xs sm:text-sm text-[#0D1F1B] dark:text-white"
+              className="w-full min-h-[44px] pl-10 pr-3 rounded-lg bg-[#F3F2EC] dark:bg-[#131917] border border-[#7B8C84] dark:border-[#62786F] text-xs sm:text-sm text-[#101A17] dark:text-white"
             />
           </div>
 
@@ -306,7 +306,7 @@ export function ReviewClient({ attemptId, packageTitle, questions }: ReviewClien
                 setSubtestFilter(e.target.value);
                 setTopicFilter("ALL");
               }}
-              className="w-full min-h-[44px] py-2.5 px-3 rounded-lg bg-[#F5F8F6] dark:bg-[#08110F] border border-[#DDE6E0] dark:border-[#223630] text-xs sm:text-sm font-semibold text-[#0D1F1B] dark:text-white"
+              className="w-full min-h-[44px] py-2.5 px-3 rounded-lg bg-[#F3F2EC] dark:bg-[#131917] border border-[#7B8C84] dark:border-[#62786F] text-xs sm:text-sm font-semibold text-[#101A17] dark:text-white"
             >
               <option value="ALL">Semua Subtes</option>
               {availableSubtests.map((code) => (
@@ -325,7 +325,7 @@ export function ReviewClient({ attemptId, packageTitle, questions }: ReviewClien
               id="review-topic-filter"
               value={topicFilter}
               onChange={(e) => setTopicFilter(e.target.value)}
-              className="w-full min-h-[44px] py-2.5 px-3 rounded-lg bg-[#F5F8F6] dark:bg-[#08110F] border border-[#DDE6E0] dark:border-[#223630] text-xs sm:text-sm font-semibold text-[#0D1F1B] dark:text-white"
+              className="w-full min-h-[44px] py-2.5 px-3 rounded-lg bg-[#F3F2EC] dark:bg-[#131917] border border-[#7B8C84] dark:border-[#62786F] text-xs sm:text-sm font-semibold text-[#101A17] dark:text-white"
             >
               <option value="ALL">Semua Topik ({availableTopics.length})</option>
               {availableTopics.map((topic) => (
@@ -355,7 +355,7 @@ export function ReviewClient({ attemptId, packageTitle, questions }: ReviewClien
                 className={`shrink-0 whitespace-nowrap inline-flex items-center justify-center min-h-[44px] px-3.5 rounded-lg text-xs font-bold border transition-colors ${
                   statusFilter === tab.id
                     ? "bg-[#117560] border-[#117560] text-white"
-                    : "bg-[#F5F8F6] dark:bg-[#182723] border-[#DDE6E0] dark:border-[#223630] text-[#0D1F1B] dark:text-slate-200 hover:border-[#117560]"
+                    : "bg-[#F3F2EC] dark:bg-[#1B2320] border-[#E5E3DB] dark:border-[#25302C] text-[#101A17] dark:text-slate-200 hover:border-[#117560]"
                 }`}
               >
                 {tab.label}
@@ -363,7 +363,7 @@ export function ReviewClient({ attemptId, packageTitle, questions }: ReviewClien
             ))}
           </div>
 
-          <div className="flex items-center gap-3 text-xs font-semibold text-[#49605a] dark:text-[#95ADA5] tabular-nums">
+          <div className="flex items-center gap-3 text-xs font-semibold text-[#3B4A45] dark:text-[#9FB2AA] tabular-nums">
             <span>
               Menampilkan <strong>{filteredEntries.length}</strong> dari {questions.length} soal
             </span>
@@ -381,15 +381,15 @@ export function ReviewClient({ attemptId, packageTitle, questions }: ReviewClien
       </section>
 
       {!activeEntry ? (
-        <div className="bg-white dark:bg-[#101b18] border border-[#DDE6E0] dark:border-[#223630] rounded-2xl p-8 text-center space-y-3">
+        <div className="bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] rounded-2xl p-8 text-center space-y-3">
           <p className="font-bold text-base">Tidak ada soal yang cocok dengan filter ini.</p>
-          <p className="text-xs text-[#49605a] dark:text-[#95ADA5]">
+          <p className="text-xs text-[#3B4A45] dark:text-[#9FB2AA]">
             Ubah kata kunci pencarian atau reset filter untuk melihat kembali seluruh pembahasan.
           </p>
           <button
             type="button"
             onClick={resetFilters}
-            className="inline-flex items-center justify-center min-h-[44px] px-5 rounded-lg bg-[#117560] hover:bg-[#0A5042] text-white text-sm font-semibold transition-colors"
+            className="inline-flex items-center justify-center min-h-[44px] px-5 rounded-lg bg-[#117560] hover:bg-[#0D5D4C] text-white text-sm font-semibold transition-colors"
           >
             Reset Semua Filter
           </button>
@@ -398,11 +398,11 @@ export function ReviewClient({ attemptId, packageTitle, questions }: ReviewClien
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
         {/* Main Question + Explanation + Discussion */}
         <div className="lg:col-span-8 space-y-5">
-          <article className="bg-white dark:bg-[#101b18] border border-[#DDE6E0] dark:border-[#223630] rounded-2xl p-5 sm:p-6 space-y-4">
-            <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[#DDE6E0] dark:border-[#223630]">
+          <article className="bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] rounded-2xl p-5 sm:p-6 space-y-4">
+            <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[#E5E3DB] dark:border-[#25302C]">
               <div className="flex flex-wrap items-center gap-2">
                 <span className="font-extrabold text-sm">No. {q.orderNumber}</span>
-                <span className="px-2.5 py-0.5 rounded-md bg-[#E6F4F0] dark:bg-[#102b25] text-[#0A5042] dark:text-[#5EEAD4] text-xs font-bold">
+                <span className="px-2.5 py-0.5 rounded-md bg-[#EBF3EF] dark:bg-[#172420] text-[#0F6855] dark:text-[#5EEAD4] text-xs font-bold">
                   {q.subtestCode}: {q.topicName}
                 </span>
                 <span
@@ -431,8 +431,8 @@ export function ReviewClient({ attemptId, packageTitle, questions }: ReviewClien
                   aria-pressed={Boolean(bookmarkMap[q.id])}
                   className={`inline-flex items-center gap-1.5 min-h-[44px] px-3 rounded-lg border text-xs font-semibold transition-colors ${
                     bookmarkMap[q.id]
-                      ? "bg-[#E6F4F0] dark:bg-[#102b25] border-[#117560] text-[#0A5042] dark:text-[#5EEAD4]"
-                      : "border-[#DDE6E0] dark:border-[#223630] hover:border-[#117560]"
+                      ? "bg-[#EBF3EF] dark:bg-[#172420] border-[#117560] text-[#0F6855] dark:text-[#5EEAD4]"
+                      : "border-[#E5E3DB] dark:border-[#25302C] hover:border-[#117560]"
                   }`}
                 >
                   <IconBookmark className="w-4 h-4" />
@@ -441,7 +441,7 @@ export function ReviewClient({ attemptId, packageTitle, questions }: ReviewClien
                 <button
                   type="button"
                   onClick={() => setReportOpen(true)}
-                  className="inline-flex items-center gap-1.5 min-h-[44px] px-3 rounded-lg border border-[#DDE6E0] dark:border-[#223630] text-xs font-semibold text-[#49605a] dark:text-[#95ADA5] hover:text-[#B91C1C] hover:border-red-300"
+                  className="inline-flex items-center gap-1.5 min-h-[44px] px-3 rounded-lg border border-[#E5E3DB] dark:border-[#25302C] text-xs font-semibold text-[#3B4A45] dark:text-[#9FB2AA] hover:text-[#B91C1C] hover:border-red-300"
                 >
                   <IconFlag className="w-4 h-4" />
                   <span>Lapor Soal</span>
@@ -468,7 +468,7 @@ export function ReviewClient({ attemptId, packageTitle, questions }: ReviewClien
                     {q.options.map((opt, oIdx) => {
                       const isBest = opt.scoreWeight === maxWeight;
                       const isUser = opt.id === q.selectedOptionId;
-                      let boxCls = "border-[#DDE6E0] dark:border-[#223630] bg-white dark:bg-[#101b18]";
+                      let boxCls = "border-[#E5E3DB] dark:border-[#25302C] bg-white dark:bg-[#131917]";
                       let tone: "default" | "selected" | "correct" | "wrong" = "default";
                       if (isBest) {
                         boxCls = "border-[#15803D] bg-[#DCFCE7]/60 dark:bg-green-950/40 ring-1 ring-[#15803D]";
@@ -516,7 +516,7 @@ export function ReviewClient({ attemptId, packageTitle, questions }: ReviewClien
                   {q.options.map((opt) => {
                     const isBest = opt.scoreWeight === maxWeight;
                     const isUser = opt.id === q.selectedOptionId;
-                    let boxCls = "border-[#DDE6E0] dark:border-[#223630] bg-white dark:bg-[#101b18]";
+                    let boxCls = "border-[#E5E3DB] dark:border-[#25302C] bg-white dark:bg-[#131917]";
                     if (isBest) {
                       boxCls = "border-[#15803D] bg-[#DCFCE7]/50 dark:bg-green-950/30";
                     } else if (isUser && !isBest) {
@@ -534,7 +534,7 @@ export function ReviewClient({ attemptId, packageTitle, questions }: ReviewClien
                         {(isUser || isBest || q.subtestCode === "TKP") && (
                           <div className="flex flex-wrap items-center gap-1.5 pl-6 sm:pl-0 shrink-0">
                             {isUser && (
-                              <span className="px-2 py-0.5 rounded bg-[#E6F4F0] dark:bg-[#102b25] text-[#0A5042] dark:text-[#5EEAD4] text-xs font-bold">
+                              <span className="px-2 py-0.5 rounded bg-[#EBF3EF] dark:bg-[#172420] text-[#0F6855] dark:text-[#5EEAD4] text-xs font-bold">
                                 Jawabanmu
                               </span>
                             )}
@@ -543,7 +543,7 @@ export function ReviewClient({ attemptId, packageTitle, questions }: ReviewClien
                                 className={`px-2 py-0.5 rounded text-xs font-bold tabular-nums ${
                                   isBest
                                     ? "bg-[#15803D] text-white"
-                                    : "bg-slate-100 dark:bg-slate-800 text-[#49605a] dark:text-[#95ADA5]"
+                                    : "bg-slate-100 dark:bg-slate-800 text-[#3B4A45] dark:text-[#9FB2AA]"
                                 }`}
                               >
                                 Poin {opt.scoreWeight}
@@ -564,11 +564,11 @@ export function ReviewClient({ attemptId, packageTitle, questions }: ReviewClien
               );
             })()}
 
-            <div className="p-4 rounded-xl bg-[#E6F4F0] dark:bg-[#102b25]/70 border border-[#B8DDD2] dark:border-[#1F473E] space-y-1.5 overflow-hidden">
-              <p className="text-xs font-extrabold text-[#0A5042] dark:text-[#5EEAD4] break-words [overflow-wrap:anywhere]">
+            <div className="p-4 rounded-xl bg-[#EBF3EF] dark:bg-[#172420]/70 border border-[#C6DED4] dark:border-[#2A423A] space-y-1.5 overflow-hidden">
+              <p className="text-xs font-extrabold text-[#0F6855] dark:text-[#5EEAD4] break-words [overflow-wrap:anywhere]">
                 Pembahasan Resmi ({q.sourceNote.replace(/_/g, " ")})
               </p>
-              <p className="text-sm leading-relaxed text-[#0D1F1B] dark:text-slate-100 break-words">
+              <p className="text-sm leading-relaxed text-[#101A17] dark:text-slate-100 break-words">
                 {q.explanation}
               </p>
             </div>
@@ -588,7 +588,7 @@ export function ReviewClient({ attemptId, packageTitle, questions }: ReviewClien
                   const prevEntry = filteredEntries[activeFilteredPos - 1];
                   if (prevEntry) setIdx(prevEntry.originalIdx);
                 }}
-                className="w-full sm:w-auto min-h-[44px] px-3.5 sm:px-4 rounded-xl sm:rounded-lg border border-[#DDE6E0] dark:border-[#223630] disabled:opacity-45 text-xs sm:text-sm font-semibold"
+                className="w-full sm:w-auto min-h-[44px] px-3.5 sm:px-4 rounded-xl sm:rounded-lg border border-[#E5E3DB] dark:border-[#25302C] disabled:opacity-45 text-xs sm:text-sm font-semibold"
               >
                 Soal Sebelumnya
               </button>
@@ -601,7 +601,7 @@ export function ReviewClient({ attemptId, packageTitle, questions }: ReviewClien
                   const nextEntry = filteredEntries[activeFilteredPos + 1];
                   if (nextEntry) setIdx(nextEntry.originalIdx);
                 }}
-                className="w-full sm:w-auto min-h-[44px] px-3.5 sm:px-4 rounded-xl sm:rounded-lg bg-[#117560] hover:bg-[#0A5042] disabled:opacity-45 text-white text-xs sm:text-sm font-semibold"
+                className="w-full sm:w-auto min-h-[44px] px-3.5 sm:px-4 rounded-xl sm:rounded-lg bg-[#117560] hover:bg-[#0D5D4C] disabled:opacity-45 text-white text-xs sm:text-sm font-semibold"
               >
                 Soal Berikutnya
               </button>
@@ -609,13 +609,13 @@ export function ReviewClient({ attemptId, packageTitle, questions }: ReviewClien
           </article>
 
           {/* Forum Diskusi per Soal */}
-          <section className="bg-white dark:bg-[#101b18] border border-[#DDE6E0] dark:border-[#223630] rounded-2xl p-5 sm:p-6 space-y-4">
+          <section className="bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] rounded-2xl p-5 sm:p-6 space-y-4">
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-2">
                 <IconChat className="w-5 h-5 text-[#117560] dark:text-[#5EEAD4]" />
                 <h3 className="font-bold text-base">Forum Diskusi Soal No. {q.orderNumber}</h3>
               </div>
-              <span className="text-xs font-semibold text-[#49605a] dark:text-[#95ADA5]">
+              <span className="text-xs font-semibold text-[#3B4A45] dark:text-[#9FB2AA]">
                 {comments.length} komentar
               </span>
             </div>
@@ -627,9 +627,9 @@ export function ReviewClient({ attemptId, packageTitle, questions }: ReviewClien
             )}
 
             {commentsLoading ? (
-              <p className="text-sm text-[#49605a] dark:text-[#95ADA5]">Memuat diskusi soal...</p>
+              <p className="text-sm text-[#3B4A45] dark:text-[#9FB2AA]">Memuat diskusi soal...</p>
             ) : comments.length === 0 ? (
-              <p className="text-sm text-[#49605a] dark:text-[#95ADA5]">
+              <p className="text-sm text-[#3B4A45] dark:text-[#9FB2AA]">
                 Belum ada diskusi pada soal ini. Tulis pertanyaan atau cara cepatmu di bawah.
               </p>
             ) : (
@@ -637,7 +637,7 @@ export function ReviewClient({ attemptId, packageTitle, questions }: ReviewClien
                 {comments.map((c) => (
                   <div
                     key={c.id}
-                    className="p-4 rounded-xl bg-[#F5F8F6] dark:bg-[#182723] border border-[#DDE6E0] dark:border-[#223630] space-y-2"
+                    className="p-4 rounded-xl bg-[#F3F2EC] dark:bg-[#1B2320] border border-[#E5E3DB] dark:border-[#25302C] space-y-2"
                   >
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <div className="flex items-center gap-2">
@@ -661,8 +661,8 @@ export function ReviewClient({ attemptId, packageTitle, questions }: ReviewClien
                           aria-label={`Tandai komentar membantu (${c.upvoteCount})`}
                           className={`inline-flex items-center gap-1.5 min-h-[44px] px-3 rounded-lg border text-xs font-bold tabular-nums transition-colors ${
                             c.upvotedByMe
-                              ? "border-[#117560] bg-[#E6F4F0] dark:bg-[#102b25] text-[#0A5042] dark:text-[#5EEAD4]"
-                              : "border-[#DDE6E0] dark:border-[#223630] text-[#49605a] dark:text-[#95ADA5] hover:border-[#117560]"
+                              ? "border-[#117560] bg-[#EBF3EF] dark:bg-[#172420] text-[#0F6855] dark:text-[#5EEAD4]"
+                              : "border-[#E5E3DB] dark:border-[#25302C] text-[#3B4A45] dark:text-[#9FB2AA] hover:border-[#117560]"
                           }`}
                         >
                           <span>Bantu</span>
@@ -686,11 +686,11 @@ export function ReviewClient({ attemptId, packageTitle, questions }: ReviewClien
                     <p className="text-sm leading-relaxed">{c.body}</p>
 
                     {c.replies.length > 0 && (
-                      <div className="pl-4 mt-2 border-l-2 border-[#DDE6E0] dark:border-[#2d423c] space-y-2">
+                      <div className="pl-4 mt-2 border-l-2 border-[#E5E3DB] dark:border-[#25302C] space-y-2">
                         {c.replies.map((r) => (
                           <div key={r.id} className="text-sm space-y-0.5">
                             <span className="font-bold mr-2">{r.user.name}</span>
-                            <span className="text-[#49605a] dark:text-slate-300">{r.body}</span>
+                            <span className="text-[#3B4A45] dark:text-slate-300">{r.body}</span>
                           </div>
                         ))}
                       </div>
@@ -707,7 +707,7 @@ export function ReviewClient({ attemptId, packageTitle, questions }: ReviewClien
                           value={replyText}
                           onChange={(e) => setReplyText(e.target.value)}
                           placeholder={`Balas ${c.user.name}...`}
-                          className="flex-1 min-h-[40px] px-3 rounded-lg text-sm bg-white dark:bg-[#101b18] border border-[#DDE6E0] dark:border-[#223630]"
+                          className="flex-1 min-h-[40px] px-3 rounded-lg text-sm bg-white dark:bg-[#131917] border border-[#7B8C84] dark:border-[#62786F]"
                         />
                         <button
                           type="button"
@@ -723,7 +723,7 @@ export function ReviewClient({ attemptId, packageTitle, questions }: ReviewClien
               </div>
             )}
 
-            <form onSubmit={handleAddComment} className="pt-3 border-t border-[#DDE6E0] dark:border-[#223630] space-y-2">
+            <form onSubmit={handleAddComment} className="pt-3 border-t border-[#E5E3DB] dark:border-[#25302C] space-y-2">
               <label htmlFor="new-comment" className="block text-xs font-bold">
                 Tambahkan komentar atau trik cepat
               </label>
@@ -734,12 +734,12 @@ export function ReviewClient({ attemptId, packageTitle, questions }: ReviewClien
                   value={newComment}
                   onChange={(e) => setNewComment(e.target.value)}
                   placeholder="Tulis pertanyaan atau tips penyelesaian soal ini..."
-                  className="flex-1 min-h-[44px] px-3.5 rounded-lg text-sm bg-[#F5F8F6] dark:bg-[#182723] border border-[#DDE6E0] dark:border-[#223630]"
+                  className="flex-1 min-h-[44px] px-3.5 rounded-lg text-sm bg-[#F3F2EC] dark:bg-[#131917] border border-[#7B8C84] dark:border-[#62786F]"
                 />
                 <button
                   type="submit"
                   disabled={postingComment || newComment.trim().length < 3}
-                  className="min-h-[44px] px-5 rounded-lg bg-[#117560] hover:bg-[#0A5042] disabled:opacity-50 text-white text-sm font-semibold shrink-0"
+                  className="min-h-[44px] px-5 rounded-lg bg-[#117560] hover:bg-[#0D5D4C] disabled:opacity-50 text-white text-sm font-semibold shrink-0"
                 >
                   {postingComment ? "Mengirim..." : "Kirim Komentar"}
                 </button>
@@ -749,7 +749,7 @@ export function ReviewClient({ attemptId, packageTitle, questions }: ReviewClien
         </div>
 
         {/* Right: Review Grid */}
-        <aside className="lg:col-span-4 bg-white dark:bg-[#101b18] border border-[#DDE6E0] dark:border-[#223630] rounded-2xl p-5 space-y-4 h-fit sticky top-20">
+        <aside className="lg:col-span-4 bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] rounded-2xl p-5 space-y-4 h-fit sticky top-20">
           <h3 className="text-sm font-bold tabular-nums">
             Daftar Nomor Soal ({filteredEntries.length}
             {isFiltered ? ` / ${questions.length}` : ""} soal)
@@ -758,7 +758,7 @@ export function ReviewClient({ attemptId, packageTitle, questions }: ReviewClien
             {filteredEntries.map(({ item, originalIdx }) => {
               const sel = item.options.find((o) => o.id === item.selectedOptionId);
               const maxW = Math.max(...item.options.map((o) => o.scoreWeight), 5);
-              let cls = "bg-[#F5F8F6] dark:bg-[#182723] border-[#DDE6E0] dark:border-[#223630]";
+              let cls = "bg-[#F3F2EC] dark:bg-[#1B2320] border-[#E5E3DB] dark:border-[#25302C]";
               if (sel) {
                 if (sel.scoreWeight === maxW) {
                   cls = "bg-[#15803D] border-[#15803D] text-white";
@@ -770,7 +770,7 @@ export function ReviewClient({ attemptId, packageTitle, questions }: ReviewClien
               }
               const ring =
                 originalIdx === activeEntry.originalIdx
-                  ? "ring-2 ring-[#117560] dark:ring-[#5EEAD4] ring-offset-2 ring-offset-white dark:ring-offset-[#101b18]"
+                  ? "ring-2 ring-[#117560] dark:ring-[#5EEAD4] ring-offset-2 ring-offset-white dark:ring-offset-[#131917]"
                   : "";
               return (
                 <button
@@ -798,7 +798,7 @@ export function ReviewClient({ attemptId, packageTitle, questions }: ReviewClien
         >
           <form
             onSubmit={handleReportSubmit}
-            className="w-full max-w-md bg-white dark:bg-[#101b18] border border-[#DDE6E0] dark:border-[#223630] rounded-2xl p-6 space-y-4 shadow-xl"
+            className="w-full max-w-md bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] rounded-2xl p-6 space-y-4 shadow-xl"
           >
             <h2 id="report-modal-title" className="text-lg font-extrabold">
               Laporkan Soal No. {q.orderNumber}
@@ -815,14 +815,14 @@ export function ReviewClient({ attemptId, packageTitle, questions }: ReviewClien
                 value={reportReason}
                 onChange={(e) => setReportReason(e.target.value)}
                 placeholder="Jelaskan bagian yang perlu diperiksa admin..."
-                className="w-full p-3 rounded-lg text-sm bg-[#F5F8F6] dark:bg-[#182723] border border-[#DDE6E0] dark:border-[#223630]"
+                className="w-full p-3 rounded-lg text-sm bg-[#F3F2EC] dark:bg-[#131917] border border-[#7B8C84] dark:border-[#62786F]"
               />
             </div>
             <div className="flex justify-end gap-2">
               <button
                 type="button"
                 onClick={() => setReportOpen(false)}
-                className="min-h-[44px] px-4 rounded-lg border border-[#DDE6E0] dark:border-[#223630] text-sm font-semibold"
+                className="min-h-[44px] px-4 rounded-lg border border-[#E5E3DB] dark:border-[#25302C] text-sm font-semibold"
               >
                 Batal
               </button>

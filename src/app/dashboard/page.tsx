@@ -137,16 +137,16 @@ export default async function MemberDashboardPage() {
             {activeAnnouncements.map((ann) => (
               <div
                 key={ann.id}
-                className="rounded-2xl bg-[#0a1f1b] text-white p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-3.5 border border-[#223630]"
+                className="rounded-2xl bg-[#131917] text-[#F2F7F4] p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-3.5 border border-[#25302C]"
               >
                 <div className="space-y-1 min-w-0">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="px-2.5 py-0.5 rounded-full bg-[#5EEAD4] text-[#0d1f1b] text-[11px] font-extrabold">
+                    <span className="px-2.5 py-0.5 rounded-full bg-white/[0.08] border border-white/10 text-[#7FD9C8] text-[11px] font-bold">
                       {ann.badge}
                     </span>
                     <h2 className="text-sm sm:text-base font-extrabold">{ann.title}</h2>
                   </div>
-                  <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">{ann.body}</p>
+                  <p className="text-xs sm:text-sm text-[#9FB2AA] leading-relaxed">{ann.body}</p>
                 </div>
                 <div className="grid grid-cols-[1fr_auto] sm:flex sm:flex-wrap items-center gap-2 w-full lg:w-auto lg:shrink-0">
                   {(() => {
@@ -157,7 +157,7 @@ export default async function MemberDashboardPage() {
                         href={safeHref}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center justify-center min-h-[44px] px-4 rounded-xl bg-[#5EEAD4] hover:bg-[#2DD4BF] active:bg-[#14B8A6] text-[#0d1f1b] text-xs font-extrabold transition-colors text-center"
+                        className="inline-flex items-center justify-center min-h-[44px] px-4 rounded-xl bg-white hover:bg-[#EBF3EF] text-[#101A17] text-xs font-bold transition-colors text-center"
                       >
                         {ann.ctaLabel}
                       </a>
@@ -165,7 +165,7 @@ export default async function MemberDashboardPage() {
                       <Link
                         href={safeHref}
                         prefetch={false}
-                        className="inline-flex items-center justify-center min-h-[44px] px-4 rounded-xl bg-[#5EEAD4] hover:bg-[#2DD4BF] active:bg-[#14B8A6] text-[#0d1f1b] text-xs font-extrabold transition-colors text-center"
+                        className="inline-flex items-center justify-center min-h-[44px] px-4 rounded-xl bg-white hover:bg-[#EBF3EF] text-[#101A17] text-xs font-bold transition-colors text-center"
                       >
                         {ann.ctaLabel}
                       </Link>
@@ -173,7 +173,7 @@ export default async function MemberDashboardPage() {
                   })()}
                   <Link
                     href="/changelog"
-                    className="inline-flex items-center justify-center min-h-[44px] px-3.5 rounded-xl bg-white/10 hover:bg-white/20 active:bg-white/25 text-white text-xs font-bold transition-colors"
+                    className="inline-flex items-center justify-center min-h-[44px] px-3.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/10 text-[#F2F7F4] text-xs font-semibold transition-colors"
                   >
                     Changelog
                   </Link>
@@ -184,15 +184,15 @@ export default async function MemberDashboardPage() {
         )}
 
         {/* Welcome Banner first for clear personal orientation */}
-        <section className="rounded-2xl bg-[#E6F4F0] dark:bg-[#102b25] border border-[#B8DDD2] dark:border-[#1F473E] p-4 sm:p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <section className="rounded-2xl bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] p-4 sm:p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div className="space-y-1 min-w-0">
-            <p className="text-xs sm:text-sm font-semibold text-[#0A5042] dark:text-[#5EEAD4]">
-              Selamat Datang kembali,
+            <p className="text-xs sm:text-sm font-semibold text-[#0F6855] dark:text-[#6EE0CC]">
+              Selamat datang kembali,
             </p>
-            <h2 className="text-xl sm:text-2xl font-extrabold text-[#0D1F1B] dark:text-white tracking-tight">
+            <h2 className="font-editorial text-2xl sm:text-[28px] font-bold text-[#101A17] dark:text-[#F2F7F4] tracking-[-0.015em] leading-tight">
               {user.name}!
             </h2>
-            <p className="text-xs sm:text-sm text-[#49605a] dark:text-slate-300 leading-relaxed">
+            <p className="text-xs sm:text-sm text-[#525E59] dark:text-[#9FB2AA] leading-relaxed">
               {user.targetFormasi
                 ? `Target formasi SKB: ${user.targetFormasi.name}${user.targetInstansi ? ` (${user.targetInstansi})` : ""}`
                 : "Atur target instansi & formasi SKB di menu Profil agar rekomendasi makin tepat."}
@@ -201,21 +201,21 @@ export default async function MemberDashboardPage() {
           <div className="flex flex-col sm:flex-row sm:flex-wrap gap-2 w-full lg:w-auto lg:shrink-0">
             <Link
               href="/tryouts/skd"
-              className="w-full sm:w-auto sm:order-3 inline-flex items-center justify-center min-h-[46px] sm:min-h-[44px] px-5 rounded-xl bg-[#117560] hover:bg-[#0A5042] active:bg-[#0A5042] active:scale-[0.99] text-white text-sm font-bold transition-all"
+              className="w-full sm:w-auto sm:order-3 inline-flex items-center justify-center min-h-[46px] sm:min-h-[44px] px-5 rounded-xl bg-[#117560] hover:bg-[#0D5D4C] text-white text-sm font-bold transition-colors"
             >
               Mulai Tryout SKD
             </Link>
             <div className="grid grid-cols-2 sm:contents gap-2">
               <Link
                 href="/ai-tutor"
-                className="sm:order-1 inline-flex items-center justify-center gap-1.5 min-h-[44px] px-3.5 sm:px-4 rounded-xl bg-white dark:bg-[#101b18] border border-[#C3D2C8] dark:border-[#2d423c] text-[#0D1F1B] dark:text-slate-100 hover:border-[#117560] active:bg-[#EDF2EF] dark:active:bg-[#182723] text-xs sm:text-sm font-semibold transition-colors"
+                className="sm:order-1 inline-flex items-center justify-center gap-1.5 min-h-[44px] px-3.5 sm:px-4 rounded-xl bg-[#FAF9F5] dark:bg-[#1B2320] border border-[#E5E3DB] dark:border-[#25302C] text-[#101A17] dark:text-[#F2F7F4] hover:border-[#117560] text-xs sm:text-sm font-semibold transition-colors"
               >
-                <IconChat aria-hidden="true" className="w-4 h-4 text-[#117560] dark:text-[#5EEAD4] shrink-0" />
+                <IconChat aria-hidden="true" className="w-4 h-4 text-[#117560] dark:text-[#7FD9C8] shrink-0" />
                 <span>AI Tutor</span>
               </Link>
               <Link
                 href="/progress"
-                className="sm:order-2 inline-flex items-center justify-center min-h-[44px] px-3.5 sm:px-4 rounded-xl bg-white dark:bg-[#101b18] border border-[#C3D2C8] dark:border-[#2d423c] text-[#0D1F1B] dark:text-slate-100 hover:border-[#117560] active:bg-[#EDF2EF] dark:active:bg-[#182723] text-xs sm:text-sm font-semibold transition-colors"
+                className="sm:order-2 inline-flex items-center justify-center min-h-[44px] px-3.5 sm:px-4 rounded-xl bg-[#FAF9F5] dark:bg-[#1B2320] border border-[#E5E3DB] dark:border-[#25302C] text-[#101A17] dark:text-[#F2F7F4] hover:border-[#117560] text-xs sm:text-sm font-semibold transition-colors"
               >
                 Radar Nilai
               </Link>
@@ -224,23 +224,23 @@ export default async function MemberDashboardPage() {
         </section>
 
         {/* Daily Challenge 5-Question Strip */}
-        <section className="rounded-2xl bg-white dark:bg-[#101b18] border border-[#DDE6E0] dark:border-[#223630] p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3.5 sm:gap-4">
+        <section className="rounded-2xl bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3.5 sm:gap-4">
           <div className="space-y-1">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="text-xs font-extrabold text-[#0A5042] dark:text-[#5EEAD4]">
+              <span className="text-xs font-semibold text-[#0F6855] dark:text-[#6EE0CC]">
                 Kuis harian 5 soal
               </span>
               {todayDailyQuiz ? (
-                <span className="text-xs font-bold text-[#15803D] dark:text-[#4ADE80]">
+                <span className="text-xs font-bold text-emerald-700 dark:text-emerald-300">
                   • Selesai hari ini (Skor {todayDailyQuiz.score}/{todayDailyQuiz.maxScore})
                 </span>
               ) : (
-                <span className="text-xs font-semibold text-[#49605a] dark:text-[#95ADA5]">
+                <span className="text-xs font-medium text-[#525E59] dark:text-[#9FB2AA]">
                   • 3 menit (2 TWK, 2 TIU, 1 TKP)
                 </span>
               )}
             </div>
-            <p className="text-sm font-bold text-[#0D1F1B] dark:text-white leading-snug">
+            <p className="text-sm font-bold text-[#101A17] dark:text-[#F2F7F4] leading-snug">
               {todayDailyQuiz
                 ? "Streak harianmu sudah aman! Lihat pembahasan & papan skor hari ini."
                 : "Kerjakan 5 soal harian hari ini untuk menjaga Streak belajarmu!"}
@@ -250,14 +250,14 @@ export default async function MemberDashboardPage() {
             <Link
               href="/daily"
               prefetch={false}
-              className="sm:order-2 inline-flex items-center justify-center min-h-[44px] px-3.5 sm:px-5 rounded-xl bg-[#117560] hover:bg-[#0A5042] active:bg-[#0A5042] active:scale-[0.99] text-white text-xs sm:text-sm font-bold transition-all text-center"
+              className="sm:order-2 inline-flex items-center justify-center min-h-[44px] px-3.5 sm:px-5 rounded-xl bg-[#117560] hover:bg-[#0D5D4C] active:bg-[#0D5D4C] active:scale-[0.99] text-white text-xs sm:text-sm font-bold transition-all text-center"
             >
               {todayDailyQuiz ? "Skor Harian" : "Kuis Harian"}
             </Link>
             <Link
               href="/duel"
               prefetch={false}
-              className="sm:order-1 inline-flex items-center justify-center gap-1.5 min-h-[44px] px-3.5 sm:px-4 rounded-xl border border-[#C3D2C8] dark:border-[#2d423c] bg-[#F8FAF9] dark:bg-[#182723] hover:border-[#117560] active:bg-[#E6F4F0] dark:active:bg-[#102b25] text-[#0D1F1B] dark:text-white text-xs sm:text-sm font-bold transition-colors text-center"
+              className="sm:order-1 inline-flex items-center justify-center gap-1.5 min-h-[44px] px-3.5 sm:px-4 rounded-xl border border-[#E5E3DB] dark:border-[#25302C] bg-[#FAF9F5] dark:bg-[#1B2320] hover:border-[#117560] active:bg-[#EBF3EF] dark:active:bg-[#172420] text-[#101A17] dark:text-white text-xs sm:text-sm font-bold transition-colors text-center"
             >
               <IconDuel aria-hidden="true" className="w-4 h-4 text-[#117560] dark:text-[#5EEAD4] shrink-0" />
               <span>Duel 1v1</span>
@@ -265,75 +265,89 @@ export default async function MemberDashboardPage() {
           </div>
         </section>
 
-        {/* 5 SRMS KPI Cards (100% real DB metrics, compact 2-col on mobile) */}
+        {/* 5 KPI Cards (Shadcn Admin clean editorial layout: top-row label + subtle outline icon, prominent tabular value) */}
         <section className="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-2.5 sm:gap-3.5">
-          <div className="bg-white dark:bg-[#101b18] border border-[#DDE6E0] dark:border-[#223630] rounded-xl p-3.5 sm:p-4 flex items-center gap-3">
-            <div className="w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-[#E6F4F0] dark:bg-[#102b25] text-[#117560] dark:text-[#5EEAD4] flex items-center justify-center shrink-0">
-              <IconExam className="w-4 h-4 sm:w-5 sm:h-5" />
+          <div className="bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] rounded-xl p-4 space-y-2">
+            <div className="flex items-center justify-between gap-2">
+              <p className="text-xs font-medium text-[#525E59] dark:text-[#9FB2AA] truncate">
+                Rata-rata SKD
+              </p>
+              <IconExam aria-hidden="true" className="w-4 h-4 text-[#525E59] dark:text-[#9FB2AA] shrink-0" />
             </div>
-            <div className="min-w-0">
-              <p className="text-[11px] sm:text-xs text-[#49605a] dark:text-[#95ADA5] truncate">Rata-rata SKD</p>
-              <p className="text-lg sm:text-xl font-extrabold tabular-nums">
+            <div>
+              <p className="text-2xl font-extrabold tracking-tight tabular-nums text-[#101A17] dark:text-[#F2F7F4]">
                 {avgSkd !== null ? avgSkd : "-"}
               </p>
-              <p className="text-[11px] sm:text-xs font-medium text-[#0A5042] dark:text-[#5EEAD4] truncate">
-                {skdAttempts.length} sesi SKD
+              <p className="text-xs text-[#525E59] dark:text-[#9FB2AA] mt-0.5 truncate">
+                {skdAttempts.length} sesi SKD selesai
               </p>
             </div>
           </div>
 
-          <div className="bg-white dark:bg-[#101b18] border border-[#DDE6E0] dark:border-[#223630] rounded-xl p-3.5 sm:p-4 flex items-center gap-3">
-            <div className="w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-[#DCFCE7] dark:bg-green-950/50 text-[#15803D] dark:text-[#4ADE80] flex items-center justify-center shrink-0">
-              <IconBook className="w-4 h-4 sm:w-5 sm:h-5" />
+          <div className="bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] rounded-xl p-4 space-y-2">
+            <div className="flex items-center justify-between gap-2">
+              <p className="text-xs font-medium text-[#525E59] dark:text-[#9FB2AA] truncate">
+                Materi Terbaca
+              </p>
+              <IconBook aria-hidden="true" className="w-4 h-4 text-[#525E59] dark:text-[#9FB2AA] shrink-0" />
             </div>
-            <div className="min-w-0">
-              <p className="text-[11px] sm:text-xs text-[#49605a] dark:text-[#95ADA5] truncate">Materi Terbaca</p>
-              <p className="text-lg sm:text-xl font-extrabold tabular-nums">
+            <div>
+              <p className="text-2xl font-extrabold tracking-tight tabular-nums text-[#101A17] dark:text-[#F2F7F4]">
                 {completedMaterials}/{totalMaterials}
               </p>
-              <p className="text-[11px] sm:text-xs font-medium text-[#15803D] dark:text-[#4ADE80] truncate">
-                {materialPct}% selesai
+              <p className="text-xs text-[#525E59] dark:text-[#9FB2AA] mt-0.5 truncate">
+                {materialPct}% modul selesai
               </p>
             </div>
           </div>
 
-          <div className="bg-white dark:bg-[#101b18] border border-[#DDE6E0] dark:border-[#223630] rounded-xl p-3.5 sm:p-4 flex items-center gap-3">
-            <div className="w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-[#E6F4F0] dark:bg-[#102B25] text-[#0A5042] dark:text-[#5EEAD4] flex items-center justify-center shrink-0">
-              <IconCheckCircle className="w-4 h-4 sm:w-5 sm:h-5" />
+          <div className="bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] rounded-xl p-4 space-y-2">
+            <div className="flex items-center justify-between gap-2">
+              <p className="text-xs font-medium text-[#525E59] dark:text-[#9FB2AA] truncate">
+                Tryout Selesai
+              </p>
+              <IconCheckCircle aria-hidden="true" className="w-4 h-4 text-[#525E59] dark:text-[#9FB2AA] shrink-0" />
             </div>
-            <div className="min-w-0">
-              <p className="text-[11px] sm:text-xs text-[#49605a] dark:text-[#95ADA5] truncate">Tryout Selesai</p>
-              <p className="text-lg sm:text-xl font-extrabold tabular-nums">{submittedAttempts.length}</p>
-              <p className="text-[11px] sm:text-xs font-medium text-[#0A5042] dark:text-[#5EEAD4] truncate">
-                {passedCount} lulus PG
+            <div>
+              <p className="text-2xl font-extrabold tracking-tight tabular-nums text-[#101A17] dark:text-[#F2F7F4]">
+                {submittedAttempts.length}
+              </p>
+              <p className="text-xs text-[#525E59] dark:text-[#9FB2AA] mt-0.5 truncate">
+                {passedCount} kali lulus PG
               </p>
             </div>
           </div>
 
-          <div className="bg-white dark:bg-[#101b18] border border-[#DDE6E0] dark:border-[#223630] rounded-xl p-3.5 sm:p-4 flex items-center gap-3">
-            <div className="w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-[#FEF3C7] dark:bg-amber-950/50 text-[#92400E] dark:text-[#FACC15] flex items-center justify-center shrink-0">
-              <IconClock className="w-4 h-4 sm:w-5 sm:h-5" />
+          <div className="bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] rounded-xl p-4 space-y-2">
+            <div className="flex items-center justify-between gap-2">
+              <p className="text-xs font-medium text-[#525E59] dark:text-[#9FB2AA] truncate">
+                Streak Belajar
+              </p>
+              <IconClock aria-hidden="true" className="w-4 h-4 text-[#525E59] dark:text-[#9FB2AA] shrink-0" />
             </div>
-            <div className="min-w-0">
-              <p className="text-[11px] sm:text-xs text-[#49605a] dark:text-[#95ADA5] truncate">Streak Belajar</p>
-              <p className="text-lg sm:text-xl font-extrabold tabular-nums">{streak} hari</p>
-              <p className="text-[11px] sm:text-xs font-medium text-[#92400E] dark:text-[#FACC15] truncate">
-                Berturut-turut
+            <div>
+              <p className="text-2xl font-extrabold tracking-tight tabular-nums text-[#101A17] dark:text-[#F2F7F4]">
+                {streak} hari
+              </p>
+              <p className="text-xs text-[#525E59] dark:text-[#9FB2AA] mt-0.5 truncate">
+                Konsisten berturut-turut
               </p>
             </div>
           </div>
 
-          <div className="col-span-2 lg:col-span-1 bg-white dark:bg-[#101b18] border border-[#DDE6E0] dark:border-[#223630] rounded-xl p-3.5 sm:p-4 flex items-center gap-3">
-            <div className="w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-[#FEE2E2] dark:bg-red-950/50 text-[#B91C1C] dark:text-[#F87171] flex items-center justify-center shrink-0">
-              <IconBookmark className="w-4 h-4 sm:w-5 sm:h-5" />
+          <div className="col-span-2 lg:col-span-1 bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] rounded-xl p-4 space-y-2">
+            <div className="flex items-center justify-between gap-2">
+              <p className="text-xs font-medium text-[#525E59] dark:text-[#9FB2AA] truncate">
+                Target Harian
+              </p>
+              <IconBookmark aria-hidden="true" className="w-4 h-4 text-[#525E59] dark:text-[#9FB2AA] shrink-0" />
             </div>
-            <div className="min-w-0">
-              <p className="text-[11px] sm:text-xs text-[#49605a] dark:text-[#95ADA5] truncate">Target Harian</p>
-              <p className="text-lg sm:text-xl font-extrabold tabular-nums">
+            <div>
+              <p className="text-2xl font-extrabold tracking-tight tabular-nums text-[#101A17] dark:text-[#F2F7F4]">
                 {todayQuestions}/{user.dailyTargetQuestions}
               </p>
-              <p className="text-[11px] sm:text-xs font-medium text-[#49605a] dark:text-[#95ADA5] truncate">
-                {bookmarkCount} bookmark
+              <p className="text-xs text-[#525E59] dark:text-[#9FB2AA] mt-0.5 truncate">
+                {bookmarkCount} soal tersimpan
               </p>
             </div>
           </div>
@@ -341,7 +355,7 @@ export default async function MemberDashboardPage() {
 
         {/* Middle Row: Recent Results + Notice/Recommendation Board */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5">
-          <section className="lg:col-span-7 bg-white dark:bg-[#101b18] border border-[#DDE6E0] dark:border-[#223630] rounded-2xl p-4 sm:p-5 space-y-3.5 sm:space-y-4">
+          <section className="lg:col-span-7 bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] rounded-2xl p-4 sm:p-5 space-y-3.5 sm:space-y-4">
             <div className="flex items-center justify-between gap-2">
               <h3 className="font-bold text-base">Hasil Tryout Terakhir</h3>
               <Link
@@ -353,14 +367,14 @@ export default async function MemberDashboardPage() {
             </div>
 
             {attempts.length === 0 ? (
-              <div className="p-5 sm:p-6 rounded-xl bg-[#F5F8F6] dark:bg-[#182723] text-center space-y-3">
+              <div className="p-5 sm:p-6 rounded-xl bg-[#F3F2EC] dark:bg-[#1B2320] text-center space-y-3">
                 <p className="text-sm font-semibold">Belum ada riwayat simulasi CAT.</p>
-                <p className="text-xs text-[#49605a] dark:text-[#95ADA5]">
+                <p className="text-xs text-[#3B4A45] dark:text-[#9FB2AA]">
                   Mulai dari Tryout SKD Terpadu untuk mengukur kesiapan TWK, TIU, dan TKP kamu.
                 </p>
                 <Link
                   href="/tryouts/skd"
-                  className="w-full sm:w-auto inline-flex items-center justify-center min-h-[44px] px-4 rounded-xl bg-[#117560] hover:bg-[#0A5042] active:bg-[#0A5042] text-white text-sm font-semibold transition-colors"
+                  className="w-full sm:w-auto inline-flex items-center justify-center min-h-[44px] px-4 rounded-xl bg-[#117560] hover:bg-[#0D5D4C] active:bg-[#0D5D4C] text-white text-sm font-semibold transition-colors"
                 >
                   Mulai Tryout Pertama
                 </Link>
@@ -375,13 +389,13 @@ export default async function MemberDashboardPage() {
                     return (
                       <li
                         key={att.id}
-                        className="rounded-xl bg-[#F8FAF9] dark:bg-[#08110F] border border-[#DDE6E0] dark:border-[#223630] p-3.5 space-y-2.5"
+                        className="rounded-xl bg-[#FAF9F5] dark:bg-[#0C100F] border border-[#E5E3DB] dark:border-[#25302C] p-3.5 space-y-2.5"
                       >
                         <div className="space-y-0.5">
-                          <p className="font-bold text-sm text-[#0D1F1B] dark:text-white leading-snug">
+                          <p className="font-bold text-sm text-[#101A17] dark:text-white leading-snug">
                             {att.package.title}
                           </p>
-                          <p className="text-xs text-[#49605a] dark:text-[#95ADA5]">
+                          <p className="text-xs text-[#3B4A45] dark:text-[#9FB2AA]">
                             Percobaan #{att.attemptNumber} •{" "}
                             {new Date(att.startedAt).toLocaleDateString("id-ID", {
                               day: "2-digit",
@@ -391,10 +405,10 @@ export default async function MemberDashboardPage() {
                           </p>
                         </div>
 
-                        <div className="flex items-center justify-between gap-2 pt-1 border-t border-[#DDE6E0] dark:border-[#223630]">
+                        <div className="flex items-center justify-between gap-2 pt-1 border-t border-[#E5E3DB] dark:border-[#25302C]">
                           <div className="flex items-center gap-2 min-w-0">
                             {isClosed ? (
-                              <span className="inline-block px-2 py-0.5 rounded-md bg-slate-200 dark:bg-slate-800 text-[#2d423c] dark:text-slate-300 text-xs font-bold">
+                              <span className="inline-block px-2 py-0.5 rounded-md bg-slate-200 dark:bg-slate-800 text-[#24322D] dark:text-slate-300 text-xs font-bold">
                                 Tidak Selesai
                               </span>
                             ) : att.status === "IN_PROGRESS" ? (
@@ -411,14 +425,14 @@ export default async function MemberDashboardPage() {
                               </span>
                             )}
                             {att.status === "SUBMITTED" && (
-                              <span className="text-sm font-extrabold tabular-nums text-[#0D1F1B] dark:text-white">
+                              <span className="text-sm font-extrabold tabular-nums text-[#101A17] dark:text-white">
                                 Skor {att.totalScore}
                               </span>
                             )}
                           </div>
 
                           {isClosed ? (
-                            <span className="text-xs font-medium text-[#49605a] dark:text-[#95ADA5] px-2">
+                            <span className="text-xs font-medium text-[#3B4A45] dark:text-[#9FB2AA] px-2">
                               Ditutup
                             </span>
                           ) : att.status === "IN_PROGRESS" ? (
@@ -431,7 +445,7 @@ export default async function MemberDashboardPage() {
                           ) : (
                             <Link
                               href={`/history/${att.id}/review`}
-                              className="inline-flex items-center justify-center min-h-[44px] px-3.5 rounded-lg bg-[#E6F4F0] dark:bg-[#102b25] hover:bg-[#D4ECE5] dark:hover:bg-[#153830] text-[#0A5042] dark:text-[#5EEAD4] text-xs font-bold transition-colors shrink-0"
+                              className="inline-flex items-center justify-center min-h-[44px] px-3.5 rounded-lg bg-[#EBF3EF] dark:bg-[#172420] hover:bg-[#D4ECE5] dark:hover:bg-[#153830] text-[#0F6855] dark:text-[#5EEAD4] text-xs font-bold transition-colors shrink-0"
                             >
                               Pembahasan
                             </Link>
@@ -445,7 +459,7 @@ export default async function MemberDashboardPage() {
                 {/* Tablet & Desktop Table (sm+) */}
                 <div className="hidden sm:block overflow-x-auto">
                   <table className="w-full text-sm text-left">
-                    <thead className="text-xs text-[#49605a] dark:text-[#95ADA5] border-b border-[#DDE6E0] dark:border-[#223630]">
+                    <thead className="text-xs text-[#3B4A45] dark:text-[#9FB2AA] border-b border-[#E5E3DB] dark:border-[#25302C]">
                       <tr>
                         <th className="py-2.5 pr-3">Paket Latihan</th>
                         <th className="py-2.5 px-2">Status</th>
@@ -453,12 +467,12 @@ export default async function MemberDashboardPage() {
                         <th className="py-2.5 pl-2 text-right">Aksi</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-[#DDE6E0] dark:divide-[#223630]">
+                    <tbody className="divide-y divide-[#E5E3DB] dark:divide-[#25302C]">
                       {attempts.slice(0, 5).map((att) => (
                         <tr key={att.id}>
                           <td className="py-3 pr-3">
                             <p className="font-semibold text-sm">{att.package.title}</p>
-                            <p className="text-xs text-[#49605a] dark:text-[#95ADA5]">
+                            <p className="text-xs text-[#3B4A45] dark:text-[#9FB2AA]">
                               Percobaan #{att.attemptNumber} •{" "}
                               {new Date(att.startedAt).toLocaleDateString("id-ID", {
                                 day: "2-digit",
@@ -469,7 +483,7 @@ export default async function MemberDashboardPage() {
                           </td>
                           <td className="py-3 px-2 whitespace-nowrap">
                             {att.status === "CANCELLED" || (att.status === "IN_PROGRESS" && att.strictMode) ? (
-                              <span className="inline-block px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-[#2d423c] dark:text-slate-300 text-xs font-bold">
+                              <span className="inline-block px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-[#24322D] dark:text-slate-300 text-xs font-bold">
                                 Tidak Selesai
                               </span>
                             ) : att.status === "IN_PROGRESS" ? (
@@ -491,7 +505,7 @@ export default async function MemberDashboardPage() {
                           </td>
                           <td className="py-2 pl-2 text-right whitespace-nowrap">
                             {att.status === "CANCELLED" || (att.status === "IN_PROGRESS" && att.strictMode) ? (
-                              <span className="text-xs text-[#49605a] dark:text-[#95ADA5]">Ditutup</span>
+                              <span className="text-xs text-[#3B4A45] dark:text-[#9FB2AA]">Ditutup</span>
                             ) : att.status === "IN_PROGRESS" ? (
                               <Link
                                 href={`/exam/${att.id}`}
@@ -518,7 +532,7 @@ export default async function MemberDashboardPage() {
           </section>
 
           {/* Notice Board / Rekomendasi Belajar */}
-          <section className="lg:col-span-5 bg-white dark:bg-[#101b18] border border-[#DDE6E0] dark:border-[#223630] rounded-2xl p-5 space-y-4">
+          <section className="lg:col-span-5 bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] rounded-2xl p-5 space-y-4">
             <div className="flex items-center justify-between gap-2">
               <h3 className="font-bold text-base">Rekomendasi Materi Berikutnya</h3>
               <Link
@@ -539,14 +553,14 @@ export default async function MemberDashboardPage() {
                   <li key={m.id}>
                     <Link
                       href={`/materials/${m.slug}`}
-                      className="flex items-start gap-3 p-3 rounded-xl bg-[#F5F8F6] dark:bg-[#182723] hover:border-[#117560] border border-transparent transition-colors"
+                      className="flex items-start gap-3 p-3 rounded-xl bg-[#F3F2EC] dark:bg-[#1B2320] hover:border-[#117560] border border-transparent transition-colors"
                     >
-                      <span className="w-9 h-9 rounded-lg bg-[#E6F4F0] dark:bg-[#102b25] text-[#0A5042] dark:text-[#5EEAD4] font-bold text-xs flex items-center justify-center shrink-0">
+                      <span className="w-9 h-9 rounded-lg bg-[#EBF3EF] dark:bg-[#172420] text-[#0F6855] dark:text-[#5EEAD4] font-bold text-xs flex items-center justify-center shrink-0">
                         {m.topic.subtest.code}
                       </span>
                       <div className="min-w-0">
                         <p className="text-sm font-bold leading-snug">{m.title}</p>
-                        <p className="text-xs text-[#49605a] dark:text-[#95ADA5] mt-0.5 line-clamp-2">
+                        <p className="text-xs text-[#3B4A45] dark:text-[#9FB2AA] mt-0.5 line-clamp-2">
                           {m.summary}
                         </p>
                         <p className="text-xs font-semibold text-[#117560] dark:text-[#5EEAD4] mt-1">
@@ -564,7 +578,7 @@ export default async function MemberDashboardPage() {
         {/* Bottom Row: Activity Calendar, Quick Access (6 tiles), Performance Overview Donut */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
           {/* Study Activity 14-day Calendar */}
-          <section className="bg-white dark:bg-[#101b18] border border-[#DDE6E0] dark:border-[#223630] rounded-2xl p-5 space-y-4">
+          <section className="bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] rounded-2xl p-5 space-y-4">
             <div className="flex items-center justify-between">
               <h3 className="font-bold text-base">Aktivitas 14 Hari Terakhir</h3>
               <span className="text-xs font-semibold text-[#117560] dark:text-[#5EEAD4]">
@@ -581,8 +595,8 @@ export default async function MemberDashboardPage() {
                     d.active
                       ? "bg-[#117560] border-[#117560] text-white"
                       : d.isToday
-                        ? "border-2 border-dashed border-[#117560] text-[#117560] dark:text-[#5EEAD4] bg-[#E6F4F0] dark:bg-[#102b25]"
-                        : "bg-[#F5F8F6] dark:bg-[#182723] border-[#DDE6E0] dark:border-[#223630] text-[#49605a] dark:text-[#95ADA5]"
+                        ? "border-2 border-dashed border-[#117560] text-[#117560] dark:text-[#5EEAD4] bg-[#EBF3EF] dark:bg-[#172420]"
+                        : "bg-[#F3F2EC] dark:bg-[#1B2320] border-[#E5E3DB] dark:border-[#25302C] text-[#3B4A45] dark:text-[#9FB2AA]"
                   }`}
                 >
                   <span>{d.dayNum}</span>
@@ -595,29 +609,29 @@ export default async function MemberDashboardPage() {
                 </div>
               ))}
             </div>
-            <p className="text-xs text-[#49605a] dark:text-[#95ADA5]">
-              Kotak biru bertitik menandakan hari kamu menyelesaikan materi atau simulasi CAT; garis putus menandai hari ini.
+            <p className="text-xs text-[#525E59] dark:text-[#9FB2AA]">
+              Kotak hijau bertitik menandakan hari kamu menyelesaikan materi atau simulasi CAT; garis putus menandai hari ini.
             </p>
           </section>
 
-          {/* Quick Access (6 high-value CPNS 2026 tools) */}
-          <section className="bg-white dark:bg-[#101b18] border border-[#DDE6E0] dark:border-[#223630] rounded-2xl p-4 sm:p-5 space-y-3.5 sm:space-y-4">
+          {/* Quick Access (6 high-value CPNS 2026 tools, unified monochrome-pine tiles) */}
+          <section className="bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] rounded-2xl p-4 sm:p-5 space-y-3.5 sm:space-y-4">
             <h3 className="font-bold text-base">Akses Cepat 2026</h3>
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
               {[
-                { href: "/tryout-akbar", label: "Tryout Akbar", icon: <IconTrophy className="w-5 h-5" />, bg: "bg-[#FEF3C7] dark:bg-amber-950/50 text-[#92400E] dark:text-[#FACC15]" },
-                { href: "/formasi", label: "Cari Formasi", icon: <IconSearch className="w-5 h-5" />, bg: "bg-[#E6F4F0] dark:bg-[#102b25] text-[#117560] dark:text-[#5EEAD4]" },
-                { href: "/checklist", label: "Anti-TMS", icon: <IconBookmark className="w-5 h-5" />, bg: "bg-[#DCFCE7] dark:bg-green-950/50 text-[#15803D] dark:text-[#4ADE80]" },
-                { href: "/alat-berkas", label: "Alat Berkas", icon: <IconUpload className="w-5 h-5" />, bg: "bg-[#E6F4F0] dark:bg-[#102B25] text-[#0A5042] dark:text-[#5EEAD4]" },
-                { href: "/calculator", label: "Simulasi 3x", icon: <IconChart className="w-5 h-5" />, bg: "bg-sky-50 dark:bg-sky-950/50 text-sky-700 dark:text-sky-300" },
-                { href: "/ai-tutor", label: "AI Tutor", icon: <IconChat className="w-5 h-5" />, bg: "bg-[#0a1f1b] text-[#5EEAD4]" },
+                { href: "/tryout-akbar", label: "Tryout Akbar", icon: <IconTrophy className="w-5 h-5" /> },
+                { href: "/formasi", label: "Cari Formasi", icon: <IconSearch className="w-5 h-5" /> },
+                { href: "/checklist", label: "Anti-TMS", icon: <IconBookmark className="w-5 h-5" /> },
+                { href: "/alat-berkas", label: "Alat Berkas", icon: <IconUpload className="w-5 h-5" /> },
+                { href: "/calculator", label: "Simulasi 3x", icon: <IconChart className="w-5 h-5" /> },
+                { href: "/ai-tutor", label: "AI Tutor", icon: <IconChat className="w-5 h-5" /> },
               ].map((tile) => (
                 <Link
                   key={tile.href}
                   href={tile.href}
-                  className="p-3 rounded-xl bg-[#F5F8F6] dark:bg-[#182723] hover:border-[#117560] border border-transparent flex flex-col items-center justify-center gap-2 text-center transition-colors min-h-[84px]"
+                  className="p-3 rounded-xl bg-[#FAF9F5] dark:bg-[#1B2320] hover:border-[#117560] border border-[#E5E3DB] dark:border-[#25302C] flex flex-col items-center justify-center gap-2 text-center transition-colors min-h-[84px]"
                 >
-                  <span className={`w-9 h-9 rounded-lg flex items-center justify-center ${tile.bg}`}>
+                  <span className="w-9 h-9 rounded-lg bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] text-[#117560] dark:text-[#7FD9C8] flex items-center justify-center">
                     {tile.icon}
                   </span>
                   <span className="text-xs font-semibold">{tile.label}</span>
@@ -627,7 +641,7 @@ export default async function MemberDashboardPage() {
           </section>
 
           {/* Performance Overview Donut (SRMS-style) */}
-          <section className="md:col-span-2 lg:col-span-1 bg-white dark:bg-[#101b18] border border-[#DDE6E0] dark:border-[#223630] rounded-2xl p-5 space-y-4">
+          <section className="md:col-span-2 lg:col-span-1 bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] rounded-2xl p-5 space-y-4">
             <div className="flex items-center justify-between">
               <h3 className="font-bold text-base">Tingkat Kelulusan PG</h3>
               <Link
@@ -663,7 +677,7 @@ export default async function MemberDashboardPage() {
                 </svg>
                 <div className="absolute inset-0 flex flex-col items-center justify-center">
                   <span className="text-xl font-extrabold tabular-nums">{passRate}%</span>
-                  <span className="text-[11px] text-[#49605a] dark:text-[#95ADA5]">Lulus PG</span>
+                  <span className="text-[11px] text-[#3B4A45] dark:text-[#9FB2AA]">Lulus PG</span>
                 </div>
               </div>
 
@@ -674,7 +688,7 @@ export default async function MemberDashboardPage() {
                   return (
                     <div key={code} className="flex items-center justify-between">
                       <span className="font-semibold">{code}</span>
-                      <span className="tabular-nums text-[#49605a] dark:text-[#95ADA5] font-medium">
+                      <span className="tabular-nums text-[#3B4A45] dark:text-[#9FB2AA] font-medium">
                         {pct !== null ? `${pct}% akurasi` : "Belum dites"}
                       </span>
                     </div>

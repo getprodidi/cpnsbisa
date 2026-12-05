@@ -100,14 +100,14 @@ export function CalculatorClient({
 
   return (
     <div className="max-w-5xl space-y-6">
-      <div className="bg-white dark:bg-[#101b18] border border-[#DDE6E0] dark:border-[#223630] rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h2 className="text-xl font-extrabold">Kalkulator Integrasi Nilai Akhir CPNS (40% SKD + 60% SKB)</h2>
-          <p className="text-sm text-[#49605a] dark:text-[#95ADA5] mt-1">
+          <h2 className="font-editorial text-xl sm:text-2xl font-semibold">Kalkulator Integrasi Nilai Akhir CPNS (40% SKD + 60% SKB)</h2>
+          <p className="text-sm text-[#3B4A45] dark:text-[#9FB2AA] mt-1">
             Hitung skor akhir sesuai rumus resmi PermenPANRB dan simulasikan target skor SKB untuk menyalip pesaing formasi.
           </p>
           {initialOverride && (
-            <p className="mt-2 inline-flex flex-wrap items-center gap-1.5 rounded-lg bg-[#E6F4F0] dark:bg-[#102b25] px-3 py-1.5 text-xs font-semibold text-[#0A5042] dark:text-[#5EEAD4]">
+            <p className="mt-2 inline-flex flex-wrap items-center gap-1.5 rounded-lg bg-[#EBF3EF] dark:bg-[#172420] px-3 py-1.5 text-xs font-semibold text-[#0F6855] dark:text-[#5EEAD4]">
               Terisi otomatis dari hasil Tryout SKD kamu (TWK {initialOverride.twk}, TIU {initialOverride.tiu}, TKP {initialOverride.tkp}).
             </p>
           )}
@@ -120,7 +120,7 @@ export function CalculatorClient({
               setTiu(bestSkd.tiu);
               setTkp(bestSkd.tkp);
             }}
-            className="min-h-[44px] px-4 rounded-xl bg-[#5EEAD4] hover:bg-[#2DD4BF] active:scale-[0.99] text-[#0d1f1b] text-xs font-extrabold shrink-0 transition-colors cursor-pointer"
+            className="min-h-[44px] px-4 rounded-xl bg-[#117560] hover:bg-[#0D5D4C] dark:bg-[#5EEAD4] dark:hover:bg-[#34D8C1] text-white dark:text-[#0C100F] text-xs font-semibold shrink-0 transition-colors cursor-pointer"
           >
             Isi dari SKD Terbaik Saya ({bestSkd.total})
           </button>
@@ -131,7 +131,7 @@ export function CalculatorClient({
         {/* Input Controls */}
         <div className="lg:col-span-7 space-y-5">
           {/* SKD Inputs */}
-          <section className="bg-white dark:bg-[#101b18] border border-[#DDE6E0] dark:border-[#223630] rounded-2xl p-5 space-y-4">
+          <section className="bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] rounded-2xl p-5 space-y-4">
             <div className="flex items-center justify-between gap-2">
               <h3 className="font-bold text-base">1. Skor SKD (Bobot 40%)</h3>
               <span
@@ -157,7 +157,7 @@ export function CalculatorClient({
                   max={150}
                   value={twk}
                   onChange={(e) => setTwk(Number(e.target.value))}
-                  className="w-full min-h-[44px] px-3 rounded-lg bg-[#F5F8F6] dark:bg-[#08110F] border border-[#DDE6E0] dark:border-[#223630] text-sm font-bold tabular-nums"
+                  className="w-full min-h-[44px] px-3 rounded-lg bg-[#F3F2EC] dark:bg-[#131917] border border-[#7B8C84] dark:border-[#62786F] text-sm font-bold tabular-nums"
                 />
               </div>
               <div className="space-y-1">
@@ -171,7 +171,7 @@ export function CalculatorClient({
                   max={175}
                   value={tiu}
                   onChange={(e) => setTiu(Number(e.target.value))}
-                  className="w-full min-h-[44px] px-3 rounded-lg bg-[#F5F8F6] dark:bg-[#08110F] border border-[#DDE6E0] dark:border-[#223630] text-sm font-bold tabular-nums"
+                  className="w-full min-h-[44px] px-3 rounded-lg bg-[#F3F2EC] dark:bg-[#131917] border border-[#7B8C84] dark:border-[#62786F] text-sm font-bold tabular-nums"
                 />
               </div>
               <div className="space-y-1">
@@ -185,14 +185,14 @@ export function CalculatorClient({
                   max={225}
                   value={tkp}
                   onChange={(e) => setTkp(Number(e.target.value))}
-                  className="w-full min-h-[44px] px-3 rounded-lg bg-[#F5F8F6] dark:bg-[#08110F] border border-[#DDE6E0] dark:border-[#223630] text-sm font-bold tabular-nums"
+                  className="w-full min-h-[44px] px-3 rounded-lg bg-[#F3F2EC] dark:bg-[#131917] border border-[#7B8C84] dark:border-[#62786F] text-sm font-bold tabular-nums"
                 />
               </div>
             </div>
           </section>
 
           {/* SKB Inputs */}
-          <section className="bg-white dark:bg-[#101b18] border border-[#DDE6E0] dark:border-[#223630] rounded-2xl p-5 space-y-4">
+          <section className="bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] rounded-2xl p-5 space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <h3 className="font-bold text-base">2. Skor SKB (Bobot 60%)</h3>
               <label className="inline-flex items-center gap-2 min-h-[44px] text-xs font-semibold cursor-pointer">
@@ -219,7 +219,7 @@ export function CalculatorClient({
                   step="0.5"
                   value={skbCat}
                   onChange={(e) => setSkbCat(Number(e.target.value))}
-                  className="w-full min-h-[44px] px-3 rounded-lg bg-[#F5F8F6] dark:bg-[#08110F] border border-[#DDE6E0] dark:border-[#223630] text-sm font-bold tabular-nums"
+                  className="w-full min-h-[44px] px-3 rounded-lg bg-[#F3F2EC] dark:bg-[#131917] border border-[#7B8C84] dark:border-[#62786F] text-sm font-bold tabular-nums"
                 />
               </div>
 
@@ -236,7 +236,7 @@ export function CalculatorClient({
                       max={100}
                       value={skbCatWeightPct}
                       onChange={(e) => setSkbCatWeightPct(Number(e.target.value))}
-                      className="w-full min-h-[44px] px-3 rounded-lg bg-[#F5F8F6] dark:bg-[#08110F] border border-[#DDE6E0] dark:border-[#223630] text-sm font-bold tabular-nums"
+                      className="w-full min-h-[44px] px-3 rounded-lg bg-[#F3F2EC] dark:bg-[#131917] border border-[#7B8C84] dark:border-[#62786F] text-sm font-bold tabular-nums"
                     />
                   </div>
                   <div className="space-y-1 sm:col-span-2">
@@ -251,7 +251,7 @@ export function CalculatorClient({
                       step="0.5"
                       value={skbExtra}
                       onChange={(e) => setSkbExtra(Number(e.target.value))}
-                      className="w-full min-h-[44px] px-3 rounded-lg bg-[#F5F8F6] dark:bg-[#08110F] border border-[#DDE6E0] dark:border-[#223630] text-sm font-bold tabular-nums"
+                      className="w-full min-h-[44px] px-3 rounded-lg bg-[#F3F2EC] dark:bg-[#131917] border border-[#7B8C84] dark:border-[#62786F] text-sm font-bold tabular-nums"
                     />
                   </div>
                 </>
@@ -260,7 +260,7 @@ export function CalculatorClient({
           </section>
 
           {/* Rival Simulator */}
-          <section className="bg-white dark:bg-[#101b18] border border-[#DDE6E0] dark:border-[#223630] rounded-2xl p-5 space-y-4">
+          <section className="bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] rounded-2xl p-5 space-y-4">
             <h3 className="font-bold text-base">3. Simulasi Kejar Pesaing Formasi</h3>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div className="space-y-1">
@@ -274,7 +274,7 @@ export function CalculatorClient({
                   max={550}
                   value={rivalSkdTotal}
                   onChange={(e) => setRivalSkdTotal(Number(e.target.value))}
-                  className="w-full min-h-[44px] px-3 rounded-lg bg-[#F5F8F6] dark:bg-[#08110F] border border-[#DDE6E0] dark:border-[#223630] text-sm font-bold tabular-nums"
+                  className="w-full min-h-[44px] px-3 rounded-lg bg-[#F3F2EC] dark:bg-[#131917] border border-[#7B8C84] dark:border-[#62786F] text-sm font-bold tabular-nums"
                 />
               </div>
               <div className="space-y-1">
@@ -289,7 +289,7 @@ export function CalculatorClient({
                   step="0.5"
                   value={rivalSkbScore}
                   onChange={(e) => setRivalSkbScore(Number(e.target.value))}
-                  className="w-full min-h-[44px] px-3 rounded-lg bg-[#F5F8F6] dark:bg-[#08110F] border border-[#DDE6E0] dark:border-[#223630] text-sm font-bold tabular-nums"
+                  className="w-full min-h-[44px] px-3 rounded-lg bg-[#F3F2EC] dark:bg-[#131917] border border-[#7B8C84] dark:border-[#62786F] text-sm font-bold tabular-nums"
                 />
               </div>
             </div>
@@ -298,41 +298,41 @@ export function CalculatorClient({
 
         {/* Live Result Card */}
         <div className="lg:col-span-5 space-y-4">
-          <div className="rounded-3xl bg-[#0a1f1b] text-white p-6 space-y-5">
+          <div className="rounded-2xl bg-[#EBF3EF] dark:bg-[#172420] border border-[#C6DED4] dark:border-[#2A423A] text-[#101A17] dark:text-[#F2F7F4] p-6 space-y-5">
             <div>
-              <p className="text-xs font-bold text-[#5EEAD4]">NILAI AKHIR INTEGRASI</p>
-              <p className="text-5xl font-extrabold tabular-nums mt-1">{finalScore.toFixed(2)}</p>
-              <p className="text-xs text-slate-300 mt-1">Skala 100 (Standar Pengumuman BKN)</p>
+              <p className="text-xs font-bold text-[#0F6855] dark:text-[#7FD9C8]">NILAI AKHIR INTEGRASI</p>
+              <p className="font-editorial text-5xl font-semibold tabular-nums mt-1">{finalScore.toFixed(2)}</p>
+              <p className="text-xs text-[#3B4A45] dark:text-[#9FB2AA] mt-1">Skala 100 (Standar Pengumuman BKN)</p>
             </div>
 
-            <div className="space-y-2.5 pt-4 border-t border-white/15 text-sm">
+            <div className="space-y-2.5 pt-4 border-t border-[#C6DED4] dark:border-[#2A423A] text-sm">
               <div className="flex justify-between">
-                <span className="text-slate-300">SKD Skala 100 ({skdTotal}/550)</span>
+                <span className="text-[#3B4A45] dark:text-[#9FB2AA]">SKD Skala 100 ({skdTotal}/550)</span>
                 <span className="font-bold tabular-nums">{skdScaled.toFixed(2)}</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-slate-300">Kontribusi SKD (40%)</span>
-                <span className="font-bold text-[#5EEAD4] tabular-nums">{skdWeighted.toFixed(2)}</span>
+                <span className="text-[#3B4A45] dark:text-[#9FB2AA]">Kontribusi SKD (40%)</span>
+                <span className="font-bold text-[#0F6855] dark:text-[#5EEAD4] tabular-nums">{skdWeighted.toFixed(2)}</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-slate-300">SKB Gabungan (Skala 100)</span>
+                <span className="text-[#3B4A45] dark:text-[#9FB2AA]">SKB Gabungan (Skala 100)</span>
                 <span className="font-bold tabular-nums">{skbFinal100.toFixed(2)}</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-slate-300">Kontribusi SKB (60%)</span>
-                <span className="font-bold text-[#5EEAD4] tabular-nums">{skbWeighted.toFixed(2)}</span>
+                <span className="text-[#3B4A45] dark:text-[#9FB2AA]">Kontribusi SKB (60%)</span>
+                <span className="font-bold text-[#0F6855] dark:text-[#5EEAD4] tabular-nums">{skbWeighted.toFixed(2)}</span>
               </div>
             </div>
           </div>
 
-          <div className="rounded-2xl bg-white dark:bg-[#101b18] border border-[#DDE6E0] dark:border-[#223630] p-5 space-y-3">
+          <div className="rounded-2xl bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] p-5 space-y-3">
             <h3 className="font-bold text-sm">Perbandingan vs Pesaing</h3>
             <div className="flex items-center justify-between text-sm">
-              <span className="text-[#49605a] dark:text-[#95ADA5]">Nilai Akhir Pesaing</span>
+              <span className="text-[#3B4A45] dark:text-[#9FB2AA]">Nilai Akhir Pesaing</span>
               <span className="font-extrabold tabular-nums">{rivalFinal.toFixed(2)}</span>
             </div>
             <div className="flex items-center justify-between text-sm">
-              <span className="text-[#49605a] dark:text-[#95ADA5]">Selisih Skor Kamu</span>
+              <span className="text-[#3B4A45] dark:text-[#9FB2AA]">Selisih Skor Kamu</span>
               <span
                 className={`font-extrabold tabular-nums ${
                   diffPoints >= 0
@@ -343,11 +343,11 @@ export function CalculatorClient({
                 {diffPoints >= 0 ? `+${diffPoints.toFixed(2)} (Unggul)` : `${diffPoints.toFixed(2)} (Tertinggal)`}
               </span>
             </div>
-            <div className="p-3.5 rounded-xl bg-[#E6F4F0] dark:bg-[#102b25]/70 text-xs leading-relaxed text-[#182723] dark:text-slate-200">
+            <div className="p-3.5 rounded-xl bg-[#EBF3EF] dark:bg-[#172420]/70 text-xs leading-relaxed text-[#24322D] dark:text-slate-200">
               {neededSkbToBeatRival <= 100 ? (
                 <>
                   Untuk menyamai/mengungguli pesaing tersebut, kamu butuh nilai SKB minimal{" "}
-                  <strong className="text-[#0A5042] dark:text-[#5EEAD4] tabular-nums">
+                  <strong className="text-[#0F6855] dark:text-[#5EEAD4] tabular-nums">
                     {Math.max(0, neededSkbToBeatRival).toFixed(2)}
                   </strong>{" "}
                   (skala 100). Setiap selisih 10 poin SKD hanya setara 1,21 poin di SKB!
@@ -363,22 +363,22 @@ export function CalculatorClient({
       </div>
 
       {/* SECTION 3: Simulasi Peluang Lolos SKD -> SKB (Aturan 3x Formasi PermenPANRB) */}
-      <section className="rounded-2xl bg-white dark:bg-[#101b18] border border-[#DDE6E0] dark:border-[#223630] p-5 sm:p-6 space-y-5">
+      <section className="rounded-2xl bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] p-5 sm:p-6 space-y-5">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
-            <span className="inline-block px-2.5 py-0.5 rounded-md bg-[#5EEAD4] text-[#0d1f1b] text-[11px] font-extrabold">
+            <span className="inline-block px-2.5 py-0.5 rounded-lg bg-[#EBF3EF] dark:bg-[#172420] border border-[#C6DED4] dark:border-[#2A423A] text-[#0F6855] dark:text-[#7FD9C8] text-[11px] font-bold">
               SIMULASI ATURAN 3× FORMASI BKN
             </span>
             <h3 className="text-lg font-extrabold mt-1">
               Simulasi Peluang Lolos SKD ke Tahap SKB
             </h3>
-            <p className="text-xs sm:text-sm text-[#49605a] dark:text-[#95ADA5] mt-0.5">
+            <p className="text-xs sm:text-sm text-[#3B4A45] dark:text-[#9FB2AA] mt-0.5">
               Sesuai PermenPANRB, hanya peringkat terbaik maksimal <strong>3× kuota formasi</strong>{" "}
               dari pelamar yang lulus Passing Grade yang berhak melaju ke SKB.
             </p>
           </div>
-          <div className="px-3.5 py-2 rounded-xl bg-[#0a1f1b] text-white text-xs font-extrabold shrink-0">
-            Skor SKD Kamu: <span className="text-[#5EEAD4] tabular-nums">{skdTotal}</span>
+          <div className="px-3.5 py-2 rounded-xl bg-[#F3F2EC] dark:bg-[#1B2320] border border-[#E5E3DB] dark:border-[#25302C] text-[#101A17] dark:text-[#F2F7F4] text-xs font-bold shrink-0">
+            Skor SKD Kamu: <span className="text-[#0F6855] dark:text-[#5EEAD4] tabular-nums">{skdTotal}</span>
           </div>
         </div>
 
@@ -394,7 +394,7 @@ export function CalculatorClient({
               max={5000}
               value={formasiKuota}
               onChange={(e) => setFormasiKuota(Number(e.target.value))}
-              className="w-full min-h-[44px] px-3 rounded-lg bg-[#F5F8F6] dark:bg-[#08110F] border border-[#DDE6E0] dark:border-[#223630] text-sm font-bold tabular-nums"
+              className="w-full min-h-[44px] px-3 rounded-lg bg-[#F3F2EC] dark:bg-[#131917] border border-[#7B8C84] dark:border-[#62786F] text-sm font-bold tabular-nums"
             />
           </div>
           <div className="space-y-1">
@@ -408,7 +408,7 @@ export function CalculatorClient({
               max={200000}
               value={totalPelamarMs}
               onChange={(e) => setTotalPelamarMs(Number(e.target.value))}
-              className="w-full min-h-[44px] px-3 rounded-lg bg-[#F5F8F6] dark:bg-[#08110F] border border-[#DDE6E0] dark:border-[#223630] text-sm font-bold tabular-nums"
+              className="w-full min-h-[44px] px-3 rounded-lg bg-[#F3F2EC] dark:bg-[#131917] border border-[#7B8C84] dark:border-[#62786F] text-sm font-bold tabular-nums"
             />
           </div>
           <div className="space-y-1">
@@ -422,36 +422,36 @@ export function CalculatorClient({
               max={95}
               value={pgPassRatePct}
               onChange={(e) => setPgPassRatePct(Number(e.target.value))}
-              className="w-full min-h-[44px] px-3 rounded-lg bg-[#F5F8F6] dark:bg-[#08110F] border border-[#DDE6E0] dark:border-[#223630] text-sm font-bold tabular-nums"
+              className="w-full min-h-[44px] px-3 rounded-lg bg-[#F3F2EC] dark:bg-[#131917] border border-[#7B8C84] dark:border-[#62786F] text-sm font-bold tabular-nums"
             />
           </div>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-4 gap-3.5">
-          <div className="rounded-xl bg-[#F8FAF9] dark:bg-[#08110F] border border-[#DDE6E0] dark:border-[#223630] p-4">
-            <p className="text-[11px] font-bold text-[#49605a] dark:text-slate-400">Tiket Lolos SKB (3×)</p>
+          <div className="rounded-xl bg-[#FAF9F5] dark:bg-[#0C100F] border border-[#E5E3DB] dark:border-[#25302C] p-4">
+            <p className="text-[11px] font-bold text-[#3B4A45] dark:text-slate-400">Tiket Lolos SKB (3×)</p>
             <p className="text-2xl font-extrabold tabular-nums mt-1 text-[#117560] dark:text-[#5EEAD4]">
               Top {skbSlots}
             </p>
-            <p className="text-[11px] text-[#49605a] dark:text-slate-400 mt-0.5">
+            <p className="text-[11px] text-[#3B4A45] dark:text-slate-400 mt-0.5">
               dari ~{estPgPassers} pelamar lulus PG
             </p>
           </div>
-          <div className="rounded-xl bg-[#F8FAF9] dark:bg-[#08110F] border border-[#DDE6E0] dark:border-[#223630] p-4">
-            <p className="text-[11px] font-bold text-[#49605a] dark:text-slate-400">Rasio Persaingan</p>
+          <div className="rounded-xl bg-[#FAF9F5] dark:bg-[#0C100F] border border-[#E5E3DB] dark:border-[#25302C] p-4">
+            <p className="text-[11px] font-bold text-[#3B4A45] dark:text-slate-400">Rasio Persaingan</p>
             <p className="text-2xl font-extrabold tabular-nums mt-1">
               1 : {ratioPerSeat >= 10 ? Math.round(ratioPerSeat) : ratioPerSeat.toFixed(1)}
             </p>
-            <p className="text-[11px] text-[#49605a] dark:text-slate-400 mt-0.5">
+            <p className="text-[11px] text-[#3B4A45] dark:text-slate-400 mt-0.5">
               Butuh Top {Math.max(1, Math.round(topFractionNeeded * 100))}% pelamar PG
             </p>
           </div>
-          <div className="rounded-xl bg-[#F8FAF9] dark:bg-[#08110F] border border-[#DDE6E0] dark:border-[#223630] p-4">
-            <p className="text-[11px] font-bold text-[#49605a] dark:text-slate-400">Estimasi Cutoff Aman</p>
+          <div className="rounded-xl bg-[#FAF9F5] dark:bg-[#0C100F] border border-[#E5E3DB] dark:border-[#25302C] p-4">
+            <p className="text-[11px] font-bold text-[#3B4A45] dark:text-slate-400">Estimasi Cutoff Aman</p>
             <p className="text-2xl font-extrabold tabular-nums mt-1 text-amber-600 dark:text-amber-300">
               {estimatedCutoffSkd}
             </p>
-            <p className="text-[11px] text-[#49605a] dark:text-slate-400 mt-0.5 tabular-nums">
+            <p className="text-[11px] text-[#3B4A45] dark:text-slate-400 mt-0.5 tabular-nums">
               {marginVsCutoff >= 0
                 ? `+${marginVsCutoff} poin di atas estimasi`
                 : `${marginVsCutoff} poin di bawah estimasi`}
@@ -466,7 +466,7 @@ export function CalculatorClient({
                 : "bg-amber-50 dark:bg-amber-950/30 border-amber-300 dark:border-amber-800"
             }`}
           >
-            <p className="text-[11px] font-bold text-[#49605a] dark:text-slate-300">Indeks Peluang SKB</p>
+            <p className="text-[11px] font-bold text-[#3B4A45] dark:text-slate-300">Indeks Peluang SKB</p>
             <p className="text-2xl font-extrabold tabular-nums mt-1">
               {skbChancePct}%
             </p>

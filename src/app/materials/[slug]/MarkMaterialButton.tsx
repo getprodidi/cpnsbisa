@@ -37,7 +37,7 @@ export function MarkMaterialButton({ materialId, initialCompleted }: MarkMateria
       className={`inline-flex items-center gap-2 min-h-[44px] px-4 rounded-lg text-sm font-semibold transition-colors ${
         completed
           ? "bg-[#DCFCE7] dark:bg-green-950/50 border border-green-300 dark:border-green-800 text-[#15803D] dark:text-[#4ADE80]"
-          : "border border-[#DDE6E0] dark:border-[#223630] bg-white dark:bg-[#101b18] hover:border-[#117560]"
+          : "border border-[#E5E3DB] dark:border-[#25302C] bg-white dark:bg-[#131917] hover:border-[#117560]"
       }`}
     >
       <IconCheckCircle className="w-5 h-5" />

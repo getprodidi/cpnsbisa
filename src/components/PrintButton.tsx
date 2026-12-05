@@ -8,7 +8,7 @@ export function PrintButton() {
     <button
       type="button"
       onClick={() => window.print()}
-      className="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 rounded-lg bg-[#117560] hover:bg-[#0A5042] text-white text-sm font-semibold transition-colors"
+      className="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 rounded-lg bg-[#117560] hover:bg-[#0D5D4C] text-white text-sm font-semibold transition-colors"
     >
       <IconDownload aria-hidden="true" className="w-4 h-4 shrink-0" />
       <span>Cetak Sertifikat (PDF)</span>

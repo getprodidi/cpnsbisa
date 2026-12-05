@@ -43,6 +43,17 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: "Soal tidak ditemukan." }, { status: 404 });
     }
 
+    const existingOpen = await prisma.questionReport.findFirst({
+      where: { questionId, userId: user.id, status: "OPEN" },
+      select: { id: true },
+    });
+    if (existingOpen) {
+      return NextResponse.json(
+        { error: "Laporan kamu untuk soal ini sudah masuk antrean dan sedang ditinjau Admin." },
+        { status: 409 }
+      );
+    }
+
     const report = await prisma.questionReport.create({
       data: { questionId, userId: user.id, reason, status: "OPEN" },
     });

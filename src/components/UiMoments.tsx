@@ -219,10 +219,10 @@ export function StrokeCheckboxVisual({ checked }: { checked: boolean }) {
   return (
     <span
       aria-hidden="true"
-      className={`mt-0.5 w-6 h-6 rounded-lg border-2 inline-flex items-center justify-center shrink-0 transition-colors duration-200 peer-focus-visible:ring-2 peer-focus-visible:ring-[#117560] peer-focus-visible:ring-offset-2 dark:peer-focus-visible:ring-offset-[#101b18] ${
+      className={`mt-0.5 w-6 h-6 rounded-lg border-2 inline-flex items-center justify-center shrink-0 transition-colors duration-200 peer-focus-visible:ring-2 peer-focus-visible:ring-[#117560] peer-focus-visible:ring-offset-2 dark:peer-focus-visible:ring-offset-[#131917] ${
         checked
           ? "bg-[#15803D] dark:bg-[#22C55E] border-[#15803D] dark:border-[#22C55E] text-white dark:text-[#052E16]"
-          : "bg-white dark:bg-[#101b18] border-[#C3D2C8] dark:border-[#49605a] text-transparent"
+          : "bg-white dark:bg-[#131917] border-[#E5E3DB] dark:border-[#62786F] text-transparent"
       }`}
     >
       <svg viewBox="0 0 16 16" fill="none" className="w-3.5 h-3.5">
@@ -327,7 +327,7 @@ export function RoomCodeShakeInput({
 
   return (
     <fieldset className="space-y-1.5">
-      <legend className="text-xs font-bold text-[#49605a] dark:text-[#95ADA5]">
+      <legend className="text-xs font-bold text-[#3B4A45] dark:text-[#9FB2AA]">
         Kode Room ({length} karakter, bisa langsung tempel/paste)
       </legend>
       <div
@@ -360,8 +360,8 @@ export function RoomCodeShakeInput({
                 : isComplete
                   ? "border-[#15803D] dark:border-[#4ADE80] bg-[#DCFCE7]/50 dark:bg-emerald-950/40 text-[#15803D] dark:text-[#4ADE80]"
                   : ch
-                    ? "border-[#117560] bg-[#E6F4F0]/60 dark:bg-[#102b25]/60 text-[#0D1F1B] dark:text-white"
-                    : "border-[#DDE6E0] dark:border-[#2d423c] bg-[#F5F8F6] dark:bg-[#182723] text-[#0D1F1B] dark:text-white placeholder:text-slate-400/50 dark:placeholder:text-slate-600"
+                    ? "border-[#117560] bg-[#EBF3EF]/60 dark:bg-[#172420]/60 text-[#101A17] dark:text-white"
+                    : "border-[#7B8C84] dark:border-[#62786F] bg-[#F3F2EC] dark:bg-[#131917] text-[#101A17] dark:text-white placeholder:text-slate-400/50 dark:placeholder:text-slate-600"
             }`}
           />
         ))}
@@ -485,7 +485,7 @@ export function HoldToConfirmButton({
       {/* Smooth fill progress track */}
       <span
         aria-hidden="true"
-        className="absolute inset-y-0 left-0 bg-[#0a1f1b]/35 pointer-events-none"
+        className="absolute inset-y-0 left-0 bg-[#09473A]/45 pointer-events-none"
         style={{
           width: `${keyboardArmed ? 50 : progress}%`,
           transition: holding ? "none" : "width 180ms ease-out",
@@ -554,7 +554,7 @@ export function ChatReasoningIndicator({
     <div
       role="status"
       aria-live="polite"
-      className="mr-auto max-w-[85%] sm:max-w-[72%] rounded-2xl rounded-bl-sm bg-[#F5F8F6] dark:bg-[#08110F] border border-[#DDE6E0] dark:border-[#223630] px-4 py-3 space-y-1.5"
+      className="mr-auto max-w-[85%] sm:max-w-[72%] rounded-2xl rounded-bl-sm bg-[#F3F2EC] dark:bg-[#0C100F] border border-[#E5E3DB] dark:border-[#25302C] px-4 py-3 space-y-1.5"
     >
       <div className="flex items-center gap-2">
         <span className="inline-flex items-center gap-1" aria-hidden="true">
@@ -571,11 +571,11 @@ export function ChatReasoningIndicator({
             style={{ animationDelay: "320ms" }}
           />
         </span>
-        <span className="text-[11px] font-extrabold text-[#0A5042] dark:text-[#5EEAD4]">
+        <span className="text-[11px] font-extrabold text-[#0F6855] dark:text-[#5EEAD4]">
           {label}
         </span>
       </div>
-      <p className="text-xs font-semibold text-[#49605a] dark:text-[#95ADA5]">
+      <p className="text-xs font-semibold text-[#3B4A45] dark:text-[#9FB2AA]">
         {REASONING_STEPS[stepIdx]}
       </p>
     </div>
@@ -598,7 +598,7 @@ export function StrictStepTrack({
     <div aria-label="Progres 3 langkah persiapan Mode Ketat" className="px-1 pt-1">
       <div className="relative flex items-center justify-between">
         {/* Background track */}
-        <div className="absolute left-10 right-10 top-4 h-1 rounded-full bg-[#DDE6E0] dark:bg-[#223630]" />
+        <div className="absolute left-10 right-10 top-4 h-1 rounded-full bg-[#F3F2EC] dark:bg-[#25302C]" />
         {/* Active progress track */}
         <div
           className="absolute left-10 top-4 h-1 rounded-full bg-[#15803D] dark:bg-[#4ADE80] transition-all duration-300"
@@ -612,7 +612,7 @@ export function StrictStepTrack({
               className={`w-8 h-8 rounded-full border-2 flex items-center justify-center text-xs font-extrabold tabular-nums transition-colors duration-200 ${
                 step.done
                   ? "bg-[#15803D] dark:bg-[#22C55E] border-[#15803D] dark:border-[#22C55E] text-white dark:text-[#052E16]"
-                  : "bg-white dark:bg-[#101b18] border-[#C3D2C8] dark:border-[#49605a] text-[#49605a] dark:text-[#95ADA5]"
+                  : "bg-white dark:bg-[#131917] border-[#E5E3DB] dark:border-[#62786F] text-[#3B4A45] dark:text-[#9FB2AA]"
               }`}
             >
               {step.done ? (
@@ -625,7 +625,7 @@ export function StrictStepTrack({
               className={`text-[11px] font-bold text-center ${
                 step.done
                   ? "text-[#15803D] dark:text-[#4ADE80]"
-                  : "text-[#49605a] dark:text-[#95ADA5]"
+                  : "text-[#3B4A45] dark:text-[#9FB2AA]"
               }`}
             >
               {step.label}
@@ -709,7 +709,7 @@ export function OdometerStepper({
 
   return (
     <div
-      className={`inline-flex items-center rounded-xl border border-[#DDE6E0] dark:border-[#2d423c] bg-[#F8FAF9] dark:bg-[#0D1F1B] p-1 gap-1 ${
+      className={`inline-flex items-center rounded-xl border border-[#E5E3DB] dark:border-[#25302C] bg-[#FAF9F5] dark:bg-[#131917] p-1 gap-1 ${
         bump === "left" ? "cpns-bump-left" : bump === "right" ? "cpns-bump-right" : ""
       }`}
       role="group"
@@ -734,7 +734,7 @@ export function OdometerStepper({
         className={`w-11 h-11 rounded-lg border text-lg font-extrabold inline-flex items-center justify-center transition-colors select-none ${
           value <= min
             ? "border-transparent text-slate-400 dark:text-slate-600"
-            : "border-[#DDE6E0] dark:border-[#2d423c] bg-white dark:bg-[#182723] text-[#0D1F1B] dark:text-white hover:border-[#117560] active:scale-95"
+            : "border-[#E5E3DB] dark:border-[#25302C] bg-white dark:bg-[#1B2320] text-[#101A17] dark:text-white hover:border-[#117560] active:scale-95"
         }`}
       >
         -
@@ -747,13 +747,13 @@ export function OdometerStepper({
       >
         <span
           key={rollKey}
-          className={`inline-flex items-baseline justify-center gap-1 font-extrabold text-base text-[#0D1F1B] dark:text-white tabular-nums ${
+          className={`inline-flex items-baseline justify-center gap-1 font-extrabold text-base text-[#101A17] dark:text-white tabular-nums ${
             dir === "up" ? "cpns-odometer-up" : dir === "down" ? "cpns-odometer-down" : ""
           }`}
         >
           <span>{value}</span>
           {unit && (
-            <span className="text-xs font-semibold text-[#49605a] dark:text-[#95ADA5]">
+            <span className="text-xs font-semibold text-[#3B4A45] dark:text-[#9FB2AA]">
               {unit}
             </span>
           )}
@@ -779,7 +779,7 @@ export function OdometerStepper({
         className={`w-11 h-11 rounded-lg border text-lg font-extrabold inline-flex items-center justify-center transition-colors select-none ${
           value >= max
             ? "border-transparent text-slate-400 dark:text-slate-600"
-            : "border-[#DDE6E0] dark:border-[#2d423c] bg-white dark:bg-[#182723] text-[#0D1F1B] dark:text-white hover:border-[#117560] active:scale-95"
+            : "border-[#E5E3DB] dark:border-[#25302C] bg-white dark:bg-[#1B2320] text-[#101A17] dark:text-white hover:border-[#117560] active:scale-95"
         }`}
       >
         +
@@ -804,7 +804,7 @@ function evaluatePasswordStrength(pw: string): {
       label: "Belum diisi",
       hint: "Gunakan minimal 8 karakter agar akun aman.",
       barCls: "bg-slate-200 dark:bg-slate-700",
-      textCls: "text-[#49605a] dark:text-[#95ADA5]",
+      textCls: "text-[#3B4A45] dark:text-[#9FB2AA]",
     };
   }
   let pts = 0;
@@ -837,7 +837,7 @@ function evaluatePasswordStrength(pw: string): {
       label: "Kuat",
       hint: "Sudah bagus! Bisa diperpanjang ke 12+ karakter untuk keamanan ekstra.",
       barCls: "bg-[#117560] dark:bg-[#5EEAD4]",
-      textCls: "text-[#0A5042] dark:text-[#5EEAD4]",
+      textCls: "text-[#0F6855] dark:text-[#5EEAD4]",
     };
   }
   return {
@@ -879,14 +879,14 @@ export function PasswordStrengthField({
           onChange={(e) => onChange(e.target.value)}
           placeholder={placeholder}
           aria-describedby={`${id}-strength`}
-          className="w-full min-h-[44px] pl-3.5 pr-12 rounded-lg text-sm bg-[#F5F8F6] dark:bg-[#182723] border border-[#DDE6E0] dark:border-[#223630]"
+          className="w-full min-h-[44px] pl-3.5 pr-12 rounded-lg text-sm bg-[#F3F2EC] dark:bg-[#131917] border border-[#7B8C84] dark:border-[#62786F]"
         />
         <button
           type="button"
           onClick={() => setVisible((v) => !v)}
           aria-pressed={visible}
           aria-label={visible ? "Sembunyikan kata sandi" : "Tampilkan kata sandi"}
-          className="absolute right-0 top-0 h-[44px] w-[44px] inline-flex items-center justify-center rounded-r-lg text-[#49605a] dark:text-[#95ADA5] hover:text-[#117560] dark:hover:text-[#5EEAD4] transition-colors"
+          className="absolute right-0 top-0 h-[44px] w-[44px] inline-flex items-center justify-center rounded-r-lg text-[#3B4A45] dark:text-[#9FB2AA] hover:text-[#117560] dark:hover:text-[#5EEAD4] transition-colors"
         >
           {visible ? (
             <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" className="w-4 h-4">
@@ -927,7 +927,7 @@ export function PasswordStrengthField({
         {value.length > 0 && (
           <p className="text-[11px] leading-snug flex flex-wrap items-center justify-between gap-1">
             <span className={`font-extrabold ${strength.textCls}`}>{strength.label}</span>
-            <span className="text-[#49605a] dark:text-[#95ADA5]">{strength.hint}</span>
+            <span className="text-[#3B4A45] dark:text-[#9FB2AA]">{strength.hint}</span>
           </p>
         )}
       </div>
@@ -959,7 +959,7 @@ export function SlidingSegmentedControl<T extends string>({
     <div
       role="group"
       aria-label={ariaLabel}
-      className="relative grid rounded-xl p-1 bg-[#F5F8F6] dark:bg-[#182723] border border-[#DDE6E0] dark:border-[#223630]"
+      className="relative grid rounded-xl p-1 bg-[#F3F2EC] dark:bg-[#1B2320] border border-[#E5E3DB] dark:border-[#25302C]"
       style={{ gridTemplateColumns: `repeat(${count}, minmax(0, 1fr))` }}
     >
       {/* Gliding active background */}
@@ -982,7 +982,7 @@ export function SlidingSegmentedControl<T extends string>({
             className={`relative z-10 min-h-[44px] px-2 sm:px-3 py-2 rounded-lg text-xs font-extrabold transition-colors text-center ${
               active
                 ? "text-white"
-                : "text-[#0D1F1B] dark:text-slate-200 hover:text-[#0A5042] dark:hover:text-[#5EEAD4]"
+                : "text-[#101A17] dark:text-slate-200 hover:text-[#0F6855] dark:hover:text-[#5EEAD4]"
             }`}
           >
             {opt.shortLabel ? (
@@ -1058,7 +1058,7 @@ export function TideProgressBadge({ pct }: { pct: number }) {
   return (
     <div
       aria-hidden="true"
-      className="relative w-16 h-16 sm:w-[72px] sm:h-[72px] rounded-2xl border-2 border-[#DDE6E0] dark:border-[#2d423c] bg-[#E6F4F0] dark:bg-[#08110F] overflow-hidden shrink-0 flex items-center justify-center select-none"
+      className="relative w-16 h-16 sm:w-[72px] sm:h-[72px] rounded-2xl border-2 border-[#E5E3DB] dark:border-[#25302C] bg-[#EBF3EF] dark:bg-[#0C100F] overflow-hidden shrink-0 flex items-center justify-center select-none"
     >
       {/* Rising liquid fill */}
       <div
@@ -1085,7 +1085,7 @@ export function TideProgressBadge({ pct }: { pct: number }) {
       </div>
 
       {/* High-contrast centered readout pill */}
-      <span className="relative z-10 px-1.5 py-0.5 rounded-md bg-white/92 dark:bg-[#101b18]/92 text-[#0D1F1B] dark:text-white text-xs sm:text-sm font-extrabold tabular-nums shadow-xs">
+      <span className="relative z-10 px-1.5 py-0.5 rounded-md bg-white/92 dark:bg-[#131917]/92 text-[#101A17] dark:text-white text-xs sm:text-sm font-extrabold tabular-nums shadow-xs">
         {clamped}%
       </span>
     </div>
@@ -1111,8 +1111,8 @@ export function BreathCalmWidget() {
 
   if (!open) {
     return (
-      <div className="flex items-center justify-between gap-2 rounded-xl bg-[#F8FAF9] dark:bg-[#08110F] border border-[#DDE6E0] dark:border-[#223630] px-3.5 py-2">
-        <p className="text-xs text-[#49605a] dark:text-[#95ADA5]">
+      <div className="flex items-center justify-between gap-2 rounded-xl bg-[#FAF9F5] dark:bg-[#0C100F] border border-[#E5E3DB] dark:border-[#25302C] px-3.5 py-2">
+        <p className="text-xs text-[#3B4A45] dark:text-[#9FB2AA]">
           Grogi menghadapi timer 100 menit? Coba tenangkan fokus sebentar (opsional).
         </p>
         <button
@@ -1122,7 +1122,7 @@ export function BreathCalmWidget() {
             setOpen(true);
           }}
           aria-expanded={false}
-          className="min-h-[44px] px-3 rounded-lg text-xs font-extrabold text-[#0A5042] dark:text-[#5EEAD4] hover:bg-[#E6F4F0] dark:hover:bg-[#102b25] transition-colors shrink-0"
+          className="min-h-[44px] px-3 rounded-lg text-xs font-extrabold text-[#0F6855] dark:text-[#5EEAD4] hover:bg-[#EBF3EF] dark:hover:bg-[#172420] transition-colors shrink-0"
         >
           Latihan Napas 4 Detik
         </button>
@@ -1131,7 +1131,7 @@ export function BreathCalmWidget() {
   }
 
   return (
-    <div className="rounded-2xl bg-[#E6F4F0]/70 dark:bg-[#102b25]/50 border border-[#B8DDD2] dark:border-[#1F473E] p-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+    <div className="rounded-2xl bg-[#EBF3EF]/70 dark:bg-[#172420]/50 border border-[#C6DED4] dark:border-[#2A423A] p-4 flex flex-col sm:flex-row items-center justify-between gap-4">
       <div className="flex items-center gap-4">
         <div className="relative w-14 h-14 flex items-center justify-center shrink-0" aria-hidden="true">
           <span
@@ -1146,14 +1146,14 @@ export function BreathCalmWidget() {
           />
         </div>
         <div className="space-y-0.5 text-center sm:text-left">
-          <p className="text-xs font-extrabold text-[#0A5042] dark:text-[#5EEAD4]" role="status" aria-live="polite">
+          <p className="text-xs font-extrabold text-[#0F6855] dark:text-[#5EEAD4]" role="status" aria-live="polite">
             {paused
               ? "Latihan napas dijeda"
               : phase === "inhale"
                 ? "Tarik napas pelan (4 detik)..."
                 : "Hembuskan perlahan (4 detik)..."}
           </p>
-          <p className="text-[11px] text-[#49605a] dark:text-[#C3D2C8]">
+          <p className="text-[11px] text-[#3B4A45] dark:text-[#D8E2DD]">
             Lakukan 2 sampai 3 siklus sebelum menekan Mulai Ujian agar pikiran lebih tenang.
           </p>
         </div>
@@ -1164,14 +1164,14 @@ export function BreathCalmWidget() {
           type="button"
           onClick={() => setPaused((p) => !p)}
           aria-pressed={paused}
-          className="min-h-[44px] px-3.5 rounded-lg bg-white dark:bg-[#101b18] border border-[#C3D2C8] dark:border-[#2d423c] text-xs font-bold text-[#0D1F1B] dark:text-white hover:border-[#117560] transition-colors"
+          className="min-h-[44px] px-3.5 rounded-lg bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] text-xs font-bold text-[#101A17] dark:text-white hover:border-[#117560] transition-colors"
         >
           {paused ? "Lanjutkan" : "Jeda"}
         </button>
         <button
           type="button"
           onClick={() => setOpen(false)}
-          className="min-h-[44px] px-3 rounded-lg text-xs font-semibold text-[#49605a] dark:text-[#95ADA5] hover:text-[#0D1F1B] dark:hover:text-white transition-colors"
+          className="min-h-[44px] px-3 rounded-lg text-xs font-semibold text-[#3B4A45] dark:text-[#9FB2AA] hover:text-[#101A17] dark:hover:text-white transition-colors"
         >
           Tutup
         </button>

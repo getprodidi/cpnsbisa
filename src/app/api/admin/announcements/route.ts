@@ -3,6 +3,7 @@ import { prisma } from "@/lib/prisma";
 import { getSessionUser } from "@/lib/auth";
 import { checkRateLimit } from "@/lib/rate-limit";
 import { sanitizeSafeHref } from "@/lib/safe-redirect";
+import { stripUnsafeControlChars } from "@/lib/chat-moderation";
 
 async function syncAnnouncementToDiscord(ann: {
   title: string;
@@ -27,9 +28,9 @@ async function syncAnnouncementToDiscord(ann: {
       ? `https://cpnsbisa.web.id${safeHref}`
       : safeHref || "https://cpnsbisa.web.id";
 
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 5000);
   try {
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 5000);
     const res = await fetch(webhookUrl, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -46,7 +47,7 @@ async function syncAnnouncementToDiscord(ann: {
               ? [
                   {
                     name: "Akses Langsung",
-                    value: `[${ann.ctaLabel} →](${fullUrl})`,
+                    value: `[${ann.ctaLabel}](${fullUrl})`,
                     inline: false,
                   },
                 ]
@@ -57,11 +58,12 @@ async function syncAnnouncementToDiscord(ann: {
         ],
       }),
     });
-    clearTimeout(timer);
     return res.ok;
   } catch (err) {
     console.error("Discord webhook sync failed:", err);
     return false;
+  } finally {
+    clearTimeout(timer);
   }
 }
 
@@ -85,10 +87,13 @@ export async function POST(req: Request) {
 
   try {
     const body = await req.json();
-    const title = String(body.title || "").trim().slice(0, 160);
-    const content = String(body.body || "").trim().slice(0, 800);
+    const title = stripUnsafeControlChars(String(body.title || "")).trim().slice(0, 160);
+    const content = stripUnsafeControlChars(String(body.body || "")).trim().slice(0, 800);
     const badge = ["INFO", "TRYOUT", "JADWAL"].includes(body.badge) ? body.badge : "INFO";
-    const ctaLabel = body.ctaLabel ? String(body.ctaLabel).trim().slice(0, 60) : null;
+    const rawCtaLabel = body.ctaLabel
+      ? stripUnsafeControlChars(String(body.ctaLabel)).trim().slice(0, 60)
+      : "";
+    const ctaLabel = rawCtaLabel || null;
     const ctaHref = sanitizeSafeHref(typeof body.ctaHref === "string" ? body.ctaHref : null);
 
     if (title.length < 4 || content.length < 8) {
