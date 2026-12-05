@@ -100,6 +100,19 @@ export interface FormasiDetailItem extends FormasiSummaryItem {
   persyaratan: CasnPersyaratan[];
   recommendedSkbSlug: string | null;
   recommendedSkbLabel: string | null;
+  recommendedMaterialSlug: string | null;
+}
+
+export interface BknJabatanCatalogItem {
+  namaJabatan: string;
+  totalKuota: number;
+  formasiRows: number;
+  instansiCount: number;
+  sampleInstansi: string[];
+  jobdescSnippet: string;
+  recommendedSkbSlug: string;
+  recommendedSkbLabel: string;
+  materialSlug: string;
 }
 
 export interface InstansiFacet {
@@ -182,6 +195,7 @@ const globalForCasn = globalThis as unknown as {
   __casnEventsInFlight?: Promise<CasnEvent[]>;
   __casnSpfCache?: Map<string, CachedEventDataset>;
   __casnSpfInFlight?: Map<string, Promise<CachedEventDataset>>;
+  __casnJabatanCatalogCache?: { fetchedAt: number; items: BknJabatanCatalogItem[] };
 };
 
 const spfCache = (globalForCasn.__casnSpfCache ??= new Map());
@@ -201,39 +215,184 @@ function makeInstansiAbbr(name: string): string {
     .join("");
 }
 
-function matchRecommendedSkb(namaJabatan: string): { slug: string; label: string } | null {
+export const SKB_MATERIAL_SLUG_BY_FORMASI: Record<string, string> = {
+  // 10 Rumpun SKB Awal
+  "pranata-komputer": "kisi-kisi-skb-pranata-komputer",
+  guru: "kisi-kisi-skb-guru-pedagogik",
+  perawat: "kisi-kisi-skb-perawat",
+  bidan: "kisi-kisi-skb-bidan-kebidanan",
+  "dokter-kesmas": "kisi-kisi-skb-dokter-kesmas",
+  "auditor-keuangan": "kisi-kisi-skb-auditor-keuangan",
+  "analis-hukum": "kisi-kisi-skb-analis-hukum",
+  "analis-kebijakan": "kisi-kisi-skb-analis-kebijakan",
+  "pranata-humas": "kisi-kisi-skb-pranata-humas",
+  arsiparis: "kisi-kisi-skb-arsiparis",
+  // 12 Rumpun SKB Ekspansi BKN 2026
+  "polisi-kehutanan": "skb-polisi-kehutanan-kisi-kisi",
+  statistisi: "skb-statistisi-kisi-kisi",
+  "dosen-pendidikan-tinggi": "skb-dosen-pendidikan-tinggi-kisi-kisi",
+  "penata-layanan-administrasi": "skb-penata-layanan-administrasi-kisi-kisi",
+  pemasyarakatan: "skb-pemasyarakatan-kisi-kisi",
+  "keimigrasian-ham": "skb-keimigrasian-ham-kisi-kisi",
+  "peradilan-kejaksaan": "skb-peradilan-kejaksaan-kisi-kisi",
+  "penunjang-medis": "skb-penunjang-medis-kisi-kisi",
+  "sdm-aparatur": "skb-sdm-aparatur-kisi-kisi",
+  "koperasi-perdagangan-cukai": "skb-koperasi-perdagangan-cukai-kisi-kisi",
+  "pertanian-perikanan-veteriner": "skb-pertanian-perikanan-veteriner-kisi-kisi",
+  "penyuluh-kb-sosial": "skb-penyuluh-kb-sosial-kisi-kisi",
+};
+
+function withMaterial(slug: string, label: string): {
+  slug: string;
+  label: string;
+  materialSlug: string;
+} {
+  return {
+    slug,
+    label,
+    materialSlug:
+      SKB_MATERIAL_SLUG_BY_FORMASI[slug] ?? "skb-penata-layanan-administrasi-kisi-kisi",
+  };
+}
+
+export function matchRecommendedSkb(namaJabatan: string): {
+  slug: string;
+  label: string;
+  materialSlug: string;
+} {
   const j = namaJabatan.toLowerCase();
-  if (/pranata komputer|informatika|sistem informasi|siber|sandi|teknologi informasi/.test(j)) {
-    return { slug: "pranata-komputer", label: "SKB Pranata Komputer" };
+
+  // 1. Kehutanan, Polhut, Manggala Agni, Satwa Liar
+  if (/polisi kehutanan|manggala agni|ekosistem hutan|penyuluh kehutanan|satwa liar|kehutanan/.test(j)) {
+    return withMaterial("polisi-kehutanan", "SKB Polisi Kehutanan & Kehutanan");
   }
-  if (/auditor|keuangan|akuntan|bendahara|anggaran|pajak|bea cukai/.test(j)) {
-    return { slug: "auditor-keuangan", label: "SKB Auditor & Pengelola Keuangan" };
+  // 2. Pemasyarakatan (Kemenimipas)
+  if (/pemasyarakatan|kemasyarakatan/.test(j)) {
+    return withMaterial("pemasyarakatan", "SKB Pemasyarakatan (Kemenimipas)");
   }
-  if (/perawat|keperawatan/.test(j)) {
-    return { slug: "perawat", label: "SKB Perawat" };
+  // 3. Keimigrasian & HAM
+  if (/keimigrasian|imigrasi|hak asasi manusia|\bham\b/.test(j)) {
+    return withMaterial("keimigrasian-ham", "SKB Keimigrasian & Analis HAM");
   }
-  if (/bidan|kebidanan/.test(j)) {
-    return { slug: "bidan", label: "SKB Bidan" };
+  // 4. Peradilan & Kejaksaan (MA / Kejaksaan)
+  if (/perkara peradilan|penanganan perkara|\bjaksa\b|\bhakim\b|peradilan/.test(j)) {
+    return withMaterial("peradilan-kejaksaan", "SKB Analis Perkara Peradilan & Jaksa");
   }
-  if (/dokter|kesehatan masyarakat|gizi|apoteker|sanitarian|epidemiolog/.test(j)) {
-    return { slug: "dokter-kesmas", label: "SKB Dokter & Kesehatan Masyarakat" };
+  // 5. Guru & Pedagogik (sebelum pertanian/TI agar Guru Agribisnis & Guru Koding tetap ke Guru)
+  if (/\bguru\b|pamong belajar/.test(j)) {
+    return withMaterial("guru", "SKB Guru & Pedagogik");
   }
-  if (/guru|pendidik|dosen|pam[o]ng belajar/.test(j)) {
-    return { slug: "guru", label: "SKB Guru & Pedagogik" };
+  // 6. Dokter, Dokter Gigi & Kesehatan Masyarakat (termasuk Dokter Pendidik Klinis)
+  if (
+    /\bdokter\b|kesehatan masyarakat|epidemiolog|sanitasi lingkungan|promosi kesehatan|kesehatan kerja|administrator kesehatan|layanan kesehatan|psikolog klinis/.test(
+      j
+    )
+  ) {
+    return withMaterial("dokter-kesmas", "SKB Dokter & Kesehatan Masyarakat");
   }
-  if (/arsiparis|kearsipan/.test(j)) {
-    return { slug: "arsiparis", label: "SKB Arsiparis" };
+  // 7. Perawat
+  if (/\bperawat\b|keperawatan/.test(j)) {
+    return withMaterial("perawat", "SKB Perawat");
   }
-  if (/hukum|perancang|jaksa|hakim|peradilan|legal/.test(j)) {
-    return { slug: "analis-hukum", label: "SKB Analis Hukum & Perancang Peraturan" };
+  // 8. Bidan
+  if (/\bbidan\b|kebidanan/.test(j)) {
+    return withMaterial("bidan", "SKB Bidan");
   }
-  if (/penyuluh|pertanian|peternakan|perikanan|kehutanan/.test(j)) {
-    return { slug: "penyuluh-pertanian", label: "SKB Penyuluh Pertanian" };
+  // 9. Radiografer, Apoteker & Penunjang Medis
+  if (
+    /radiografer|apoteker|farmasi|laboratorium kesehatan|perekam medis|nutrisionis|\bgizi\b|fisioterapis|elektromedis|fisikawan medis|anestesi|transfusi darah|terapis gigi|teknisi gigi|okupasi terapis|operator laboratorium/.test(
+      j
+    )
+  ) {
+    return withMaterial("penunjang-medis", "SKB Radiografer, Apoteker & Penunjang Medis");
   }
-  if (/kebijakan|perencana|administrasi|penelaah|analis/.test(j)) {
-    return { slug: "analis-kebijakan", label: "SKB Analis Kebijakan" };
+  // 10. Statistisi & Analisis Data Ilmiah
+  if (/statistisi|analis data ilmiah/.test(j)) {
+    return withMaterial("statistisi", "SKB Statistisi & Asisten Statistisi");
   }
-  return null;
+  // 11. Dosen, Widyaiswara & Pendidik Tinggi
+  if (
+    /dosen|widyaiswara|instruktur|teknologi pembelajaran|penilaian pendidikan|pengembang kurikulum|laboratorium pendidikan|pemanfaatan ilmu pengetahuan|perekayasa/.test(
+      j
+    )
+  ) {
+    return withMaterial("dosen-pendidikan-tinggi", "SKB Dosen, Widyaiswara & Pendidik Tinggi");
+  }
+  // 12. Pranata Komputer, SPBE, Sandiman & TI
+  if (
+    /pranata komputer|informatika|sistem informasi|teknologi informasi|sandiman|siber|sistem intelijen/.test(
+      j
+    )
+  ) {
+    return withMaterial("pranata-komputer", "SKB Pranata Komputer & TI");
+  }
+  // 13. Analis & Pranata SDM Aparatur (ASDMA)
+  if (/sumber daya manusia aparatur|sdm aparatur|konselor sdm|kompetensi asn|kepegawaian/.test(j)) {
+    return withMaterial("sdm-aparatur", "SKB Analis & Pranata SDM Aparatur");
+  }
+  // 14. Pengawas Koperasi, Perdagangan & Bea Cukai
+  if (
+    /koperasi|perdagangan|bea cukai|kena cukai|impor|ekspor|penera|metrologi|kewirausahaan|standardisasi/.test(
+      j
+    )
+  ) {
+    return withMaterial(
+      "koperasi-perdagangan-cukai",
+      "SKB Pengawas Koperasi, Perdagangan & Bea Cukai"
+    );
+  }
+  // 15. Penyuluh Pertanian, Perikanan, Kelautan & Medik Veteriner
+  if (
+    /pertanian|perikanan|kelautan|veteriner|akuakultur|ekosistem laut|kesehatan ikan|organisme pengganggu tumbuhan|benih tanaman|bibit ternak|mutu pakan|varietas tanaman|sumber daya air|\bkapal\b/.test(
+      j
+    )
+  ) {
+    return withMaterial(
+      "pertanian-perikanan-veteriner",
+      "SKB Pertanian, Perikanan & Medik Veteriner"
+    );
+  }
+  // 16. Penyuluh KB (PLKB), Kependudukan & Sosial
+  if (/keluarga berencana|kependudukan|pekerja sosial|penyuluh sosial|swadaya masyarakat/.test(j)) {
+    return withMaterial("penyuluh-kb-sosial", "SKB Penyuluh KB (PLKB) & Sosial");
+  }
+  // 17. Arsiparis & Perpustakaan
+  if (/arsiparis|kearsipan|pustakawan|perpustakaan/.test(j)) {
+    return withMaterial("arsiparis", "SKB Arsiparis & Perpustakaan");
+  }
+  // 18. Pranata Humas, Protokol, Diplomat, Bahasa & Penerbitan
+  if (
+    /hubungan masyarakat|humas|keprotokolan|diplomat|kanselerai|penerjemah|\bbahasa\b|widyabasa|editor buku|ilustrator buku|buku elektronik|kerja sama/.test(
+      j
+    )
+  ) {
+    return withMaterial("pranata-humas", "SKB Pranata Humas, Protokol & Bahasa");
+  }
+  // 19. Analis Hukum, Perancang Peraturan & Kekayaan Intelektual
+  if (
+    /hukum|perancang|perundang|kekayaan intelektual|\bpaten\b|\bmerek\b|desain industri|perizinan/.test(
+      j
+    )
+  ) {
+    return withMaterial("analis-hukum", "SKB Analis Hukum & Perancang Peraturan");
+  }
+  // 20. Auditor, Pemeriksa BPK & Pengelola Keuangan / PBJ
+  if (
+    /auditor|^pemeriksa ahli|keuangan|\bapbn\b|akuntan|bendahara|anggaran|pajak|pengadaan barang|laksana barang/.test(
+      j
+    )
+  ) {
+    return withMaterial("auditor-keuangan", "SKB Auditor & Pengelola Keuangan");
+  }
+  // 21. Analis Kebijakan, Perencana, Pemerintahan & Intelijen
+  if (/kebijakan|perencana|pemerintahan|intelijen/.test(j)) {
+    return withMaterial("analis-kebijakan", "SKB Analis Kebijakan & Perencana");
+  }
+  // 22. Default Fallback: Penata Layanan Operasional & Administrasi Perkantoran (100% coverage)
+  return withMaterial(
+    "penata-layanan-administrasi",
+    "SKB Penata Layanan Operasional & Administrasi"
+  );
 }
 
 function sortEventsDefaultFirst(events: CasnEvent[]): CasnEvent[] {
@@ -715,8 +874,9 @@ export async function getCasnFormasiDetail(
     isButuhStr: r.isButuhStr,
     jobdesc: r.jobdesc,
     persyaratan,
-    recommendedSkbSlug: rec?.slug ?? null,
-    recommendedSkbLabel: rec?.label ?? null,
+    recommendedSkbSlug: rec.slug,
+    recommendedSkbLabel: rec.label,
+    recommendedMaterialSlug: rec.materialSlug,
   };
 }
 
@@ -1030,4 +1190,94 @@ export async function getCasnMajorOpportunity(
     topInstansi,
     topFormasi,
   };
+}
+
+function trimJobdescSnippet(raw: string): string {
+  const clean = raw.replace(/\s+/g, " ").trim();
+  if (!clean) return "";
+  if (clean.length <= 220) return clean;
+  return `${clean.slice(0, 217).trimEnd()}...`;
+}
+
+export async function getBknJabatanCatalog(): Promise<BknJabatanCatalogItem[]> {
+  const cached = globalForCasn.__casnJabatanCatalogCache;
+  if (cached && Date.now() - cached.fetchedAt < SPF_CACHE_TTL_MS && cached.items.length > 0) {
+    return cached.items;
+  }
+
+  try {
+    const events = await getCasnEvents();
+    const datasets = await Promise.all(
+      events.map((ev) => getEventDataset(ev.event_id).catch(() => null))
+    );
+
+    const byJabatan = new Map<
+      string,
+      {
+        namaJabatan: string;
+        totalKuota: number;
+        formasiRows: number;
+        instansiSet: Set<string>;
+        jobdescSnippet: string;
+      }
+    >();
+
+    for (const ds of datasets) {
+      if (!ds) continue;
+      for (let i = 0; i < ds.rows.length; i++) {
+        const r = ds.rows[i];
+        const name = r.namaJabatan.trim();
+        if (!name || name === "-") continue;
+        const key = name.toLowerCase();
+        const existing = byJabatan.get(key);
+        if (existing) {
+          existing.totalKuota += r.jumlah;
+          existing.formasiRows += 1;
+          if (r.instansi && r.instansi !== "-") existing.instansiSet.add(r.instansi);
+          if (!existing.jobdescSnippet && r.jobdesc) {
+            existing.jobdescSnippet = trimJobdescSnippet(r.jobdesc);
+          }
+        } else {
+          const instansiSet = new Set<string>();
+          if (r.instansi && r.instansi !== "-") instansiSet.add(r.instansi);
+          byJabatan.set(key, {
+            namaJabatan: name,
+            totalKuota: r.jumlah,
+            formasiRows: 1,
+            instansiSet,
+            jobdescSnippet: r.jobdesc ? trimJobdescSnippet(r.jobdesc) : "",
+          });
+        }
+      }
+    }
+
+    const items: BknJabatanCatalogItem[] = Array.from(byJabatan.values())
+      .map((entry) => {
+        const rec = matchRecommendedSkb(entry.namaJabatan);
+        return {
+          namaJabatan: entry.namaJabatan,
+          totalKuota: entry.totalKuota,
+          formasiRows: entry.formasiRows,
+          instansiCount: entry.instansiSet.size,
+          sampleInstansi: Array.from(entry.instansiSet).slice(0, 3),
+          jobdescSnippet: entry.jobdescSnippet,
+          recommendedSkbSlug: rec.slug,
+          recommendedSkbLabel: rec.label,
+          materialSlug: rec.materialSlug,
+        };
+      })
+      .sort(
+        (a, b) =>
+          b.totalKuota - a.totalKuota ||
+          b.instansiCount - a.instansiCount ||
+          a.namaJabatan.localeCompare(b.namaJabatan, "id")
+      );
+
+    if (items.length > 0) {
+      globalForCasn.__casnJabatanCatalogCache = { fetchedAt: Date.now(), items };
+    }
+    return items;
+  } catch {
+    return cached?.items ?? [];
+  }
 }

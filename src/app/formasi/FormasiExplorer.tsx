@@ -924,8 +924,8 @@ export function FormasiExplorer({
               Siap Lolos Formasi Ini? Mulai Latihan CAT Sekarang!
             </h3>
             <p className="text-xs text-slate-300 leading-relaxed">
-              Latih soal SKD 110 soal standar BKN, baca 31 modul kisi-kisi, dan simulasikan peluang
-              nilai SKD 40% + SKB 60%.
+              Latih soal SKD 110 soal standar BKN, baca 43 modul kisi-kisi (termasuk 22 rumpun SKB),
+              dan simulasikan peluang nilai SKD 40% + SKB 60%.
             </p>
           </div>
           <div className="flex flex-wrap gap-2">
@@ -940,14 +940,16 @@ export function FormasiExplorer({
                 detail.recommendedSkbSlug
                   ? isLoggedIn
                     ? `/tryouts/skb?formasi=${detail.recommendedSkbSlug}`
-                    : "/kisi-kisi"
+                    : detail.recommendedMaterialSlug
+                      ? `/kisi-kisi/${detail.recommendedMaterialSlug}`
+                      : "/kisi-kisi"
                   : "/kisi-kisi"
               }
               className="inline-flex items-center justify-center min-h-[44px] px-4 rounded-full bg-white/10 hover:bg-white/20 text-white text-xs font-bold transition-colors"
             >
               {detail.recommendedSkbLabel
                 ? `Pelajari ${detail.recommendedSkbLabel}`
-                : "Baca 31 Modul Kisi-kisi"}
+                : "Baca 43 Modul Kisi-kisi"}
             </Link>
             <Link
               href={isLoggedIn ? "/calculator" : "/register"}

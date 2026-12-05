@@ -30,8 +30,8 @@ export function SkbFormasiFilter({
   };
 
   return (
-    <div className="flex flex-col sm:flex-row sm:items-center gap-2.5 w-full md:w-auto">
-      <div className="relative flex-1 sm:w-72">
+    <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-2.5 w-full xl:w-auto xl:shrink-0">
+      <div className="relative w-full sm:w-72 shrink-0">
         <label htmlFor="skb-formasi-select" className="sr-only">
           Pilih Formasi SKB
         </label>
@@ -56,9 +56,10 @@ export function SkbFormasiFilter({
         <button
           type="button"
           onClick={() => handleSelect(targetFormasi.slug)}
-          className="w-full sm:w-auto inline-flex items-center justify-center min-h-[44px] px-3.5 rounded-xl bg-[#E8F1FD] dark:bg-[#172554] text-[#174AC0] dark:text-[#60A5FA] hover:bg-[#DCEAFE] dark:hover:bg-[#1E3A8A] active:scale-[0.99] text-xs font-bold transition-all shrink-0"
+          title={`Filter ke formasi targetmu: ${targetFormasi.name}`}
+          className="w-full sm:w-auto sm:max-w-[260px] inline-flex items-center justify-center min-h-[44px] px-3.5 rounded-xl bg-[#E8F1FD] dark:bg-[#172554] text-[#174AC0] dark:text-[#60A5FA] hover:bg-[#DCEAFE] dark:hover:bg-[#1E3A8A] active:scale-[0.99] text-xs font-bold transition-all shrink-0"
         >
-          Targetmu: {targetFormasi.name}
+          <span className="truncate">Targetmu: {targetFormasi.name}</span>
         </button>
       )}
 

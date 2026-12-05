@@ -42,14 +42,19 @@ export function AiTutorChatClient({
   initialUsedToday,
   initialDailyLimit,
   targetInstansi,
+  initialPrompt,
+  initialJabatan,
 }: {
   initialConfigured: boolean;
   initialUsedToday: number;
   initialDailyLimit: number;
   targetInstansi?: string | null;
+  initialPrompt?: string | null;
+  initialJabatan?: string | null;
 }) {
   const [messages, setMessages] = useState<Message[]>([]);
-  const [input, setInput] = useState("");
+  const [input, setInput] = useState(initialPrompt || "");
+  const [showPrefillNotice, setShowPrefillNotice] = useState(Boolean(initialPrompt));
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [usedToday, setUsedToday] = useState(initialUsedToday);
@@ -68,6 +73,7 @@ export function AiTutorChatClient({
 
     setLoading(true);
     setError("");
+    setShowPrefillNotice(false);
     const history = messages.slice(-6);
     setMessages((prev) => [...prev, { role: "user", text: clean }]);
     setInput("");
@@ -177,8 +183,59 @@ export function AiTutorChatClient({
         </div>
 
         {/* Messages / Empty Starter Grid */}
-        <div className="p-5 space-y-4 min-h-[380px] max-h-[540px] overflow-y-auto">
+        <div
+          className={`p-5 space-y-4 overflow-y-auto ${
+            showPrefillNotice && messages.length === 0
+              ? "min-h-[190px] max-h-[360px]"
+              : "min-h-[380px] max-h-[540px]"
+          }`}
+        >
           {messages.length === 0 ? (
+            showPrefillNotice ? (
+              <div className="rounded-2xl border border-[#BFDBFE] dark:border-[#1E3A8A] bg-[#E8F1FD]/60 dark:bg-[#172554]/50 p-4 sm:p-5 space-y-3">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="inline-flex items-center px-2.5 py-0.5 rounded-md bg-[#1D5CE5] text-white text-[11px] font-extrabold">
+                    PROMPT LATIHAN SKB JABATAN BKN SIAP DIKIRIM
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setInput("");
+                      setShowPrefillNotice(false);
+                    }}
+                    className="inline-flex items-center justify-center min-h-[44px] px-3.5 rounded-xl border border-[#CBD5E1] dark:border-[#334155] bg-white dark:bg-[#111827] text-xs font-bold text-[#334155] dark:text-[#E2E8F0] transition-colors hover:border-[#1D5CE5]"
+                  >
+                    Kosongkan
+                  </button>
+                </div>
+                <div className="space-y-1">
+                  <h3 className="text-base font-extrabold text-[#0F172A] dark:text-white leading-snug">
+                    {initialJabatan || "Latihan Soal SKB Jabatan BKN 2026"}
+                  </h3>
+                  <p className="text-xs sm:text-sm text-[#334155] dark:text-[#CBD5E1] leading-relaxed">
+                    Prompt latihan 5 soal HOTS berbasis uraian tugas resmi BKN sudah terisi di kotak
+                    pesan bawah. Kamu bisa langsung klik tombol kirim atau sesuaikan topiknya dulu.
+                  </p>
+                </div>
+                <div className="flex flex-wrap gap-2 pt-1">
+                  <button
+                    type="button"
+                    disabled={loading || !input.trim() || remaining <= 0}
+                    onClick={() => sendMessage(input)}
+                    className="inline-flex items-center justify-center min-h-[44px] px-5 rounded-xl bg-[#1D5CE5] hover:bg-[#174AC0] disabled:opacity-50 text-white text-xs sm:text-sm font-extrabold transition-colors"
+                  >
+                    Kirim Prompt Ini Sekarang
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setShowPrefillNotice(false)}
+                    className="inline-flex items-center justify-center min-h-[44px] px-4 rounded-xl border border-[#CBD5E1] dark:border-[#334155] bg-white dark:bg-[#111827] hover:border-[#1D5CE5] text-xs font-bold text-[#334155] dark:text-[#E2E8F0] transition-colors"
+                  >
+                    Lihat Pertanyaan Cepat Lainnya
+                  </button>
+                </div>
+              </div>
+            ) : (
             <div className="space-y-4">
               <div className="text-center space-y-1 py-2">
                 <p className="text-sm font-extrabold text-[#0F172A] dark:text-white">
@@ -207,6 +264,7 @@ export function AiTutorChatClient({
                 ))}
               </div>
             </div>
+            )
           ) : (
             <div className="space-y-3.5">
               {messages.map((msg, idx) => (
@@ -251,20 +309,27 @@ export function AiTutorChatClient({
         {/* Composer */}
         <form
           onSubmit={handleSubmit}
-          className="p-4 border-t border-[#DCE4F0] dark:border-[#263348] bg-[#F8FAFC] dark:bg-[#0F172A] flex gap-2.5"
+          className="p-4 border-t border-[#DCE4F0] dark:border-[#263348] bg-[#F8FAFC] dark:bg-[#0F172A] flex flex-col sm:flex-row items-stretch sm:items-end gap-2.5"
         >
-          <input
-            type="text"
+          <textarea
+            rows={input.length > 100 ? 3 : 1}
             value={input}
             onChange={(e) => setInput(e.target.value)}
+            onKeyDown={(e) => {
+              if (e.key === "Enter" && !e.shiftKey) {
+                e.preventDefault();
+                sendMessage(input);
+              }
+            }}
             maxLength={500}
             disabled={loading || remaining <= 0}
+            aria-label="Tulis pertanyaan untuk AI Tutor CPNS"
             placeholder={
               remaining <= 0
                 ? "Kuota harian habis (reset pukul 00.00 WIB)"
                 : "Tanya rumus TIU, materi TWK, tips TKP, atau tempel soal yang bikin bingung..."
             }
-            className="flex-1 min-h-[46px] px-4 rounded-xl border border-[#CBD5E1] dark:border-[#334155] bg-white dark:bg-[#111827] text-sm focus:outline-none focus:border-[#1D5CE5] disabled:opacity-60"
+            className="flex-1 min-h-[46px] px-4 py-2.5 rounded-xl border border-[#CBD5E1] dark:border-[#334155] bg-white dark:bg-[#111827] text-sm leading-relaxed resize-y focus:outline-none focus:border-[#1D5CE5] disabled:opacity-60"
           />
           <button
             type="submit"
