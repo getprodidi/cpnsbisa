@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useCallback, useEffect, useState } from "react";
+import { VoteBurstIndicator } from "@/components/UiMoments";
 
 interface SkbRequestItem {
   id: string;
@@ -40,6 +41,7 @@ export function SkbRequestBoard() {
   const [notes, setNotes] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [busyId, setBusyId] = useState<string | null>(null);
+  const [burstById, setBurstById] = useState<Record<string, number>>({});
   const [error, setError] = useState<string | null>(null);
 
   const loadItems = useCallback(async () => {
@@ -107,6 +109,7 @@ export function SkbRequestBoard() {
         setError(data.error || "Gagal melakukan vote.");
         return;
       }
+      setBurstById((prev) => ({ ...prev, [id]: (prev[id] || 0) + 1 }));
       setItems((prev) =>
         prev
           .map((item) =>
@@ -267,14 +270,18 @@ export function SkbRequestBoard() {
                   onClick={() => handleVote(item.id)}
                   aria-pressed={item.hasVoted}
                   aria-label={`${item.hasVoted ? "Batalkan vote" : "Vote"} untuk ${item.title} (${item.voteCount} suara)`}
-                  className={`min-w-[54px] min-h-[52px] py-2 px-2 rounded-xl border flex flex-col items-center justify-center transition-colors shrink-0 active:scale-[0.97] ${
+                  className={`min-w-[56px] min-h-[54px] py-2 px-2 rounded-xl border flex flex-col items-center justify-center transition-colors shrink-0 active:scale-[0.97] ${
                     item.hasVoted
                       ? "bg-[#1D5CE5] border-[#1D5CE5] text-white"
                       : "bg-white dark:bg-[#111827] border-[#DCE4F0] dark:border-[#263348] text-[#0F172A] dark:text-slate-200 hover:border-[#1D5CE5]"
                   }`}
                 >
-                  <span aria-hidden="true" className="text-xs leading-none">▲</span>
-                  <span className="text-sm font-extrabold tabular-nums mt-0.5">{item.voteCount}</span>
+                  <VoteBurstIndicator
+                    voted={item.hasVoted}
+                    burstKey={burstById[item.id] || 0}
+                    count={item.voteCount}
+                    layout="column"
+                  />
                 </button>
 
                 <div className="flex-1 min-w-0 space-y-1">

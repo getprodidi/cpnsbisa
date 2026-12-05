@@ -4,6 +4,7 @@ import React, { useEffect, useState } from "react";
 import { ShareChallengeButton } from "@/components/ShareChallengeButton";
 import { AiQuestionHelper } from "@/components/AiQuestionHelper";
 import { canRenderVisualOptions, QuestionStem, VisualOptionContent } from "@/components/FiguralDisplay";
+import { OdometerStepper } from "@/components/UiMoments";
 
 export interface DrillTopicOption {
   id: string;
@@ -271,25 +272,38 @@ export function CustomDrillClient({
 
           {/* 3. Count & Timer */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 pt-2 border-t border-[#DCE4F0] dark:border-[#263348]">
-            <div className="space-y-2">
+            <div className="space-y-2.5">
               <p className="text-xs font-extrabold uppercase tracking-wider text-[#475569] dark:text-[#94A3B8]">
-                3. Jumlah Soal
+                3. Jumlah Soal (5 sampai 30)
               </p>
-              <div className="flex flex-wrap gap-2">
-                {[5, 10, 15, 20, 30].map((n) => (
-                  <button
-                    key={n}
-                    type="button"
-                    onClick={() => setCount(n)}
-                    className={`min-h-[44px] px-4 rounded-xl text-xs font-bold border tabular-nums ${
-                      count === n
-                        ? "bg-[#121728] dark:bg-[#D9FA4D] text-white dark:text-[#111318] border-transparent"
-                        : "bg-[#F8FAFC] dark:bg-[#0F172A] border-[#DCE4F0] dark:border-[#334155]"
-                    }`}
-                  >
-                    {n} Soal
-                  </button>
-                ))}
+              <div className="flex flex-wrap items-center gap-2.5">
+                <OdometerStepper
+                  id="drill-question-count"
+                  label="Jumlah soal latihan"
+                  value={count}
+                  min={5}
+                  max={30}
+                  step={1}
+                  unit="soal"
+                  onChange={setCount}
+                />
+                <div className="flex flex-wrap gap-1.5" role="group" aria-label="Pilih cepat jumlah soal">
+                  {[5, 10, 20, 30].map((n) => (
+                    <button
+                      key={n}
+                      type="button"
+                      aria-pressed={count === n}
+                      onClick={() => setCount(n)}
+                      className={`min-h-[44px] px-3 rounded-xl text-xs font-bold border tabular-nums transition-colors ${
+                        count === n
+                          ? "bg-[#121728] dark:bg-[#D9FA4D] text-white dark:text-[#111318] border-transparent"
+                          : "bg-[#F8FAFC] dark:bg-[#0F172A] border-[#DCE4F0] dark:border-[#334155] hover:border-[#1D5CE5]"
+                      }`}
+                    >
+                      {n}
+                    </button>
+                  ))}
+                </div>
               </div>
             </div>
 
@@ -328,7 +342,7 @@ export function CustomDrillClient({
               disabled={loading}
               className="w-full sm:w-auto min-h-[48px] px-7 rounded-full bg-[#D9FA4D] hover:bg-[#C8F03A] disabled:opacity-60 text-[#111318] text-sm font-extrabold transition-colors"
             >
-              {loading ? "Menyiapkan Soal..." : `Mulai Latihan Custom (${count} Soal) →`}
+              {loading ? "Menyiapkan Soal..." : `Mulai Latihan Custom (${count} Soal)`}
             </button>
           </div>
         </section>

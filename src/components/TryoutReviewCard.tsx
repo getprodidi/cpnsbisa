@@ -59,6 +59,7 @@ export function TryoutReviewCard({
   const [dismissed, setDismissed] = useState(false);
 
   const [rating, setRating] = useState<number>(initialReview?.rating ?? 0);
+  const [ratingPopKey, setRatingPopKey] = useState<number>(0);
   const [hoverRating, setHoverRating] = useState<number>(0);
   const [selectedTags, setSelectedTags] = useState<string[]>(initialReview?.tags ?? []);
   const [comment, setComment] = useState<string>(initialReview?.comment ?? "");
@@ -246,20 +247,37 @@ export function TryoutReviewCard({
             1. Rating keseluruhan (wajib)
           </p>
           <div className="flex flex-wrap items-center gap-1.5">
-            {[1, 2, 3, 4, 5].map((star) => (
-              <button
-                key={star}
-                type="button"
-                onClick={() => setRating(star)}
-                onMouseEnter={() => setHoverRating(star)}
-                onMouseLeave={() => setHoverRating(0)}
-                aria-label={`Beri rating ${star} dari 5 bintang`}
-                aria-pressed={rating === star}
-                className="inline-flex items-center justify-center min-w-[44px] min-h-[44px] rounded-xl border border-[#DCE4F0] dark:border-[#263348] bg-[#F8FAFC] dark:bg-[#0B1120] hover:border-amber-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D5CE5] transition-colors"
-              >
-                <StarSvg filled={star <= displayRating} />
-              </button>
-            ))}
+            {[1, 2, 3, 4, 5].map((star) => {
+              const filled = star <= displayRating;
+              const shouldPop = ratingPopKey > 0 && star <= rating;
+              return (
+                <button
+                  key={star}
+                  type="button"
+                  onClick={() => {
+                    setRating(star);
+                    setRatingPopKey((k) => k + 1);
+                  }}
+                  onMouseEnter={() => setHoverRating(star)}
+                  onMouseLeave={() => setHoverRating(0)}
+                  aria-label={`Beri rating ${star} dari 5 bintang`}
+                  aria-pressed={rating === star}
+                  className={`inline-flex items-center justify-center min-w-[44px] min-h-[44px] rounded-xl border transition-all hover:-translate-y-0.5 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D5CE5] ${
+                    filled
+                      ? "border-amber-400/70 bg-amber-50/70 dark:bg-amber-950/30"
+                      : "border-[#DCE4F0] dark:border-[#263348] bg-[#F8FAFC] dark:bg-[#0B1120] hover:border-amber-400"
+                  }`}
+                >
+                  <span
+                    key={shouldPop ? `pop-${ratingPopKey}-${star}` : `idle-${star}`}
+                    className={shouldPop ? "cpns-star-pop inline-flex" : "inline-flex"}
+                    style={shouldPop ? { animationDelay: `${(star - 1) * 45}ms` } : undefined}
+                  >
+                    <StarSvg filled={filled} />
+                  </span>
+                </button>
+              );
+            })}
             <span className="ml-2 text-xs sm:text-sm font-bold text-[#0F172A] dark:text-slate-100">
               {displayRating > 0
                 ? `${displayRating}/5 (${RATING_LABELS[displayRating]})`

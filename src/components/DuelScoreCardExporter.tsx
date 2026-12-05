@@ -1,7 +1,8 @@
 "use client";
 
 import React, { useCallback, useState } from "react";
-import { IconCheckCircle, IconDownload, IconLink } from "@/components/Icons";
+import { IconCheckCircle, IconLink } from "@/components/Icons";
+import { DownloadRingIcon } from "@/components/UiMoments";
 import { getInitials } from "@/lib/scoring";
 
 export interface DuelQuestionOutcomeItem {
@@ -436,6 +437,7 @@ function renderDuelCanvas(
 
 export function DuelScoreCardExporter(props: DuelScoreCardProps) {
   const [busyMode, setBusyMode] = useState<"share" | "story" | "feed" | null>(null);
+  const [doneMode, setDoneMode] = useState<"story" | "feed" | null>(null);
   const [previewFormat, setPreviewFormat] = useState<"feed" | "story">("feed");
   const [previewDataUrl, setPreviewDataUrl] = useState<string | null>(null);
   const [feedback, setFeedback] = useState<string>("");
@@ -524,6 +526,8 @@ export function DuelScoreCardExporter(props: DuelScoreCardProps) {
       link.download = `duel-${fmt}-cpnsbisa-${props.roomCode}.png`;
       link.href = url;
       link.click();
+      setDoneMode(fmt);
+      setTimeout(() => setDoneMode((curr) => (curr === fmt ? null : curr)), 2000);
       setFeedback(
         fmt === "story"
           ? "Kartu Story 9:16 (PNG) terunduh!"
@@ -553,8 +557,11 @@ export function DuelScoreCardExporter(props: DuelScoreCardProps) {
           disabled={busyMode !== null}
           className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-3.5 rounded-xl bg-white/15 hover:bg-white/25 disabled:opacity-60 text-white text-xs sm:text-sm font-bold transition-colors"
         >
-          <IconDownload className="w-4 h-4 shrink-0" />
-          <span>Story 9:16 (PNG)</span>
+          <DownloadRingIcon
+            state={busyMode === "story" ? "loading" : doneMode === "story" ? "done" : "idle"}
+            className={`w-4 h-4 shrink-0 ${doneMode === "story" ? "text-[#D9FA4D]" : ""}`}
+          />
+          <span>{doneMode === "story" ? "Story Terunduh" : "Story 9:16 (PNG)"}</span>
         </button>
 
         <button
@@ -563,8 +570,11 @@ export function DuelScoreCardExporter(props: DuelScoreCardProps) {
           disabled={busyMode !== null}
           className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-3.5 rounded-xl bg-white/15 hover:bg-white/25 disabled:opacity-60 text-white text-xs sm:text-sm font-bold transition-colors"
         >
-          <IconDownload className="w-4 h-4 shrink-0" />
-          <span>Kartu 4:5 (PNG)</span>
+          <DownloadRingIcon
+            state={busyMode === "feed" ? "loading" : doneMode === "feed" ? "done" : "idle"}
+            className={`w-4 h-4 shrink-0 ${doneMode === "feed" ? "text-[#D9FA4D]" : ""}`}
+          />
+          <span>{doneMode === "feed" ? "Kartu Terunduh" : "Kartu 4:5 (PNG)"}</span>
         </button>
 
         <button

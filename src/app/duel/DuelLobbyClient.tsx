@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { IconClock, IconDuel, IconLink, IconTrophy } from "@/components/Icons";
+import { RoomCodeShakeInput } from "@/components/UiMoments";
 import {
   DUEL_COUNTS,
   DUEL_DURATIONS_SEC,
@@ -55,6 +56,8 @@ export function DuelLobbyClient({ countsByCode, stats, history }: DuelLobbyClien
 
   const [joinCode, setJoinCode] = useState("");
   const [joinError, setJoinError] = useState("");
+  const [joinShakeKey, setJoinShakeKey] = useState(0);
+  const [joining, setJoining] = useState(false);
 
   async function handleCreateRoom() {
     setCreateError("");
@@ -78,15 +81,29 @@ export function DuelLobbyClient({ countsByCode, stats, history }: DuelLobbyClien
     }
   }
 
-  function handleJoinSubmit(e: React.FormEvent) {
+  async function handleJoinSubmit(e: React.FormEvent) {
     e.preventDefault();
     const cleaned = joinCode.toUpperCase().replace(/[^A-Z0-9]/g, "");
     if (cleaned.length < 4) {
-      setJoinError("Masukkan kode room minimal 4 karakter (contoh: AB12CD).");
+      setJoinError("Masukkan kode room minimal 4 karakter (contoh: K7P9M2).");
+      setJoinShakeKey((k) => k + 1);
       return;
     }
     setJoinError("");
-    router.push(`/duel/${cleaned}`);
+    setJoining(true);
+    try {
+      const res = await fetch(`/api/duels/${encodeURIComponent(cleaned)}`, { cache: "no-store" });
+      if (res.status === 404) {
+        setJoinError(`Kode room ${cleaned} tidak ditemukan. Periksa kembali huruf dan angka dari temanmu.`);
+        setJoinShakeKey((k) => k + 1);
+        return;
+      }
+      router.push(`/duel/${cleaned}`);
+    } catch {
+      router.push(`/duel/${cleaned}`);
+    } finally {
+      setJoining(false);
+    }
   }
 
   return (
@@ -267,32 +284,29 @@ export function DuelLobbyClient({ countsByCode, stats, history }: DuelLobbyClien
             </div>
 
             <form onSubmit={handleJoinSubmit} className="space-y-3">
-              <div>
-                <label htmlFor="duel-code-input" className="sr-only">
-                  Kode Room Duel
-                </label>
-                <input
-                  id="duel-code-input"
-                  type="text"
-                  value={joinCode}
-                  onChange={(e) => setJoinCode(e.target.value.toUpperCase())}
-                  placeholder="Contoh: K7P9M2"
-                  maxLength={10}
-                  className="w-full min-h-[48px] px-4 rounded-xl bg-[#F4F7FB] dark:bg-[#1E293B] border border-[#DCE4F0] dark:border-[#263348] text-center font-mono text-lg font-extrabold tracking-[0.2em] uppercase"
-                />
-              </div>
+              <RoomCodeShakeInput
+                value={joinCode}
+                onChange={(next) => {
+                  setJoinCode(next);
+                  if (joinError) setJoinError("");
+                }}
+                shakeKey={joinShakeKey}
+                hasError={Boolean(joinError)}
+                length={6}
+              />
 
               {joinError && (
-                <p role="alert" className="text-xs font-semibold text-[#B91C1C] dark:text-red-400">
+                <p role="alert" className="text-xs font-semibold text-[#B91C1C] dark:text-[#F87171]">
                   {joinError}
                 </p>
               )}
 
               <button
                 type="submit"
-                className="w-full min-h-[46px] rounded-xl bg-[#121728] dark:bg-slate-800 hover:bg-[#1E293B] dark:hover:bg-slate-700 text-white text-sm font-bold transition-colors"
+                disabled={joining}
+                className="w-full min-h-[46px] rounded-xl bg-[#121728] dark:bg-slate-800 hover:bg-[#1E293B] dark:hover:bg-slate-700 disabled:opacity-60 text-white text-sm font-bold transition-colors"
               >
-                Buka Room Duel
+                {joining ? "Memeriksa Kode Room..." : "Buka Room Duel"}
               </button>
             </form>
           </section>

@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { IconCheckCircle, IconDownload, IconLink } from "@/components/Icons";
+import { CopyMorphIcon, DownloadRingIcon } from "@/components/UiMoments";
 
 interface SubtestBreakdownItem {
   code: string;
@@ -58,6 +58,7 @@ export function ScoreCardExporter({
   durationLabel,
 }: ScoreCardExporterProps) {
   const [downloadingFormat, setDownloadingFormat] = useState<"story" | "feed" | null>(null);
+  const [doneFormat, setDoneFormat] = useState<"story" | "feed" | null>(null);
   const [copied, setCopied] = useState(false);
 
   function handleDownloadStory9x16() {
@@ -286,6 +287,8 @@ export function ScoreCardExporter({
       link.download = `story-skor-cpnsbisa-${totalScore}.png`;
       link.href = url;
       link.click();
+      setDoneFormat("story");
+      setTimeout(() => setDoneFormat((curr) => (curr === "story" ? null : curr)), 2000);
     } finally {
       setDownloadingFormat(null);
     }
@@ -435,6 +438,8 @@ export function ScoreCardExporter({
       link.download = `skor-cpnsbisa-${totalScore}.png`;
       link.href = url;
       link.click();
+      setDoneFormat("feed");
+      setTimeout(() => setDoneFormat((curr) => (curr === "feed" ? null : curr)), 2000);
     } finally {
       setDownloadingFormat(null);
     }
@@ -468,8 +473,23 @@ export function ScoreCardExporter({
         disabled={downloadingFormat !== null}
         className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-3.5 rounded-lg bg-[#D9FA4D] hover:bg-[#C8F03A] text-[#111318] text-xs sm:text-sm font-extrabold transition-colors"
       >
-        <IconDownload className="w-4 h-4 shrink-0" />
-        <span>{downloadingFormat === "story" ? "Membuat Story..." : "Story 9:16 (PNG)"}</span>
+        <DownloadRingIcon
+          state={
+            downloadingFormat === "story"
+              ? "loading"
+              : doneFormat === "story"
+                ? "done"
+                : "idle"
+          }
+          className="w-4 h-4 shrink-0"
+        />
+        <span>
+          {downloadingFormat === "story"
+            ? "Membuat Story..."
+            : doneFormat === "story"
+              ? "Story Terunduh"
+              : "Story 9:16 (PNG)"}
+        </span>
       </button>
       <button
         type="button"
@@ -477,25 +497,34 @@ export function ScoreCardExporter({
         disabled={downloadingFormat !== null}
         className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-3.5 rounded-lg bg-[#121728] hover:bg-[#1E293B] text-white text-xs sm:text-sm font-bold transition-colors"
       >
-        <IconDownload className="w-4 h-4 shrink-0" />
-        <span>{downloadingFormat === "feed" ? "Membuat Kartu..." : "Kartu 4:5 (PNG)"}</span>
+        <DownloadRingIcon
+          state={
+            downloadingFormat === "feed"
+              ? "loading"
+              : doneFormat === "feed"
+                ? "done"
+                : "idle"
+          }
+          className={`w-4 h-4 shrink-0 ${doneFormat === "feed" ? "text-[#4ADE80]" : ""}`}
+        />
+        <span>
+          {downloadingFormat === "feed"
+            ? "Membuat Kartu..."
+            : doneFormat === "feed"
+              ? "Kartu Terunduh"
+              : "Kartu 4:5 (PNG)"}
+        </span>
       </button>
       <button
         type="button"
         onClick={handleCopySummary}
         className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-3.5 rounded-lg border border-[#DCE4F0] dark:border-[#263348] bg-white dark:bg-[#1E293B] text-[#0F172A] dark:text-slate-100 hover:border-[#1D5CE5] text-xs sm:text-sm font-semibold transition-colors"
       >
-        {copied ? (
-          <>
-            <IconCheckCircle className="w-4 h-4 text-[#15803D] dark:text-[#4ADE80] shrink-0" />
-            <span>Tersalin</span>
-          </>
-        ) : (
-          <>
-            <IconLink className="w-4 h-4 shrink-0" />
-            <span>Salin Teks WA</span>
-          </>
-        )}
+        <CopyMorphIcon
+          copied={copied}
+          className={`w-4 h-4 ${copied ? "text-[#15803D] dark:text-[#4ADE80]" : ""}`}
+        />
+        <span>{copied ? "Tersalin" : "Salin Teks WA"}</span>
       </button>
     </div>
   );

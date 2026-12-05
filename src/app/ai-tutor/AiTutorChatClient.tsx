@@ -3,6 +3,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { AiFormattedText } from "@/components/AiFormattedText";
+import { ChatReasoningIndicator } from "@/components/UiMoments";
 
 interface Message {
   role: "user" | "model";
@@ -114,8 +115,7 @@ export function AiTutorChatClient({
       {/* Header Banner */}
       <section className="rounded-2xl bg-[#121728] text-white p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="space-y-1.5">
-          <span className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-[#D9FA4D] text-[#111318] text-xs font-extrabold">
-            <span>✦</span>
+          <span className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-md bg-[#D9FA4D] text-[#111318] text-xs font-extrabold">
             <span>MIMIN AI TUTOR • KHUSUS MEMBER</span>
           </span>
           <h2 className="text-xl sm:text-2xl font-extrabold">
@@ -220,7 +220,7 @@ export function AiTutorChatClient({
                 >
                   {msg.role === "model" && (
                     <p className="text-[11px] font-extrabold text-[#174AC0] dark:text-[#D9FA4D]">
-                      ✦ Mimin AI Tutor
+                      Mimin AI Tutor
                     </p>
                   )}
                   {msg.role === "user" ? (
@@ -231,11 +231,7 @@ export function AiTutorChatClient({
                 </div>
               ))}
 
-              {loading && (
-                <div className="mr-auto max-w-[70%] rounded-2xl bg-[#F4F7FB] dark:bg-[#0B1120] border border-[#DCE4F0] dark:border-[#263348] px-4 py-3 text-xs font-semibold text-[#1D5CE5] dark:text-[#60A5FA] animate-pulse">
-                  ✦ Mimin AI sedang mengetik jawaban...
-                </div>
-              )}
+              {loading && <ChatReasoningIndicator label="Mimin AI Tutor" />}
               <div ref={endRef} />
             </div>
           )}

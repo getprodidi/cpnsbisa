@@ -7,6 +7,7 @@ import { ThemeToggle } from "@/components/ThemeToggle";
 import { canRenderVisualOptions, QuestionStem, VisualOptionContent } from "@/components/FiguralDisplay";
 import { StrictPreFlightModal } from "./StrictPreFlightModal";
 import { ScratchpadPanel } from "./ScratchpadModal";
+import { HoldToConfirmButton } from "@/components/UiMoments";
 
 const noopSubscribe = () => () => {};
 
@@ -1247,14 +1248,15 @@ export function CatExamClient({
                 >
                   Kembali Kerjakan
                 </button>
-                <button
-                  type="button"
+                <HoldToConfirmButton
+                  onConfirm={submitExam}
                   disabled={submitting}
-                  onClick={submitExam}
-                  className="min-h-[44px] px-5 rounded-lg bg-[#15803D] hover:bg-green-800 disabled:opacity-60 text-white text-sm font-bold transition-colors"
-                >
-                  {submitting ? "Menghitung skor..." : "Ya, Kumpulkan & Nilai"}
-                </button>
+                  busy={submitting}
+                  idleLabel="Tahan 1 Detik untuk Kumpulkan"
+                  holdingLabel="Tetap tahan..."
+                  busyLabel="Menghitung skor..."
+                  durationMs={1000}
+                />
               </div>
             </div>
           </div>

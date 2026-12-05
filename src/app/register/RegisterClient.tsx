@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { CpnsLogoMark } from "@/components/Icons";
 import { ThemeToggle } from "@/components/ThemeToggle";
+import { PasswordStrengthField } from "@/components/UiMoments";
 
 interface FormasiOption {
   id: string;
@@ -121,7 +122,7 @@ export function RegisterClient({ nextPath }: RegisterClientProps) {
               />
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div className="space-y-4">
               <div className="space-y-1.5">
                 <label htmlFor="reg-email" className="block text-sm font-semibold">
                   Alamat Email
@@ -141,15 +142,13 @@ export function RegisterClient({ nextPath }: RegisterClientProps) {
                 <label htmlFor="reg-password" className="block text-sm font-semibold">
                   Kata Sandi (min. 8 karakter)
                 </label>
-                <input
+                <PasswordStrengthField
                   id="reg-password"
-                  type="password"
-                  required
-                  minLength={8}
                   value={password}
-                  onChange={(e) => setPassword(e.target.value)}
+                  onChange={setPassword}
+                  minLength={8}
+                  required
                   placeholder="Minimal 8 karakter"
-                  className="w-full min-h-[44px] px-3.5 rounded-lg text-sm bg-[#F4F7FB] dark:bg-[#1E293B] border border-[#DCE4F0] dark:border-[#263348]"
                 />
               </div>
             </div>

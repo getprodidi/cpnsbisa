@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
+import { StrokeCheckboxVisual, TideProgressBadge } from "@/components/UiMoments";
 
 export interface ChecklistItem {
   id: string;
@@ -197,13 +198,16 @@ export function ChecklistClient({ justImported }: { justImported: boolean }) {
       {/* Progress Summary */}
       <section className="rounded-3xl bg-white dark:bg-[#111827] border border-[#E5E9F8] dark:border-[#263348] p-5 sm:p-6 space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div>
-            <p className="text-xs font-bold uppercase tracking-wider text-[#3445C2] dark:text-[#93B4FF]">
-              Kesiapan Seleksi Administrasi
-            </p>
-            <h2 className="text-xl sm:text-2xl font-extrabold mt-0.5 tabular-nums">
-              {hydrated ? `${doneCount} dari ${totalCount} dokumen siap (${pct}%)` : "Memuat progres..."}
-            </h2>
+          <div className="flex items-center gap-4 min-w-0">
+            <TideProgressBadge pct={hydrated ? pct : 0} />
+            <div className="min-w-0">
+              <p className="text-xs font-bold uppercase tracking-wider text-[#3445C2] dark:text-[#93B4FF]">
+                Kesiapan Seleksi Administrasi
+              </p>
+              <h2 className="text-xl sm:text-2xl font-extrabold mt-0.5 tabular-nums">
+                {hydrated ? `${doneCount} dari ${totalCount} dokumen siap (${pct}%)` : "Memuat progres..."}
+              </h2>
+            </div>
           </div>
           <div className="flex flex-wrap gap-2">
             <Link
@@ -248,7 +252,7 @@ export function ChecklistClient({ justImported }: { justImported: boolean }) {
             <button
               type="button"
               onClick={clearImported}
-              className="text-xs font-bold text-rose-600 dark:text-rose-400 hover:underline"
+              className="inline-flex items-center min-h-[44px] px-2 text-xs font-bold text-[#B91C1C] dark:text-[#F87171] hover:underline"
             >
               Hapus daftar impor ini
             </button>
@@ -268,17 +272,20 @@ export function ChecklistClient({ justImported }: { justImported: boolean }) {
                   type="checkbox"
                   checked={item.checked}
                   onChange={() => toggleItem(item.id)}
-                  className="mt-1 w-5 h-5 rounded accent-[#15803D] shrink-0"
+                  className="sr-only peer"
                 />
+                <StrokeCheckboxVisual checked={item.checked} />
                 <div className="flex-1 min-w-0 space-y-1">
-                  <p
-                    className={`text-sm leading-relaxed ${
-                      item.checked
-                        ? "line-through text-[#64748B] dark:text-[#94A3B8]"
-                        : "font-medium text-[#111318] dark:text-white"
-                    }`}
-                  >
-                    {item.label}
+                  <p className="text-sm leading-relaxed">
+                    <span
+                      className={`cpns-stroke-strike ${
+                        item.checked
+                          ? "cpns-stroke-strike-checked text-[#64748B] dark:text-[#94A3B8]"
+                          : "font-medium text-[#111318] dark:text-white"
+                      }`}
+                    >
+                      {item.label}
+                    </span>
                   </p>
                   <span
                     className={`inline-block px-2 py-0.5 rounded-full text-[10px] font-extrabold ${
@@ -318,19 +325,22 @@ export function ChecklistClient({ justImported }: { justImported: boolean }) {
                 type="checkbox"
                 checked={item.checked}
                 onChange={() => toggleItem(item.id)}
-                className="mt-1 w-5 h-5 rounded accent-[#15803D] shrink-0"
+                className="sr-only peer"
               />
+              <StrokeCheckboxVisual checked={item.checked} />
               <div className="flex-1 min-w-0 space-y-1">
                 <div className="flex flex-wrap items-center gap-2">
-                  <span
-                    className={`text-sm font-bold ${
-                      item.checked
-                        ? "line-through text-[#64748B] dark:text-[#94A3B8]"
-                        : "text-[#111318] dark:text-white"
-                    }`}
-                  >
-                    {item.label}
-                  </span>
+                  <p className="text-sm font-bold leading-snug">
+                    <span
+                      className={`cpns-stroke-strike ${
+                        item.checked
+                          ? "cpns-stroke-strike-checked text-[#64748B] dark:text-[#94A3B8]"
+                          : "text-[#111318] dark:text-white"
+                      }`}
+                    >
+                      {item.label}
+                    </span>
+                  </p>
                   <span
                     className={`px-2 py-0.5 rounded-full text-[10px] font-extrabold ${
                       item.mandatory
@@ -378,26 +388,29 @@ export function ChecklistClient({ justImported }: { justImported: boolean }) {
                 key={item.id}
                 className="flex items-center justify-between gap-3 p-3.5 rounded-2xl bg-[#F8FAFC] dark:bg-[#0F172A] border border-[#E5E9F8] dark:border-[#263348]"
               >
-                <label className="flex items-center gap-3 flex-1 cursor-pointer">
+                <label className="flex items-center gap-3 flex-1 min-h-[44px] cursor-pointer">
                   <input
                     type="checkbox"
                     checked={item.checked}
                     onChange={() => toggleItem(item.id)}
-                    className="w-5 h-5 rounded accent-[#15803D]"
+                    className="sr-only peer"
                   />
-                  <span
-                    className={`text-sm font-semibold ${
-                      item.checked ? "line-through text-[#64748B]" : ""
-                    }`}
-                  >
-                    {item.label}
-                  </span>
+                  <StrokeCheckboxVisual checked={item.checked} />
+                  <p className="text-sm font-semibold leading-snug">
+                    <span
+                      className={`cpns-stroke-strike ${
+                        item.checked ? "cpns-stroke-strike-checked text-[#64748B] dark:text-[#94A3B8]" : ""
+                      }`}
+                    >
+                      {item.label}
+                    </span>
+                  </p>
                 </label>
                 <button
                   type="button"
                   onClick={() => removeItem(item.id)}
                   aria-label="Hapus item"
-                  className="text-xs font-bold text-rose-600 dark:text-rose-400 px-2 py-1"
+                  className="inline-flex items-center justify-center min-h-[44px] px-3 rounded-lg text-xs font-bold text-[#B91C1C] dark:text-[#F87171] hover:bg-rose-50 dark:hover:bg-rose-950/40 transition-colors"
                 >
                   Hapus
                 </button>

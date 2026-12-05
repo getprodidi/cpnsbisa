@@ -1,6 +1,8 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
+import { IconShield } from "@/components/Icons";
+import { AnimatedCheckIcon, BreathCalmWidget, StrictStepTrack } from "@/components/UiMoments";
 
 interface StrictPreFlightModalProps {
   packageTitle: string;
@@ -61,8 +63,9 @@ export function StrictPreFlightModal({
       <div className="w-full max-w-2xl rounded-3xl bg-white dark:bg-[#111827] border border-[#DCE4F0] dark:border-[#263348] shadow-2xl overflow-hidden my-4">
         {/* Header */}
         <div className="bg-[#121728] text-white p-5 sm:p-6 space-y-1.5">
-          <span className="inline-block px-3 py-1 rounded-full bg-[#D9FA4D] text-[#111318] text-xs font-extrabold">
-            🛡️ PERSIAPAN MODE UJIAN KETAT BKN
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-[#D9FA4D] text-[#111318] text-xs font-extrabold">
+            <IconShield className="w-3.5 h-3.5 shrink-0" />
+            <span>PERSIAPAN MODE UJIAN KETAT BKN</span>
           </span>
           <h2 className="text-lg sm:text-xl font-extrabold">{packageTitle}</h2>
           <p className="text-xs sm:text-sm text-slate-300">
@@ -73,9 +76,18 @@ export function StrictPreFlightModal({
         </div>
 
         <div className="p-5 sm:p-6 space-y-5">
+          {/* 3-Step Animated Verification Track */}
+          <StrictStepTrack
+            steps={[
+              { label: "Kamera Lokal", done: camReady },
+              { label: "Layar Penuh", done: fsReady },
+              { label: "Pakta Integritas", done: pledged },
+            ]}
+          />
+
           {/* Privacy assurance */}
           <div className="rounded-xl bg-[#DCFCE7] dark:bg-emerald-950/40 border border-emerald-300 dark:border-emerald-800 px-4 py-3 text-xs font-bold text-[#14532D] dark:text-emerald-200">
-            🔒 Privasi 100% Terjamin: Kamera hanya berjalan secara lokal di browser kamu sebagai
+            Privasi 100% Terjamin: Kamera hanya berjalan secara lokal di browser kamu sebagai
             pengawas mandiri. Tidak ada foto atau video yang direkam maupun dikirim ke server.
           </div>
 
@@ -88,8 +100,8 @@ export function StrictPreFlightModal({
             }`}
           >
             {strictBadgeEligible
-              ? "ℹ️ Ini pengumpulan pertama kamu di paket ini, jadi badge Terverifikasi masih bisa kamu dapat. Badge hanya diberikan sekali per paket: kalau kamera terputus atau kamu keluar layar penuh, badge tidak bisa diambil lagi di paket ini."
-              : "ℹ️ Kamu sudah pernah mengumpulkan paket ini. Sesi Mode Ketat ini tetap berjalan dengan pengawasan kamera & layar penuh, tetapi tidak lagi mendapat badge Terverifikasi karena pembahasan soalnya sudah terbuka."}
+              ? "Info: Ini pengumpulan pertama kamu di paket ini, jadi badge Terverifikasi masih bisa kamu dapat. Badge hanya diberikan sekali per paket: kalau kamera terputus atau kamu keluar layar penuh, badge tidak bisa diambil lagi di paket ini."
+              : "Info: Kamu sudah pernah mengumpulkan paket ini. Sesi Mode Ketat ini tetap berjalan dengan pengawasan kamera & layar penuh, tetapi tidak lagi mendapat badge Terverifikasi karena pembahasan soalnya sudah terbuka."}
           </div>
 
           {/* Step 1: Camera */}
@@ -102,17 +114,18 @@ export function StrictPreFlightModal({
                 </p>
               </div>
               {camReady ? (
-                <span className="px-2.5 py-1 rounded-full bg-[#DCFCE7] text-[#15803D] text-xs font-extrabold">
-                  ✓ Kamera Aktif
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#DCFCE7] text-[#15803D] text-xs font-extrabold">
+                  <AnimatedCheckIcon checked className="w-3.5 h-3.5" />
+                  <span>Kamera Aktif</span>
                 </span>
               ) : (
                 <button
                   type="button"
                   onClick={handleCamClick}
                   disabled={requestingCam}
-                  className="min-h-[38px] px-4 rounded-xl bg-[#1D5CE5] hover:bg-[#174AC0] text-white text-xs font-extrabold disabled:opacity-50"
+                  className="min-h-[44px] px-4 rounded-xl bg-[#1D5CE5] hover:bg-[#174AC0] text-white text-xs font-extrabold disabled:opacity-50 transition-colors"
                 >
-                  {requestingCam ? "Meminta Izin..." : "📷 Nyalakan Kamera"}
+                  {requestingCam ? "Meminta Izin..." : "Nyalakan Kamera"}
                 </button>
               )}
             </div>
@@ -151,16 +164,17 @@ export function StrictPreFlightModal({
               </p>
             </div>
             {fsReady ? (
-              <span className="px-2.5 py-1 rounded-full bg-[#DCFCE7] text-[#15803D] text-xs font-extrabold">
-                ✓ Siap Fokus
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#DCFCE7] text-[#15803D] text-xs font-extrabold">
+                <AnimatedCheckIcon checked className="w-3.5 h-3.5" />
+                <span>Siap Fokus</span>
               </span>
             ) : (
               <button
                 type="button"
                 onClick={onRequestFullscreen}
-                className="min-h-[38px] px-4 rounded-xl bg-[#121728] hover:bg-[#1E293B] text-[#D9FA4D] text-xs font-extrabold"
+                className="min-h-[44px] px-4 rounded-xl bg-[#121728] hover:bg-[#1E293B] text-[#D9FA4D] text-xs font-extrabold transition-colors"
               >
-                ⛶ Aktifkan Layar Penuh
+                Aktifkan Layar Penuh
               </button>
             )}
           </div>
@@ -179,6 +193,9 @@ export function StrictPreFlightModal({
               <strong>3 kali pelanggaran akan otomatis mengumpulkan ujian</strong>.
             </span>
           </label>
+
+          {/* Optional 4-second calm breathing focus aid */}
+          <BreathCalmWidget />
 
           {startError && (
             <p role="alert" className="text-xs font-bold text-rose-600 dark:text-rose-400">
@@ -201,15 +218,16 @@ export function StrictPreFlightModal({
               }}
               className="min-h-[44px] px-4 rounded-xl border border-[#DCE4F0] dark:border-[#263348] text-xs sm:text-sm font-bold text-[#475569] dark:text-slate-300 hover:border-rose-400 disabled:opacity-50"
             >
-              {cancelling ? "Membatalkan sesi..." : "← Kembali"}
+              {cancelling ? "Membatalkan sesi..." : "Kembali"}
             </button>
             <button
               type="button"
               disabled={!allReady || starting || cancelling}
               onClick={onConfirmStart}
-              className="min-h-[46px] px-6 rounded-xl bg-[#D9FA4D] hover:bg-[#C8F03A] disabled:opacity-40 text-[#111318] text-sm font-extrabold transition-colors"
+              className="inline-flex items-center justify-center gap-2 min-h-[46px] px-6 rounded-xl bg-[#D9FA4D] hover:bg-[#C8F03A] disabled:opacity-40 text-[#111318] text-sm font-extrabold transition-colors"
             >
-              {starting ? "Memuat soal ujian..." : "🛡️ Mulai Ujian Ketat Sekarang →"}
+              <IconShield className="w-4 h-4 shrink-0" />
+              <span>{starting ? "Memuat soal ujian..." : "Mulai Ujian Ketat Sekarang"}</span>
             </button>
           </div>
         </div>

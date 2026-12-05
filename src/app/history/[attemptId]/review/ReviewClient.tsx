@@ -5,6 +5,7 @@ import Link from "next/link";
 import { IconBookmark, IconChat, IconDownload, IconFlag, IconSearch } from "@/components/Icons";
 import { AiQuestionHelper } from "@/components/AiQuestionHelper";
 import { canRenderVisualOptions, QuestionStem, VisualOptionContent } from "@/components/FiguralDisplay";
+import { VoteBurstIndicator } from "@/components/UiMoments";
 
 export interface ReviewQuestionItem {
   id: string;
@@ -61,6 +62,7 @@ export function ReviewClient({ attemptId, packageTitle, questions }: ReviewClien
     Object.fromEntries(questions.map((q) => [q.id, q.bookmarked]))
   );
   const [comments, setComments] = useState<CommentItem[]>([]);
+  const [upvoteBurstById, setUpvoteBurstById] = useState<Record<string, number>>({});
   const [commentsLoading, setCommentsLoading] = useState(false);
   const [commentError, setCommentError] = useState("");
   const [newComment, setNewComment] = useState("");
@@ -218,6 +220,7 @@ export function ReviewClient({ attemptId, packageTitle, questions }: ReviewClien
   async function handleUpvote(commentId: string) {
     const res = await fetch(`/api/comments/${commentId}/upvote`, { method: "POST" });
     if (res.ok) {
+      setUpvoteBurstById((prev) => ({ ...prev, [commentId]: (prev[commentId] || 0) + 1 }));
       await loadComments(q.id);
     }
   }
@@ -653,18 +656,25 @@ export function ReviewClient({ attemptId, packageTitle, questions }: ReviewClien
                           type="button"
                           onClick={() => handleUpvote(c.id)}
                           aria-pressed={c.upvotedByMe}
-                          className={`min-h-[36px] px-2.5 rounded-lg border text-xs font-bold tabular-nums ${
+                          aria-label={`Tandai komentar membantu (${c.upvoteCount})`}
+                          className={`inline-flex items-center gap-1.5 min-h-[44px] px-3 rounded-lg border text-xs font-bold tabular-nums transition-colors ${
                             c.upvotedByMe
                               ? "border-[#1D5CE5] bg-[#E8F1FD] dark:bg-[#172554] text-[#174AC0] dark:text-[#60A5FA]"
-                              : "border-[#DCE4F0] dark:border-[#263348] text-[#475569] dark:text-[#94A3B8]"
+                              : "border-[#DCE4F0] dark:border-[#263348] text-[#475569] dark:text-[#94A3B8] hover:border-[#1D5CE5]"
                           }`}
                         >
-                          Bantu ({c.upvoteCount})
+                          <span>Bantu</span>
+                          <VoteBurstIndicator
+                            voted={c.upvotedByMe}
+                            burstKey={upvoteBurstById[c.id] || 0}
+                            count={c.upvoteCount}
+                            layout="row"
+                          />
                         </button>
                         <button
                           type="button"
                           onClick={() => setReplyingTo(replyingTo === c.id ? null : c.id)}
-                          className="min-h-[36px] px-2.5 rounded-lg text-xs font-semibold text-[#1D5CE5] dark:text-[#60A5FA] hover:underline"
+                          className="min-h-[44px] px-3 rounded-lg text-xs font-semibold text-[#1D5CE5] dark:text-[#60A5FA] hover:underline"
                         >
                           Balas
                         </button>

@@ -5,7 +5,8 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { AiQuestionHelper } from "@/components/AiQuestionHelper";
 import { canRenderVisualOptions, QuestionStem, VisualOptionContent } from "@/components/FiguralDisplay";
-import { IconCheckCircle, IconClock, IconDuel, IconLink, IconTrophy } from "@/components/Icons";
+import { IconClock, IconDuel, IconTrophy } from "@/components/Icons";
+import { CopyMorphIcon } from "@/components/UiMoments";
 import { DuelScoreCardExporter } from "@/components/DuelScoreCardExporter";
 import { ShareChallengeButton } from "@/components/ShareChallengeButton";
 import type { DuelStateDto } from "@/lib/duel";
@@ -302,17 +303,11 @@ export function DuelRoomClient({ initialState, currentUserId }: DuelRoomClientPr
               onClick={handleCopyLink}
               className="inline-flex items-center justify-center gap-2 min-h-[44px] px-4 rounded-xl bg-white text-[#111318] hover:bg-slate-100 text-xs sm:text-sm font-extrabold transition-colors"
             >
-              {copiedLink ? (
-                <>
-                  <IconCheckCircle className="w-4 h-4 text-[#15803D]" />
-                  <span>Link Disalin!</span>
-                </>
-              ) : (
-                <>
-                  <IconLink className="w-4 h-4" />
-                  <span>Salin Link Undangan</span>
-                </>
-              )}
+              <CopyMorphIcon
+                copied={copiedLink}
+                className={`w-4 h-4 ${copiedLink ? "text-[#15803D]" : "text-[#111318]"}`}
+              />
+              <span>{copiedLink ? "Link Disalin!" : "Salin Link Undangan"}</span>
             </button>
 
             <ShareChallengeButton

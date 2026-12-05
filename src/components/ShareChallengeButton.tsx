@@ -1,7 +1,8 @@
 "use client";
 
 import React, { useState } from "react";
-import { IconCheckCircle, IconClose, IconLink } from "@/components/Icons";
+import { IconClose, IconLink } from "@/components/Icons";
+import { CopyMorphIcon } from "@/components/UiMoments";
 
 interface ShareChallengeButtonProps {
   title: string;
@@ -109,16 +110,13 @@ export function ShareChallengeButton({
           <button
             type="button"
             onClick={handleCopy}
-            className="flex items-center justify-center gap-1.5 w-full min-h-[44px] px-3 rounded-xl bg-[#121728] text-white text-xs font-bold hover:bg-[#1E293B]"
+            className="flex items-center justify-center gap-2 w-full min-h-[44px] px-3 rounded-xl bg-[#121728] text-white text-xs font-bold hover:bg-[#1E293B] transition-colors"
           >
-            {copied ? (
-              <>
-                <IconCheckCircle className="w-4 h-4 text-[#4ADE80] shrink-0" />
-                <span>Teks Tantangan Disalin</span>
-              </>
-            ) : (
-              <span>Salin Teks Tantangan</span>
-            )}
+            <CopyMorphIcon
+              copied={copied}
+              className={`w-4 h-4 ${copied ? "text-[#4ADE80]" : "text-white"}`}
+            />
+            <span>{copied ? "Teks Tantangan Disalin" : "Salin Teks Tantangan"}</span>
           </button>
         </div>
       )}

@@ -4,6 +4,7 @@ import React, { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { CHAT_CHANNELS, ChatChannelId } from "@/lib/chat-moderation";
+import { AnimatedBellIcon } from "@/components/UiMoments";
 
 interface ChatUser {
   id: string;
@@ -156,6 +157,7 @@ export function CommunityChatWidget() {
 
   // Notification states
   const [notifEnabled, setNotifEnabled] = useState<boolean>(true);
+  const [bellRingKey, setBellRingKey] = useState<number>(0);
   const [unreadByChannel, setUnreadByChannel] = useState<Record<ChatChannelId, number>>({
     umum: 0,
     "bahas-soal": 0,
@@ -254,6 +256,7 @@ export function CommunityChatWidget() {
       } else {
         // Re-sync baseline silently when turning notifications back ON
         summaryInitializedRef.current = false;
+        setBellRingKey((k) => k + 1);
       }
       return next;
     });
@@ -583,12 +586,13 @@ export function CommunityChatWidget() {
                   aria-pressed={notifEnabled}
                   aria-label={notifEnabled ? "Matikan notifikasi chat baru" : "Aktifkan notifikasi chat baru"}
                   title={notifEnabled ? "Notifikasi chat baru AKTIF (klik untuk matikan)" : "Notifikasi chat baru NONAKTIF (klik untuk aktifkan)"}
-                  className={`min-h-[44px] px-3 rounded-full inline-flex items-center gap-1 text-[11px] font-extrabold transition-colors border ${
+                  className={`min-h-[44px] px-3 rounded-full inline-flex items-center gap-1.5 text-[11px] font-extrabold transition-colors border ${
                     notifEnabled
                       ? "bg-[#D9FA4D]/15 border-[#D9FA4D]/50 text-[#D9FA4D] hover:bg-[#D9FA4D]/25"
                       : "bg-white/10 border-white/15 text-slate-300 hover:bg-white/20"
                   }`}
                 >
+                  <AnimatedBellIcon enabled={notifEnabled} ringKey={bellRingKey} className="w-4 h-4" />
                   <span>{notifEnabled ? "Notif ON" : "Notif OFF"}</span>
                 </button>
                 <button
