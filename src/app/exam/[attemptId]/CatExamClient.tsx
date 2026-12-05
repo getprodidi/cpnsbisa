@@ -890,23 +890,15 @@ export function CatExamClient({
             })()}
           </div>
 
-          <div className="pt-4 border-t border-[#DCE4F0] dark:border-[#263348] flex flex-wrap items-center justify-between gap-2.5">
-            <button
-              type="button"
-              disabled={currentIdx === 0}
-              onClick={() => setCurrentIdx((i) => Math.max(0, i - 1))}
-              className="min-h-[44px] px-4 rounded-lg border border-[#DCE4F0] dark:border-[#263348] bg-white dark:bg-[#1E293B] disabled:opacity-45 text-sm font-semibold"
-            >
-              Sebelumnya
-            </button>
-
-            <div className="flex flex-wrap items-center gap-2">
+          <div className="pt-4 border-t border-[#DCE4F0] dark:border-[#263348] flex flex-col sm:flex-row sm:flex-wrap sm:items-center sm:justify-between gap-2.5">
+            {/* Utility tools row on mobile; inline group on sm+ */}
+            <div className="flex flex-wrap items-center gap-2 sm:order-2">
               <button
                 type="button"
                 disabled={undoStack.length === 0}
                 onClick={handleUndo}
                 title="Kembalikan perubahan jawaban terakhir (Ctrl+Z atau U)"
-                className="min-h-[44px] px-3.5 rounded-lg border border-[#DCE4F0] dark:border-[#263348] bg-white dark:bg-[#1E293B] text-[#0F172A] dark:text-slate-100 hover:border-[#1D5CE5] disabled:opacity-45 text-xs sm:text-sm font-semibold transition-colors"
+                className="flex-1 sm:flex-none inline-flex items-center justify-center min-h-[44px] px-3.5 rounded-xl border border-[#DCE4F0] dark:border-[#263348] bg-white dark:bg-[#1E293B] text-[#0F172A] dark:text-slate-100 hover:border-[#1D5CE5] active:bg-[#F1F5F9] dark:active:bg-[#27354A] disabled:opacity-45 text-xs sm:text-sm font-semibold transition-colors"
               >
                 Undo{undoStack.length > 0 ? ` (${undoStack.length})` : ""}
               </button>
@@ -916,7 +908,7 @@ export function CatExamClient({
                   type="button"
                   onClick={handleClearOption}
                   title="Kosongkan pilihan pada soal ini (Backspace)"
-                  className="min-h-[44px] px-3.5 rounded-lg border border-[#DCE4F0] dark:border-[#263348] bg-white dark:bg-[#1E293B] text-[#475569] dark:text-slate-300 hover:border-rose-400 hover:text-[#B91C1C] dark:hover:text-[#F87171] text-xs sm:text-sm font-semibold transition-colors"
+                  className="flex-1 sm:flex-none inline-flex items-center justify-center min-h-[44px] px-3.5 rounded-xl border border-[#DCE4F0] dark:border-[#263348] bg-white dark:bg-[#1E293B] text-[#475569] dark:text-slate-300 hover:border-rose-400 hover:text-[#B91C1C] dark:hover:text-[#F87171] active:bg-rose-50 dark:active:bg-rose-950/40 text-xs sm:text-sm font-semibold transition-colors"
                 >
                   Kosongkan
                 </button>
@@ -926,21 +918,33 @@ export function CatExamClient({
                 type="button"
                 onClick={handleToggleFlag}
                 aria-pressed={currentState.isFlagged}
-                className={`inline-flex items-center gap-1.5 min-h-[44px] px-4 rounded-lg border text-sm font-semibold transition-colors ${
+                className={`flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 min-h-[44px] px-3.5 sm:px-4 rounded-xl border text-xs sm:text-sm font-semibold transition-colors active:scale-[0.99] ${
                   currentState.isFlagged
                     ? "bg-[#FEF3C7] dark:bg-amber-950/60 border-amber-400 text-[#92400E] dark:text-[#FACC15]"
                     : "border-[#DCE4F0] dark:border-[#263348] hover:border-amber-400"
                 }`}
               >
-                <IconFlag className="w-4 h-4" />
+                <IconFlag aria-hidden="true" className="w-4 h-4 shrink-0" />
                 <span>{currentState.isFlagged ? "Ditandai Ragu" : "Ragu-ragu"}</span>
+              </button>
+            </div>
+
+            {/* Primary navigation row locked 50/50 on mobile; split edges on sm+ */}
+            <div className="grid grid-cols-2 sm:contents gap-2.5">
+              <button
+                type="button"
+                disabled={currentIdx === 0}
+                onClick={() => setCurrentIdx((i) => Math.max(0, i - 1))}
+                className="sm:order-1 inline-flex items-center justify-center min-h-[46px] sm:min-h-[44px] px-4 rounded-xl border border-[#CBD5E1] dark:border-[#334155] bg-white dark:bg-[#1E293B] hover:border-[#1D5CE5] active:bg-[#F1F5F9] dark:active:bg-[#27354A] disabled:opacity-45 text-sm font-semibold transition-colors"
+              >
+                Sebelumnya
               </button>
 
               {currentIdx < questions.length - 1 ? (
                 <button
                   type="button"
                   onClick={() => setCurrentIdx((i) => Math.min(questions.length - 1, i + 1))}
-                  className="min-h-[44px] px-5 rounded-lg bg-[#1D5CE5] hover:bg-[#174AC0] text-white text-sm font-semibold transition-colors"
+                  className="sm:order-3 inline-flex items-center justify-center min-h-[46px] sm:min-h-[44px] px-4 sm:px-5 rounded-xl bg-[#1D5CE5] hover:bg-[#174AC0] active:bg-[#143FA6] active:scale-[0.99] text-white text-sm font-semibold transition-all"
                 >
                   Simpan &amp; Lanjut
                 </button>
@@ -951,7 +955,7 @@ export function CatExamClient({
                     setReviewTab(emptyCount > 0 ? "empty" : flaggedCount > 0 ? "flagged" : "all");
                     setConfirmOpen(true);
                   }}
-                  className="min-h-[44px] px-5 rounded-lg bg-[#15803D] hover:bg-green-800 text-white text-sm font-semibold transition-colors"
+                  className="sm:order-3 inline-flex items-center justify-center min-h-[46px] sm:min-h-[44px] px-4 sm:px-5 rounded-xl bg-[#15803D] hover:bg-green-800 active:bg-green-900 active:scale-[0.99] text-white text-sm font-semibold transition-all"
                 >
                   Review &amp; Selesai
                 </button>

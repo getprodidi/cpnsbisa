@@ -316,7 +316,7 @@ export function AppShell({ user, mode, title, children }: AppShellProps) {
       {/* Main Column */}
       <div className="flex-1 min-w-0 flex flex-col">
         {/* Top Bar */}
-        <header className="sticky top-0 z-30 bg-white dark:bg-[#111827] border-b border-[#DCE4F0] dark:border-[#263348] px-4 lg:px-6 h-16 flex items-center justify-between gap-3">
+        <header className="sticky top-0 z-30 bg-white dark:bg-[#111827] border-b border-[#DCE4F0] dark:border-[#263348] px-3 sm:px-4 lg:px-6 h-14 sm:h-16 flex items-center justify-between gap-2 sm:gap-3">
           <div className="flex items-center gap-2 sm:gap-3 min-w-0">
             <button
               ref={triggerRef}
@@ -324,7 +324,7 @@ export function AppShell({ user, mode, title, children }: AppShellProps) {
               onClick={() => setMobileOpen(true)}
               aria-label="Buka menu navigasi"
               aria-expanded={mobileOpen}
-              className="lg:hidden inline-flex items-center gap-1.5 min-h-[44px] px-2.5 rounded-lg border border-[#DCE4F0] dark:border-[#263348] text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 text-sm font-medium"
+              className="lg:hidden inline-flex items-center gap-1.5 min-h-[44px] px-2.5 rounded-lg border border-[#DCE4F0] dark:border-[#263348] text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 active:bg-slate-200 dark:active:bg-slate-700 text-xs sm:text-sm font-semibold shrink-0 transition-colors"
             >
               <IconMenu className="w-5 h-5" />
               <span>Menu</span>
@@ -340,11 +340,11 @@ export function AppShell({ user, mode, title, children }: AppShellProps) {
               <IconMenu className="w-5 h-5" />
             </button>
 
-            <h1 className="text-base sm:text-lg font-bold truncate">{title}</h1>
+            <h1 className="text-sm sm:text-lg font-extrabold tracking-tight truncate">{title}</h1>
           </div>
 
-          <div className="flex items-center gap-2 sm:gap-3">
-            <form onSubmit={handleSearchSubmit} className="hidden md:flex items-center relative">
+          <div className="flex items-center gap-1.5 sm:gap-3 shrink-0">
+            <form onSubmit={handleSearchSubmit} className="hidden lg:flex items-center relative">
               <label htmlFor="topbar-search" className="sr-only">
                 Cari paket latihan
               </label>
@@ -355,7 +355,7 @@ export function AppShell({ user, mode, title, children }: AppShellProps) {
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
                 placeholder="Cari tryout atau materi..."
-                className="w-56 lg:w-64 pl-9 pr-3 py-2 rounded-lg text-sm bg-[#F4F7FB] dark:bg-[#1E293B] border border-[#DCE4F0] dark:border-[#263348] text-[#0F172A] dark:text-[#F8FAFC] placeholder:text-[#475569] dark:placeholder:text-[#94A3B8]"
+                className="w-56 xl:w-64 min-h-[44px] pl-9 pr-3 py-2 rounded-lg text-sm bg-[#F4F7FB] dark:bg-[#1E293B] border border-[#DCE4F0] dark:border-[#263348] text-[#0F172A] dark:text-[#F8FAFC] placeholder:text-[#475569] dark:placeholder:text-[#94A3B8]"
               />
             </form>
 
@@ -365,7 +365,8 @@ export function AppShell({ user, mode, title, children }: AppShellProps) {
 
             <Link
               href="/profile"
-              className="flex items-center gap-2.5 min-h-[44px] pl-1.5 pr-2.5 rounded-lg text-[#0F172A] dark:text-[#F8FAFC] hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+              aria-label={`Profil ${user.name}`}
+              className="flex items-center justify-center sm:justify-start gap-2.5 min-h-[44px] min-w-[44px] p-1 sm:pl-1.5 sm:pr-2.5 rounded-lg text-[#0F172A] dark:text-[#F8FAFC] hover:bg-slate-100 dark:hover:bg-slate-800 active:bg-slate-200 dark:active:bg-slate-700 transition-colors"
             >
               <span className="w-9 h-9 rounded-full bg-[#1D5CE5] text-white flex items-center justify-center text-xs font-bold shrink-0">
                 {getInitials(user.name)}
@@ -397,29 +398,31 @@ export function AppShell({ user, mode, title, children }: AppShellProps) {
           <ul className="grid grid-cols-4 gap-1">
             {(mode === "admin"
               ? [
-                  { href: "/admin", label: "Traffic", icon: <IconChart className="w-5 h-5" />, exact: true },
-                  { href: "/admin/packages", label: "Paket", icon: <IconExam className="w-5 h-5" /> },
-                  { href: "/admin/questions/import", label: "Import", icon: <IconUpload className="w-5 h-5" /> },
-                  { href: "/admin/reports", label: "Laporan", icon: <IconFlag className="w-5 h-5" /> },
+                  { href: "/admin", label: "Traffic", icon: <IconChart className="w-5 h-5" />, exact: true, prefixes: [] as string[] },
+                  { href: "/admin/packages", label: "Paket", icon: <IconExam className="w-5 h-5" />, exact: false, prefixes: [] as string[] },
+                  { href: "/admin/questions/import", label: "Import", icon: <IconUpload className="w-5 h-5" />, exact: false, prefixes: [] as string[] },
+                  { href: "/admin/reports", label: "Laporan", icon: <IconFlag className="w-5 h-5" />, exact: false, prefixes: [] as string[] },
                 ]
               : [
-                  { href: "/dashboard", label: "Beranda", icon: <IconDashboard className="w-5 h-5" />, exact: true },
-                  { href: "/materials", label: "Materi", icon: <IconBook className="w-5 h-5" /> },
-                  { href: "/tryouts/skd", label: "Tryout", icon: <IconExam className="w-5 h-5" /> },
-                  { href: "/leaderboard", label: "Peringkat", icon: <IconTrophy className="w-5 h-5" /> },
+                  { href: "/dashboard", label: "Beranda", icon: <IconDashboard className="w-5 h-5" />, exact: true, prefixes: [] as string[] },
+                  { href: "/materials", label: "Materi", icon: <IconBook className="w-5 h-5" />, exact: false, prefixes: ["/flashcards"] },
+                  { href: "/tryouts/skd", label: "Tryout", icon: <IconExam className="w-5 h-5" />, exact: false, prefixes: ["/tryouts", "/tryout-akbar", "/drill", "/daily", "/duel"] },
+                  { href: "/leaderboard", label: "Peringkat", icon: <IconTrophy className="w-5 h-5" />, exact: false, prefixes: ["/progress", "/history"] },
                 ]
             ).map((item) => {
-              const active = isActive(item.href, item.exact);
+              const active =
+                isActive(item.href, item.exact) ||
+                item.prefixes.some((p) => pathname === p || pathname.startsWith(`${p}/`));
               return (
                 <li key={item.href}>
                   <Link
                     href={item.href}
                     prefetch={false}
                     aria-current={active ? "page" : undefined}
-                    className={`flex flex-col items-center justify-center min-h-[48px] rounded-xl text-[11px] font-semibold gap-0.5 transition-colors ${
+                    className={`flex flex-col items-center justify-center min-h-[48px] rounded-xl text-[11px] font-semibold gap-0.5 transition-colors active:scale-[0.97] ${
                       active
-                        ? "bg-[#E8F1FD] dark:bg-[#172554] text-[#174AC0] dark:text-[#60A5FA]"
-                        : "text-[#475569] dark:text-[#94A3B8]"
+                        ? "bg-[#E8F1FD] dark:bg-[#172554] text-[#174AC0] dark:text-[#60A5FA] font-bold"
+                        : "text-[#475569] dark:text-[#94A3B8] hover:bg-slate-100 dark:hover:bg-slate-800/70"
                     }`}
                   >
                     {item.icon}

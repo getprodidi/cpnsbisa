@@ -53,16 +53,16 @@ export default async function TryoutsSkbPage({
 
   return (
     <AppShell user={user} mode="member" title="Latihan SKB per Formasi">
-      <div className="space-y-6">
-        <div className="bg-white dark:bg-[#111827] border border-[#DCE4F0] dark:border-[#263348] rounded-2xl p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div className="space-y-4 sm:space-y-6">
+        <div className="bg-white dark:bg-[#111827] border border-[#DCE4F0] dark:border-[#263348] rounded-2xl p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-3.5 sm:gap-4">
           <div className="space-y-0.5">
-            <div className="flex items-center gap-2">
-              <h2 className="text-lg font-extrabold">Latihan SKB per Formasi</h2>
+            <div className="flex flex-wrap items-center gap-2">
+              <h2 className="text-base sm:text-lg font-extrabold">Latihan SKB per Formasi</h2>
               <span className="px-2 py-0.5 rounded-full bg-[#E8F1FD] dark:bg-[#172554] text-[#174AC0] dark:text-[#60A5FA] text-xs font-bold tabular-nums">
                 {packages.length} Paket
               </span>
             </div>
-            <p className="text-sm text-[#475569] dark:text-[#94A3B8]">
+            <p className="text-xs sm:text-sm text-[#475569] dark:text-[#94A3B8]">
               Soal kompetensi teknis sesuai regulasi &amp; jabatan fungsional targetmu.
             </p>
           </div>
@@ -80,14 +80,17 @@ export default async function TryoutsSkbPage({
         </div>
 
         {packages.length === 0 ? (
-          <div className="bg-white dark:bg-[#111827] border border-[#DCE4F0] dark:border-[#263348] rounded-2xl p-8 text-center space-y-2">
+          <div className="bg-white dark:bg-[#111827] border border-[#DCE4F0] dark:border-[#263348] rounded-2xl p-6 sm:p-8 text-center space-y-2">
             <p className="font-bold">Belum ada paket SKB untuk formasi ini.</p>
-            <Link href="/tryouts/skb" className="text-sm font-semibold text-[#1D5CE5] dark:text-[#60A5FA] hover:underline">
+            <Link
+              href="/tryouts/skb"
+              className="inline-flex items-center justify-center min-h-[44px] px-3 text-sm font-semibold text-[#1D5CE5] dark:text-[#60A5FA] hover:underline"
+            >
               Lihat semua formasi SKB
             </Link>
           </div>
         ) : (
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-5">
             {packages.map((pkg) => {
               const pkgAttempts = userAttempts.filter((a) => a.packageId === pkg.id);
               const best = pkgAttempts
@@ -98,13 +101,13 @@ export default async function TryoutsSkbPage({
               return (
                 <article
                   key={pkg.id}
-                  className={`bg-white dark:bg-[#111827] border rounded-2xl p-6 flex flex-col justify-between gap-5 ${
+                  className={`bg-white dark:bg-[#111827] border rounded-2xl p-4 sm:p-6 flex flex-col justify-between gap-4 sm:gap-5 ${
                     isTargetPkg
                       ? "border-[#1D5CE5] dark:border-[#60A5FA]"
                       : "border-[#DCE4F0] dark:border-[#263348]"
                   }`}
                 >
-                  <div className="space-y-3">
+                  <div className="space-y-2.5 sm:space-y-3">
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <span className="px-2.5 py-0.5 rounded-md bg-[#E8F1FD] dark:bg-[#172554] text-[#174AC0] dark:text-[#60A5FA] text-xs font-bold">
                         {pkg.formasi?.name || "SKB Umum"}
@@ -119,8 +122,8 @@ export default async function TryoutsSkbPage({
                         </span>
                       )}
                     </div>
-                    <h3 className="text-lg font-extrabold">{pkg.title}</h3>
-                    <p className="text-sm text-[#475569] dark:text-[#94A3B8] leading-relaxed">
+                    <h3 className="text-base sm:text-lg font-extrabold leading-snug">{pkg.title}</h3>
+                    <p className="text-xs sm:text-sm text-[#475569] dark:text-[#94A3B8] leading-relaxed">
                       {pkg.description}
                     </p>
                     <p className="text-xs font-medium text-[#475569] dark:text-[#94A3B8]">
@@ -128,7 +131,7 @@ export default async function TryoutsSkbPage({
                     </p>
                   </div>
 
-                  <div className="pt-4 border-t border-[#DCE4F0] dark:border-[#263348] flex flex-wrap items-center justify-between gap-3">
+                  <div className="pt-3.5 sm:pt-4 border-t border-[#DCE4F0] dark:border-[#263348] flex flex-col sm:flex-row sm:flex-wrap sm:items-center sm:justify-between gap-2.5 sm:gap-3">
                     <StartExamButton
                       packageId={pkg.id}
                       label={best ? "Latihan Ulang SKB" : "Mulai Latihan SKB"}
@@ -137,7 +140,7 @@ export default async function TryoutsSkbPage({
                     {best && (
                       <Link
                         href={`/history/${best.id}/review`}
-                        className="text-sm font-semibold text-[#1D5CE5] dark:text-[#60A5FA] hover:underline"
+                        className="w-full sm:w-auto inline-flex items-center justify-center min-h-[44px] px-4 rounded-xl border border-[#DCE4F0] dark:border-[#263348] bg-[#F8FAFC] dark:bg-[#1E293B] hover:border-[#1D5CE5] active:bg-[#E8F1FD] dark:active:bg-[#172554] text-sm font-semibold text-[#1D5CE5] dark:text-[#60A5FA] transition-colors sm:border-0 sm:bg-transparent sm:dark:bg-transparent sm:px-2 sm:hover:underline"
                       >
                         Pembahasan
                       </Link>

@@ -246,20 +246,20 @@ export default async function AttemptResultPage({
           </div>
 
           {/* Clean Primary Next-Step Strip */}
-          <div className="px-5 sm:px-6 py-4 border-t border-[#DCE4F0] dark:border-[#263348] flex flex-wrap items-center justify-between gap-3">
-            <div className="flex flex-wrap items-center gap-2.5">
+          <div className="px-4 sm:px-6 py-4 border-t border-[#DCE4F0] dark:border-[#263348] flex flex-col sm:flex-row sm:flex-wrap sm:items-center sm:justify-between gap-2.5 sm:gap-3">
+            <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-2.5 w-full sm:w-auto">
               <Link
                 href={`/history/${attempt.id}/review`}
-                className="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 rounded-lg bg-[#1D5CE5] hover:bg-[#174AC0] text-white text-sm font-semibold transition-colors"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 min-h-[46px] sm:min-h-[44px] px-5 rounded-xl bg-[#1D5CE5] hover:bg-[#174AC0] active:bg-[#143FA6] active:scale-[0.99] text-white text-sm font-semibold transition-all"
               >
-                <IconBook className="w-4 h-4 shrink-0" />
+                <IconBook aria-hidden="true" className="w-4 h-4 shrink-0" />
                 <span>Buka Pembahasan &amp; Diskusi</span>
               </Link>
               <Link
                 href={`/leaderboard?package=${attempt.package.slug}`}
-                className="inline-flex items-center justify-center gap-2 min-h-[44px] px-4 rounded-lg border border-[#DCE4F0] dark:border-[#263348] bg-white dark:bg-[#1E293B] text-[#0F172A] dark:text-slate-100 text-sm font-semibold hover:border-[#1D5CE5] transition-colors"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 min-h-[44px] px-4 rounded-xl border border-[#CBD5E1] dark:border-[#334155] bg-white dark:bg-[#1E293B] text-[#0F172A] dark:text-slate-100 text-sm font-semibold hover:border-[#1D5CE5] active:bg-[#F1F5F9] dark:active:bg-[#27354A] transition-colors"
               >
-                <IconTrophy className="w-4 h-4 shrink-0" />
+                <IconTrophy aria-hidden="true" className="w-4 h-4 shrink-0" />
                 <span>Leaderboard</span>
               </Link>
             </div>

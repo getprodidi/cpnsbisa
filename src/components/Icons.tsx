@@ -2,6 +2,7 @@ import React from "react";
 
 interface IconProps {
   className?: string;
+  "aria-hidden"?: boolean | "true" | "false";
 }
 
 interface LogoMarkProps extends IconProps {

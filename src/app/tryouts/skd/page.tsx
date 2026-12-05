@@ -109,9 +109,9 @@ export default async function TryoutsSkdPage({
     return (
       <article
         key={pkg.id}
-        className="bg-white dark:bg-[#111827] border border-[#DCE4F0] dark:border-[#263348] rounded-2xl p-6 flex flex-col justify-between gap-5"
+        className="bg-white dark:bg-[#111827] border border-[#DCE4F0] dark:border-[#263348] rounded-2xl p-4 sm:p-6 flex flex-col justify-between gap-4 sm:gap-5"
       >
-        <div className="space-y-3">
+        <div className="space-y-2.5 sm:space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <span
               className={`px-2.5 py-0.5 rounded-md text-xs font-bold ${
@@ -133,37 +133,37 @@ export default async function TryoutsSkdPage({
             )}
           </div>
 
-          <h3 className="text-lg font-extrabold">{pkg.title}</h3>
-          <p className="text-sm text-[#475569] dark:text-[#94A3B8] leading-relaxed">
+          <h3 className="text-base sm:text-lg font-extrabold leading-snug">{pkg.title}</h3>
+          <p className="text-xs sm:text-sm text-[#475569] dark:text-[#94A3B8] leading-relaxed">
             {pkg.description}
           </p>
 
-          <div className="flex flex-wrap gap-2 pt-1 text-xs font-medium text-[#475569] dark:text-[#94A3B8]">
+          <div className="flex flex-wrap gap-1.5 sm:gap-2 pt-0.5 text-xs font-medium text-[#475569] dark:text-[#94A3B8]">
             <span className="px-2.5 py-1 rounded-lg bg-[#F4F7FB] dark:bg-[#1E293B]">
               {pkg._count.questions} soal
             </span>
             <span className="px-2.5 py-1 rounded-lg bg-[#F4F7FB] dark:bg-[#1E293B]">
-              Durasi {pkg.durationMinutes} menit
+              {pkg.durationMinutes} menit
             </span>
             {Object.entries(pg).map(([k, v]) => (
               <span key={k} className="px-2.5 py-1 rounded-lg bg-[#F4F7FB] dark:bg-[#1E293B]">
                 PG {k}: {v}
               </span>
             ))}
-            {!isMini && (
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#121728] text-[#D9FA4D] font-bold tabular-nums">
-                <IconShield className="w-3.5 h-3.5 shrink-0" />
-                <span>Mode Ketat: {pkgStrictRemaining}/3 minggu ini</span>
+            {!isMini && openAttempt && (
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#121728] dark:bg-[#1E293B] border border-[#121728] dark:border-[#D9FA4D]/50 text-[#D9FA4D] font-bold tabular-nums">
+                <IconShield aria-hidden="true" className="w-3.5 h-3.5 shrink-0" />
+                <span>Ketat: {pkgStrictRemaining}/3</span>
               </span>
             )}
           </div>
         </div>
 
-        <div className="pt-4 border-t border-[#DCE4F0] dark:border-[#263348] flex flex-wrap items-center justify-between gap-3">
+        <div className="pt-3.5 sm:pt-4 border-t border-[#DCE4F0] dark:border-[#263348] flex flex-col sm:flex-row sm:flex-wrap sm:items-center sm:justify-between gap-2.5 sm:gap-3">
           {openAttempt ? (
             <Link
               href={`/exam/${openAttempt.id}`}
-              className="inline-flex items-center justify-center min-h-[44px] px-4 rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-sm font-semibold"
+              className="w-full sm:w-auto inline-flex items-center justify-center min-h-[46px] sm:min-h-[44px] px-4 rounded-xl bg-[#B45309] hover:bg-[#92400E] active:bg-[#78350F] active:scale-[0.99] text-white text-sm font-semibold transition-all"
             >
               Lanjutkan Sesi Berjalan
             </Link>
@@ -181,7 +181,7 @@ export default async function TryoutsSkdPage({
           {bestSubmitted && (
             <Link
               href={`/history/${bestSubmitted.id}/review`}
-              className="inline-flex items-center min-h-[44px] text-sm font-semibold text-[#1D5CE5] dark:text-[#60A5FA] hover:underline"
+              className="w-full sm:w-auto inline-flex items-center justify-center min-h-[44px] px-4 rounded-xl border border-[#DCE4F0] dark:border-[#263348] bg-[#F8FAFC] dark:bg-[#1E293B] hover:border-[#1D5CE5] active:bg-[#E8F1FD] dark:active:bg-[#172554] text-sm font-semibold text-[#1D5CE5] dark:text-[#60A5FA] transition-colors sm:border-0 sm:bg-transparent sm:dark:bg-transparent sm:px-2 sm:hover:underline"
             >
               Pembahasan Terakhir
             </Link>
@@ -193,64 +193,61 @@ export default async function TryoutsSkdPage({
 
   return (
     <AppShell user={user} mode="member" title="Tryout SKD & Mini Drill">
-      <div className="space-y-6">
+      <div className="space-y-4 sm:space-y-6">
         {/* Banner Tryout Akbar Mingguan */}
-        <section className="rounded-2xl bg-[#121728] text-white p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border border-[#263348]">
+        <section className="rounded-2xl bg-[#121728] text-white p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3.5 sm:gap-4 border border-[#263348]">
           <div className="space-y-1">
             <span className="inline-block px-2.5 py-0.5 rounded-full bg-[#D9FA4D] text-[#111318] text-[11px] font-extrabold">
               EVENT SERENTAK MINGGUAN
             </span>
-            <h2 className="text-base sm:text-lg font-extrabold">
+            <h2 className="text-base sm:text-lg font-extrabold leading-snug">
               Tryout Akbar Nasional CPNS 2026 + Kartu Skor 9:16
             </h2>
-            <p className="text-xs text-slate-300">
+            <p className="text-xs text-slate-300 leading-relaxed">
               Adu skor serentak minggu ini, pantau peringkat nasional mingguan, dan unduh kartu skor siap share ke IG Story / TikTok.
             </p>
           </div>
           <Link
             href="/tryout-akbar"
-            className="inline-flex items-center justify-center min-h-[44px] px-4 rounded-xl bg-[#D9FA4D] hover:bg-[#C8F03A] text-[#111318] text-xs font-extrabold shrink-0 transition-colors"
+            className="w-full sm:w-auto inline-flex items-center justify-center min-h-[44px] px-4 rounded-xl bg-[#D9FA4D] hover:bg-[#C8F03A] active:bg-[#B8E028] text-[#111318] text-xs sm:text-sm font-extrabold shrink-0 transition-colors"
           >
             Buka Tryout Akbar
           </Link>
         </section>
 
-        <div className="bg-white dark:bg-[#111827] border border-[#DCE4F0] dark:border-[#263348] rounded-2xl p-5 space-y-4">
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-            <div>
+        <div className="bg-white dark:bg-[#111827] border border-[#DCE4F0] dark:border-[#263348] rounded-2xl p-4 sm:p-5 space-y-3.5 sm:space-y-4">
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 sm:gap-4">
+            <div className="space-y-1.5">
               <div className="flex flex-wrap items-center gap-2">
-                <h2 className="text-lg font-extrabold">Paket Simulasi CAT SKD (100% Gratis)</h2>
-                <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#121728] text-[#D9FA4D] text-[11px] font-extrabold">
-                  <IconShield className="w-3.5 h-3.5 shrink-0" />
-                  <span>Mode Ketat: 3x/Minggu per Paket SKD</span>
-                </span>
-                <span className="px-2.5 py-0.5 rounded-full bg-[#DCFCE7] dark:bg-emerald-950/60 text-[#15803D] dark:text-emerald-300 text-[11px] font-extrabold">
-                  Update +100 Soal Baru Tiap 07.00 WIB
+                <h2 className="text-base sm:text-lg font-extrabold">Paket Simulasi CAT SKD (100% Gratis)</h2>
+                <span className="px-2.5 py-0.5 rounded-md bg-[#DCFCE7] dark:bg-emerald-950/60 text-[#15803D] dark:text-emerald-300 text-[11px] font-extrabold">
+                  Update +100 Soal / 07.00 WIB
                 </span>
               </div>
-              <p className="text-sm text-[#475569] dark:text-[#94A3B8] mt-1">
-                Pilih Mode Standar tanpa batas atau <strong>Mode Ketat BKN</strong> (maks 3x/minggu di
-                tiap paket SKD, wajib Fullscreen &amp; On-Cam lokal) untuk mendapat badge Terverifikasi.
-                Badge hanya diberikan pada pengumpulan pertama di tiap paket.
+              <p className="text-xs sm:text-sm text-[#475569] dark:text-[#94A3B8] leading-relaxed">
+                Mode Standar bebas diulang. <strong>Mode Ketat BKN</strong> (maks 3x/minggu per paket, wajib Fullscreen &amp; On-Cam lokal) memberi badge Terverifikasi pada pengumpulan pertama.
               </p>
             </div>
             <Link
               href="/materials"
-              className="inline-flex items-center justify-center min-h-[44px] px-4 rounded-lg border border-[#DCE4F0] dark:border-[#263348] text-sm font-semibold hover:border-[#1D5CE5] shrink-0"
+              className="w-full md:w-auto inline-flex items-center justify-center min-h-[44px] px-4 rounded-xl border border-[#CBD5E1] dark:border-[#334155] bg-[#F8FAFC] dark:bg-[#1E293B] hover:border-[#1D5CE5] active:bg-[#E8F1FD] dark:active:bg-[#172554] text-sm font-semibold transition-colors shrink-0"
             >
               Baca Rangkuman Dulu
             </Link>
           </div>
 
-          {/* Subtest Filter Tabs */}
-          <div className="flex flex-wrap items-center gap-2 pt-3 border-t border-[#DCE4F0] dark:border-[#263348]">
+          {/* Subtest Filter Tabs (single horizontal swipe row on mobile to keep first card above the fold) */}
+          <nav
+            aria-label="Filter kategori tryout SKD"
+            className="flex items-center gap-2 pt-3 border-t border-[#DCE4F0] dark:border-[#263348] overflow-x-auto no-scrollbar pb-0.5 -mx-1 px-1 sm:flex-wrap sm:overflow-visible sm:pb-0 sm:mx-0 sm:px-0"
+          >
             {[
               { id: "all", label: `Semua (${tabCounts.all})` },
-              { id: "skd", label: `Tryout Full SKD (${tabCounts.skd})` },
+              { id: "skd", label: `Full SKD (${tabCounts.skd})` },
               { id: "twk", label: `TWK (${tabCounts.twk})` },
               { id: "tiu", label: `TIU (${tabCounts.tiu})` },
               { id: "tkp", label: `TKP (${tabCounts.tkp})` },
-              { id: "figural", label: `Figural Visual (${tabCounts.figural})` },
+              { id: "figural", label: `Figural (${tabCounts.figural})` },
             ].map((item) => {
               const isAct = activeTab === item.id;
               const href =
@@ -266,7 +263,8 @@ export default async function TryoutsSkdPage({
                 <a
                   key={item.id}
                   href={href}
-                  className={`inline-flex items-center min-h-[44px] px-3.5 rounded-full text-xs font-extrabold transition-colors ${
+                  aria-current={isAct ? "page" : undefined}
+                  className={`shrink-0 whitespace-nowrap inline-flex items-center min-h-[44px] px-3.5 rounded-full text-xs font-extrabold transition-colors active:scale-[0.98] ${
                     isAct
                       ? "bg-[#1D5CE5] text-white"
                       : "bg-[#F4F7FB] dark:bg-[#1E293B] text-[#334155] dark:text-slate-200 border border-[#DCE4F0] dark:border-[#263348] hover:border-[#1D5CE5]"
@@ -276,31 +274,37 @@ export default async function TryoutsSkdPage({
                 </a>
               );
             })}
-          </div>
+          </nav>
         </div>
 
         {query && (
-          <div className="flex items-center gap-2 text-sm">
+          <div className="flex flex-wrap items-center gap-2 text-sm">
             <span>
               Hasil pencarian untuk <strong>{q}</strong> ({filtered.length} paket)
             </span>
-            <Link href="/tryouts/skd" className="text-[#1D5CE5] dark:text-[#60A5FA] font-semibold hover:underline">
+            <Link
+              href="/tryouts/skd"
+              className="inline-flex items-center min-h-[44px] px-2 text-[#1D5CE5] dark:text-[#60A5FA] font-semibold hover:underline"
+            >
               Reset filter
             </Link>
           </div>
         )}
 
         {filtered.length === 0 ? (
-          <div className="bg-white dark:bg-[#111827] border border-[#DCE4F0] dark:border-[#263348] rounded-2xl p-8 text-center space-y-2">
+          <div className="bg-white dark:bg-[#111827] border border-[#DCE4F0] dark:border-[#263348] rounded-2xl p-6 sm:p-8 text-center space-y-2">
             <p className="font-bold">Tidak ada paket yang cocok dengan kata kunci tersebut.</p>
-            <Link href="/tryouts/skd" className="text-sm font-semibold text-[#1D5CE5] dark:text-[#60A5FA] hover:underline">
+            <Link
+              href="/tryouts/skd"
+              className="inline-flex items-center justify-center min-h-[44px] px-3 text-sm font-semibold text-[#1D5CE5] dark:text-[#60A5FA] hover:underline"
+            >
               Tampilkan semua paket SKD
             </Link>
           </div>
         ) : (
-          <div className="space-y-8">
+          <div className="space-y-6 sm:space-y-8">
             {skdTerpaduPackages.length > 0 && (
-              <section className="space-y-4">
+              <section className="space-y-3.5 sm:space-y-4">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div>
                     <div className="flex items-center gap-2.5">
@@ -316,7 +320,7 @@ export default async function TryoutsSkdPage({
                     </p>
                   </div>
                 </div>
-                <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-5">
                   {skdTerpaduPackages.map(renderPackageCard)}
                 </div>
               </section>
@@ -325,7 +329,7 @@ export default async function TryoutsSkdPage({
             {skdTerpaduPackages.length > 0 && miniDrillPackages.length > 0 && (
               <div className="relative flex items-center py-1">
                 <div className="flex-grow border-t border-[#DCE4F0] dark:border-[#263348]" />
-                <span className="mx-3 text-[11px] font-bold uppercase tracking-wider text-[#64748B] dark:text-[#94A3B8]">
+                <span className="mx-3 text-[11px] font-bold uppercase tracking-wider text-[#475569] dark:text-[#94A3B8]">
                   Latihan Tambahan
                 </span>
                 <div className="flex-grow border-t border-[#DCE4F0] dark:border-[#263348]" />
@@ -333,7 +337,7 @@ export default async function TryoutsSkdPage({
             )}
 
             {miniDrillPackages.length > 0 && (
-              <section className="space-y-4">
+              <section className="space-y-3.5 sm:space-y-4">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div>
                     <div className="flex items-center gap-2.5">
@@ -349,7 +353,7 @@ export default async function TryoutsSkdPage({
                     </p>
                   </div>
                 </div>
-                <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-5">
                   {miniDrillPackages.map(renderPackageCard)}
                 </div>
               </section>

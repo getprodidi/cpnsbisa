@@ -583,7 +583,7 @@ export function CommunityChatWidget() {
                   aria-pressed={notifEnabled}
                   aria-label={notifEnabled ? "Matikan notifikasi chat baru" : "Aktifkan notifikasi chat baru"}
                   title={notifEnabled ? "Notifikasi chat baru AKTIF (klik untuk matikan)" : "Notifikasi chat baru NONAKTIF (klik untuk aktifkan)"}
-                  className={`h-8 px-2.5 rounded-full inline-flex items-center gap-1 text-[11px] font-extrabold transition-colors border ${
+                  className={`min-h-[44px] px-3 rounded-full inline-flex items-center gap-1 text-[11px] font-extrabold transition-colors border ${
                     notifEnabled
                       ? "bg-[#D9FA4D]/15 border-[#D9FA4D]/50 text-[#D9FA4D] hover:bg-[#D9FA4D]/25"
                       : "bg-white/10 border-white/15 text-slate-300 hover:bg-white/20"
@@ -595,7 +595,7 @@ export function CommunityChatWidget() {
                   type="button"
                   onClick={() => setOpen(false)}
                   aria-label="Tutup Chat Komunitas"
-                  className="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white inline-flex items-center justify-center text-sm font-bold shrink-0"
+                  className="w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 text-white inline-flex items-center justify-center text-sm font-bold shrink-0"
                 >
                   ✕
                 </button>
@@ -802,9 +802,9 @@ export function CommunityChatWidget() {
                 <Link
                   href="/login"
                   onClick={() => setOpen(false)}
-                  className="shrink-0 px-3.5 py-2 rounded-full bg-[#1D5CE5] hover:bg-[#174AC0] text-white text-xs font-extrabold"
+                  className="shrink-0 inline-flex items-center justify-center min-h-[44px] px-4 rounded-full bg-[#1D5CE5] hover:bg-[#174AC0] text-white text-xs font-extrabold"
                 >
-                  Masuk →
+                  Masuk
                 </Link>
               </div>
             ) : me.mutedUntil ? (
@@ -841,13 +841,13 @@ export function CommunityChatWidget() {
                       rows={1}
                       maxLength={320}
                       placeholder={`Kirim pesan ke ${activeMeta.label}...`}
-                      className="w-full resize-none rounded-2xl border border-[#CBD5E1] dark:border-[#334155] bg-[#F8FAFC] dark:bg-[#0B1120] px-3.5 py-2.5 text-xs sm:text-sm text-[#0F172A] dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#1D5CE5]"
+                      className="w-full resize-none rounded-2xl border border-[#CBD5E1] dark:border-[#334155] bg-[#F8FAFC] dark:bg-[#0B1120] px-3.5 py-2.5 text-xs sm:text-sm text-[#0F172A] dark:text-slate-100 placeholder:text-[#475569] dark:placeholder:text-[#94A3B8] focus-visible:outline-2 focus-visible:outline-[#1D5CE5] focus-visible:outline-offset-2"
                     />
                   </div>
                   <button
                     type="submit"
                     disabled={sending || !body.trim()}
-                    className="min-h-[40px] px-4 rounded-2xl bg-[#1D5CE5] hover:bg-[#174AC0] disabled:opacity-45 text-white text-xs font-extrabold transition-colors shrink-0"
+                    className="min-h-[44px] px-4 rounded-2xl bg-[#1D5CE5] hover:bg-[#174AC0] active:bg-[#143FA6] disabled:opacity-45 text-white text-xs font-extrabold transition-colors shrink-0"
                   >
                     {sending ? "..." : "Kirim"}
                   </button>

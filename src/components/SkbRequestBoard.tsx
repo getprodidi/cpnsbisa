@@ -174,7 +174,7 @@ export function SkbRequestBoard() {
         <button
           type="button"
           onClick={() => setShowForm((v) => !v)}
-          className="inline-flex items-center justify-center min-h-[44px] px-4 rounded-xl bg-[#1D5CE5] hover:bg-[#174AC0] text-white text-xs sm:text-sm font-extrabold shrink-0 transition-colors"
+          className="w-full sm:w-auto inline-flex items-center justify-center min-h-[44px] px-4 rounded-xl bg-[#1D5CE5] hover:bg-[#174AC0] active:bg-[#143FA6] active:scale-[0.99] text-white text-xs sm:text-sm font-extrabold shrink-0 transition-all"
         >
           {showForm ? "Tutup Form" : "+ Request Formasi SKB Baru"}
         </button>
@@ -204,7 +204,7 @@ export function SkbRequestBoard() {
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
                 placeholder="Contoh: Penyuluh Pertanian Ahli Pertama"
-                className="w-full min-h-[42px] px-3 rounded-xl bg-white dark:bg-[#111827] border border-[#CBD5E1] dark:border-[#334155] text-sm"
+                className="w-full min-h-[44px] px-3 rounded-xl bg-white dark:bg-[#111827] border border-[#CBD5E1] dark:border-[#334155] text-sm"
               />
             </div>
             <div className="space-y-1">
@@ -218,7 +218,7 @@ export function SkbRequestBoard() {
                 value={instansi}
                 onChange={(e) => setInstansi(e.target.value)}
                 placeholder="Contoh: Kementan / Pemda / Kemenkumham"
-                className="w-full min-h-[42px] px-3 rounded-xl bg-white dark:bg-[#111827] border border-[#CBD5E1] dark:border-[#334155] text-sm"
+                className="w-full min-h-[44px] px-3 rounded-xl bg-white dark:bg-[#111827] border border-[#CBD5E1] dark:border-[#334155] text-sm"
               />
             </div>
           </div>
@@ -233,14 +233,14 @@ export function SkbRequestBoard() {
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
               placeholder="Contoh: UU terkait, studi kasus teknis, atau kisi-kisi PermenPANRB"
-              className="w-full min-h-[42px] px-3 rounded-xl bg-white dark:bg-[#111827] border border-[#CBD5E1] dark:border-[#334155] text-sm"
+              className="w-full min-h-[44px] px-3 rounded-xl bg-white dark:bg-[#111827] border border-[#CBD5E1] dark:border-[#334155] text-sm"
             />
           </div>
           <div className="flex justify-end">
             <button
               type="submit"
               disabled={submitting}
-              className="min-h-[42px] px-5 rounded-xl bg-[#D9FA4D] hover:bg-[#C8F03A] disabled:opacity-50 text-[#111318] text-xs sm:text-sm font-extrabold"
+              className="w-full sm:w-auto min-h-[44px] px-5 rounded-xl bg-[#D9FA4D] hover:bg-[#C8F03A] active:bg-[#B8E028] disabled:opacity-50 text-[#111318] text-xs sm:text-sm font-extrabold transition-colors"
             >
               {submitting ? "Mengirim..." : "Kirim Request & Vote"}
             </button>
@@ -249,9 +249,9 @@ export function SkbRequestBoard() {
       )}
 
       {loading ? (
-        <p className="text-xs text-slate-400 text-center py-6">Memuat daftar request SKB...</p>
+        <p className="text-xs text-[#475569] dark:text-[#94A3B8] text-center py-6">Memuat daftar request SKB...</p>
       ) : items.length === 0 ? (
-        <p className="text-xs text-slate-400 text-center py-6">Belum ada request formasi SKB.</p>
+        <p className="text-xs text-[#475569] dark:text-[#94A3B8] text-center py-6">Belum ada request formasi SKB.</p>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
           {items.map((item) => {
@@ -266,13 +266,14 @@ export function SkbRequestBoard() {
                   disabled={busyId === item.id}
                   onClick={() => handleVote(item.id)}
                   aria-pressed={item.hasVoted}
-                  className={`min-w-[54px] py-2 px-2 rounded-xl border flex flex-col items-center justify-center transition-colors shrink-0 ${
+                  aria-label={`${item.hasVoted ? "Batalkan vote" : "Vote"} untuk ${item.title} (${item.voteCount} suara)`}
+                  className={`min-w-[54px] min-h-[52px] py-2 px-2 rounded-xl border flex flex-col items-center justify-center transition-colors shrink-0 active:scale-[0.97] ${
                     item.hasVoted
                       ? "bg-[#1D5CE5] border-[#1D5CE5] text-white"
                       : "bg-white dark:bg-[#111827] border-[#DCE4F0] dark:border-[#263348] text-[#0F172A] dark:text-slate-200 hover:border-[#1D5CE5]"
                   }`}
                 >
-                  <span className="text-xs leading-none">▲</span>
+                  <span aria-hidden="true" className="text-xs leading-none">▲</span>
                   <span className="text-sm font-extrabold tabular-nums mt-0.5">{item.voteCount}</span>
                 </button>
 
@@ -295,7 +296,7 @@ export function SkbRequestBoard() {
                       {item.notes}
                     </p>
                   )}
-                  <div className="flex flex-wrap items-center gap-3 pt-1 text-[10px] font-semibold text-slate-400">
+                  <div className="flex flex-wrap items-center gap-3 pt-1 text-[11px] font-semibold text-[#475569] dark:text-[#94A3B8]">
                     <span>Oleh {item.authorName}</span>
                     {(item.isMine || isAdmin) && (
                       <button

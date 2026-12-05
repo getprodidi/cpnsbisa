@@ -9,6 +9,7 @@ interface StartExamButtonProps {
   label?: string;
   forceNew?: boolean;
   variant?: "primary" | "secondary";
+  surface?: "default" | "dark";
   allowStrictMode?: boolean;
   strictRemaining?: number;
   strictLimit?: number;
@@ -21,6 +22,7 @@ export function StartExamButton({
   label = "Mulai Simulasi CAT",
   forceNew = false,
   variant = "primary",
+  surface = "default",
   allowStrictMode = false,
   strictRemaining,
   strictLimit = 3,
@@ -61,12 +63,32 @@ export function StartExamButton({
 
   const cls =
     variant === "primary"
-      ? "inline-flex items-center justify-center min-h-[44px] px-4 rounded-lg bg-[#1D5CE5] hover:bg-[#174AC0] disabled:opacity-60 text-white text-sm font-semibold transition-colors"
-      : "inline-flex items-center justify-center min-h-[44px] px-4 rounded-lg border border-[#DCE4F0] dark:border-[#263348] bg-white dark:bg-[#1E293B] text-[#0F172A] dark:text-slate-100 hover:border-[#1D5CE5] disabled:opacity-60 text-sm font-semibold transition-colors";
+      ? "w-full sm:w-auto inline-flex items-center justify-center min-h-[46px] sm:min-h-[44px] px-4 py-2.5 rounded-xl bg-[#1D5CE5] hover:bg-[#174AC0] active:bg-[#143FA6] active:scale-[0.99] disabled:opacity-60 text-white text-sm font-semibold transition-all"
+      : "w-full sm:w-auto inline-flex items-center justify-center min-h-[46px] sm:min-h-[44px] px-4 py-2.5 rounded-xl border border-[#CBD5E1] dark:border-[#334155] bg-white dark:bg-[#1E293B] text-[#0F172A] dark:text-slate-100 hover:border-[#1D5CE5] hover:bg-[#F8FAFC] dark:hover:bg-[#27354A] active:bg-[#F1F5F9] dark:active:bg-[#334155] active:scale-[0.99] disabled:opacity-60 text-sm font-semibold transition-all";
+
+  const strictActiveCls =
+    surface === "dark"
+      ? "w-full sm:w-auto inline-flex items-center justify-center gap-2 min-h-[46px] sm:min-h-[44px] px-4 py-2.5 rounded-xl bg-[#1E293B] hover:bg-[#27354A] active:bg-[#334155] active:scale-[0.99] disabled:opacity-60 text-[#D9FA4D] border border-[#D9FA4D]/70 text-sm font-extrabold transition-all"
+      : "w-full sm:w-auto inline-flex items-center justify-center gap-2 min-h-[46px] sm:min-h-[44px] px-4 py-2.5 rounded-xl bg-[#121728] dark:bg-[#1E293B] hover:bg-[#1E293B] dark:hover:bg-[#27354A] active:bg-[#0B0F1C] dark:active:bg-[#334155] active:scale-[0.99] disabled:opacity-60 text-[#D9FA4D] border border-[#121728] dark:border-[#D9FA4D]/65 text-sm font-extrabold transition-all";
+
+  const strictDisabledCls =
+    surface === "dark"
+      ? "w-full sm:w-auto inline-flex items-center justify-center gap-2 min-h-[46px] sm:min-h-[44px] px-4 py-2.5 rounded-xl bg-[#1E293B] text-[#CBD5E1] border border-[#334155] text-sm font-bold cursor-not-allowed"
+      : "w-full sm:w-auto inline-flex items-center justify-center gap-2 min-h-[46px] sm:min-h-[44px] px-4 py-2.5 rounded-xl bg-[#E2E8F0] dark:bg-[#1E293B] text-[#334155] dark:text-[#CBD5E1] border border-[#CBD5E1] dark:border-[#334155] text-sm font-bold cursor-not-allowed";
+
+  const noteCls =
+    surface === "dark"
+      ? "text-xs text-slate-300 leading-relaxed"
+      : "text-xs text-[#475569] dark:text-[#94A3B8] leading-relaxed";
+
+  const errorCls =
+    surface === "dark"
+      ? "text-xs font-semibold text-rose-300 leading-relaxed"
+      : "text-xs font-semibold text-[#B91C1C] dark:text-[#F87171] leading-relaxed";
 
   return (
-    <div className="inline-flex flex-col items-start gap-1.5">
-      <div className="flex flex-wrap items-center gap-2">
+    <div className="w-full sm:w-auto flex flex-col items-stretch sm:items-start gap-2">
+      <div className="grid grid-cols-1 sm:flex sm:flex-wrap sm:items-center gap-2.5 w-full sm:w-auto">
         <button
           type="button"
           onClick={() => handleStart(false)}
@@ -88,36 +110,43 @@ export function StartExamButton({
                   ? "Paket ini sudah pernah kamu kumpulkan, jadi Mode Ketat di sini tidak lagi memberi badge Terverifikasi."
                   : "Wajib Fullscreen, On-Cam 100% lokal, & anti pindah tab. Badge Terverifikasi hanya untuk pengumpulan pertama di paket ini."
             }
-            className={
-              strictExhausted
-                ? "inline-flex items-center justify-center gap-1.5 min-h-[44px] px-4 rounded-lg bg-slate-200 dark:bg-slate-800 text-slate-500 dark:text-slate-400 border border-slate-300 dark:border-slate-700 text-xs sm:text-sm font-bold cursor-not-allowed"
-                : "inline-flex items-center justify-center gap-1.5 min-h-[44px] px-4 rounded-lg bg-[#121728] hover:bg-[#1E293B] disabled:opacity-60 text-[#D9FA4D] border border-[#D9FA4D]/40 text-xs sm:text-sm font-extrabold transition-colors"
-            }
+            className={strictExhausted ? strictDisabledCls : strictActiveCls}
           >
-            <IconShield className="w-4 h-4 shrink-0" />
+            <IconShield aria-hidden="true" className="w-4 h-4 shrink-0" />
             <span>
               {loadingMode === "strict"
                 ? "Menyiapkan Mode Ketat..."
                 : strictExhausted
-                  ? `Kuota Ketat Habis (0/${strictLimit})`
-                  : typeof strictRemaining === "number"
-                    ? `Mode Ketat BKN (${strictRemaining}/${strictLimit})`
-                    : "Mode Ketat BKN"}
+                  ? "Kuota Ketat Habis"
+                  : "Mode Ketat BKN"}
             </span>
+            {loadingMode !== "strict" && typeof strictRemaining === "number" && (
+              <span
+                className={`px-1.5 py-0.5 rounded-md text-[11px] font-extrabold tabular-nums leading-none ${
+                  strictExhausted
+                    ? surface === "dark"
+                      ? "bg-[#0F172A] text-[#CBD5E1]"
+                      : "bg-[#CBD5E1] dark:bg-[#0F172A] text-[#334155] dark:text-[#CBD5E1]"
+                    : "bg-[#D9FA4D]/15 text-[#D9FA4D]"
+                }`}
+              >
+                {strictRemaining}/{strictLimit}
+              </span>
+            )}
           </button>
         )}
       </div>
 
       {allowStrictMode && strictBadgeEligible === false && (
-        <span className="text-xs text-[#475569] dark:text-slate-400">
+        <p className={noteCls}>
           Sudah pernah dikumpulkan: Mode Ketat di paket ini tidak lagi memberi badge Terverifikasi.
-        </span>
+        </p>
       )}
 
       {error && (
-        <span role="alert" className="text-xs font-medium text-[#B91C1C] dark:text-[#F87171]">
+        <p role="alert" className={errorCls}>
           {error}
-        </span>
+        </p>
       )}
     </div>
   );
