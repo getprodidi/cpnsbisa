@@ -74,9 +74,9 @@ export function ScoreCardExporter({
 
       // Deep editorial dark gradient background (IG Story / TikTok 9:16)
       const bg = ctx.createLinearGradient(0, 0, W, H);
-      bg.addColorStop(0, "#0B1120");
-      bg.addColorStop(0.45, "#121D38");
-      bg.addColorStop(1, "#060A15");
+      bg.addColorStop(0, "#08110F");
+      bg.addColorStop(0.45, "#0A1A17");
+      bg.addColorStop(1, "#050B09");
       ctx.fillStyle = bg;
       ctx.fillRect(0, 0, W, H);
 
@@ -98,7 +98,7 @@ export function ScoreCardExporter({
 
       // Soft top accent glow
       const glow = ctx.createRadialGradient(W / 2, 380, 40, W / 2, 380, 580);
-      glow.addColorStop(0, isPassed ? "rgba(16, 185, 129, 0.34)" : "rgba(29, 92, 229, 0.36)");
+      glow.addColorStop(0, isPassed ? "rgba(16, 185, 129, 0.34)" : "rgba(15, 106, 87, 0.36)");
       glow.addColorStop(1, "rgba(6, 10, 21, 0)");
       ctx.fillStyle = glow;
       ctx.fillRect(0, 0, W, 1000);
@@ -107,15 +107,15 @@ export function ScoreCardExporter({
       drawRoundedRect(ctx, 72, 104, 326, 68, 34);
       ctx.fillStyle = "rgba(255,255,255,0.09)";
       ctx.fill();
-      ctx.strokeStyle = "rgba(217,250,77,0.5)";
+      ctx.strokeStyle = "rgba(94, 234, 212,0.5)";
       ctx.lineWidth = 2.5;
       ctx.stroke();
 
       ctx.textAlign = "left";
-      ctx.fillStyle = "#D9FA4D";
+      ctx.fillStyle = "#5EEAD4";
       ctx.font = "900 32px system-ui, -apple-system, sans-serif";
       ctx.fillText("CPNSbisa!", 106, 149);
-      ctx.fillStyle = "#CBD5E1";
+      ctx.fillStyle = "#C3D2C8";
       ctx.font = "700 22px system-ui, -apple-system, sans-serif";
       ctx.fillText("CAT 2026", 274, 147);
 
@@ -124,14 +124,14 @@ export function ScoreCardExporter({
       ctx.fillStyle = "rgba(255,255,255,0.08)";
       ctx.fill();
       ctx.textAlign = "center";
-      ctx.fillStyle = "#E2E8F0";
+      ctx.fillStyle = "#DDE6E0";
       ctx.font = "700 24px system-ui, -apple-system, sans-serif";
       ctx.fillText(submittedDateLabel, W - 191, 147);
 
       // Main Score Card
       const heroH = strictMode ? 620 : 560;
       drawRoundedRect(ctx, 72, 220, W - 144, heroH, 44);
-      ctx.fillStyle = "#111C33";
+      ctx.fillStyle = "#0A1A17";
       ctx.fill();
       ctx.strokeStyle = isPassed ? "#34D399" : "#F87171";
       ctx.lineWidth = 4;
@@ -140,10 +140,10 @@ export function ScoreCardExporter({
       // Status Pill centered
       const statusText = isPassed ? "✓ LULUS AMBANG BATAS (PG)" : "BELUM MEMENUHI PG";
       drawRoundedRect(ctx, 210, 270, W - 420, 62, 31);
-      ctx.fillStyle = isPassed ? "#D9FA4D" : "#FEE2E2";
+      ctx.fillStyle = isPassed ? "#5EEAD4" : "#FEE2E2";
       ctx.fill();
       ctx.textAlign = "center";
-      ctx.fillStyle = isPassed ? "#0B1120" : "#B91C1C";
+      ctx.fillStyle = isPassed ? "#08110F" : "#B91C1C";
       ctx.font = "900 28px system-ui, -apple-system, sans-serif";
       ctx.fillText(statusText, W / 2, 311);
 
@@ -170,7 +170,7 @@ export function ScoreCardExporter({
       }
 
       // Package Title & Participant
-      ctx.fillStyle = "#94A3B8";
+      ctx.fillStyle = "#95ADA5";
       ctx.font = "700 28px system-ui, -apple-system, sans-serif";
       const safeName = userName.length > 26 ? userName.slice(0, 24) + "..." : userName;
       ctx.fillText(
@@ -186,11 +186,11 @@ export function ScoreCardExporter({
       ctx.fillText(shortTitle, W / 2, 460 + yOffset);
 
       // Giant Score Number
-      ctx.fillStyle = "#D9FA4D";
+      ctx.fillStyle = "#5EEAD4";
       ctx.font = "900 184px system-ui, -apple-system, sans-serif";
       ctx.fillText(String(totalScore), W / 2, 656 + yOffset);
 
-      ctx.fillStyle = "#CBD5E1";
+      ctx.fillStyle = "#C3D2C8";
       ctx.font = "700 34px system-ui, -apple-system, sans-serif";
       ctx.fillText(`dari maksimal ${maxTotal} poin`, W / 2, 720 + yOffset);
 
@@ -226,7 +226,7 @@ export function ScoreCardExporter({
         );
 
         ctx.textAlign = "right";
-        ctx.fillStyle = "#D9FA4D";
+        ctx.fillStyle = "#5EEAD4";
         ctx.font = "900 40px system-ui, -apple-system, sans-serif";
         ctx.fillText(`${s.score} / ${s.maxScore}`, W - 110, y + 58);
 
@@ -247,13 +247,13 @@ export function ScoreCardExporter({
       // Integrity summary bar for Strict Mode
       if (strictMode) {
         drawRoundedRect(ctx, 72, 1492, W - 144, 92, 24);
-        ctx.fillStyle = "rgba(29, 92, 229, 0.2)";
+        ctx.fillStyle = "rgba(15, 106, 87, 0.2)";
         ctx.fill();
-        ctx.strokeStyle = "rgba(96, 165, 250, 0.45)";
+        ctx.strokeStyle = "rgba(94, 234, 212, 0.45)";
         ctx.lineWidth = 2;
         ctx.stroke();
         ctx.textAlign = "center";
-        ctx.fillStyle = "#E2E8F0";
+        ctx.fillStyle = "#DDE6E0";
         ctx.font = "700 24px system-ui, -apple-system, sans-serif";
         ctx.fillText(
           `⏱ Durasi: ${durationLabel || "Selesai"}   •   📷 ${isProctorVerified ? "Kamera Aktif 100%" : "Mode Ketat"}   •   🚫 ${violationCount} Pelanggaran`,
@@ -265,11 +265,11 @@ export function ScoreCardExporter({
       // Bottom Viral CTA Strip
       const ctaY = H - 280;
       drawRoundedRect(ctx, 72, ctaY, W - 144, 152, 34);
-      ctx.fillStyle = "#D9FA4D";
+      ctx.fillStyle = "#5EEAD4";
       ctx.fill();
 
       ctx.textAlign = "center";
-      ctx.fillStyle = "#0B1120";
+      ctx.fillStyle = "#08110F";
       ctx.font = "800 30px system-ui, -apple-system, sans-serif";
       ctx.fillText(
         strictMode
@@ -279,7 +279,7 @@ export function ScoreCardExporter({
         ctaY + 58
       );
       ctx.font = "900 44px system-ui, -apple-system, sans-serif";
-      ctx.fillStyle = "#1D5CE5";
+      ctx.fillStyle = "#117560";
       ctx.fillText("cpnsbisa.web.id", W / 2, ctaY + 118);
 
       const url = canvas.toDataURL("image/png");
@@ -306,9 +306,9 @@ export function ScoreCardExporter({
       if (!ctx) return;
 
       const bg = ctx.createLinearGradient(0, 0, W, H);
-      bg.addColorStop(0, "#D4E6FD");
-      bg.addColorStop(0.55, "#B2D3FC");
-      bg.addColorStop(1, "#8BC0FB");
+      bg.addColorStop(0, "#ECF8F4");
+      bg.addColorStop(0.55, "#D8EFE7");
+      bg.addColorStop(1, "#CBEAE0");
       ctx.fillStyle = bg;
       ctx.fillRect(0, 0, W, H);
 
@@ -317,43 +317,43 @@ export function ScoreCardExporter({
       ctx.fill();
 
       drawRoundedRect(ctx, 100, 106, 72, 72, 20);
-      ctx.fillStyle = "#121728";
+      ctx.fillStyle = "#0a1f1b";
       ctx.fill();
-      ctx.fillStyle = "#D9FA4D";
+      ctx.fillStyle = "#5EEAD4";
       ctx.font = "900 34px system-ui, -apple-system, sans-serif";
       ctx.textAlign = "center";
       ctx.fillText("C!", 136, 154);
 
       ctx.textAlign = "left";
-      ctx.fillStyle = "#111318";
+      ctx.fillStyle = "#0d1f1b";
       ctx.font = "900 40px system-ui, -apple-system, sans-serif";
       ctx.fillText("CPNSbisa!", 192, 146);
-      ctx.fillStyle = "#475569";
+      ctx.fillStyle = "#49605a";
       ctx.font = "600 22px system-ui, -apple-system, sans-serif";
       ctx.fillText("Kartu Hasil Simulasi CAT Resmi", 192, 176);
 
       drawRoundedRect(ctx, W - 330, 114, 230, 52, 26);
-      ctx.fillStyle = "#F2F4FC";
+      ctx.fillStyle = "#E6F4F0";
       ctx.fill();
-      ctx.fillStyle = "#3445C2";
+      ctx.fillStyle = "#117560";
       ctx.font = "700 22px system-ui, -apple-system, sans-serif";
       ctx.textAlign = "center";
       ctx.fillText(submittedDateLabel, W - 215, 148);
 
       drawRoundedRect(ctx, 100, 224, W - 200, 340, 36);
-      ctx.fillStyle = "#121728";
+      ctx.fillStyle = "#0a1f1b";
       ctx.fill();
 
       const statusText = isPassed ? "LULUS AMBANG BATAS (PG)" : "BELUM MEMENUHI PG";
       drawRoundedRect(ctx, 140, 264, isPassed ? 370 : 310, 48, 24);
-      ctx.fillStyle = isPassed ? "#D9FA4D" : "#FEE2E2";
+      ctx.fillStyle = isPassed ? "#5EEAD4" : "#FEE2E2";
       ctx.fill();
-      ctx.fillStyle = isPassed ? "#111318" : "#B91C1C";
+      ctx.fillStyle = isPassed ? "#0d1f1b" : "#B91C1C";
       ctx.font = "800 22px system-ui, -apple-system, sans-serif";
       ctx.textAlign = "left";
       ctx.fillText(statusText, 166, 296);
 
-      ctx.fillStyle = "#94A3B8";
+      ctx.fillStyle = "#95ADA5";
       ctx.font = "600 24px system-ui, -apple-system, sans-serif";
       ctx.fillText(`Peserta: ${userName} • Percobaan #${attemptNumber}`, 140, 358);
 
@@ -363,16 +363,16 @@ export function ScoreCardExporter({
         packageTitle.length > 44 ? packageTitle.slice(0, 41) + "..." : packageTitle;
       ctx.fillText(truncatedTitle, 140, 404);
 
-      ctx.fillStyle = "#D9FA4D";
+      ctx.fillStyle = "#5EEAD4";
       ctx.font = "900 108px system-ui, -apple-system, sans-serif";
       ctx.fillText(String(totalScore), 140, 520);
 
       const scoreWidth = ctx.measureText(String(totalScore)).width;
-      ctx.fillStyle = "#CBD5E1";
+      ctx.fillStyle = "#C3D2C8";
       ctx.font = "700 38px system-ui, -apple-system, sans-serif";
       ctx.fillText(`/ ${maxTotal} Poin`, 156 + scoreWidth, 514);
 
-      ctx.fillStyle = "#111318";
+      ctx.fillStyle = "#0d1f1b";
       ctx.font = "800 28px system-ui, -apple-system, sans-serif";
       ctx.fillText("Rincian Skor per Subtes", 100, 636);
 
@@ -381,10 +381,10 @@ export function ScoreCardExporter({
       subtests.slice(0, 4).forEach((s, idx) => {
         const y = startY + idx * (rowH + 18);
         drawRoundedRect(ctx, 100, y, W - 200, rowH, 24);
-        ctx.fillStyle = "#F4F7FD";
+        ctx.fillStyle = "#E6F4F0";
         ctx.fill();
 
-        ctx.fillStyle = "#111318";
+        ctx.fillStyle = "#0d1f1b";
         ctx.font = "800 30px system-ui, -apple-system, sans-serif";
         ctx.textAlign = "left";
         ctx.fillText(s.code, 134, y + 48);
@@ -397,7 +397,7 @@ export function ScoreCardExporter({
           y + 46
         );
 
-        ctx.fillStyle = "#111318";
+        ctx.fillStyle = "#0d1f1b";
         ctx.font = "900 34px system-ui, -apple-system, sans-serif";
         ctx.textAlign = "right";
         ctx.fillText(`${s.score} / ${s.maxScore}`, W - 134, y + 48);
@@ -407,29 +407,29 @@ export function ScoreCardExporter({
         const barW = W - 268;
         const barH = 22;
         drawRoundedRect(ctx, barX, barY, barW, barH, 11);
-        ctx.fillStyle = "#DCE4F0";
+        ctx.fillStyle = "#DDE6E0";
         ctx.fill();
 
         const fillPct = Math.max(0.05, Math.min(1, s.score / Math.max(1, s.maxScore)));
         drawRoundedRect(ctx, barX, barY, barW * fillPct, barH, 11);
-        ctx.fillStyle = s.passed ? "#3445C2" : "#DC2626";
+        ctx.fillStyle = s.passed ? "#117560" : "#DC2626";
         ctx.fill();
       });
 
       drawRoundedRect(ctx, 100, H - 196, W - 200, 96, 28);
-      ctx.fillStyle = "#D9FA4D";
+      ctx.fillStyle = "#5EEAD4";
       ctx.fill();
 
       ctx.textAlign = "left";
-      ctx.fillStyle = "#111318";
+      ctx.fillStyle = "#0d1f1b";
       ctx.font = "800 26px system-ui, -apple-system, sans-serif";
       ctx.fillText("Uji skormu gratis sekarang di:", 138, H - 154);
       ctx.font = "900 30px system-ui, -apple-system, sans-serif";
-      ctx.fillStyle = "#3445C2";
+      ctx.fillStyle = "#117560";
       ctx.fillText("https://cpnsbisa.web.id", 138, H - 118);
 
       ctx.textAlign = "right";
-      ctx.fillStyle = "#121728";
+      ctx.fillStyle = "#0a1f1b";
       ctx.font = "800 24px system-ui, -apple-system, sans-serif";
       ctx.fillText("TWK • TIU • TKP • SKB", W - 138, H - 138);
 
@@ -471,7 +471,7 @@ export function ScoreCardExporter({
         type="button"
         onClick={handleDownloadStory9x16}
         disabled={downloadingFormat !== null}
-        className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-3.5 rounded-lg bg-[#D9FA4D] hover:bg-[#C8F03A] text-[#111318] text-xs sm:text-sm font-extrabold transition-colors"
+        className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-3.5 rounded-lg bg-[#5EEAD4] hover:bg-[#2DD4BF] text-[#0d1f1b] text-xs sm:text-sm font-extrabold transition-colors"
       >
         <DownloadRingIcon
           state={
@@ -495,7 +495,7 @@ export function ScoreCardExporter({
         type="button"
         onClick={handleDownloadFeed4x5}
         disabled={downloadingFormat !== null}
-        className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-3.5 rounded-lg bg-[#121728] hover:bg-[#1E293B] text-white text-xs sm:text-sm font-bold transition-colors"
+        className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-3.5 rounded-lg bg-[#0a1f1b] hover:bg-[#182723] text-white text-xs sm:text-sm font-bold transition-colors"
       >
         <DownloadRingIcon
           state={
@@ -518,7 +518,7 @@ export function ScoreCardExporter({
       <button
         type="button"
         onClick={handleCopySummary}
-        className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-3.5 rounded-lg border border-[#DCE4F0] dark:border-[#263348] bg-white dark:bg-[#1E293B] text-[#0F172A] dark:text-slate-100 hover:border-[#1D5CE5] text-xs sm:text-sm font-semibold transition-colors"
+        className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-3.5 rounded-lg border border-[#DDE6E0] dark:border-[#223630] bg-white dark:bg-[#182723] text-[#0D1F1B] dark:text-slate-100 hover:border-[#117560] text-xs sm:text-sm font-semibold transition-colors"
       >
         <CopyMorphIcon
           copied={copied}

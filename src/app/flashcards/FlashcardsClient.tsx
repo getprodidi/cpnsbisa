@@ -102,12 +102,12 @@ export function FlashcardsClient() {
   return (
     <div className="max-w-3xl space-y-5">
       {/* Header + Progress */}
-      <div className="bg-white dark:bg-[#111827] border border-[#DCE4F0] dark:border-[#263348] rounded-2xl p-5 space-y-4">
+      <div className="bg-white dark:bg-[#101b18] border border-[#DDE6E0] dark:border-[#223630] rounded-2xl p-5 space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
             <h2 className="text-xl font-extrabold">Flashcard Hafalan Cepat CPNS</h2>
-            <p className="text-xs sm:text-sm text-[#475569] dark:text-[#94A3B8]">
-              Klik kartu atau tekan tombol <kbd className="px-1.5 py-0.5 rounded bg-[#F4F7FB] dark:bg-[#1E293B] border border-[#DCE4F0] dark:border-[#263348] font-mono text-xs">Space</kbd> untuk membalik jawaban.
+            <p className="text-xs sm:text-sm text-[#49605a] dark:text-[#95ADA5]">
+              Klik kartu atau tekan tombol <kbd className="px-1.5 py-0.5 rounded bg-[#F5F8F6] dark:bg-[#182723] border border-[#DDE6E0] dark:border-[#223630] font-mono text-xs">Space</kbd> untuk membalik jawaban.
             </p>
           </div>
           <div className="min-w-[190px] space-y-1">
@@ -117,7 +117,7 @@ export function FlashcardsClient() {
                 {masteredIds.length} / {CPNS_FLASHCARDS.length} ({pct}%)
               </span>
             </div>
-            <div className="h-2 rounded-full bg-[#E8F1FD] dark:bg-[#1E293B] overflow-hidden">
+            <div className="h-2 rounded-full bg-[#E6F4F0] dark:bg-[#182723] overflow-hidden">
               <div
                 className="h-full bg-[#15803D] dark:bg-[#4ADE80] rounded-full transition-all"
                 style={{ width: `${pct}%` }}
@@ -127,7 +127,7 @@ export function FlashcardsClient() {
         </div>
 
         {/* Category Tabs + Controls */}
-        <div className="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-[#DCE4F0] dark:border-[#263348]">
+        <div className="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-[#DDE6E0] dark:border-[#223630]">
           <div className="flex flex-wrap gap-1.5">
             {CATEGORIES.map((c) => (
               <button
@@ -140,8 +140,8 @@ export function FlashcardsClient() {
                 }}
                 className={`min-h-[44px] px-3.5 rounded-lg text-xs font-bold transition-colors ${
                   category === c.code
-                    ? "bg-[#1D5CE5] text-white"
-                    : "bg-[#F4F7FB] dark:bg-[#1E293B] text-[#334155] dark:text-[#CBD5E1] hover:border-[#1D5CE5]"
+                    ? "bg-[#117560] text-white"
+                    : "bg-[#F5F8F6] dark:bg-[#182723] text-[#2d423c] dark:text-[#C3D2C8] hover:border-[#117560]"
                 }`}
               >
                 {c.label}
@@ -159,8 +159,8 @@ export function FlashcardsClient() {
               }}
               className={`min-h-[44px] px-3.5 rounded-lg border text-xs font-bold transition-colors ${
                 onlyUnmastered
-                  ? "bg-[#D9FA4D] border-[#111318]/20 text-[#111318]"
-                  : "border-[#DCE4F0] dark:border-[#263348] text-[#475569] dark:text-[#94A3B8]"
+                  ? "bg-[#5EEAD4] border-[#0d1f1b]/20 text-[#0d1f1b]"
+                  : "border-[#DDE6E0] dark:border-[#223630] text-[#49605a] dark:text-[#95ADA5]"
               }`}
             >
               {onlyUnmastered ? "Filter: Belum Hafal" : "Tampilkan Belum Hafal"}
@@ -168,7 +168,7 @@ export function FlashcardsClient() {
             <button
               type="button"
               onClick={handleShuffle}
-              className="min-h-[44px] px-3.5 rounded-lg border border-[#DCE4F0] dark:border-[#263348] text-xs font-bold hover:border-[#1D5CE5]"
+              className="min-h-[44px] px-3.5 rounded-lg border border-[#DDE6E0] dark:border-[#223630] text-xs font-bold hover:border-[#117560]"
             >
               Acak Kartu
             </button>
@@ -178,14 +178,14 @@ export function FlashcardsClient() {
 
       {/* Main Flip Card */}
       {!card ? (
-        <div className="bg-white dark:bg-[#111827] border border-[#DCE4F0] dark:border-[#263348] rounded-2xl p-8 text-center space-y-3">
+        <div className="bg-white dark:bg-[#101b18] border border-[#DDE6E0] dark:border-[#223630] rounded-2xl p-8 text-center space-y-3">
           <p className="text-lg font-extrabold text-[#15803D] dark:text-[#4ADE80]">
             Semua kartu di kategori ini sudah kamu tandai hafal!
           </p>
           <button
             type="button"
             onClick={() => setOnlyUnmastered(false)}
-            className="min-h-[44px] px-4 rounded-lg bg-[#1D5CE5] text-white text-sm font-semibold"
+            className="min-h-[44px] px-4 rounded-lg bg-[#117560] text-white text-sm font-semibold"
           >
             Tampilkan Semua Kartu Lagi
           </button>
@@ -198,23 +198,23 @@ export function FlashcardsClient() {
             aria-label={flipped ? "Balik ke pertanyaan" : "Balik untuk lihat jawaban"}
             className={`w-full text-left rounded-3xl border p-6 sm:p-10 min-h-[290px] flex flex-col justify-between gap-6 transition-colors shadow-sm ${
               flipped
-                ? "bg-[#121728] border-[#263348] text-white"
-                : "bg-white dark:bg-[#111827] border-[#DCE4F0] dark:border-[#263348] hover:border-[#1D5CE5]"
+                ? "bg-[#0a1f1b] border-[#223630] text-white"
+                : "bg-white dark:bg-[#101b18] border-[#DDE6E0] dark:border-[#223630] hover:border-[#117560]"
             }`}
           >
             <div className="flex items-center justify-between gap-2 w-full">
               <span
                 className={`px-3 py-1 rounded-full text-xs font-bold ${
                   flipped
-                    ? "bg-[#D9FA4D] text-[#111318]"
-                    : "bg-[#E8F1FD] dark:bg-[#172554] text-[#174AC0] dark:text-[#60A5FA]"
+                    ? "bg-[#5EEAD4] text-[#0d1f1b]"
+                    : "bg-[#E6F4F0] dark:bg-[#102b25] text-[#0A5042] dark:text-[#5EEAD4]"
                 }`}
               >
                 {flipped ? "JAWABAN & KUNCI HAFALAN" : card.categoryLabel}
               </span>
               <span
                 className={`text-xs font-bold tabular-nums ${
-                  flipped ? "text-slate-300" : "text-[#475569] dark:text-[#94A3B8]"
+                  flipped ? "text-slate-300" : "text-[#49605a] dark:text-[#95ADA5]"
                 }`}
               >
                 Kartu {safeIdx + 1} / {deck.length}
@@ -224,20 +224,20 @@ export function FlashcardsClient() {
             <div className="space-y-3">
               <p
                 className={`text-lg sm:text-xl font-extrabold leading-relaxed whitespace-pre-line ${
-                  flipped ? "text-white" : "text-[#0F172A] dark:text-white"
+                  flipped ? "text-white" : "text-[#0D1F1B] dark:text-white"
                 }`}
               >
                 {flipped ? card.back : card.front}
               </p>
               {!flipped && card.hint && (
-                <p className="text-xs font-medium text-[#475569] dark:text-[#94A3B8]">
+                <p className="text-xs font-medium text-[#49605a] dark:text-[#95ADA5]">
                   Petunjuk: {card.hint}
                 </p>
               )}
             </div>
 
             <div className="flex items-center justify-between w-full text-xs font-semibold">
-              <span className={flipped ? "text-[#D9FA4D]" : "text-[#1D5CE5] dark:text-[#60A5FA]"}>
+              <span className={flipped ? "text-[#5EEAD4]" : "text-[#117560] dark:text-[#5EEAD4]"}>
                 {flipped ? "Klik untuk kembali ke pertanyaan" : "Klik kartu untuk melihat kunci hafalan →"}
               </span>
               {masteredSet.has(card.id) && (
@@ -257,7 +257,7 @@ export function FlashcardsClient() {
                 setIdx((i) => Math.max(0, i - 1));
                 setFlipped(false);
               }}
-              className="min-h-[44px] px-4 rounded-xl border border-[#DCE4F0] dark:border-[#263348] bg-white dark:bg-[#111827] text-sm font-semibold disabled:opacity-40"
+              className="min-h-[44px] px-4 rounded-xl border border-[#DDE6E0] dark:border-[#223630] bg-white dark:bg-[#101b18] text-sm font-semibold disabled:opacity-40"
             >
               ← Sebelumnya
             </button>
@@ -268,7 +268,7 @@ export function FlashcardsClient() {
               className={`min-h-[44px] px-5 rounded-xl text-sm font-bold transition-colors ${
                 masteredSet.has(card.id)
                   ? "bg-[#DCFCE7] dark:bg-green-950/50 border border-green-300 dark:border-green-800 text-[#15803D] dark:text-[#4ADE80]"
-                  : "bg-[#D9FA4D] hover:bg-[#C8F03A] text-[#111318]"
+                  : "bg-[#5EEAD4] hover:bg-[#2DD4BF] text-[#0d1f1b]"
               }`}
             >
               {masteredSet.has(card.id) ? "Batal Tandai Hafal" : "Tandai Sudah Hafal ✓"}
@@ -281,7 +281,7 @@ export function FlashcardsClient() {
                 setIdx((i) => Math.min(deck.length - 1, i + 1));
                 setFlipped(false);
               }}
-              className="min-h-[44px] px-5 rounded-xl bg-[#1D5CE5] hover:bg-[#174AC0] text-white text-sm font-semibold disabled:opacity-40"
+              className="min-h-[44px] px-5 rounded-xl bg-[#117560] hover:bg-[#0A5042] text-white text-sm font-semibold disabled:opacity-40"
             >
               Kartu Berikutnya →
             </button>

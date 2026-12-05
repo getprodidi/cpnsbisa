@@ -219,10 +219,10 @@ export function StrokeCheckboxVisual({ checked }: { checked: boolean }) {
   return (
     <span
       aria-hidden="true"
-      className={`mt-0.5 w-6 h-6 rounded-lg border-2 inline-flex items-center justify-center shrink-0 transition-colors duration-200 peer-focus-visible:ring-2 peer-focus-visible:ring-[#1D5CE5] peer-focus-visible:ring-offset-2 dark:peer-focus-visible:ring-offset-[#111827] ${
+      className={`mt-0.5 w-6 h-6 rounded-lg border-2 inline-flex items-center justify-center shrink-0 transition-colors duration-200 peer-focus-visible:ring-2 peer-focus-visible:ring-[#117560] peer-focus-visible:ring-offset-2 dark:peer-focus-visible:ring-offset-[#101b18] ${
         checked
           ? "bg-[#15803D] dark:bg-[#22C55E] border-[#15803D] dark:border-[#22C55E] text-white dark:text-[#052E16]"
-          : "bg-white dark:bg-[#111827] border-[#CBD5E1] dark:border-[#475569] text-transparent"
+          : "bg-white dark:bg-[#101b18] border-[#C3D2C8] dark:border-[#49605a] text-transparent"
       }`}
     >
       <svg viewBox="0 0 16 16" fill="none" className="w-3.5 h-3.5">
@@ -327,7 +327,7 @@ export function RoomCodeShakeInput({
 
   return (
     <fieldset className="space-y-1.5">
-      <legend className="text-xs font-bold text-[#475569] dark:text-[#94A3B8]">
+      <legend className="text-xs font-bold text-[#49605a] dark:text-[#95ADA5]">
         Kode Room ({length} karakter, bisa langsung tempel/paste)
       </legend>
       <div
@@ -360,8 +360,8 @@ export function RoomCodeShakeInput({
                 : isComplete
                   ? "border-[#15803D] dark:border-[#4ADE80] bg-[#DCFCE7]/50 dark:bg-emerald-950/40 text-[#15803D] dark:text-[#4ADE80]"
                   : ch
-                    ? "border-[#1D5CE5] bg-[#E8F1FD]/60 dark:bg-[#172554]/60 text-[#0F172A] dark:text-white"
-                    : "border-[#DCE4F0] dark:border-[#334155] bg-[#F4F7FB] dark:bg-[#1E293B] text-[#0F172A] dark:text-white placeholder:text-slate-400/50 dark:placeholder:text-slate-600"
+                    ? "border-[#117560] bg-[#E6F4F0]/60 dark:bg-[#102b25]/60 text-[#0D1F1B] dark:text-white"
+                    : "border-[#DDE6E0] dark:border-[#2d423c] bg-[#F5F8F6] dark:bg-[#182723] text-[#0D1F1B] dark:text-white placeholder:text-slate-400/50 dark:placeholder:text-slate-600"
             }`}
           />
         ))}
@@ -485,7 +485,7 @@ export function HoldToConfirmButton({
       {/* Smooth fill progress track */}
       <span
         aria-hidden="true"
-        className="absolute inset-y-0 left-0 bg-[#121728]/35 pointer-events-none"
+        className="absolute inset-y-0 left-0 bg-[#0a1f1b]/35 pointer-events-none"
         style={{
           width: `${keyboardArmed ? 50 : progress}%`,
           transition: holding ? "none" : "width 180ms ease-out",
@@ -554,28 +554,28 @@ export function ChatReasoningIndicator({
     <div
       role="status"
       aria-live="polite"
-      className="mr-auto max-w-[85%] sm:max-w-[72%] rounded-2xl rounded-bl-sm bg-[#F4F7FB] dark:bg-[#0B1120] border border-[#DCE4F0] dark:border-[#263348] px-4 py-3 space-y-1.5"
+      className="mr-auto max-w-[85%] sm:max-w-[72%] rounded-2xl rounded-bl-sm bg-[#F5F8F6] dark:bg-[#08110F] border border-[#DDE6E0] dark:border-[#223630] px-4 py-3 space-y-1.5"
     >
       <div className="flex items-center gap-2">
         <span className="inline-flex items-center gap-1" aria-hidden="true">
           <span
-            className="w-1.5 h-1.5 rounded-full bg-[#1D5CE5] dark:bg-[#D9FA4D] cpns-dot-wave"
+            className="w-1.5 h-1.5 rounded-full bg-[#117560] dark:bg-[#5EEAD4] cpns-dot-wave"
             style={{ animationDelay: "0ms" }}
           />
           <span
-            className="w-1.5 h-1.5 rounded-full bg-[#1D5CE5] dark:bg-[#D9FA4D] cpns-dot-wave"
+            className="w-1.5 h-1.5 rounded-full bg-[#117560] dark:bg-[#5EEAD4] cpns-dot-wave"
             style={{ animationDelay: "160ms" }}
           />
           <span
-            className="w-1.5 h-1.5 rounded-full bg-[#1D5CE5] dark:bg-[#D9FA4D] cpns-dot-wave"
+            className="w-1.5 h-1.5 rounded-full bg-[#117560] dark:bg-[#5EEAD4] cpns-dot-wave"
             style={{ animationDelay: "320ms" }}
           />
         </span>
-        <span className="text-[11px] font-extrabold text-[#174AC0] dark:text-[#D9FA4D]">
+        <span className="text-[11px] font-extrabold text-[#0A5042] dark:text-[#5EEAD4]">
           {label}
         </span>
       </div>
-      <p className="text-xs font-semibold text-[#475569] dark:text-[#94A3B8]">
+      <p className="text-xs font-semibold text-[#49605a] dark:text-[#95ADA5]">
         {REASONING_STEPS[stepIdx]}
       </p>
     </div>
@@ -598,7 +598,7 @@ export function StrictStepTrack({
     <div aria-label="Progres 3 langkah persiapan Mode Ketat" className="px-1 pt-1">
       <div className="relative flex items-center justify-between">
         {/* Background track */}
-        <div className="absolute left-10 right-10 top-4 h-1 rounded-full bg-[#DCE4F0] dark:bg-[#263348]" />
+        <div className="absolute left-10 right-10 top-4 h-1 rounded-full bg-[#DDE6E0] dark:bg-[#223630]" />
         {/* Active progress track */}
         <div
           className="absolute left-10 top-4 h-1 rounded-full bg-[#15803D] dark:bg-[#4ADE80] transition-all duration-300"
@@ -612,7 +612,7 @@ export function StrictStepTrack({
               className={`w-8 h-8 rounded-full border-2 flex items-center justify-center text-xs font-extrabold tabular-nums transition-colors duration-200 ${
                 step.done
                   ? "bg-[#15803D] dark:bg-[#22C55E] border-[#15803D] dark:border-[#22C55E] text-white dark:text-[#052E16]"
-                  : "bg-white dark:bg-[#111827] border-[#CBD5E1] dark:border-[#475569] text-[#475569] dark:text-[#94A3B8]"
+                  : "bg-white dark:bg-[#101b18] border-[#C3D2C8] dark:border-[#49605a] text-[#49605a] dark:text-[#95ADA5]"
               }`}
             >
               {step.done ? (
@@ -625,7 +625,7 @@ export function StrictStepTrack({
               className={`text-[11px] font-bold text-center ${
                 step.done
                   ? "text-[#15803D] dark:text-[#4ADE80]"
-                  : "text-[#475569] dark:text-[#94A3B8]"
+                  : "text-[#49605a] dark:text-[#95ADA5]"
               }`}
             >
               {step.label}
@@ -709,7 +709,7 @@ export function OdometerStepper({
 
   return (
     <div
-      className={`inline-flex items-center rounded-xl border border-[#DCE4F0] dark:border-[#334155] bg-[#F8FAFC] dark:bg-[#0F172A] p-1 gap-1 ${
+      className={`inline-flex items-center rounded-xl border border-[#DDE6E0] dark:border-[#2d423c] bg-[#F8FAF9] dark:bg-[#0D1F1B] p-1 gap-1 ${
         bump === "left" ? "cpns-bump-left" : bump === "right" ? "cpns-bump-right" : ""
       }`}
       role="group"
@@ -734,7 +734,7 @@ export function OdometerStepper({
         className={`w-11 h-11 rounded-lg border text-lg font-extrabold inline-flex items-center justify-center transition-colors select-none ${
           value <= min
             ? "border-transparent text-slate-400 dark:text-slate-600"
-            : "border-[#DCE4F0] dark:border-[#334155] bg-white dark:bg-[#1E293B] text-[#0F172A] dark:text-white hover:border-[#1D5CE5] active:scale-95"
+            : "border-[#DDE6E0] dark:border-[#2d423c] bg-white dark:bg-[#182723] text-[#0D1F1B] dark:text-white hover:border-[#117560] active:scale-95"
         }`}
       >
         -
@@ -747,13 +747,13 @@ export function OdometerStepper({
       >
         <span
           key={rollKey}
-          className={`inline-flex items-baseline justify-center gap-1 font-extrabold text-base text-[#0F172A] dark:text-white tabular-nums ${
+          className={`inline-flex items-baseline justify-center gap-1 font-extrabold text-base text-[#0D1F1B] dark:text-white tabular-nums ${
             dir === "up" ? "cpns-odometer-up" : dir === "down" ? "cpns-odometer-down" : ""
           }`}
         >
           <span>{value}</span>
           {unit && (
-            <span className="text-xs font-semibold text-[#475569] dark:text-[#94A3B8]">
+            <span className="text-xs font-semibold text-[#49605a] dark:text-[#95ADA5]">
               {unit}
             </span>
           )}
@@ -779,7 +779,7 @@ export function OdometerStepper({
         className={`w-11 h-11 rounded-lg border text-lg font-extrabold inline-flex items-center justify-center transition-colors select-none ${
           value >= max
             ? "border-transparent text-slate-400 dark:text-slate-600"
-            : "border-[#DCE4F0] dark:border-[#334155] bg-white dark:bg-[#1E293B] text-[#0F172A] dark:text-white hover:border-[#1D5CE5] active:scale-95"
+            : "border-[#DDE6E0] dark:border-[#2d423c] bg-white dark:bg-[#182723] text-[#0D1F1B] dark:text-white hover:border-[#117560] active:scale-95"
         }`}
       >
         +
@@ -804,7 +804,7 @@ function evaluatePasswordStrength(pw: string): {
       label: "Belum diisi",
       hint: "Gunakan minimal 8 karakter agar akun aman.",
       barCls: "bg-slate-200 dark:bg-slate-700",
-      textCls: "text-[#475569] dark:text-[#94A3B8]",
+      textCls: "text-[#49605a] dark:text-[#95ADA5]",
     };
   }
   let pts = 0;
@@ -836,8 +836,8 @@ function evaluatePasswordStrength(pw: string): {
       score: 3,
       label: "Kuat",
       hint: "Sudah bagus! Bisa diperpanjang ke 12+ karakter untuk keamanan ekstra.",
-      barCls: "bg-[#1D5CE5] dark:bg-[#60A5FA]",
-      textCls: "text-[#174AC0] dark:text-[#60A5FA]",
+      barCls: "bg-[#117560] dark:bg-[#5EEAD4]",
+      textCls: "text-[#0A5042] dark:text-[#5EEAD4]",
     };
   }
   return {
@@ -879,14 +879,14 @@ export function PasswordStrengthField({
           onChange={(e) => onChange(e.target.value)}
           placeholder={placeholder}
           aria-describedby={`${id}-strength`}
-          className="w-full min-h-[44px] pl-3.5 pr-12 rounded-lg text-sm bg-[#F4F7FB] dark:bg-[#1E293B] border border-[#DCE4F0] dark:border-[#263348]"
+          className="w-full min-h-[44px] pl-3.5 pr-12 rounded-lg text-sm bg-[#F5F8F6] dark:bg-[#182723] border border-[#DDE6E0] dark:border-[#223630]"
         />
         <button
           type="button"
           onClick={() => setVisible((v) => !v)}
           aria-pressed={visible}
           aria-label={visible ? "Sembunyikan kata sandi" : "Tampilkan kata sandi"}
-          className="absolute right-0 top-0 h-[44px] w-[44px] inline-flex items-center justify-center rounded-r-lg text-[#475569] dark:text-[#94A3B8] hover:text-[#1D5CE5] dark:hover:text-[#60A5FA] transition-colors"
+          className="absolute right-0 top-0 h-[44px] w-[44px] inline-flex items-center justify-center rounded-r-lg text-[#49605a] dark:text-[#95ADA5] hover:text-[#117560] dark:hover:text-[#5EEAD4] transition-colors"
         >
           {visible ? (
             <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" className="w-4 h-4">
@@ -927,7 +927,7 @@ export function PasswordStrengthField({
         {value.length > 0 && (
           <p className="text-[11px] leading-snug flex flex-wrap items-center justify-between gap-1">
             <span className={`font-extrabold ${strength.textCls}`}>{strength.label}</span>
-            <span className="text-[#475569] dark:text-[#94A3B8]">{strength.hint}</span>
+            <span className="text-[#49605a] dark:text-[#95ADA5]">{strength.hint}</span>
           </p>
         )}
       </div>
@@ -959,13 +959,13 @@ export function SlidingSegmentedControl<T extends string>({
     <div
       role="group"
       aria-label={ariaLabel}
-      className="relative grid rounded-xl p-1 bg-[#F4F7FB] dark:bg-[#1E293B] border border-[#DCE4F0] dark:border-[#263348]"
+      className="relative grid rounded-xl p-1 bg-[#F5F8F6] dark:bg-[#182723] border border-[#DDE6E0] dark:border-[#223630]"
       style={{ gridTemplateColumns: `repeat(${count}, minmax(0, 1fr))` }}
     >
       {/* Gliding active background */}
       <div
         aria-hidden="true"
-        className="absolute top-1 bottom-1 left-1 rounded-lg bg-[#1D5CE5] shadow-xs pointer-events-none transition-transform duration-200 ease-out"
+        className="absolute top-1 bottom-1 left-1 rounded-lg bg-[#117560] shadow-xs pointer-events-none transition-transform duration-200 ease-out"
         style={{
           width: `calc((100% - 0.5rem) / ${count})`,
           transform: `translateX(${activeIdx * 100}%)`,
@@ -982,7 +982,7 @@ export function SlidingSegmentedControl<T extends string>({
             className={`relative z-10 min-h-[44px] px-2 sm:px-3 py-2 rounded-lg text-xs font-extrabold transition-colors text-center ${
               active
                 ? "text-white"
-                : "text-[#0F172A] dark:text-slate-200 hover:text-[#174AC0] dark:hover:text-[#93C5FD]"
+                : "text-[#0D1F1B] dark:text-slate-200 hover:text-[#0A5042] dark:hover:text-[#5EEAD4]"
             }`}
           >
             {opt.shortLabel ? (
@@ -1024,7 +1024,7 @@ export function VoteBurstIndicator({
         <span
           key={`ring-${burstKey}`}
           aria-hidden="true"
-          className="absolute inset-0 m-auto w-7 h-7 rounded-full border-2 border-[#D9FA4D] dark:border-[#60A5FA] pointer-events-none cpns-burst-ring"
+          className="absolute inset-0 m-auto w-7 h-7 rounded-full border-2 border-[#5EEAD4] dark:border-[#5EEAD4] pointer-events-none cpns-burst-ring"
         />
       )}
       <svg
@@ -1058,14 +1058,14 @@ export function TideProgressBadge({ pct }: { pct: number }) {
   return (
     <div
       aria-hidden="true"
-      className="relative w-16 h-16 sm:w-[72px] sm:h-[72px] rounded-2xl border-2 border-[#DCE4F0] dark:border-[#334155] bg-[#EEF4FF] dark:bg-[#0B1120] overflow-hidden shrink-0 flex items-center justify-center select-none"
+      className="relative w-16 h-16 sm:w-[72px] sm:h-[72px] rounded-2xl border-2 border-[#DDE6E0] dark:border-[#2d423c] bg-[#E6F4F0] dark:bg-[#08110F] overflow-hidden shrink-0 flex items-center justify-center select-none"
     >
       {/* Rising liquid fill */}
       <div
         className={`absolute inset-x-0 bottom-0 transition-all duration-500 ease-out ${
           isFull
             ? "bg-[#15803D] dark:bg-[#22C55E]"
-            : "bg-[#1D5CE5]/85 dark:bg-[#2563EB]/85"
+            : "bg-[#117560]/85 dark:bg-[#117560]/85"
         }`}
         style={{ height: `${clamped}%` }}
       >
@@ -1074,7 +1074,7 @@ export function TideProgressBadge({ pct }: { pct: number }) {
           <svg
             viewBox="0 0 80 10"
             preserveAspectRatio="none"
-            className="absolute -top-2 left-0 w-full h-2.5 text-[#1D5CE5]/85 dark:text-[#2563EB]/85"
+            className="absolute -top-2 left-0 w-full h-2.5 text-[#117560]/85 dark:text-[#117560]/85"
           >
             <path
               d="M0 5 Q 20 0, 40 5 T 80 5 L 80 10 L 0 10 Z"
@@ -1085,7 +1085,7 @@ export function TideProgressBadge({ pct }: { pct: number }) {
       </div>
 
       {/* High-contrast centered readout pill */}
-      <span className="relative z-10 px-1.5 py-0.5 rounded-md bg-white/92 dark:bg-[#111827]/92 text-[#0F172A] dark:text-white text-xs sm:text-sm font-extrabold tabular-nums shadow-xs">
+      <span className="relative z-10 px-1.5 py-0.5 rounded-md bg-white/92 dark:bg-[#101b18]/92 text-[#0D1F1B] dark:text-white text-xs sm:text-sm font-extrabold tabular-nums shadow-xs">
         {clamped}%
       </span>
     </div>
@@ -1111,8 +1111,8 @@ export function BreathCalmWidget() {
 
   if (!open) {
     return (
-      <div className="flex items-center justify-between gap-2 rounded-xl bg-[#F8FAFC] dark:bg-[#0B1120] border border-[#DCE4F0] dark:border-[#263348] px-3.5 py-2">
-        <p className="text-xs text-[#475569] dark:text-[#94A3B8]">
+      <div className="flex items-center justify-between gap-2 rounded-xl bg-[#F8FAF9] dark:bg-[#08110F] border border-[#DDE6E0] dark:border-[#223630] px-3.5 py-2">
+        <p className="text-xs text-[#49605a] dark:text-[#95ADA5]">
           Grogi menghadapi timer 100 menit? Coba tenangkan fokus sebentar (opsional).
         </p>
         <button
@@ -1122,7 +1122,7 @@ export function BreathCalmWidget() {
             setOpen(true);
           }}
           aria-expanded={false}
-          className="min-h-[44px] px-3 rounded-lg text-xs font-extrabold text-[#174AC0] dark:text-[#60A5FA] hover:bg-[#E8F1FD] dark:hover:bg-[#172554] transition-colors shrink-0"
+          className="min-h-[44px] px-3 rounded-lg text-xs font-extrabold text-[#0A5042] dark:text-[#5EEAD4] hover:bg-[#E6F4F0] dark:hover:bg-[#102b25] transition-colors shrink-0"
         >
           Latihan Napas 4 Detik
         </button>
@@ -1131,29 +1131,29 @@ export function BreathCalmWidget() {
   }
 
   return (
-    <div className="rounded-2xl bg-[#E8F1FD]/70 dark:bg-[#172554]/50 border border-blue-200 dark:border-blue-900 p-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+    <div className="rounded-2xl bg-[#E6F4F0]/70 dark:bg-[#102b25]/50 border border-[#B8DDD2] dark:border-[#1F473E] p-4 flex flex-col sm:flex-row items-center justify-between gap-4">
       <div className="flex items-center gap-4">
         <div className="relative w-14 h-14 flex items-center justify-center shrink-0" aria-hidden="true">
           <span
-            className={`absolute inset-0 rounded-full bg-[#1D5CE5]/25 dark:bg-[#60A5FA]/25 cpns-breath-halo ${
+            className={`absolute inset-0 rounded-full bg-[#117560]/25 dark:bg-[#5EEAD4]/25 cpns-breath-halo ${
               paused ? "cpns-paused" : ""
             }`}
           />
           <span
-            className={`relative w-9 h-9 rounded-full bg-[#1D5CE5] dark:bg-[#60A5FA] cpns-breath-orb ${
+            className={`relative w-9 h-9 rounded-full bg-[#117560] dark:bg-[#5EEAD4] cpns-breath-orb ${
               paused ? "cpns-paused" : ""
             }`}
           />
         </div>
         <div className="space-y-0.5 text-center sm:text-left">
-          <p className="text-xs font-extrabold text-[#174AC0] dark:text-[#93C5FD]" role="status" aria-live="polite">
+          <p className="text-xs font-extrabold text-[#0A5042] dark:text-[#5EEAD4]" role="status" aria-live="polite">
             {paused
               ? "Latihan napas dijeda"
               : phase === "inhale"
                 ? "Tarik napas pelan (4 detik)..."
                 : "Hembuskan perlahan (4 detik)..."}
           </p>
-          <p className="text-[11px] text-[#475569] dark:text-[#CBD5E1]">
+          <p className="text-[11px] text-[#49605a] dark:text-[#C3D2C8]">
             Lakukan 2 sampai 3 siklus sebelum menekan Mulai Ujian agar pikiran lebih tenang.
           </p>
         </div>
@@ -1164,14 +1164,14 @@ export function BreathCalmWidget() {
           type="button"
           onClick={() => setPaused((p) => !p)}
           aria-pressed={paused}
-          className="min-h-[44px] px-3.5 rounded-lg bg-white dark:bg-[#111827] border border-[#CBD5E1] dark:border-[#334155] text-xs font-bold text-[#0F172A] dark:text-white hover:border-[#1D5CE5] transition-colors"
+          className="min-h-[44px] px-3.5 rounded-lg bg-white dark:bg-[#101b18] border border-[#C3D2C8] dark:border-[#2d423c] text-xs font-bold text-[#0D1F1B] dark:text-white hover:border-[#117560] transition-colors"
         >
           {paused ? "Lanjutkan" : "Jeda"}
         </button>
         <button
           type="button"
           onClick={() => setOpen(false)}
-          className="min-h-[44px] px-3 rounded-lg text-xs font-semibold text-[#475569] dark:text-[#94A3B8] hover:text-[#0F172A] dark:hover:text-white transition-colors"
+          className="min-h-[44px] px-3 rounded-lg text-xs font-semibold text-[#49605a] dark:text-[#95ADA5] hover:text-[#0D1F1B] dark:hover:text-white transition-colors"
         >
           Tutup
         </button>

@@ -85,9 +85,9 @@ export function DailyQuizClient({
     <div className="max-w-5xl grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
       <div className="lg:col-span-8 space-y-5">
         {/* Header Card */}
-        <section className="rounded-2xl bg-[#121728] text-white p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <section className="rounded-2xl bg-[#0a1f1b] text-white p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="space-y-1">
-            <span className="inline-block px-3 py-0.5 rounded-full bg-[#D9FA4D] text-[#111318] text-xs font-extrabold">
+            <span className="inline-block px-3 py-0.5 rounded-full bg-[#5EEAD4] text-[#0d1f1b] text-xs font-extrabold">
               KUIS HARIAN • {quizDateLabel}
             </span>
             <h2 className="text-xl sm:text-2xl font-extrabold">
@@ -101,7 +101,7 @@ export function DailyQuizClient({
             <div className="rounded-2xl bg-white/10 px-5 py-3 text-center shrink-0 space-y-2">
               <div>
                 <p className="text-xs text-slate-300">Skor Hari Ini</p>
-                <p className="text-3xl font-extrabold text-[#D9FA4D] tabular-nums">
+                <p className="text-3xl font-extrabold text-[#5EEAD4] tabular-nums">
                   {completedAttempt.score} / {completedAttempt.maxScore}
                 </p>
                 <p className="text-[11px] text-slate-300">
@@ -137,14 +137,14 @@ export function DailyQuizClient({
             return (
               <article
                 key={q.id}
-                className="bg-white dark:bg-[#111827] border border-[#DCE4F0] dark:border-[#263348] rounded-2xl p-5 space-y-4"
+                className="bg-white dark:bg-[#101b18] border border-[#DDE6E0] dark:border-[#223630] rounded-2xl p-5 space-y-4"
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex items-center gap-2">
-                    <span className="w-7 h-7 rounded-lg bg-[#1D5CE5] text-white text-xs font-extrabold inline-flex items-center justify-center tabular-nums">
+                    <span className="w-7 h-7 rounded-lg bg-[#117560] text-white text-xs font-extrabold inline-flex items-center justify-center tabular-nums">
                       {idx + 1}
                     </span>
-                    <span className="px-2.5 py-0.5 rounded bg-[#E8F1FD] dark:bg-[#172554] text-[#174AC0] dark:text-[#60A5FA] text-xs font-bold">
+                    <span className="px-2.5 py-0.5 rounded bg-[#E6F4F0] dark:bg-[#102b25] text-[#0A5042] dark:text-[#5EEAD4] text-xs font-bold">
                       {q.subtestCode}: {q.topicName}
                     </span>
                   </div>
@@ -163,7 +163,7 @@ export function DailyQuizClient({
                         {q.options.map((opt, oIdx) => {
                           const isPicked = pickedId === opt.id;
                           let cls =
-                            "border-[#DCE4F0] dark:border-[#263348] bg-[#F8FAFC] dark:bg-[#0B1120] hover:border-[#1D5CE5]";
+                            "border-[#DDE6E0] dark:border-[#223630] bg-[#F8FAF9] dark:bg-[#08110F] hover:border-[#117560]";
                           let tone: "default" | "selected" | "correct" | "wrong" = "default";
                           if (completedAttempt) {
                             const isBest = opt.scoreWeight === 5;
@@ -175,7 +175,7 @@ export function DailyQuizClient({
                               tone = "wrong";
                             }
                           } else if (isPicked) {
-                            cls = "border-[#1D5CE5] bg-[#E8F1FD] dark:bg-[#172554] ring-2 ring-[#1D5CE5]";
+                            cls = "border-[#117560] bg-[#E6F4F0] dark:bg-[#102b25] ring-2 ring-[#117560]";
                             tone = "selected";
                           }
                           return (
@@ -209,7 +209,7 @@ export function DailyQuizClient({
                       {q.options.map((opt) => {
                         const isPicked = pickedId === opt.id;
                         let cls =
-                          "border-[#DCE4F0] dark:border-[#263348] bg-[#F8FAFC] dark:bg-[#0B1120] hover:border-[#1D5CE5]";
+                          "border-[#DDE6E0] dark:border-[#223630] bg-[#F8FAF9] dark:bg-[#08110F] hover:border-[#117560]";
                         if (completedAttempt) {
                           const isBest = opt.scoreWeight === 5;
                           if (isBest) {
@@ -221,7 +221,7 @@ export function DailyQuizClient({
                           }
                         } else if (isPicked) {
                           cls =
-                            "border-[#1D5CE5] bg-[#E8F1FD] dark:bg-[#172554] ring-1 ring-[#1D5CE5] font-semibold";
+                            "border-[#117560] bg-[#E6F4F0] dark:bg-[#102b25] ring-1 ring-[#117560] font-semibold";
                         }
 
                         return (
@@ -249,8 +249,8 @@ export function DailyQuizClient({
                 })()}
 
                 {completedAttempt && q.explanation && (
-                  <div className="rounded-xl bg-[#EEF4FF] dark:bg-[#172554]/70 border border-[#C7DCFC] dark:border-[#263E7A] p-3.5 text-xs sm:text-sm leading-relaxed text-[#1E293B] dark:text-slate-200">
-                    <strong className="text-[#174AC0] dark:text-[#93C5FD]">Pembahasan: </strong>
+                  <div className="rounded-xl bg-[#E6F4F0] dark:bg-[#102b25]/70 border border-[#E4F5EF] dark:border-[#153830] p-3.5 text-xs sm:text-sm leading-relaxed text-[#182723] dark:text-slate-200">
+                    <strong className="text-[#0A5042] dark:text-[#5EEAD4]">Pembahasan: </strong>
                     {q.explanation}
                   </div>
                 )}
@@ -268,15 +268,15 @@ export function DailyQuizClient({
         </div>
 
         {!completedAttempt && (
-          <div className="flex items-center justify-between gap-3 bg-white dark:bg-[#111827] border border-[#DCE4F0] dark:border-[#263348] rounded-2xl p-4">
-            <span className="text-xs sm:text-sm font-semibold text-[#475569] dark:text-[#94A3B8] tabular-nums">
+          <div className="flex items-center justify-between gap-3 bg-white dark:bg-[#101b18] border border-[#DDE6E0] dark:border-[#223630] rounded-2xl p-4">
+            <span className="text-xs sm:text-sm font-semibold text-[#49605a] dark:text-[#95ADA5] tabular-nums">
               Terjawab: {answeredCount} / {questions.length} soal
             </span>
             <button
               type="button"
               onClick={handleSubmit}
               disabled={submitting}
-              className="min-h-[46px] px-6 rounded-xl bg-[#1D5CE5] hover:bg-[#174AC0] disabled:opacity-60 text-white text-sm font-bold transition-colors"
+              className="min-h-[46px] px-6 rounded-xl bg-[#117560] hover:bg-[#0A5042] disabled:opacity-60 text-white text-sm font-bold transition-colors"
             >
               {submitting ? "Menilai Jawaban..." : "Kumpulkan Kuis Harian"}
             </button>
@@ -285,16 +285,16 @@ export function DailyQuizClient({
       </div>
 
       {/* Right Column: Today's Daily Leaderboard */}
-      <aside className="lg:col-span-4 bg-white dark:bg-[#111827] border border-[#DCE4F0] dark:border-[#263348] rounded-2xl p-5 space-y-4">
+      <aside className="lg:col-span-4 bg-white dark:bg-[#101b18] border border-[#DDE6E0] dark:border-[#223630] rounded-2xl p-5 space-y-4">
         <div>
           <h3 className="font-extrabold text-base">Papan Skor Hari Ini</h3>
-          <p className="text-xs text-[#475569] dark:text-[#94A3B8]">
+          <p className="text-xs text-[#49605a] dark:text-[#95ADA5]">
             Peserta dengan skor Kuis Harian tertinggi pada {quizDateLabel}.
           </p>
         </div>
 
         {todayRanking.length === 0 ? (
-          <p className="text-xs text-[#475569] dark:text-[#94A3B8] p-4 rounded-xl bg-[#F4F7FB] dark:bg-[#0B1120] text-center">
+          <p className="text-xs text-[#49605a] dark:text-[#95ADA5] p-4 rounded-xl bg-[#F5F8F6] dark:bg-[#08110F] text-center">
             Jadilah peserta pertama yang menyelesaikan Kuis Harian hari ini!
           </p>
         ) : (
@@ -304,19 +304,19 @@ export function DailyQuizClient({
                 key={`${row.rank}-${row.name}`}
                 className={`p-3 rounded-xl border flex items-center justify-between gap-2 text-xs sm:text-sm ${
                   row.isMe
-                    ? "bg-[#E8F1FD] dark:bg-[#172554] border-[#1D5CE5]"
-                    : "bg-[#F8FAFC] dark:bg-[#0B1120] border-[#DCE4F0] dark:border-[#263348]"
+                    ? "bg-[#E6F4F0] dark:bg-[#102b25] border-[#117560]"
+                    : "bg-[#F8FAF9] dark:bg-[#08110F] border-[#DDE6E0] dark:border-[#223630]"
                 }`}
               >
                 <div className="flex items-center gap-2.5 min-w-0">
-                  <span className="w-6 h-6 rounded-full bg-[#121728] dark:bg-[#D9FA4D] text-white dark:text-[#111318] text-xs font-extrabold inline-flex items-center justify-center shrink-0 tabular-nums">
+                  <span className="w-6 h-6 rounded-full bg-[#0a1f1b] dark:bg-[#5EEAD4] text-white dark:text-[#0d1f1b] text-xs font-extrabold inline-flex items-center justify-center shrink-0 tabular-nums">
                     {row.rank}
                   </span>
                   <span className="font-bold truncate">
                     {row.name} {row.isMe && "(Kamu)"}
                   </span>
                 </div>
-                <span className="font-extrabold tabular-nums text-[#1D5CE5] dark:text-[#93B4FF] shrink-0">
+                <span className="font-extrabold tabular-nums text-[#117560] dark:text-[#5EEAD4] shrink-0">
                   {row.score}/{row.maxScore}
                 </span>
               </li>

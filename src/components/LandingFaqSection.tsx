@@ -15,21 +15,21 @@ export function LandingFaqSection({ items }: { items: LandingFaqItem[] }) {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
         {/* Left editorial header */}
         <div className="lg:col-span-4 lg:sticky lg:top-24 space-y-3">
-          <p className="text-xs font-bold text-[#3445C2] dark:text-[#93B4FF]">
+          <p className="text-xs font-bold text-[#117560] dark:text-[#5EEAD4]">
             Pertanyaan yang sering diajukan
           </p>
           <h2
             id="faq-heading"
-            className="text-2xl sm:text-3xl font-extrabold tracking-tight leading-tight text-[#111318] dark:text-white"
+            className="text-2xl sm:text-3xl font-extrabold tracking-tight leading-tight text-[#0d1f1b] dark:text-white"
           >
             Hal yang sering ditanyakan sebelum mulai latihan
           </h2>
-          <p className="text-sm text-[#475569] dark:text-[#94A3B8] leading-relaxed">
+          <p className="text-sm text-[#49605a] dark:text-[#95ADA5] leading-relaxed">
             Jawaban singkat soal biaya, privasi kamera Mode Ketat BKN, jadwal penambahan bank soal,
             dan cara kerja ranking di CPNSbisa!.
           </p>
-          <p className="text-xs text-[#475569] dark:text-[#94A3B8] pt-1 leading-relaxed">
-            Punya pertanyaan lain? Klik tombol <strong className="text-[#111318] dark:text-white">Contact Us</strong> di pojok kanan bawah.
+          <p className="text-xs text-[#49605a] dark:text-[#95ADA5] pt-1 leading-relaxed">
+            Punya pertanyaan lain? Klik tombol <strong className="text-[#0d1f1b] dark:text-white">Contact Us</strong> di pojok kanan bawah.
           </p>
         </div>
 
@@ -43,10 +43,10 @@ export function LandingFaqSection({ items }: { items: LandingFaqItem[] }) {
             return (
               <div
                 key={item.id}
-                className={`rounded-2xl border bg-white dark:bg-[#111827] transition-colors ${
+                className={`rounded-2xl border bg-white dark:bg-[#101b18] transition-colors ${
                   isOpen
-                    ? "border-[#3445C2] dark:border-[#60A5FA]"
-                    : "border-[#DCE4F0] dark:border-[#263348] hover:border-[#94A3B8] dark:hover:border-[#475569]"
+                    ? "border-[#117560] dark:border-[#5EEAD4]"
+                    : "border-[#DDE6E0] dark:border-[#223630] hover:border-[#95ADA5] dark:hover:border-[#49605a]"
                 }`}
               >
                 <h3 className="m-0">
@@ -58,15 +58,15 @@ export function LandingFaqSection({ items }: { items: LandingFaqItem[] }) {
                     onClick={() => setOpenId(isOpen ? null : item.id)}
                     className="w-full min-h-[56px] px-5 py-4 text-left flex items-center justify-between gap-4 rounded-2xl"
                   >
-                    <span className="text-sm sm:text-base font-bold text-[#111318] dark:text-white leading-snug">
+                    <span className="text-sm sm:text-base font-bold text-[#0d1f1b] dark:text-white leading-snug">
                       {item.question}
                     </span>
                     <span
                       aria-hidden="true"
                       className={`w-8 h-8 rounded-full inline-flex items-center justify-center shrink-0 transition-colors ${
                         isOpen
-                          ? "bg-[#121728] dark:bg-[#D9FA4D] text-white dark:text-[#111318]"
-                          : "bg-[#F2F4FC] dark:bg-[#1E293B] text-[#3445C2] dark:text-[#93B4FF]"
+                          ? "bg-[#0a1f1b] dark:bg-[#5EEAD4] text-white dark:text-[#0d1f1b]"
+                          : "bg-[#E6F4F0] dark:bg-[#182723] text-[#117560] dark:text-[#5EEAD4]"
                       }`}
                     >
                       <svg
@@ -88,7 +88,7 @@ export function LandingFaqSection({ items }: { items: LandingFaqItem[] }) {
                     id={panelId}
                     role="region"
                     aria-labelledby={buttonId}
-                    className="px-5 pb-5 pt-0.5 text-sm text-[#334155] dark:text-[#CBD5E1] leading-relaxed"
+                    className="px-5 pb-5 pt-0.5 text-sm text-[#2d423c] dark:text-[#C3D2C8] leading-relaxed"
                   >
                     {item.answer}
                   </div>

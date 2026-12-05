@@ -18,7 +18,7 @@ export function TopicRadarChart({ topics }: { topics: RadarTopicPoint[] }) {
   // Show 3..6 representative axes (weakest + strongest mix for balanced diagnostic radar)
   if (topics.length < 3) {
     return (
-      <div className="rounded-xl bg-[#F8FAFC] dark:bg-[#0B1120] border border-[#DCE4F0] dark:border-[#263348] p-6 text-center text-xs text-[#475569] dark:text-slate-400">
+      <div className="rounded-xl bg-[#F8FAF9] dark:bg-[#08110F] border border-[#DDE6E0] dark:border-[#223630] p-6 text-center text-xs text-[#49605a] dark:text-slate-400">
         Kerjakan minimal 3 topik berbeda untuk menampilkan grafik Radar Penguasaan Topik.
       </div>
     );
@@ -78,7 +78,7 @@ export function TopicRadarChart({ topics }: { topics: RadarTopicPoint[] }) {
             <polygon
               key={lv}
               points={ringPts}
-              fill={lv === 100 ? "rgba(29, 92, 229, 0.04)" : "none"}
+              fill={lv === 100 ? "rgba(15, 106, 87, 0.04)" : "none"}
               stroke="currentColor"
               strokeOpacity={lv === 100 ? 0.28 : 0.16}
               strokeWidth="1.2"
@@ -108,8 +108,8 @@ export function TopicRadarChart({ topics }: { topics: RadarTopicPoint[] }) {
         {/* User mastery filled radar polygon */}
         <polygon
           points={dataPolygon}
-          fill="rgba(29, 92, 229, 0.26)"
-          stroke="#1D5CE5"
+          fill="rgba(15, 106, 87, 0.26)"
+          stroke="#117560"
           strokeWidth="2.8"
           strokeLinejoin="round"
         />
@@ -117,7 +117,7 @@ export function TopicRadarChart({ topics }: { topics: RadarTopicPoint[] }) {
         {/* Vertex dots colored by mastery level */}
         {axes.map((t, i) => {
           const pt = pointAt(i, t.pct);
-          const dotColor = t.pct < 60 ? "#EF4444" : t.pct >= 80 ? "#10B981" : "#1D5CE5";
+          const dotColor = t.pct < 60 ? "#EF4444" : t.pct >= 80 ? "#10B981" : "#117560";
           return (
             <g key={`dot-${t.topicId}`}>
               <circle cx={pt.x} cy={pt.y} r="5.5" fill={dotColor} stroke="#FFFFFF" strokeWidth="2" />
@@ -136,7 +136,7 @@ export function TopicRadarChart({ topics }: { topics: RadarTopicPoint[] }) {
               y={pos.y}
               textAnchor={pos.anchor}
               dominantBaseline="middle"
-              className="fill-[#0F172A] dark:fill-slate-200 text-[10px] font-bold"
+              className="fill-[#0D1F1B] dark:fill-slate-200 text-[10px] font-bold"
             >
               <tspan x={pos.x} dy="-4">
                 {truncateLabel(t.label, 15)}
@@ -149,7 +149,7 @@ export function TopicRadarChart({ topics }: { topics: RadarTopicPoint[] }) {
                     ? "fill-rose-600 dark:fill-rose-400 font-extrabold"
                     : t.pct >= 80
                     ? "fill-emerald-600 dark:fill-emerald-400 font-extrabold"
-                    : "fill-[#1D5CE5] dark:fill-[#60A5FA] font-extrabold"
+                    : "fill-[#117560] dark:fill-[#5EEAD4] font-extrabold"
                 }
               >
                 {t.subtestCode} {t.pct}%
@@ -159,12 +159,12 @@ export function TopicRadarChart({ topics }: { topics: RadarTopicPoint[] }) {
         })}
       </svg>
 
-      <div className="flex flex-wrap items-center justify-center gap-3 text-[11px] font-semibold text-[#475569] dark:text-slate-400 mt-1">
+      <div className="flex flex-wrap items-center justify-center gap-3 text-[11px] font-semibold text-[#49605a] dark:text-slate-400 mt-1">
         <span className="inline-flex items-center gap-1">
           <span className="w-2.5 h-2.5 rounded-full bg-rose-500" /> Perlu Dikejar (&lt;60%)
         </span>
         <span className="inline-flex items-center gap-1">
-          <span className="w-2.5 h-2.5 rounded-full bg-[#1D5CE5]" /> Cukup (60-79%)
+          <span className="w-2.5 h-2.5 rounded-full bg-[#117560]" /> Cukup (60-79%)
         </span>
         <span className="inline-flex items-center gap-1">
           <span className="w-2.5 h-2.5 rounded-full bg-emerald-500" /> Kuat (&ge;80%)

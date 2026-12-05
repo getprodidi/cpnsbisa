@@ -106,8 +106,8 @@ export function AiQuestionHelper({
           onClick={() => setOpen((v) => !v)}
           className={`inline-flex items-center gap-2 min-h-[38px] px-3.5 rounded-xl border text-xs font-extrabold transition-colors ${
             open
-              ? "bg-[#121728] text-[#D9FA4D] border-[#121728] dark:bg-[#D9FA4D] dark:text-[#111318] dark:border-[#D9FA4D]"
-              : "bg-[#F8FAFC] dark:bg-[#0F172A] border-[#CBD5E1] dark:border-[#334155] text-[#174AC0] dark:text-[#93C5FD] hover:border-[#1D5CE5]"
+              ? "bg-[#0a1f1b] text-[#5EEAD4] border-[#0a1f1b] dark:bg-[#5EEAD4] dark:text-[#0d1f1b] dark:border-[#5EEAD4]"
+              : "bg-[#F8FAF9] dark:bg-[#0D1F1B] border-[#C3D2C8] dark:border-[#2d423c] text-[#0A5042] dark:text-[#5EEAD4] hover:border-[#117560]"
           }`}
         >
           <span aria-hidden="true">✦</span>
@@ -123,22 +123,22 @@ export function AiQuestionHelper({
         </button>
 
         {quotaInfo && (
-          <span className="text-[11px] font-semibold text-[#475569] dark:text-[#94A3B8] tabular-nums">
+          <span className="text-[11px] font-semibold text-[#49605a] dark:text-[#95ADA5] tabular-nums">
             Sisa kuota AI hari ini: {quotaInfo.remainingToday}/{quotaInfo.dailyLimit}
           </span>
         )}
       </div>
 
       {open && (
-        <div className="mt-3 rounded-2xl border border-[#C7DCFC] dark:border-[#263E7A] bg-[#F8FBFF] dark:bg-[#0B1224] p-4 space-y-3">
+        <div className="mt-3 rounded-2xl border border-[#E4F5EF] dark:border-[#153830] bg-[#F8FBFF] dark:bg-[#0B1224] p-4 space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <p className="text-xs font-extrabold text-[#174AC0] dark:text-[#D9FA4D]">
+              <p className="text-xs font-extrabold text-[#0A5042] dark:text-[#5EEAD4]">
                 {mode === "hint"
                   ? "Mimin AI • Petunjuk Bertahap (Tanpa Langsung Bocor)"
                   : "Mimin AI • Pembahasan Interaktif Soal Ini"}
               </p>
-              <p className="text-[11px] text-[#475569] dark:text-[#94A3B8]">
+              <p className="text-[11px] text-[#49605a] dark:text-[#95ADA5]">
                 {mode === "hint"
                   ? "Mulai dari Hint 1 (rumus/konsep) biar kamu tetap terlatih nemu jawabannya sendiri."
                   : "AI sudah otomatis membaca soal, opsi A-E, dan kunci benarnya."}
@@ -160,7 +160,7 @@ export function AiQuestionHelper({
                       "Beri saya Hint 1: konsep atau rumus kunci untuk mengerjakan soal ini tanpa membocorkan jawaban.",
                   })
                 }
-                className="min-h-[36px] px-3 rounded-lg bg-[#E8F1FD] dark:bg-[#172554] hover:bg-[#D8E7FC] text-[#174AC0] dark:text-[#93C5FD] text-xs font-bold disabled:opacity-50 transition-colors"
+                className="min-h-[36px] px-3 rounded-lg bg-[#E6F4F0] dark:bg-[#102b25] hover:bg-[#D8E7FC] text-[#0A5042] dark:text-[#5EEAD4] text-xs font-bold disabled:opacity-50 transition-colors"
               >
                 1. Konsep / Rumus
               </button>
@@ -209,7 +209,7 @@ export function AiQuestionHelper({
                   type="button"
                   disabled={loading}
                   onClick={() => askAi({ prompt: chip })}
-                  className="min-h-[34px] px-3 rounded-full bg-white dark:bg-[#111827] border border-[#CBD5E1] dark:border-[#334155] hover:border-[#1D5CE5] text-xs font-semibold text-[#1E293B] dark:text-slate-200 disabled:opacity-50 transition-colors"
+                  className="min-h-[34px] px-3 rounded-full bg-white dark:bg-[#101b18] border border-[#C3D2C8] dark:border-[#2d423c] hover:border-[#117560] text-xs font-semibold text-[#182723] dark:text-slate-200 disabled:opacity-50 transition-colors"
                 >
                   {chip}
                 </button>
@@ -225,8 +225,8 @@ export function AiQuestionHelper({
                   key={idx}
                   className={
                     turn.role === "user"
-                      ? "ml-auto max-w-[88%] rounded-xl bg-[#1D5CE5] text-white px-3.5 py-2 text-xs font-semibold"
-                      : "rounded-xl bg-white dark:bg-[#111827] border border-[#DCE4F0] dark:border-[#263348] p-3.5"
+                      ? "ml-auto max-w-[88%] rounded-xl bg-[#117560] text-white px-3.5 py-2 text-xs font-semibold"
+                      : "rounded-xl bg-white dark:bg-[#101b18] border border-[#DDE6E0] dark:border-[#223630] p-3.5"
                   }
                 >
                   {turn.role === "user" ? (
@@ -240,7 +240,7 @@ export function AiQuestionHelper({
           )}
 
           {loading && (
-            <div className="text-xs font-semibold text-[#1D5CE5] dark:text-[#60A5FA] animate-pulse">
+            <div className="text-xs font-semibold text-[#117560] dark:text-[#5EEAD4] animate-pulse">
               Mimin AI sedang menyusun penjelasan...
             </div>
           )}
@@ -263,12 +263,12 @@ export function AiQuestionHelper({
                 onChange={(e) => setInput(e.target.value)}
                 maxLength={500}
                 placeholder="Tanya bagian yang masih bikin bingung..."
-                className="flex-1 min-h-[40px] px-3.5 rounded-xl border border-[#CBD5E1] dark:border-[#334155] bg-white dark:bg-[#111827] text-xs sm:text-sm focus:outline-none focus:border-[#1D5CE5]"
+                className="flex-1 min-h-[40px] px-3.5 rounded-xl border border-[#C3D2C8] dark:border-[#2d423c] bg-white dark:bg-[#101b18] text-xs sm:text-sm focus:outline-none focus:border-[#117560]"
               />
               <button
                 type="submit"
                 disabled={loading || !input.trim()}
-                className="min-h-[40px] px-4 rounded-xl bg-[#1D5CE5] hover:bg-[#174AC0] disabled:opacity-50 text-white text-xs font-bold shrink-0 transition-colors"
+                className="min-h-[40px] px-4 rounded-xl bg-[#117560] hover:bg-[#0A5042] disabled:opacity-50 text-white text-xs font-bold shrink-0 transition-colors"
               >
                 Kirim
               </button>

@@ -46,7 +46,7 @@ export function KisiKisiExplorer({ items }: { items: PublicMaterialCard[] }) {
 
   return (
     <div className="space-y-6">
-      <div className="bg-white dark:bg-[#111827] border border-[#DCE4F0] dark:border-[#263348] rounded-2xl p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-3">
+      <div className="bg-white dark:bg-[#101b18] border border-[#DDE6E0] dark:border-[#223630] rounded-2xl p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-3">
         <div className="flex flex-wrap gap-2" role="tablist" aria-label="Filter kategori kisi-kisi">
           {TABS.map((t) => {
             const isSelected = active === t.code;
@@ -59,8 +59,8 @@ export function KisiKisiExplorer({ items }: { items: PublicMaterialCard[] }) {
                 onClick={() => setActive(t.code)}
                 className={`inline-flex items-center gap-1.5 min-h-[44px] px-3.5 rounded-xl text-xs font-bold transition-colors ${
                   isSelected
-                    ? "bg-[#121728] dark:bg-[#D9FA4D] text-white dark:text-[#111318]"
-                    : "bg-[#F4F7FB] dark:bg-[#1E293B] text-[#334155] dark:text-[#CBD5E1] hover:border-[#3445C2]"
+                    ? "bg-[#0a1f1b] dark:bg-[#5EEAD4] text-white dark:text-[#0d1f1b]"
+                    : "bg-[#F5F8F6] dark:bg-[#182723] text-[#2d423c] dark:text-[#C3D2C8] hover:border-[#117560]"
                 }`}
               >
                 <span>{t.label}</span>
@@ -82,13 +82,13 @@ export function KisiKisiExplorer({ items }: { items: PublicMaterialCard[] }) {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Cari Pasal 14, Deret, Prakom..."
-            className="w-full min-h-[44px] px-3.5 rounded-xl bg-[#F4F7FB] dark:bg-[#0B1120] border border-[#DCE4F0] dark:border-[#263348] text-xs sm:text-sm"
+            className="w-full min-h-[44px] px-3.5 rounded-xl bg-[#F5F8F6] dark:bg-[#08110F] border border-[#DDE6E0] dark:border-[#223630] text-xs sm:text-sm"
           />
         </div>
       </div>
 
       {filtered.length === 0 ? (
-        <div className="bg-white dark:bg-[#111827] border border-[#DCE4F0] dark:border-[#263348] rounded-2xl p-8 text-center space-y-3">
+        <div className="bg-white dark:bg-[#101b18] border border-[#DDE6E0] dark:border-[#223630] rounded-2xl p-8 text-center space-y-3">
           <p className="font-bold">Tidak ada rangkuman yang cocok dengan pencarian.</p>
           <button
             type="button"
@@ -96,7 +96,7 @@ export function KisiKisiExplorer({ items }: { items: PublicMaterialCard[] }) {
               setActive("ALL");
               setQuery("");
             }}
-            className="min-h-[44px] px-4 rounded-xl bg-[#3445C2] text-white text-xs font-bold"
+            className="min-h-[44px] px-4 rounded-xl bg-[#117560] text-white text-xs font-bold"
           >
             Lihat Semua {items.length} Kisi-kisi
           </button>
@@ -106,29 +106,29 @@ export function KisiKisiExplorer({ items }: { items: PublicMaterialCard[] }) {
           {filtered.map((m) => (
             <article
               key={m.id}
-              className="bg-white dark:bg-[#111827] border border-[#DCE4F0] dark:border-[#263348] hover:border-[#3445C2] rounded-2xl p-5 flex flex-col justify-between gap-4 transition-colors"
+              className="bg-white dark:bg-[#101b18] border border-[#DDE6E0] dark:border-[#223630] hover:border-[#117560] rounded-2xl p-5 flex flex-col justify-between gap-4 transition-colors"
             >
               <div className="space-y-2.5">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="px-2.5 py-0.5 rounded-md bg-[#E8EEFE] dark:bg-[#1E2B58] text-[#3445C2] dark:text-[#93B4FF] text-xs font-bold">
+                  <span className="px-2.5 py-0.5 rounded-md bg-[#E6F4F0] dark:bg-[#102B25] text-[#117560] dark:text-[#5EEAD4] text-xs font-bold">
                     {m.subtestCode}: {m.topicName}
                   </span>
-                  <span className="inline-flex items-center gap-1 text-xs text-[#475569] dark:text-[#94A3B8] shrink-0">
+                  <span className="inline-flex items-center gap-1 text-xs text-[#49605a] dark:text-[#95ADA5] shrink-0">
                     <IconClock className="w-3.5 h-3.5" />
                     {m.estimatedReadMin} mnt
                   </span>
                 </div>
                 <h2 className="font-extrabold text-base leading-snug">{m.title}</h2>
-                <p className="text-xs sm:text-sm text-[#475569] dark:text-[#94A3B8] leading-relaxed">
+                <p className="text-xs sm:text-sm text-[#49605a] dark:text-[#95ADA5] leading-relaxed">
                   {m.summary}
                 </p>
               </div>
 
-              <div className="pt-3 border-t border-[#DCE4F0] dark:border-[#263348] flex items-center justify-between gap-2">
+              <div className="pt-3 border-t border-[#DDE6E0] dark:border-[#223630] flex items-center justify-between gap-2">
                 <Link
                   href={`/kisi-kisi/${m.slug}`}
                   prefetch={false}
-                  className="inline-flex items-center justify-center min-h-[44px] px-4 rounded-full bg-[#121728] dark:bg-[#D9FA4D] text-white dark:text-[#111318] text-xs font-bold hover:opacity-90 transition-opacity"
+                  className="inline-flex items-center justify-center min-h-[44px] px-4 rounded-full bg-[#0a1f1b] dark:bg-[#5EEAD4] text-white dark:text-[#0d1f1b] text-xs font-bold hover:opacity-90 transition-opacity"
                 >
                   Baca Rangkuman Gratis
                 </Link>

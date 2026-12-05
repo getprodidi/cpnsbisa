@@ -97,15 +97,15 @@ export function LandingCountdownStrip({
       {/* Mobile & Small Tablet: compact single-bar link (~56px tall instead of ~220px) */}
       <Link
         href="/jadwal"
-        className="flex lg:hidden items-center justify-between gap-2.5 min-h-[48px] rounded-xl bg-[#121728] text-white border border-[#1E293B] hover:border-[#3445C2] px-3 py-2 shadow-xs transition-colors"
+        className="flex lg:hidden items-center justify-between gap-2.5 min-h-[48px] rounded-xl bg-[#0a1f1b] text-white border border-[#182723] hover:border-[#117560] px-3 py-2 shadow-xs transition-colors"
       >
         <div className="min-w-0 flex-1">
           <div className="flex items-center gap-1.5 min-w-0">
-            <span className="px-1.5 py-0.5 rounded bg-[#D9FA4D] text-[#111318] text-[10px] font-extrabold leading-none shrink-0">
+            <span className="px-1.5 py-0.5 rounded bg-[#102B25] border border-[#2DD4BF]/35 text-[#5EEAD4] text-[10px] font-extrabold leading-none shrink-0">
               BKN 2026
             </span>
             {info.skdDays !== null ? (
-              <span className="px-1.5 py-0.5 rounded bg-[#1D5CE5] text-white text-[10px] font-bold leading-none tabular-nums truncate">
+              <span className="px-1.5 py-0.5 rounded bg-[#117560] text-white text-[10px] font-bold leading-none tabular-nums truncate">
                 H-{info.skdDays} SKD
               </span>
             ) : (
@@ -122,19 +122,19 @@ export function LandingCountdownStrip({
         </div>
 
         <div className="flex items-center gap-2 shrink-0">
-          <span className="rounded-lg bg-white/10 border border-white/15 px-2 py-1 font-mono text-xs font-extrabold tabular-nums text-[#D9FA4D]">
+          <span className="rounded-lg bg-white/10 border border-white/15 px-2 py-1 font-mono text-xs font-extrabold tabular-nums text-[#5EEAD4]">
             {compactTimer}
           </span>
-          <span className="px-2.5 py-1.5 rounded-full bg-[#D9FA4D] text-[#111318] text-[11px] font-extrabold whitespace-nowrap">
+          <span className="px-2.5 py-1.5 rounded-full bg-white/15 border border-white/20 text-white text-[11px] font-bold whitespace-nowrap">
             Jadwal
           </span>
         </div>
       </Link>
 
       {/* Desktop: full horizontal strip with 4 timer tiles */}
-      <div className="hidden lg:flex items-center justify-between gap-3 rounded-[20px] bg-[#121728] text-white border border-[#1E293B] px-6 py-2.5 shadow-xs">
+      <div className="hidden lg:flex items-center justify-between gap-3 rounded-[20px] bg-[#0a1f1b] text-white border border-[#182723] px-6 py-2.5 shadow-xs">
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 min-w-0">
-          <span className="px-2.5 py-0.5 rounded-full bg-[#D9FA4D] text-[#111318] text-[11px] font-extrabold shrink-0">
+          <span className="px-2.5 py-0.5 rounded-full bg-[#102B25] border border-[#2DD4BF]/35 text-[#5EEAD4] text-[11px] font-extrabold shrink-0">
             LIVE BKN • CASN 2026
           </span>
           <p className="text-sm font-extrabold text-white leading-snug">
@@ -146,7 +146,7 @@ export function LandingCountdownStrip({
             </span>
           </p>
           {info.skdDays !== null && (
-            <span className="px-2.5 py-0.5 rounded-full bg-[#1D5CE5] text-white text-[11px] font-extrabold tabular-nums shrink-0">
+            <span className="px-2.5 py-0.5 rounded-full bg-[#117560] text-white text-[11px] font-extrabold tabular-nums shrink-0">
               H-{info.skdDays} SKD ({formatShortDate(info.skdStartIso || "")})
             </span>
           )}
@@ -164,7 +164,7 @@ export function LandingCountdownStrip({
                 key={b.lbl}
                 className="rounded-lg bg-white/10 border border-white/15 px-2.5 py-1 flex items-baseline gap-1"
               >
-                <span className="text-base font-extrabold tabular-nums text-[#D9FA4D]">
+                <span className="text-base font-extrabold tabular-nums text-[#5EEAD4]">
                   {String(b.val).padStart(2, "0")}
                 </span>
                 <span className="text-[10px] font-bold text-slate-300">{b.lbl}</span>
@@ -174,7 +174,7 @@ export function LandingCountdownStrip({
 
           <Link
             href="/jadwal"
-            className="inline-flex items-center justify-center min-h-[44px] px-4 rounded-full bg-[#D9FA4D] hover:bg-[#C8F03A] text-[#111318] text-xs font-extrabold transition-colors whitespace-nowrap"
+            className="inline-flex items-center justify-center min-h-[44px] px-4 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-white text-xs font-bold transition-colors whitespace-nowrap"
           >
             Lihat Jadwal
           </Link>

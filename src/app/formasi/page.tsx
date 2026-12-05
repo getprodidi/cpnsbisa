@@ -84,9 +84,9 @@ export default async function PublicFormasiPage() {
     return (
       <AppShell user={user} mode="member" title="Cari Formasi 2026">
         <div className="space-y-5">
-          <section className="rounded-2xl bg-[#121728] text-white p-5 sm:p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <section className="rounded-2xl bg-[#0a1f1b] text-white p-5 sm:p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
             <div className="space-y-1.5">
-              <span className="inline-block px-2.5 py-0.5 rounded-full bg-[#D9FA4D] text-[#111318] text-[11px] font-extrabold">
+              <span className="inline-block px-2.5 py-0.5 rounded-full bg-[#5EEAD4] text-[#0d1f1b] text-[11px] font-extrabold">
                 DATA TERKINI CASN 2026
               </span>
               <h2 className="text-xl sm:text-2xl font-extrabold tracking-tight">
@@ -100,7 +100,7 @@ export default async function PublicFormasiPage() {
             <div className="flex flex-wrap gap-2 shrink-0">
               <Link
                 href="/peluang-jurusan"
-                className="inline-flex items-center justify-center min-h-[44px] px-4 rounded-xl bg-[#D9FA4D] hover:bg-[#C8F03A] text-[#111318] text-xs font-extrabold transition-colors"
+                className="inline-flex items-center justify-center min-h-[44px] px-4 rounded-xl bg-[#5EEAD4] hover:bg-[#2DD4BF] text-[#0d1f1b] text-xs font-extrabold transition-colors"
               >
                 Peluang Jurusan
               </Link>
@@ -119,20 +119,20 @@ export default async function PublicFormasiPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#F8FAFC] dark:bg-[#0B1120] text-[#111318] dark:text-[#F8FAFC]">
+    <div className="min-h-screen bg-[#F8FAF9] dark:bg-[#08110F] text-[#0d1f1b] dark:text-[#F8FAF9]">
       <div className="max-w-[1440px] mx-auto px-3 sm:px-6 pt-3 pb-14 space-y-6">
         <div>
           <LandingNavbar isLoggedIn={false} isAdmin={false} />
-          <section className="rounded-b-3xl bg-gradient-to-b from-[#CBE0FD] via-[#B2D3FC] to-[#8BC0FB] dark:from-[#122346] dark:via-[#162D5B] dark:to-[#1B356B] border-b border-x border-[#C3DBFA] dark:border-[#243B6B] px-5 sm:px-10 py-7 sm:py-10">
+          <section className="rounded-b-3xl bg-gradient-to-b from-[#E4F5EF] via-[#D8EFE7] to-[#CBEAE0] dark:from-[#0c211d] dark:via-[#102B25] dark:to-[#14342D] border-b border-x border-[#BFE0D4] dark:border-[#1F473E] px-5 sm:px-10 py-7 sm:py-10">
             <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
               <div className="max-w-3xl space-y-3">
-                <span className="inline-block px-3 py-1 rounded-full bg-[#D9FA4D] text-[#111318] text-xs font-extrabold">
+                <span className="inline-block px-3 py-1 rounded-full bg-[#5EEAD4] text-[#0d1f1b] text-xs font-extrabold">
                   GRATIS TANPA LOGIN • DATA TERKINI CASN 2026
                 </span>
-                <h1 className="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight text-[#111318] dark:text-white">
+                <h1 className="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight text-[#0d1f1b] dark:text-white">
                   Daftar Formasi CPNS &amp; CASN 2026
                 </h1>
-                <p className="text-sm sm:text-base text-[#1E293B] dark:text-[#CBD5E1] leading-relaxed">
+                <p className="text-sm sm:text-base text-[#182723] dark:text-[#C3D2C8] leading-relaxed">
                   Cari dan bandingkan hingga 3 formasi berdasarkan instansi, nama jabatan, lokasi
                   penempatan, dan kualifikasi pendidikan. Cek estimasi gaji, impor syarat berkas ke
                   checklist, lalu mulai latihan CAT gratis.
@@ -141,19 +141,19 @@ export default async function PublicFormasiPage() {
               <div className="flex flex-wrap gap-2 shrink-0">
                 <Link
                   href="/peluang-jurusan"
-                  className="inline-flex items-center justify-center min-h-[44px] px-4 rounded-full bg-[#D9FA4D] hover:bg-[#C8F03A] text-[#111318] text-xs sm:text-sm font-extrabold transition-colors"
+                  className="inline-flex items-center justify-center min-h-[44px] px-4 rounded-full bg-[#5EEAD4] hover:bg-[#2DD4BF] text-[#0d1f1b] text-xs sm:text-sm font-extrabold transition-colors"
                 >
                   Cek Peluang Jurusan
                 </Link>
                 <Link
                   href="/statistik-formasi"
-                  className="inline-flex items-center justify-center min-h-[44px] px-4 rounded-full bg-[#121728] hover:bg-[#1E293B] text-white text-xs sm:text-sm font-bold transition-colors"
+                  className="inline-flex items-center justify-center min-h-[44px] px-4 rounded-full bg-[#0a1f1b] hover:bg-[#182723] text-white text-xs sm:text-sm font-bold transition-colors"
                 >
                   Top Gaji &amp; Statistik 2026
                 </Link>
                 <Link
                   href="/checklist"
-                  className="inline-flex items-center justify-center min-h-[44px] px-4 rounded-full bg-white/85 dark:bg-[#0F172A] text-[#111318] dark:text-white text-xs sm:text-sm font-bold border border-white dark:border-slate-700"
+                  className="inline-flex items-center justify-center min-h-[44px] px-4 rounded-full bg-white/85 dark:bg-[#0D1F1B] text-[#0d1f1b] dark:text-white text-xs sm:text-sm font-bold border border-white dark:border-slate-700"
                 >
                   Checklist Berkas
                 </Link>

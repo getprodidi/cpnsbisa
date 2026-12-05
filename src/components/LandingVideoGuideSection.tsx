@@ -67,15 +67,15 @@ export function LandingVideoGuideSection({
     >
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div className="space-y-1.5">
-          <p className="text-xs font-bold text-[#3445C2] dark:text-[#93B4FF]">
+          <p className="text-xs font-bold text-[#117560] dark:text-[#5EEAD4]">
             Panduan memulai
           </p>
-          <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#111318] dark:text-white">
+          <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#0d1f1b] dark:text-white">
             {activeVideo
               ? "Tonton Video Panduan Singkat Sebelum Mulai"
               : "Cara Pakai CPNSbisa! dalam 4 Langkah Mudah"}
           </h2>
-          <p className="text-sm text-[#475569] dark:text-[#94A3B8] max-w-2xl">
+          <p className="text-sm text-[#49605a] dark:text-[#95ADA5] max-w-2xl">
             {activeVideo
               ? "Pelajari alur tercepat mencari formasi 2026, menyiapkan berkas anti-TMS, hingga latihan CAT SKD & SKB."
               : "Alur belajar terstruktur dari riset formasi 2026 sampai simulasi CAT BKN 110 soal yang semuanya gratis."}
@@ -86,7 +86,7 @@ export function LandingVideoGuideSection({
       {activeVideo ? (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
           {/* Primary Lite YouTube Player */}
-          <div className="lg:col-span-8 rounded-3xl overflow-hidden bg-[#121728] border border-[#1E293B] shadow-lg">
+          <div className="lg:col-span-8 rounded-3xl overflow-hidden bg-[#0a1f1b] border border-[#182723] shadow-lg">
             <div className="relative w-full aspect-video bg-black">
               {playingId === activeVideo.youtubeId ? (
                 <iframe
@@ -111,18 +111,18 @@ export function LandingVideoGuideSection({
                     loading="lazy"
                     className="w-full h-full object-cover opacity-85 group-hover:opacity-95 transition-opacity"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#0B1120]/80 via-[#0B1120]/20 to-transparent flex items-center justify-center">
-                    <span className="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-[#D9FA4D] group-hover:scale-105 text-[#111318] inline-flex items-center justify-center shadow-2xl transition-transform">
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#08110F]/80 via-[#08110F]/20 to-transparent flex items-center justify-center">
+                    <span className="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-[#5EEAD4] group-hover:scale-105 text-[#0d1f1b] inline-flex items-center justify-center shadow-2xl transition-transform">
                       <svg viewBox="0 0 24 24" className="w-8 h-8 ml-1" fill="currentColor">
                         <path d="M8 5v14l11-7z" />
                       </svg>
                     </span>
                   </div>
                   <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between gap-3">
-                    <span className="px-3 py-1 rounded-full bg-[#121728]/90 text-[#D9FA4D] text-xs font-extrabold">
+                    <span className="px-3 py-1 rounded-full bg-[#0a1f1b]/90 text-[#5EEAD4] text-xs font-extrabold">
                       {activeVideo.category} • {activeVideo.duration}
                     </span>
-                    <span className="px-3 py-1 rounded-full bg-white/90 text-[#111318] text-xs font-bold">
+                    <span className="px-3 py-1 rounded-full bg-white/90 text-[#0d1f1b] text-xs font-bold">
                       Klik untuk memutar ▶
                     </span>
                   </div>
@@ -142,8 +142,8 @@ export function LandingVideoGuideSection({
           {/* Right side: Playlist (if > 1 video) or Quick 4-step companion */}
           <div className="lg:col-span-4 space-y-3">
             {videos.length > 1 ? (
-              <div className="rounded-3xl bg-[#F5F6FA] dark:bg-[#111827] border border-[#E5E9F8] dark:border-[#263348] p-4 space-y-2.5">
-                <p className="text-xs font-extrabold uppercase tracking-wide text-[#475569] dark:text-[#94A3B8] px-1">
+              <div className="rounded-3xl bg-[#F5F8F6] dark:bg-[#101b18] border border-[#DDE6E0] dark:border-[#223630] p-4 space-y-2.5">
+                <p className="text-xs font-extrabold uppercase tracking-wide text-[#49605a] dark:text-[#95ADA5] px-1">
                   Daftar Video Panduan ({videos.length})
                 </p>
                 {videos.map((v, idx) => {
@@ -158,8 +158,8 @@ export function LandingVideoGuideSection({
                       }}
                       className={`w-full text-left flex gap-3 p-2.5 rounded-2xl border transition-colors ${
                         isSelected
-                          ? "bg-white dark:bg-[#1E293B] border-[#3445C2] shadow-xs"
-                          : "bg-transparent border-transparent hover:bg-white/70 dark:hover:bg-[#1E293B]/60"
+                          ? "bg-white dark:bg-[#182723] border-[#117560] shadow-xs"
+                          : "bg-transparent border-transparent hover:bg-white/70 dark:hover:bg-[#182723]/60"
                       }`}
                     >
                       <img
@@ -171,10 +171,10 @@ export function LandingVideoGuideSection({
                         className="w-20 h-14 object-cover rounded-xl shrink-0 bg-slate-900"
                       />
                       <div className="min-w-0">
-                        <p className="text-[10px] font-extrabold text-[#3445C2] dark:text-[#93B4FF]">
+                        <p className="text-[10px] font-extrabold text-[#117560] dark:text-[#5EEAD4]">
                           {v.category} • {v.duration}
                         </p>
-                        <p className="text-xs font-bold text-[#111318] dark:text-white line-clamp-2 mt-0.5">
+                        <p className="text-xs font-bold text-[#0d1f1b] dark:text-white line-clamp-2 mt-0.5">
                           {v.title}
                         </p>
                       </div>
@@ -183,24 +183,24 @@ export function LandingVideoGuideSection({
                 })}
               </div>
             ) : (
-              <div className="rounded-3xl bg-[#F5F6FA] dark:bg-[#111827] border border-[#E5E9F8] dark:border-[#263348] p-5 space-y-3">
-                <p className="text-xs font-extrabold uppercase tracking-wide text-[#3445C2] dark:text-[#93B4FF]">
+              <div className="rounded-3xl bg-[#F5F8F6] dark:bg-[#101b18] border border-[#DDE6E0] dark:border-[#223630] p-5 space-y-3">
+                <p className="text-xs font-extrabold uppercase tracking-wide text-[#117560] dark:text-[#5EEAD4]">
                   Ringkasan 4 Langkah di Video
                 </p>
                 {guideSteps.map((s) => (
                   <Link
                     key={s.step}
                     href={s.href}
-                    className="group flex items-start gap-3 p-2.5 rounded-2xl hover:bg-white dark:hover:bg-[#1E293B] transition-colors"
+                    className="group flex items-start gap-3 p-2.5 rounded-2xl hover:bg-white dark:hover:bg-[#182723] transition-colors"
                   >
-                    <span className="w-7 h-7 rounded-full bg-[#121728] dark:bg-[#D9FA4D] text-white dark:text-[#111318] text-xs font-extrabold inline-flex items-center justify-center shrink-0">
+                    <span className="w-7 h-7 rounded-full bg-[#0a1f1b] dark:bg-[#5EEAD4] text-white dark:text-[#0d1f1b] text-xs font-extrabold inline-flex items-center justify-center shrink-0">
                       {s.step}
                     </span>
                     <div>
-                      <p className="text-xs font-extrabold text-[#111318] dark:text-white group-hover:text-[#3445C2] dark:group-hover:text-[#93B4FF]">
+                      <p className="text-xs font-extrabold text-[#0d1f1b] dark:text-white group-hover:text-[#117560] dark:group-hover:text-[#5EEAD4]">
                         {s.title}
                       </p>
-                      <p className="text-[11px] text-[#475569] dark:text-[#94A3B8] mt-0.5 leading-relaxed">
+                      <p className="text-[11px] text-[#49605a] dark:text-[#95ADA5] mt-0.5 leading-relaxed">
                         {s.desc}
                       </p>
                     </div>
@@ -216,20 +216,20 @@ export function LandingVideoGuideSection({
             <Link
               key={s.step}
               href={s.href}
-              className="group rounded-3xl bg-[#F5F6FA] dark:bg-[#111827] border border-[#E5E9F8] dark:border-[#263348] hover:border-[#3445C2] p-5 flex flex-col justify-between gap-4 transition-colors"
+              className="group rounded-3xl bg-[#F5F8F6] dark:bg-[#101b18] border border-[#DDE6E0] dark:border-[#223630] hover:border-[#117560] p-5 flex flex-col justify-between gap-4 transition-colors"
             >
               <div className="space-y-2.5">
-                <span className="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-[#121728] dark:bg-[#D9FA4D] text-[#D9FA4D] dark:text-[#111318] text-xs font-extrabold font-mono">
+                <span className="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-[#0a1f1b] dark:bg-[#5EEAD4] text-[#5EEAD4] dark:text-[#0d1f1b] text-xs font-extrabold font-mono">
                   {s.step}
                 </span>
-                <h3 className="text-base font-extrabold text-[#111318] dark:text-white group-hover:text-[#3445C2] dark:group-hover:text-[#93B4FF] leading-snug">
+                <h3 className="text-base font-extrabold text-[#0d1f1b] dark:text-white group-hover:text-[#117560] dark:group-hover:text-[#5EEAD4] leading-snug">
                   {s.title}
                 </h3>
-                <p className="text-xs text-[#475569] dark:text-[#94A3B8] leading-relaxed">
+                <p className="text-xs text-[#49605a] dark:text-[#95ADA5] leading-relaxed">
                   {s.desc}
                 </p>
               </div>
-              <span className="text-xs font-bold text-[#3445C2] dark:text-[#93B4FF]">
+              <span className="text-xs font-bold text-[#117560] dark:text-[#5EEAD4]">
                 {s.cta}
               </span>
             </Link>

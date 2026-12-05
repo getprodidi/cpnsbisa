@@ -15,8 +15,8 @@ export default function OpenGraphImage() {
           flexDirection: "column",
           justifyContent: "space-between",
           padding: "56px 64px",
-          background: "linear-gradient(135deg, #D4E6FD 0%, #B2D3FC 55%, #8BC0FB 100%)",
-          color: "#111318",
+          background: "linear-gradient(135deg, #ECF8F4 0%, #D8EFE7 55%, #CBEAE0 100%)",
+          color: "#0d1f1b",
           fontFamily: "sans-serif",
         }}
       >
@@ -27,8 +27,8 @@ export default function OpenGraphImage() {
                 width: "56px",
                 height: "56px",
                 borderRadius: "16px",
-                background: "#121728",
-                color: "#D9FA4D",
+                background: "#0a1f1b",
+                color: "#5EEAD4",
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
@@ -40,14 +40,14 @@ export default function OpenGraphImage() {
             </div>
             <div style={{ display: "flex", fontSize: "34px", fontWeight: 900, letterSpacing: "-0.02em" }}>
               <span>CPNS</span>
-              <span style={{ color: "#3445C2" }}>bisa!</span>
+              <span style={{ color: "#117560" }}>bisa!</span>
             </div>
           </div>
 
           <div
             style={{
-              background: "#D9FA4D",
-              color: "#111318",
+              background: "#5EEAD4",
+              color: "#0d1f1b",
               padding: "12px 24px",
               borderRadius: "999px",
               fontSize: "22px",
@@ -61,9 +61,9 @@ export default function OpenGraphImage() {
         <div style={{ display: "flex", flexDirection: "column", gap: "16px", maxWidth: "960px" }}>
           <div style={{ display: "flex", flexDirection: "column", fontSize: "66px", fontWeight: 900, lineHeight: 1.08, letterSpacing: "-0.03em" }}>
             <span>Latihan terukur.</span>
-            <span style={{ color: "#3445C2" }}>Lulus CPNS lebih siap.</span>
+            <span style={{ color: "#117560" }}>Lulus CPNS lebih siap.</span>
           </div>
-          <div style={{ fontSize: "26px", color: "#1E293B", lineHeight: 1.4 }}>
+          <div style={{ fontSize: "26px", color: "#182723", lineHeight: 1.4 }}>
             Tryout Akbar SKD 110 Soal, Mini Drill TWK/TIU/TKP, 10 Formasi SKB, 31 Modul Rangkuman &amp; Pembahasan Resmi.
           </div>
         </div>
@@ -79,14 +79,14 @@ export default function OpenGraphImage() {
                   borderRadius: "14px",
                   fontSize: "20px",
                   fontWeight: 700,
-                  color: "#121728",
+                  color: "#0a1f1b",
                 }}
               >
                 {pill}
               </div>
             ))}
           </div>
-          <div style={{ fontSize: "24px", fontWeight: 800, color: "#121728" }}>
+          <div style={{ fontSize: "24px", fontWeight: 800, color: "#0a1f1b" }}>
             cpnsbisa.web.id
           </div>
         </div>

@@ -15,18 +15,18 @@ export function CpnsLogoMark({
 }: LogoMarkProps) {
   const shieldContent = (
     <>
-      <path d="M11.6 13.8V22.2" stroke="#1D5CE5" strokeWidth="2.1" strokeLinecap="round" />
-      <path d="M11.6 21L9.4 29.2H13.8L11.6 21Z" fill="#1D5CE5" />
-      <path d="M32 4.5L6.5 14.8L15 18.2V25L32 20V4.5Z" fill="#1D5CE5" />
-      <path d="M32 4.5L57.5 14.8L49 18.2V25L32 20V4.5Z" fill="#4F5BD5" />
-      <path d="M15 28.5L32 23.5V60C22.8 56.8 15 51 15 41.5V28.5Z" fill="#1D5CE5" />
-      <path d="M32 23.5L49 28.5V41.5C49 51 41.2 56.8 32 60V23.5Z" fill="#4F5BD5" />
-      <path d="M32 23.5L49 28.5L32 42.5V23.5Z" fill="#10B981" />
+      <path d="M11.6 13.8V22.2" stroke="#14B8A6" strokeWidth="2.1" strokeLinecap="round" />
+      <path d="M11.6 21L9.4 29.2H13.8L11.6 21Z" fill="#14B8A6" />
+      <path d="M32 4.5L6.5 14.8L15 18.2V25L32 20V4.5Z" fill="#0B4A3E" />
+      <path d="M32 4.5L57.5 14.8L49 18.2V25L32 20V4.5Z" fill="#117560" />
+      <path d="M15 28.5L32 23.5V60C22.8 56.8 15 51 15 41.5V28.5Z" fill="#0B4A3E" />
+      <path d="M32 23.5L49 28.5V41.5C49 51 41.2 56.8 32 60V23.5Z" fill="#117560" />
+      <path d="M32 23.5L49 28.5L32 42.5V23.5Z" fill="#2DD4BF" />
       <path
         d="M21 38.6L24.4 35.2L30.8 41.6L47.5 28.06L49 28.5V31.6L31 49.4L21 38.6Z"
         fill="#FFFFFF"
       />
-      <path d="M48.8 30.2L54.2 21.8L48.8 35.6V30.2Z" fill="#4F5BD5" />
+      <path d="M48.8 30.2L54.2 21.8L48.8 35.6V30.2Z" fill="#117560" />
     </>
   );
 

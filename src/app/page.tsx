@@ -140,7 +140,7 @@ export default async function HomePage() {
   };
 
   return (
-    <div className="min-h-screen bg-white dark:bg-[#0B1120] text-[#111318] dark:text-[#F8FAFC]">
+    <div className="min-h-screen bg-[#F5F8F6] dark:bg-[#08110F] text-[#0D1F1B] dark:text-[#F2FAF7]">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -154,28 +154,28 @@ export default async function HomePage() {
         <LandingNavbar isLoggedIn={Boolean(user)} isAdmin={user?.role === "ADMIN"} />
 
         <main id="main-content">
-          {/* Hero sky-blue editorial canvas */}
-          <section className="relative rounded-b-3xl sm:rounded-b-[32px] 2xl:rounded-b-[40px] bg-gradient-to-b from-[#CBE0FD] via-[#B2D3FC] to-[#8BC0FB] dark:from-[#122346] dark:via-[#162D5B] dark:to-[#1B356B] overflow-hidden border-b border-x border-[#C3DBFA] dark:border-[#243B6B]">
+          {/* Hero botanical mint-mist editorial canvas */}
+          <section className="relative rounded-b-3xl sm:rounded-b-[32px] 2xl:rounded-b-[40px] bg-gradient-to-b from-[#E4F5EF] via-[#D8EFE7] to-[#CBEAE0] dark:from-[#0c211d] dark:via-[#102B25] dark:to-[#14342D] overflow-hidden border-b border-x border-[#BFE0D4] dark:border-[#1F473E]">
             <div className="px-4 sm:px-8 lg:px-12 2xl:px-16 pt-6 pb-8 sm:pt-10 sm:pb-12 xl:pt-12 xl:pb-14 grid grid-cols-1 lg:grid-cols-12 gap-8 xl:gap-12 items-center">
               <div className="lg:col-span-7 space-y-5 sm:space-y-6">
                 <a
                   href="#pembaruan-terbaru"
-                  className="inline-flex items-center gap-2 max-w-full min-h-[44px] px-3.5 py-1.5 rounded-full bg-white/85 hover:bg-white dark:bg-[#111827]/85 dark:hover:bg-[#111827] border border-white/90 dark:border-white/15 text-xs font-bold text-[#111318] dark:text-white transition-colors shadow-xs"
+                  className="inline-flex items-center gap-2 max-w-full min-h-[44px] px-3.5 py-1.5 rounded-full bg-white/85 hover:bg-white dark:bg-[#101b18]/85 dark:hover:bg-[#101b18] border border-white/90 dark:border-white/15 text-xs font-bold text-[#0d1f1b] dark:text-white transition-colors shadow-xs"
                 >
-                  <span className="px-2 py-0.5 rounded-full bg-[#121728] dark:bg-[#D9FA4D] text-white dark:text-[#111318] font-mono text-[11px] font-extrabold shrink-0">
+                  <span className="px-2 py-0.5 rounded-full bg-[#0a1f1b] dark:bg-[#5EEAD4] text-white dark:text-[#0d1f1b] font-mono text-[11px] font-extrabold shrink-0">
                     {CHANGELOG_RELEASES[0].version}
                   </span>
                   <span className="truncate">{CHANGELOG_RELEASES[0].shortTitle}</span>
                 </a>
 
-                <h1 className="text-[clamp(2.1rem,4.3vw,4.15rem)] font-extrabold tracking-tight leading-[1.08] text-[#111318] dark:text-white">
+                <h1 className="text-[clamp(2.1rem,4.3vw,4.15rem)] font-extrabold tracking-tight leading-[1.08] text-[#0d1f1b] dark:text-white">
                   Latihan terukur.
-                  <span className="block text-[#3445C2] dark:text-[#93B4FF]">
+                  <span className="block text-[#0A5042] dark:text-[#5EEAD4]">
                     Lulus CPNS lebih siap.
                   </span>
                 </h1>
 
-                <p className="text-sm sm:text-base xl:text-lg text-[#334155] dark:text-[#CBD5E1] max-w-xl leading-relaxed">
+                <p className="text-sm sm:text-base xl:text-lg text-[#2d423c] dark:text-[#C3D2C8] max-w-xl leading-relaxed">
                   CPNSbisa! membantu peserta menguasai kisi-kisi resmi PermenPANRB lewat rangkuman
                   materi, simulasi CAT ber-timer, pembahasan lengkap per nomor, dan bank soal
                   terupdate rutin.
@@ -185,12 +185,12 @@ export default async function HomePage() {
                 <div className="flex flex-wrap items-center gap-3 pt-1">
                   <Link
                     href={primaryCtaHref}
-                    className="inline-flex items-center justify-center gap-3 min-h-[50px] pl-6 pr-2.5 rounded-full bg-[#D9FA4D] hover:bg-[#C8F03A] text-[#111318] text-sm sm:text-base font-bold transition-colors shadow-sm"
+                    className="inline-flex items-center justify-center gap-3 min-h-[50px] pl-6 pr-2.5 rounded-full bg-[#5EEAD4] hover:bg-[#2DD4BF] text-[#0d1f1b] text-sm sm:text-base font-bold transition-colors shadow-sm"
                   >
                     <span>{user ? "Lanjut ke Dashboard" : "Mulai Latihan Gratis"}</span>
                     <span
                       aria-hidden="true"
-                      className="w-8 h-8 rounded-full bg-[#121728] text-white inline-flex items-center justify-center text-sm"
+                      className="w-8 h-8 rounded-full bg-[#0a1f1b] text-white inline-flex items-center justify-center text-sm"
                     >
                       →
                     </span>
@@ -198,12 +198,12 @@ export default async function HomePage() {
 
                   <a
                     href="#pratinjau-cat"
-                    className="inline-flex items-center justify-center gap-2.5 min-h-[50px] px-5 rounded-full bg-white/80 hover:bg-white dark:bg-[#111827]/80 dark:hover:bg-[#111827] text-[#111318] dark:text-white text-sm font-semibold transition-colors"
+                    className="inline-flex items-center justify-center gap-2.5 min-h-[50px] px-5 rounded-full bg-white/80 hover:bg-white dark:bg-[#101b18]/80 dark:hover:bg-[#101b18] text-[#0d1f1b] dark:text-white text-sm font-semibold transition-colors"
                   >
                     <span>Coba Soal CAT</span>
                     <span
                       aria-hidden="true"
-                      className="w-6 h-6 rounded-full border border-[#111318]/25 dark:border-white/30 inline-flex items-center justify-center text-[10px]"
+                      className="w-6 h-6 rounded-full border border-[#0d1f1b]/25 dark:border-white/30 inline-flex items-center justify-center text-[10px]"
                     >
                       ▶
                     </span>
@@ -211,7 +211,7 @@ export default async function HomePage() {
                 </div>
 
                 {/* Real DB Evidence Strip (honest factual summary, no fake ratings/avatars) */}
-                <div className="flex flex-wrap items-center gap-x-5 gap-y-2 pt-1 text-xs sm:text-sm font-semibold text-[#1E293B] dark:text-[#CBD5E1]">
+                <div className="flex flex-wrap items-center gap-x-5 gap-y-2 pt-1 text-xs sm:text-sm font-semibold text-[#182723] dark:text-[#C3D2C8]">
                   <span className="inline-flex items-center gap-1.5">
                     <IconCheckCircle className="w-4 h-4 text-[#166534] dark:text-[#4ADE80]" />
                     {questionCount.toLocaleString("id-ID")} soal terverifikasi
@@ -229,48 +229,48 @@ export default async function HomePage() {
 
               {/* Right Visual: Single Glassmorphism Accent Card (R-10 dose cap: 1 element) showing real DB distribution */}
               <div className="lg:col-span-5 flex justify-center lg:justify-end">
-                <div className="w-full max-w-md rounded-3xl bg-white/80 dark:bg-[#111827]/85 backdrop-blur-md border border-white/80 dark:border-white/15 p-5 sm:p-6 shadow-lg space-y-5">
+                <div className="w-full max-w-md rounded-3xl bg-white/80 dark:bg-[#101b18]/85 backdrop-blur-md border border-white/80 dark:border-white/15 p-5 sm:p-6 shadow-lg space-y-5">
                   <div className="flex items-start justify-between gap-3">
                     <div>
-                      <p className="text-xs font-bold text-[#334155] dark:text-[#CBD5E1]">
+                      <p className="text-xs font-bold text-[#2d423c] dark:text-[#C3D2C8]">
                         Distribusi Bank Soal Aktif
                       </p>
-                      <p className="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#3445C2] dark:text-[#93B4FF] tabular-nums mt-0.5">
+                      <p className="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#117560] dark:text-[#5EEAD4] tabular-nums mt-0.5">
                         {questionCount.toLocaleString("id-ID")} Soal
                       </p>
-                      <p className="text-xs text-[#475569] dark:text-[#94A3B8]">
+                      <p className="text-xs text-[#49605a] dark:text-[#95ADA5]">
                         Siap dikerjakan di {packages.length} paket CAT
                       </p>
                     </div>
-                    <span className="px-3 py-1 rounded-full bg-[#D9FA4D] text-[#111318] text-xs font-extrabold">
+                    <span className="px-3 py-1 rounded-full bg-[#E6F4F0] dark:bg-[#102B25] border border-[#B8DDD2] dark:border-[#1F473E] text-[#0A5042] dark:text-[#5EEAD4] text-xs font-extrabold">
                       LIVE DB
                     </span>
                   </div>
 
-                  {/* Mini Bar Chart mirroring the reference's floating blue-lime chart */}
+                  {/* Mini Bar Chart showing real DB question balance */}
                   <div className="flex items-end gap-3 sm:gap-4 pt-2 px-1 min-h-[136px]">
                     {(["TWK", "TIU", "TKP", "SKB"] as const).map((code, idx) => {
                       const val = subtestTotals[code] || 0;
                       const heightPx = Math.max(28, Math.round((val / maxSubCount) * 88));
                       const barColor =
                         idx === 1
-                          ? "bg-[#D9FA4D] border border-[#111318]/15"
+                          ? "bg-[#2DD4BF] dark:bg-[#5EEAD4] border border-[#0D1F1B]/10"
                           : idx === 2
-                            ? "bg-[#121728] dark:bg-[#93B4FF]"
-                            : "bg-[#3445C2] dark:bg-[#4F6EF7]";
+                            ? "bg-[#0A1F1B] dark:bg-[#95ADA5]"
+                            : "bg-[#117560] dark:bg-[#19806B]";
                       return (
                         <div
                           key={code}
                           className="flex-1 flex flex-col items-center justify-end gap-1.5"
                         >
-                          <span className="text-xs font-extrabold tabular-nums text-[#111318] dark:text-white">
+                          <span className="text-xs font-extrabold tabular-nums text-[#0d1f1b] dark:text-white">
                             {val}
                           </span>
                           <div
                             className={`w-full rounded-t-xl transition-all ${barColor}`}
                             style={{ height: `${heightPx}px` }}
                           />
-                          <span className="text-xs font-bold text-[#334155] dark:text-[#CBD5E1]">
+                          <span className="text-xs font-bold text-[#2d423c] dark:text-[#C3D2C8]">
                             {code}
                           </span>
                         </div>
@@ -279,7 +279,7 @@ export default async function HomePage() {
                   </div>
 
                   <div className="pt-3 border-t border-slate-200/80 dark:border-slate-700/80 flex items-center justify-between text-xs">
-                    <span className="text-[#334155] dark:text-[#CBD5E1] font-medium">
+                    <span className="text-[#2d423c] dark:text-[#C3D2C8] font-medium">
                       Termasuk {skdAkbarCount} Tryout Akbar 110 Soal + {skdDrillCount} Paket Drill SKD
                     </span>
                   </div>
@@ -295,21 +295,21 @@ export default async function HomePage() {
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-3.5 xl:gap-4 items-stretch">
                 <Link
                   href="/tryout-akbar"
-                  className="group rounded-2xl bg-white dark:bg-[#111827] border border-white/90 dark:border-[#263348] p-5 flex flex-col justify-between gap-4 hover:border-[#3445C2] transition-colors shadow-xs"
+                  className="group rounded-2xl bg-white dark:bg-[#101b18] border border-white/90 dark:border-[#223630] p-5 flex flex-col justify-between gap-4 hover:border-[#117560] transition-colors shadow-xs"
                 >
                   <div>
-                    <h2 className="text-sm font-extrabold text-[#111318] dark:text-white group-hover:text-[#3445C2] dark:group-hover:text-[#93B4FF]">
+                    <h2 className="text-sm font-extrabold text-[#0d1f1b] dark:text-white group-hover:text-[#117560] dark:group-hover:text-[#5EEAD4]">
                       Tryout Akbar SKD
                     </h2>
-                    <p className="text-xs text-[#475569] dark:text-[#94A3B8] mt-1">
+                    <p className="text-xs text-[#49605a] dark:text-[#95ADA5] mt-1">
                       {skdAkbarCount} paket 110 soal penuh dalam 100 menit sesuai aturan BKN.
                     </p>
                   </div>
-                  <div className="relative h-20 rounded-xl overflow-hidden bg-gradient-to-tr from-[#3445C2]/20 via-[#8BC0FB]/45 to-[#E8F1FD] dark:from-[#3445C2]/45 dark:to-[#1E2B58] flex items-end justify-between p-3">
+                  <div className="relative h-20 rounded-xl overflow-hidden bg-gradient-to-tr from-[#117560]/20 via-[#CBEAE0]/45 to-[#E6F4F0] dark:from-[#117560]/45 dark:to-[#102B25] flex items-end justify-between p-3">
                     <svg
                       aria-hidden="true"
                       viewBox="0 0 180 64"
-                      className="absolute inset-0 w-full h-full opacity-45 text-[#3445C2] dark:text-[#93B4FF] pointer-events-none"
+                      className="absolute inset-0 w-full h-full opacity-45 text-[#117560] dark:text-[#5EEAD4] pointer-events-none"
                       fill="none"
                     >
                       <path
@@ -318,7 +318,7 @@ export default async function HomePage() {
                         fillOpacity="0.22"
                       />
                     </svg>
-                    <span className="relative z-10 text-xs font-extrabold text-[#1E3A8A] dark:text-[#DBEAFE]">
+                    <span className="relative z-10 text-xs font-extrabold text-[#153830] dark:text-[#E6F4F0]">
                       30 TWK • 35 TIU • 45 TKP
                     </span>
                   </div>
@@ -326,17 +326,17 @@ export default async function HomePage() {
 
                 <Link
                   href={user ? "/tryouts/skd" : "/register"}
-                  className="group rounded-2xl bg-white dark:bg-[#111827] border border-white/90 dark:border-[#263348] p-5 flex flex-col justify-between gap-4 hover:border-[#3445C2] transition-colors shadow-xs"
+                  className="group rounded-2xl bg-white dark:bg-[#101b18] border border-white/90 dark:border-[#223630] p-5 flex flex-col justify-between gap-4 hover:border-[#117560] transition-colors shadow-xs"
                 >
                   <div>
-                    <h2 className="text-sm font-extrabold text-[#111318] dark:text-white group-hover:text-[#3445C2] dark:group-hover:text-[#93B4FF]">
+                    <h2 className="text-sm font-extrabold text-[#0d1f1b] dark:text-white group-hover:text-[#117560] dark:group-hover:text-[#5EEAD4]">
                       Drill Fokus Subtes SKD
                     </h2>
-                    <p className="text-xs text-[#475569] dark:text-[#94A3B8] mt-1">
+                    <p className="text-xs text-[#49605a] dark:text-[#95ADA5] mt-1">
                       {skdDrillCount} paket latihan intensif TWK, TIU (termasuk Figural Visual), dan TKP.
                     </p>
                   </div>
-                  <div className="relative h-20 rounded-xl overflow-hidden bg-gradient-to-tr from-[#D9FA4D] via-[#E5FD85] to-[#F4FFE0] dark:from-[#C8F03A] dark:to-[#9BC91E] flex items-end justify-between p-3">
+                  <div className="relative h-20 rounded-xl overflow-hidden bg-gradient-to-tr from-[#5EEAD4] via-[#E5FD85] to-[#F4FFE0] dark:from-[#2DD4BF] dark:to-[#9BC91E] flex items-end justify-between p-3">
                     <svg
                       aria-hidden="true"
                       viewBox="0 0 180 64"
@@ -346,7 +346,7 @@ export default async function HomePage() {
                       <circle cx="145" cy="18" r="36" fill="currentColor" fillOpacity="0.22" />
                       <circle cx="122" cy="48" r="22" fill="currentColor" fillOpacity="0.16" />
                     </svg>
-                    <span className="relative z-10 text-xs font-extrabold text-[#111318] tabular-nums">
+                    <span className="relative z-10 text-xs font-extrabold text-[#0d1f1b] tabular-nums">
                       {skdDrillQuestions.toLocaleString("id-ID")} Soal Drill SKD
                     </span>
                   </div>
@@ -355,60 +355,60 @@ export default async function HomePage() {
                 {/* Card 3: Deep Navy Center Anchor Card -> Cek Formasi CASN 2026 */}
                 <Link
                   href="/formasi"
-                  className="group rounded-2xl bg-[#121728] hover:bg-[#192138] border border-transparent hover:border-[#D9FA4D]/60 text-white p-5 flex flex-col justify-between gap-4 shadow-sm transition-colors"
+                  className="group rounded-2xl bg-[#0a1f1b] hover:bg-[#192138] border border-transparent hover:border-[#5EEAD4]/60 text-white p-5 flex flex-col justify-between gap-4 shadow-sm transition-colors"
                 >
                   <div className="flex items-center justify-between gap-2">
-                    <span className="w-9 h-9 rounded-full bg-[#D9FA4D] text-[#111318] inline-flex items-center justify-center shrink-0">
+                    <span className="w-9 h-9 rounded-full bg-[#5EEAD4] text-[#0d1f1b] inline-flex items-center justify-center shrink-0">
                       <IconSearch className="w-5 h-5" />
                     </span>
-                    <span className="px-2 py-0.5 rounded-full bg-white/10 text-[#D9FA4D] text-[10px] font-extrabold">
+                    <span className="px-2 py-0.5 rounded-full bg-white/10 text-[#5EEAD4] text-[10px] font-extrabold">
                       TANPA LOGIN
                     </span>
                   </div>
                   <div className="space-y-1.5">
-                    <h2 className="text-base font-extrabold leading-snug group-hover:text-[#D9FA4D] transition-colors">
+                    <h2 className="text-base font-extrabold leading-snug group-hover:text-[#5EEAD4] transition-colors">
                       Cek 21.429 Formasi CASN 2026
                     </h2>
                     <p className="text-xs text-slate-300 leading-relaxed">
                       Filter jurusan, instansi, estimasi gaji, dan syarat dokumen.
                     </p>
                   </div>
-                  <span className="text-xs font-extrabold text-[#D9FA4D]">
+                  <span className="text-xs font-extrabold text-[#5EEAD4]">
                     Buka Pencari Formasi →
                   </span>
                 </Link>
 
                 {/* Card 4: Real Passing Grade SKD Breakdown (mirrors Project Estimate Card) */}
-                <div className="rounded-2xl bg-white dark:bg-[#111827] border border-white/90 dark:border-[#263348] p-5 flex flex-col justify-between gap-3 shadow-xs">
+                <div className="rounded-2xl bg-white dark:bg-[#101b18] border border-white/90 dark:border-[#223630] p-5 flex flex-col justify-between gap-3 shadow-xs">
                   <div>
-                    <p className="text-xs font-semibold text-[#475569] dark:text-[#94A3B8]">
+                    <p className="text-xs font-semibold text-[#49605a] dark:text-[#95ADA5]">
                       Ambang Batas SKD
                     </p>
-                    <p className="text-2xl font-extrabold tabular-nums text-[#111318] dark:text-white mt-0.5">
+                    <p className="text-2xl font-extrabold tabular-nums text-[#0d1f1b] dark:text-white mt-0.5">
                       311+ Poin
                     </p>
-                    <p className="text-[11px] text-[#475569] dark:text-[#94A3B8]">
+                    <p className="text-[11px] text-[#49605a] dark:text-[#95ADA5]">
                       KepmenPANRB 321/2024
                     </p>
                   </div>
                   <ul className="space-y-1.5 text-xs pt-2 border-t border-slate-100 dark:border-slate-800">
                     <li className="flex items-center justify-between">
-                      <span className="inline-flex items-center gap-1.5 text-[#334155] dark:text-[#CBD5E1]">
-                        <span aria-hidden="true" className="w-2 h-2 rounded-full bg-[#3445C2]" />
+                      <span className="inline-flex items-center gap-1.5 text-[#2d423c] dark:text-[#C3D2C8]">
+                        <span aria-hidden="true" className="w-2 h-2 rounded-full bg-[#117560]" />
                         TWK (30 soal)
                       </span>
                       <span className="font-bold tabular-nums">65 / 150</span>
                     </li>
                     <li className="flex items-center justify-between">
-                      <span className="inline-flex items-center gap-1.5 text-[#334155] dark:text-[#CBD5E1]">
+                      <span className="inline-flex items-center gap-1.5 text-[#2d423c] dark:text-[#C3D2C8]">
                         <span aria-hidden="true" className="w-2 h-2 rounded-full bg-[#65A30D]" />
                         TIU (35 soal)
                       </span>
                       <span className="font-bold tabular-nums">80 / 175</span>
                     </li>
                     <li className="flex items-center justify-between">
-                      <span className="inline-flex items-center gap-1.5 text-[#334155] dark:text-[#CBD5E1]">
-                        <span aria-hidden="true" className="w-2 h-2 rounded-full bg-[#121728] dark:bg-[#93B4FF]" />
+                      <span className="inline-flex items-center gap-1.5 text-[#2d423c] dark:text-[#C3D2C8]">
+                        <span aria-hidden="true" className="w-2 h-2 rounded-full bg-[#0a1f1b] dark:bg-[#5EEAD4]" />
                         TKP (45 soal)
                       </span>
                       <span className="font-bold tabular-nums">166 / 225</span>
@@ -418,17 +418,17 @@ export default async function HomePage() {
 
                 <Link
                   href={user ? "/tryouts/skb" : "/register"}
-                  className="sm:col-span-2 lg:col-span-2 xl:col-span-1 group rounded-2xl bg-white dark:bg-[#111827] border border-white/90 dark:border-[#263348] p-5 flex flex-col justify-between gap-4 hover:border-[#3445C2] transition-colors shadow-xs"
+                  className="sm:col-span-2 lg:col-span-2 xl:col-span-1 group rounded-2xl bg-white dark:bg-[#101b18] border border-white/90 dark:border-[#223630] p-5 flex flex-col justify-between gap-4 hover:border-[#117560] transition-colors shadow-xs"
                 >
                   <div>
-                    <h2 className="text-sm font-extrabold text-[#111318] dark:text-white group-hover:text-[#3445C2] dark:group-hover:text-[#93B4FF]">
+                    <h2 className="text-sm font-extrabold text-[#0d1f1b] dark:text-white group-hover:text-[#117560] dark:group-hover:text-[#5EEAD4]">
                       {formasiList.length} Formasi SKB
                     </h2>
-                    <p className="text-xs text-[#475569] dark:text-[#94A3B8] mt-1">
+                    <p className="text-xs text-[#49605a] dark:text-[#95ADA5] mt-1">
                       Prakom, Guru, Perawat, Bidan, Dokter, Hukum, Humas, Arsiparis.
                     </p>
                   </div>
-                  <div className="relative h-20 rounded-xl overflow-hidden bg-gradient-to-tr from-[#3445C2] via-[#5A6CF0] to-[#93B4FF] flex items-end justify-between p-3">
+                  <div className="relative h-20 rounded-xl overflow-hidden bg-gradient-to-tr from-[#117560] via-[#5A6CF0] to-[#5EEAD4] flex items-end justify-between p-3">
                     <svg
                       aria-hidden="true"
                       viewBox="0 0 180 64"
@@ -454,11 +454,11 @@ export default async function HomePage() {
           {latestAnnouncement && (
             <section
               aria-label="Pengumuman terbaru CPNSbisa"
-              className="mt-5 sm:mt-6 rounded-2xl bg-[#121728] text-white border border-[#263348] p-4 sm:p-5 lg:px-7 flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-sm"
+              className="mt-5 sm:mt-6 rounded-2xl bg-[#0a1f1b] text-white border border-[#223630] p-4 sm:p-5 lg:px-7 flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-sm"
             >
               <div className="space-y-1.5 min-w-0">
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="px-2.5 py-0.5 rounded-full bg-[#D9FA4D] text-[#111318] text-[11px] font-extrabold">
+                  <span className="px-2.5 py-0.5 rounded-full bg-[#5EEAD4] text-[#0d1f1b] text-[11px] font-extrabold">
                     PENGUMUMAN • {latestAnnouncement.badge}
                   </span>
                   <h2 className="text-sm sm:text-base font-extrabold text-white">
@@ -475,14 +475,14 @@ export default async function HomePage() {
                     href={latestAnnouncement.ctaHref}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center min-h-[44px] px-5 rounded-full bg-[#D9FA4D] hover:bg-[#C8F03A] text-[#111318] text-xs sm:text-sm font-extrabold transition-colors shrink-0"
+                    className="inline-flex items-center justify-center min-h-[44px] px-5 rounded-full bg-[#5EEAD4] hover:bg-[#2DD4BF] text-[#0d1f1b] text-xs sm:text-sm font-extrabold transition-colors shrink-0"
                   >
                     {latestAnnouncement.ctaLabel} →
                   </a>
                 ) : (
                   <Link
                     href={latestAnnouncement.ctaHref}
-                    className="inline-flex items-center justify-center min-h-[44px] px-5 rounded-full bg-[#D9FA4D] hover:bg-[#C8F03A] text-[#111318] text-xs sm:text-sm font-extrabold transition-colors shrink-0"
+                    className="inline-flex items-center justify-center min-h-[44px] px-5 rounded-full bg-[#5EEAD4] hover:bg-[#2DD4BF] text-[#0d1f1b] text-xs sm:text-sm font-extrabold transition-colors shrink-0"
                   >
                     {latestAnnouncement.ctaLabel} →
                   </Link>
@@ -498,25 +498,25 @@ export default async function HomePage() {
         >
           <div className="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-6 sm:gap-10 items-start">
             <div className="md:col-span-7 space-y-3">
-              <p className="text-xs font-bold text-[#3445C2] dark:text-[#93B4FF]">
+              <p className="text-xs font-bold text-[#117560] dark:text-[#5EEAD4]">
                 Tentang CPNSbisa!
               </p>
               <h2 className="text-[clamp(1.6rem,3vw,2.6rem)] font-extrabold tracking-tight leading-[1.15]">
                 Ruang persiapan CPNS yang fokus membuat belajarmu{" "}
-                <span className="text-[#3445C2] dark:text-[#93B4FF]">terukur</span> dan lebih{" "}
-                <span className="text-[#3445C2] dark:text-[#93B4FF]">siap ujian.</span>
+                <span className="text-[#117560] dark:text-[#5EEAD4]">terukur</span> dan lebih{" "}
+                <span className="text-[#117560] dark:text-[#5EEAD4]">siap ujian.</span>
               </h2>
             </div>
 
             <div className="md:col-span-5 space-y-4 md:pt-7">
-              <p className="text-sm sm:text-base text-[#475569] dark:text-[#94A3B8] leading-relaxed">
+              <p className="text-sm sm:text-base text-[#49605a] dark:text-[#95ADA5] leading-relaxed">
                 Kami menyatukan rangkuman materi per kisi-kisi, simulasi CAT dengan timer server,
                 analitik kelemahan tiap topik, diskusi pembahasan khusus member, dan leaderboard
                 adil berbasis percobaan pertama.
               </p>
               <Link
                 href={user ? "/materials" : "/kisi-kisi"}
-                className="inline-flex items-center min-h-[44px] text-sm font-bold text-[#3445C2] dark:text-[#93B4FF] hover:underline py-1"
+                className="inline-flex items-center min-h-[44px] text-sm font-bold text-[#117560] dark:text-[#5EEAD4] hover:underline py-1"
               >
                 Pelajari {materialCount} modul rangkuman materi gratis
               </Link>
@@ -559,27 +559,27 @@ export default async function HomePage() {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 xl:gap-5">
             <Link
               href="/peluang-jurusan"
-              className="group rounded-3xl bg-[#F2F4FC] dark:bg-[#111827] border border-[#E5E9F8] dark:border-[#263348] hover:border-[#3445C2] p-6 flex flex-col justify-between gap-6 transition-colors"
+              className="group rounded-3xl bg-[#E6F4F0] dark:bg-[#101b18] border border-[#DDE6E0] dark:border-[#223630] hover:border-[#117560] p-6 flex flex-col justify-between gap-6 transition-colors"
             >
               <div className="flex items-center justify-between gap-2">
-                <span className="w-10 h-10 rounded-xl bg-white dark:bg-[#1E293B] text-[#3445C2] dark:text-[#93B4FF] inline-flex items-center justify-center shadow-xs">
+                <span className="w-10 h-10 rounded-xl bg-white dark:bg-[#182723] text-[#117560] dark:text-[#5EEAD4] inline-flex items-center justify-center shadow-xs">
                   <IconSearch className="w-5 h-5" />
                 </span>
-                <span className="px-2.5 py-0.5 rounded-full bg-[#3445C2]/10 dark:bg-[#93B4FF]/15 text-[#3445C2] dark:text-[#93B4FF] text-[11px] font-extrabold">
+                <span className="px-2.5 py-0.5 rounded-full bg-[#117560]/10 dark:bg-[#5EEAD4]/15 text-[#117560] dark:text-[#5EEAD4] text-[11px] font-extrabold">
                   Tanpa Login
                 </span>
               </div>
               <div>
-                <p className="text-xs font-semibold text-[#475569] dark:text-[#94A3B8]">
+                <p className="text-xs font-semibold text-[#49605a] dark:text-[#95ADA5]">
                   Cek Peluang Jurusan
                 </p>
-                <p className="text-2xl xl:text-3xl font-extrabold mt-1 group-hover:text-[#3445C2] dark:group-hover:text-[#93B4FF] transition-colors">
+                <p className="text-2xl xl:text-3xl font-extrabold mt-1 group-hover:text-[#117560] dark:group-hover:text-[#5EEAD4] transition-colors">
                   Analisis Jurusan
                 </p>
-                <p className="text-xs text-[#475569] dark:text-[#94A3B8] mt-2 leading-relaxed">
+                <p className="text-xs text-[#49605a] dark:text-[#95ADA5] mt-2 leading-relaxed">
                   Masukkan jurusan kuliahmu untuk lihat jumlah formasi terbuka, kisaran gaji, dan instansi tujuan.
                 </p>
-                <p className="text-xs font-bold text-[#3445C2] dark:text-[#93B4FF] mt-3">
+                <p className="text-xs font-bold text-[#117560] dark:text-[#5EEAD4] mt-3">
                   Cek peluang jurusanmu
                 </p>
               </div>
@@ -587,9 +587,9 @@ export default async function HomePage() {
 
             <Link
               href={user ? "/daily" : "/register"}
-              className="group rounded-3xl bg-[#D9FA4D] hover:bg-[#CEF53B] text-[#111318] p-6 flex flex-col justify-between gap-6 transition-colors"
+              className="group rounded-3xl bg-[#5EEAD4] hover:bg-[#5EEAD4] text-[#0d1f1b] p-6 flex flex-col justify-between gap-6 transition-colors"
             >
-              <span className="w-10 h-10 rounded-xl bg-white/80 text-[#111318] inline-flex items-center justify-center">
+              <span className="w-10 h-10 rounded-xl bg-white/80 text-[#0d1f1b] inline-flex items-center justify-center">
                 <IconBookmark className="w-5 h-5" />
               </span>
               <div className="space-y-3">
@@ -606,7 +606,7 @@ export default async function HomePage() {
                   {["Kuis 5 Menit", "Flashcard", "Drill Salah"].map((tag) => (
                     <span
                       key={tag}
-                      className="px-2.5 py-0.5 rounded-full bg-[#121728] text-white text-[11px] font-bold"
+                      className="px-2.5 py-0.5 rounded-full bg-[#0a1f1b] text-white text-[11px] font-bold"
                     >
                       {tag}
                     </span>
@@ -617,15 +617,15 @@ export default async function HomePage() {
 
             <Link
               href={user ? "/calculator" : "/register"}
-              className="group relative rounded-3xl overflow-hidden bg-gradient-to-br from-[#DCE8FB] via-[#B4D0FA] to-[#8EB8F8] dark:from-[#172554] dark:via-[#1E3A8A] dark:to-[#121728] border border-[#C3DBFA] dark:border-[#243B6B] p-5 flex flex-col justify-between min-h-[220px]"
+              className="group relative rounded-3xl overflow-hidden bg-gradient-to-br from-[#DCE8FB] via-[#B4D0FA] to-[#8EB8F8] dark:from-[#102b25] dark:via-[#153830] dark:to-[#0a1f1b] border border-[#BFE0D4] dark:border-[#1F473E] p-5 flex flex-col justify-between min-h-[220px]"
             >
-              <span className="relative z-10 w-10 h-10 rounded-xl bg-white/90 dark:bg-[#0F172A]/80 text-[#2D52D8] dark:text-[#93B4FF] inline-flex items-center justify-center shadow-xs">
+              <span className="relative z-10 w-10 h-10 rounded-xl bg-white/90 dark:bg-[#0D1F1B]/80 text-[#117560] dark:text-[#5EEAD4] inline-flex items-center justify-center shadow-xs">
                 <IconChart className="w-5 h-5" />
               </span>
               <svg
                 aria-hidden="true"
                 viewBox="0 0 240 160"
-                className="absolute top-0 right-0 w-44 h-36 opacity-25 text-[#121728] dark:text-white pointer-events-none"
+                className="absolute top-0 right-0 w-44 h-36 opacity-25 text-[#0a1f1b] dark:text-white pointer-events-none"
                 fill="none"
               >
                 <path
@@ -635,14 +635,14 @@ export default async function HomePage() {
                 />
                 <path d="M120 20V140M70 80H220M95 50H195" stroke="currentColor" strokeWidth="2" />
               </svg>
-              <div className="relative z-10 rounded-2xl bg-[#2D52D8] group-hover:bg-[#2343B8] text-white p-4 space-y-1 transition-colors w-full">
-                <p className="text-[11px] font-bold text-blue-100">
+              <div className="relative z-10 rounded-2xl bg-[#117560] group-hover:bg-[#2343B8] text-white p-4 space-y-1 transition-colors w-full">
+                <p className="text-[11px] font-bold text-[#D4ECE5]">
                   Kalkulator Nilai Akhir
                 </p>
                 <p className="text-2xl xl:text-3xl font-extrabold tabular-nums">
                   SKD 40% + SKB 60%
                 </p>
-                <p className="text-xs text-blue-100">
+                <p className="text-xs text-[#D4ECE5]">
                   Simulasikan target nilai SKB
                 </p>
               </div>
@@ -650,22 +650,22 @@ export default async function HomePage() {
 
             <Link
               href="/kisi-kisi"
-              className="group rounded-3xl bg-[#F5F6FA] dark:bg-[#111827] border border-[#E5E9F8] dark:border-[#263348] hover:border-[#3445C2] p-6 flex flex-col justify-between gap-6 transition-colors"
+              className="group rounded-3xl bg-[#F5F8F6] dark:bg-[#101b18] border border-[#DDE6E0] dark:border-[#223630] hover:border-[#117560] p-6 flex flex-col justify-between gap-6 transition-colors"
             >
-              <span className="w-10 h-10 rounded-xl bg-white dark:bg-[#1E293B] text-[#111318] dark:text-white inline-flex items-center justify-center shadow-xs">
+              <span className="w-10 h-10 rounded-xl bg-white dark:bg-[#182723] text-[#0d1f1b] dark:text-white inline-flex items-center justify-center shadow-xs">
                 <IconBook className="w-5 h-5" />
               </span>
               <div>
-                <p className="text-xs font-semibold text-[#475569] dark:text-[#94A3B8]">
+                <p className="text-xs font-semibold text-[#49605a] dark:text-[#95ADA5]">
                   Kisi-kisi Resmi Publik
                 </p>
-                <p className="text-3xl xl:text-4xl font-extrabold tabular-nums mt-1 group-hover:text-[#3445C2] dark:group-hover:text-[#93B4FF] transition-colors">
+                <p className="text-3xl xl:text-4xl font-extrabold tabular-nums mt-1 group-hover:text-[#117560] dark:group-hover:text-[#5EEAD4] transition-colors">
                   {materialCount} Modul
                 </p>
-                <p className="text-xs text-[#475569] dark:text-[#94A3B8] mt-2 leading-relaxed">
+                <p className="text-xs text-[#49605a] dark:text-[#95ADA5] mt-2 leading-relaxed">
                   Rangkuman TWK, TIU, TKP, dan {formasiList.length} formasi SKB bebas dibaca tanpa login.
                 </p>
-                <p className="text-xs font-bold text-[#3445C2] dark:text-[#93B4FF] mt-3">
+                <p className="text-xs font-bold text-[#117560] dark:text-[#5EEAD4] mt-3">
                   Baca rangkuman gratis
                 </p>
               </div>
@@ -694,20 +694,20 @@ export default async function HomePage() {
         >
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div className="space-y-1.5">
-              <p className="text-xs font-bold text-[#3445C2] dark:text-[#93B4FF]">
+              <p className="text-xs font-bold text-[#117560] dark:text-[#5EEAD4]">
                 Pembaruan platform
               </p>
-              <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#111318] dark:text-white">
+              <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#0d1f1b] dark:text-white">
                 Terus Diperbarui untuk Pejuang CPNS 2026
               </h2>
-              <p className="text-sm text-[#475569] dark:text-[#94A3B8] max-w-2xl">
+              <p className="text-sm text-[#49605a] dark:text-[#95ADA5] max-w-2xl">
                 Pantau tambahan bank soal, fitur formasi baru, dan peningkatan platform secara
                 transparan.
               </p>
             </div>
             <Link
               href="/changelog"
-              className="inline-flex items-center justify-center min-h-[44px] px-5 rounded-full bg-[#121728] hover:bg-[#1E2640] dark:bg-white dark:hover:bg-slate-200 text-white dark:text-[#111318] text-xs sm:text-sm font-bold transition-colors shrink-0"
+              className="inline-flex items-center justify-center min-h-[44px] px-5 rounded-full bg-[#0a1f1b] hover:bg-[#102B25] dark:bg-white dark:hover:bg-slate-200 text-white dark:text-[#0d1f1b] text-xs sm:text-sm font-bold transition-colors shrink-0"
             >
               Lihat Semua Pembaruan ({CHANGELOG_RELEASES.length} Rilis)
             </Link>
@@ -719,8 +719,8 @@ export default async function HomePage() {
                 key={rel.version}
                 className={`rounded-3xl p-5 sm:p-6 flex flex-col justify-between gap-4 border transition-colors ${
                   idx === 0
-                    ? "bg-[#121728] text-white border-[#1E293B]"
-                    : "bg-[#F5F6FA] dark:bg-[#111827] text-[#111318] dark:text-white border-[#E5E9F8] dark:border-[#263348]"
+                    ? "bg-[#0a1f1b] text-white border-[#182723]"
+                    : "bg-[#F5F8F6] dark:bg-[#101b18] text-[#0d1f1b] dark:text-white border-[#DDE6E0] dark:border-[#223630]"
                 }`}
               >
                 <div className="space-y-3">
@@ -728,8 +728,8 @@ export default async function HomePage() {
                     <span
                       className={`px-2.5 py-0.5 rounded-full text-xs font-extrabold font-mono ${
                         idx === 0
-                          ? "bg-[#D9FA4D] text-[#111318]"
-                          : "bg-[#121728] dark:bg-white text-white dark:text-[#111318]"
+                          ? "bg-[#5EEAD4] text-[#0d1f1b]"
+                          : "bg-[#0a1f1b] dark:bg-white text-white dark:text-[#0d1f1b]"
                       }`}
                     >
                       {rel.version}
@@ -738,7 +738,7 @@ export default async function HomePage() {
                       className={`text-[11px] font-bold ${
                         idx === 0
                           ? "text-slate-300"
-                          : "text-[#475569] dark:text-[#94A3B8]"
+                          : "text-[#49605a] dark:text-[#95ADA5]"
                       }`}
                     >
                       {rel.date}
@@ -749,7 +749,7 @@ export default async function HomePage() {
 
                   <ul
                     className={`space-y-1.5 text-xs leading-relaxed list-disc pl-4 ${
-                      idx === 0 ? "text-slate-200" : "text-[#475569] dark:text-[#CBD5E1]"
+                      idx === 0 ? "text-slate-200" : "text-[#49605a] dark:text-[#C3D2C8]"
                     }`}
                   >
                     {rel.highlights.slice(0, 2).map((item) => (
@@ -764,8 +764,8 @@ export default async function HomePage() {
                       href={rel.links[0].href}
                       className={`inline-flex items-center min-h-[44px] text-xs font-bold hover:underline ${
                         idx === 0
-                          ? "text-[#D9FA4D]"
-                          : "text-[#3445C2] dark:text-[#93B4FF]"
+                          ? "text-[#5EEAD4]"
+                          : "text-[#117560] dark:text-[#5EEAD4]"
                       }`}
                     >
                       {rel.links[0].label}
@@ -776,7 +776,7 @@ export default async function HomePage() {
                   <Link
                     href="/changelog"
                     className={`inline-flex items-center justify-end min-h-[44px] min-w-[44px] px-2 text-xs font-semibold hover:underline ${
-                      idx === 0 ? "text-slate-200" : "text-[#475569] dark:text-[#94A3B8]"
+                      idx === 0 ? "text-slate-200" : "text-[#49605a] dark:text-[#95ADA5]"
                     }`}
                   >
                     Detail
@@ -818,7 +818,7 @@ export default async function HomePage() {
         >
           <div className="rounded-3xl bg-[#4752C4] text-white p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-5 shadow-md relative overflow-hidden">
             <div className="space-y-2 max-w-2xl relative z-10">
-              <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#E0E7FF]">
+              <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#E6F4F0]">
                 <svg aria-hidden="true" viewBox="0 0 24 24" className="w-4 h-4" fill="currentColor">
                   <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z" />
                 </svg>
@@ -827,7 +827,7 @@ export default async function HomePage() {
               <h2 className="text-xl sm:text-2xl font-extrabold tracking-tight">
                 Gabung Server Discord Pejuang CPNSbisa! 2026
               </h2>
-              <p className="text-xs sm:text-sm text-[#E0E7FF] leading-relaxed">
+              <p className="text-xs sm:text-sm text-[#E6F4F0] leading-relaxed">
                 Belajar bareng di voice room fokus, bedah soal TWK/TIU Figural/TKP/SKB, tanya syarat
                 berkas Anti-TMS, dan share Kartu Skor Tryout Akbar bareng sesama pejuang NIP.
               </p>
@@ -836,7 +836,7 @@ export default async function HomePage() {
               href="https://discord.gg/eQbHjGKwhn"
               target="_blank"
               rel="noopener noreferrer"
-              className="relative z-10 inline-flex items-center justify-center gap-2 min-h-[48px] px-6 rounded-full bg-[#D9FA4D] hover:bg-[#C8F03A] text-[#111318] text-sm font-extrabold shadow-lg transition-colors shrink-0"
+              className="relative z-10 inline-flex items-center justify-center gap-2 min-h-[48px] px-6 rounded-full bg-[#5EEAD4] hover:bg-[#2DD4BF] text-[#0d1f1b] text-sm font-extrabold shadow-lg transition-colors shrink-0"
             >
               <span>Gabung Discord Gratis</span>
               <span aria-hidden="true">→</span>
@@ -849,20 +849,20 @@ export default async function HomePage() {
         </main>
 
         {/* Site footer */}
-        <footer className="px-4 sm:px-8 lg:px-12 2xl:px-16 pt-6 pb-20 sm:pt-8 sm:pb-24 border-t border-[#E5E9F8] dark:border-[#263348]">
+        <footer className="px-4 sm:px-8 lg:px-12 2xl:px-16 pt-6 pb-20 sm:pt-8 sm:pb-24 border-t border-[#DDE6E0] dark:border-[#223630]">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-5 sm:gap-4">
             <div className="flex items-center gap-2.5">
-              <CpnsLogoMark className="w-7 h-7 sm:w-6 sm:h-6 text-[#3445C2] dark:text-[#93B4FF] shrink-0" />
+              <CpnsLogoMark className="w-7 h-7 sm:w-6 sm:h-6 text-[#117560] dark:text-[#5EEAD4] shrink-0" />
               <div className="min-w-0">
                 <span className="text-sm font-extrabold block leading-tight">CPNSbisa!</span>
-                <span className="text-xs text-[#475569] dark:text-[#94A3B8] block leading-snug mt-0.5">
+                <span className="text-xs text-[#49605a] dark:text-[#95ADA5] block leading-snug mt-0.5">
                   Latihan CAT SKD &amp; SKB CPNS Gratis
                 </span>
               </div>
             </div>
 
             <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-2.5 w-full sm:w-auto">
-              <span className="text-xs font-semibold text-[#475569] dark:text-[#94A3B8] sm:mr-0.5">
+              <span className="text-xs font-semibold text-[#49605a] dark:text-[#95ADA5] sm:mr-0.5">
                 Ikuti kami
               </span>
               <div className="grid grid-cols-3 sm:flex sm:items-center gap-2 sm:gap-2.5 w-full sm:w-auto">
@@ -888,7 +888,7 @@ export default async function HomePage() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="TikTok CPNSbisa!"
-                  className="inline-flex items-center justify-center gap-1.5 sm:gap-2 min-h-[44px] px-2.5 sm:px-4 rounded-xl sm:rounded-full text-xs font-bold bg-[#F5F6FA] dark:bg-[#1E293B] border border-[#CBD5E1] dark:border-[#334155] text-[#111318] dark:text-white hover:bg-[#111318] hover:text-white hover:border-[#111318] active:scale-[0.98] dark:hover:bg-[#D9FA4D] dark:hover:text-[#0F172A] dark:hover:border-[#D9FA4D] transition-all whitespace-nowrap"
+                  className="inline-flex items-center justify-center gap-1.5 sm:gap-2 min-h-[44px] px-2.5 sm:px-4 rounded-xl sm:rounded-full text-xs font-bold bg-[#F5F8F6] dark:bg-[#182723] border border-[#C3D2C8] dark:border-[#2d423c] text-[#0d1f1b] dark:text-white hover:bg-[#0d1f1b] hover:text-white hover:border-[#0d1f1b] active:scale-[0.98] dark:hover:bg-[#5EEAD4] dark:hover:text-[#0D1F1B] dark:hover:border-[#5EEAD4] transition-all whitespace-nowrap"
                 >
                   <svg
                     aria-hidden="true"
@@ -905,7 +905,7 @@ export default async function HomePage() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Threads CPNSbisa!"
-                  className="inline-flex items-center justify-center gap-1.5 sm:gap-2 min-h-[44px] px-2.5 sm:px-4 rounded-xl sm:rounded-full text-xs font-bold bg-[#F5F6FA] dark:bg-[#1E293B] border border-[#CBD5E1] dark:border-[#334155] text-[#111318] dark:text-white hover:bg-[#111318] hover:text-white hover:border-[#111318] active:scale-[0.98] dark:hover:bg-[#D9FA4D] dark:hover:text-[#0F172A] dark:hover:border-[#D9FA4D] transition-all whitespace-nowrap"
+                  className="inline-flex items-center justify-center gap-1.5 sm:gap-2 min-h-[44px] px-2.5 sm:px-4 rounded-xl sm:rounded-full text-xs font-bold bg-[#F5F8F6] dark:bg-[#182723] border border-[#C3D2C8] dark:border-[#2d423c] text-[#0d1f1b] dark:text-white hover:bg-[#0d1f1b] hover:text-white hover:border-[#0d1f1b] active:scale-[0.98] dark:hover:bg-[#5EEAD4] dark:hover:text-[#0D1F1B] dark:hover:border-[#5EEAD4] transition-all whitespace-nowrap"
                 >
                   <svg
                     aria-hidden="true"

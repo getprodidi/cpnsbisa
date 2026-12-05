@@ -116,14 +116,14 @@ export async function generateReviewPdf(input: ReviewPdfInput): Promise<Uint8Arr
   const contentW = W - marginX * 2;
   const bottomLimit = 52;
 
-  const C_ROYAL = rgb(0.114, 0.361, 0.898); // #1D5CE5
-  const C_LIME = rgb(0.851, 0.98, 0.302); // #D9FA4D
-  const C_NAVY = rgb(0.071, 0.09, 0.157); // #121728
-  const C_INK = rgb(0.059, 0.09, 0.165); // #0F172A
-  const C_MUTED = rgb(0.278, 0.333, 0.412); // #475569
-  const C_BORDER = rgb(0.863, 0.894, 0.941); // #DCE4F0
-  const C_SOFT_BG = rgb(0.957, 0.969, 0.984); // #F4F7FB
-  const C_BLUE_BG = rgb(0.91, 0.945, 0.992); // #E8F1FD
+  const C_ROYAL = rgb(0.114, 0.361, 0.898); // #117560
+  const C_LIME = rgb(0.851, 0.98, 0.302); // #5EEAD4
+  const C_NAVY = rgb(0.071, 0.09, 0.157); // #0a1f1b
+  const C_INK = rgb(0.059, 0.09, 0.165); // #0D1F1B
+  const C_MUTED = rgb(0.278, 0.333, 0.412); // #49605a
+  const C_BORDER = rgb(0.863, 0.894, 0.941); // #DDE6E0
+  const C_SOFT_BG = rgb(0.957, 0.969, 0.984); // #F5F8F6
+  const C_BLUE_BG = rgb(0.91, 0.945, 0.992); // #E6F4F0
   const C_GREEN = rgb(0.082, 0.502, 0.239); // #15803D
   const C_GREEN_BG = rgb(0.863, 0.988, 0.906); // #DCFCE7
   const C_RED = rgb(0.725, 0.11, 0.11); // #B91C1C

@@ -63,23 +63,23 @@ export function StartExamButton({
 
   const cls =
     variant === "primary"
-      ? "w-full sm:w-auto inline-flex items-center justify-center min-h-[46px] sm:min-h-[44px] px-4 py-2.5 rounded-xl bg-[#1D5CE5] hover:bg-[#174AC0] active:bg-[#143FA6] active:scale-[0.99] disabled:opacity-60 text-white text-sm font-semibold transition-all"
-      : "w-full sm:w-auto inline-flex items-center justify-center min-h-[46px] sm:min-h-[44px] px-4 py-2.5 rounded-xl border border-[#CBD5E1] dark:border-[#334155] bg-white dark:bg-[#1E293B] text-[#0F172A] dark:text-slate-100 hover:border-[#1D5CE5] hover:bg-[#F8FAFC] dark:hover:bg-[#27354A] active:bg-[#F1F5F9] dark:active:bg-[#334155] active:scale-[0.99] disabled:opacity-60 text-sm font-semibold transition-all";
+      ? "w-full sm:w-auto inline-flex items-center justify-center min-h-[46px] sm:min-h-[44px] px-4 py-2.5 rounded-xl bg-[#117560] hover:bg-[#0A5042] active:bg-[#0A5042] active:scale-[0.99] disabled:opacity-60 text-white text-sm font-semibold transition-all"
+      : "w-full sm:w-auto inline-flex items-center justify-center min-h-[46px] sm:min-h-[44px] px-4 py-2.5 rounded-xl border border-[#C3D2C8] dark:border-[#2d423c] bg-white dark:bg-[#182723] text-[#0D1F1B] dark:text-slate-100 hover:border-[#117560] hover:bg-[#F8FAF9] dark:hover:bg-[#1F473E] active:bg-[#EDF2EF] dark:active:bg-[#2d423c] active:scale-[0.99] disabled:opacity-60 text-sm font-semibold transition-all";
 
   const strictActiveCls =
     surface === "dark"
-      ? "w-full sm:w-auto inline-flex items-center justify-center gap-2 min-h-[46px] sm:min-h-[44px] px-4 py-2.5 rounded-xl bg-[#1E293B] hover:bg-[#27354A] active:bg-[#334155] active:scale-[0.99] disabled:opacity-60 text-[#D9FA4D] border border-[#D9FA4D]/70 text-sm font-extrabold transition-all"
-      : "w-full sm:w-auto inline-flex items-center justify-center gap-2 min-h-[46px] sm:min-h-[44px] px-4 py-2.5 rounded-xl bg-[#121728] dark:bg-[#1E293B] hover:bg-[#1E293B] dark:hover:bg-[#27354A] active:bg-[#0B0F1C] dark:active:bg-[#334155] active:scale-[0.99] disabled:opacity-60 text-[#D9FA4D] border border-[#121728] dark:border-[#D9FA4D]/65 text-sm font-extrabold transition-all";
+      ? "w-full sm:w-auto inline-flex items-center justify-center gap-2 min-h-[46px] sm:min-h-[44px] px-4 py-2.5 rounded-xl bg-[#182723] hover:bg-[#1F473E] active:bg-[#2d423c] active:scale-[0.99] disabled:opacity-60 text-[#5EEAD4] border border-[#5EEAD4]/70 text-sm font-extrabold transition-all"
+      : "w-full sm:w-auto inline-flex items-center justify-center gap-2 min-h-[46px] sm:min-h-[44px] px-4 py-2.5 rounded-xl bg-[#0a1f1b] dark:bg-[#182723] hover:bg-[#182723] dark:hover:bg-[#1F473E] active:bg-[#08110F] dark:active:bg-[#2d423c] active:scale-[0.99] disabled:opacity-60 text-[#5EEAD4] border border-[#0a1f1b] dark:border-[#5EEAD4]/65 text-sm font-extrabold transition-all";
 
   const strictDisabledCls =
     surface === "dark"
-      ? "w-full sm:w-auto inline-flex items-center justify-center gap-2 min-h-[46px] sm:min-h-[44px] px-4 py-2.5 rounded-xl bg-[#1E293B] text-[#CBD5E1] border border-[#334155] text-sm font-bold cursor-not-allowed"
-      : "w-full sm:w-auto inline-flex items-center justify-center gap-2 min-h-[46px] sm:min-h-[44px] px-4 py-2.5 rounded-xl bg-[#E2E8F0] dark:bg-[#1E293B] text-[#334155] dark:text-[#CBD5E1] border border-[#CBD5E1] dark:border-[#334155] text-sm font-bold cursor-not-allowed";
+      ? "w-full sm:w-auto inline-flex items-center justify-center gap-2 min-h-[46px] sm:min-h-[44px] px-4 py-2.5 rounded-xl bg-[#182723] text-[#C3D2C8] border border-[#2d423c] text-sm font-bold cursor-not-allowed"
+      : "w-full sm:w-auto inline-flex items-center justify-center gap-2 min-h-[46px] sm:min-h-[44px] px-4 py-2.5 rounded-xl bg-[#DDE6E0] dark:bg-[#182723] text-[#2d423c] dark:text-[#C3D2C8] border border-[#C3D2C8] dark:border-[#2d423c] text-sm font-bold cursor-not-allowed";
 
   const noteCls =
     surface === "dark"
       ? "text-xs text-slate-300 leading-relaxed"
-      : "text-xs text-[#475569] dark:text-[#94A3B8] leading-relaxed";
+      : "text-xs text-[#49605a] dark:text-[#95ADA5] leading-relaxed";
 
   const errorCls =
     surface === "dark"
@@ -125,9 +125,9 @@ export function StartExamButton({
                 className={`px-1.5 py-0.5 rounded-md text-[11px] font-extrabold tabular-nums leading-none ${
                   strictExhausted
                     ? surface === "dark"
-                      ? "bg-[#0F172A] text-[#CBD5E1]"
-                      : "bg-[#CBD5E1] dark:bg-[#0F172A] text-[#334155] dark:text-[#CBD5E1]"
-                    : "bg-[#D9FA4D]/15 text-[#D9FA4D]"
+                      ? "bg-[#0D1F1B] text-[#C3D2C8]"
+                      : "bg-[#C3D2C8] dark:bg-[#0D1F1B] text-[#2d423c] dark:text-[#C3D2C8]"
+                    : "bg-[#5EEAD4]/15 text-[#5EEAD4]"
                 }`}
               >
                 {strictRemaining}/{strictLimit}

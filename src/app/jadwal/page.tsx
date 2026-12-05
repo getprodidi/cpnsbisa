@@ -25,8 +25,8 @@ export default async function JadwalPage() {
     return (
       <AppShell user={user} mode="member" title="Jadwal CPNS 2026">
         <div className="max-w-5xl space-y-5">
-          <section className="rounded-2xl bg-[#121728] text-white p-5 sm:p-6 space-y-1.5">
-            <span className="inline-block px-2.5 py-0.5 rounded-full bg-[#D9FA4D] text-[#111318] text-[11px] font-extrabold">
+          <section className="rounded-2xl bg-[#0a1f1b] text-white p-5 sm:p-6 space-y-1.5">
+            <span className="inline-block px-2.5 py-0.5 rounded-full bg-[#5EEAD4] text-[#0d1f1b] text-[11px] font-extrabold">
               DATA LIVE API RESMI BKN • JADWAL SERENTAK 2026
             </span>
             <h2 className="text-xl sm:text-2xl font-extrabold tracking-tight">
@@ -44,19 +44,19 @@ export default async function JadwalPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#F8FAFC] dark:bg-[#0B1120] text-[#111318] dark:text-[#F8FAFC]">
+    <div className="min-h-screen bg-[#F8FAF9] dark:bg-[#08110F] text-[#0d1f1b] dark:text-[#F8FAF9]">
       <div className="max-w-[1440px] mx-auto px-3 sm:px-6 pt-3 pb-16 space-y-6">
         <div>
           <LandingNavbar isLoggedIn={false} isAdmin={false} />
-          <section className="rounded-b-3xl bg-gradient-to-b from-[#CBE0FD] via-[#B2D3FC] to-[#8BC0FB] dark:from-[#122346] dark:via-[#162D5B] dark:to-[#1B356B] border-b border-x border-[#C3DBFA] dark:border-[#243B6B] px-5 sm:px-10 py-8 sm:py-10">
+          <section className="rounded-b-3xl bg-gradient-to-b from-[#E4F5EF] via-[#D8EFE7] to-[#CBEAE0] dark:from-[#0c211d] dark:via-[#102B25] dark:to-[#14342D] border-b border-x border-[#BFE0D4] dark:border-[#1F473E] px-5 sm:px-10 py-8 sm:py-10">
             <div className="max-w-3xl space-y-3">
-              <span className="inline-block px-3 py-1 rounded-full bg-[#D9FA4D] text-[#111318] text-xs font-extrabold">
+              <span className="inline-block px-3 py-1 rounded-full bg-[#5EEAD4] text-[#0d1f1b] text-xs font-extrabold">
                 DATA LIVE API RESMI BKN • JADWAL SERENTAK 2026
               </span>
-              <h1 className="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight text-[#111318] dark:text-white">
+              <h1 className="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight text-[#0d1f1b] dark:text-white">
                 Jadwal &amp; Countdown CASN Nasional 2026
               </h1>
-              <p className="text-sm sm:text-base text-[#1E293B] dark:text-[#CBD5E1] leading-relaxed">
+              <p className="text-sm sm:text-base text-[#182723] dark:text-[#C3D2C8] leading-relaxed">
                 Satu jadwal resmi serentak untuk seluruh {schedule?.instansiCount ?? 22} instansi
                 Seleksi CASN Nasional 2026, ditarik langsung dari API Rekrutmen BKN.
               </p>

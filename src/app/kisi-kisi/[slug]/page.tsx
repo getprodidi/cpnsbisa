@@ -81,7 +81,7 @@ export default async function PublicKisiKisiDetailPage({
   };
 
   return (
-    <div className="min-h-screen bg-[#F8FAFC] dark:bg-[#0B1120] text-[#111318] dark:text-[#F8FAFC]">
+    <div className="min-h-screen bg-[#F8FAF9] dark:bg-[#08110F] text-[#0d1f1b] dark:text-[#F8FAF9]">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -97,29 +97,29 @@ export default async function PublicKisiKisiDetailPage({
             <Link
               href="/kisi-kisi"
               prefetch={false}
-              className="font-semibold text-[#3445C2] dark:text-[#93B4FF] hover:underline"
+              className="font-semibold text-[#117560] dark:text-[#5EEAD4] hover:underline"
             >
               ← Kembali ke Semua Kisi-kisi ({orderedList.length} Modul)
             </Link>
-            <span className="text-[#475569] dark:text-[#94A3B8] font-semibold tabular-nums">
+            <span className="text-[#49605a] dark:text-[#95ADA5] font-semibold tabular-nums">
               Modul {currentIdx + 1} dari {orderedList.length}
             </span>
           </div>
 
-          <article className="bg-white dark:bg-[#111827] border border-[#DCE4F0] dark:border-[#263348] rounded-3xl p-6 sm:p-9 space-y-5 shadow-xs">
-            <div className="space-y-2.5 pb-4 border-b border-[#DCE4F0] dark:border-[#263348]">
+          <article className="bg-white dark:bg-[#101b18] border border-[#DDE6E0] dark:border-[#223630] rounded-3xl p-6 sm:p-9 space-y-5 shadow-xs">
+            <div className="space-y-2.5 pb-4 border-b border-[#DDE6E0] dark:border-[#223630]">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="px-2.5 py-0.5 rounded-md bg-[#E8EEFE] dark:bg-[#1E2B58] text-[#3445C2] dark:text-[#93B4FF] text-xs font-bold">
+                <span className="px-2.5 py-0.5 rounded-md bg-[#E6F4F0] dark:bg-[#102B25] text-[#117560] dark:text-[#5EEAD4] text-xs font-bold">
                   {material.topic.subtest.code}: {material.topic.name}
                 </span>
-                <span className="text-xs text-[#475569] dark:text-[#94A3B8]">
+                <span className="text-xs text-[#49605a] dark:text-[#95ADA5]">
                   Estimasi baca {material.estimatedReadMin} menit
                 </span>
               </div>
               <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight leading-snug">
                 {material.title}
               </h1>
-              <p className="text-sm sm:text-base text-[#475569] dark:text-[#94A3B8] leading-relaxed">
+              <p className="text-sm sm:text-base text-[#49605a] dark:text-[#95ADA5] leading-relaxed">
                 {material.summary}
               </p>
             </div>
@@ -127,9 +127,9 @@ export default async function PublicKisiKisiDetailPage({
             {headings.length >= 2 && (
               <nav
                 aria-label="Daftar isi rangkuman"
-                className="rounded-xl bg-[#F4F7FB] dark:bg-[#0B1120] border border-[#DCE4F0] dark:border-[#263348] p-4 space-y-2"
+                className="rounded-xl bg-[#F5F8F6] dark:bg-[#08110F] border border-[#DDE6E0] dark:border-[#223630] p-4 space-y-2"
               >
-                <p className="text-xs font-extrabold text-[#334155] dark:text-[#CBD5E1]">
+                <p className="text-xs font-extrabold text-[#2d423c] dark:text-[#C3D2C8]">
                   Daftar Isi Rangkuman
                 </p>
                 <ol className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-xs">
@@ -137,7 +137,7 @@ export default async function PublicKisiKisiDetailPage({
                     <li key={h.id}>
                       <a
                         href={`#${h.id}`}
-                        className="text-[#3445C2] dark:text-[#93B4FF] hover:underline font-medium"
+                        className="text-[#117560] dark:text-[#5EEAD4] hover:underline font-medium"
                       >
                         {h.text}
                       </a>
@@ -150,9 +150,9 @@ export default async function PublicKisiKisiDetailPage({
             <div className="space-y-3">{renderMarkdownBlocks(material.contentMarkdown)}</div>
 
             {/* Conversion CTA Banner */}
-            <div className="mt-8 rounded-2xl bg-[#121728] text-white p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div className="mt-8 rounded-2xl bg-[#0a1f1b] text-white p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div className="space-y-1">
-                <p className="text-xs font-bold text-[#D9FA4D]">SIAP UJI PEMAHAMANMU?</p>
+                <p className="text-xs font-bold text-[#5EEAD4]">SIAP UJI PEMAHAMANMU?</p>
                 <p className="text-base sm:text-lg font-extrabold">
                   Kerjakan Simulasi CAT {material.topic.subtest.code} Lengkap dengan Pembahasan Gratis
                 </p>
@@ -168,7 +168,7 @@ export default async function PublicKisiKisiDetailPage({
                       : "/tryouts/skd"
                     : "/register"
                 }
-                className="inline-flex items-center justify-center min-h-[46px] px-6 rounded-full bg-[#D9FA4D] hover:bg-[#C8F03A] text-[#111318] text-sm font-bold shrink-0 transition-colors"
+                className="inline-flex items-center justify-center min-h-[46px] px-6 rounded-full bg-[#5EEAD4] hover:bg-[#2DD4BF] text-[#0d1f1b] text-sm font-bold shrink-0 transition-colors"
               >
                 {user ? "Mulai Latihan CAT →" : "Daftar Gratis Sekarang →"}
               </Link>
@@ -180,9 +180,9 @@ export default async function PublicKisiKisiDetailPage({
               <Link
                 href={`/kisi-kisi/${prevItem.slug}`}
                 prefetch={false}
-                className="rounded-xl bg-white dark:bg-[#111827] border border-[#DCE4F0] dark:border-[#263348] hover:border-[#3445C2] p-4 space-y-1 transition-colors"
+                className="rounded-xl bg-white dark:bg-[#101b18] border border-[#DDE6E0] dark:border-[#223630] hover:border-[#117560] p-4 space-y-1 transition-colors"
               >
-                <p className="text-xs font-semibold text-[#475569] dark:text-[#94A3B8]">
+                <p className="text-xs font-semibold text-[#49605a] dark:text-[#95ADA5]">
                   ← Kisi-kisi Sebelumnya
                 </p>
                 <p className="text-sm font-bold line-clamp-1">{prevItem.title}</p>
@@ -194,9 +194,9 @@ export default async function PublicKisiKisiDetailPage({
               <Link
                 href={`/kisi-kisi/${nextItem.slug}`}
                 prefetch={false}
-                className="rounded-xl bg-white dark:bg-[#111827] border border-[#DCE4F0] dark:border-[#263348] hover:border-[#3445C2] p-4 space-y-1 text-left sm:text-right transition-colors"
+                className="rounded-xl bg-white dark:bg-[#101b18] border border-[#DDE6E0] dark:border-[#223630] hover:border-[#117560] p-4 space-y-1 text-left sm:text-right transition-colors"
               >
-                <p className="text-xs font-semibold text-[#475569] dark:text-[#94A3B8]">
+                <p className="text-xs font-semibold text-[#49605a] dark:text-[#95ADA5]">
                   Kisi-kisi Berikutnya →
                 </p>
                 <p className="text-sm font-bold line-clamp-1">{nextItem.title}</p>

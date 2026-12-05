@@ -206,7 +206,7 @@ export const FIGURAL_REGISTRY: QuestionVisualEntry[] = [
   },
   {
     match: "sebuah kubus besar berukuran 3 x 3 x 3 tersusun dari 27 kubus satuan kecil, lalu seluruh permukaan luarnya dicat biru",
-    diagram: { type: "cube3dGrid", nx: 3, ny: 3, nz: 3, paintColor: "#60A5FA" },
+    diagram: { type: "cube3dGrid", nx: 3, ny: 3, nz: 3, paintColor: "#5EEAD4" },
   },
 
   // ================ B. 30 ORIGINAL IN mini-drill-tiu-figural-30 (#1 - #30) ================
@@ -610,7 +610,7 @@ export const FIGURAL_REGISTRY: QuestionVisualEntry[] = [
     diagram: {
       type: "compass",
       tokens: [
-        { deg: 0, label: "P", color: "#1D5CE5", dir: "CW" },
+        { deg: 0, label: "P", color: "#117560", dir: "CW" },
         { deg: 180, label: "Q", color: "#DC2626", dir: "CCW" },
       ],
     },
@@ -827,7 +827,7 @@ export const FIGURAL_REGISTRY: QuestionVisualEntry[] = [
   },
   {
     match: "kubus besar berukuran 4 x 4 x 4 yang seluruh permukaan luarnya dicat biru",
-    diagram: { type: "cube3dGrid", nx: 4, ny: 4, nz: 4, paintColor: "#60A5FA" },
+    diagram: { type: "cube3dGrid", nx: 4, ny: 4, nz: 4, paintColor: "#5EEAD4" },
   },
   {
     match: "kubus besar berukuran 5 x 5 x 5 terdiri atas 125 kubus satuan kecil dan seluruh permukaan luarnya dicat merah",
@@ -835,7 +835,7 @@ export const FIGURAL_REGISTRY: QuestionVisualEntry[] = [
   },
   {
     match: "kubus besar berukuran 5 x 5 x 5 seluruh permukaan luarnya dicat putih",
-    diagram: { type: "cube3dGrid", nx: 5, ny: 5, nz: 5, paintColor: "#CBD5E1" },
+    diagram: { type: "cube3dGrid", nx: 5, ny: 5, nz: 5, paintColor: "#C3D2C8" },
   },
   {
     match: "balok besar berukuran 3 x 4 x 5 tersusun dari 60 kubus satuan kecil",

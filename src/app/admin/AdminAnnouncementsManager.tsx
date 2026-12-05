@@ -119,22 +119,22 @@ export function AdminAnnouncementsManager({
   }
 
   return (
-    <section className="bg-white dark:bg-[#111827] border border-[#DCE4F0] dark:border-[#263348] rounded-2xl p-5 space-y-5">
+    <section className="bg-white dark:bg-[#101b18] border border-[#DDE6E0] dark:border-[#223630] rounded-2xl p-5 space-y-5">
       <div>
         <h3 className="font-bold text-base">Pengumuman &amp; Jadwal Tryout Akbar</h3>
-        <p className="text-xs text-[#475569] dark:text-[#94A3B8]">
+        <p className="text-xs text-[#49605a] dark:text-[#95ADA5]">
           Pengumuman berstatus Aktif otomatis tampil sebagai banner di bagian atas Dashboard seluruh peserta.
         </p>
       </div>
 
-      <form onSubmit={handleCreate} className="grid grid-cols-1 md:grid-cols-12 gap-3 p-4 rounded-xl bg-[#F4F7FB] dark:bg-[#0B1120] border border-[#DCE4F0] dark:border-[#263348]">
+      <form onSubmit={handleCreate} className="grid grid-cols-1 md:grid-cols-12 gap-3 p-4 rounded-xl bg-[#F5F8F6] dark:bg-[#08110F] border border-[#DDE6E0] dark:border-[#223630]">
         <div className="md:col-span-3 space-y-1">
           <label htmlFor="ann-badge" className="text-xs font-bold block">Label</label>
           <select
             id="ann-badge"
             value={badge}
             onChange={(e) => setBadge(e.target.value as "INFO" | "TRYOUT" | "JADWAL")}
-            className="w-full min-h-[44px] px-3 rounded-lg bg-white dark:bg-[#111827] border border-[#DCE4F0] dark:border-[#263348] text-xs font-bold"
+            className="w-full min-h-[44px] px-3 rounded-lg bg-white dark:bg-[#101b18] border border-[#DDE6E0] dark:border-[#223630] text-xs font-bold"
           >
             <option value="INFO">INFO</option>
             <option value="TRYOUT">TRYOUT AKBAR</option>
@@ -150,7 +150,7 @@ export function AdminAnnouncementsManager({
             value={title}
             onChange={(e) => setTitle(e.target.value)}
             placeholder="Contoh: Tryout Akbar SKD Paket 2 & 3 (110 Soal) Kini Tersedia!"
-            className="w-full min-h-[44px] px-3 rounded-lg bg-white dark:bg-[#111827] border border-[#DCE4F0] dark:border-[#263348] text-sm"
+            className="w-full min-h-[44px] px-3 rounded-lg bg-white dark:bg-[#101b18] border border-[#DDE6E0] dark:border-[#223630] text-sm"
           />
         </div>
         <div className="md:col-span-12 space-y-1">
@@ -162,7 +162,7 @@ export function AdminAnnouncementsManager({
             value={body}
             onChange={(e) => setBody(e.target.value)}
             placeholder="Jelaskan jadwal, instruksi, atau info penting untuk peserta..."
-            className="w-full p-3 rounded-lg bg-white dark:bg-[#111827] border border-[#DCE4F0] dark:border-[#263348] text-sm"
+            className="w-full p-3 rounded-lg bg-white dark:bg-[#101b18] border border-[#DDE6E0] dark:border-[#223630] text-sm"
           />
         </div>
         <div className="md:col-span-4 space-y-1">
@@ -173,7 +173,7 @@ export function AdminAnnouncementsManager({
             value={ctaLabel}
             onChange={(e) => setCtaLabel(e.target.value)}
             placeholder="Contoh: Kerjakan Sekarang"
-            className="w-full min-h-[44px] px-3 rounded-lg bg-white dark:bg-[#111827] border border-[#DCE4F0] dark:border-[#263348] text-xs"
+            className="w-full min-h-[44px] px-3 rounded-lg bg-white dark:bg-[#101b18] border border-[#DDE6E0] dark:border-[#223630] text-xs"
           />
         </div>
         <div className="md:col-span-5 space-y-1">
@@ -184,14 +184,14 @@ export function AdminAnnouncementsManager({
             value={ctaHref}
             onChange={(e) => setCtaHref(e.target.value)}
             placeholder="/tryouts/skd"
-            className="w-full min-h-[44px] px-3 rounded-lg bg-white dark:bg-[#111827] border border-[#DCE4F0] dark:border-[#263348] text-xs font-mono"
+            className="w-full min-h-[44px] px-3 rounded-lg bg-white dark:bg-[#101b18] border border-[#DDE6E0] dark:border-[#223630] text-xs font-mono"
           />
         </div>
         <div className="md:col-span-3 flex items-end">
           <button
             type="submit"
             disabled={saving}
-            className="w-full min-h-[44px] px-4 rounded-lg bg-[#1D5CE5] hover:bg-[#174AC0] disabled:opacity-60 text-white text-xs font-bold"
+            className="w-full min-h-[44px] px-4 rounded-lg bg-[#117560] hover:bg-[#0A5042] disabled:opacity-60 text-white text-xs font-bold"
           >
             {saving ? "Menyimpan..." : "Terbitkan Pengumuman"}
           </button>
@@ -216,35 +216,35 @@ export function AdminAnnouncementsManager({
           {items.map((item) => (
             <div
               key={item.id}
-              className="p-4 rounded-xl border border-[#DCE4F0] dark:border-[#263348] flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+              className="p-4 rounded-xl border border-[#DDE6E0] dark:border-[#223630] flex flex-col sm:flex-row sm:items-center justify-between gap-3"
             >
               <div className="space-y-1">
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="px-2 py-0.5 rounded bg-[#E8F1FD] dark:bg-[#172554] text-[#174AC0] dark:text-[#60A5FA] text-[11px] font-bold">
+                  <span className="px-2 py-0.5 rounded bg-[#E6F4F0] dark:bg-[#102b25] text-[#0A5042] dark:text-[#5EEAD4] text-[11px] font-bold">
                     {item.badge}
                   </span>
                   <span
                     className={`px-2 py-0.5 rounded text-[11px] font-bold ${
                       item.isActive
                         ? "bg-[#DCFCE7] dark:bg-green-950/50 text-[#15803D] dark:text-[#4ADE80]"
-                        : "bg-slate-200 dark:bg-slate-800 text-[#475569] dark:text-[#94A3B8]"
+                        : "bg-slate-200 dark:bg-slate-800 text-[#49605a] dark:text-[#95ADA5]"
                     }`}
                   >
                     {item.isActive ? "Aktif" : "Nonaktif"}
                   </span>
-                  <span className="text-xs text-[#475569] dark:text-[#94A3B8]">
+                  <span className="text-xs text-[#49605a] dark:text-[#95ADA5]">
                     {item.createdAtLabel}
                   </span>
                 </div>
                 <p className="font-bold text-sm">{item.title}</p>
-                <p className="text-xs text-[#475569] dark:text-[#94A3B8]">{item.body}</p>
+                <p className="text-xs text-[#49605a] dark:text-[#95ADA5]">{item.body}</p>
               </div>
               <div className="flex items-center gap-2 shrink-0">
                 <button
                   type="button"
                   disabled={busyId === item.id}
                   onClick={() => handleToggle(item)}
-                  className="min-h-[44px] px-3.5 rounded-lg border border-[#DCE4F0] dark:border-[#263348] text-xs font-semibold hover:border-[#1D5CE5] disabled:opacity-50"
+                  className="min-h-[44px] px-3.5 rounded-lg border border-[#DDE6E0] dark:border-[#223630] text-xs font-semibold hover:border-[#117560] disabled:opacity-50"
                 >
                   {item.isActive ? "Nonaktifkan" : "Aktifkan"}
                 </button>

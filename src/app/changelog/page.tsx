@@ -16,31 +16,31 @@ export const metadata: Metadata = {
 
 function badgeStyle(badge: ReleaseItem["badge"]): string {
   if (badge === "Fitur Baru") {
-    return "bg-[#D9FA4D] text-[#111318]";
+    return "bg-[#5EEAD4] text-[#0d1f1b]";
   }
   if (badge === "Keamanan") {
     return "bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300";
   }
-  return "bg-[#DBEAFE] dark:bg-blue-950 text-[#1D4ED8] dark:text-blue-300";
+  return "bg-[#E6F4F0] dark:bg-[#102B25] text-[#117560] dark:text-[#5EEAD4]";
 }
 
 export default async function ChangelogPage() {
   const user = await getSessionUser();
 
   return (
-    <div className="min-h-screen bg-[#F8FAFC] dark:bg-[#0B1120] text-[#111318] dark:text-[#F8FAFC]">
+    <div className="min-h-screen bg-[#F8FAF9] dark:bg-[#08110F] text-[#0d1f1b] dark:text-[#F8FAF9]">
       <div className="max-w-[1440px] mx-auto px-3 sm:px-6 pt-3 pb-16 space-y-8">
         <div>
           <LandingNavbar isLoggedIn={Boolean(user)} isAdmin={user?.role === "ADMIN"} />
-          <section className="rounded-b-3xl bg-gradient-to-b from-[#CBE0FD] via-[#B2D3FC] to-[#8BC0FB] dark:from-[#122346] dark:via-[#162D5B] dark:to-[#1B356B] border-b border-x border-[#C3DBFA] dark:border-[#243B6B] px-5 sm:px-10 py-8 sm:py-11">
+          <section className="rounded-b-3xl bg-gradient-to-b from-[#E4F5EF] via-[#D8EFE7] to-[#CBEAE0] dark:from-[#0c211d] dark:via-[#102B25] dark:to-[#14342D] border-b border-x border-[#BFE0D4] dark:border-[#1F473E] px-5 sm:px-10 py-8 sm:py-11">
             <div className="max-w-2xl space-y-3">
-              <span className="inline-block px-3 py-1 rounded-full bg-[#D9FA4D] text-[#111318] text-xs font-extrabold">
+              <span className="inline-block px-3 py-1 rounded-full bg-[#5EEAD4] text-[#0d1f1b] text-xs font-extrabold">
                 CHANGELOG • CATATAN PEMBARUAN
               </span>
-              <h1 className="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight text-[#111318] dark:text-white">
+              <h1 className="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight text-[#0d1f1b] dark:text-white">
                 Riwayat Pembaruan CPNSbisa!
               </h1>
-              <p className="text-sm sm:text-base text-[#1E293B] dark:text-[#CBD5E1] leading-relaxed">
+              <p className="text-sm sm:text-base text-[#182723] dark:text-[#C3D2C8] leading-relaxed">
                 Daftar fitur baru, penyempurnaan pengalaman belajar, dan peningkatan keamanan yang
                 sudah dirilis di CPNSbisa!.
               </p>
@@ -52,30 +52,30 @@ export default async function ChangelogPage() {
           {CHANGELOG_RELEASES.map((rel) => (
             <article
               key={rel.version}
-              className="rounded-3xl bg-white dark:bg-[#111827] border border-[#E5E9F8] dark:border-[#263348] p-5 sm:p-7 space-y-4"
+              className="rounded-3xl bg-white dark:bg-[#101b18] border border-[#DDE6E0] dark:border-[#223630] p-5 sm:p-7 space-y-4"
             >
               <div className="flex flex-wrap items-center gap-2.5">
-                <span className="px-3 py-1 rounded-full bg-[#121728] dark:bg-white text-white dark:text-[#111318] text-xs font-extrabold font-mono">
+                <span className="px-3 py-1 rounded-full bg-[#0a1f1b] dark:bg-white text-white dark:text-[#0d1f1b] text-xs font-extrabold font-mono">
                   {rel.version}
                 </span>
                 <span className={`px-2.5 py-1 rounded-full text-xs font-extrabold ${badgeStyle(rel.badge)}`}>
                   {rel.badge}
                 </span>
-                <span className="text-xs font-semibold text-[#64748B] dark:text-[#94A3B8]">
+                <span className="text-xs font-semibold text-[#536B64] dark:text-[#95ADA5]">
                   {rel.date}
                 </span>
               </div>
 
               <div className="space-y-1.5">
-                <h2 className="text-lg sm:text-xl font-extrabold leading-snug text-[#111318] dark:text-white">
+                <h2 className="text-lg sm:text-xl font-extrabold leading-snug text-[#0d1f1b] dark:text-white">
                   {rel.title}
                 </h2>
-                <p className="text-sm text-[#475569] dark:text-[#94A3B8] leading-relaxed">
+                <p className="text-sm text-[#49605a] dark:text-[#95ADA5] leading-relaxed">
                   {rel.summary}
                 </p>
               </div>
 
-              <ul className="space-y-2 text-sm text-[#334155] dark:text-[#CBD5E1] list-disc pl-5">
+              <ul className="space-y-2 text-sm text-[#2d423c] dark:text-[#C3D2C8] list-disc pl-5">
                 {rel.highlights.map((item) => (
                   <li key={item} className="leading-relaxed">
                     {item}
@@ -100,7 +100,7 @@ export default async function ChangelogPage() {
                       <Link
                         key={lnk.href}
                         href={lnk.href}
-                        className="inline-flex items-center min-h-[44px] px-4 rounded-full bg-[#F4F7FB] dark:bg-[#1E293B] border border-[#DCE4F0] dark:border-[#334155] hover:border-[#3445C2] text-xs font-bold text-[#111318] dark:text-white transition-colors"
+                        className="inline-flex items-center min-h-[44px] px-4 rounded-full bg-[#F5F8F6] dark:bg-[#182723] border border-[#DDE6E0] dark:border-[#2d423c] hover:border-[#117560] text-xs font-bold text-[#0d1f1b] dark:text-white transition-colors"
                       >
                         {lnk.label}
                       </Link>

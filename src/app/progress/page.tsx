@@ -201,10 +201,10 @@ export default async function ProgressPage() {
       <div className="space-y-6">
         {/* Diagnosis Kelemahan & Kecepatan Jawab */}
         {topicList.length > 0 && (
-          <section className="rounded-2xl bg-[#121728] text-white border border-[#1E293B] p-5 sm:p-6 space-y-4">
+          <section className="rounded-2xl bg-[#0a1f1b] text-white border border-[#182723] p-5 sm:p-6 space-y-4">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div>
-                <span className="inline-block px-2.5 py-0.5 rounded-full bg-[#D9FA4D] text-[#111318] text-[11px] font-extrabold">
+                <span className="inline-block px-2.5 py-0.5 rounded-full bg-[#5EEAD4] text-[#0d1f1b] text-[11px] font-extrabold">
                   DIAGNOSIS BELAJAR OTOMATIS
                 </span>
                 <h2 className="text-lg font-extrabold mt-1">
@@ -217,7 +217,7 @@ export default async function ProgressPage() {
               {weakestTopic && (
                 <Link
                   href={`/drill/custom?subtest=${weakestTopic.subtestCode}&topicId=${weakestTopic.topicId}&timer=10`}
-                  className="inline-flex items-center justify-center min-h-[44px] px-4 rounded-full bg-[#D9FA4D] hover:bg-[#C8F03A] text-[#111318] text-xs font-extrabold transition-colors shrink-0"
+                  className="inline-flex items-center justify-center min-h-[44px] px-4 rounded-full bg-[#5EEAD4] hover:bg-[#2DD4BF] text-[#0d1f1b] text-xs font-extrabold transition-colors shrink-0"
                 >
                   Latih Kelemahanku Sekarang
                 </Link>
@@ -227,7 +227,7 @@ export default async function ProgressPage() {
             <div className="grid grid-cols-1 md:grid-cols-4 gap-3.5">
               <div className="rounded-xl bg-white/10 border border-white/10 p-4 space-y-1">
                 <p className="text-[11px] text-slate-300 font-semibold">Streak Belajar Harian</p>
-                <p className="text-2xl font-extrabold tabular-nums text-[#D9FA4D]">
+                <p className="text-2xl font-extrabold tabular-nums text-[#5EEAD4]">
                   {streakDays} Hari
                 </p>
                 <p className="text-[11px] text-slate-300 font-semibold">
@@ -266,7 +266,7 @@ export default async function ProgressPage() {
                   </div>
                   <Link
                     href={`/drill/custom?subtest=${weakestTopic.subtestCode}&topicId=${weakestTopic.topicId}`}
-                    className="text-xs font-bold text-[#D9FA4D] hover:underline"
+                    className="text-xs font-bold text-[#5EEAD4] hover:underline"
                   >
                     Drill topik ini
                   </Link>
@@ -294,7 +294,7 @@ export default async function ProgressPage() {
                 {slowestTopic && (
                   <Link
                     href={`/drill/custom?subtest=${slowestTopic.subtestCode}&topicId=${slowestTopic.topicId}&timer=10`}
-                    className="text-xs font-bold text-[#93B4FF] hover:underline"
+                    className="text-xs font-bold text-[#5EEAD4] hover:underline"
                   >
                     Latih tempo dengan timer
                   </Link>
@@ -305,33 +305,33 @@ export default async function ProgressPage() {
         )}
 
         {/* Topic Mastery */}
-        <section className="bg-white dark:bg-[#111827] border border-[#DCE4F0] dark:border-[#263348] rounded-2xl p-5 sm:p-6 space-y-4">
+        <section className="bg-white dark:bg-[#101b18] border border-[#DDE6E0] dark:border-[#223630] rounded-2xl p-5 sm:p-6 space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
               <h2 className="text-base font-bold">Analitik Kelemahan &amp; Tempo per Topik Kisi-kisi</h2>
-              <p className="text-xs text-[#475569] dark:text-[#94A3B8]">
+              <p className="text-xs text-[#49605a] dark:text-[#95ADA5]">
                 Diurutkan dari persentase capaian terendah agar kamu tahu materi mana yang perlu diprioritaskan.
               </p>
             </div>
             <Link
               href="/materials"
-              className="inline-flex items-center min-h-[44px] text-xs font-semibold text-[#1D5CE5] dark:text-[#60A5FA] hover:underline"
+              className="inline-flex items-center min-h-[44px] text-xs font-semibold text-[#117560] dark:text-[#5EEAD4] hover:underline"
             >
               Pelajari Materi Bacaan
             </Link>
           </div>
 
           {topicList.length === 0 ? (
-            <div className="p-6 rounded-xl bg-[#F4F7FB] dark:bg-[#1E293B] text-center space-y-2">
+            <div className="p-6 rounded-xl bg-[#F5F8F6] dark:bg-[#182723] text-center space-y-2">
               <p className="text-sm font-semibold">Belum ada data analitik topik.</p>
-              <p className="text-xs text-[#475569] dark:text-[#94A3B8]">
+              <p className="text-xs text-[#49605a] dark:text-[#95ADA5]">
                 Selesaikan minimal satu paket simulasi CAT untuk melihat pemetaan kelemahan dan kecepatan jawab per topik.
               </p>
             </div>
           ) : (
             <div className="space-y-6">
               {/* Visual Radar + Top 3 Weakest Topics Quick Drill */}
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center rounded-2xl bg-[#F8FAFC] dark:bg-[#0B1120] border border-[#DCE4F0] dark:border-[#263348] p-4 sm:p-5">
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center rounded-2xl bg-[#F8FAF9] dark:bg-[#08110F] border border-[#DDE6E0] dark:border-[#223630] p-4 sm:p-5">
                 <div className="lg:col-span-6">
                   <TopicRadarChart
                     topics={topicList.map((t) => ({
@@ -351,7 +351,7 @@ export default async function ProgressPage() {
                     <h3 className="text-base font-extrabold mt-1">
                       Top 3 Topik Terlemahmu Saat Ini
                     </h3>
-                    <p className="text-xs text-[#475569] dark:text-slate-400">
+                    <p className="text-xs text-[#49605a] dark:text-slate-400">
                       Klik tombol di bawah untuk langsung latihan 10 soal terfokus di topik tersebut.
                     </p>
                   </div>
@@ -359,23 +359,23 @@ export default async function ProgressPage() {
                     {topicList.slice(0, 3).map((wt, idx) => (
                       <div
                         key={`weak-${wt.topicId}`}
-                        className="rounded-xl bg-white dark:bg-[#111827] border border-[#DCE4F0] dark:border-[#263348] p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5"
+                        className="rounded-xl bg-white dark:bg-[#101b18] border border-[#DDE6E0] dark:border-[#223630] p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5"
                       >
                         <div className="min-w-0">
                           <div className="flex items-center gap-1.5 text-xs font-extrabold">
                             <span className="text-rose-600 dark:text-rose-400">#{idx + 1}</span>
-                            <span className="px-1.5 py-0.5 rounded bg-[#E8F1FD] dark:bg-[#172554] text-[#1D5CE5] dark:text-[#60A5FA] text-[10px]">
+                            <span className="px-1.5 py-0.5 rounded bg-[#E6F4F0] dark:bg-[#102b25] text-[#117560] dark:text-[#5EEAD4] text-[10px]">
                               {wt.subtestCode}
                             </span>
                             <span className="truncate">{wt.topicName}</span>
                           </div>
-                          <p className="text-[11px] text-[#475569] dark:text-slate-400 mt-0.5 tabular-nums">
+                          <p className="text-[11px] text-[#49605a] dark:text-slate-400 mt-0.5 tabular-nums">
                             Capaian <strong className="text-rose-600 dark:text-rose-400">{wt.pct}%</strong> ({wt.count} soal dijawab)
                           </p>
                         </div>
                         <Link
                           href={`/drill/custom?subtest=${wt.subtestCode}&topicId=${wt.topicId}&count=10`}
-                          className="inline-flex items-center justify-center min-h-[44px] px-3.5 rounded-lg bg-[#1D5CE5] hover:bg-[#174AC0] text-white text-xs font-extrabold shrink-0 transition-colors"
+                          className="inline-flex items-center justify-center min-h-[44px] px-3.5 rounded-lg bg-[#117560] hover:bg-[#0A5042] text-white text-xs font-extrabold shrink-0 transition-colors"
                         >
                           Latih 10 Soal
                         </Link>
@@ -391,11 +391,11 @@ export default async function ProgressPage() {
                 return (
                   <div
                     key={t.topicId}
-                    className="p-3.5 rounded-xl bg-[#F4F7FB] dark:bg-[#1E293B] space-y-2"
+                    className="p-3.5 rounded-xl bg-[#F5F8F6] dark:bg-[#182723] space-y-2"
                   >
                     <div className="flex items-center justify-between gap-2 text-xs">
                       <span className="font-bold">
-                        <span className="text-[#1D5CE5] dark:text-[#60A5FA] mr-1.5">
+                        <span className="text-[#117560] dark:text-[#5EEAD4] mr-1.5">
                           {t.subtestCode}
                         </span>
                         {t.topicName}
@@ -404,7 +404,7 @@ export default async function ProgressPage() {
                         {t.pct}% ({t.count} soal)
                       </span>
                     </div>
-                    <div className="w-full h-2 rounded-full bg-white dark:bg-[#0B1120] overflow-hidden">
+                    <div className="w-full h-2 rounded-full bg-white dark:bg-[#08110F] overflow-hidden">
                       <div
                         className={`h-full rounded-full ${
                           t.pct >= 75
@@ -421,7 +421,7 @@ export default async function ProgressPage() {
                         className={`font-semibold tabular-nums ${
                           isSlow
                             ? "text-amber-700 dark:text-amber-300"
-                            : "text-[#475569] dark:text-[#94A3B8]"
+                            : "text-[#49605a] dark:text-[#95ADA5]"
                         }`}
                       >
                         {t.avgSec !== null
@@ -430,7 +430,7 @@ export default async function ProgressPage() {
                       </span>
                       <Link
                         href={`/drill/custom?subtest=${t.subtestCode}&topicId=${t.topicId}`}
-                        className="font-bold text-[#1D5CE5] dark:text-[#60A5FA] hover:underline"
+                        className="font-bold text-[#117560] dark:text-[#5EEAD4] hover:underline"
                       >
                         Latih topik ini
                       </Link>
@@ -442,20 +442,20 @@ export default async function ProgressPage() {
 
               {/* Priority Module Reading Recommendations */}
               {recommendedModules.length > 0 && (
-                <div className="pt-4 border-t border-[#DCE4F0] dark:border-[#263348] space-y-3.5">
+                <div className="pt-4 border-t border-[#DDE6E0] dark:border-[#223630] space-y-3.5">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div>
                       <h3 className="text-sm sm:text-base font-extrabold flex items-center gap-2">
-                        <IconBook className="w-4 h-4 text-[#1D5CE5] dark:text-[#60A5FA] shrink-0" />
+                        <IconBook className="w-4 h-4 text-[#117560] dark:text-[#5EEAD4] shrink-0" />
                         <span>Rekomendasi Modul yang Perlu Dibaca Duluan</span>
                       </h3>
-                      <p className="text-xs text-[#475569] dark:text-[#94A3B8] mt-0.5">
+                      <p className="text-xs text-[#49605a] dark:text-[#95ADA5] mt-0.5">
                         Dipilih otomatis dari topik dengan nilai terendahmu agar perbaikan skor lebih terarah.
                       </p>
                     </div>
                     <Link
                       href="/materials"
-                      className="inline-flex items-center min-h-[44px] text-xs font-bold text-[#1D5CE5] dark:text-[#60A5FA] hover:underline"
+                      className="inline-flex items-center min-h-[44px] text-xs font-bold text-[#117560] dark:text-[#5EEAD4] hover:underline"
                     >
                       Lihat Semua Modul
                     </Link>
@@ -465,15 +465,15 @@ export default async function ProgressPage() {
                     {recommendedModules.map((mod, idx) => (
                       <article
                         key={`rec-${mod.materialId}`}
-                        className="rounded-xl border border-[#DCE4F0] dark:border-[#263348] bg-[#F8FAFC] dark:bg-[#0B1120] p-4 flex flex-col justify-between gap-3.5"
+                        className="rounded-xl border border-[#DDE6E0] dark:border-[#223630] bg-[#F8FAF9] dark:bg-[#08110F] p-4 flex flex-col justify-between gap-3.5"
                       >
                         <div className="space-y-2">
                           <div className="flex flex-wrap items-center justify-between gap-2">
                             <div className="flex flex-wrap items-center gap-1.5">
-                              <span className="px-2 py-0.5 rounded bg-[#121728] text-[#D9FA4D] text-[10px] font-extrabold">
+                              <span className="px-2 py-0.5 rounded bg-[#0a1f1b] text-[#5EEAD4] text-[10px] font-extrabold">
                                 Prioritas #{idx + 1}
                               </span>
-                              <span className="px-2 py-0.5 rounded bg-[#E8F1FD] dark:bg-[#172554] text-[#1D5CE5] dark:text-[#60A5FA] text-[11px] font-bold">
+                              <span className="px-2 py-0.5 rounded bg-[#E6F4F0] dark:bg-[#102b25] text-[#117560] dark:text-[#5EEAD4] text-[11px] font-bold">
                                 {mod.subtestCode}: {mod.topicName}
                               </span>
                             </div>
@@ -489,17 +489,17 @@ export default async function ProgressPage() {
                           </div>
 
                           <div>
-                            <h4 className="text-sm font-extrabold text-[#0F172A] dark:text-white leading-snug">
+                            <h4 className="text-sm font-extrabold text-[#0D1F1B] dark:text-white leading-snug">
                               {mod.title}
                             </h4>
-                            <p className="text-xs text-[#475569] dark:text-[#94A3B8] mt-1 line-clamp-2 leading-relaxed">
+                            <p className="text-xs text-[#49605a] dark:text-[#95ADA5] mt-1 line-clamp-2 leading-relaxed">
                               {mod.summary}
                             </p>
                           </div>
                         </div>
 
-                        <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[#DCE4F0] dark:border-[#263348]">
-                          <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#475569] dark:text-[#94A3B8]">
+                        <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[#DDE6E0] dark:border-[#223630]">
+                          <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#49605a] dark:text-[#95ADA5]">
                             <IconClock className="w-3.5 h-3.5 shrink-0" />
                             <span>
                               {mod.estimatedReadMin} menit •{" "}
@@ -509,13 +509,13 @@ export default async function ProgressPage() {
                           <div className="flex items-center gap-2">
                             <Link
                               href={`/materials/${mod.slug}`}
-                              className="inline-flex items-center justify-center min-h-[44px] px-3.5 rounded-lg bg-[#1D5CE5] hover:bg-[#174AC0] text-white text-xs font-bold transition-colors"
+                              className="inline-flex items-center justify-center min-h-[44px] px-3.5 rounded-lg bg-[#117560] hover:bg-[#0A5042] text-white text-xs font-bold transition-colors"
                             >
                               {mod.isCompleted ? "Baca Ulang" : "Baca Modul"}
                             </Link>
                             <Link
                               href={`/drill/custom?subtest=${mod.subtestCode}&topicId=${mod.topicId}&count=10`}
-                              className="inline-flex items-center justify-center min-h-[44px] px-3 rounded-lg border border-[#DCE4F0] dark:border-[#263348] bg-white dark:bg-[#111827] text-[#0F172A] dark:text-slate-100 hover:border-[#1D5CE5] text-xs font-semibold transition-colors"
+                              className="inline-flex items-center justify-center min-h-[44px] px-3 rounded-lg border border-[#DDE6E0] dark:border-[#223630] bg-white dark:bg-[#101b18] text-[#0D1F1B] dark:text-slate-100 hover:border-[#117560] text-xs font-semibold transition-colors"
                             >
                               Latih
                             </Link>
@@ -533,32 +533,32 @@ export default async function ProgressPage() {
         {/* My Certificates (Passed Attempts Only) */}
         <section
           id="sertifikat"
-          className="bg-white dark:bg-[#111827] border border-[#DCE4F0] dark:border-[#263348] rounded-2xl p-5 sm:p-6 space-y-4"
+          className="bg-white dark:bg-[#101b18] border border-[#DDE6E0] dark:border-[#223630] rounded-2xl p-5 sm:p-6 space-y-4"
         >
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
               <div className="flex items-center gap-2">
-                <IconAward className="w-5 h-5 text-[#1D5CE5] dark:text-[#60A5FA] shrink-0" />
+                <IconAward className="w-5 h-5 text-[#117560] dark:text-[#5EEAD4] shrink-0" />
                 <h2 className="text-base font-bold">Sertifikat Kelulusan Saya</h2>
-                <span className="px-2 py-0.5 rounded-md bg-[#E8F1FD] dark:bg-[#172554] text-[#1D5CE5] dark:text-[#60A5FA] text-xs font-extrabold tabular-nums">
+                <span className="px-2 py-0.5 rounded-md bg-[#E6F4F0] dark:bg-[#102b25] text-[#117560] dark:text-[#5EEAD4] text-xs font-extrabold tabular-nums">
                   {passedCertificates.length}
                 </span>
               </div>
-              <p className="text-xs text-[#475569] dark:text-[#94A3B8] mt-0.5">
+              <p className="text-xs text-[#49605a] dark:text-[#95ADA5] mt-0.5">
                 Otomatis terbit untuk setiap simulasi yang lulus seluruh Nilai Ambang Batas (Passing Grade), lengkap dengan PDF A4 dan kode QR verifikasi.
               </p>
             </div>
           </div>
 
           {passedCertificates.length === 0 ? (
-            <div className="p-6 rounded-xl bg-[#F4F7FB] dark:bg-[#1E293B] text-center space-y-3">
+            <div className="p-6 rounded-xl bg-[#F5F8F6] dark:bg-[#182723] text-center space-y-3">
               <p className="text-sm font-semibold">Belum ada sertifikat kelulusan.</p>
-              <p className="text-xs text-[#475569] dark:text-[#94A3B8] max-w-md mx-auto">
+              <p className="text-xs text-[#49605a] dark:text-[#95ADA5] max-w-md mx-auto">
                 Selesaikan satu paket tryout dengan skor di atas Passing Grade semua subtes untuk membuka sertifikat PDF resmimu.
               </p>
               <Link
                 href="/tryouts/skd"
-                className="inline-flex items-center justify-center min-h-[44px] px-4 rounded-lg bg-[#1D5CE5] hover:bg-[#174AC0] text-white text-sm font-semibold transition-colors"
+                className="inline-flex items-center justify-center min-h-[44px] px-4 rounded-lg bg-[#117560] hover:bg-[#0A5042] text-white text-sm font-semibold transition-colors"
               >
                 Mulai Tryout SKD
               </Link>
@@ -577,18 +577,18 @@ export default async function ProgressPage() {
                 return (
                   <div
                     key={`cert-${att.id}`}
-                    className="rounded-xl border border-[#DCE4F0] dark:border-[#263348] bg-[#F8FAFC] dark:bg-[#0B1120] p-4 flex flex-col justify-between gap-4"
+                    className="rounded-xl border border-[#DDE6E0] dark:border-[#223630] bg-[#F8FAF9] dark:bg-[#08110F] p-4 flex flex-col justify-between gap-4"
                   >
                     <div className="space-y-2">
                       <div className="flex flex-wrap items-center justify-between gap-2">
-                        <span className="font-mono text-[11px] font-bold text-[#1D5CE5] dark:text-[#60A5FA]">
+                        <span className="font-mono text-[11px] font-bold text-[#117560] dark:text-[#5EEAD4]">
                           {certNo}
                         </span>
                         <span
                           className={`inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] font-bold ${
                             att.isProctorVerified
                               ? "bg-[#DCFCE7] dark:bg-green-950/60 text-[#15803D] dark:text-[#4ADE80]"
-                              : "bg-[#E8F1FD] dark:bg-[#172554] text-[#1D5CE5] dark:text-[#60A5FA]"
+                              : "bg-[#E6F4F0] dark:bg-[#102b25] text-[#117560] dark:text-[#5EEAD4]"
                           }`}
                         >
                           <IconShield className="w-3 h-3 shrink-0" />
@@ -599,10 +599,10 @@ export default async function ProgressPage() {
                       </div>
 
                       <div>
-                        <h3 className="text-sm font-extrabold text-[#0F172A] dark:text-white leading-snug">
+                        <h3 className="text-sm font-extrabold text-[#0D1F1B] dark:text-white leading-snug">
                           {att.package.title}
                         </h3>
-                        <p className="text-xs text-[#475569] dark:text-[#94A3B8] mt-0.5 tabular-nums">
+                        <p className="text-xs text-[#49605a] dark:text-[#95ADA5] mt-0.5 tabular-nums">
                           Skor{" "}
                           <strong className="text-[#15803D] dark:text-[#4ADE80]">
                             {att.totalScore}
@@ -621,7 +621,7 @@ export default async function ProgressPage() {
                     <div className="flex flex-wrap items-center gap-2">
                       <Link
                         href={`/sertifikat/${att.id}`}
-                        className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-3.5 rounded-lg bg-[#1D5CE5] hover:bg-[#174AC0] text-white text-xs font-bold transition-colors flex-1"
+                        className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-3.5 rounded-lg bg-[#117560] hover:bg-[#0A5042] text-white text-xs font-bold transition-colors flex-1"
                       >
                         <IconAward className="w-4 h-4 shrink-0" />
                         <span>Lihat Sertifikat</span>
@@ -629,7 +629,7 @@ export default async function ProgressPage() {
                       <a
                         href={`/api/sertifikat/${att.id}/pdf`}
                         download
-                        className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-3.5 rounded-lg border border-[#DCE4F0] dark:border-[#263348] bg-white dark:bg-[#111827] text-[#0F172A] dark:text-slate-100 hover:border-[#1D5CE5] text-xs font-bold transition-colors"
+                        className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-3.5 rounded-lg border border-[#DDE6E0] dark:border-[#223630] bg-white dark:bg-[#101b18] text-[#0D1F1B] dark:text-slate-100 hover:border-[#117560] text-xs font-bold transition-colors"
                       >
                         <IconDownload className="w-4 h-4 shrink-0" />
                         <span>PDF</span>
@@ -643,14 +643,14 @@ export default async function ProgressPage() {
         </section>
 
         {/* Full Attempt History */}
-        <section className="bg-white dark:bg-[#111827] border border-[#DCE4F0] dark:border-[#263348] rounded-2xl p-5 sm:p-6 space-y-4">
+        <section className="bg-white dark:bg-[#101b18] border border-[#DDE6E0] dark:border-[#223630] rounded-2xl p-5 sm:p-6 space-y-4">
           <h2 className="text-base font-bold">Riwayat Lengkap Simulasi CAT</h2>
           {attempts.length === 0 ? (
-            <div className="p-6 rounded-xl bg-[#F4F7FB] dark:bg-[#1E293B] text-center space-y-3">
+            <div className="p-6 rounded-xl bg-[#F5F8F6] dark:bg-[#182723] text-center space-y-3">
               <p className="text-sm font-semibold">Belum ada percobaan tryout.</p>
               <Link
                 href="/tryouts/skd"
-                className="inline-flex items-center justify-center min-h-[44px] px-4 rounded-lg bg-[#1D5CE5] text-white text-sm font-semibold"
+                className="inline-flex items-center justify-center min-h-[44px] px-4 rounded-lg bg-[#117560] text-white text-sm font-semibold"
               >
                 Mulai Tryout SKD
               </Link>
@@ -658,7 +658,7 @@ export default async function ProgressPage() {
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full text-sm text-left">
-                <thead className="text-xs text-[#475569] dark:text-[#94A3B8] border-b border-[#DCE4F0] dark:border-[#263348]">
+                <thead className="text-xs text-[#49605a] dark:text-[#95ADA5] border-b border-[#DDE6E0] dark:border-[#223630]">
                   <tr>
                     <th className="py-2.5 pr-3">Paket</th>
                     <th className="py-2.5 px-2">Tanggal</th>
@@ -668,7 +668,7 @@ export default async function ProgressPage() {
                     <th className="py-2.5 pl-2 text-right">Aksi</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#DCE4F0] dark:divide-[#263348]">
+                <tbody className="divide-y divide-[#DDE6E0] dark:divide-[#223630]">
                   {attempts.map((att) => {
                     let subMap: SubtestScoreMap = {};
                     try {
@@ -680,18 +680,18 @@ export default async function ProgressPage() {
                       <tr key={att.id}>
                         <td className="py-3 pr-3 font-semibold">
                           {att.package.title}
-                          <span className="block text-xs font-normal text-[#475569] dark:text-[#94A3B8]">
+                          <span className="block text-xs font-normal text-[#49605a] dark:text-[#95ADA5]">
                             Attempt #{att.attemptNumber}
                           </span>
                         </td>
-                        <td className="py-3 px-2 text-xs text-[#475569] dark:text-[#94A3B8] whitespace-nowrap">
+                        <td className="py-3 px-2 text-xs text-[#49605a] dark:text-[#95ADA5] whitespace-nowrap">
                           {new Date(att.startedAt).toLocaleDateString("id-ID", {
                             day: "2-digit",
                             month: "short",
                             year: "numeric",
                           })}
                         </td>
-                        <td className="py-3 px-2 text-xs text-[#475569] dark:text-[#94A3B8]">
+                        <td className="py-3 px-2 text-xs text-[#49605a] dark:text-[#95ADA5]">
                           {att.status === "CANCELLED" || (att.status === "IN_PROGRESS" && att.strictMode)
                             ? "Sesi Mode Ketat tidak diselesaikan"
                             : att.status === "IN_PROGRESS"
@@ -724,11 +724,11 @@ export default async function ProgressPage() {
                         </td>
                         <td className="py-3 pl-2 text-right whitespace-nowrap space-x-3">
                           {att.status === "CANCELLED" || (att.status === "IN_PROGRESS" && att.strictMode) ? (
-                            <span className="text-xs text-[#64748B] dark:text-slate-400">Ditutup</span>
+                            <span className="text-xs text-[#536B64] dark:text-slate-400">Ditutup</span>
                           ) : att.status === "IN_PROGRESS" ? (
                             <Link
                               href={`/exam/${att.id}`}
-                              className="text-xs font-bold text-[#1D5CE5] dark:text-[#60A5FA] hover:underline"
+                              className="text-xs font-bold text-[#117560] dark:text-[#5EEAD4] hover:underline"
                             >
                               Lanjutkan
                             </Link>
@@ -736,13 +736,13 @@ export default async function ProgressPage() {
                             <>
                               <Link
                                 href={`/history/${att.id}/result`}
-                                className="text-xs font-semibold text-[#475569] dark:text-[#94A3B8] hover:underline"
+                                className="text-xs font-semibold text-[#49605a] dark:text-[#95ADA5] hover:underline"
                               >
                                 Skor
                               </Link>
                               <Link
                                 href={`/history/${att.id}/review`}
-                                className="text-xs font-bold text-[#1D5CE5] dark:text-[#60A5FA] hover:underline"
+                                className="text-xs font-bold text-[#117560] dark:text-[#5EEAD4] hover:underline"
                               >
                                 Pembahasan
                               </Link>

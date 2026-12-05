@@ -62,18 +62,18 @@ export function BulkImportClient({ packages, topics }: BulkImportClientProps) {
 
   return (
     <div className="space-y-6">
-      <section className="bg-white dark:bg-[#111827] border border-[#DCE4F0] dark:border-[#263348] rounded-2xl p-5 sm:p-6 space-y-4">
+      <section className="bg-white dark:bg-[#101b18] border border-[#DDE6E0] dark:border-[#223630] rounded-2xl p-5 sm:p-6 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h2 className="text-base font-extrabold">Import Massal Bank Soal (CSV)</h2>
-            <p className="text-xs text-[#475569] dark:text-[#94A3B8]">
+            <p className="text-xs text-[#49605a] dark:text-[#95ADA5]">
               Unggah file CSV atau tempel baris CSV. Pratinjau &amp; validasi bobot opsi (0 sampai 5) tampil otomatis sebelum disimpan.
             </p>
           </div>
           <button
             type="button"
             onClick={() => setCsvText(SAMPLE_CSV)}
-            className="min-h-[40px] px-3.5 rounded-lg border border-[#DCE4F0] dark:border-[#263348] text-xs font-semibold hover:border-[#1D5CE5]"
+            className="min-h-[40px] px-3.5 rounded-lg border border-[#DDE6E0] dark:border-[#223630] text-xs font-semibold hover:border-[#117560]"
           >
             Isi Contoh Format CSV
           </button>
@@ -101,7 +101,7 @@ export function BulkImportClient({ packages, topics }: BulkImportClientProps) {
               id="imp-pkg"
               value={packageId}
               onChange={(e) => setPackageId(e.target.value)}
-              className="w-full min-h-[44px] px-3 rounded-lg text-sm bg-[#F4F7FB] dark:bg-[#1E293B] border border-[#DCE4F0] dark:border-[#263348]"
+              className="w-full min-h-[44px] px-3 rounded-lg text-sm bg-[#F5F8F6] dark:bg-[#182723] border border-[#DDE6E0] dark:border-[#223630]"
             >
               {packages.map((p) => (
                 <option key={p.id} value={p.id}>
@@ -120,7 +120,7 @@ export function BulkImportClient({ packages, topics }: BulkImportClientProps) {
               type="file"
               accept=".csv,text/csv"
               onChange={handleFileUpload}
-              className="w-full min-h-[44px] px-3 py-2 rounded-lg text-sm bg-[#F4F7FB] dark:bg-[#1E293B] border border-[#DCE4F0] dark:border-[#263348]"
+              className="w-full min-h-[44px] px-3 py-2 rounded-lg text-sm bg-[#F5F8F6] dark:bg-[#182723] border border-[#DDE6E0] dark:border-[#223630]"
             />
           </div>
         </div>
@@ -135,7 +135,7 @@ export function BulkImportClient({ packages, topics }: BulkImportClientProps) {
             value={csvText}
             onChange={(e) => setCsvText(e.target.value)}
             placeholder="Tempel isi CSV di sini atau klik 'Isi Contoh Format CSV' di atas..."
-            className="w-full p-3 rounded-lg text-xs font-mono bg-[#F4F7FB] dark:bg-[#1E293B] border border-[#DCE4F0] dark:border-[#263348]"
+            className="w-full p-3 rounded-lg text-xs font-mono bg-[#F5F8F6] dark:bg-[#182723] border border-[#DDE6E0] dark:border-[#223630]"
           />
         </div>
 
@@ -151,7 +151,7 @@ export function BulkImportClient({ packages, topics }: BulkImportClientProps) {
         )}
 
         {parsed.valid.length > 0 && (
-          <div className="space-y-3 pt-2 border-t border-[#DCE4F0] dark:border-[#263348]">
+          <div className="space-y-3 pt-2 border-t border-[#DDE6E0] dark:border-[#223630]">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <p className="text-sm font-bold text-[#15803D] dark:text-[#4ADE80]">
                 Pratinjau Siap Impor: {parsed.valid.length} soal valid
@@ -160,7 +160,7 @@ export function BulkImportClient({ packages, topics }: BulkImportClientProps) {
                 type="button"
                 disabled={importing}
                 onClick={handleCommitImport}
-                className="min-h-[44px] px-5 rounded-lg bg-[#1D5CE5] hover:bg-[#174AC0] disabled:opacity-60 text-white text-sm font-semibold"
+                className="min-h-[44px] px-5 rounded-lg bg-[#117560] hover:bg-[#0A5042] disabled:opacity-60 text-white text-sm font-semibold"
               >
                 {importing ? "Menyimpan ke database..." : `Simpan ${parsed.valid.length} Soal`}
               </button>
@@ -170,12 +170,12 @@ export function BulkImportClient({ packages, topics }: BulkImportClientProps) {
               {parsed.valid.map((q, idx) => (
                 <div
                   key={idx}
-                  className="p-3 rounded-xl bg-[#F4F7FB] dark:bg-[#1E293B] text-xs space-y-1"
+                  className="p-3 rounded-xl bg-[#F5F8F6] dark:bg-[#182723] text-xs space-y-1"
                 >
                   <p className="font-bold">
                     #{idx + 1} [{q.topicSlug}] {q.content}
                   </p>
-                  <p className="text-[#475569] dark:text-[#94A3B8]">
+                  <p className="text-[#49605a] dark:text-[#95ADA5]">
                     Bobot: {q.options.map((o) => `${o.label}=${o.scoreWeight}`).join(", ")}
                   </p>
                 </div>
@@ -186,13 +186,13 @@ export function BulkImportClient({ packages, topics }: BulkImportClientProps) {
       </section>
 
       {/* Topic Slug Reference */}
-      <section className="bg-white dark:bg-[#111827] border border-[#DCE4F0] dark:border-[#263348] rounded-2xl p-5 space-y-3">
+      <section className="bg-white dark:bg-[#101b18] border border-[#DDE6E0] dark:border-[#223630] rounded-2xl p-5 space-y-3">
         <h3 className="text-sm font-bold">Daftar topicSlug Valid di Database</h3>
         <div className="flex flex-wrap gap-2">
           {topics.map((t) => (
             <span
               key={t.slug}
-              className="px-2.5 py-1 rounded-lg bg-[#F4F7FB] dark:bg-[#1E293B] border border-[#DCE4F0] dark:border-[#263348] text-xs font-mono"
+              className="px-2.5 py-1 rounded-lg bg-[#F5F8F6] dark:bg-[#182723] border border-[#DDE6E0] dark:border-[#223630] text-xs font-mono"
             >
               {t.slug} ({t.subtestCode})
             </span>

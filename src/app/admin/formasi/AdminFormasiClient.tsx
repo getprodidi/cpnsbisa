@@ -49,7 +49,7 @@ export function AdminFormasiClient({ formasiList }: AdminFormasiClientProps) {
     <div className="space-y-6">
       <form
         onSubmit={handleAdd}
-        className="bg-white dark:bg-[#111827] border border-[#DCE4F0] dark:border-[#263348] rounded-2xl p-5 sm:p-6 space-y-4 max-w-2xl"
+        className="bg-white dark:bg-[#101b18] border border-[#DDE6E0] dark:border-[#223630] rounded-2xl p-5 sm:p-6 space-y-4 max-w-2xl"
       >
         <h2 className="text-base font-extrabold">Tambah Formasi SKB Baru</h2>
         {msg && (
@@ -70,7 +70,7 @@ export function AdminFormasiClient({ formasiList }: AdminFormasiClientProps) {
             value={name}
             onChange={(e) => setName(e.target.value)}
             placeholder="Contoh: Guru Ahli Pertama"
-            className="w-full min-h-[44px] px-3.5 rounded-lg text-sm bg-[#F4F7FB] dark:bg-[#1E293B] border border-[#DCE4F0] dark:border-[#263348]"
+            className="w-full min-h-[44px] px-3.5 rounded-lg text-sm bg-[#F5F8F6] dark:bg-[#182723] border border-[#DDE6E0] dark:border-[#223630]"
           />
         </div>
 
@@ -84,14 +84,14 @@ export function AdminFormasiClient({ formasiList }: AdminFormasiClientProps) {
             value={description}
             onChange={(e) => setDescription(e.target.value)}
             placeholder="Ringkasan kisi-kisi materi SKB formasi ini..."
-            className="w-full p-3 rounded-lg text-sm bg-[#F4F7FB] dark:bg-[#1E293B] border border-[#DCE4F0] dark:border-[#263348]"
+            className="w-full p-3 rounded-lg text-sm bg-[#F5F8F6] dark:bg-[#182723] border border-[#DDE6E0] dark:border-[#223630]"
           />
         </div>
 
         <button
           type="submit"
           disabled={saving}
-          className="min-h-[44px] px-5 rounded-lg bg-[#1D5CE5] hover:bg-[#174AC0] disabled:opacity-60 text-white text-sm font-semibold"
+          className="min-h-[44px] px-5 rounded-lg bg-[#117560] hover:bg-[#0A5042] disabled:opacity-60 text-white text-sm font-semibold"
         >
           {saving ? "Menyimpan..." : "Tambah Formasi"}
         </button>
@@ -101,14 +101,14 @@ export function AdminFormasiClient({ formasiList }: AdminFormasiClientProps) {
         {formasiList.map((f) => (
           <article
             key={f.id}
-            className="bg-white dark:bg-[#111827] border border-[#DCE4F0] dark:border-[#263348] rounded-2xl p-5 space-y-2"
+            className="bg-white dark:bg-[#101b18] border border-[#DDE6E0] dark:border-[#223630] rounded-2xl p-5 space-y-2"
           >
             <div className="flex items-center justify-between gap-2">
               <h3 className="font-bold text-base">{f.name}</h3>
-              <span className="text-xs font-mono text-[#475569] dark:text-[#94A3B8]">{f.slug}</span>
+              <span className="text-xs font-mono text-[#49605a] dark:text-[#95ADA5]">{f.slug}</span>
             </div>
-            <p className="text-sm text-[#475569] dark:text-[#94A3B8]">{f.description}</p>
-            <p className="text-xs font-semibold text-[#1D5CE5] dark:text-[#60A5FA] pt-1">
+            <p className="text-sm text-[#49605a] dark:text-[#95ADA5]">{f.description}</p>
+            <p className="text-xs font-semibold text-[#117560] dark:text-[#5EEAD4] pt-1">
               {f.packageCount} paket SKB • {f.userCount} peserta menargetkan formasi ini
             </p>
           </article>

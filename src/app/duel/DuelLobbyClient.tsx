@@ -109,9 +109,9 @@ export function DuelLobbyClient({ countsByCode, stats, history }: DuelLobbyClien
   return (
     <div className="max-w-5xl space-y-6">
       {/* Arena Header */}
-      <section className="rounded-2xl bg-[#121728] text-white p-5 sm:p-7 flex flex-col md:flex-row md:items-center justify-between gap-5">
+      <section className="rounded-2xl bg-[#0a1f1b] text-white p-5 sm:p-7 flex flex-col md:flex-row md:items-center justify-between gap-5">
         <div className="space-y-2 max-w-xl">
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#D9FA4D] text-[#111318] text-xs font-extrabold">
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#5EEAD4] text-[#0d1f1b] text-xs font-extrabold">
             <IconDuel className="w-3.5 h-3.5" />
             <span>MABAR TRYOUT CEPAT 1V1</span>
           </span>
@@ -134,7 +134,7 @@ export function DuelLobbyClient({ countsByCode, stats, history }: DuelLobbyClien
           </div>
           <div className="rounded-xl bg-white/10 px-3.5 py-2.5 text-center min-w-[78px]">
             <p className="text-[11px] font-semibold text-slate-300">Seri</p>
-            <p className="text-xl sm:text-2xl font-extrabold text-[#D9FA4D] tabular-nums">
+            <p className="text-xl sm:text-2xl font-extrabold text-[#5EEAD4] tabular-nums">
               {stats.draws}
             </p>
           </div>
@@ -149,19 +149,19 @@ export function DuelLobbyClient({ countsByCode, stats, history }: DuelLobbyClien
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         {/* Create Room Card */}
-        <section className="lg:col-span-7 bg-white dark:bg-[#111827] border border-[#DCE4F0] dark:border-[#263348] rounded-2xl p-5 sm:p-6 space-y-5 shadow-xs">
+        <section className="lg:col-span-7 bg-white dark:bg-[#101b18] border border-[#DDE6E0] dark:border-[#223630] rounded-2xl p-5 sm:p-6 space-y-5 shadow-xs">
           <div>
-            <h3 className="text-lg font-extrabold text-[#0F172A] dark:text-white">
+            <h3 className="text-lg font-extrabold text-[#0D1F1B] dark:text-white">
               1. Buat Room Duel Baru
             </h3>
-            <p className="text-xs sm:text-sm text-[#475569] dark:text-[#94A3B8] mt-0.5">
+            <p className="text-xs sm:text-sm text-[#49605a] dark:text-[#95ADA5] mt-0.5">
               Tentukan kategori soal, jumlah butir, dan durasi balapan.
             </p>
           </div>
 
           {/* Subtest Picker */}
           <div className="space-y-2">
-            <span className="block text-xs font-bold uppercase tracking-wider text-[#475569] dark:text-[#94A3B8]">
+            <span className="block text-xs font-bold uppercase tracking-wider text-[#49605a] dark:text-[#95ADA5]">
               Pilih Mode Soal
             </span>
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
@@ -177,18 +177,18 @@ export function DuelLobbyClient({ countsByCode, stats, history }: DuelLobbyClien
                     onClick={() => setSubtestFilter(opt.code)}
                     className={`min-h-[60px] p-3 rounded-xl border text-left transition-colors ${
                       active
-                        ? "border-[#1D5CE5] bg-[#E8F1FD] dark:bg-[#172554] ring-1 ring-[#1D5CE5]"
-                        : "border-[#DCE4F0] dark:border-[#263348] bg-[#F8FAFC] dark:bg-[#0B1120] hover:border-[#1D5CE5]"
+                        ? "border-[#117560] bg-[#E6F4F0] dark:bg-[#102b25] ring-1 ring-[#117560]"
+                        : "border-[#DDE6E0] dark:border-[#223630] bg-[#F8FAF9] dark:bg-[#08110F] hover:border-[#117560]"
                     } disabled:opacity-45`}
                   >
                     <p
                       className={`text-sm font-extrabold ${
-                        active ? "text-[#174AC0] dark:text-[#93C5FD]" : "text-[#0F172A] dark:text-white"
+                        active ? "text-[#0A5042] dark:text-[#5EEAD4]" : "text-[#0D1F1B] dark:text-white"
                       }`}
                     >
                       {opt.title}
                     </p>
-                    <p className="text-[11px] text-[#475569] dark:text-[#94A3B8] mt-0.5">
+                    <p className="text-[11px] text-[#49605a] dark:text-[#95ADA5] mt-0.5">
                       {opt.subtitle} ({count})
                     </p>
                   </button>
@@ -200,7 +200,7 @@ export function DuelLobbyClient({ countsByCode, stats, history }: DuelLobbyClien
           {/* Question Count & Duration */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div className="space-y-2">
-              <span className="block text-xs font-bold uppercase tracking-wider text-[#475569] dark:text-[#94A3B8]">
+              <span className="block text-xs font-bold uppercase tracking-wider text-[#49605a] dark:text-[#95ADA5]">
                 Jumlah Soal
               </span>
               <div className="grid grid-cols-3 gap-2">
@@ -213,8 +213,8 @@ export function DuelLobbyClient({ countsByCode, stats, history }: DuelLobbyClien
                       onClick={() => setQuestionCount(cnt)}
                       className={`min-h-[44px] rounded-xl border text-xs sm:text-sm font-bold tabular-nums transition-colors ${
                         active
-                          ? "border-[#1D5CE5] bg-[#1D5CE5] text-white"
-                          : "border-[#DCE4F0] dark:border-[#263348] bg-[#F4F7FB] dark:bg-[#1E293B] text-[#0F172A] dark:text-slate-100 hover:border-[#1D5CE5]"
+                          ? "border-[#117560] bg-[#117560] text-white"
+                          : "border-[#DDE6E0] dark:border-[#223630] bg-[#F5F8F6] dark:bg-[#182723] text-[#0D1F1B] dark:text-slate-100 hover:border-[#117560]"
                       }`}
                     >
                       {cnt} Soal
@@ -225,7 +225,7 @@ export function DuelLobbyClient({ countsByCode, stats, history }: DuelLobbyClien
             </div>
 
             <div className="space-y-2">
-              <span className="block text-xs font-bold uppercase tracking-wider text-[#475569] dark:text-[#94A3B8]">
+              <span className="block text-xs font-bold uppercase tracking-wider text-[#49605a] dark:text-[#95ADA5]">
                 Waktu Balapan
               </span>
               <div className="grid grid-cols-4 gap-2">
@@ -239,8 +239,8 @@ export function DuelLobbyClient({ countsByCode, stats, history }: DuelLobbyClien
                       onClick={() => setDurationSec(sec)}
                       className={`min-h-[44px] rounded-xl border text-xs sm:text-sm font-bold tabular-nums transition-colors ${
                         active
-                          ? "border-[#1D5CE5] bg-[#1D5CE5] text-white"
-                          : "border-[#DCE4F0] dark:border-[#263348] bg-[#F4F7FB] dark:bg-[#1E293B] text-[#0F172A] dark:text-slate-100 hover:border-[#1D5CE5]"
+                          ? "border-[#117560] bg-[#117560] text-white"
+                          : "border-[#DDE6E0] dark:border-[#223630] bg-[#F5F8F6] dark:bg-[#182723] text-[#0D1F1B] dark:text-slate-100 hover:border-[#117560]"
                       }`}
                     >
                       {mins}m
@@ -264,7 +264,7 @@ export function DuelLobbyClient({ countsByCode, stats, history }: DuelLobbyClien
             type="button"
             disabled={creating}
             onClick={handleCreateRoom}
-            className="w-full min-h-[48px] rounded-xl bg-[#1D5CE5] hover:bg-[#174AC0] disabled:opacity-60 text-white text-sm sm:text-base font-extrabold flex items-center justify-center gap-2 transition-colors"
+            className="w-full min-h-[48px] rounded-xl bg-[#117560] hover:bg-[#0A5042] disabled:opacity-60 text-white text-sm sm:text-base font-extrabold flex items-center justify-center gap-2 transition-colors"
           >
             <IconLink className="w-5 h-5" />
             <span>{creating ? "Menyiapkan Soal & Room..." : "Buat Room & Dapat Link Duel"}</span>
@@ -273,12 +273,12 @@ export function DuelLobbyClient({ countsByCode, stats, history }: DuelLobbyClien
 
         {/* Join Room by Code + Rules */}
         <div className="lg:col-span-5 space-y-5">
-          <section className="bg-white dark:bg-[#111827] border border-[#DCE4F0] dark:border-[#263348] rounded-2xl p-5 sm:p-6 space-y-4">
+          <section className="bg-white dark:bg-[#101b18] border border-[#DDE6E0] dark:border-[#223630] rounded-2xl p-5 sm:p-6 space-y-4">
             <div>
-              <h3 className="text-lg font-extrabold text-[#0F172A] dark:text-white">
+              <h3 className="text-lg font-extrabold text-[#0D1F1B] dark:text-white">
                 2. Punya Kode Room Teman?
               </h3>
-              <p className="text-xs sm:text-sm text-[#475569] dark:text-[#94A3B8] mt-0.5">
+              <p className="text-xs sm:text-sm text-[#49605a] dark:text-[#95ADA5] mt-0.5">
                 Masukkan 6 karakter kode atau langsung klik link undangan dari temanmu.
               </p>
             </div>
@@ -304,16 +304,16 @@ export function DuelLobbyClient({ countsByCode, stats, history }: DuelLobbyClien
               <button
                 type="submit"
                 disabled={joining}
-                className="w-full min-h-[46px] rounded-xl bg-[#121728] dark:bg-slate-800 hover:bg-[#1E293B] dark:hover:bg-slate-700 disabled:opacity-60 text-white text-sm font-bold transition-colors"
+                className="w-full min-h-[46px] rounded-xl bg-[#0a1f1b] dark:bg-slate-800 hover:bg-[#182723] dark:hover:bg-slate-700 disabled:opacity-60 text-white text-sm font-bold transition-colors"
               >
                 {joining ? "Memeriksa Kode Room..." : "Buka Room Duel"}
               </button>
             </form>
           </section>
 
-          <section className="bg-white dark:bg-[#111827] border border-[#DCE4F0] dark:border-[#263348] rounded-2xl p-5 space-y-2.5 text-xs sm:text-sm text-[#475569] dark:text-[#94A3B8]">
-            <p className="font-extrabold text-[#0F172A] dark:text-white flex items-center gap-2">
-              <IconClock className="w-4 h-4 text-[#1D5CE5]" />
+          <section className="bg-white dark:bg-[#101b18] border border-[#DDE6E0] dark:border-[#223630] rounded-2xl p-5 space-y-2.5 text-xs sm:text-sm text-[#49605a] dark:text-[#95ADA5]">
+            <p className="font-extrabold text-[#0D1F1B] dark:text-white flex items-center gap-2">
+              <IconClock className="w-4 h-4 text-[#117560]" />
               <span>Aturan Adu Cepat 1v1</span>
             </p>
             <ul className="space-y-1.5 list-disc pl-5">
@@ -326,19 +326,19 @@ export function DuelLobbyClient({ countsByCode, stats, history }: DuelLobbyClien
       </div>
 
       {/* Duel History */}
-      <section className="bg-white dark:bg-[#111827] border border-[#DCE4F0] dark:border-[#263348] rounded-2xl p-5 sm:p-6 space-y-4">
+      <section className="bg-white dark:bg-[#101b18] border border-[#DDE6E0] dark:border-[#223630] rounded-2xl p-5 sm:p-6 space-y-4">
         <div className="flex items-center justify-between gap-2">
           <h3 className="text-base sm:text-lg font-extrabold flex items-center gap-2">
-            <IconTrophy className="w-5 h-5 text-[#1D5CE5]" />
+            <IconTrophy className="w-5 h-5 text-[#117560]" />
             <span>Riwayat &amp; Room Duel Terbaru</span>
           </h3>
-          <span className="text-xs font-semibold text-[#475569] dark:text-[#94A3B8]">
+          <span className="text-xs font-semibold text-[#49605a] dark:text-[#95ADA5]">
             {history.length} sesi terakhir
           </span>
         </div>
 
         {history.length === 0 ? (
-          <p className="text-sm text-[#475569] dark:text-[#94A3B8] py-4">
+          <p className="text-sm text-[#49605a] dark:text-[#95ADA5] py-4">
             Belum ada riwayat duel. Buat room pertamamu di atas dan tantang teman lewat link!
           </p>
         ) : (
@@ -351,7 +351,7 @@ export function DuelLobbyClient({ countsByCode, stats, history }: DuelLobbyClien
                     ? "bg-[#FEE2E2] dark:bg-red-950/60 text-[#B91C1C] dark:text-[#F87171]"
                     : item.outcome === "DRAW"
                       ? "bg-[#FEF3C7] dark:bg-amber-950/60 text-[#92400E] dark:text-[#FACC15]"
-                      : "bg-[#E8F1FD] dark:bg-[#172554] text-[#174AC0] dark:text-[#93C5FD]";
+                      : "bg-[#E6F4F0] dark:bg-[#102b25] text-[#0A5042] dark:text-[#5EEAD4]";
               const badgeLabel =
                 item.outcome === "WIN"
                   ? "MENANG"
@@ -367,21 +367,21 @@ export function DuelLobbyClient({ countsByCode, stats, history }: DuelLobbyClien
                 <Link
                   key={item.code}
                   href={`/duel/${item.code}`}
-                  className="p-4 rounded-xl border border-[#DCE4F0] dark:border-[#263348] bg-[#F8FAFC] dark:bg-[#0B1120] hover:border-[#1D5CE5] transition-colors flex items-center justify-between gap-3"
+                  className="p-4 rounded-xl border border-[#DDE6E0] dark:border-[#223630] bg-[#F8FAF9] dark:bg-[#08110F] hover:border-[#117560] transition-colors flex items-center justify-between gap-3"
                 >
                   <div className="min-w-0 space-y-1">
                     <div className="flex items-center gap-2 flex-wrap">
-                      <span className="font-mono text-xs font-extrabold px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-800 text-[#0F172A] dark:text-white">
+                      <span className="font-mono text-xs font-extrabold px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-800 text-[#0D1F1B] dark:text-white">
                         {item.code}
                       </span>
-                      <span className="text-xs font-bold text-[#1D5CE5] dark:text-[#60A5FA]">
+                      <span className="text-xs font-bold text-[#117560] dark:text-[#5EEAD4]">
                         {DUEL_SUBTEST_LABELS[item.subtestFilter as DuelSubtestFilter] ?? item.subtestFilter}
                       </span>
-                      <span className="text-xs text-[#475569] dark:text-[#94A3B8]">
+                      <span className="text-xs text-[#49605a] dark:text-[#95ADA5]">
                         {item.questionCount} soal • {Math.round(item.durationSec / 60)}m
                       </span>
                     </div>
-                    <p className="text-sm font-bold text-[#0F172A] dark:text-white truncate">
+                    <p className="text-sm font-bold text-[#0D1F1B] dark:text-white truncate">
                       {item.opponentName ? `Lawan: ${item.opponentName}` : "Menunggu lawan bergabung"}
                     </p>
                   </div>
@@ -391,7 +391,7 @@ export function DuelLobbyClient({ countsByCode, stats, history }: DuelLobbyClien
                       {badgeLabel}
                     </span>
                     {item.status === "COMPLETED" && (
-                      <p className="text-xs font-bold tabular-nums text-[#0F172A] dark:text-slate-200">
+                      <p className="text-xs font-bold tabular-nums text-[#0D1F1B] dark:text-slate-200">
                         {item.myScore} vs {item.oppScore}
                       </p>
                     )}

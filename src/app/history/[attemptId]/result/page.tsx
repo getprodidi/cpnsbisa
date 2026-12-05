@@ -205,7 +205,7 @@ export default async function AttemptResultPage({
       <div className="max-w-5xl mx-auto space-y-5">
         {/* Outcome Summary Hero */}
         <section
-          className={`rounded-2xl border overflow-hidden bg-white dark:bg-[#111827] ${
+          className={`rounded-2xl border overflow-hidden bg-white dark:bg-[#101b18] ${
             attempt.isPassed
               ? "border-green-300 dark:border-green-800/80"
               : "border-rose-300 dark:border-rose-900/80"
@@ -232,18 +232,18 @@ export default async function AttemptResultPage({
                     : "BELUM MEMENUHI PASSING GRADE"}
                 </span>
                 {attempt.isProctorVerified && (
-                  <span className="inline-flex items-center gap-1 text-xs font-extrabold px-2.5 py-1 rounded-md bg-[#121728] text-[#D9FA4D]">
+                  <span className="inline-flex items-center gap-1 text-xs font-extrabold px-2.5 py-1 rounded-md bg-[#0a1f1b] text-[#5EEAD4]">
                     <IconShield className="w-3.5 h-3.5 shrink-0" />
                     <span>Mode Ketat Terverifikasi</span>
                   </span>
                 )}
               </div>
 
-              <h2 className="text-xl sm:text-2xl font-extrabold text-[#0F172A] dark:text-white leading-snug">
+              <h2 className="text-xl sm:text-2xl font-extrabold text-[#0D1F1B] dark:text-white leading-snug">
                 {attempt.package.title}
               </h2>
 
-              <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs sm:text-sm text-[#475569] dark:text-slate-300">
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs sm:text-sm text-[#49605a] dark:text-slate-300">
                 <span>
                   Percobaan #{attempt.attemptNumber}
                   {attempt.attemptNumber === 1 ? " (Masuk Leaderboard)" : " (Latihan Ulang)"}
@@ -256,36 +256,36 @@ export default async function AttemptResultPage({
               </div>
             </div>
 
-            <div className="rounded-xl bg-white/90 dark:bg-[#111827]/90 border border-[#DCE4F0] dark:border-[#263348] px-5 py-4 md:text-right shrink-0 min-w-[180px]">
-              <p className="text-xs font-semibold text-[#475569] dark:text-[#94A3B8]">
+            <div className="rounded-xl bg-white/90 dark:bg-[#101b18]/90 border border-[#DDE6E0] dark:border-[#223630] px-5 py-4 md:text-right shrink-0 min-w-[180px]">
+              <p className="text-xs font-semibold text-[#49605a] dark:text-[#95ADA5]">
                 Total Skor Akhir
               </p>
-              <p className="text-4xl font-extrabold tabular-nums text-[#0F172A] dark:text-white leading-tight mt-0.5">
+              <p className="text-4xl font-extrabold tabular-nums text-[#0D1F1B] dark:text-white leading-tight mt-0.5">
                 {attempt.totalScore}
-                <span className="text-base font-semibold text-[#475569] dark:text-slate-400">
+                <span className="text-base font-semibold text-[#49605a] dark:text-slate-400">
                   {" "}
                   / {maxTotal}
                 </span>
               </p>
-              <p className="text-xs font-bold text-[#1D5CE5] dark:text-[#60A5FA] tabular-nums mt-1">
+              <p className="text-xs font-bold text-[#117560] dark:text-[#5EEAD4] tabular-nums mt-1">
                 Capaian {totalPct}% dari skor maksimal
               </p>
             </div>
           </div>
 
           {/* Clean Primary Next-Step Strip */}
-          <div className="px-4 sm:px-6 py-4 border-t border-[#DCE4F0] dark:border-[#263348] flex flex-col sm:flex-row sm:flex-wrap sm:items-center sm:justify-between gap-2.5 sm:gap-3">
+          <div className="px-4 sm:px-6 py-4 border-t border-[#DDE6E0] dark:border-[#223630] flex flex-col sm:flex-row sm:flex-wrap sm:items-center sm:justify-between gap-2.5 sm:gap-3">
             <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-2.5 w-full sm:w-auto">
               <Link
                 href={`/history/${attempt.id}/review`}
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 min-h-[46px] sm:min-h-[44px] px-5 rounded-xl bg-[#1D5CE5] hover:bg-[#174AC0] active:bg-[#143FA6] active:scale-[0.99] text-white text-sm font-semibold transition-all"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 min-h-[46px] sm:min-h-[44px] px-5 rounded-xl bg-[#117560] hover:bg-[#0A5042] active:bg-[#0A5042] active:scale-[0.99] text-white text-sm font-semibold transition-all"
               >
                 <IconBook aria-hidden="true" className="w-4 h-4 shrink-0" />
                 <span>Buka Pembahasan &amp; Diskusi</span>
               </Link>
               <Link
                 href={`/leaderboard?package=${attempt.package.slug}`}
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 min-h-[44px] px-4 rounded-xl border border-[#CBD5E1] dark:border-[#334155] bg-white dark:bg-[#1E293B] text-[#0F172A] dark:text-slate-100 text-sm font-semibold hover:border-[#1D5CE5] active:bg-[#F1F5F9] dark:active:bg-[#27354A] transition-colors"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 min-h-[44px] px-4 rounded-xl border border-[#C3D2C8] dark:border-[#2d423c] bg-white dark:bg-[#182723] text-[#0D1F1B] dark:text-slate-100 text-sm font-semibold hover:border-[#117560] active:bg-[#EDF2EF] dark:active:bg-[#1F473E] transition-colors"
               >
                 <IconTrophy aria-hidden="true" className="w-4 h-4 shrink-0" />
                 <span>Leaderboard</span>
@@ -309,7 +309,7 @@ export default async function AttemptResultPage({
           <section
             className={`rounded-2xl p-5 border flex flex-col sm:flex-row sm:items-center justify-between gap-4 ${
               attempt.isProctorVerified
-                ? "bg-[#121728] text-white border-emerald-500/60"
+                ? "bg-[#0a1f1b] text-white border-emerald-500/60"
                 : "bg-rose-50 dark:bg-rose-950/30 border-rose-300 dark:border-rose-800"
             }`}
           >
@@ -318,7 +318,7 @@ export default async function AttemptResultPage({
                 <span
                   className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md text-[11px] font-extrabold ${
                     attempt.isProctorVerified
-                      ? "bg-[#D9FA4D] text-[#111318]"
+                      ? "bg-[#5EEAD4] text-[#0d1f1b]"
                       : "bg-rose-600 text-white"
                   }`}
                 >
@@ -366,20 +366,20 @@ export default async function AttemptResultPage({
         {/* Separated 2-Column Utility Deck: Certificate vs Social Sharing */}
         <section className="grid grid-cols-1 lg:grid-cols-2 gap-4">
           {/* Card A: Official Digital Certificate */}
-          <div className="bg-white dark:bg-[#111827] border border-[#DCE4F0] dark:border-[#263348] rounded-2xl p-5 flex flex-col justify-between gap-4">
+          <div className="bg-white dark:bg-[#101b18] border border-[#DDE6E0] dark:border-[#223630] rounded-2xl p-5 flex flex-col justify-between gap-4">
             <div className="space-y-1.5">
               <div className="flex items-center justify-between gap-2">
                 <h3 className="text-sm font-extrabold flex items-center gap-2">
-                  <IconAward className="w-4 h-4 text-[#1D5CE5] dark:text-[#60A5FA] shrink-0" />
+                  <IconAward className="w-4 h-4 text-[#117560] dark:text-[#5EEAD4] shrink-0" />
                   <span>Sertifikat Kelulusan Digital</span>
                 </h3>
                 {attempt.isPassed && (
-                  <span className="font-mono text-[11px] font-bold text-[#1D5CE5] dark:text-[#60A5FA]">
+                  <span className="font-mono text-[11px] font-bold text-[#117560] dark:text-[#5EEAD4]">
                     {certificateNo}
                   </span>
                 )}
               </div>
-              <p className="text-xs text-[#475569] dark:text-[#94A3B8] leading-relaxed">
+              <p className="text-xs text-[#49605a] dark:text-[#95ADA5] leading-relaxed">
                 {attempt.isPassed
                   ? "Sertifikat A4 siap cetak dengan kode QR verifikasi sudah terbit untuk percobaan ini."
                   : `Sertifikat kelulusan PDF otomatis terbuka setelah seluruh subtes memenuhi Passing Grade${failedSubtestCodes.length > 0 ? ` (fokus perbaiki: ${failedSubtestCodes.join(", ")})` : ""}.`}
@@ -390,7 +390,7 @@ export default async function AttemptResultPage({
               <div className="flex flex-wrap items-center gap-2">
                 <Link
                   href={`/sertifikat/${attempt.id}`}
-                  className="inline-flex items-center justify-center gap-2 min-h-[44px] px-4 rounded-lg bg-[#121728] dark:bg-[#D9FA4D] text-[#D9FA4D] dark:text-[#111318] text-xs sm:text-sm font-extrabold hover:opacity-90 transition-opacity"
+                  className="inline-flex items-center justify-center gap-2 min-h-[44px] px-4 rounded-lg bg-[#0a1f1b] dark:bg-[#5EEAD4] text-[#5EEAD4] dark:text-[#0d1f1b] text-xs sm:text-sm font-extrabold hover:opacity-90 transition-opacity"
                 >
                   <IconAward className="w-4 h-4 shrink-0" />
                   <span>Lihat Sertifikat</span>
@@ -405,20 +405,20 @@ export default async function AttemptResultPage({
                 </a>
               </div>
             ) : (
-              <div className="inline-flex items-center gap-2 px-3 py-2 rounded-lg bg-[#F4F7FB] dark:bg-[#1E293B] text-xs font-semibold text-[#475569] dark:text-[#94A3B8] self-start">
+              <div className="inline-flex items-center gap-2 px-3 py-2 rounded-lg bg-[#F5F8F6] dark:bg-[#182723] text-xs font-semibold text-[#49605a] dark:text-[#95ADA5] self-start">
                 <span>Terkunci hingga lulus seluruh Passing Grade</span>
               </div>
             )}
           </div>
 
           {/* Card B: Social Score Card & Challenge Share */}
-          <div className="bg-white dark:bg-[#111827] border border-[#DCE4F0] dark:border-[#263348] rounded-2xl p-5 flex flex-col justify-between gap-4">
+          <div className="bg-white dark:bg-[#101b18] border border-[#DDE6E0] dark:border-[#223630] rounded-2xl p-5 flex flex-col justify-between gap-4">
             <div className="space-y-1.5">
               <h3 className="text-sm font-extrabold flex items-center gap-2">
-                <IconChart className="w-4 h-4 text-[#1D5CE5] dark:text-[#60A5FA] shrink-0" />
+                <IconChart className="w-4 h-4 text-[#117560] dark:text-[#5EEAD4] shrink-0" />
                 <span>Kartu Skor &amp; Bagikan Hasil</span>
               </h3>
-              <p className="text-xs text-[#475569] dark:text-[#94A3B8] leading-relaxed">
+              <p className="text-xs text-[#49605a] dark:text-[#95ADA5] leading-relaxed">
                 Unduh kartu skor siap unggah untuk IG Story, TikTok, atau ajak teman seperjuangan adu skor.
               </p>
             </div>
@@ -452,7 +452,7 @@ export default async function AttemptResultPage({
               <a
                 href={`/api/history/${attempt.id}/review-pdf`}
                 download
-                className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-3.5 rounded-lg border border-[#DCE4F0] dark:border-[#263348] bg-[#F8FAFC] dark:bg-[#1E293B] text-[#1D5CE5] dark:text-[#60A5FA] hover:border-[#1D5CE5] text-xs sm:text-sm font-bold transition-colors"
+                className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-3.5 rounded-lg border border-[#DDE6E0] dark:border-[#223630] bg-[#F8FAF9] dark:bg-[#182723] text-[#117560] dark:text-[#5EEAD4] hover:border-[#117560] text-xs sm:text-sm font-bold transition-colors"
               >
                 <IconDownload className="w-4 h-4 shrink-0" />
                 <span>PDF Pembahasan</span>
@@ -477,10 +477,10 @@ export default async function AttemptResultPage({
             return (
               <div
                 key={code}
-                className="bg-white dark:bg-[#111827] border border-[#DCE4F0] dark:border-[#263348] rounded-xl p-5 space-y-3"
+                className="bg-white dark:bg-[#101b18] border border-[#DDE6E0] dark:border-[#223630] rounded-xl p-5 space-y-3"
               >
                 <div className="flex items-center justify-between gap-2">
-                  <span className="font-extrabold text-base text-[#1D5CE5] dark:text-[#60A5FA]">
+                  <span className="font-extrabold text-base text-[#117560] dark:text-[#5EEAD4]">
                     {code}
                   </span>
                   <span
@@ -496,13 +496,13 @@ export default async function AttemptResultPage({
 
                 <p className="text-3xl font-extrabold tabular-nums">
                   {stat.score}
-                  <span className="text-sm font-medium text-[#475569] dark:text-[#94A3B8]">
+                  <span className="text-sm font-medium text-[#49605a] dark:text-[#95ADA5]">
                     {" "}
                     / {stat.maxScore}
                   </span>
                 </p>
 
-                <div className="w-full h-2 rounded-full bg-[#F4F7FB] dark:bg-[#1E293B] overflow-hidden">
+                <div className="w-full h-2 rounded-full bg-[#F5F8F6] dark:bg-[#182723] overflow-hidden">
                   <div
                     className={`h-full rounded-full ${
                       stat.passed
@@ -513,7 +513,7 @@ export default async function AttemptResultPage({
                   />
                 </div>
 
-                <div className="text-xs text-[#475569] dark:text-[#94A3B8] flex items-center justify-between gap-2 tabular-nums">
+                <div className="text-xs text-[#49605a] dark:text-[#95ADA5] flex items-center justify-between gap-2 tabular-nums">
                   <span>Ambang Batas: {stat.passingGrade}</span>
                   <span
                     className={`font-bold ${
@@ -531,20 +531,20 @@ export default async function AttemptResultPage({
         </section>
 
         {/* Topic Weakness Analysis */}
-        <section className="bg-white dark:bg-[#111827] border border-[#DCE4F0] dark:border-[#263348] rounded-2xl p-5 sm:p-6 space-y-4">
+        <section className="bg-white dark:bg-[#101b18] border border-[#DDE6E0] dark:border-[#223630] rounded-2xl p-5 sm:p-6 space-y-4">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
               <h3 className="text-base font-bold">
                 Analitik Penguasaan per Topik
               </h3>
-              <p className="text-xs text-[#475569] dark:text-[#94A3B8] mt-0.5">
+              <p className="text-xs text-[#49605a] dark:text-[#95ADA5] mt-0.5">
                 Diurutkan dari persentase terendah agar kamu langsung tahu materi prioritas untuk latihan ulang.
               </p>
             </div>
             {weakestTopic && (
               <Link
                 href={`/drill/custom?subtest=${weakestTopic.subtestCode}&topicId=${weakestTopic.topicId}&count=10`}
-                className="inline-flex items-center justify-center min-h-[44px] px-4 rounded-lg border border-[#DCE4F0] dark:border-[#263348] bg-[#F8FAFC] dark:bg-[#1E293B] hover:border-[#1D5CE5] text-xs font-bold text-[#1D5CE5] dark:text-[#60A5FA] transition-colors shrink-0 self-start sm:self-auto"
+                className="inline-flex items-center justify-center min-h-[44px] px-4 rounded-lg border border-[#DDE6E0] dark:border-[#223630] bg-[#F8FAF9] dark:bg-[#182723] hover:border-[#117560] text-xs font-bold text-[#117560] dark:text-[#5EEAD4] transition-colors shrink-0 self-start sm:self-auto"
               >
                 Latih Topik Terlemah ({weakestTopic.subtestCode})
               </Link>
@@ -558,11 +558,11 @@ export default async function AttemptResultPage({
                 <div key={`${t.subtestCode}-${t.topicName}`} className="space-y-1.5">
                   <div className="flex items-center justify-between text-sm gap-2">
                     <span className="font-medium min-w-0">
-                      <span className="font-bold text-[#1D5CE5] dark:text-[#60A5FA] mr-1.5">
+                      <span className="font-bold text-[#117560] dark:text-[#5EEAD4] mr-1.5">
                         {t.subtestCode}
                       </span>
                       <span>{t.topicName}</span>
-                      <span className="text-xs text-[#475569] dark:text-[#94A3B8] ml-1.5">
+                      <span className="text-xs text-[#49605a] dark:text-[#95ADA5] ml-1.5">
                         ({t.count} soal)
                       </span>
                     </span>
@@ -570,7 +570,7 @@ export default async function AttemptResultPage({
                       {pct}% ({t.earned}/{t.max})
                     </span>
                   </div>
-                  <div className="w-full h-2.5 rounded-full bg-[#F4F7FB] dark:bg-[#1E293B] overflow-hidden">
+                  <div className="w-full h-2.5 rounded-full bg-[#F5F8F6] dark:bg-[#182723] overflow-hidden">
                     <div
                       className={`h-full rounded-full ${
                         pct >= 75

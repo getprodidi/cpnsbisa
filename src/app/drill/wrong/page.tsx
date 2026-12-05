@@ -100,7 +100,7 @@ export default async function WrongDrillPage() {
       <div className="space-y-4">
         <Link
           href="/bookmarks"
-          className="inline-flex items-center text-sm font-semibold text-[#1D5CE5] dark:text-[#60A5FA] hover:underline"
+          className="inline-flex items-center text-sm font-semibold text-[#117560] dark:text-[#5EEAD4] hover:underline"
         >
           ← Kembali ke Bookmark &amp; Soal Salah
         </Link>

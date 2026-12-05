@@ -119,9 +119,9 @@ export function AiTutorChatClient({
   return (
     <div className="max-w-4xl space-y-5">
       {/* Header Banner */}
-      <section className="rounded-2xl bg-[#121728] text-white p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <section className="rounded-2xl bg-[#0a1f1b] text-white p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="space-y-1.5">
-          <span className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-md bg-[#D9FA4D] text-[#111318] text-xs font-extrabold">
+          <span className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-md bg-[#5EEAD4] text-[#0d1f1b] text-xs font-extrabold">
             <span>MIMIN AI TUTOR • KHUSUS MEMBER</span>
           </span>
           <h2 className="text-xl sm:text-2xl font-extrabold">
@@ -130,13 +130,13 @@ export function AiTutorChatClient({
           <p className="text-xs sm:text-sm text-slate-300">
             Kesusahan saat belajar TWK, TIU, TKP, atau SKB? Tanya Mimin AI kapan saja. Untuk bantuan
             langsung pada soal tertentu, kamu juga bisa pakai tombol <strong>Hint AI</strong> di{" "}
-            <Link href="/drill/custom" className="underline text-[#D9FA4D] font-semibold">
+            <Link href="/drill/custom" className="underline text-[#5EEAD4] font-semibold">
               Latihan Custom
             </Link>{" "}
             atau <strong>Tanya AI</strong> di halaman pembahasan.
           </p>
           {targetInstansi && (
-            <p className="text-xs text-[#93C5FD] font-semibold">
+            <p className="text-xs text-[#5EEAD4] font-semibold">
               Target instansi aktifmu: {targetInstansi}
             </p>
           )}
@@ -144,7 +144,7 @@ export function AiTutorChatClient({
 
         <div className="rounded-2xl bg-white/10 border border-white/10 px-4 py-3 text-center shrink-0 min-w-[165px]">
           <p className="text-[11px] font-semibold text-slate-300">Kuota AI Hari Ini</p>
-          <p className="text-2xl font-extrabold text-[#D9FA4D] tabular-nums mt-0.5">
+          <p className="text-2xl font-extrabold text-[#5EEAD4] tabular-nums mt-0.5">
             {remaining} / {dailyLimit}
           </p>
           <p className="text-[11px] text-slate-300 mt-0.5">Reset 00.00 WIB</p>
@@ -162,10 +162,10 @@ export function AiTutorChatClient({
       )}
 
       {/* Main Chat Container */}
-      <section className="bg-white dark:bg-[#111827] border border-[#DCE4F0] dark:border-[#263348] rounded-2xl overflow-hidden flex flex-col">
+      <section className="bg-white dark:bg-[#101b18] border border-[#DDE6E0] dark:border-[#223630] rounded-2xl overflow-hidden flex flex-col">
         {/* Top utility bar */}
-        <div className="px-5 py-3 border-b border-[#DCE4F0] dark:border-[#263348] flex items-center justify-between gap-2 bg-[#F8FAFC] dark:bg-[#0F172A]">
-          <p className="text-xs font-bold text-[#475569] dark:text-[#94A3B8]">
+        <div className="px-5 py-3 border-b border-[#DDE6E0] dark:border-[#223630] flex items-center justify-between gap-2 bg-[#F8FAF9] dark:bg-[#0D1F1B]">
+          <p className="text-xs font-bold text-[#49605a] dark:text-[#95ADA5]">
             Fokus materi: TWK • TIU • TKP • SKB • Strategi CAT &amp; SSCASN
           </p>
           {messages.length > 0 && (
@@ -175,7 +175,7 @@ export function AiTutorChatClient({
                 setMessages([]);
                 setError("");
               }}
-              className="text-xs font-bold text-[#1D5CE5] dark:text-[#60A5FA] hover:underline"
+              className="text-xs font-bold text-[#117560] dark:text-[#5EEAD4] hover:underline"
             >
               Mulai Chat Baru
             </button>
@@ -192,9 +192,9 @@ export function AiTutorChatClient({
         >
           {messages.length === 0 ? (
             showPrefillNotice ? (
-              <div className="rounded-2xl border border-[#BFDBFE] dark:border-[#1E3A8A] bg-[#E8F1FD]/60 dark:bg-[#172554]/50 p-4 sm:p-5 space-y-3">
+              <div className="rounded-2xl border border-[#B8DDD2] dark:border-[#153830] bg-[#E6F4F0]/60 dark:bg-[#102b25]/50 p-4 sm:p-5 space-y-3">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="inline-flex items-center px-2.5 py-0.5 rounded-md bg-[#1D5CE5] text-white text-[11px] font-extrabold">
+                  <span className="inline-flex items-center px-2.5 py-0.5 rounded-md bg-[#117560] text-white text-[11px] font-extrabold">
                     PROMPT LATIHAN SKB JABATAN BKN SIAP DIKIRIM
                   </span>
                   <button
@@ -203,16 +203,16 @@ export function AiTutorChatClient({
                       setInput("");
                       setShowPrefillNotice(false);
                     }}
-                    className="inline-flex items-center justify-center min-h-[44px] px-3.5 rounded-xl border border-[#CBD5E1] dark:border-[#334155] bg-white dark:bg-[#111827] text-xs font-bold text-[#334155] dark:text-[#E2E8F0] transition-colors hover:border-[#1D5CE5]"
+                    className="inline-flex items-center justify-center min-h-[44px] px-3.5 rounded-xl border border-[#C3D2C8] dark:border-[#2d423c] bg-white dark:bg-[#101b18] text-xs font-bold text-[#2d423c] dark:text-[#DDE6E0] transition-colors hover:border-[#117560]"
                   >
                     Kosongkan
                   </button>
                 </div>
                 <div className="space-y-1">
-                  <h3 className="text-base font-extrabold text-[#0F172A] dark:text-white leading-snug">
+                  <h3 className="text-base font-extrabold text-[#0D1F1B] dark:text-white leading-snug">
                     {initialJabatan || "Latihan Soal SKB Jabatan BKN 2026"}
                   </h3>
-                  <p className="text-xs sm:text-sm text-[#334155] dark:text-[#CBD5E1] leading-relaxed">
+                  <p className="text-xs sm:text-sm text-[#2d423c] dark:text-[#C3D2C8] leading-relaxed">
                     Prompt latihan 5 soal HOTS berbasis uraian tugas resmi BKN sudah terisi di kotak
                     pesan bawah. Kamu bisa langsung klik tombol kirim atau sesuaikan topiknya dulu.
                   </p>
@@ -222,14 +222,14 @@ export function AiTutorChatClient({
                     type="button"
                     disabled={loading || !input.trim() || remaining <= 0}
                     onClick={() => sendMessage(input)}
-                    className="inline-flex items-center justify-center min-h-[44px] px-5 rounded-xl bg-[#1D5CE5] hover:bg-[#174AC0] disabled:opacity-50 text-white text-xs sm:text-sm font-extrabold transition-colors"
+                    className="inline-flex items-center justify-center min-h-[44px] px-5 rounded-xl bg-[#117560] hover:bg-[#0A5042] disabled:opacity-50 text-white text-xs sm:text-sm font-extrabold transition-colors"
                   >
                     Kirim Prompt Ini Sekarang
                   </button>
                   <button
                     type="button"
                     onClick={() => setShowPrefillNotice(false)}
-                    className="inline-flex items-center justify-center min-h-[44px] px-4 rounded-xl border border-[#CBD5E1] dark:border-[#334155] bg-white dark:bg-[#111827] hover:border-[#1D5CE5] text-xs font-bold text-[#334155] dark:text-[#E2E8F0] transition-colors"
+                    className="inline-flex items-center justify-center min-h-[44px] px-4 rounded-xl border border-[#C3D2C8] dark:border-[#2d423c] bg-white dark:bg-[#101b18] hover:border-[#117560] text-xs font-bold text-[#2d423c] dark:text-[#DDE6E0] transition-colors"
                   >
                     Lihat Pertanyaan Cepat Lainnya
                   </button>
@@ -238,10 +238,10 @@ export function AiTutorChatClient({
             ) : (
             <div className="space-y-4">
               <div className="text-center space-y-1 py-2">
-                <p className="text-sm font-extrabold text-[#0F172A] dark:text-white">
+                <p className="text-sm font-extrabold text-[#0D1F1B] dark:text-white">
                   Mau mulai belajar atau bahas materi apa hari ini?
                 </p>
-                <p className="text-xs text-[#475569] dark:text-[#94A3B8]">
+                <p className="text-xs text-[#49605a] dark:text-[#95ADA5]">
                   Pilih salah satu pertanyaan cepat di bawah atau ketik pertanyaanmu sendiri.
                 </p>
               </div>
@@ -252,12 +252,12 @@ export function AiTutorChatClient({
                     type="button"
                     disabled={loading || remaining <= 0}
                     onClick={() => sendMessage(item.text)}
-                    className="text-left p-4 rounded-xl border border-[#DCE4F0] dark:border-[#263348] bg-[#F8FAFC] dark:bg-[#0B1120] hover:border-[#1D5CE5] transition-colors space-y-1.5 disabled:opacity-50"
+                    className="text-left p-4 rounded-xl border border-[#DDE6E0] dark:border-[#223630] bg-[#F8FAF9] dark:bg-[#08110F] hover:border-[#117560] transition-colors space-y-1.5 disabled:opacity-50"
                   >
-                    <span className="inline-block px-2 py-0.5 rounded bg-[#E8F1FD] dark:bg-[#172554] text-[#174AC0] dark:text-[#60A5FA] text-[10px] font-extrabold">
+                    <span className="inline-block px-2 py-0.5 rounded bg-[#E6F4F0] dark:bg-[#102b25] text-[#0A5042] dark:text-[#5EEAD4] text-[10px] font-extrabold">
                       {item.tag}
                     </span>
-                    <p className="text-xs sm:text-sm font-semibold text-[#1E293B] dark:text-slate-200 leading-snug">
+                    <p className="text-xs sm:text-sm font-semibold text-[#182723] dark:text-slate-200 leading-snug">
                       {item.text}
                     </p>
                   </button>
@@ -272,12 +272,12 @@ export function AiTutorChatClient({
                   key={idx}
                   className={
                     msg.role === "user"
-                      ? "ml-auto max-w-[85%] rounded-2xl rounded-br-sm bg-[#1D5CE5] text-white px-4 py-3 text-xs sm:text-sm font-medium leading-relaxed"
-                      : "mr-auto max-w-[92%] rounded-2xl rounded-bl-sm bg-[#F4F7FB] dark:bg-[#0B1120] border border-[#DCE4F0] dark:border-[#263348] p-4 space-y-1.5"
+                      ? "ml-auto max-w-[85%] rounded-2xl rounded-br-sm bg-[#117560] text-white px-4 py-3 text-xs sm:text-sm font-medium leading-relaxed"
+                      : "mr-auto max-w-[92%] rounded-2xl rounded-bl-sm bg-[#F5F8F6] dark:bg-[#08110F] border border-[#DDE6E0] dark:border-[#223630] p-4 space-y-1.5"
                   }
                 >
                   {msg.role === "model" && (
-                    <p className="text-[11px] font-extrabold text-[#174AC0] dark:text-[#D9FA4D]">
+                    <p className="text-[11px] font-extrabold text-[#0A5042] dark:text-[#5EEAD4]">
                       Mimin AI Tutor
                     </p>
                   )}
@@ -309,7 +309,7 @@ export function AiTutorChatClient({
         {/* Composer */}
         <form
           onSubmit={handleSubmit}
-          className="p-4 border-t border-[#DCE4F0] dark:border-[#263348] bg-[#F8FAFC] dark:bg-[#0F172A] flex flex-col sm:flex-row items-stretch sm:items-end gap-2.5"
+          className="p-4 border-t border-[#DDE6E0] dark:border-[#223630] bg-[#F8FAF9] dark:bg-[#0D1F1B] flex flex-col sm:flex-row items-stretch sm:items-end gap-2.5"
         >
           <textarea
             rows={input.length > 100 ? 3 : 1}
@@ -329,12 +329,12 @@ export function AiTutorChatClient({
                 ? "Kuota harian habis (reset pukul 00.00 WIB)"
                 : "Tanya rumus TIU, materi TWK, tips TKP, atau tempel soal yang bikin bingung..."
             }
-            className="flex-1 min-h-[46px] px-4 py-2.5 rounded-xl border border-[#CBD5E1] dark:border-[#334155] bg-white dark:bg-[#111827] text-sm leading-relaxed resize-y focus:outline-none focus:border-[#1D5CE5] disabled:opacity-60"
+            className="flex-1 min-h-[46px] px-4 py-2.5 rounded-xl border border-[#C3D2C8] dark:border-[#2d423c] bg-white dark:bg-[#101b18] text-sm leading-relaxed resize-y focus:outline-none focus:border-[#117560] disabled:opacity-60"
           />
           <button
             type="submit"
             disabled={loading || !input.trim() || remaining <= 0}
-            className="min-h-[46px] px-6 rounded-xl bg-[#1D5CE5] hover:bg-[#174AC0] disabled:opacity-50 text-white text-sm font-extrabold shrink-0 transition-colors"
+            className="min-h-[46px] px-6 rounded-xl bg-[#117560] hover:bg-[#0A5042] disabled:opacity-50 text-white text-sm font-extrabold shrink-0 transition-colors"
           >
             {loading ? "..." : "Tanya AI"}
           </button>

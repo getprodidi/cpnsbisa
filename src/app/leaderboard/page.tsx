@@ -88,14 +88,14 @@ export default async function LeaderboardPage({
 
   const content = (
     <div className="space-y-6">
-      <div className="bg-white dark:bg-[#111827] border border-[#DCE4F0] dark:border-[#263348] rounded-2xl p-5 space-y-4">
+      <div className="bg-white dark:bg-[#101b18] border border-[#DDE6E0] dark:border-[#223630] rounded-2xl p-5 space-y-4">
         <div>
           <h2 className="text-xl font-extrabold">
             {activeMode === "strict"
               ? "Leaderboard Khusus Mode Ujian Ketat BKN"
               : "Leaderboard Nasional (Attempt #1)"}
           </h2>
-          <p className="text-sm text-[#475569] dark:text-[#94A3B8] mt-0.5">
+          <p className="text-sm text-[#49605a] dark:text-[#95ADA5] mt-0.5">
             {activeMode === "strict"
               ? "Peringkat prestisius khusus peserta yang lulus pengawasan Mode Ketat BKN (On-Cam aktif, 0 pelanggaran pindah tab, dan hanya untuk pengumpulan pertama di paket ini)."
               : "Peringkat dihitung hanya dari percobaan pertama setiap peserta agar adil, mengikuti urutan tie-breaker BKN: Status Lulus PG, Total Skor, TKP, TIU, lalu TWK."}
@@ -108,8 +108,8 @@ export default async function LeaderboardPage({
             href={`/leaderboard?package=${activePackage?.slug || ""}${activeFormasi !== "all" ? `&formasi=${activeFormasi}` : ""}`}
             className={`inline-flex items-center min-h-[44px] px-4 rounded-full text-xs sm:text-sm font-extrabold transition-colors ${
               activeMode === "all"
-                ? "bg-[#1D5CE5] text-white"
-                : "bg-[#F4F7FB] dark:bg-[#1E293B] border border-[#DCE4F0] dark:border-[#263348] hover:border-[#1D5CE5]"
+                ? "bg-[#117560] text-white"
+                : "bg-[#F5F8F6] dark:bg-[#182723] border border-[#DDE6E0] dark:border-[#223630] hover:border-[#117560]"
             }`}
           >
             Semua Peserta
@@ -118,8 +118,8 @@ export default async function LeaderboardPage({
             href={`/leaderboard?package=${activePackage?.slug || ""}${activeFormasi !== "all" ? `&formasi=${activeFormasi}` : ""}&mode=strict`}
             className={`inline-flex items-center gap-1.5 min-h-[44px] px-4 rounded-full text-xs sm:text-sm font-extrabold transition-colors ${
               activeMode === "strict"
-                ? "bg-[#121728] text-[#D9FA4D] border border-[#D9FA4D]/60"
-                : "bg-[#F4F7FB] dark:bg-[#1E293B] border border-[#DCE4F0] dark:border-[#263348] hover:border-[#121728]"
+                ? "bg-[#0a1f1b] text-[#5EEAD4] border border-[#5EEAD4]/60"
+                : "bg-[#F5F8F6] dark:bg-[#182723] border border-[#DDE6E0] dark:border-[#223630] hover:border-[#0a1f1b]"
             }`}
           >
             <IconShield className="w-4 h-4 shrink-0" />
@@ -129,7 +129,7 @@ export default async function LeaderboardPage({
 
         {/* Package Filter */}
         <div className="space-y-2">
-          <p className="text-xs font-bold text-[#475569] dark:text-[#94A3B8]">Pilih Paket Tryout:</p>
+          <p className="text-xs font-bold text-[#49605a] dark:text-[#95ADA5]">Pilih Paket Tryout:</p>
           <div className="flex flex-wrap gap-2">
             {packages.map((p) => (
               <a
@@ -137,8 +137,8 @@ export default async function LeaderboardPage({
                 href={`/leaderboard?package=${p.slug}${activeFormasi !== "all" ? `&formasi=${activeFormasi}` : ""}`}
                 className={`inline-flex items-center min-h-[44px] py-2 px-3.5 rounded-lg text-xs font-bold transition-colors ${
                   activePackage?.id === p.id
-                    ? "bg-[#1D5CE5] text-white"
-                    : "bg-[#F4F7FB] dark:bg-[#1E293B] border border-[#DCE4F0] dark:border-[#263348] hover:border-[#1D5CE5]"
+                    ? "bg-[#117560] text-white"
+                    : "bg-[#F5F8F6] dark:bg-[#182723] border border-[#DDE6E0] dark:border-[#223630] hover:border-[#117560]"
                 }`}
               >
                 {p.title}
@@ -148,8 +148,8 @@ export default async function LeaderboardPage({
         </div>
 
         {/* Formasi Filter (Compact Dropdown) */}
-        <div className="space-y-2 pt-3 border-t border-[#DCE4F0] dark:border-[#263348]">
-          <p className="text-xs font-bold text-[#475569] dark:text-[#94A3B8]">Filter Target Formasi:</p>
+        <div className="space-y-2 pt-3 border-t border-[#DDE6E0] dark:border-[#223630]">
+          <p className="text-xs font-bold text-[#49605a] dark:text-[#95ADA5]">Filter Target Formasi:</p>
           <LeaderboardFormasiFilter
             packageSlug={activePackage?.slug || ""}
             activeFormasi={activeFormasi}
@@ -164,16 +164,16 @@ export default async function LeaderboardPage({
       </div>
 
       {/* Ranking Table */}
-      <div className="bg-white dark:bg-[#111827] border border-[#DCE4F0] dark:border-[#263348] rounded-2xl p-5">
+      <div className="bg-white dark:bg-[#101b18] border border-[#DDE6E0] dark:border-[#223630] rounded-2xl p-5">
         {ranked.length === 0 ? (
           <div className="p-8 text-center space-y-3">
             <p className="font-bold text-base">Belum ada peserta yang menyelesaikan Attempt #1 untuk filter ini.</p>
-            <p className="text-sm text-[#475569] dark:text-[#94A3B8]">
+            <p className="text-sm text-[#49605a] dark:text-[#95ADA5]">
               Jadilah peserta pertama yang mencetak skor di papan peringkat paket ini!
             </p>
             <Link
               href={user ? "/tryouts/skd" : "/register"}
-              className="inline-flex items-center justify-center min-h-[44px] px-5 rounded-lg bg-[#1D5CE5] text-white text-sm font-semibold"
+              className="inline-flex items-center justify-center min-h-[44px] px-5 rounded-lg bg-[#117560] text-white text-sm font-semibold"
             >
               Mulai Simulasi CAT Sekarang
             </Link>
@@ -181,7 +181,7 @@ export default async function LeaderboardPage({
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-sm text-left">
-              <thead className="text-xs text-[#475569] dark:text-[#94A3B8] border-b border-[#DCE4F0] dark:border-[#263348]">
+              <thead className="text-xs text-[#49605a] dark:text-[#95ADA5] border-b border-[#DDE6E0] dark:border-[#223630]">
                 <tr>
                   <th className="py-2.5 pr-3">Peringkat</th>
                   <th className="py-2.5 px-2">Peserta</th>
@@ -197,13 +197,13 @@ export default async function LeaderboardPage({
                   <th className="py-2.5 pl-2 text-right">Status PG</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#DCE4F0] dark:divide-[#263348]">
+              <tbody className="divide-y divide-[#DDE6E0] dark:divide-[#223630]">
                 {ranked.map((row, idx) => {
                   const isMe = user && row.user.id === user.id;
                   return (
                     <tr
                       key={row.id}
-                      className={isMe ? "bg-[#E8F1FD]/60 dark:bg-[#172554]/50 font-semibold" : ""}
+                      className={isMe ? "bg-[#E6F4F0]/60 dark:bg-[#102b25]/50 font-semibold" : ""}
                     >
                       <td className="py-3 pr-3 font-extrabold tabular-nums">#{idx + 1}</td>
                       <td className="py-3 px-2">
@@ -221,7 +221,7 @@ export default async function LeaderboardPage({
                           )}
                         </div>
                       </td>
-                      <td className="py-3 px-2 text-xs text-[#475569] dark:text-[#94A3B8]">
+                      <td className="py-3 px-2 text-xs text-[#49605a] dark:text-[#95ADA5]">
                         {row.user.targetFormasi?.name || row.user.targetInstansi || "Umum"}
                       </td>
                       {isSkd && (
@@ -271,7 +271,7 @@ export default async function LeaderboardPage({
   }
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F4F7FB] dark:bg-[#0B1120] text-[#0F172A] dark:text-[#F8FAFC]">
+    <div className="min-h-screen flex flex-col bg-[#F5F8F6] dark:bg-[#08110F] text-[#0D1F1B] dark:text-[#F8FAF9]">
       <LandingNavbar isLoggedIn={false} isAdmin={false} />
       <main id="main-content" className="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-8">
         {content}

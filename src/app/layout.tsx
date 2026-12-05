@@ -13,8 +13,8 @@ const jakarta = Plus_Jakarta_Sans({
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#1D5CE5" },
-    { media: "(prefers-color-scheme: dark)", color: "#0B1120" },
+    { media: "(prefers-color-scheme: light)", color: "#117560" },
+    { media: "(prefers-color-scheme: dark)", color: "#08110F" },
   ],
 };
 
@@ -89,7 +89,7 @@ export default function RootLayout({
       <body className={`${jakarta.variable} antialiased min-h-screen overflow-x-hidden`}>
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:rounded-lg focus:bg-[#1D5CE5] focus:text-white focus:font-semibold"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:rounded-lg focus:bg-[#117560] focus:text-white focus:font-semibold"
         >
           Langsung ke konten utama
         </a>

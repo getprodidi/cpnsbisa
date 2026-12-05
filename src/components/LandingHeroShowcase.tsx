@@ -64,8 +64,8 @@ export function LandingHeroShowcase({
                 onClick={() => setSlide(s.id)}
                 className={`min-h-[44px] px-4 rounded-full text-xs sm:text-sm font-bold transition-colors ${
                   active
-                    ? "bg-[#121728] dark:bg-[#D9FA4D] text-white dark:text-[#111318]"
-                    : "bg-[#F2F4FC] dark:bg-[#1E293B] text-[#334155] dark:text-[#CBD5E1] hover:bg-[#E5E9F9] dark:hover:bg-[#334155]"
+                    ? "bg-[#0a1f1b] dark:bg-[#5EEAD4] text-white dark:text-[#0d1f1b]"
+                    : "bg-[#E6F4F0] dark:bg-[#182723] text-[#2d423c] dark:text-[#C3D2C8] hover:bg-[#E5E9F9] dark:hover:bg-[#2d423c]"
                 }`}
               >
                 {s.label}
@@ -74,32 +74,32 @@ export function LandingHeroShowcase({
           })}
         </div>
 
-        <span className="inline-flex items-center gap-1.5 text-xs font-mono font-bold tabular-nums px-3 py-1.5 rounded-full bg-[#F2F4FC] dark:bg-[#1E293B] text-[#3445C2] dark:text-[#93B4FF]">
+        <span className="inline-flex items-center gap-1.5 text-xs font-mono font-bold tabular-nums px-3 py-1.5 rounded-full bg-[#E6F4F0] dark:bg-[#182723] text-[#117560] dark:text-[#5EEAD4]">
           <IconClock className="w-4 h-4" />
           Timer Standar BKN: 100 Menit (110 Soal)
         </span>
       </div>
 
       {/* Main Preview Card */}
-      <div className="rounded-3xl bg-[#F4F7FD] dark:bg-[#111827] border border-[#DCE4F0] dark:border-[#263348] p-4 sm:p-6 xl:p-8">
+      <div className="rounded-3xl bg-[#E6F4F0] dark:bg-[#101b18] border border-[#DDE6E0] dark:border-[#223630] p-4 sm:p-6 xl:p-8">
         {slide === 0 && (
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start text-left">
-            <div className="lg:col-span-8 bg-white dark:bg-[#0B1120] border border-[#DCE4F0] dark:border-[#263348] rounded-2xl p-4 sm:p-6 space-y-4">
+            <div className="lg:col-span-8 bg-white dark:bg-[#08110F] border border-[#DDE6E0] dark:border-[#223630] rounded-2xl p-4 sm:p-6 space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="px-2.5 py-1 rounded-lg bg-[#E8EEFE] dark:bg-[#1E2B58] text-[#3445C2] dark:text-[#93B4FF] text-xs font-bold">
+                  <span className="px-2.5 py-1 rounded-lg bg-[#E6F4F0] dark:bg-[#102B25] text-[#117560] dark:text-[#5EEAD4] text-xs font-bold">
                     {sampleQuestion?.subtestCode || "TWK"}
                   </span>
-                  <span className="text-xs font-semibold text-[#475569] dark:text-[#94A3B8]">
+                  <span className="text-xs font-semibold text-[#49605a] dark:text-[#95ADA5]">
                     {sampleQuestion?.topicName || "Pilar Negara"}
                   </span>
                 </div>
-                <span className="text-xs text-[#475569] dark:text-[#94A3B8]">
+                <span className="text-xs text-[#49605a] dark:text-[#95ADA5]">
                   Klik salah satu opsi untuk menguji langsung
                 </span>
               </div>
 
-              <p className="text-sm sm:text-base xl:text-lg font-semibold leading-relaxed text-[#111318] dark:text-white">
+              <p className="text-sm sm:text-base xl:text-lg font-semibold leading-relaxed text-[#0d1f1b] dark:text-white">
                 {sampleQuestion?.content ||
                   "Daftar gratis untuk mulai mengerjakan simulasi CAT SKD & SKB."}
               </p>
@@ -110,7 +110,7 @@ export function LandingHeroShowcase({
                     const isPicked = pickedLabel === opt.label;
                     const isRight = opt.scoreWeight === 5;
                     let style =
-                      "border-[#DCE4F0] dark:border-[#263348] bg-[#F8FAFC] dark:bg-[#111827] hover:border-[#3445C2]";
+                      "border-[#DDE6E0] dark:border-[#223630] bg-[#F8FAF9] dark:bg-[#101b18] hover:border-[#117560]";
                     if (pickedLabel && isRight) {
                       style =
                         "border-[#15803D] bg-[#DCFCE7] dark:bg-green-950/50 text-[#14532D] dark:text-[#4ADE80] font-semibold";
@@ -139,16 +139,16 @@ export function LandingHeroShowcase({
               )}
 
               {pickedLabel && sampleQuestion && (
-                <div className="text-xs sm:text-sm text-[#1E293B] dark:text-[#CBD5E1] bg-[#E8EEFE] dark:bg-[#1E2B58] p-3.5 rounded-xl leading-relaxed">
+                <div className="text-xs sm:text-sm text-[#182723] dark:text-[#C3D2C8] bg-[#E6F4F0] dark:bg-[#102B25] p-3.5 rounded-xl leading-relaxed">
                   <strong>Pembahasan Resmi:</strong> {sampleQuestion.explanation}
                 </div>
               )}
             </div>
 
-            <div className="lg:col-span-4 bg-[#121728] text-white rounded-2xl p-5 space-y-4">
+            <div className="lg:col-span-4 bg-[#0a1f1b] text-white rounded-2xl p-5 space-y-4">
               <div className="flex items-center justify-between">
                 <p className="text-sm font-bold">Navigasi Nomor CAT</p>
-                <span className="text-xs font-semibold text-[#D9FA4D]">Autosave aktif</span>
+                <span className="text-xs font-semibold text-[#5EEAD4]">Autosave aktif</span>
               </div>
               <div className="grid grid-cols-5 gap-2" aria-hidden="true">
                 {Array.from({ length: 15 }, (_, i) => {
@@ -158,11 +158,11 @@ export function LandingHeroShowcase({
                   if (n === 1) {
                     cls = pickedLabel
                       ? "bg-[#15803D] border-[#15803D] text-white"
-                      : "bg-[#D9FA4D] border-[#D9FA4D] text-[#111318]";
+                      : "bg-[#5EEAD4] border-[#5EEAD4] text-[#0d1f1b]";
                   } else if (n === 2 || n === 3) {
                     cls = "bg-[#15803D] border-[#15803D] text-white";
                   } else if (n === 4) {
-                    cls = "bg-[#FACC15] border-[#FACC15] text-[#111318]";
+                    cls = "bg-[#FACC15] border-[#FACC15] text-[#0d1f1b]";
                   }
                   return (
                     <span
@@ -180,7 +180,7 @@ export function LandingHeroShowcase({
               </p>
               <Link
                 href={ctaHref}
-                className="w-full inline-flex items-center justify-center min-h-[44px] rounded-full bg-[#D9FA4D] hover:bg-[#C8F03A] text-[#111318] text-xs sm:text-sm font-bold transition-colors"
+                className="w-full inline-flex items-center justify-center min-h-[44px] rounded-full bg-[#5EEAD4] hover:bg-[#2DD4BF] text-[#0d1f1b] text-xs sm:text-sm font-bold transition-colors"
               >
                 Buka Ruang Ujian Penuh
               </Link>
@@ -190,8 +190,8 @@ export function LandingHeroShowcase({
 
         {slide === 1 && (
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5 text-left">
-            <div className="p-5 sm:p-6 rounded-2xl bg-white dark:bg-[#0B1120] border border-[#DCE4F0] dark:border-[#263348] space-y-2.5">
-              <div className="flex items-center gap-2 text-xs font-bold text-[#3445C2] dark:text-[#93B4FF]">
+            <div className="p-5 sm:p-6 rounded-2xl bg-white dark:bg-[#08110F] border border-[#DDE6E0] dark:border-[#223630] space-y-2.5">
+              <div className="flex items-center gap-2 text-xs font-bold text-[#117560] dark:text-[#5EEAD4]">
                 <IconCheckCircle className="w-4 h-4" />
                 <span>Pembahasan Resmi Terverifikasi</span>
               </div>
@@ -200,12 +200,12 @@ export function LandingHeroShowcase({
                   ? `Kunci (+5): ${correctOption.label}. ${correctOption.content}`
                   : "Pembahasan Rinci per Nomor"}
               </p>
-              <p className="text-xs sm:text-sm text-[#475569] dark:text-[#94A3B8] leading-relaxed">
+              <p className="text-xs sm:text-sm text-[#49605a] dark:text-[#95ADA5] leading-relaxed">
                 {sampleQuestion?.explanation}
               </p>
             </div>
-            <div className="p-5 sm:p-6 rounded-2xl bg-[#121728] text-white space-y-3">
-              <div className="flex items-center gap-2 text-xs font-bold text-[#D9FA4D]">
+            <div className="p-5 sm:p-6 rounded-2xl bg-[#0a1f1b] text-white space-y-3">
+              <div className="flex items-center gap-2 text-xs font-bold text-[#5EEAD4]">
                 <IconChat className="w-4 h-4" />
                 <span>Forum Diskusi Tiap Soal</span>
               </div>
@@ -215,7 +215,7 @@ export function LandingHeroShowcase({
               </p>
               <Link
                 href={ctaHref}
-                className="inline-flex items-center justify-center min-h-[44px] px-5 rounded-full bg-[#D9FA4D] text-[#111318] text-xs font-bold"
+                className="inline-flex items-center justify-center min-h-[44px] px-5 rounded-full bg-[#5EEAD4] text-[#0d1f1b] text-xs font-bold"
               >
                 Mulai Latihan &amp; Diskusi
               </Link>
@@ -225,22 +225,22 @@ export function LandingHeroShowcase({
 
         {slide === 2 && (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 text-left">
-            <div className="p-5 rounded-2xl bg-white dark:bg-[#0B1120] border border-[#DCE4F0] dark:border-[#263348] space-y-1.5">
-              <p className="text-xs font-bold text-[#3445C2] dark:text-[#93B4FF]">Bank Soal Aktif</p>
+            <div className="p-5 rounded-2xl bg-white dark:bg-[#08110F] border border-[#DDE6E0] dark:border-[#223630] space-y-1.5">
+              <p className="text-xs font-bold text-[#117560] dark:text-[#5EEAD4]">Bank Soal Aktif</p>
               <p className="text-3xl font-extrabold tabular-nums">{totalQuestions} Soal</p>
-              <p className="text-xs text-[#475569] dark:text-[#94A3B8]">
+              <p className="text-xs text-[#49605a] dark:text-[#95ADA5]">
                 Tersebar di {totalPackages} paket Tryout Akbar, Mini Drill 100 soal, dan SKB.
               </p>
             </div>
-            <div className="p-5 rounded-2xl bg-[#D9FA4D] text-[#111318] space-y-1.5">
+            <div className="p-5 rounded-2xl bg-[#5EEAD4] text-[#0d1f1b] space-y-1.5">
               <p className="text-xs font-bold">Modul Rangkuman</p>
               <p className="text-3xl font-extrabold tabular-nums">{totalMaterials} Modul</p>
               <p className="text-xs leading-relaxed">
                 Tandai selesai dibaca sebelum latihan agar streak dan progres belajarmu tercatat.
               </p>
             </div>
-            <div className="sm:col-span-2 lg:col-span-1 p-5 rounded-2xl bg-[#121728] text-white space-y-1.5">
-              <div className="flex items-center gap-1.5 text-xs font-bold text-[#D9FA4D]">
+            <div className="sm:col-span-2 lg:col-span-1 p-5 rounded-2xl bg-[#0a1f1b] text-white space-y-1.5">
+              <div className="flex items-center gap-1.5 text-xs font-bold text-[#5EEAD4]">
                 <IconTrophy className="w-4 h-4" />
                 <span>Leaderboard Nasional</span>
               </div>

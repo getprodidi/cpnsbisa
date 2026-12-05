@@ -6,16 +6,16 @@
     </clipPath>
   </defs>
   <g transform="translate(0, 0.5)">
-    <path d="M12.5 14.5V22.5" stroke="#1D5CE5" stroke-width="2" stroke-linecap="round" />
-    <path d="M12.5 21.3L10.4 29H14.6L12.5 21.3Z" fill="#1D5CE5" />
-    <path d="M32 6L8 15.8L16 19V25.6L32 20.8V6Z" fill="#1D5CE5" />
-    <path d="M32 6L56 15.8L48 19V25.6L32 20.8V6Z" fill="#4F5BD5" />
+    <path d="M12.5 14.5V22.5" stroke="#14B8A6" stroke-width="2" stroke-linecap="round" />
+    <path d="M12.5 21.3L10.4 29H14.6L12.5 21.3Z" fill="#14B8A6" />
+    <path d="M32 6L8 15.8L16 19V25.6L32 20.8V6Z" fill="#0B4A3E" />
+    <path d="M32 6L56 15.8L48 19V25.6L32 20.8V6Z" fill="#117560" />
     <g clip-path="url(#fav-shield)">
-      <rect x="15" y="23" width="17" height="36" fill="#1D5CE5" />
-      <rect x="32" y="23" width="17" height="36" fill="#4F5BD5" />
-      <path d="M32 24.2L48 29L32 42.2V24.2Z" fill="#10B981" />
+      <rect x="15" y="23" width="17" height="36" fill="#0B4A3E" />
+      <rect x="32" y="23" width="17" height="36" fill="#117560" />
+      <path d="M32 24.2L48 29L32 42.2V24.2Z" fill="#2DD4BF" />
       <path d="M21.8 38.4L25 35.2L30.8 41.2L49.5 26L49.5 30.2L31 48.5L21.8 38.4Z" fill="#FFFFFF" />
     </g>
-    <path d="M47.8 30.4L53 22.4L47.8 35.4V30.4Z" fill="#4F5BD5" />
+    <path d="M47.8 30.4L53 22.4L47.8 35.4V30.4Z" fill="#117560" />
   </g>
 </svg>

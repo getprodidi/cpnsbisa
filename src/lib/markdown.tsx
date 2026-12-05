@@ -25,7 +25,7 @@ export function renderInlineFormatting(text: string): React.ReactNode[] {
   return parts.map((part, i) => {
     if (part.startsWith("**") && part.endsWith("**")) {
       return (
-        <strong key={i} className="font-bold text-[#0F172A] dark:text-white">
+        <strong key={i} className="font-bold text-[#0D1F1B] dark:text-white">
           {part.slice(2, -2)}
         </strong>
       );
@@ -34,7 +34,7 @@ export function renderInlineFormatting(text: string): React.ReactNode[] {
       return (
         <code
           key={i}
-          className="px-1.5 py-0.5 rounded bg-[#E8F1FD] dark:bg-[#172554] text-[#174AC0] dark:text-[#93C5FD] text-xs font-mono"
+          className="px-1.5 py-0.5 rounded bg-[#E6F4F0] dark:bg-[#102b25] text-[#0A5042] dark:text-[#5EEAD4] text-xs font-mono"
         >
           {part.slice(1, -1)}
         </code>
@@ -60,7 +60,7 @@ export function renderMarkdownBlocks(markdown: string) {
     }
 
     if (line === "---") {
-      blocks.push(<hr key={i} className="my-4 border-[#DCE4F0] dark:border-[#263348]" />);
+      blocks.push(<hr key={i} className="my-4 border-[#DDE6E0] dark:border-[#223630]" />);
       i++;
     } else if (line.startsWith("## ")) {
       const text = line.slice(3).trim();
@@ -68,7 +68,7 @@ export function renderMarkdownBlocks(markdown: string) {
         <h2
           key={i}
           id={`sec-${slugifyHeading(text)}`}
-          className="text-lg sm:text-xl font-extrabold pt-4 scroll-mt-20 text-[#0F172A] dark:text-white border-b border-[#E8F1FD] dark:border-[#1E293B] pb-1.5"
+          className="text-lg sm:text-xl font-extrabold pt-4 scroll-mt-20 text-[#0D1F1B] dark:text-white border-b border-[#E6F4F0] dark:border-[#182723] pb-1.5"
         >
           {text}
         </h2>
@@ -76,7 +76,7 @@ export function renderMarkdownBlocks(markdown: string) {
       i++;
     } else if (line.startsWith("### ")) {
       blocks.push(
-        <h3 key={i} className="text-base font-bold pt-2 text-[#174AC0] dark:text-[#60A5FA]">
+        <h3 key={i} className="text-base font-bold pt-2 text-[#0A5042] dark:text-[#5EEAD4]">
           {line.slice(4)}
         </h3>
       );
@@ -90,7 +90,7 @@ export function renderMarkdownBlocks(markdown: string) {
       blocks.push(
         <blockquote
           key={`bq-${i}`}
-          className="my-2 rounded-xl bg-[#EEF4FF] dark:bg-[#172554]/70 border border-[#C7DCFC] dark:border-[#263E7A] p-4 space-y-1.5 text-sm leading-relaxed text-[#1E293B] dark:text-slate-200"
+          className="my-2 rounded-xl bg-[#E6F4F0] dark:bg-[#102b25]/70 border border-[#E4F5EF] dark:border-[#153830] p-4 space-y-1.5 text-sm leading-relaxed text-[#182723] dark:text-slate-200"
         >
           {quoteLines.map((ql, idx) => (
             <p key={idx}>{renderInlineFormatting(ql)}</p>
@@ -114,24 +114,24 @@ export function renderMarkdownBlocks(markdown: string) {
       if (parsed.length > 0) {
         blocks.push(
           <div key={`tbl-${i}`} className="overflow-x-auto my-2">
-            <table className="w-full text-sm border border-[#DCE4F0] dark:border-[#263348] rounded-lg">
-              <thead className="bg-[#F4F7FB] dark:bg-[#1E293B]">
+            <table className="w-full text-sm border border-[#DDE6E0] dark:border-[#223630] rounded-lg">
+              <thead className="bg-[#F5F8F6] dark:bg-[#182723]">
                 <tr>
                   {parsed[0].map((h, hi) => (
                     <th
                       key={hi}
-                      className="px-3 py-2 text-left font-bold border-b border-[#DCE4F0] dark:border-[#263348] text-[#0F172A] dark:text-white"
+                      className="px-3 py-2 text-left font-bold border-b border-[#DDE6E0] dark:border-[#223630] text-[#0D1F1B] dark:text-white"
                     >
                       {h}
                     </th>
                   ))}
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#DCE4F0] dark:divide-[#263348]">
+              <tbody className="divide-y divide-[#DDE6E0] dark:divide-[#223630]">
                 {parsed.slice(1).map((row, ri) => (
-                  <tr key={ri} className="even:bg-[#F8FAFC] dark:even:bg-[#0F172A]/40">
+                  <tr key={ri} className="even:bg-[#F8FAF9] dark:even:bg-[#0D1F1B]/40">
                     {row.map((cell, ci) => (
-                      <td key={ci} className="px-3 py-2 align-top text-[#1E293B] dark:text-slate-200">
+                      <td key={ci} className="px-3 py-2 align-top text-[#182723] dark:text-slate-200">
                         {renderInlineFormatting(cell)}
                       </td>
                     ))}
@@ -151,7 +151,7 @@ export function renderMarkdownBlocks(markdown: string) {
       blocks.push(
         <ul
           key={`ul-${i}`}
-          className="list-disc pl-5 space-y-1.5 text-sm leading-relaxed text-[#1E293B] dark:text-slate-200"
+          className="list-disc pl-5 space-y-1.5 text-sm leading-relaxed text-[#182723] dark:text-slate-200"
         >
           {items.map((item, idx) => (
             <li key={idx}>{renderInlineFormatting(item)}</li>
@@ -167,7 +167,7 @@ export function renderMarkdownBlocks(markdown: string) {
       blocks.push(
         <ol
           key={`ol-${i}`}
-          className="list-decimal pl-5 space-y-1.5 text-sm leading-relaxed text-[#1E293B] dark:text-slate-200"
+          className="list-decimal pl-5 space-y-1.5 text-sm leading-relaxed text-[#182723] dark:text-slate-200"
         >
           {items.map((item, idx) => (
             <li key={idx}>{renderInlineFormatting(item)}</li>
@@ -176,7 +176,7 @@ export function renderMarkdownBlocks(markdown: string) {
       );
     } else {
       blocks.push(
-        <p key={i} className="text-sm leading-relaxed text-[#1E293B] dark:text-slate-200">
+        <p key={i} className="text-sm leading-relaxed text-[#182723] dark:text-slate-200">
           {renderInlineFormatting(line)}
         </p>
       );

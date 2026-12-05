@@ -189,9 +189,9 @@ export function AppShell({ user, mode, title, children }: AppShellProps) {
   }
 
   const sidebarContent = (isDrawer: boolean) => (
-    <div className="flex flex-col h-full bg-white dark:bg-[#111827] border-r border-[#DCE4F0] dark:border-[#263348]">
-      {/* SRMS-inspired royal blue brand block */}
-      <div className="bg-[#1D5CE5] text-white px-4 py-5 flex flex-col items-center text-center relative">
+    <div className="flex flex-col h-full bg-white dark:bg-[#101b18] border-r border-[#DDE6E0] dark:border-[#223630]">
+      {/* Deep Botanical Pine brand header block */}
+      <div className="bg-[#0B4A3E] text-white px-4 py-5 flex flex-col items-center text-center relative border-b border-white/10">
         {isDrawer && (
           <button
             type="button"
@@ -210,7 +210,7 @@ export function AppShell({ user, mode, title, children }: AppShellProps) {
           {(!collapsed || isDrawer) && (
             <div>
               <span className="text-lg font-extrabold tracking-tight block leading-tight">CPNSbisa!</span>
-              <span className="text-xs text-blue-100 block mt-0.5">
+              <span className="text-xs text-[#7CF2C6] font-semibold block mt-0.5">
                 {mode === "admin" ? "Panel Administrator" : "Latihan CAT SKD & SKB"}
               </span>
             </div>
@@ -223,7 +223,7 @@ export function AppShell({ user, mode, title, children }: AppShellProps) {
         {groups.map((group) => (
           <div key={group.label}>
             {(!collapsed || isDrawer) && (
-              <p className="px-3 mb-1.5 text-xs font-semibold text-[#475569] dark:text-[#94A3B8]">
+              <p className="px-3 mb-1.5 text-xs font-semibold text-[#49605a] dark:text-[#95ADA5]">
                 {group.label}
               </p>
             )}
@@ -241,7 +241,7 @@ export function AppShell({ user, mode, title, children }: AppShellProps) {
                       aria-current={active ? "page" : undefined}
                       className={`flex items-center gap-3 min-h-[44px] px-3 rounded-lg text-sm font-medium transition-colors ${
                         active
-                          ? "bg-[#1D5CE5] text-white font-semibold"
+                          ? "bg-[#117560] text-white font-semibold"
                           : "text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800"
                       } ${collapsed && !isDrawer ? "justify-center px-0" : ""}`}
                     >
@@ -257,7 +257,7 @@ export function AppShell({ user, mode, title, children }: AppShellProps) {
       </nav>
 
       {/* Bottom Discord CTA & Logout */}
-      <div className="p-3 border-t border-[#DCE4F0] dark:border-[#263348] space-y-1.5">
+      <div className="p-3 border-t border-[#DDE6E0] dark:border-[#223630] space-y-1.5">
         <a
           href="https://discord.gg/eQbHjGKwhn"
           target="_blank"
@@ -290,7 +290,7 @@ export function AppShell({ user, mode, title, children }: AppShellProps) {
   );
 
   return (
-    <div className="min-h-screen flex bg-[#F4F7FB] dark:bg-[#0B1120] text-[#0F172A] dark:text-[#F8FAFC]">
+    <div className="min-h-screen flex bg-[#F5F8F6] dark:bg-[#08110F] text-[#0D1F1B] dark:text-[#F8FAF9]">
       {/* Desktop Sidebar */}
       <aside
         className={`hidden lg:block shrink-0 sticky top-0 h-screen transition-all duration-200 ${
@@ -317,7 +317,7 @@ export function AppShell({ user, mode, title, children }: AppShellProps) {
       {/* Main Column */}
       <div className="flex-1 min-w-0 flex flex-col">
         {/* Top Bar */}
-        <header className="sticky top-0 z-30 bg-white dark:bg-[#111827] border-b border-[#DCE4F0] dark:border-[#263348] px-3 sm:px-4 lg:px-6 h-14 sm:h-16 flex items-center justify-between gap-2 sm:gap-3">
+        <header className="sticky top-0 z-30 bg-white dark:bg-[#101b18] border-b border-[#DDE6E0] dark:border-[#223630] px-3 sm:px-4 lg:px-6 h-14 sm:h-16 flex items-center justify-between gap-2 sm:gap-3">
           <div className="flex items-center gap-2 sm:gap-3 min-w-0">
             <button
               ref={triggerRef}
@@ -325,7 +325,7 @@ export function AppShell({ user, mode, title, children }: AppShellProps) {
               onClick={() => setMobileOpen(true)}
               aria-label="Buka menu navigasi"
               aria-expanded={mobileOpen}
-              className="lg:hidden inline-flex items-center gap-1.5 min-h-[44px] px-2.5 rounded-lg border border-[#DCE4F0] dark:border-[#263348] text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 active:bg-slate-200 dark:active:bg-slate-700 text-xs sm:text-sm font-semibold shrink-0 transition-colors"
+              className="lg:hidden inline-flex items-center gap-1.5 min-h-[44px] px-2.5 rounded-lg border border-[#DDE6E0] dark:border-[#223630] text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 active:bg-slate-200 dark:active:bg-slate-700 text-xs sm:text-sm font-semibold shrink-0 transition-colors"
             >
               <IconMenu className="w-5 h-5" />
               <span>Menu</span>
@@ -349,14 +349,14 @@ export function AppShell({ user, mode, title, children }: AppShellProps) {
               <label htmlFor="topbar-search" className="sr-only">
                 Cari paket latihan
               </label>
-              <IconSearch className="w-4 h-4 text-[#475569] dark:text-[#94A3B8] absolute left-3 pointer-events-none" />
+              <IconSearch className="w-4 h-4 text-[#49605a] dark:text-[#95ADA5] absolute left-3 pointer-events-none" />
               <input
                 id="topbar-search"
                 type="search"
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
                 placeholder="Cari tryout atau materi..."
-                className="w-56 xl:w-64 min-h-[44px] pl-9 pr-3 py-2 rounded-lg text-sm bg-[#F4F7FB] dark:bg-[#1E293B] border border-[#DCE4F0] dark:border-[#263348] text-[#0F172A] dark:text-[#F8FAFC] placeholder:text-[#475569] dark:placeholder:text-[#94A3B8]"
+                className="w-56 xl:w-64 min-h-[44px] pl-9 pr-3 py-2 rounded-lg text-sm bg-[#F5F8F6] dark:bg-[#182723] border border-[#DDE6E0] dark:border-[#223630] text-[#0D1F1B] dark:text-[#F8FAF9] placeholder:text-[#49605a] dark:placeholder:text-[#95ADA5]"
               />
             </form>
 
@@ -367,16 +367,16 @@ export function AppShell({ user, mode, title, children }: AppShellProps) {
             <Link
               href="/profile"
               aria-label={`Profil ${user.name}`}
-              className="flex items-center justify-center sm:justify-start gap-2.5 min-h-[44px] min-w-[44px] p-1 sm:pl-1.5 sm:pr-2.5 rounded-lg text-[#0F172A] dark:text-[#F8FAFC] hover:bg-slate-100 dark:hover:bg-slate-800 active:bg-slate-200 dark:active:bg-slate-700 transition-colors"
+              className="flex items-center justify-center sm:justify-start gap-2.5 min-h-[44px] min-w-[44px] p-1 sm:pl-1.5 sm:pr-2.5 rounded-lg text-[#0D1F1B] dark:text-[#F8FAF9] hover:bg-slate-100 dark:hover:bg-slate-800 active:bg-slate-200 dark:active:bg-slate-700 transition-colors"
             >
-              <span className="w-9 h-9 rounded-full bg-[#1D5CE5] text-white flex items-center justify-center text-xs font-bold shrink-0">
+              <span className="w-9 h-9 rounded-full bg-[#117560] text-white flex items-center justify-center text-xs font-bold shrink-0">
                 {getInitials(user.name)}
               </span>
               <span className="hidden sm:block text-left leading-tight">
-                <span className="block text-sm font-semibold text-[#0F172A] dark:text-[#F8FAFC] truncate max-w-[140px]">
+                <span className="block text-sm font-semibold text-[#0D1F1B] dark:text-[#F8FAF9] truncate max-w-[140px]">
                   {user.name}
                 </span>
-                <span className="block text-xs text-[#475569] dark:text-[#94A3B8] truncate max-w-[140px]">
+                <span className="block text-xs text-[#49605a] dark:text-[#95ADA5] truncate max-w-[140px]">
                   {user.role === "ADMIN"
                     ? "Administrator"
                     : user.targetFormasi?.name || user.targetInstansi || "Peserta CPNS"}
@@ -394,7 +394,7 @@ export function AppShell({ user, mode, title, children }: AppShellProps) {
         {/* Mobile Bottom Navigation Bar (< 768px) for 1-thumb access to primary destinations */}
         <nav
           aria-label="Navigasi cepat mobile"
-          className="md:hidden fixed bottom-0 inset-x-0 z-30 bg-white dark:bg-[#111827] border-t border-[#DCE4F0] dark:border-[#263348] px-2 pt-1.5 pb-[max(0.45rem,env(safe-area-inset-bottom))]"
+          className="md:hidden fixed bottom-0 inset-x-0 z-30 bg-white dark:bg-[#101b18] border-t border-[#DDE6E0] dark:border-[#223630] px-2 pt-1.5 pb-[max(0.45rem,env(safe-area-inset-bottom))]"
         >
           <ul className="grid grid-cols-4 gap-1">
             {(mode === "admin"
@@ -422,8 +422,8 @@ export function AppShell({ user, mode, title, children }: AppShellProps) {
                     aria-current={active ? "page" : undefined}
                     className={`flex flex-col items-center justify-center min-h-[48px] rounded-xl text-[11px] font-semibold gap-0.5 transition-colors active:scale-[0.97] ${
                       active
-                        ? "bg-[#E8F1FD] dark:bg-[#172554] text-[#174AC0] dark:text-[#60A5FA] font-bold"
-                        : "text-[#475569] dark:text-[#94A3B8] hover:bg-slate-100 dark:hover:bg-slate-800/70"
+                        ? "bg-[#E6F4F0] dark:bg-[#102b25] text-[#0A5042] dark:text-[#5EEAD4] font-bold"
+                        : "text-[#49605a] dark:text-[#95ADA5] hover:bg-slate-100 dark:hover:bg-slate-800/70"
                     }`}
                   >
                     {item.icon}

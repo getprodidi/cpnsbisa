@@ -254,14 +254,14 @@ export function DuelRoomClient({ initialState, currentUserId }: DuelRoomClientPr
   // ==================== VIEW: CANCELLED ====================
   if (state.status === "CANCELLED") {
     return (
-      <div className="max-w-lg mx-auto rounded-2xl bg-white dark:bg-[#111827] border border-[#DCE4F0] dark:border-[#263348] p-6 text-center space-y-4">
+      <div className="max-w-lg mx-auto rounded-2xl bg-white dark:bg-[#101b18] border border-[#DDE6E0] dark:border-[#223630] p-6 text-center space-y-4">
         <h2 className="text-xl font-extrabold">Room Duel Dibatalkan</h2>
-        <p className="text-sm text-[#475569] dark:text-[#94A3B8]">
+        <p className="text-sm text-[#49605a] dark:text-[#95ADA5]">
           Pembuat room membatalkan sesi sebelum duel dimulai.
         </p>
         <Link
           href="/duel"
-          className="inline-flex items-center justify-center min-h-[46px] px-6 rounded-xl bg-[#1D5CE5] hover:bg-[#174AC0] text-white text-sm font-bold"
+          className="inline-flex items-center justify-center min-h-[46px] px-6 rounded-xl bg-[#117560] hover:bg-[#0A5042] text-white text-sm font-bold"
         >
           Kembali ke Lobby Duel
         </Link>
@@ -276,10 +276,10 @@ export function DuelRoomClient({ initialState, currentUserId }: DuelRoomClientPr
 
     return (
       <div className="max-w-3xl mx-auto space-y-5">
-        <section className="rounded-2xl bg-[#121728] text-white p-5 sm:p-7 space-y-5">
+        <section className="rounded-2xl bg-[#0a1f1b] text-white p-5 sm:p-7 space-y-5">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="space-y-1.5">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#D9FA4D] text-[#111318] text-xs font-extrabold">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#5EEAD4] text-[#0d1f1b] text-xs font-extrabold">
                 <IconDuel className="w-3.5 h-3.5" />
                 <span>LOBBY DUEL 1V1</span>
               </span>
@@ -290,7 +290,7 @@ export function DuelRoomClient({ initialState, currentUserId }: DuelRoomClientPr
 
             <div className="px-4 py-2.5 rounded-xl bg-white/10 text-center shrink-0">
               <p className="text-[11px] font-semibold text-slate-300">KODE ROOM</p>
-              <p className="font-mono text-2xl font-extrabold tracking-[0.18em] text-[#D9FA4D]">
+              <p className="font-mono text-2xl font-extrabold tracking-[0.18em] text-[#5EEAD4]">
                 {state.code}
               </p>
             </div>
@@ -301,11 +301,11 @@ export function DuelRoomClient({ initialState, currentUserId }: DuelRoomClientPr
             <button
               type="button"
               onClick={handleCopyLink}
-              className="inline-flex items-center justify-center gap-2 min-h-[44px] px-4 rounded-xl bg-white text-[#111318] hover:bg-slate-100 text-xs sm:text-sm font-extrabold transition-colors"
+              className="inline-flex items-center justify-center gap-2 min-h-[44px] px-4 rounded-xl bg-white text-[#0d1f1b] hover:bg-slate-100 text-xs sm:text-sm font-extrabold transition-colors"
             >
               <CopyMorphIcon
                 copied={copiedLink}
-                className={`w-4 h-4 ${copiedLink ? "text-[#15803D]" : "text-[#111318]"}`}
+                className={`w-4 h-4 ${copiedLink ? "text-[#15803D]" : "text-[#0d1f1b]"}`}
               />
               <span>{copiedLink ? "Link Disalin!" : "Salin Link Undangan"}</span>
             </button>
@@ -321,15 +321,15 @@ export function DuelRoomClient({ initialState, currentUserId }: DuelRoomClientPr
 
         {/* VS Split Board */}
         <section className="grid grid-cols-1 sm:grid-cols-11 gap-3 items-stretch">
-          <div className="sm:col-span-5 rounded-2xl bg-white dark:bg-[#111827] border-2 border-[#1D5CE5] p-5 flex items-center gap-3.5">
-            <span className="w-12 h-12 rounded-full bg-[#1D5CE5] text-white flex items-center justify-center font-extrabold text-sm shrink-0">
+          <div className="sm:col-span-5 rounded-2xl bg-white dark:bg-[#101b18] border-2 border-[#117560] p-5 flex items-center gap-3.5">
+            <span className="w-12 h-12 rounded-full bg-[#117560] text-white flex items-center justify-center font-extrabold text-sm shrink-0">
               {getInitials(state.host.name)}
             </span>
             <div className="min-w-0">
-              <span className="inline-block px-2 py-0.5 rounded text-[10px] font-extrabold bg-[#E8F1FD] dark:bg-[#172554] text-[#174AC0] dark:text-[#60A5FA]">
+              <span className="inline-block px-2 py-0.5 rounded text-[10px] font-extrabold bg-[#E6F4F0] dark:bg-[#102b25] text-[#0A5042] dark:text-[#5EEAD4]">
                 PEMBUAT ROOM {isHost ? "(KAMU)" : ""}
               </span>
-              <p className="font-extrabold text-base text-[#0F172A] dark:text-white truncate mt-0.5">
+              <p className="font-extrabold text-base text-[#0D1F1B] dark:text-white truncate mt-0.5">
                 {state.host.name}
               </p>
               <p className="text-xs text-[#15803D] dark:text-[#4ADE80] font-semibold">
@@ -339,16 +339,16 @@ export function DuelRoomClient({ initialState, currentUserId }: DuelRoomClientPr
           </div>
 
           <div className="sm:col-span-1 flex items-center justify-center py-1">
-            <span className="w-10 h-10 rounded-full bg-[#121728] dark:bg-slate-800 text-[#D9FA4D] font-extrabold text-xs flex items-center justify-center">
+            <span className="w-10 h-10 rounded-full bg-[#0a1f1b] dark:bg-slate-800 text-[#5EEAD4] font-extrabold text-xs flex items-center justify-center">
               VS
             </span>
           </div>
 
           <div
-            className={`sm:col-span-5 rounded-2xl bg-white dark:bg-[#111827] border-2 p-5 flex items-center gap-3.5 ${
+            className={`sm:col-span-5 rounded-2xl bg-white dark:bg-[#101b18] border-2 p-5 flex items-center gap-3.5 ${
               state.opponent
                 ? "border-[#15803D]"
-                : "border-dashed border-[#CBD5E1] dark:border-[#334155]"
+                : "border-dashed border-[#C3D2C8] dark:border-[#2d423c]"
             }`}
           >
             {state.opponent ? (
@@ -360,7 +360,7 @@ export function DuelRoomClient({ initialState, currentUserId }: DuelRoomClientPr
                   <span className="inline-block px-2 py-0.5 rounded text-[10px] font-extrabold bg-[#DCFCE7] dark:bg-green-950/60 text-[#15803D] dark:text-[#4ADE80]">
                     PENANTANG {isOpponent ? "(KAMU)" : ""}
                   </span>
-                  <p className="font-extrabold text-base text-[#0F172A] dark:text-white truncate mt-0.5">
+                  <p className="font-extrabold text-base text-[#0D1F1B] dark:text-white truncate mt-0.5">
                     {state.opponent.name}
                   </p>
                   <p className="text-xs text-[#15803D] dark:text-[#4ADE80] font-semibold">
@@ -370,10 +370,10 @@ export function DuelRoomClient({ initialState, currentUserId }: DuelRoomClientPr
               </>
             ) : (
               <div className="w-full text-center sm:text-left space-y-1">
-                <p className="text-sm font-extrabold text-[#475569] dark:text-[#94A3B8]">
+                <p className="text-sm font-extrabold text-[#49605a] dark:text-[#95ADA5]">
                   Menunggu Lawan Gabung...
                 </p>
-                <p className="text-xs text-[#64748B] dark:text-slate-400">
+                <p className="text-xs text-[#536B64] dark:text-slate-400">
                   Bagikan link atau kode di atas agar temanmu masuk otomatis ke sini.
                 </p>
               </div>
@@ -391,13 +391,13 @@ export function DuelRoomClient({ initialState, currentUserId }: DuelRoomClientPr
         )}
 
         {/* Role Action Footer */}
-        <div className="bg-white dark:bg-[#111827] border border-[#DCE4F0] dark:border-[#263348] rounded-2xl p-5 flex flex-col sm:flex-row items-center justify-between gap-3">
+        <div className="bg-white dark:bg-[#101b18] border border-[#DDE6E0] dark:border-[#223630] rounded-2xl p-5 flex flex-col sm:flex-row items-center justify-between gap-3">
           {canJoin ? (
             <button
               type="button"
               disabled={actionBusy}
               onClick={handleJoinRoom}
-              className="w-full min-h-[48px] rounded-xl bg-[#1D5CE5] hover:bg-[#174AC0] disabled:opacity-60 text-white text-sm sm:text-base font-extrabold transition-colors"
+              className="w-full min-h-[48px] rounded-xl bg-[#117560] hover:bg-[#0A5042] disabled:opacity-60 text-white text-sm sm:text-base font-extrabold transition-colors"
             >
               {actionBusy ? "Bergabung ke room..." : "Gabung Duel Sekarang!"}
             </button>
@@ -416,25 +416,25 @@ export function DuelRoomClient({ initialState, currentUserId }: DuelRoomClientPr
               </button>
             </>
           ) : isOpponent ? (
-            <p className="text-sm font-semibold text-[#174AC0] dark:text-[#60A5FA] text-center w-full">
+            <p className="text-sm font-semibold text-[#0A5042] dark:text-[#5EEAD4] text-center w-full">
               Kamu sudah siap di lobby! Menunggu {state.host.name} menekan Mulai Duel...
             </p>
           ) : isHost ? (
             <div className="w-full flex flex-col sm:flex-row items-center justify-between gap-3">
-              <p className="text-xs sm:text-sm text-[#475569] dark:text-[#94A3B8]">
+              <p className="text-xs sm:text-sm text-[#49605a] dark:text-[#95ADA5]">
                 Halaman ini ter-update otomatis setiap detik begitu lawan masuk.
               </p>
               <button
                 type="button"
                 disabled={actionBusy}
                 onClick={handleCancelRoom}
-                className="min-h-[44px] px-4 rounded-xl border border-[#DCE4F0] dark:border-[#263348] text-xs font-bold text-[#B91C1C] dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/40"
+                className="min-h-[44px] px-4 rounded-xl border border-[#DDE6E0] dark:border-[#223630] text-xs font-bold text-[#B91C1C] dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/40"
               >
                 Batalkan Room
               </button>
             </div>
           ) : (
-            <p className="text-sm text-[#475569] dark:text-[#94A3B8] text-center w-full">
+            <p className="text-sm text-[#49605a] dark:text-[#95ADA5] text-center w-full">
               Room ini sudah terisi penuh oleh 2 peserta.
             </p>
           )}
@@ -447,11 +447,11 @@ export function DuelRoomClient({ initialState, currentUserId }: DuelRoomClientPr
   if (state.status === "COUNTDOWN") {
     const countNum = Math.max(1, Math.ceil(displayCountdownMs / 1000));
     return (
-      <div className="max-w-lg mx-auto rounded-2xl bg-[#121728] text-white p-10 text-center space-y-4">
-        <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-[#D9FA4D]">
+      <div className="max-w-lg mx-auto rounded-2xl bg-[#0a1f1b] text-white p-10 text-center space-y-4">
+        <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-[#5EEAD4]">
           {state.host.name} VS {state.opponent?.name}
         </p>
-        <p className="text-7xl font-extrabold text-[#D9FA4D] tabular-nums leading-none">
+        <p className="text-7xl font-extrabold text-[#5EEAD4] tabular-nums leading-none">
           {displayCountdownMs <= 150 ? "GAS!" : countNum}
         </p>
         <p className="text-sm text-slate-300">
@@ -475,10 +475,10 @@ export function DuelRoomClient({ initialState, currentUserId }: DuelRoomClientPr
     return (
       <div className="max-w-4xl mx-auto space-y-4">
         {/* Sticky Dual-Race HUD */}
-        <section className="sticky top-16 z-20 rounded-2xl bg-white dark:bg-[#111827] border border-[#DCE4F0] dark:border-[#263348] p-3.5 sm:p-4 shadow-sm space-y-3">
+        <section className="sticky top-16 z-20 rounded-2xl bg-white dark:bg-[#101b18] border border-[#DDE6E0] dark:border-[#223630] p-3.5 sm:p-4 shadow-sm space-y-3">
           <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-2 min-w-0">
-              <span className="px-2.5 py-1 rounded-lg bg-[#121728] text-[#D9FA4D] font-mono text-xs font-extrabold shrink-0">
+              <span className="px-2.5 py-1 rounded-lg bg-[#0a1f1b] text-[#5EEAD4] font-mono text-xs font-extrabold shrink-0">
                 {state.code}
               </span>
               <span className="text-xs sm:text-sm font-extrabold truncate">
@@ -490,7 +490,7 @@ export function DuelRoomClient({ initialState, currentUserId }: DuelRoomClientPr
               className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full font-mono text-sm font-extrabold tabular-nums shrink-0 ${
                 urgent
                   ? "bg-[#FEE2E2] text-[#B91C1C] dark:bg-red-950/70 dark:text-red-300 animate-pulse"
-                  : "bg-[#E8F1FD] text-[#174AC0] dark:bg-[#172554] dark:text-[#93C5FD]"
+                  : "bg-[#E6F4F0] text-[#0A5042] dark:bg-[#102b25] dark:text-[#5EEAD4]"
               }`}
             >
               <IconClock className="w-4 h-4" />
@@ -502,16 +502,16 @@ export function DuelRoomClient({ initialState, currentUserId }: DuelRoomClientPr
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
             <div className="space-y-1">
               <div className="flex items-center justify-between font-bold">
-                <span className="text-[#1D5CE5] dark:text-[#60A5FA] truncate">
+                <span className="text-[#117560] dark:text-[#5EEAD4] truncate">
                   Kamu ({me?.name})
                 </span>
                 <span className="tabular-nums">
                   {myAnsweredCount}/{total}
                 </span>
               </div>
-              <div className="h-2 rounded-full bg-[#E2E8F0] dark:bg-slate-800 overflow-hidden">
+              <div className="h-2 rounded-full bg-[#DDE6E0] dark:bg-slate-800 overflow-hidden">
                 <div
-                  className="h-full rounded-full bg-[#1D5CE5] transition-all duration-300"
+                  className="h-full rounded-full bg-[#117560] transition-all duration-300"
                   style={{ width: `${myPct}%` }}
                 />
               </div>
@@ -526,7 +526,7 @@ export function DuelRoomClient({ initialState, currentUserId }: DuelRoomClientPr
                   {rivalAnswered}/{total}
                 </span>
               </div>
-              <div className="h-2 rounded-full bg-[#E2E8F0] dark:bg-slate-800 overflow-hidden">
+              <div className="h-2 rounded-full bg-[#DDE6E0] dark:bg-slate-800 overflow-hidden">
                 <div
                   className="h-full rounded-full bg-rose-500 transition-all duration-300"
                   style={{ width: `${rivalPct}%` }}
@@ -548,10 +548,10 @@ export function DuelRoomClient({ initialState, currentUserId }: DuelRoomClientPr
                 onClick={() => setActiveIndex(idx)}
                 className={`min-w-[40px] min-h-[40px] px-2.5 rounded-xl text-xs font-extrabold tabular-nums border transition-colors ${
                   isCurrent
-                    ? "border-[#1D5CE5] bg-[#1D5CE5] text-white"
+                    ? "border-[#117560] bg-[#117560] text-white"
                     : isDone
                       ? "border-[#15803D] bg-[#DCFCE7] dark:bg-green-950/60 text-[#15803D] dark:text-[#4ADE80]"
-                      : "border-[#DCE4F0] dark:border-[#263348] bg-white dark:bg-[#111827] text-[#475569] dark:text-[#94A3B8]"
+                      : "border-[#DDE6E0] dark:border-[#223630] bg-white dark:bg-[#101b18] text-[#49605a] dark:text-[#95ADA5]"
                 }`}
               >
                 {idx + 1}
@@ -562,13 +562,13 @@ export function DuelRoomClient({ initialState, currentUserId }: DuelRoomClientPr
 
         {/* Active Question Card */}
         {currentQ && (
-          <article className="bg-white dark:bg-[#111827] border border-[#DCE4F0] dark:border-[#263348] rounded-2xl p-5 sm:p-6 space-y-5">
+          <article className="bg-white dark:bg-[#101b18] border border-[#DDE6E0] dark:border-[#223630] rounded-2xl p-5 sm:p-6 space-y-5">
             <div className="flex items-center justify-between gap-2 flex-wrap">
               <div className="flex items-center gap-2">
-                <span className="px-2.5 py-0.5 rounded-full bg-[#E8F1FD] dark:bg-[#172554] text-[#174AC0] dark:text-[#60A5FA] text-xs font-extrabold">
+                <span className="px-2.5 py-0.5 rounded-full bg-[#E6F4F0] dark:bg-[#102b25] text-[#0A5042] dark:text-[#5EEAD4] text-xs font-extrabold">
                   Soal {activeIndex + 1}/{total} • {currentQ.subtestCode}
                 </span>
-                <span className="text-xs font-semibold text-[#475569] dark:text-[#94A3B8]">
+                <span className="text-xs font-semibold text-[#49605a] dark:text-[#95ADA5]">
                   {currentQ.topicName}
                 </span>
               </div>
@@ -595,8 +595,8 @@ export function DuelRoomClient({ initialState, currentUserId }: DuelRoomClientPr
                           aria-label={`Opsi ${opt.label}: ${opt.content}`}
                           className={`p-2.5 rounded-xl border transition-all ${
                             isPicked
-                              ? "border-[#1D5CE5] bg-[#E8F1FD] dark:bg-[#172554] ring-2 ring-[#1D5CE5]"
-                              : "border-[#DCE4F0] dark:border-[#263348] bg-[#F8FAFC] dark:bg-[#0B1120] hover:border-[#1D5CE5]"
+                              ? "border-[#117560] bg-[#E6F4F0] dark:bg-[#102b25] ring-2 ring-[#117560]"
+                              : "border-[#DDE6E0] dark:border-[#223630] bg-[#F8FAF9] dark:bg-[#08110F] hover:border-[#117560]"
                           }`}
                         >
                           <VisualOptionContent
@@ -623,8 +623,8 @@ export function DuelRoomClient({ initialState, currentUserId }: DuelRoomClientPr
                         onClick={() => handleSelectAnswer(currentQ.id, opt.id)}
                         className={`w-full text-left min-h-[48px] px-4 py-2.5 rounded-xl border text-xs sm:text-sm transition-colors ${
                           isPicked
-                            ? "border-[#1D5CE5] bg-[#E8F1FD] dark:bg-[#172554] ring-1 ring-[#1D5CE5] font-semibold"
-                            : "border-[#DCE4F0] dark:border-[#263348] bg-[#F8FAFC] dark:bg-[#0B1120] hover:border-[#1D5CE5]"
+                            ? "border-[#117560] bg-[#E6F4F0] dark:bg-[#102b25] ring-1 ring-[#117560] font-semibold"
+                            : "border-[#DDE6E0] dark:border-[#223630] bg-[#F8FAF9] dark:bg-[#08110F] hover:border-[#117560]"
                         }`}
                       >
                         <strong className="mr-1.5">{opt.label}.</strong>
@@ -659,7 +659,7 @@ export function DuelRoomClient({ initialState, currentUserId }: DuelRoomClientPr
               <button
                 type="button"
                 onClick={() => setConfirmSubmit(false)}
-                className="min-h-[44px] px-4 rounded-lg bg-white dark:bg-slate-800 border border-[#DCE4F0] dark:border-slate-700 text-xs font-bold"
+                className="min-h-[44px] px-4 rounded-lg bg-white dark:bg-slate-800 border border-[#DDE6E0] dark:border-slate-700 text-xs font-bold"
               >
                 Lanjut Jawab
               </button>
@@ -681,7 +681,7 @@ export function DuelRoomClient({ initialState, currentUserId }: DuelRoomClientPr
             type="button"
             disabled={activeIndex === 0}
             onClick={() => setActiveIndex((i) => Math.max(0, i - 1))}
-            className="min-h-[46px] px-5 rounded-xl border border-[#DCE4F0] dark:border-[#263348] bg-white dark:bg-[#111827] disabled:opacity-45 text-xs sm:text-sm font-bold"
+            className="min-h-[46px] px-5 rounded-xl border border-[#DDE6E0] dark:border-[#223630] bg-white dark:bg-[#101b18] disabled:opacity-45 text-xs sm:text-sm font-bold"
           >
             Sebelumnya
           </button>
@@ -690,7 +690,7 @@ export function DuelRoomClient({ initialState, currentUserId }: DuelRoomClientPr
             <button
               type="button"
               onClick={() => setActiveIndex((i) => Math.min(total - 1, i + 1))}
-              className="min-h-[46px] px-6 rounded-xl bg-[#1D5CE5] hover:bg-[#174AC0] text-white text-xs sm:text-sm font-extrabold"
+              className="min-h-[46px] px-6 rounded-xl bg-[#117560] hover:bg-[#0A5042] text-white text-xs sm:text-sm font-extrabold"
             >
               Soal Berikutnya
             </button>
@@ -719,14 +719,14 @@ export function DuelRoomClient({ initialState, currentUserId }: DuelRoomClientPr
   const oppDisplay = rival ?? state.opponent;
 
   const outcomeBannerCls = !isCompleted
-    ? "bg-[#121728] text-white"
+    ? "bg-[#0a1f1b] text-white"
     : iWon
       ? "bg-[#14532D] text-white"
       : isDraw
-        ? "bg-[#1E293B] text-white"
+        ? "bg-[#182723] text-white"
         : iLost
           ? "bg-[#7F1D1D] text-white"
-          : "bg-[#121728] text-white";
+          : "bg-[#0a1f1b] text-white";
 
   const outcomeBadge = !isCompleted
     ? "JAWABANMU SUDAH DIKUNCI"
@@ -756,13 +756,13 @@ export function DuelRoomClient({ initialState, currentUserId }: DuelRoomClientPr
     <div className="max-w-4xl mx-auto space-y-6">
       {/* Rematch Banner when opponent already spawned next room */}
       {state.rematchCode && (
-        <div className="rounded-2xl bg-[#D9FA4D] text-[#111318] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div className="rounded-2xl bg-[#5EEAD4] text-[#0d1f1b] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <p className="text-sm font-extrabold">
             Tantang Ulang tersedia! Room Rematch <span className="font-mono">{state.rematchCode}</span> sudah siap.
           </p>
           <Link
             href={`/duel/${state.rematchCode}`}
-            className="inline-flex items-center justify-center min-h-[44px] px-5 rounded-xl bg-[#121728] text-white text-xs sm:text-sm font-extrabold shrink-0"
+            className="inline-flex items-center justify-center min-h-[44px] px-5 rounded-xl bg-[#0a1f1b] text-white text-xs sm:text-sm font-extrabold shrink-0"
           >
             Masuk Room Rematch
           </Link>
@@ -773,7 +773,7 @@ export function DuelRoomClient({ initialState, currentUserId }: DuelRoomClientPr
       <section className={`rounded-2xl p-6 sm:p-7 space-y-5 ${outcomeBannerCls}`}>
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="space-y-1">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#D9FA4D] text-[#111318] text-xs font-extrabold">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#5EEAD4] text-[#0d1f1b] text-xs font-extrabold">
               <IconTrophy className="w-3.5 h-3.5" />
               <span>{outcomeBadge}</span>
             </span>
@@ -787,7 +787,7 @@ export function DuelRoomClient({ initialState, currentUserId }: DuelRoomClientPr
           {!isCompleted && oppDisplay && (
             <div className="rounded-xl bg-white/10 px-4 py-3 text-xs shrink-0">
               <p className="text-white/80">Progres {oppDisplay.name}:</p>
-              <p className="text-lg font-extrabold text-[#D9FA4D] tabular-nums">
+              <p className="text-lg font-extrabold text-[#5EEAD4] tabular-nums">
                 {oppDisplay.answeredCount}/{state.questionCount} soal
               </p>
             </div>
@@ -798,7 +798,7 @@ export function DuelRoomClient({ initialState, currentUserId }: DuelRoomClientPr
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
           <div className="rounded-2xl bg-white/10 border border-white/15 p-4 flex items-center justify-between gap-3">
             <div className="min-w-0">
-              <p className="text-xs font-bold text-[#D9FA4D]">
+              <p className="text-xs font-bold text-[#5EEAD4]">
                 {isParticipant ? "SKOR KAMU" : "HOST"}
               </p>
               <p className="text-base font-extrabold truncate">{myDisplay.name}</p>
@@ -841,7 +841,7 @@ export function DuelRoomClient({ initialState, currentUserId }: DuelRoomClientPr
               type="button"
               disabled={actionBusy}
               onClick={handleRematch}
-              className="min-h-[44px] px-5 rounded-xl bg-[#D9FA4D] hover:bg-[#C8F03A] text-[#111318] text-xs sm:text-sm font-extrabold transition-colors"
+              className="min-h-[44px] px-5 rounded-xl bg-[#5EEAD4] hover:bg-[#2DD4BF] text-[#0d1f1b] text-xs sm:text-sm font-extrabold transition-colors"
             >
               {actionBusy ? "Menyiapkan..." : "Tantang Ulang (Rematch)"}
             </button>
@@ -918,7 +918,7 @@ export function DuelRoomClient({ initialState, currentUserId }: DuelRoomClientPr
       {/* Full Answer Breakdown & Pembahasan */}
       {state.questions.length > 0 && (
         <section className="space-y-4">
-          <h3 className="text-lg font-extrabold text-[#0F172A] dark:text-white">
+          <h3 className="text-lg font-extrabold text-[#0D1F1B] dark:text-white">
             Pembahasan Soal ({state.questions.length} Butir)
           </h3>
 
@@ -934,14 +934,14 @@ export function DuelRoomClient({ initialState, currentUserId }: DuelRoomClientPr
             return (
               <article
                 key={q.id}
-                className="bg-white dark:bg-[#111827] border border-[#DCE4F0] dark:border-[#263348] rounded-2xl p-5 space-y-4"
+                className="bg-white dark:bg-[#101b18] border border-[#DDE6E0] dark:border-[#223630] rounded-2xl p-5 space-y-4"
               >
                 <div className="flex items-center justify-between gap-2 flex-wrap">
                   <div className="flex items-center gap-2 flex-wrap">
-                    <span className="px-2.5 py-0.5 rounded-full bg-[#E8F1FD] dark:bg-[#172554] text-[#174AC0] dark:text-[#60A5FA] text-xs font-extrabold">
+                    <span className="px-2.5 py-0.5 rounded-full bg-[#E6F4F0] dark:bg-[#102b25] text-[#0A5042] dark:text-[#5EEAD4] text-xs font-extrabold">
                       No. {idx + 1} • {q.subtestCode}
                     </span>
-                    <span className="text-xs font-semibold text-[#475569] dark:text-[#94A3B8]">
+                    <span className="text-xs font-semibold text-[#49605a] dark:text-[#95ADA5]">
                       {q.topicName}
                     </span>
                   </div>
@@ -957,7 +957,7 @@ export function DuelRoomClient({ initialState, currentUserId }: DuelRoomClientPr
                       Kamu: {myOptId ? `+${myWeight}` : "Kosong (+0)"}
                     </span>
                     {isCompleted && state.opponent && (
-                      <span className="px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-xs font-bold text-[#334155] dark:text-slate-200">
+                      <span className="px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-xs font-bold text-[#2d423c] dark:text-slate-200">
                         {oppDisplay?.name}: {oppOpt ? `${oppOpt.label} (+${oppOpt.scoreWeight ?? 0})` : "Kosong"}
                       </span>
                     )}
@@ -975,7 +975,7 @@ export function DuelRoomClient({ initialState, currentUserId }: DuelRoomClientPr
                       const isBest = opt.scoreWeight === maxWeight;
                       const isMine = myOptId === opt.id;
                       let cls =
-                        "border-[#DCE4F0] dark:border-[#263348] bg-[#F8FAFC] dark:bg-[#0B1120]";
+                        "border-[#DDE6E0] dark:border-[#223630] bg-[#F8FAF9] dark:bg-[#08110F]";
                       let tone: "default" | "selected" | "correct" | "wrong" = "default";
                       if (isBest) {
                         cls = "border-[#15803D] bg-[#DCFCE7] dark:bg-green-950/50 ring-1 ring-[#15803D]";
@@ -1004,7 +1004,7 @@ export function DuelRoomClient({ initialState, currentUserId }: DuelRoomClientPr
                       const isMine = myOptId === opt.id;
                       const isOpp = isCompleted && oppOptId === opt.id;
                       let cls =
-                        "border-[#DCE4F0] dark:border-[#263348] bg-[#F8FAFC] dark:bg-[#0B1120]";
+                        "border-[#DDE6E0] dark:border-[#223630] bg-[#F8FAF9] dark:bg-[#08110F]";
                       if (isBest) {
                         cls =
                           "border-[#15803D] bg-[#DCFCE7] dark:bg-green-950/50 text-[#14532D] dark:text-[#4ADE80] font-semibold";
@@ -1041,8 +1041,8 @@ export function DuelRoomClient({ initialState, currentUserId }: DuelRoomClientPr
                 )}
 
                 {q.explanation && (
-                  <div className="rounded-xl bg-[#EEF4FF] dark:bg-[#172554]/70 border border-[#C7DCFC] dark:border-[#263E7A] p-3.5 text-xs sm:text-sm leading-relaxed text-[#1E293B] dark:text-slate-200">
-                    <strong className="text-[#174AC0] dark:text-[#93C5FD]">Pembahasan: </strong>
+                  <div className="rounded-xl bg-[#E6F4F0] dark:bg-[#102b25]/70 border border-[#E4F5EF] dark:border-[#153830] p-3.5 text-xs sm:text-sm leading-relaxed text-[#182723] dark:text-slate-200">
+                    <strong className="text-[#0A5042] dark:text-[#5EEAD4]">Pembahasan: </strong>
                     {q.explanation}
                   </div>
                 )}

@@ -11,9 +11,9 @@ import {
   ShapeSpec,
 } from "@/lib/figural/types";
 
-const INK = "#111827";
-const MUTED = "#64748B";
-const ACCENT = "#1D5CE5";
+const INK = "#101b18";
+const MUTED = "#536B64";
+const ACCENT = "#117560";
 const RED = "#DC2626";
 
 function resolveFill(fill?: ShapeFill): string {
@@ -21,9 +21,9 @@ function resolveFill(fill?: ShapeFill): string {
     case "white":
       return "#FFFFFF";
     case "gray":
-      return "#94A3B8";
+      return "#95ADA5";
     case "blue":
-      return "#1D5CE5";
+      return "#117560";
     case "red":
       return "#DC2626";
     case "black":
@@ -293,12 +293,12 @@ export function renderShape(shape: ShapeSpec, cx: number, cy: number, baseR = 18
             {/* top */}
             <polygon
               points={`${cx - s + dx},${cy - s - dy} ${cx + s + dx},${cy - s - dy} ${cx + s},${cy - s} ${cx - s},${cy - s}`}
-              fill="#F1F5F9"
+              fill="#EDF2EF"
             />
             {/* right */}
             <polygon
               points={`${cx + s},${cy - s} ${cx + s + dx},${cy - s - dy} ${cx + s + dx},${cy + s - dy} ${cx + s},${cy + s}`}
-              fill="#CBD5E1"
+              fill="#C3D2C8"
             />
             {/* front */}
             <rect x={cx - s} y={cy - s} width={s * 2} height={s * 2} fill="#FFFFFF" />
@@ -314,11 +314,11 @@ export function renderShape(shape: ShapeSpec, cx: number, cy: number, baseR = 18
           <g stroke={INK} strokeWidth={sw * 0.85} strokeLinejoin="round">
             <polygon
               points={`${cx - w + dx},${cy - h - dy} ${cx + w + dx},${cy - h - dy} ${cx + w},${cy - h} ${cx - w},${cy - h}`}
-              fill="#F1F5F9"
+              fill="#EDF2EF"
             />
             <polygon
               points={`${cx + w},${cy - h} ${cx + w + dx},${cy - h - dy} ${cx + w + dx},${cy + h - dy} ${cx + w},${cy + h}`}
-              fill="#CBD5E1"
+              fill="#C3D2C8"
             />
             <rect x={cx - w} y={cy - h} width={w * 2} height={h * 2} fill="#FFFFFF" />
           </g>
@@ -334,7 +334,7 @@ export function renderShape(shape: ShapeSpec, cx: number, cy: number, baseR = 18
               d={`M ${cx - rx},${cy - h / 2} L ${cx - rx},${cy + h / 2} A ${rx},${ry} 0 0 0 ${cx + rx},${cy + h / 2} L ${cx + rx},${cy - h / 2} Z`}
               fill="#FFFFFF"
             />
-            <ellipse cx={cx} cy={cy - h / 2} rx={rx} ry={ry} fill="#E2E8F0" />
+            <ellipse cx={cx} cy={cy - h / 2} rx={rx} ry={ry} fill="#DDE6E0" />
             <path
               d={`M ${cx - rx},${cy + h / 2} A ${rx},${ry} 0 0 1 ${cx + rx},${cy + h / 2}`}
               fill="none"
@@ -379,7 +379,7 @@ export function renderShape(shape: ShapeSpec, cx: number, cy: number, baseR = 18
             />
             <polygon
               points={`${cx - r * 0.15},${cy - r * 0.78} ${cx + r * 0.42},${cy - r * 1.02} ${cx + r * 1.04},${cy + r * 0.55} ${cx + r * 0.52},${cy + r * 0.82}`}
-              fill="#CBD5E1"
+              fill="#C3D2C8"
             />
           </g>
         );
@@ -392,7 +392,7 @@ export function renderShape(shape: ShapeSpec, cx: number, cy: number, baseR = 18
             />
             <polygon
               points={`${cx},${cy - r * 1.05} ${cx + r * 0.9},${cy - r * 0.6} ${cx + r * 0.55},${cy - r * 0.2} ${cx - r * 0.55},${cy - r * 0.2} ${cx - r * 0.9},${cy - r * 0.6}`}
-              fill="#E2E8F0"
+              fill="#DDE6E0"
             />
             <line x1={cx - r * 0.55} y1={cy - r * 0.2} x2={cx - r * 0.55} y2={cy + r * 0.82} />
             <line x1={cx + r * 0.55} y1={cy - r * 0.2} x2={cx + r * 0.55} y2={cy + r * 0.82} />
@@ -407,7 +407,7 @@ export function renderShape(shape: ShapeSpec, cx: number, cy: number, baseR = 18
             />
             <polygon
               points={`${cx},${cy - r * 1.05} ${cx + r * 0.12},${cy + r * 0.95} ${cx + r * 0.98},${cy + r * 0.55}`}
-              fill="#CBD5E1"
+              fill="#C3D2C8"
             />
             <line x1={cx - r * 0.95} y1={cy + r * 0.72} x2={cx + r * 0.98} y2={cy + r * 0.55} strokeDasharray="3 3" stroke={MUTED} />
           </g>
@@ -421,7 +421,7 @@ export function renderShape(shape: ShapeSpec, cx: number, cy: number, baseR = 18
             />
             <polygon
               points={`${cx},${cy - r * 1.05} ${cx + r * 0.18},${cy + r * 0.95} ${cx + r * 1.02},${cy + r * 0.45}`}
-              fill="#CBD5E1"
+              fill="#C3D2C8"
             />
             <line x1={cx - r * 0.98} y1={cy + r * 0.65} x2={cx - r * 0.12} y2={cy + r * 0.25} strokeDasharray="3 3" stroke={MUTED} />
             <line x1={cx - r * 0.12} y1={cy + r * 0.25} x2={cx + r * 1.02} y2={cy + r * 0.45} strokeDasharray="3 3" stroke={MUTED} />
@@ -437,11 +437,11 @@ export function renderShape(shape: ShapeSpec, cx: number, cy: number, baseR = 18
             />
             <polygon
               points={`${cx},${cy - r * 1.08} ${cx - r * 0.4},${cy + r * 0.92} ${cx + r * 0.45},${cy + r * 0.92}`}
-              fill="#F1F5F9"
+              fill="#EDF2EF"
             />
             <polygon
               points={`${cx},${cy - r * 1.08} ${cx + r * 0.45},${cy + r * 0.92} ${cx + r * 1.02},${cy + r * 0.55}`}
-              fill="#CBD5E1"
+              fill="#C3D2C8"
             />
           </g>
         );
@@ -449,9 +449,9 @@ export function renderShape(shape: ShapeSpec, cx: number, cy: number, baseR = 18
         return (
           <g stroke={INK} strokeWidth={sw * 0.85} strokeLinejoin="round">
             <polygon points={`${cx},${cy - r * 1.08} ${cx - r * 0.95},${cy} ${cx + r * 0.1},${cy + r * 0.25}`} fill="#FFFFFF" />
-            <polygon points={`${cx},${cy - r * 1.08} ${cx + r * 0.1},${cy + r * 0.25} ${cx + r * 0.95},${cy}`} fill="#CBD5E1" />
-            <polygon points={`${cx},${cy + r * 1.08} ${cx - r * 0.95},${cy} ${cx + r * 0.1},${cy + r * 0.25}`} fill="#F1F5F9" />
-            <polygon points={`${cx},${cy + r * 1.08} ${cx + r * 0.1},${cy + r * 0.25} ${cx + r * 0.95},${cy}`} fill="#94A3B8" />
+            <polygon points={`${cx},${cy - r * 1.08} ${cx + r * 0.1},${cy + r * 0.25} ${cx + r * 0.95},${cy}`} fill="#C3D2C8" />
+            <polygon points={`${cx},${cy + r * 1.08} ${cx - r * 0.95},${cy} ${cx + r * 0.1},${cy + r * 0.25}`} fill="#EDF2EF" />
+            <polygon points={`${cx},${cy + r * 1.08} ${cx + r * 0.1},${cy + r * 0.25} ${cx + r * 0.95},${cy}`} fill="#95ADA5" />
           </g>
         );
       case "letter":
@@ -654,7 +654,7 @@ export function renderCellInner(cell: CellSpec, size = 64): React.ReactNode {
       const has = (s: "T" | "B" | "L" | "R") => cell.sides.includes(s);
       return (
         <g>
-          <rect x={p} y={p} width={f - p} height={f - p} fill="none" stroke="#E2E8F0" strokeWidth={1.4} strokeDasharray="3 3" />
+          <rect x={p} y={p} width={f - p} height={f - p} fill="none" stroke="#DDE6E0" strokeWidth={1.4} strokeDasharray="3 3" />
           <g stroke={INK} strokeWidth={4} strokeLinecap="round">
             {has("T") && <line x1={p} y1={p} x2={f} y2={p} />}
             {has("B") && <line x1={p} y1={f} x2={f} y2={f} />}
@@ -728,7 +728,7 @@ export function renderCellInner(cell: CellSpec, size = 64): React.ReactNode {
       return (
         <g>
           {cell.gridLines && (
-            <g stroke="#CBD5E1" strokeWidth={1.2} strokeDasharray="3 2">
+            <g stroke="#C3D2C8" strokeWidth={1.2} strokeDasharray="3 2">
               <line x1={mid} y1={4} x2={mid} y2={size - 4} />
               <line x1={4} y1={mid} x2={size - 4} y2={mid} />
             </g>
@@ -788,11 +788,11 @@ export function renderCellInner(cell: CellSpec, size = 64): React.ReactNode {
           <g stroke={INK} strokeWidth={1.8} strokeLinejoin="round">
             <polygon
               points={`${cx - s},${cy - s} ${cx - s + dx},${cy - s - dy} ${cx + s + dx},${cy - s - dy} ${cx + s},${cy - s}`}
-              fill="#F8FAFC"
+              fill="#F8FAF9"
             />
             <polygon
               points={`${cx + s},${cy - s} ${cx + s + dx},${cy - s - dy} ${cx + s + dx},${cy + s - dy} ${cx + s},${cy + s}`}
-              fill="#E2E8F0"
+              fill="#DDE6E0"
             />
             <rect x={cx - s} y={cy - s} width={s * 2} height={s * 2} fill="#FFFFFF" />
           </g>
@@ -954,7 +954,7 @@ function renderClockSvg(hour: number, minute: number, mirrored?: boolean, showAn
             Bayangan Cermin
           </text>
           <line x1={126} y1={10} x2={126} y2={116} stroke={ACCENT} strokeWidth={2.5} strokeDasharray="5 4" />
-          <circle cx={188} cy={cy} r={r} fill="#F8FAFC" stroke={INK} strokeWidth={2.2} strokeDasharray="4 3" />
+          <circle cx={188} cy={cy} r={r} fill="#F8FAF9" stroke={INK} strokeWidth={2.2} strokeDasharray="4 3" />
           <text x={188} y={cy + 12} textAnchor="middle" fontSize="34" fontWeight="900" fill={INK}>
             ?
           </text>
@@ -967,7 +967,7 @@ function renderClockSvg(hour: number, minute: number, mirrored?: boolean, showAn
   );
 }
 
-function renderIsoCubeGrid(nx: number, ny: number, nz: number, paintColor = "#93C5FD") {
+function renderIsoCubeGrid(nx: number, ny: number, nz: number, paintColor = "#5EEAD4") {
   // Isometric 3D block: width=nx (right-down), depth=ny (left-down), height=nz (up)
   const scale = Math.min(24, 96 / Math.max(nx + ny, nz * 1.6));
   const cos30 = 0.866;
@@ -1066,7 +1066,7 @@ function renderPyramidStepsSvg(levels: number) {
                 y={y}
                 width={34}
                 height={rowH}
-                fill={idx % 2 === 0 ? "#FFFFFF" : "#F1F5F9"}
+                fill={idx % 2 === 0 ? "#FFFFFF" : "#EDF2EF"}
                 stroke={INK}
                 strokeWidth={1.8}
               />
@@ -1099,8 +1099,8 @@ function renderDiceSvg(top: number, front: number, right?: number, rolls?: ("FRO
           const s = 42;
           return (
             <g key={idx}>
-              <polygon points={`${x},${y} ${x + 14},${y - 10} ${x + s + 14},${y - 10} ${x + s},${y}`} fill="#F1F5F9" stroke={INK} strokeWidth={1.8} />
-              <polygon points={`${x + s},${y} ${x + s + 14},${y - 10} ${x + s + 14},${y + s - 10} ${x + s},${y + s}`} fill="#CBD5E1" stroke={INK} strokeWidth={1.8} />
+              <polygon points={`${x},${y} ${x + 14},${y - 10} ${x + s + 14},${y - 10} ${x + s},${y}`} fill="#EDF2EF" stroke={INK} strokeWidth={1.8} />
+              <polygon points={`${x + s},${y} ${x + s + 14},${y - 10} ${x + s + 14},${y + s - 10} ${x + s},${y + s}`} fill="#C3D2C8" stroke={INK} strokeWidth={1.8} />
               <rect x={x} y={y} width={s} height={s} fill="#FFFFFF" stroke={INK} strokeWidth={2} />
               {idx === 0 && (
                 <text x={x + s / 2 + 7} y={y - 2} textAnchor="middle" fontSize="11" fontWeight="900" fill={ACCENT}>
@@ -1120,8 +1120,8 @@ function renderDiceSvg(top: number, front: number, right?: number, rolls?: ("FRO
   return (
     <svg viewBox="0 0 230 116" className="w-56 h-auto" aria-hidden="true">
       <g transform="translate(30,22)">
-        <polygon points="0,24 24,4 84,4 60,24" fill="#F8FAFC" stroke={INK} strokeWidth={2.2} strokeLinejoin="round" />
-        <polygon points="60,24 84,4 84,64 60,84" fill="#E2E8F0" stroke={INK} strokeWidth={2.2} strokeLinejoin="round" />
+        <polygon points="0,24 24,4 84,4 60,24" fill="#F8FAF9" stroke={INK} strokeWidth={2.2} strokeLinejoin="round" />
+        <polygon points="60,24 84,4 84,64 60,84" fill="#DDE6E0" stroke={INK} strokeWidth={2.2} strokeLinejoin="round" />
         <rect x="0" y="24" width="60" height="60" fill="#FFFFFF" stroke={INK} strokeWidth={2.2} />
         <text x="42" y="19" textAnchor="middle" fontSize="15" fontWeight="900" fill={ACCENT}>
           {top}
@@ -1143,7 +1143,7 @@ function renderDiceSvg(top: number, front: number, right?: number, rolls?: ("FRO
       </g>
       {rolls && rolls.length > 0 && (
         <g transform="translate(132, 30)">
-          <rect x="0" y="0" width="88" height="62" rx="10" fill="#EFF6FF" stroke="#93C5FD" strokeWidth={1.6} />
+          <rect x="0" y="0" width="88" height="62" rx="10" fill="#E6F4F0" stroke="#5EEAD4" strokeWidth={1.6} />
           <text x="44" y="19" textAnchor="middle" fontSize="10" fontWeight="800" fill={ACCENT}>
             DIGULINGKAN
           </text>
@@ -1209,7 +1209,7 @@ export const FiguralDiagramSvg: React.FC<{ spec: DiagramSpec }> = ({ spec }) => 
                       width={cellSize}
                       height={cellSize}
                       rx={hasOp ? 6 : 0}
-                      fill={cell.type === "qmark" ? "#F8FAFC" : "#FFFFFF"}
+                      fill={cell.type === "qmark" ? "#F8FAF9" : "#FFFFFF"}
                       stroke={INK}
                       strokeWidth={2.2}
                     />
@@ -1256,7 +1256,7 @@ export const FiguralDiagramSvg: React.FC<{ spec: DiagramSpec }> = ({ spec }) => 
                     width={cellSize}
                     height={cellSize}
                     rx={6}
-                    fill={cell.type === "qmark" ? "#F8FAFC" : "#FFFFFF"}
+                    fill={cell.type === "qmark" ? "#F8FAF9" : "#FFFFFF"}
                     stroke={INK}
                     strokeWidth={2.2}
                   />
@@ -1306,7 +1306,7 @@ export const FiguralDiagramSvg: React.FC<{ spec: DiagramSpec }> = ({ spec }) => 
                 width={box}
                 height={box}
                 rx={6}
-                fill={cell.type === "qmark" ? "#F8FAFC" : "#FFFFFF"}
+                fill={cell.type === "qmark" ? "#F8FAF9" : "#FFFFFF"}
                 stroke={INK}
                 strokeWidth={2.2}
               />
@@ -1335,7 +1335,7 @@ export const FiguralDiagramSvg: React.FC<{ spec: DiagramSpec }> = ({ spec }) => 
                 ))
               )}
               <line x1={8} y1={104} x2={122} y2={104} stroke={ACCENT} strokeWidth={2.6} strokeDasharray="6 4" />
-              <rect x={21} y={114} width={s * 2} height={s * 1.8} rx={6} fill="#F8FAFC" stroke={INK} strokeWidth={2} strokeDasharray="4 3" />
+              <rect x={21} y={114} width={s * 2} height={s * 1.8} rx={6} fill="#F8FAF9" stroke={INK} strokeWidth={2} strokeDasharray="4 3" />
               <text x={65} y={166} textAnchor="middle" fontSize="34" fontWeight="900" fill={INK}>?</text>
             </svg>
           );
@@ -1350,7 +1350,7 @@ export const FiguralDiagramSvg: React.FC<{ spec: DiagramSpec }> = ({ spec }) => 
             <rect x={6} y={10} width={bw} height={56} rx={6} fill="#FFFFFF" stroke={INK} strokeWidth={2.2} />
             {items.map((sh, i) => renderShape(sh, 14 + (i + 0.5) * ((bw - 16) / items.length), 38, 12, i))}
             <line x1={bw + 17} y1={4} x2={bw + 17} y2={72} stroke={ACCENT} strokeWidth={2.6} strokeDasharray="5 4" />
-            <rect x={bw + 28} y={10} width={bw} height={56} rx={6} fill="#F8FAFC" stroke={INK} strokeWidth={2} strokeDasharray="4 3" />
+            <rect x={bw + 28} y={10} width={bw} height={56} rx={6} fill="#F8FAF9" stroke={INK} strokeWidth={2} strokeDasharray="4 3" />
             <text x={bw + 28 + bw / 2} y={49} textAnchor="middle" fontSize="30" fontWeight="900" fill={INK}>?</text>
           </svg>
         );
@@ -1360,7 +1360,7 @@ export const FiguralDiagramSvg: React.FC<{ spec: DiagramSpec }> = ({ spec }) => 
           <rect x={12} y={8} width={bw} height={52} rx={6} fill="#FFFFFF" stroke={INK} strokeWidth={2.2} />
           {items.map((sh, i) => renderShape(sh, 20 + (i + 0.5) * ((bw - 16) / items.length), 34, 12, i))}
           <line x1={4} y1={74} x2={bw + 20} y2={74} stroke={ACCENT} strokeWidth={2.6} strokeDasharray="6 4" />
-          <rect x={12} y={88} width={bw} height={52} rx={6} fill="#F8FAFC" stroke={INK} strokeWidth={2} strokeDasharray="4 3" />
+          <rect x={12} y={88} width={bw} height={52} rx={6} fill="#F8FAF9" stroke={INK} strokeWidth={2} strokeDasharray="4 3" />
           <text x={12 + bw / 2} y={124} textAnchor="middle" fontSize="30" fontWeight="900" fill={INK}>?</text>
         </svg>
       );
@@ -1414,7 +1414,7 @@ export const FiguralDiagramSvg: React.FC<{ spec: DiagramSpec }> = ({ spec }) => 
                     y={0}
                     width={s}
                     height={s}
-                    fill={entry?.shaded ? INK : entry?.highlight ? "#EFF6FF" : "#FFFFFF"}
+                    fill={entry?.shaded ? INK : entry?.highlight ? "#E6F4F0" : "#FFFFFF"}
                     stroke={INK}
                     strokeWidth={2}
                   />
@@ -1456,7 +1456,7 @@ export const FiguralDiagramSvg: React.FC<{ spec: DiagramSpec }> = ({ spec }) => 
                 y={0}
                 width={s}
                 height={s}
-                fill={cell.highlight ? "#EFF6FF" : "#FFFFFF"}
+                fill={cell.highlight ? "#E6F4F0" : "#FFFFFF"}
                 stroke={cell.highlight ? ACCENT : INK}
                 strokeWidth={cell.highlight ? 2.6 : 2.1}
               />
@@ -1560,19 +1560,19 @@ export const FiguralDiagramSvg: React.FC<{ spec: DiagramSpec }> = ({ spec }) => 
                 <rect x={x} y={10} width={box} height={box} fill="#FFFFFF" stroke={INK} strokeWidth={2} />
                 {f === "V" && (
                   <>
-                    <rect x={x + box / 2} y={10} width={box / 2} height={box} fill="#E2E8F0" fillOpacity={0.65} />
+                    <rect x={x + box / 2} y={10} width={box / 2} height={box} fill="#DDE6E0" fillOpacity={0.65} />
                     <line x1={x + box / 2} y1={8} x2={x + box / 2} y2={68} stroke={ACCENT} strokeWidth={2} strokeDasharray="4 3" />
                   </>
                 )}
                 {f === "H" && (
                   <>
-                    <rect x={x} y={10 + box / 2} width={box} height={box / 2} fill="#E2E8F0" fillOpacity={0.65} />
+                    <rect x={x} y={10 + box / 2} width={box} height={box / 2} fill="#DDE6E0" fillOpacity={0.65} />
                     <line x1={x - 2} y1={10 + box / 2} x2={x + box + 2} y2={10 + box / 2} stroke={ACCENT} strokeWidth={2} strokeDasharray="4 3" />
                   </>
                 )}
                 {f === "D" && (
                   <>
-                    <polygon points={`${x},${10} ${x + box},${10 + box} ${x},${10 + box}`} fill="#E2E8F0" fillOpacity={0.65} />
+                    <polygon points={`${x},${10} ${x + box},${10 + box} ${x},${10 + box}`} fill="#DDE6E0" fillOpacity={0.65} />
                     <line x1={x} y1={10} x2={x + box} y2={10 + box} stroke={ACCENT} strokeWidth={2} strokeDasharray="4 3" />
                   </>
                 )}
@@ -1587,9 +1587,9 @@ export const FiguralDiagramSvg: React.FC<{ spec: DiagramSpec }> = ({ spec }) => 
             return (
               <g>
                 {spec.folds[0] === "D" ? (
-                  <polygon points={`${x},${10} ${x + box},${10} ${x + box},${10 + box}`} fill="#F8FAFC" stroke={INK} strokeWidth={2} />
+                  <polygon points={`${x},${10} ${x + box},${10} ${x + box},${10 + box}`} fill="#F8FAF9" stroke={INK} strokeWidth={2} />
                 ) : (
-                  <rect x={x + 8} y={18} width={box - 16} height={box - 16} fill="#F8FAFC" stroke={INK} strokeWidth={2} />
+                  <rect x={x + 8} y={18} width={box - 16} height={box - 16} fill="#F8FAF9" stroke={INK} strokeWidth={2} />
                 )}
                 {spec.punch === "center" && <circle cx={x + box / 2} cy={38} r={5} fill={RED} />}
                 {spec.punch === "center2" && (
@@ -1605,7 +1605,7 @@ export const FiguralDiagramSvg: React.FC<{ spec: DiagramSpec }> = ({ spec }) => 
                   <polygon points={`${x + 22},${32} ${x + 34},${44} ${x + 34},${32}`} fill={RED} />
                 )}
                 <text x={x + box + gap / 2} y={43} textAnchor="middle" fontSize="14" fontWeight="900" fill={MUTED}>→</text>
-                <rect x={qx} y={10} width={box} height={box} fill="#F8FAFC" stroke={INK} strokeWidth={2} strokeDasharray="4 3" />
+                <rect x={qx} y={10} width={box} height={box} fill="#F8FAF9" stroke={INK} strokeWidth={2} strokeDasharray="4 3" />
                 <text x={qx + box / 2} y={48} textAnchor="middle" fontSize="28" fontWeight="900" fill={INK}>?</text>
               </g>
             );
@@ -1697,7 +1697,7 @@ export const FiguralDiagramSvg: React.FC<{ spec: DiagramSpec }> = ({ spec }) => 
           </g>
           {spec.rotHint && (
             <g transform="translate(100, 18)">
-              <rect x={0} y={0} width={78} height={56} rx={8} fill="#EFF6FF" stroke="#93C5FD" strokeWidth={1.6} />
+              <rect x={0} y={0} width={78} height={56} rx={8} fill="#E6F4F0" stroke="#5EEAD4" strokeWidth={1.6} />
               <text x={39} y={24} textAnchor="middle" fontSize="18" fontWeight="900" fill={ACCENT}>
                 {spec.rotHint.dir === "CCW" ? "↺" : "↻"} {spec.rotHint.deg}°
               </text>
@@ -1724,11 +1724,11 @@ export const FiguralDiagramSvg: React.FC<{ spec: DiagramSpec }> = ({ spec }) => 
           </g>
           <line x1={84} y1={6} x2={84} y2={70} stroke={ACCENT} strokeWidth={2.4} strokeDasharray="4 3" />
           <text x={84} y={76} textAnchor="middle" fontSize="8.5" fontWeight="800" fill={ACCENT}>Cermin V</text>
-          <rect x={102} y={8} width={60} height={60} rx={6} fill="#F8FAFC" stroke={MUTED} strokeWidth={1.8} strokeDasharray="3 3" />
+          <rect x={102} y={8} width={60} height={60} rx={6} fill="#F8FAF9" stroke={MUTED} strokeWidth={1.8} strokeDasharray="3 3" />
           <text x={132} y={46} textAnchor="middle" fontSize="22" fontWeight="800" fill={MUTED}>1</text>
           <line x1={174} y1={38} x2={208} y2={38} stroke={ACCENT} strokeWidth={2.4} strokeDasharray="4 3" />
           <text x={191} y={29} textAnchor="middle" fontSize="8.5" fontWeight="800" fill={ACCENT}>Cermin H</text>
-          <rect x={220} y={8} width={60} height={60} rx={6} fill="#F8FAFC" stroke={INK} strokeWidth={2.2} strokeDasharray="4 3" />
+          <rect x={220} y={8} width={60} height={60} rx={6} fill="#F8FAF9" stroke={INK} strokeWidth={2.2} strokeDasharray="4 3" />
           <text x={250} y={48} textAnchor="middle" fontSize="30" fontWeight="900" fill={INK}>?</text>
         </svg>
       );
@@ -1740,18 +1740,18 @@ export const FiguralDiagramSvg: React.FC<{ spec: DiagramSpec }> = ({ spec }) => 
           .replace(/\^3\b/g, "³")
           .replace(/\^4\b/g, "⁴");
       return (
-        <div className="w-full min-w-[260px] max-w-[440px] text-[#0F172A]">
+        <div className="w-full min-w-[260px] max-w-[440px] text-[#0D1F1B]">
           {spec.note && (
-            <p className="text-xs font-bold text-[#1D5CE5] text-center mb-2">{spec.note}</p>
+            <p className="text-xs font-bold text-[#117560] text-center mb-2">{spec.note}</p>
           )}
-          <div className="grid grid-cols-2 border-2 border-[#0F172A] rounded-xl overflow-hidden text-center">
-            <div className="bg-[#0F172A] text-white py-2 px-3 text-sm font-extrabold border-r border-slate-600">
+          <div className="grid grid-cols-2 border-2 border-[#0D1F1B] rounded-xl overflow-hidden text-center">
+            <div className="bg-[#0D1F1B] text-white py-2 px-3 text-sm font-extrabold border-r border-slate-600">
               {spec.leftLabel}
             </div>
-            <div className="bg-[#0F172A] text-white py-2 px-3 text-sm font-extrabold">
+            <div className="bg-[#0D1F1B] text-white py-2 px-3 text-sm font-extrabold">
               {spec.rightLabel}
             </div>
-            <div className="bg-white py-3.5 px-3 text-sm sm:text-base font-extrabold border-r-2 border-[#0F172A] flex items-center justify-center">
+            <div className="bg-white py-3.5 px-3 text-sm sm:text-base font-extrabold border-r-2 border-[#0D1F1B] flex items-center justify-center">
               {formatMath(spec.leftValue)}
             </div>
             <div className="bg-white py-3.5 px-3 text-sm sm:text-base font-extrabold flex items-center justify-center">
@@ -1764,7 +1764,7 @@ export const FiguralDiagramSvg: React.FC<{ spec: DiagramSpec }> = ({ spec }) => 
 
     case "seriesTiles":
       return (
-        <div className="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2 py-0.5 text-[#0F172A]">
+        <div className="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2 py-0.5 text-[#0D1F1B]">
           {spec.items.map((item, idx) => {
             const isQ = item === "?" || item === "...";
             return (
@@ -1772,8 +1772,8 @@ export const FiguralDiagramSvg: React.FC<{ spec: DiagramSpec }> = ({ spec }) => 
                 <div
                   className={`min-w-[42px] h-[42px] px-2.5 rounded-lg border-2 flex items-center justify-center text-sm sm:text-base font-extrabold tabular-nums ${
                     isQ
-                      ? "border-[#1D5CE5] border-dashed bg-[#EFF6FF] text-[#1D5CE5]"
-                      : "border-[#0F172A] bg-white text-[#0F172A]"
+                      ? "border-[#117560] border-dashed bg-[#E6F4F0] text-[#117560]"
+                      : "border-[#0D1F1B] bg-white text-[#0D1F1B]"
                   }`}
                 >
                   {isQ ? "?" : item}
@@ -1792,7 +1792,7 @@ export const FiguralDiagramSvg: React.FC<{ spec: DiagramSpec }> = ({ spec }) => 
       if (spec.variant === "rect") {
         return (
           <svg viewBox="0 0 240 132" className="w-56 h-auto" aria-hidden="true">
-            <rect x={36} y={24} width={150} height={82} fill="#EFF6FF" stroke={INK} strokeWidth={2.4} />
+            <rect x={36} y={24} width={150} height={82} fill="#E6F4F0" stroke={INK} strokeWidth={2.4} />
             <text x={111} y={16} textAnchor="middle" fontSize="12" fontWeight="800" fill={ACCENT}>{L.w}</text>
             <text x={208} y={69} textAnchor="middle" fontSize="12" fontWeight="800" fill={ACCENT}>{L.h}</text>
             <text x={111} y={70} textAnchor="middle" fontSize="11" fontWeight="700" fill={MUTED}>{L.center ?? ""}</text>
@@ -1802,7 +1802,7 @@ export const FiguralDiagramSvg: React.FC<{ spec: DiagramSpec }> = ({ spec }) => 
       if (spec.variant === "rightTri") {
         return (
           <svg viewBox="0 0 230 140" className="w-52 h-auto" aria-hidden="true">
-            <polygon points="48,20 48,112 186,112" fill="#EFF6FF" stroke={INK} strokeWidth={2.4} strokeLinejoin="round" />
+            <polygon points="48,20 48,112 186,112" fill="#E6F4F0" stroke={INK} strokeWidth={2.4} strokeLinejoin="round" />
             <rect x={48} y={98} width={14} height={14} fill="none" stroke={INK} strokeWidth={1.8} />
             <text x={24} y={70} textAnchor="middle" fontSize="12" fontWeight="800" fill={ACCENT}>{L.h}</text>
             <text x={117} y={130} textAnchor="middle" fontSize="12" fontWeight="800" fill={ACCENT}>{L.b}</text>
@@ -1812,7 +1812,7 @@ export const FiguralDiagramSvg: React.FC<{ spec: DiagramSpec }> = ({ spec }) => 
       if (spec.variant === "circle") {
         return (
           <svg viewBox="0 0 180 136" className="w-44 h-auto" aria-hidden="true">
-            <circle cx={90} cy={68} r={50} fill="#EFF6FF" stroke={INK} strokeWidth={2.4} />
+            <circle cx={90} cy={68} r={50} fill="#E6F4F0" stroke={INK} strokeWidth={2.4} />
             <line x1={90} y1={68} x2={140} y2={68} stroke={ACCENT} strokeWidth={2.4} />
             <circle cx={90} cy={68} r={3.5} fill={INK} />
             <text x={115} y={60} textAnchor="middle" fontSize="11" fontWeight="800" fill={ACCENT}>{L.r}</text>
@@ -1822,7 +1822,7 @@ export const FiguralDiagramSvg: React.FC<{ spec: DiagramSpec }> = ({ spec }) => 
       if (spec.variant === "squareVsRect") {
         return (
           <svg viewBox="0 0 300 128" className="w-full max-w-[310px] h-auto" aria-hidden="true">
-            <rect x={24} y={24} width={76} height={76} fill="#EFF6FF" stroke={INK} strokeWidth={2.3} />
+            <rect x={24} y={24} width={76} height={76} fill="#E6F4F0" stroke={INK} strokeWidth={2.3} />
             <text x={62} y={66} textAnchor="middle" fontSize="15" fontWeight="900" fill={INK}>X</text>
             <text x={62} y={116} textAnchor="middle" fontSize="11" fontWeight="800" fill={ACCENT}>{L.xSide}</text>
             <text x={128} y={66} textAnchor="middle" fontSize="13" fontWeight="800" fill={MUTED}>vs</text>
@@ -1836,8 +1836,8 @@ export const FiguralDiagramSvg: React.FC<{ spec: DiagramSpec }> = ({ spec }) => 
       if (spec.variant === "cuboidDim") {
         return (
           <svg viewBox="0 0 246 146" className="w-60 h-auto" aria-hidden="true">
-            <polygon points="36,48 76,22 200,22 160,48" fill="#EFF6FF" stroke={INK} strokeWidth={2.2} strokeLinejoin="round" />
-            <polygon points="160,48 200,22 200,96 160,122" fill="#CBD5E1" stroke={INK} strokeWidth={2.2} strokeLinejoin="round" />
+            <polygon points="36,48 76,22 200,22 160,48" fill="#E6F4F0" stroke={INK} strokeWidth={2.2} strokeLinejoin="round" />
+            <polygon points="160,48 200,22 200,96 160,122" fill="#C3D2C8" stroke={INK} strokeWidth={2.2} strokeLinejoin="round" />
             <rect x={36} y={48} width={124} height={74} fill="#FFFFFF" stroke={INK} strokeWidth={2.2} />
             <text x={98} y={138} textAnchor="middle" fontSize="11.5" fontWeight="800" fill={ACCENT}>{L.p}</text>
             <text x={196} y={118} textAnchor="middle" fontSize="11.5" fontWeight="800" fill={ACCENT}>{L.l}</text>
@@ -1848,11 +1848,11 @@ export const FiguralDiagramSvg: React.FC<{ spec: DiagramSpec }> = ({ spec }) => 
       // venn2
       return (
         <svg viewBox="0 0 280 148" className="w-64 h-auto" aria-hidden="true">
-          <rect x={6} y={6} width={268} height={136} rx={10} fill="#F8FAFC" stroke={INK} strokeWidth={2} />
+          <rect x={6} y={6} width={268} height={136} rx={10} fill="#F8FAF9" stroke={INK} strokeWidth={2} />
           <text x={16} y={24} fontSize="10.5" fontWeight="800" fill={MUTED}>{L.total}</text>
-          <circle cx={108} cy={78} r={44} fill="#1D5CE5" fillOpacity={0.14} stroke="#1D5CE5" strokeWidth={2.3} />
+          <circle cx={108} cy={78} r={44} fill="#117560" fillOpacity={0.14} stroke="#117560" strokeWidth={2.3} />
           <circle cx={172} cy={78} r={44} fill="#16A34A" fillOpacity={0.14} stroke="#16A34A" strokeWidth={2.3} />
-          <text x={82} y={74} textAnchor="middle" fontSize="11" fontWeight="800" fill="#1D5CE5">{L.left}</text>
+          <text x={82} y={74} textAnchor="middle" fontSize="11" fontWeight="800" fill="#117560">{L.left}</text>
           <text x={82} y={88} textAnchor="middle" fontSize="11" fontWeight="800" fill={INK}>{L.leftVal}</text>
           <text x={198} y={74} textAnchor="middle" fontSize="11" fontWeight="800" fill="#15803D">{L.right}</text>
           <text x={198} y={88} textAnchor="middle" fontSize="11" fontWeight="800" fill={INK}>{L.rightVal}</text>
@@ -1863,7 +1863,7 @@ export const FiguralDiagramSvg: React.FC<{ spec: DiagramSpec }> = ({ spec }) => 
     }
 
     case "barChart": {
-      const palette = ["#1D5CE5", "#10B981", "#F59E0B", "#EF4444"];
+      const palette = ["#117560", "#10B981", "#F59E0B", "#EF4444"];
       const allVals = spec.series.flatMap((s) => s.values);
       const rawMax = spec.yMax ?? Math.max(...allVals, 10);
       const maxVal = Math.ceil((rawMax * 1.15) / 10) * 10;
@@ -1879,7 +1879,7 @@ export const FiguralDiagramSvg: React.FC<{ spec: DiagramSpec }> = ({ spec }) => 
       const barW = Math.min(28, (groupW * 0.68) / spec.series.length);
 
       return (
-        <div className="w-full max-w-[480px] text-[#0F172A]">
+        <div className="w-full max-w-[480px] text-[#0D1F1B]">
           <p className="text-xs sm:text-sm font-extrabold text-center mb-1.5">
             {spec.title} {spec.unit ? <span className="font-semibold text-slate-500">({spec.unit})</span> : null}
           </p>
@@ -1889,7 +1889,7 @@ export const FiguralDiagramSvg: React.FC<{ spec: DiagramSpec }> = ({ spec }) => 
               const val = Math.round(maxVal * t);
               return (
                 <g key={i}>
-                  <line x1={padL} y1={y} x2={padL + chartW} y2={y} stroke="#E2E8F0" strokeWidth={1.2} />
+                  <line x1={padL} y1={y} x2={padL + chartW} y2={y} stroke="#DDE6E0" strokeWidth={1.2} />
                   <text x={padL - 6} y={y + 3.5} textAnchor="end" fontSize="9.5" fontWeight="700" fill={MUTED}>
                     {val}
                   </text>
@@ -1943,7 +1943,7 @@ export const FiguralDiagramSvg: React.FC<{ spec: DiagramSpec }> = ({ spec }) => 
     }
 
     case "lineChart": {
-      const palette = ["#1D5CE5", "#DC2626", "#10B981"];
+      const palette = ["#117560", "#DC2626", "#10B981"];
       const allVals = spec.series.flatMap((s) => s.values);
       const minVal = spec.yMin ?? Math.max(0, Math.floor((Math.min(...allVals) * 0.85) / 10) * 10);
       const maxVal = spec.yMax ?? Math.ceil((Math.max(...allVals) * 1.12) / 10) * 10;
@@ -1961,7 +1961,7 @@ export const FiguralDiagramSvg: React.FC<{ spec: DiagramSpec }> = ({ spec }) => 
       const py = (v: number) => padT + chartH - ((v - minVal) / span) * chartH;
 
       return (
-        <div className="w-full max-w-[480px] text-[#0F172A]">
+        <div className="w-full max-w-[480px] text-[#0D1F1B]">
           <p className="text-xs sm:text-sm font-extrabold text-center mb-1.5">
             {spec.title} {spec.unit ? <span className="font-semibold text-slate-500">({spec.unit})</span> : null}
           </p>
@@ -1971,7 +1971,7 @@ export const FiguralDiagramSvg: React.FC<{ spec: DiagramSpec }> = ({ spec }) => 
               const val = Math.round(minVal + span * t);
               return (
                 <g key={i}>
-                  <line x1={padL} y1={y} x2={padL + chartW} y2={y} stroke="#E2E8F0" strokeWidth={1.2} />
+                  <line x1={padL} y1={y} x2={padL + chartW} y2={y} stroke="#DDE6E0" strokeWidth={1.2} />
                   <text x={padL - 6} y={y + 3.5} textAnchor="end" fontSize="9.5" fontWeight="700" fill={MUTED}>
                     {val}
                   </text>
@@ -2028,14 +2028,14 @@ export const FiguralDiagramSvg: React.FC<{ spec: DiagramSpec }> = ({ spec }) => 
     }
 
     case "pieChart": {
-      const palette = ["#1D5CE5", "#10B981", "#F59E0B", "#EF4444", "#8B5CF6"];
+      const palette = ["#117560", "#10B981", "#F59E0B", "#EF4444", "#8B5CF6"];
       const total = spec.slices.reduce((sum, s) => sum + s.value, 0) || 1;
       const cx = 78;
       const cy = 78;
       const r = 60;
       let startAngle = -90;
       return (
-        <div className="w-full max-w-[440px] text-[#0F172A]">
+        <div className="w-full max-w-[440px] text-[#0D1F1B]">
           <p className="text-xs sm:text-sm font-extrabold text-center mb-2">{spec.title}</p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <svg viewBox="0 0 156 156" className="w-36 h-36 shrink-0" aria-hidden="true">
@@ -2083,7 +2083,7 @@ export const FiguralDiagramSvg: React.FC<{ spec: DiagramSpec }> = ({ spec }) => 
                 </div>
               ))}
               {spec.totalLabel && (
-                <p className="pt-1 text-[11px] font-bold text-[#1D5CE5] border-t border-slate-200">
+                <p className="pt-1 text-[11px] font-bold text-[#117560] border-t border-slate-200">
                   {spec.totalLabel}
                 </p>
               )}
@@ -2095,12 +2095,12 @@ export const FiguralDiagramSvg: React.FC<{ spec: DiagramSpec }> = ({ spec }) => 
 
     case "dataTable":
       return (
-        <div className="w-full max-w-[520px] text-[#0F172A]">
+        <div className="w-full max-w-[520px] text-[#0D1F1B]">
           <p className="text-xs sm:text-sm font-extrabold text-center mb-2">{spec.title}</p>
           <div className="overflow-x-auto rounded-xl border border-slate-300">
             <table className="w-full text-xs sm:text-sm border-collapse">
               <thead>
-                <tr className="bg-[#0F172A] text-white">
+                <tr className="bg-[#0D1F1B] text-white">
                   {spec.headers.map((hd, i) => (
                     <th
                       key={hd}

@@ -27,7 +27,7 @@ export function extractVisualImagePath(content: string): { cleanText: string; im
  */
 export const QuestionStem: React.FC<QuestionStemProps> = ({
   content,
-  textClassName = "text-base leading-relaxed font-medium text-[#0F172A] dark:text-slate-100 whitespace-pre-line",
+  textClassName = "text-base leading-relaxed font-medium text-[#0D1F1B] dark:text-slate-100 whitespace-pre-line",
 }) => {
   const { cleanText, imageSrc } = extractVisualImagePath(content);
   const entry = imageSrc ? null : resolveQuestionVisual(cleanText);
@@ -47,7 +47,7 @@ export const QuestionStem: React.FC<QuestionStemProps> = ({
       <p className={textClassName}>{promptText}</p>
       {imageSrc && (
         <div className="flex justify-center">
-          <div className="inline-flex max-w-full items-center justify-center rounded-2xl border-2 border-[#CBD5E1] dark:border-slate-500 bg-white p-3 sm:p-4 shadow-sm overflow-x-auto">
+          <div className="inline-flex max-w-full items-center justify-center rounded-2xl border-2 border-[#C3D2C8] dark:border-slate-500 bg-white p-3 sm:p-4 shadow-sm overflow-x-auto">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={imageSrc}
@@ -63,7 +63,7 @@ export const QuestionStem: React.FC<QuestionStemProps> = ({
           <div
             className={`${
               isWideVisual ? "flex w-full max-w-[540px]" : "inline-flex max-w-full"
-            } items-center justify-center rounded-2xl border-2 border-[#CBD5E1] dark:border-slate-500 bg-white px-4 py-3.5 shadow-sm overflow-x-auto`}
+            } items-center justify-center rounded-2xl border-2 border-[#C3D2C8] dark:border-slate-500 bg-white px-4 py-3.5 shadow-sm overflow-x-auto`}
           >
             <FiguralDiagramSvg spec={entry.diagram} />
           </div>
@@ -98,12 +98,12 @@ export const VisualOptionContent: React.FC<VisualOptionContentProps> = ({
       : tone === "wrong"
         ? "bg-[#B91C1C] text-white"
         : tone === "selected"
-          ? "bg-[#1D5CE5] text-white"
-          : "bg-[#F1F5F9] text-[#0F172A] border border-[#CBD5E1]";
+          ? "bg-[#117560] text-white"
+          : "bg-[#EDF2EF] text-[#0D1F1B] border border-[#C3D2C8]";
 
   return (
     <div className="flex flex-col items-center justify-between gap-2 w-full">
-      <div className="w-full rounded-xl bg-white border border-[#E2E8F0] p-2 flex items-center justify-center min-h-[76px]">
+      <div className="w-full rounded-xl bg-white border border-[#DDE6E0] p-2 flex items-center justify-center min-h-[76px]">
         <FiguralOptionSvg cell={cell} />
       </div>
       <div className="flex flex-col items-center gap-1 w-full">
@@ -116,7 +116,7 @@ export const VisualOptionContent: React.FC<VisualOptionContentProps> = ({
           {badge}
         </div>
         {caption && (
-          <span className="text-[11px] font-semibold leading-tight text-center text-[#334155] dark:text-slate-200 line-clamp-2">
+          <span className="text-[11px] font-semibold leading-tight text-center text-[#2d423c] dark:text-slate-200 line-clamp-2">
             {caption}
           </span>
         )}

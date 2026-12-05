@@ -7,7 +7,7 @@ function renderInline(line: string): React.ReactNode[] {
   return parts.map((part, idx) => {
     if (part.startsWith("**") && part.endsWith("**") && part.length > 4) {
       return (
-        <strong key={idx} className="font-extrabold text-[#0F172A] dark:text-white">
+        <strong key={idx} className="font-extrabold text-[#0D1F1B] dark:text-white">
           {part.slice(2, -2)}
         </strong>
       );
@@ -30,7 +30,7 @@ export function AiFormattedText({ text }: { text: string }) {
   const lines = text.split(/\r?\n/);
 
   return (
-    <div className="space-y-1.5 text-xs sm:text-sm leading-relaxed text-[#1E293B] dark:text-slate-200">
+    <div className="space-y-1.5 text-xs sm:text-sm leading-relaxed text-[#182723] dark:text-slate-200">
       {lines.map((raw, i) => {
         const line = raw.trim();
         if (!line) return <div key={i} className="h-1" />;
@@ -38,7 +38,7 @@ export function AiFormattedText({ text }: { text: string }) {
         if (/^[-*•]\s+/.test(line)) {
           return (
             <div key={i} className="flex items-start gap-2 pl-1">
-              <span className="text-[#1D5CE5] dark:text-[#D9FA4D] font-extrabold mt-0.5">•</span>
+              <span className="text-[#117560] dark:text-[#5EEAD4] font-extrabold mt-0.5">•</span>
               <span className="flex-1">{renderInline(line.replace(/^[-*•]\s+/, ""))}</span>
             </div>
           );
@@ -48,7 +48,7 @@ export function AiFormattedText({ text }: { text: string }) {
         if (numMatch) {
           return (
             <div key={i} className="flex items-start gap-2 pl-1">
-              <span className="text-[#1D5CE5] dark:text-[#60A5FA] font-extrabold shrink-0 tabular-nums">
+              <span className="text-[#117560] dark:text-[#5EEAD4] font-extrabold shrink-0 tabular-nums">
                 {numMatch[1]}
               </span>
               <span className="flex-1">{renderInline(numMatch[2])}</span>

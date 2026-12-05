@@ -62,22 +62,22 @@ export function WrongDrillClient({ questions }: { questions: WrongDrillQuestion[
 
   if (questions.length === 0) {
     return (
-      <div className="bg-white dark:bg-[#111827] border border-[#DCE4F0] dark:border-[#263348] rounded-2xl p-8 text-center space-y-4">
+      <div className="bg-white dark:bg-[#101b18] border border-[#DDE6E0] dark:border-[#223630] rounded-2xl p-8 text-center space-y-4">
         <h2 className="text-xl font-extrabold">Belum Ada Soal Salah atau Bookmark</h2>
-        <p className="text-sm text-[#475569] dark:text-[#94A3B8] max-w-md mx-auto">
+        <p className="text-sm text-[#49605a] dark:text-[#95ADA5] max-w-md mx-auto">
           Kerjakan minimal 1 paket Tryout SKD/SKB atau simpan soal penting ke Bookmark terlebih
           dahulu agar Smart Drill bisa menyusun latihan khusus untukmu.
         </p>
         <div className="flex flex-wrap items-center justify-center gap-3">
           <Link
             href="/tryouts/skd"
-            className="inline-flex items-center justify-center min-h-[44px] px-5 rounded-lg bg-[#1D5CE5] hover:bg-[#174AC0] text-white text-sm font-semibold"
+            className="inline-flex items-center justify-center min-h-[44px] px-5 rounded-lg bg-[#117560] hover:bg-[#0A5042] text-white text-sm font-semibold"
           >
             Mulai Tryout SKD
           </Link>
           <Link
             href="/tryouts/skb"
-            className="inline-flex items-center justify-center min-h-[44px] px-5 rounded-lg border border-[#DCE4F0] dark:border-[#263348] text-sm font-semibold"
+            className="inline-flex items-center justify-center min-h-[44px] px-5 rounded-lg border border-[#DDE6E0] dark:border-[#223630] text-sm font-semibold"
           >
             Latihan SKB Formasi
           </Link>
@@ -89,10 +89,10 @@ export function WrongDrillClient({ questions }: { questions: WrongDrillQuestion[
   return (
     <div className="space-y-5 max-w-4xl">
       {/* Top Stats + Filter */}
-      <div className="bg-white dark:bg-[#111827] border border-[#DCE4F0] dark:border-[#263348] rounded-2xl p-5 flex flex-wrap items-center justify-between gap-4">
+      <div className="bg-white dark:bg-[#101b18] border border-[#DDE6E0] dark:border-[#223630] rounded-2xl p-5 flex flex-wrap items-center justify-between gap-4">
         <div className="space-y-1">
           <h2 className="text-lg font-extrabold">Smart Review Drill (Soal Salah &amp; Bookmark)</h2>
-          <p className="text-xs text-[#475569] dark:text-[#94A3B8]">
+          <p className="text-xs text-[#49605a] dark:text-[#95ADA5]">
             Terjawab sesi ini: <strong className="tabular-nums">{answeredCount}/{filtered.length}</strong> •
             Poin Penuh (+5): <strong className="tabular-nums text-[#15803D] dark:text-[#4ADE80]">{perfectCount}</strong>
           </p>
@@ -109,8 +109,8 @@ export function WrongDrillClient({ questions }: { questions: WrongDrillQuestion[
               }}
               className={`min-h-[36px] px-3 rounded-lg text-xs font-bold transition-colors ${
                 filterSubtest === code
-                  ? "bg-[#1D5CE5] text-white"
-                  : "bg-[#F4F7FB] dark:bg-[#1E293B] text-[#475569] dark:text-[#94A3B8]"
+                  ? "bg-[#117560] text-white"
+                  : "bg-[#F5F8F6] dark:bg-[#182723] text-[#49605a] dark:text-[#95ADA5]"
               }`}
             >
               {code === "ALL" ? `Semua (${questions.length})` : code}
@@ -120,15 +120,15 @@ export function WrongDrillClient({ questions }: { questions: WrongDrillQuestion[
       </div>
 
       {filtered.length === 0 ? (
-        <div className="bg-white dark:bg-[#111827] border border-[#DCE4F0] dark:border-[#263348] rounded-2xl p-6 text-center text-sm">
+        <div className="bg-white dark:bg-[#101b18] border border-[#DDE6E0] dark:border-[#223630] rounded-2xl p-6 text-center text-sm">
           Tidak ada soal salah/bookmark pada subtes <strong>{filterSubtest}</strong>.
         </div>
       ) : (
         current && (
-          <article className="bg-white dark:bg-[#111827] border border-[#DCE4F0] dark:border-[#263348] rounded-2xl p-5 sm:p-7 space-y-5">
-            <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[#DCE4F0] dark:border-[#263348]">
+          <article className="bg-white dark:bg-[#101b18] border border-[#DDE6E0] dark:border-[#223630] rounded-2xl p-5 sm:p-7 space-y-5">
+            <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[#DDE6E0] dark:border-[#223630]">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="px-2.5 py-0.5 rounded-md bg-[#E8F1FD] dark:bg-[#172554] text-[#174AC0] dark:text-[#60A5FA] text-xs font-bold">
+                <span className="px-2.5 py-0.5 rounded-md bg-[#E6F4F0] dark:bg-[#102b25] text-[#0A5042] dark:text-[#5EEAD4] text-xs font-bold">
                   {current.subtestCode}: {current.topicName}
                 </span>
                 <span
@@ -141,7 +141,7 @@ export function WrongDrillClient({ questions }: { questions: WrongDrillQuestion[
                   {current.origin === "WRONG" ? "Pernah Salah / < 5" : "Dari Bookmark"}
                 </span>
               </div>
-              <span className="text-xs font-bold tabular-nums text-[#475569] dark:text-[#94A3B8]">
+              <span className="text-xs font-bold tabular-nums text-[#49605a] dark:text-[#95ADA5]">
                 Soal {safeIdx + 1} / {filtered.length}
               </span>
             </div>
@@ -160,7 +160,7 @@ export function WrongDrillClient({ questions }: { questions: WrongDrillQuestion[
                       const isPicked = pickedId === opt.id;
                       const isBest = opt.scoreWeight === 5;
                       let cls =
-                        "border-[#DCE4F0] dark:border-[#263348] bg-[#F8FAFC] dark:bg-[#0B1120] hover:border-[#1D5CE5]";
+                        "border-[#DDE6E0] dark:border-[#223630] bg-[#F8FAF9] dark:bg-[#08110F] hover:border-[#117560]";
                       let tone: "default" | "selected" | "correct" | "wrong" = "default";
                       if (pickedId) {
                         if (isBest) {
@@ -203,7 +203,7 @@ export function WrongDrillClient({ questions }: { questions: WrongDrillQuestion[
                     const isPicked = pickedId === opt.id;
                     const isBest = opt.scoreWeight === 5;
                     let cls =
-                      "border-[#DCE4F0] dark:border-[#263348] bg-[#F8FAFC] dark:bg-[#0B1120] hover:border-[#1D5CE5]";
+                      "border-[#DDE6E0] dark:border-[#223630] bg-[#F8FAF9] dark:bg-[#08110F] hover:border-[#117560]";
                     if (pickedId) {
                       if (isBest) {
                         cls =
@@ -238,22 +238,22 @@ export function WrongDrillClient({ questions }: { questions: WrongDrillQuestion[
             })()}
 
             {pickedId && (
-              <div className="rounded-xl bg-[#EEF4FF] dark:bg-[#172554]/70 border border-[#C7DCFC] dark:border-[#263E7A] p-4 space-y-1.5 text-sm leading-relaxed">
-                <p className="font-bold text-[#174AC0] dark:text-[#60A5FA]">
+              <div className="rounded-xl bg-[#E6F4F0] dark:bg-[#102b25]/70 border border-[#E4F5EF] dark:border-[#153830] p-4 space-y-1.5 text-sm leading-relaxed">
+                <p className="font-bold text-[#0A5042] dark:text-[#5EEAD4]">
                   Pembahasan Resmi ({current.sourceNote})
                 </p>
-                <p className="text-[#1E293B] dark:text-slate-200 whitespace-pre-line">
+                <p className="text-[#182723] dark:text-slate-200 whitespace-pre-line">
                   {current.explanation}
                 </p>
               </div>
             )}
 
-            <div className="pt-4 border-t border-[#DCE4F0] dark:border-[#263348] flex items-center justify-between gap-3">
+            <div className="pt-4 border-t border-[#DDE6E0] dark:border-[#223630] flex items-center justify-between gap-3">
               <button
                 type="button"
                 disabled={safeIdx === 0}
                 onClick={() => setIdx((i) => Math.max(0, i - 1))}
-                className="min-h-[44px] px-4 rounded-lg border border-[#DCE4F0] dark:border-[#263348] text-sm font-semibold disabled:opacity-40"
+                className="min-h-[44px] px-4 rounded-lg border border-[#DDE6E0] dark:border-[#223630] text-sm font-semibold disabled:opacity-40"
               >
                 ← Sebelumnya
               </button>
@@ -261,7 +261,7 @@ export function WrongDrillClient({ questions }: { questions: WrongDrillQuestion[
                 type="button"
                 disabled={safeIdx >= filtered.length - 1}
                 onClick={() => setIdx((i) => Math.min(filtered.length - 1, i + 1))}
-                className="min-h-[44px] px-5 rounded-lg bg-[#1D5CE5] hover:bg-[#174AC0] text-white text-sm font-semibold disabled:opacity-40"
+                className="min-h-[44px] px-5 rounded-lg bg-[#117560] hover:bg-[#0A5042] text-white text-sm font-semibold disabled:opacity-40"
               >
                 Soal Berikutnya →
               </button>

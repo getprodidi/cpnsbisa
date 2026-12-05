@@ -145,7 +145,7 @@ export async function generateCertificateQrDataUrl(verifyUrl: string): Promise<s
     margin: 1,
     errorCorrectionLevel: "M",
     color: {
-      dark: "#0F172A",
+      dark: "#0D1F1B",
       light: "#FFFFFF",
     },
   });
@@ -232,14 +232,14 @@ export async function generateCertificatePdf(cert: CertificatePayload): Promise<
 
   // CPNSbisa! Design System palette (DESIGN.md)
   const C_WHITE = rgb(1, 1, 1);
-  const C_PAPER_TINT = rgb(0.973, 0.984, 0.996); // #F8FAFC
-  const C_ROYAL = rgb(0.114, 0.361, 0.898); // #1D5CE5
-  const C_COBALT_SOFT = rgb(0.91, 0.945, 0.992); // #E8F1FD
-  const C_LIME = rgb(0.851, 0.98, 0.302); // #D9FA4D
-  const C_NAVY = rgb(0.071, 0.09, 0.157); // #121728
-  const C_INK = rgb(0.059, 0.09, 0.165); // #0F172A
-  const C_MUTED = rgb(0.278, 0.333, 0.412); // #475569
-  const C_BORDER = rgb(0.863, 0.894, 0.941); // #DCE4F0
+  const C_PAPER_TINT = rgb(0.973, 0.984, 0.996); // #F8FAF9
+  const C_ROYAL = rgb(0.114, 0.361, 0.898); // #117560
+  const C_COBALT_SOFT = rgb(0.91, 0.945, 0.992); // #E6F4F0
+  const C_LIME = rgb(0.851, 0.98, 0.302); // #5EEAD4
+  const C_NAVY = rgb(0.071, 0.09, 0.157); // #0a1f1b
+  const C_INK = rgb(0.059, 0.09, 0.165); // #0D1F1B
+  const C_MUTED = rgb(0.278, 0.333, 0.412); // #49605a
+  const C_BORDER = rgb(0.863, 0.894, 0.941); // #DDE6E0
   const C_GREEN = rgb(0.082, 0.502, 0.239); // #15803D
   const C_GREEN_BG = rgb(0.863, 0.988, 0.906); // #DCFCE7
   const C_GOLD = rgb(0.706, 0.325, 0.035); // #B45309
@@ -711,7 +711,7 @@ export async function generateCertificatePdf(cert: CertificatePayload): Promise<
     margin: 1,
     errorCorrectionLevel: "M",
     color: {
-      dark: "#0F172A",
+      dark: "#0D1F1B",
       light: "#FFFFFF",
     },
   });

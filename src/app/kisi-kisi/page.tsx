@@ -37,32 +37,32 @@ export default async function PublicKisiKisiPage() {
   }));
 
   return (
-    <div className="min-h-screen bg-[#F8FAFC] dark:bg-[#0B1120] text-[#111318] dark:text-[#F8FAFC]">
+    <div className="min-h-screen bg-[#F8FAF9] dark:bg-[#08110F] text-[#0d1f1b] dark:text-[#F8FAF9]">
       <div className="max-w-[1440px] mx-auto px-3 sm:px-6 pt-3 pb-14 space-y-8">
         <div>
           <LandingNavbar isLoggedIn={Boolean(user)} isAdmin={user?.role === "ADMIN"} />
-          <section className="rounded-b-3xl bg-gradient-to-b from-[#CBE0FD] via-[#B2D3FC] to-[#8BC0FB] dark:from-[#122346] dark:via-[#162D5B] dark:to-[#1B356B] border-b border-x border-[#C3DBFA] dark:border-[#243B6B] px-5 sm:px-10 py-8 sm:py-12">
+          <section className="rounded-b-3xl bg-gradient-to-b from-[#E4F5EF] via-[#D8EFE7] to-[#CBEAE0] dark:from-[#0c211d] dark:via-[#102B25] dark:to-[#14342D] border-b border-x border-[#BFE0D4] dark:border-[#1F473E] px-5 sm:px-10 py-8 sm:py-12">
             <div className="max-w-3xl space-y-4">
-              <span className="inline-block px-3 py-1 rounded-full bg-[#D9FA4D] text-[#111318] text-xs font-extrabold">
+              <span className="inline-block px-3 py-1 rounded-full bg-[#5EEAD4] text-[#0d1f1b] text-xs font-extrabold">
                 GRATIS TANPA LOGIN • {items.length} MODUL RESMI
               </span>
-              <h1 className="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight text-[#111318] dark:text-white">
+              <h1 className="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight text-[#0d1f1b] dark:text-white">
                 Kisi-kisi &amp; Rangkuman Lengkap SKD dan SKB CPNS
               </h1>
-              <p className="text-sm sm:text-base text-[#1E293B] dark:text-[#CBD5E1] leading-relaxed">
+              <p className="text-sm sm:text-base text-[#182723] dark:text-[#C3D2C8] leading-relaxed">
                 Baca ringkasan terstruktur TWK, TIU, TKP, dan 10 Formasi SKB sesuai PermenPANRB
                 lengkap dengan tabel pasal UUD 1945, rumus hitung cepat, dan pola jebakan CAT BKN.
               </p>
               <div className="flex flex-wrap gap-3 pt-1">
                 <Link
                   href={user ? "/tryouts/skd" : "/register"}
-                  className="inline-flex items-center justify-center min-h-[46px] px-6 rounded-full bg-[#D9FA4D] hover:bg-[#C8F03A] active:scale-[0.99] text-[#111318] text-sm font-bold transition-colors"
+                  className="inline-flex items-center justify-center min-h-[46px] px-6 rounded-full bg-[#5EEAD4] hover:bg-[#2DD4BF] active:scale-[0.99] text-[#0d1f1b] text-sm font-bold transition-colors"
                 >
                   {user ? "Langsung Latihan CAT" : "Daftar Gratis untuk Tryout CAT"}
                 </Link>
                 <Link
                   href="/trik-tiu"
-                  className="inline-flex items-center justify-center min-h-[46px] px-5 rounded-full bg-white/95 dark:bg-[#111827] hover:bg-white dark:hover:bg-[#1E293B] border border-[#174AC0]/25 dark:border-[#334155] text-[#174AC0] dark:text-[#93C5FD] text-sm font-bold transition-colors"
+                  className="inline-flex items-center justify-center min-h-[46px] px-5 rounded-full bg-white/95 dark:bg-[#101b18] hover:bg-white dark:hover:bg-[#182723] border border-[#0A5042]/25 dark:border-[#2d423c] text-[#0A5042] dark:text-[#5EEAD4] text-sm font-bold transition-colors"
                 >
                   Trik Cepat TIU (12 Rumus)
                 </Link>

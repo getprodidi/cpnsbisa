@@ -124,7 +124,7 @@ export function AdminReviewsManager({ initialItems }: AdminReviewsManagerProps) 
   return (
     <section
       id="reviews"
-      className="bg-white dark:bg-[#111827] border border-[#DCE4F0] dark:border-[#263348] rounded-2xl p-5 sm:p-6 space-y-4 scroll-mt-20"
+      className="bg-white dark:bg-[#101b18] border border-[#DDE6E0] dark:border-[#223630] rounded-2xl p-5 sm:p-6 space-y-4 scroll-mt-20"
     >
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
         <div>
@@ -146,7 +146,7 @@ export function AdminReviewsManager({ initialItems }: AdminReviewsManagerProps) 
               {approvedCount} Tampil di Beranda
             </span>
           </div>
-          <p className="text-xs text-[#475569] dark:text-[#94A3B8] mt-0.5">
+          <p className="text-xs text-[#49605a] dark:text-[#95ADA5] mt-0.5">
             Pantau masukan pasca-tryout, tangkap laporan bug/typo lebih cepat, dan pilih ulasan terverifikasi untuk tampil di halaman Beranda.
           </p>
         </div>
@@ -165,8 +165,8 @@ export function AdminReviewsManager({ initialItems }: AdminReviewsManagerProps) 
               aria-pressed={filterMode === tab.id}
               className={`inline-flex items-center justify-center min-h-[44px] px-3.5 rounded-lg text-xs font-bold border transition-colors ${
                 filterMode === tab.id
-                  ? "bg-[#1D5CE5] border-[#1D5CE5] text-white"
-                  : "bg-[#F4F7FB] dark:bg-[#1E293B] border-[#DCE4F0] dark:border-[#263348] text-[#0F172A] dark:text-slate-200 hover:border-[#1D5CE5]"
+                  ? "bg-[#117560] border-[#117560] text-white"
+                  : "bg-[#F5F8F6] dark:bg-[#182723] border-[#DDE6E0] dark:border-[#223630] text-[#0D1F1B] dark:text-slate-200 hover:border-[#117560]"
               }`}
             >
               {tab.label}
@@ -180,27 +180,27 @@ export function AdminReviewsManager({ initialItems }: AdminReviewsManagerProps) 
           <label htmlFor="admin-review-search" className="sr-only">
             Cari ulasan berdasarkan nama, paket, atau komentar
           </label>
-          <IconSearch className="w-4 h-4 text-[#475569] dark:text-[#94A3B8] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+          <IconSearch className="w-4 h-4 text-[#49605a] dark:text-[#95ADA5] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
           <input
             id="admin-review-search"
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Cari nama, email, paket, atau isi komentar..."
-            className="w-full min-h-[44px] pl-10 pr-3.5 rounded-lg border border-[#DCE4F0] dark:border-[#263348] bg-[#F8FAFC] dark:bg-[#0B1120] text-sm text-[#0F172A] dark:text-slate-100 placeholder:text-[#64748B]"
+            className="w-full min-h-[44px] pl-10 pr-3.5 rounded-lg border border-[#DDE6E0] dark:border-[#223630] bg-[#F8FAF9] dark:bg-[#08110F] text-sm text-[#0D1F1B] dark:text-slate-100 placeholder:text-[#536B64]"
           />
         </div>
         {statusNote && (
-          <p role="status" className="text-xs font-bold text-[#1D5CE5] dark:text-[#60A5FA]">
+          <p role="status" className="text-xs font-bold text-[#117560] dark:text-[#5EEAD4]">
             {statusNote}
           </p>
         )}
       </div>
 
       {filtered.length === 0 ? (
-        <div className="p-6 rounded-xl bg-[#F4F7FB] dark:bg-[#1E293B] text-center">
+        <div className="p-6 rounded-xl bg-[#F5F8F6] dark:bg-[#182723] text-center">
           <p className="text-sm font-semibold">Belum ada ulasan pada filter ini.</p>
-          <p className="text-xs text-[#475569] dark:text-[#94A3B8] mt-1">
+          <p className="text-xs text-[#49605a] dark:text-[#95ADA5] mt-1">
             Ulasan akan masuk otomatis ketika peserta mengisi kuesioner di halaman Hasil Tryout.
           </p>
         </div>
@@ -215,7 +215,7 @@ export function AdminReviewsManager({ initialItems }: AdminReviewsManagerProps) 
                 className={`rounded-xl border p-4 space-y-3 ${
                   isIssue
                     ? "border-rose-300 dark:border-rose-900/80 bg-rose-50/40 dark:bg-rose-950/15"
-                    : "border-[#DCE4F0] dark:border-[#263348] bg-[#F8FAFC] dark:bg-[#0B1120]"
+                    : "border-[#DDE6E0] dark:border-[#223630] bg-[#F8FAF9] dark:bg-[#08110F]"
                 }`}
               >
                 <div className="flex flex-col md:flex-row md:items-start justify-between gap-3">
@@ -230,23 +230,23 @@ export function AdminReviewsManager({ initialItems }: AdminReviewsManagerProps) 
                       >
                         {item.rating}/5 Bintang
                       </span>
-                      <span className="font-bold text-sm text-[#0F172A] dark:text-white">
+                      <span className="font-bold text-sm text-[#0D1F1B] dark:text-white">
                         {item.userName}
                       </span>
-                      <span className="text-xs text-[#64748B] truncate">{item.userEmail}</span>
+                      <span className="text-xs text-[#536B64] truncate">{item.userEmail}</span>
                       {item.isApproved && (
                         <span className="px-2 py-0.5 rounded-md bg-[#DCFCE7] dark:bg-green-950/60 text-[#15803D] dark:text-[#4ADE80] text-[11px] font-extrabold">
                           TAYANG DI BERANDA
                         </span>
                       )}
                       {!item.allowPublic && (
-                        <span className="px-2 py-0.5 rounded-md bg-slate-200 dark:bg-slate-800 text-[#475569] dark:text-slate-300 text-[11px] font-bold">
+                        <span className="px-2 py-0.5 rounded-md bg-slate-200 dark:bg-slate-800 text-[#49605a] dark:text-slate-300 text-[11px] font-bold">
                           Privat
                         </span>
                       )}
                     </div>
-                    <p className="text-xs text-[#475569] dark:text-[#94A3B8]">
-                      <span className="font-semibold text-[#1D5CE5] dark:text-[#60A5FA]">
+                    <p className="text-xs text-[#49605a] dark:text-[#95ADA5]">
+                      <span className="font-semibold text-[#117560] dark:text-[#5EEAD4]">
                         {item.packageTitle}
                       </span>{" "}
                       ({item.packageType}) | Skor {item.totalScore} (
@@ -262,14 +262,14 @@ export function AdminReviewsManager({ initialItems }: AdminReviewsManagerProps) 
                         onClick={() => toggleApprove(item)}
                         className={`inline-flex items-center justify-center min-h-[44px] px-3.5 rounded-lg text-xs font-bold border transition-colors disabled:opacity-50 ${
                           item.isApproved
-                            ? "bg-white dark:bg-[#111827] border-[#DCE4F0] dark:border-[#334155] text-[#475569] dark:text-slate-200 hover:border-[#B91C1C]"
+                            ? "bg-white dark:bg-[#101b18] border-[#DDE6E0] dark:border-[#2d423c] text-[#49605a] dark:text-slate-200 hover:border-[#B91C1C]"
                             : "bg-[#15803D] border-[#15803D] text-white hover:bg-[#166534]"
                         }`}
                       >
                         {item.isApproved ? "Sembunyikan" : "Tampilkan di Beranda"}
                       </button>
                     ) : (
-                      <span className="inline-flex items-center min-h-[44px] px-3 rounded-lg text-xs font-semibold text-[#64748B] bg-white dark:bg-[#111827] border border-[#DCE4F0] dark:border-[#263348]">
+                      <span className="inline-flex items-center min-h-[44px] px-3 rounded-lg text-xs font-semibold text-[#536B64] bg-white dark:bg-[#101b18] border border-[#DDE6E0] dark:border-[#223630]">
                         Tidak untuk publik
                       </span>
                     )}
@@ -277,7 +277,7 @@ export function AdminReviewsManager({ initialItems }: AdminReviewsManagerProps) 
                       type="button"
                       disabled={isBusy}
                       onClick={() => handleDelete(item)}
-                      className="inline-flex items-center justify-center min-h-[44px] px-3.5 rounded-lg border border-rose-300 dark:border-rose-800 bg-white dark:bg-[#111827] text-xs font-bold text-[#B91C1C] dark:text-[#F87171] hover:bg-rose-50 dark:hover:bg-rose-950/40 transition-colors disabled:opacity-50"
+                      className="inline-flex items-center justify-center min-h-[44px] px-3.5 rounded-lg border border-rose-300 dark:border-rose-800 bg-white dark:bg-[#101b18] text-xs font-bold text-[#B91C1C] dark:text-[#F87171] hover:bg-rose-50 dark:hover:bg-rose-950/40 transition-colors disabled:opacity-50"
                     >
                       Hapus
                     </button>
@@ -295,7 +295,7 @@ export function AdminReviewsManager({ initialItems }: AdminReviewsManagerProps) 
                           className={`px-2.5 py-1 rounded-md text-[11px] font-bold ${
                             isBugTag
                               ? "bg-[#FEE2E2] dark:bg-red-950/70 text-[#B91C1C] dark:text-[#F87171]"
-                              : "bg-white dark:bg-[#1E293B] border border-[#DCE4F0] dark:border-[#334155] text-[#334155] dark:text-slate-200"
+                              : "bg-white dark:bg-[#182723] border border-[#DDE6E0] dark:border-[#2d423c] text-[#2d423c] dark:text-slate-200"
                           }`}
                         >
                           {meta?.label || tagId}
@@ -306,11 +306,11 @@ export function AdminReviewsManager({ initialItems }: AdminReviewsManagerProps) 
                 )}
 
                 {item.comment ? (
-                  <p className="text-sm text-[#0F172A] dark:text-slate-100 leading-relaxed">
+                  <p className="text-sm text-[#0D1F1B] dark:text-slate-100 leading-relaxed">
                     &ldquo;{item.comment}&rdquo;
                   </p>
                 ) : (
-                  <p className="text-xs italic text-[#64748B]">
+                  <p className="text-xs italic text-[#536B64]">
                     Tanpa komentar tertulis (hanya rating &amp; tag).
                   </p>
                 )}

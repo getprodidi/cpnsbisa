@@ -39,7 +39,7 @@ export function SkbFormasiFilter({
           id="skb-formasi-select"
           value={activeSlug}
           onChange={(e) => handleSelect(e.target.value)}
-          className="w-full min-h-[44px] pl-3.5 pr-9 rounded-xl text-sm font-semibold bg-[#F4F7FB] dark:bg-[#1E293B] border border-[#DCE4F0] dark:border-[#263348] text-[#0F172A] dark:text-white focus-visible:outline-2 focus-visible:outline-[#1D5CE5] focus-visible:outline-offset-2 focus-visible:border-[#1D5CE5] transition-colors cursor-pointer"
+          className="w-full min-h-[44px] pl-3.5 pr-9 rounded-xl text-sm font-semibold bg-[#F5F8F6] dark:bg-[#182723] border border-[#DDE6E0] dark:border-[#223630] text-[#0D1F1B] dark:text-white focus-visible:outline-2 focus-visible:outline-[#117560] focus-visible:outline-offset-2 focus-visible:border-[#117560] transition-colors cursor-pointer"
         >
           <option value="all">Semua Formasi ({formasiList.length})</option>
           {formasiList.map((f) => (
@@ -57,7 +57,7 @@ export function SkbFormasiFilter({
           type="button"
           onClick={() => handleSelect(targetFormasi.slug)}
           title={`Filter ke formasi targetmu: ${targetFormasi.name}`}
-          className="w-full sm:w-auto sm:max-w-[260px] inline-flex items-center justify-center min-h-[44px] px-3.5 rounded-xl bg-[#E8F1FD] dark:bg-[#172554] text-[#174AC0] dark:text-[#60A5FA] hover:bg-[#DCEAFE] dark:hover:bg-[#1E3A8A] active:scale-[0.99] text-xs font-bold transition-all shrink-0"
+          className="w-full sm:w-auto sm:max-w-[260px] inline-flex items-center justify-center min-h-[44px] px-3.5 rounded-xl bg-[#E6F4F0] dark:bg-[#102b25] text-[#0A5042] dark:text-[#5EEAD4] hover:bg-[#D4ECE5] dark:hover:bg-[#153830] active:scale-[0.99] text-xs font-bold transition-all shrink-0"
         >
           <span className="truncate">Targetmu: {targetFormasi.name}</span>
         </button>
@@ -67,7 +67,7 @@ export function SkbFormasiFilter({
         <button
           type="button"
           onClick={() => handleSelect("all")}
-          className="w-full sm:w-auto inline-flex items-center justify-center min-h-[44px] px-3.5 rounded-xl border border-[#CBD5E1] dark:border-[#334155] text-xs font-semibold text-[#475569] dark:text-[#94A3B8] hover:border-[#1D5CE5] hover:text-[#1D5CE5] active:bg-[#F1F5F9] dark:active:bg-[#1E293B] transition-colors shrink-0"
+          className="w-full sm:w-auto inline-flex items-center justify-center min-h-[44px] px-3.5 rounded-xl border border-[#C3D2C8] dark:border-[#2d423c] text-xs font-semibold text-[#49605a] dark:text-[#95ADA5] hover:border-[#117560] hover:text-[#117560] active:bg-[#EDF2EF] dark:active:bg-[#182723] transition-colors shrink-0"
         >
           Reset
         </button>

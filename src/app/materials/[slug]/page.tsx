@@ -33,7 +33,7 @@ function renderInlineFormatting(text: string): React.ReactNode[] {
   return parts.map((part, i) => {
     if (part.startsWith("**") && part.endsWith("**")) {
       return (
-        <strong key={i} className="font-bold text-[#0F172A] dark:text-white">
+        <strong key={i} className="font-bold text-[#0D1F1B] dark:text-white">
           {part.slice(2, -2)}
         </strong>
       );
@@ -42,7 +42,7 @@ function renderInlineFormatting(text: string): React.ReactNode[] {
       return (
         <code
           key={i}
-          className="px-1.5 py-0.5 rounded bg-[#E8F1FD] dark:bg-[#172554] text-[#174AC0] dark:text-[#93C5FD] text-xs font-mono"
+          className="px-1.5 py-0.5 rounded bg-[#E6F4F0] dark:bg-[#102b25] text-[#0A5042] dark:text-[#5EEAD4] text-xs font-mono"
         >
           {part.slice(1, -1)}
         </code>
@@ -68,7 +68,7 @@ function renderMarkdownBlocks(markdown: string) {
     }
 
     if (line === "---") {
-      blocks.push(<hr key={i} className="my-4 border-[#DCE4F0] dark:border-[#263348]" />);
+      blocks.push(<hr key={i} className="my-4 border-[#DDE6E0] dark:border-[#223630]" />);
       i++;
     } else if (line.startsWith("## ")) {
       const text = line.slice(3).trim();
@@ -76,7 +76,7 @@ function renderMarkdownBlocks(markdown: string) {
         <h2
           key={i}
           id={`sec-${slugifyHeading(text)}`}
-          className="text-lg sm:text-xl font-extrabold pt-4 scroll-mt-20 text-[#0F172A] dark:text-white border-b border-[#E8F1FD] dark:border-[#1E293B] pb-1.5"
+          className="text-lg sm:text-xl font-extrabold pt-4 scroll-mt-20 text-[#0D1F1B] dark:text-white border-b border-[#E6F4F0] dark:border-[#182723] pb-1.5"
         >
           {text}
         </h2>
@@ -84,7 +84,7 @@ function renderMarkdownBlocks(markdown: string) {
       i++;
     } else if (line.startsWith("### ")) {
       blocks.push(
-        <h3 key={i} className="text-base font-bold pt-2 text-[#174AC0] dark:text-[#60A5FA]">
+        <h3 key={i} className="text-base font-bold pt-2 text-[#0A5042] dark:text-[#5EEAD4]">
           {line.slice(4)}
         </h3>
       );
@@ -98,7 +98,7 @@ function renderMarkdownBlocks(markdown: string) {
       blocks.push(
         <blockquote
           key={`bq-${i}`}
-          className="my-2 rounded-xl bg-[#EEF4FF] dark:bg-[#172554]/70 border border-[#C7DCFC] dark:border-[#263E7A] p-4 space-y-1.5 text-sm leading-relaxed text-[#1E293B] dark:text-slate-200"
+          className="my-2 rounded-xl bg-[#E6F4F0] dark:bg-[#102b25]/70 border border-[#E4F5EF] dark:border-[#153830] p-4 space-y-1.5 text-sm leading-relaxed text-[#182723] dark:text-slate-200"
         >
           {quoteLines.map((ql, idx) => (
             <p key={idx}>{renderInlineFormatting(ql)}</p>
@@ -122,24 +122,24 @@ function renderMarkdownBlocks(markdown: string) {
       if (parsed.length > 0) {
         blocks.push(
           <div key={`tbl-${i}`} className="overflow-x-auto my-2">
-            <table className="w-full text-sm border border-[#DCE4F0] dark:border-[#263348] rounded-lg">
-              <thead className="bg-[#F4F7FB] dark:bg-[#1E293B]">
+            <table className="w-full text-sm border border-[#DDE6E0] dark:border-[#223630] rounded-lg">
+              <thead className="bg-[#F5F8F6] dark:bg-[#182723]">
                 <tr>
                   {parsed[0].map((h, hi) => (
                     <th
                       key={hi}
-                      className="px-3 py-2 text-left font-bold border-b border-[#DCE4F0] dark:border-[#263348] text-[#0F172A] dark:text-white"
+                      className="px-3 py-2 text-left font-bold border-b border-[#DDE6E0] dark:border-[#223630] text-[#0D1F1B] dark:text-white"
                     >
                       {h}
                     </th>
                   ))}
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#DCE4F0] dark:divide-[#263348]">
+              <tbody className="divide-y divide-[#DDE6E0] dark:divide-[#223630]">
                 {parsed.slice(1).map((row, ri) => (
-                  <tr key={ri} className="even:bg-[#F8FAFC] dark:even:bg-[#0F172A]/40">
+                  <tr key={ri} className="even:bg-[#F8FAF9] dark:even:bg-[#0D1F1B]/40">
                     {row.map((cell, ci) => (
-                      <td key={ci} className="px-3 py-2 align-top text-[#1E293B] dark:text-slate-200">
+                      <td key={ci} className="px-3 py-2 align-top text-[#182723] dark:text-slate-200">
                         {renderInlineFormatting(cell)}
                       </td>
                     ))}
@@ -159,7 +159,7 @@ function renderMarkdownBlocks(markdown: string) {
       blocks.push(
         <ul
           key={`ul-${i}`}
-          className="list-disc pl-5 space-y-1.5 text-sm leading-relaxed text-[#1E293B] dark:text-slate-200"
+          className="list-disc pl-5 space-y-1.5 text-sm leading-relaxed text-[#182723] dark:text-slate-200"
         >
           {items.map((item, idx) => (
             <li key={idx}>{renderInlineFormatting(item)}</li>
@@ -175,7 +175,7 @@ function renderMarkdownBlocks(markdown: string) {
       blocks.push(
         <ol
           key={`ol-${i}`}
-          className="list-decimal pl-5 space-y-1.5 text-sm leading-relaxed text-[#1E293B] dark:text-slate-200"
+          className="list-decimal pl-5 space-y-1.5 text-sm leading-relaxed text-[#182723] dark:text-slate-200"
         >
           {items.map((item, idx) => (
             <li key={idx}>{renderInlineFormatting(item)}</li>
@@ -184,7 +184,7 @@ function renderMarkdownBlocks(markdown: string) {
       );
     } else {
       blocks.push(
-        <p key={i} className="text-sm leading-relaxed text-[#1E293B] dark:text-slate-200">
+        <p key={i} className="text-sm leading-relaxed text-[#182723] dark:text-slate-200">
           {renderInlineFormatting(line)}
         </p>
       );
@@ -236,27 +236,27 @@ export default async function MaterialDetailPage({
           <Link
             href={`/materials?subtest=${material.topic.subtest.code}`}
             prefetch={false}
-            className="inline-flex items-center text-sm font-semibold text-[#1D5CE5] dark:text-[#60A5FA] hover:underline"
+            className="inline-flex items-center text-sm font-semibold text-[#117560] dark:text-[#5EEAD4] hover:underline"
           >
             Kembali ke daftar materi {material.topic.subtest.code}
           </Link>
-          <span className="text-xs font-semibold text-[#475569] dark:text-[#94A3B8] tabular-nums">
+          <span className="text-xs font-semibold text-[#49605a] dark:text-[#95ADA5] tabular-nums">
             Modul {currentIdx + 1} dari {orderedList.length}
           </span>
         </div>
 
-        <article className="bg-white dark:bg-[#111827] border border-[#DCE4F0] dark:border-[#263348] rounded-2xl p-6 sm:p-8 space-y-5">
-          <div className="space-y-2 pb-4 border-b border-[#DCE4F0] dark:border-[#263348]">
+        <article className="bg-white dark:bg-[#101b18] border border-[#DDE6E0] dark:border-[#223630] rounded-2xl p-6 sm:p-8 space-y-5">
+          <div className="space-y-2 pb-4 border-b border-[#DDE6E0] dark:border-[#223630]">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="px-2.5 py-0.5 rounded-md bg-[#E8F1FD] dark:bg-[#172554] text-[#174AC0] dark:text-[#60A5FA] text-xs font-bold">
+              <span className="px-2.5 py-0.5 rounded-md bg-[#E6F4F0] dark:bg-[#102b25] text-[#0A5042] dark:text-[#5EEAD4] text-xs font-bold">
                 {material.topic.subtest.code}: {material.topic.name}
               </span>
-              <span className="text-xs text-[#475569] dark:text-[#94A3B8]">
+              <span className="text-xs text-[#49605a] dark:text-[#95ADA5]">
                 Estimasi baca {material.estimatedReadMin} menit
               </span>
             </div>
             <h2 className="text-2xl font-extrabold tracking-tight">{material.title}</h2>
-            <p className="text-sm text-[#475569] dark:text-[#94A3B8] leading-relaxed">
+            <p className="text-sm text-[#49605a] dark:text-[#95ADA5] leading-relaxed">
               {material.summary}
             </p>
           </div>
@@ -265,9 +265,9 @@ export default async function MaterialDetailPage({
           {headings.length >= 2 && (
             <nav
               aria-label="Daftar isi rangkuman"
-              className="rounded-xl bg-[#F4F7FB] dark:bg-[#0B1120] border border-[#DCE4F0] dark:border-[#263348] p-4 space-y-2"
+              className="rounded-xl bg-[#F5F8F6] dark:bg-[#08110F] border border-[#DDE6E0] dark:border-[#223630] p-4 space-y-2"
             >
-              <p className="text-xs font-extrabold text-[#334155] dark:text-[#CBD5E1]">
+              <p className="text-xs font-extrabold text-[#2d423c] dark:text-[#C3D2C8]">
                 Daftar Isi Rangkuman
               </p>
               <ol className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-xs">
@@ -275,7 +275,7 @@ export default async function MaterialDetailPage({
                   <li key={h.id}>
                     <a
                       href={`#${h.id}`}
-                      className="text-[#1D5CE5] dark:text-[#60A5FA] hover:underline font-medium"
+                      className="text-[#117560] dark:text-[#5EEAD4] hover:underline font-medium"
                     >
                       {h.text}
                     </a>
@@ -287,14 +287,14 @@ export default async function MaterialDetailPage({
 
           <div className="space-y-3">{renderMarkdownBlocks(material.contentMarkdown)}</div>
 
-          <div className="pt-6 border-t border-[#DCE4F0] dark:border-[#263348] flex flex-wrap items-center justify-between gap-3">
+          <div className="pt-6 border-t border-[#DDE6E0] dark:border-[#223630] flex flex-wrap items-center justify-between gap-3">
             <MarkMaterialButton
               materialId={material.id}
               initialCompleted={Boolean(progress?.isCompleted)}
             />
             <Link
               href={material.topic.subtest.code === "SKB" ? "/tryouts/skb" : "/tryouts/skd"}
-              className="inline-flex items-center justify-center min-h-[44px] px-5 rounded-lg bg-[#1D5CE5] hover:bg-[#174AC0] text-white text-sm font-semibold transition-colors"
+              className="inline-flex items-center justify-center min-h-[44px] px-5 rounded-lg bg-[#117560] hover:bg-[#0A5042] text-white text-sm font-semibold transition-colors"
             >
               Mulai Latihan Soal Topik Ini
             </Link>
@@ -307,9 +307,9 @@ export default async function MaterialDetailPage({
             <Link
               href={`/materials/${prevMaterial.slug}`}
               prefetch={false}
-              className="rounded-xl bg-white dark:bg-[#111827] border border-[#DCE4F0] dark:border-[#263348] hover:border-[#1D5CE5] p-4 space-y-1 transition-colors"
+              className="rounded-xl bg-white dark:bg-[#101b18] border border-[#DDE6E0] dark:border-[#223630] hover:border-[#117560] p-4 space-y-1 transition-colors"
             >
-              <p className="text-xs font-semibold text-[#475569] dark:text-[#94A3B8]">
+              <p className="text-xs font-semibold text-[#49605a] dark:text-[#95ADA5]">
                 ← Materi Sebelumnya
               </p>
               <p className="text-sm font-bold line-clamp-1">{prevMaterial.title}</p>
@@ -321,9 +321,9 @@ export default async function MaterialDetailPage({
             <Link
               href={`/materials/${nextMaterial.slug}`}
               prefetch={false}
-              className="rounded-xl bg-white dark:bg-[#111827] border border-[#DCE4F0] dark:border-[#263348] hover:border-[#1D5CE5] p-4 space-y-1 text-left sm:text-right transition-colors"
+              className="rounded-xl bg-white dark:bg-[#101b18] border border-[#DDE6E0] dark:border-[#223630] hover:border-[#117560] p-4 space-y-1 text-left sm:text-right transition-colors"
             >
-              <p className="text-xs font-semibold text-[#475569] dark:text-[#94A3B8]">
+              <p className="text-xs font-semibold text-[#49605a] dark:text-[#95ADA5]">
                 Materi Berikutnya →
               </p>
               <p className="text-sm font-bold line-clamp-1">{nextMaterial.title}</p>

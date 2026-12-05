@@ -71,9 +71,9 @@ function renderDuelCanvas(
 
   // Deep CPNSbisa Navy Editorial Backdrop
   const bg = ctx.createLinearGradient(0, 0, W, H);
-  bg.addColorStop(0, "#0B1120");
-  bg.addColorStop(0.48, "#121D38");
-  bg.addColorStop(1, "#060A15");
+  bg.addColorStop(0, "#08110F");
+  bg.addColorStop(0.48, "#0A1A17");
+  bg.addColorStop(1, "#050B09");
   ctx.fillStyle = bg;
   ctx.fillRect(0, 0, W, H);
 
@@ -83,7 +83,7 @@ function renderDuelCanvas(
       ? "rgba(16, 185, 129, 0.32)"
       : props.outcome === "LOSS"
         ? "rgba(239, 68, 68, 0.28)"
-        : "rgba(29, 92, 229, 0.32)";
+        : "rgba(15, 106, 87, 0.32)";
   const glow = ctx.createRadialGradient(W / 2, isStory ? 440 : 350, 40, W / 2, isStory ? 440 : 350, 620);
   glow.addColorStop(0, glowColor);
   glow.addColorStop(1, "rgba(6, 10, 21, 0)");
@@ -97,15 +97,15 @@ function renderDuelCanvas(
   drawRoundedRect(ctx, padX, topY, 370, 64, 32);
   ctx.fillStyle = "rgba(255,255,255,0.09)";
   ctx.fill();
-  ctx.strokeStyle = "rgba(217,250,77,0.55)";
+  ctx.strokeStyle = "rgba(94, 234, 212,0.55)";
   ctx.lineWidth = 2.5;
   ctx.stroke();
 
   ctx.textAlign = "left";
-  ctx.fillStyle = "#D9FA4D";
+  ctx.fillStyle = "#5EEAD4";
   ctx.font = "900 30px system-ui, -apple-system, sans-serif";
   ctx.fillText("CPNSbisa!", padX + 28, topY + 43);
-  ctx.fillStyle = "#E2E8F0";
+  ctx.fillStyle = "#DDE6E0";
   ctx.font = "800 22px system-ui, -apple-system, sans-serif";
   ctx.fillText("DUEL 1V1", padX + 204, topY + 42);
 
@@ -117,7 +117,7 @@ function renderDuelCanvas(
   ctx.lineWidth = 2;
   ctx.stroke();
   ctx.textAlign = "center";
-  ctx.fillStyle = "#F8FAFC";
+  ctx.fillStyle = "#F8FAF9";
   ctx.font = "800 22px system-ui, -apple-system, sans-serif";
   ctx.fillText(`ROOM ${props.roomCode}`, W - padX - 140, topY + 41);
 
@@ -129,10 +129,10 @@ function renderDuelCanvas(
       ? "#34D399"
       : props.outcome === "LOSS"
         ? "#F87171"
-        : "#60A5FA";
+        : "#5EEAD4";
 
   drawRoundedRect(ctx, padX, cardTop, W - padX * 2, heroH, 40);
-  ctx.fillStyle = "#111C33";
+  ctx.fillStyle = "#0A1A17";
   ctx.fill();
   ctx.strokeStyle = heroBorder;
   ctx.lineWidth = 4;
@@ -148,16 +148,16 @@ function renderDuelCanvas(
           : "⚔ SKOR DUEL 1V1";
   const statusBg =
     props.outcome === "WIN"
-      ? "#D9FA4D"
+      ? "#5EEAD4"
       : props.outcome === "LOSS"
         ? "#FEE2E2"
-        : "#E8F1FD";
+        : "#E6F4F0";
   const statusFg =
     props.outcome === "WIN"
-      ? "#0B1120"
+      ? "#08110F"
       : props.outcome === "LOSS"
         ? "#991B1B"
-        : "#174AC0";
+        : "#0A5042";
 
   drawRoundedRect(ctx, 180, cardTop + 36, W - 360, 60, 30);
   ctx.fillStyle = statusBg;
@@ -167,7 +167,7 @@ function renderDuelCanvas(
   ctx.font = "900 27px system-ui, -apple-system, sans-serif";
   ctx.fillText(statusText, W / 2, cardTop + 76);
 
-  ctx.fillStyle = "#CBD5E1";
+  ctx.fillStyle = "#C3D2C8";
   ctx.font = "700 26px system-ui, -apple-system, sans-serif";
   ctx.fillText(
     `${props.subtestLabel}  •  ${props.questionCount} Soal  •  ${Math.round(props.durationSec / 60)} Menit`,
@@ -196,7 +196,7 @@ function renderDuelCanvas(
       correct: props.myCorrectCount,
       elapsed: props.myElapsedSec,
       isWinner: props.outcome === "WIN" || (props.outcome === "DRAW" && myWinsBar),
-      accent: "#1D5CE5",
+      accent: "#117560",
     },
     {
       x: rightX,
@@ -233,7 +233,7 @@ function renderDuelCanvas(
     ctx.fillText(getInitials(p.name), avCx, avCy + (isStory ? 9 : 8));
 
     // Tag pill
-    ctx.fillStyle = p.isWinner ? "#D9FA4D" : "#94A3B8";
+    ctx.fillStyle = p.isWinner ? "#5EEAD4" : "#95ADA5";
     ctx.font = "800 20px system-ui, -apple-system, sans-serif";
     ctx.fillText(p.isWinner && props.outcome !== "DRAW" ? `${p.tag} • JUARA` : p.tag, avCx, avCy + (isStory ? 56 : 48));
 
@@ -243,19 +243,19 @@ function renderDuelCanvas(
     ctx.fillText(truncateText(p.name, 18), avCx, avCy + (isStory ? 96 : 84));
 
     // Score Number
-    ctx.fillStyle = p.isWinner ? "#D9FA4D" : "#F8FAFC";
+    ctx.fillStyle = p.isWinner ? "#5EEAD4" : "#F8FAF9";
     ctx.font = `900 ${isStory ? 112 : 90}px system-ui, -apple-system, sans-serif`;
     ctx.fillText(String(p.score), avCx, vsTop + (isStory ? 286 : 236));
 
     // Sub-stats
-    ctx.fillStyle = "#CBD5E1";
+    ctx.fillStyle = "#C3D2C8";
     ctx.font = "700 22px system-ui, -apple-system, sans-serif";
     ctx.fillText(
       `/${p.maxScore}  •  Benar ${p.correct}/${props.questionCount}`,
       avCx,
       vsTop + (isStory ? 330 : 274)
     );
-    ctx.fillStyle = "#94A3B8";
+    ctx.fillStyle = "#95ADA5";
     ctx.font = "700 20px system-ui, -apple-system, sans-serif";
     ctx.fillText(`Waktu ${p.elapsed} detik`, avCx, vsTop + (isStory ? 364 : 304));
   }
@@ -264,14 +264,14 @@ function renderDuelCanvas(
   const vsCy = vsTop + vsBoxH / 2;
   ctx.beginPath();
   ctx.arc(W / 2, vsCy, 34, 0, Math.PI * 2);
-  ctx.fillStyle = "#121728";
+  ctx.fillStyle = "#0a1f1b";
   ctx.fill();
-  ctx.strokeStyle = "#D9FA4D";
+  ctx.strokeStyle = "#5EEAD4";
   ctx.lineWidth = 4;
   ctx.stroke();
 
   ctx.textAlign = "center";
-  ctx.fillStyle = "#D9FA4D";
+  ctx.fillStyle = "#5EEAD4";
   ctx.font = "900 26px system-ui, -apple-system, sans-serif";
   ctx.fillText("VS", W / 2, vsCy + 9);
 
@@ -304,7 +304,7 @@ function renderDuelCanvas(
   ctx.font = "800 30px system-ui, -apple-system, sans-serif";
   ctx.fillText("Perbandingan Performa", padX + 34, compTop + 54);
 
-  ctx.fillStyle = "#D9FA4D";
+  ctx.fillStyle = "#5EEAD4";
   ctx.font = "700 24px system-ui, -apple-system, sans-serif";
   ctx.fillText(summaryLine, padX + 34, compTop + 94);
 
@@ -315,7 +315,7 @@ function renderDuelCanvas(
   const myPct = Math.round((props.myScore / Math.max(1, props.myMaxScore)) * 100);
   const oppPct = Math.round((oppScoreDisplay / Math.max(1, oppMaxDisplay)) * 100);
 
-  ctx.fillStyle = "#93C5FD";
+  ctx.fillStyle = "#5EEAD4";
   ctx.font = "700 22px system-ui, -apple-system, sans-serif";
   ctx.fillText(`Kamu: ${myPct}%`, barX, barY);
   ctx.textAlign = "right";
@@ -341,7 +341,7 @@ function renderDuelCanvas(
 
   // Bottom insight line inside comparison box
   ctx.textAlign = "center";
-  ctx.fillStyle = "#94A3B8";
+  ctx.fillStyle = "#95ADA5";
   ctx.font = "700 21px system-ui, -apple-system, sans-serif";
   ctx.fillText(
     `Kecepatan: Kamu ${props.myElapsedSec} detik  •  Lawan ${props.oppElapsedSec ?? "--"} detik`,
@@ -399,9 +399,9 @@ function renderDuelCanvas(
     if (storyCtaY - gridBottomY >= 150) {
       const midStripY = gridBottomY + Math.floor((storyCtaY - gridBottomY - 108) / 2);
       drawRoundedRect(ctx, padX, midStripY, W - padX * 2, 108, 24);
-      ctx.fillStyle = "rgba(29, 92, 229, 0.16)";
+      ctx.fillStyle = "rgba(15, 106, 87, 0.16)";
       ctx.fill();
-      ctx.strokeStyle = "rgba(96, 165, 250, 0.45)";
+      ctx.strokeStyle = "rgba(94, 234, 212, 0.45)";
       ctx.lineWidth = 2;
       ctx.stroke();
 
@@ -409,7 +409,7 @@ function renderDuelCanvas(
       ctx.fillStyle = "#FFFFFF";
       ctx.font = "800 24px system-ui, -apple-system, sans-serif";
       ctx.fillText("Tantang teman via link room tanpa batas & gratis!", W / 2, midStripY + 44);
-      ctx.fillStyle = "#93C5FD";
+      ctx.fillStyle = "#5EEAD4";
       ctx.font = "700 21px system-ui, -apple-system, sans-serif";
       ctx.fillText("TWK  •  TIU  •  TKP  •  SKB  •  5 / 10 / 15 Soal", W / 2, midStripY + 80);
     }
@@ -420,15 +420,15 @@ function renderDuelCanvas(
   const ctaY = H - (isStory ? 236 : 186);
 
   drawRoundedRect(ctx, padX, ctaY, W - padX * 2, ctaH, 32);
-  ctx.fillStyle = "#D9FA4D";
+  ctx.fillStyle = "#5EEAD4";
   ctx.fill();
 
   ctx.textAlign = "center";
-  ctx.fillStyle = "#0B1120";
+  ctx.fillStyle = "#08110F";
   ctx.font = `800 ${isStory ? 30 : 27}px system-ui, -apple-system, sans-serif`;
   ctx.fillText("Berani duel cepat CPNS 1v1 lawan aku?", W / 2, ctaY + (isStory ? 60 : 52));
 
-  ctx.fillStyle = "#1D5CE5";
+  ctx.fillStyle = "#117560";
   ctx.font = `900 ${isStory ? 44 : 38}px system-ui, -apple-system, sans-serif`;
   ctx.fillText("cpnsbisa.web.id/duel", W / 2, ctaY + (isStory ? 122 : 104));
 
@@ -545,7 +545,7 @@ export function DuelScoreCardExporter(props: DuelScoreCardProps) {
           type="button"
           onClick={handleSharePng}
           disabled={busyMode !== null}
-          className="inline-flex items-center justify-center gap-2 min-h-[44px] px-4 rounded-xl bg-[#D9FA4D] hover:bg-[#C8F03A] disabled:opacity-60 text-[#111318] text-xs sm:text-sm font-extrabold transition-colors"
+          className="inline-flex items-center justify-center gap-2 min-h-[44px] px-4 rounded-xl bg-[#5EEAD4] hover:bg-[#2DD4BF] disabled:opacity-60 text-[#0d1f1b] text-xs sm:text-sm font-extrabold transition-colors"
         >
           <IconLink className="w-4 h-4 shrink-0" />
           <span>{busyMode === "share" ? "Membuat Gambar..." : "Bagikan Hasil (PNG)"}</span>
@@ -559,7 +559,7 @@ export function DuelScoreCardExporter(props: DuelScoreCardProps) {
         >
           <DownloadRingIcon
             state={busyMode === "story" ? "loading" : doneMode === "story" ? "done" : "idle"}
-            className={`w-4 h-4 shrink-0 ${doneMode === "story" ? "text-[#D9FA4D]" : ""}`}
+            className={`w-4 h-4 shrink-0 ${doneMode === "story" ? "text-[#5EEAD4]" : ""}`}
           />
           <span>{doneMode === "story" ? "Story Terunduh" : "Story 9:16 (PNG)"}</span>
         </button>
@@ -572,7 +572,7 @@ export function DuelScoreCardExporter(props: DuelScoreCardProps) {
         >
           <DownloadRingIcon
             state={busyMode === "feed" ? "loading" : doneMode === "feed" ? "done" : "idle"}
-            className={`w-4 h-4 shrink-0 ${doneMode === "feed" ? "text-[#D9FA4D]" : ""}`}
+            className={`w-4 h-4 shrink-0 ${doneMode === "feed" ? "text-[#5EEAD4]" : ""}`}
           />
           <span>{doneMode === "feed" ? "Kartu Terunduh" : "Kartu 4:5 (PNG)"}</span>
         </button>
@@ -593,7 +593,7 @@ export function DuelScoreCardExporter(props: DuelScoreCardProps) {
       </div>
 
       {feedback && (
-        <p className="inline-flex items-center gap-1.5 text-xs font-bold text-[#D9FA4D]">
+        <p className="inline-flex items-center gap-1.5 text-xs font-bold text-[#5EEAD4]">
           <IconCheckCircle className="w-4 h-4 shrink-0" />
           <span>{feedback}</span>
         </p>
@@ -607,7 +607,7 @@ export function DuelScoreCardExporter(props: DuelScoreCardProps) {
               onClick={() => generatePreview("feed")}
               className={`min-h-[44px] px-3.5 rounded-lg text-xs font-extrabold ${
                 previewFormat === "feed"
-                  ? "bg-[#D9FA4D] text-[#111318]"
+                  ? "bg-[#5EEAD4] text-[#0d1f1b]"
                   : "bg-white/10 text-white hover:bg-white/20"
               }`}
             >
@@ -618,7 +618,7 @@ export function DuelScoreCardExporter(props: DuelScoreCardProps) {
               onClick={() => generatePreview("story")}
               className={`min-h-[44px] px-3.5 rounded-lg text-xs font-extrabold ${
                 previewFormat === "story"
-                  ? "bg-[#D9FA4D] text-[#111318]"
+                  ? "bg-[#5EEAD4] text-[#0d1f1b]"
                   : "bg-white/10 text-white hover:bg-white/20"
               }`}
             >

@@ -60,11 +60,11 @@ export function ProfileForm({
   return (
     <form
       onSubmit={handleSubmit}
-      className="bg-white dark:bg-[#111827] border border-[#DCE4F0] dark:border-[#263348] rounded-2xl p-6 max-w-2xl space-y-5"
+      className="bg-white dark:bg-[#101b18] border border-[#DDE6E0] dark:border-[#223630] rounded-2xl p-6 max-w-2xl space-y-5"
     >
       <div>
         <h2 className="text-lg font-extrabold">Pengaturan Akun &amp; Target CPNS</h2>
-        <p className="text-sm text-[#475569] dark:text-[#94A3B8]">
+        <p className="text-sm text-[#49605a] dark:text-[#95ADA5]">
           Target formasi digunakan untuk menyaring rekomendasi SKB dan filter Leaderboard.
         </p>
       </div>
@@ -91,7 +91,7 @@ export function ProfileForm({
           type="email"
           value={email}
           disabled
-          className="w-full min-h-[44px] px-3.5 rounded-lg text-sm bg-slate-100 dark:bg-slate-800 border border-[#DCE4F0] dark:border-[#263348] text-[#475569] dark:text-[#94A3B8]"
+          className="w-full min-h-[44px] px-3.5 rounded-lg text-sm bg-slate-100 dark:bg-slate-800 border border-[#DDE6E0] dark:border-[#223630] text-[#49605a] dark:text-[#95ADA5]"
         />
       </div>
 
@@ -106,7 +106,7 @@ export function ProfileForm({
           minLength={2}
           value={name}
           onChange={(e) => setName(e.target.value)}
-          className="w-full min-h-[44px] px-3.5 rounded-lg text-sm bg-[#F4F7FB] dark:bg-[#1E293B] border border-[#DCE4F0] dark:border-[#263348]"
+          className="w-full min-h-[44px] px-3.5 rounded-lg text-sm bg-[#F5F8F6] dark:bg-[#182723] border border-[#DDE6E0] dark:border-[#223630]"
         />
       </div>
 
@@ -120,7 +120,7 @@ export function ProfileForm({
           value={targetInstansi}
           onChange={(e) => setTargetInstansi(e.target.value)}
           placeholder="Contoh: Kementerian Keuangan"
-          className="w-full min-h-[44px] px-3.5 rounded-lg text-sm bg-[#F4F7FB] dark:bg-[#1E293B] border border-[#DCE4F0] dark:border-[#263348]"
+          className="w-full min-h-[44px] px-3.5 rounded-lg text-sm bg-[#F5F8F6] dark:bg-[#182723] border border-[#DDE6E0] dark:border-[#223630]"
         />
       </div>
 
@@ -133,7 +133,7 @@ export function ProfileForm({
             id="prof-formasi"
             value={targetFormasiId}
             onChange={(e) => setTargetFormasiId(e.target.value)}
-            className="w-full min-h-[44px] px-3 rounded-lg text-sm bg-[#F4F7FB] dark:bg-[#1E293B] border border-[#DCE4F0] dark:border-[#263348]"
+            className="w-full min-h-[44px] px-3 rounded-lg text-sm bg-[#F5F8F6] dark:bg-[#182723] border border-[#DDE6E0] dark:border-[#223630]"
           >
             <option value="">Belum memilih formasi</option>
             {formasiList.map((f) => (
@@ -155,7 +155,7 @@ export function ProfileForm({
             max={110}
             value={dailyTargetQuestions}
             onChange={(e) => setDailyTargetQuestions(Number(e.target.value))}
-            className="w-full min-h-[44px] px-3.5 rounded-lg text-sm bg-[#F4F7FB] dark:bg-[#1E293B] border border-[#DCE4F0] dark:border-[#263348]"
+            className="w-full min-h-[44px] px-3.5 rounded-lg text-sm bg-[#F5F8F6] dark:bg-[#182723] border border-[#DDE6E0] dark:border-[#223630]"
           />
         </div>
       </div>
@@ -163,7 +163,7 @@ export function ProfileForm({
       <button
         type="submit"
         disabled={saving}
-        className="min-h-[44px] px-5 rounded-lg bg-[#1D5CE5] hover:bg-[#174AC0] disabled:opacity-60 text-white text-sm font-semibold"
+        className="min-h-[44px] px-5 rounded-lg bg-[#117560] hover:bg-[#0A5042] disabled:opacity-60 text-white text-sm font-semibold"
       >
         {saving ? "Menyimpan..." : "Simpan Perubahan"}
       </button>

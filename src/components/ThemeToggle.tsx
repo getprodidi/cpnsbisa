@@ -41,7 +41,7 @@ export function ThemeToggle({ compact = false }: ThemeToggleProps) {
       onClick={toggleTheme}
       aria-label={dark ? "Aktifkan mode terang" : "Aktifkan mode gelap"}
       aria-pressed={dark}
-      className="inline-flex items-center justify-center gap-2 min-h-[44px] min-w-[44px] px-3 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors text-sm font-medium"
+      className="inline-flex items-center justify-center gap-2 min-h-[44px] min-w-[44px] px-3 rounded-lg border border-[#DDE6E0] dark:border-[#223630] bg-white dark:bg-[#182723] text-[#2D423C] dark:text-[#F2FAF7] hover:bg-[#F5F8F6] dark:hover:bg-[#1F332D] transition-colors text-sm font-medium"
     >
       {mounted && dark ? (
         <>
@@ -50,7 +50,7 @@ export function ThemeToggle({ compact = false }: ThemeToggleProps) {
         </>
       ) : (
         <>
-          <IconMoon className="w-5 h-5 text-[#1D5CE5]" />
+          <IconMoon className="w-5 h-5 text-[#117560]" />
           {!compact && <span className="hidden sm:inline">Mode Gelap</span>}
         </>
       )}

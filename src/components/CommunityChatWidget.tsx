@@ -560,13 +560,13 @@ export function CommunityChatWidget() {
           role="dialog"
           aria-modal="false"
           aria-labelledby="community-chat-title"
-          className="fixed bottom-4 right-4 left-4 sm:left-auto sm:right-5 sm:bottom-5 z-[60] sm:w-[410px] h-[80vh] max-h-[600px] flex flex-col rounded-3xl bg-white dark:bg-[#111827] border border-[#DCE4F0] dark:border-[#263348] shadow-2xl overflow-hidden"
+          className="fixed bottom-4 right-4 left-4 sm:left-auto sm:right-5 sm:bottom-5 z-[60] sm:w-[410px] h-[80vh] max-h-[600px] flex flex-col rounded-3xl bg-white dark:bg-[#101b18] border border-[#DDE6E0] dark:border-[#223630] shadow-2xl overflow-hidden"
         >
           {/* Header */}
-          <div className="bg-[#121728] text-white px-4 pt-4 pb-3 shrink-0">
+          <div className="bg-[#0a1f1b] text-white px-4 pt-4 pb-3 shrink-0">
             <div className="flex items-start justify-between gap-2">
               <div className="min-w-0">
-                <div className="inline-flex items-center gap-1.5 text-[11px] font-extrabold text-[#D9FA4D] uppercase tracking-wide">
+                <div className="inline-flex items-center gap-1.5 text-[11px] font-extrabold text-[#5EEAD4] uppercase tracking-wide">
                   <span aria-hidden="true" className="w-2 h-2 rounded-full bg-emerald-400" />
                   Live Komunitas
                   {activeCount > 0 && (
@@ -588,7 +588,7 @@ export function CommunityChatWidget() {
                   title={notifEnabled ? "Notifikasi chat baru AKTIF (klik untuk matikan)" : "Notifikasi chat baru NONAKTIF (klik untuk aktifkan)"}
                   className={`min-h-[44px] px-3 rounded-full inline-flex items-center gap-1.5 text-[11px] font-extrabold transition-colors border ${
                     notifEnabled
-                      ? "bg-[#D9FA4D]/15 border-[#D9FA4D]/50 text-[#D9FA4D] hover:bg-[#D9FA4D]/25"
+                      ? "bg-[#5EEAD4]/15 border-[#5EEAD4]/50 text-[#5EEAD4] hover:bg-[#5EEAD4]/25"
                       : "bg-white/10 border-white/15 text-slate-300 hover:bg-white/20"
                   }`}
                 >
@@ -618,7 +618,7 @@ export function CommunityChatWidget() {
                     onClick={() => setChannel(ch.id)}
                     className={`relative px-2.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition-colors inline-flex items-center gap-1.5 ${
                       active
-                        ? "bg-[#D9FA4D] text-[#111318]"
+                        ? "bg-[#5EEAD4] text-[#0d1f1b]"
                         : "bg-white/10 text-slate-200 hover:bg-white/20"
                     }`}
                   >
@@ -661,7 +661,7 @@ export function CommunityChatWidget() {
           <div
             ref={feedRef}
             onScroll={handleFeedScroll}
-            className="flex-1 overflow-y-auto px-3.5 py-3 space-y-3 bg-[#F8FAFC] dark:bg-[#0B1120]"
+            className="flex-1 overflow-y-auto px-3.5 py-3 space-y-3 bg-[#F8FAF9] dark:bg-[#08110F]"
           >
             {loading && messages.length === 0 ? (
               <p className="text-center text-xs text-slate-400 py-8">Memuat obrolan...</p>
@@ -687,22 +687,22 @@ export function CommunityChatWidget() {
                       <span
                         className={`w-5 h-5 rounded-full text-[10px] font-extrabold inline-flex items-center justify-center shrink-0 ${
                           isAuthorAdmin
-                            ? "bg-[#121728] text-[#D9FA4D]"
-                            : "bg-[#E8F1FD] dark:bg-[#1E293B] text-[#1D5CE5] dark:text-[#60A5FA]"
+                            ? "bg-[#0a1f1b] text-[#5EEAD4]"
+                            : "bg-[#E6F4F0] dark:bg-[#182723] text-[#117560] dark:text-[#5EEAD4]"
                         }`}
                       >
                         {initialsOf(m.user.name)}
                       </span>
-                      <span className="text-[11px] font-bold text-[#0F172A] dark:text-slate-200 max-w-[140px] truncate">
+                      <span className="text-[11px] font-bold text-[#0D1F1B] dark:text-slate-200 max-w-[140px] truncate">
                         {m.user.name}
                       </span>
                       {isAuthorAdmin && (
-                        <span className="px-1.5 py-0.2 rounded bg-[#121728] text-[#D9FA4D] text-[9px] font-extrabold">
+                        <span className="px-1.5 py-0.2 rounded bg-[#0a1f1b] text-[#5EEAD4] text-[9px] font-extrabold">
                           ADMIN
                         </span>
                       )}
                       {!isAuthorAdmin && m.user.targetInstansi && (
-                        <span className="px-1.5 py-0.2 rounded bg-slate-200/80 dark:bg-slate-800 text-[#475569] dark:text-slate-300 text-[9px] font-semibold max-w-[100px] truncate">
+                        <span className="px-1.5 py-0.2 rounded bg-slate-200/80 dark:bg-slate-800 text-[#49605a] dark:text-slate-300 text-[9px] font-semibold max-w-[100px] truncate">
                           {m.user.targetInstansi}
                         </span>
                       )}
@@ -714,16 +714,16 @@ export function CommunityChatWidget() {
                     <div
                       className={`max-w-[88%] rounded-2xl px-3.5 py-2 text-xs sm:text-[13px] leading-relaxed shadow-xs ${
                         isMine
-                          ? "bg-[#1D5CE5] text-white rounded-tr-sm"
-                          : "bg-white dark:bg-[#162033] text-[#0F172A] dark:text-slate-100 border border-[#DCE4F0] dark:border-[#263348] rounded-tl-sm"
+                          ? "bg-[#117560] text-white rounded-tr-sm"
+                          : "bg-white dark:bg-[#0c211d] text-[#0D1F1B] dark:text-slate-100 border border-[#DDE6E0] dark:border-[#223630] rounded-tl-sm"
                       }`}
                     >
                       {m.replyTo && (
                         <div
                           className={`mb-1.5 pl-2 border-l-2 text-[11px] rounded-r py-0.5 pr-1.5 ${
                             isMine
-                              ? "border-[#D9FA4D] bg-white/10 text-blue-100"
-                              : "border-[#1D5CE5] bg-slate-100 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300"
+                              ? "border-[#5EEAD4] bg-white/10 text-[#D4ECE5]"
+                              : "border-[#117560] bg-slate-100 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300"
                           }`}
                         >
                           <span className="font-bold">{m.replyTo.userName}: </span>
@@ -743,7 +743,7 @@ export function CommunityChatWidget() {
                         <button
                           type="button"
                           onClick={() => setReplyTo(m)}
-                          className="hover:text-[#1D5CE5] dark:hover:text-[#60A5FA]"
+                          className="hover:text-[#117560] dark:hover:text-[#5EEAD4]"
                         >
                           Balas
                         </button>
@@ -797,16 +797,16 @@ export function CommunityChatWidget() {
           )}
 
           {/* Composer Footer */}
-          <div className="p-3 bg-white dark:bg-[#111827] border-t border-[#DCE4F0] dark:border-[#263348] shrink-0">
+          <div className="p-3 bg-white dark:bg-[#101b18] border-t border-[#DDE6E0] dark:border-[#223630] shrink-0">
             {!me ? (
               <div className="flex items-center justify-between gap-2">
-                <p className="text-xs text-[#475569] dark:text-slate-300 font-medium">
+                <p className="text-xs text-[#49605a] dark:text-slate-300 font-medium">
                   Masuk gratis untuk ikut ngobrol bareng pejuang CPNS!
                 </p>
                 <Link
                   href="/login"
                   onClick={() => setOpen(false)}
-                  className="shrink-0 inline-flex items-center justify-center min-h-[44px] px-4 rounded-full bg-[#1D5CE5] hover:bg-[#174AC0] text-white text-xs font-extrabold"
+                  className="shrink-0 inline-flex items-center justify-center min-h-[44px] px-4 rounded-full bg-[#117560] hover:bg-[#0A5042] text-white text-xs font-extrabold"
                 >
                   Masuk
                 </Link>
@@ -818,8 +818,8 @@ export function CommunityChatWidget() {
             ) : (
               <form onSubmit={handleSend} className="space-y-2">
                 {replyTo && (
-                  <div className="flex items-center justify-between gap-2 px-2.5 py-1 rounded-lg bg-[#EFF6FF] dark:bg-[#172554] text-[11px]">
-                    <span className="truncate text-[#1E3A8A] dark:text-blue-200">
+                  <div className="flex items-center justify-between gap-2 px-2.5 py-1 rounded-lg bg-[#E6F4F0] dark:bg-[#102b25] text-[11px]">
+                    <span className="truncate text-[#153830] dark:text-[#5EEAD4]">
                       Membalas <strong>{replyTo.user.name}</strong>: {replyTo.body}
                     </span>
                     <button
@@ -845,13 +845,13 @@ export function CommunityChatWidget() {
                       rows={1}
                       maxLength={320}
                       placeholder={`Kirim pesan ke ${activeMeta.label}...`}
-                      className="w-full resize-none rounded-2xl border border-[#CBD5E1] dark:border-[#334155] bg-[#F8FAFC] dark:bg-[#0B1120] px-3.5 py-2.5 text-xs sm:text-sm text-[#0F172A] dark:text-slate-100 placeholder:text-[#475569] dark:placeholder:text-[#94A3B8] focus-visible:outline-2 focus-visible:outline-[#1D5CE5] focus-visible:outline-offset-2"
+                      className="w-full resize-none rounded-2xl border border-[#C3D2C8] dark:border-[#2d423c] bg-[#F8FAF9] dark:bg-[#08110F] px-3.5 py-2.5 text-xs sm:text-sm text-[#0D1F1B] dark:text-slate-100 placeholder:text-[#49605a] dark:placeholder:text-[#95ADA5] focus-visible:outline-2 focus-visible:outline-[#117560] focus-visible:outline-offset-2"
                     />
                   </div>
                   <button
                     type="submit"
                     disabled={sending || !body.trim()}
-                    className="min-h-[44px] px-4 rounded-2xl bg-[#1D5CE5] hover:bg-[#174AC0] active:bg-[#143FA6] disabled:opacity-45 text-white text-xs font-extrabold transition-colors shrink-0"
+                    className="min-h-[44px] px-4 rounded-2xl bg-[#117560] hover:bg-[#0A5042] active:bg-[#0A5042] disabled:opacity-45 text-white text-xs font-extrabold transition-colors shrink-0"
                   >
                     {sending ? "..." : "Kirim"}
                   </button>
@@ -873,7 +873,7 @@ export function CommunityChatWidget() {
           aria-live="polite"
           className={`fixed ${
             hasMobileBottomNav ? "bottom-[128px] md:bottom-[126px]" : "bottom-[72px] sm:bottom-[126px]"
-          } right-3 sm:right-5 z-40 w-[min(320px,calc(100vw-1.5rem))] rounded-2xl bg-[#121728] text-white border border-[#D9FA4D]/50 shadow-2xl p-3 transition-all`}
+          } right-3 sm:right-5 z-40 w-[min(320px,calc(100vw-1.5rem))] rounded-2xl bg-[#0a1f1b] text-white border border-[#5EEAD4]/50 shadow-2xl p-3 transition-all`}
         >
           <div className="flex items-start justify-between gap-2">
             <button
@@ -886,7 +886,7 @@ export function CommunityChatWidget() {
               className="text-left flex-1 min-w-0"
             >
               <div className="flex items-center gap-1.5 text-[11px] font-extrabold">
-                <span className="px-1.5 py-0.5 rounded bg-[#D9FA4D] text-[#111318]">
+                <span className="px-1.5 py-0.5 rounded bg-[#5EEAD4] text-[#0d1f1b]">
                   {toast.channelLabel}
                 </span>
                 <span className="truncate text-slate-200">{toast.userName}</span>
@@ -935,7 +935,7 @@ export function CommunityChatWidget() {
                 ? "bottom-[76px] right-3 md:bottom-5 md:right-5 md:pr-4"
                 : "bottom-[76px] right-[68px] md:bottom-[74px] md:right-5 md:pr-4"
               : "bottom-4 right-[68px] sm:bottom-[74px] sm:right-5 sm:pr-4"
-          } z-40 inline-flex items-center gap-2 min-h-[44px] px-3.5 rounded-full bg-[#1D5CE5] hover:bg-[#174AC0] text-white text-xs sm:text-sm font-extrabold shadow-lg border border-white/20 transition-all`}
+          } z-40 inline-flex items-center gap-2 min-h-[44px] px-3.5 rounded-full bg-[#117560] hover:bg-[#0A5042] text-white text-xs sm:text-sm font-extrabold shadow-lg border border-white/20 transition-all`}
         >
           <svg
             aria-hidden="true"

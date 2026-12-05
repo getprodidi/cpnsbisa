@@ -46,7 +46,7 @@ export function getInstansiAbbr(name: string): string {
 }
 
 const FALLBACK_COLORS = [
-  "bg-[#1D5CE5] text-white",
+  "bg-[#117560] text-white",
   "bg-[#0F766E] text-white",
   "bg-[#7C3AED] text-white",
   "bg-[#B45309] text-white",

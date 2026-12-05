@@ -2,25 +2,31 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --bg-canvas: #f4f7fb;
+  --bg-canvas: #f5f8f6;
   --bg-card: #ffffff;
-  --bg-subtle: #e8f1fd;
-  --text-primary: #0f172a;
-  --text-muted: #475569;
-  --border-color: #dce4f0;
-  --brand-primary: #1d5ce5;
-  --brand-hover: #174ac0;
+  --bg-subtle: #e6f4f0;
+  --text-primary: #0d1f1b;
+  --text-muted: #49605a;
+  --border-color: #dde6e0;
+  --brand-primary: #117560;
+  --brand-hover: #0a5042;
+  --brand-accent: #5eead4;
+  --brand-accent-hover: #2dd4bf;
+  --focus-ring: #117560;
 }
 
 .dark {
-  --bg-canvas: #0b1120;
-  --bg-card: #111827;
-  --bg-subtle: #172554;
-  --text-primary: #f8fafc;
-  --text-muted: #94a3b8;
-  --border-color: #263348;
-  --brand-primary: #2563eb;
-  --brand-hover: #1d4ed8;
+  --bg-canvas: #08110f;
+  --bg-card: #101b18;
+  --bg-subtle: #102b25;
+  --text-primary: #f2faf7;
+  --text-muted: #95ada5;
+  --border-color: #223630;
+  --brand-primary: #117560;
+  --brand-hover: #0d5e4d;
+  --brand-accent: #5eead4;
+  --brand-accent-hover: #2dd4bf;
+  --focus-ring: #5eead4;
 }
 
 @layer base {
@@ -55,12 +61,12 @@
   }
 
   :focus-visible {
-    outline: 2px solid #1d5ce5;
+    outline: 2px solid var(--focus-ring);
     outline-offset: 2px;
   }
 
   .dark :focus-visible {
-    outline-color: #60a5fa;
+    outline-color: var(--focus-ring);
   }
 }
 

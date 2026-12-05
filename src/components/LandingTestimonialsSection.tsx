@@ -59,20 +59,20 @@ export function LandingTestimonialsSection({
             </span>
             <h2
               id="testimonials-heading"
-              className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#111318] dark:text-white"
+              className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#0d1f1b] dark:text-white"
             >
               Kata Pejuang yang Sudah Selesai Simulasi CAT
             </h2>
-            <p className="text-sm text-[#475569] dark:text-[#94A3B8] leading-relaxed">
+            <p className="text-sm text-[#49605a] dark:text-[#95ADA5] leading-relaxed">
               Setiap ulasan di bawah hanya bisa dikirim oleh peserta yang benar-benar telah menyelesaikan sesi tryout di CPNSbisa.
             </p>
           </div>
 
           {totalReviewCount > 0 && (
-            <div className="inline-flex items-center gap-3 px-4 py-3 rounded-2xl border border-[#E5E9F8] dark:border-[#263348] bg-[#F8FAFC] dark:bg-[#111827] shrink-0 self-start md:self-auto">
-              <div className="text-2xl font-extrabold tabular-nums text-[#0F172A] dark:text-white leading-none">
+            <div className="inline-flex items-center gap-3 px-4 py-3 rounded-2xl border border-[#DDE6E0] dark:border-[#223630] bg-[#F8FAF9] dark:bg-[#101b18] shrink-0 self-start md:self-auto">
+              <div className="text-2xl font-extrabold tabular-nums text-[#0D1F1B] dark:text-white leading-none">
                 {averageRating.toFixed(1)}
-                <span className="text-xs font-semibold text-[#64748B]">/5</span>
+                <span className="text-xs font-semibold text-[#536B64]">/5</span>
               </div>
               <div className="space-y-0.5">
                 <div className="flex items-center gap-0.5" aria-label={`Rata-rata ${averageRating.toFixed(1)} dari 5 bintang`}>
@@ -80,7 +80,7 @@ export function LandingTestimonialsSection({
                     <SmallStarSvg key={s} filled={s <= Math.round(averageRating)} />
                   ))}
                 </div>
-                <p className="text-[11px] font-semibold text-[#475569] dark:text-[#94A3B8] tabular-nums">
+                <p className="text-[11px] font-semibold text-[#49605a] dark:text-[#95ADA5] tabular-nums">
                   Dari {totalReviewCount.toLocaleString("id-ID")} ulasan peserta
                 </p>
               </div>
@@ -92,7 +92,7 @@ export function LandingTestimonialsSection({
           {items.map((item) => (
             <article
               key={item.id}
-              className="rounded-2xl border border-[#E5E9F8] dark:border-[#263348] bg-white dark:bg-[#111827] p-5 flex flex-col justify-between gap-4"
+              className="rounded-2xl border border-[#DDE6E0] dark:border-[#223630] bg-white dark:bg-[#101b18] p-5 flex flex-col justify-between gap-4"
             >
               <div className="space-y-3">
                 <div className="flex items-center justify-between gap-2">
@@ -104,12 +104,12 @@ export function LandingTestimonialsSection({
                       <SmallStarSvg key={s} filled={s <= item.rating} />
                     ))}
                   </div>
-                  <span className="text-[11px] font-semibold text-[#64748B] tabular-nums">
+                  <span className="text-[11px] font-semibold text-[#536B64] tabular-nums">
                     {item.dateLabel}
                   </span>
                 </div>
 
-                <p className="text-sm text-[#1E293B] dark:text-slate-100 leading-relaxed">
+                <p className="text-sm text-[#182723] dark:text-slate-100 leading-relaxed">
                   &ldquo;{item.comment}&rdquo;
                 </p>
 
@@ -121,7 +121,7 @@ export function LandingTestimonialsSection({
                       return (
                         <span
                           key={tagId}
-                          className="px-2.5 py-0.5 rounded-md bg-[#F4F7FB] dark:bg-[#1E293B] text-[11px] font-bold text-[#3445C2] dark:text-[#93B4FF]"
+                          className="px-2.5 py-0.5 rounded-md bg-[#F5F8F6] dark:bg-[#182723] text-[11px] font-bold text-[#117560] dark:text-[#5EEAD4]"
                         >
                           {meta.label}
                         </span>
@@ -131,12 +131,12 @@ export function LandingTestimonialsSection({
                 )}
               </div>
 
-              <div className="pt-3 border-t border-[#E5E9F8] dark:border-[#263348] flex items-center justify-between gap-2">
+              <div className="pt-3 border-t border-[#DDE6E0] dark:border-[#223630] flex items-center justify-between gap-2">
                 <div className="min-w-0">
-                  <p className="text-xs font-extrabold text-[#0F172A] dark:text-white truncate">
+                  <p className="text-xs font-extrabold text-[#0D1F1B] dark:text-white truncate">
                     {item.displayName}
                   </p>
-                  <p className="text-[11px] text-[#475569] dark:text-[#94A3B8] truncate">
+                  <p className="text-[11px] text-[#49605a] dark:text-[#95ADA5] truncate">
                     {item.targetInstansi ? `Target ${item.targetInstansi}` : item.packageTitle}
                   </p>
                 </div>

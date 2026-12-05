@@ -247,7 +247,7 @@ export default async function AdminTrafficDashboardPage({
               className={`inline-flex items-center min-h-[44px] px-4 rounded-full text-xs font-extrabold whitespace-nowrap border transition-colors ${
                 tab.highlight
                   ? "bg-rose-600 border-rose-600 text-white hover:bg-rose-700"
-                  : "bg-white dark:bg-[#111827] border-[#DCE4F0] dark:border-[#263348] text-[#0F172A] dark:text-slate-200 hover:border-[#1D5CE5]"
+                  : "bg-white dark:bg-[#101b18] border-[#DDE6E0] dark:border-[#223630] text-[#0D1F1B] dark:text-slate-200 hover:border-[#117560]"
               }`}
             >
               {tab.label}
@@ -258,11 +258,11 @@ export default async function AdminTrafficDashboardPage({
         {/* Admin Header Banner */}
         <section
           id="traffic"
-          className="scroll-mt-20 rounded-2xl bg-[#E8F1FD] dark:bg-[#172554] border border-blue-200 dark:border-blue-900 p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4"
+          className="scroll-mt-20 rounded-2xl bg-[#E6F4F0] dark:bg-[#102b25] border border-[#B8DDD2] dark:border-[#1F473E] p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4"
         >
           <div className="space-y-1">
             <div className="flex flex-wrap items-center gap-2">
-              <h2 className="text-xl font-extrabold text-[#0F172A] dark:text-white">
+              <h2 className="text-xl font-extrabold text-[#0D1F1B] dark:text-white">
                 Pantauan Traffic CPNSbisa!
               </h2>
               <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-[#DCFCE7] dark:bg-green-950/60 text-[#15803D] dark:text-[#4ADE80] text-xs font-bold">
@@ -270,7 +270,7 @@ export default async function AdminTrafficDashboardPage({
                 {liveExamsCount} ujian sedang berlangsung
               </span>
             </div>
-            <p className="text-sm text-[#475569] dark:text-slate-300">
+            <p className="text-sm text-[#49605a] dark:text-slate-300">
               Data traffic direkam langsung dari kunjungan halaman nyata di database lokal ({totalQuestions.toLocaleString("id-ID")} soal aktif).
             </p>
           </div>
@@ -280,8 +280,8 @@ export default async function AdminTrafficDashboardPage({
               href="/admin?range=7d"
               className={`inline-flex items-center justify-center min-h-[44px] px-4 rounded-lg text-xs font-bold transition-colors ${
                 days === 7
-                  ? "bg-[#1D5CE5] text-white"
-                  : "bg-white dark:bg-[#111827] border border-[#DCE4F0] dark:border-[#263348]"
+                  ? "bg-[#117560] text-white"
+                  : "bg-white dark:bg-[#101b18] border border-[#DDE6E0] dark:border-[#223630]"
               }`}
             >
               7 Hari Terakhir
@@ -290,8 +290,8 @@ export default async function AdminTrafficDashboardPage({
               href="/admin?range=30d"
               className={`inline-flex items-center justify-center min-h-[44px] px-4 rounded-lg text-xs font-bold transition-colors ${
                 days === 30
-                  ? "bg-[#1D5CE5] text-white"
-                  : "bg-white dark:bg-[#111827] border border-[#DCE4F0] dark:border-[#263348]"
+                  ? "bg-[#117560] text-white"
+                  : "bg-white dark:bg-[#101b18] border border-[#DDE6E0] dark:border-[#223630]"
               }`}
             >
               30 Hari Terakhir
@@ -301,49 +301,49 @@ export default async function AdminTrafficDashboardPage({
 
         {/* 4 KPI Cards */}
         <section className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-          <div className="bg-white dark:bg-[#111827] border border-[#DCE4F0] dark:border-[#263348] rounded-xl p-4 flex items-center gap-3.5">
-            <div className="w-11 h-11 rounded-xl bg-[#E8F1FD] dark:bg-[#172554] text-[#1D5CE5] dark:text-[#60A5FA] flex items-center justify-center shrink-0">
+          <div className="bg-white dark:bg-[#101b18] border border-[#DDE6E0] dark:border-[#223630] rounded-xl p-4 flex items-center gap-3.5">
+            <div className="w-11 h-11 rounded-xl bg-[#E6F4F0] dark:bg-[#102b25] text-[#117560] dark:text-[#5EEAD4] flex items-center justify-center shrink-0">
               <IconUser className="w-5 h-5" />
             </div>
             <div>
-              <p className="text-xs text-[#475569] dark:text-[#94A3B8]">Unique Visitors</p>
+              <p className="text-xs text-[#49605a] dark:text-[#95ADA5]">Unique Visitors</p>
               <p className="text-2xl font-extrabold tabular-nums">{uniqueVisitors.toLocaleString("id-ID")}</p>
-              <p className="text-xs text-[#475569] dark:text-[#94A3B8]">{days} hari terakhir</p>
+              <p className="text-xs text-[#49605a] dark:text-[#95ADA5]">{days} hari terakhir</p>
             </div>
           </div>
 
-          <div className="bg-white dark:bg-[#111827] border border-[#DCE4F0] dark:border-[#263348] rounded-xl p-4 flex items-center gap-3.5">
+          <div className="bg-white dark:bg-[#101b18] border border-[#DDE6E0] dark:border-[#223630] rounded-xl p-4 flex items-center gap-3.5">
             <div className="w-11 h-11 rounded-xl bg-[#DCFCE7] dark:bg-green-950/50 text-[#15803D] dark:text-[#4ADE80] flex items-center justify-center shrink-0">
               <IconChart className="w-5 h-5" />
             </div>
             <div>
-              <p className="text-xs text-[#475569] dark:text-[#94A3B8]">Total Pageviews</p>
+              <p className="text-xs text-[#49605a] dark:text-[#95ADA5]">Total Pageviews</p>
               <p className="text-2xl font-extrabold tabular-nums">{totalPageviews.toLocaleString("id-ID")}</p>
-              <p className="text-xs text-[#475569] dark:text-[#94A3B8]">
+              <p className="text-xs text-[#49605a] dark:text-[#95ADA5]">
                 {uniqueVisitors > 0 ? `${(totalPageviews / uniqueVisitors).toFixed(1)} hal/sesi` : "Belum ada sesi"}
               </p>
             </div>
           </div>
 
-          <div className="bg-white dark:bg-[#111827] border border-[#DCE4F0] dark:border-[#263348] rounded-xl p-4 flex items-center gap-3.5">
-            <div className="w-11 h-11 rounded-xl bg-indigo-50 dark:bg-indigo-950/50 text-indigo-700 dark:text-indigo-300 flex items-center justify-center shrink-0">
+          <div className="bg-white dark:bg-[#101b18] border border-[#DDE6E0] dark:border-[#223630] rounded-xl p-4 flex items-center gap-3.5">
+            <div className="w-11 h-11 rounded-xl bg-[#E6F4F0] dark:bg-[#102B25] text-[#0A5042] dark:text-[#5EEAD4] flex items-center justify-center shrink-0">
               <IconExam className="w-5 h-5" />
             </div>
             <div>
-              <p className="text-xs text-[#475569] dark:text-[#94A3B8]">Sesi Tryout Dimulai</p>
+              <p className="text-xs text-[#49605a] dark:text-[#95ADA5]">Sesi Tryout Dimulai</p>
               <p className="text-2xl font-extrabold tabular-nums">{attemptsInPeriod.toLocaleString("id-ID")}</p>
-              <p className="text-xs text-[#475569] dark:text-[#94A3B8]">{newUsersCount.toLocaleString("id-ID")} pendaftar baru</p>
+              <p className="text-xs text-[#49605a] dark:text-[#95ADA5]">{newUsersCount.toLocaleString("id-ID")} pendaftar baru</p>
             </div>
           </div>
 
-          <div className="bg-white dark:bg-[#111827] border border-[#DCE4F0] dark:border-[#263348] rounded-xl p-4 flex items-center gap-3.5">
+          <div className="bg-white dark:bg-[#101b18] border border-[#DDE6E0] dark:border-[#223630] rounded-xl p-4 flex items-center gap-3.5">
             <div className="w-11 h-11 rounded-xl bg-[#FEF3C7] dark:bg-amber-950/50 text-[#92400E] dark:text-[#FACC15] flex items-center justify-center shrink-0">
               <IconFlag className="w-5 h-5" />
             </div>
             <div>
-              <p className="text-xs text-[#475569] dark:text-[#94A3B8]">Laporan Soal Terbuka</p>
+              <p className="text-xs text-[#49605a] dark:text-[#95ADA5]">Laporan Soal Terbuka</p>
               <p className="text-2xl font-extrabold tabular-nums">{openReportsCount.toLocaleString("id-ID")}</p>
-              <Link href="/admin/reports" className="inline-flex items-center min-h-[44px] -my-2 text-xs font-semibold text-[#1D5CE5] dark:text-[#60A5FA] hover:underline">
+              <Link href="/admin/reports" className="inline-flex items-center min-h-[44px] -my-2 text-xs font-semibold text-[#117560] dark:text-[#5EEAD4] hover:underline">
                 Kelola moderasi
               </Link>
             </div>
@@ -352,18 +352,18 @@ export default async function AdminTrafficDashboardPage({
 
         {/* Daily Traffic Chart + Referrer & Device Breakdown */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
-          <section className="lg:col-span-8 bg-white dark:bg-[#111827] border border-[#DCE4F0] dark:border-[#263348] rounded-2xl p-5 space-y-4">
+          <section className="lg:col-span-8 bg-white dark:bg-[#101b18] border border-[#DDE6E0] dark:border-[#223630] rounded-2xl p-5 space-y-4">
             <div className="flex items-center justify-between gap-2">
               <div>
                 <h3 className="font-bold text-base">Pageviews Harian ({days} Hari Terakhir)</h3>
-                <p className="text-xs text-[#475569] dark:text-[#94A3B8]">
+                <p className="text-xs text-[#49605a] dark:text-[#95ADA5]">
                   Setiap perpindahan halaman pengguna otomatis tercatat.
                 </p>
               </div>
             </div>
 
             {totalPageviews === 0 ? (
-              <div className="p-8 rounded-xl bg-[#F4F7FB] dark:bg-[#1E293B] text-center text-sm text-[#475569] dark:text-[#94A3B8]">
+              <div className="p-8 rounded-xl bg-[#F5F8F6] dark:bg-[#182723] text-center text-sm text-[#49605a] dark:text-[#95ADA5]">
                 Belum ada catatan pageview pada rentang ini. Kunjungi beberapa halaman lalu muat ulang dashboard ini.
               </div>
             ) : (
@@ -375,17 +375,17 @@ export default async function AdminTrafficDashboardPage({
                       key={d.label}
                       className="flex-1 min-w-[32px] h-full flex flex-col items-center justify-end gap-1.5"
                     >
-                      <span className="text-[11px] font-bold tabular-nums text-[#475569] dark:text-[#94A3B8]">
+                      <span className="text-[11px] font-bold tabular-nums text-[#49605a] dark:text-[#95ADA5]">
                         {d.views}
                       </span>
                       <div
                         className={`w-full max-w-[36px] rounded-t-md ${
-                          d.views > 0 ? "bg-[#1D5CE5]" : "bg-slate-200 dark:bg-slate-800"
+                          d.views > 0 ? "bg-[#117560]" : "bg-slate-200 dark:bg-slate-800"
                         }`}
                         style={{ height: `${pct}%` }}
                         title={`${d.label}: ${d.views} pageviews (${d.visitors.size} unique)`}
                       />
-                      <span className="text-[10px] text-[#475569] dark:text-[#94A3B8] truncate max-w-full">
+                      <span className="text-[10px] text-[#49605a] dark:text-[#95ADA5] truncate max-w-full">
                         {d.label}
                       </span>
                     </div>
@@ -395,11 +395,11 @@ export default async function AdminTrafficDashboardPage({
             )}
           </section>
 
-          <section className="lg:col-span-4 bg-white dark:bg-[#111827] border border-[#DCE4F0] dark:border-[#263348] rounded-2xl p-5 space-y-5">
+          <section className="lg:col-span-4 bg-white dark:bg-[#101b18] border border-[#DDE6E0] dark:border-[#223630] rounded-2xl p-5 space-y-5">
             <div className="space-y-3">
               <h3 className="font-bold text-base">Sumber Traffic</h3>
               {topReferrers.length === 0 ? (
-                <p className="text-xs text-[#475569] dark:text-[#94A3B8]">Belum ada data sumber kunjungan.</p>
+                <p className="text-xs text-[#49605a] dark:text-[#95ADA5]">Belum ada data sumber kunjungan.</p>
               ) : (
                 <div className="space-y-2.5">
                   {topReferrers.map(([ref, cnt]) => {
@@ -412,8 +412,8 @@ export default async function AdminTrafficDashboardPage({
                             {cnt} ({pct}%)
                           </span>
                         </div>
-                        <div className="w-full h-2 rounded-full bg-[#F4F7FB] dark:bg-[#1E293B] overflow-hidden">
-                          <div className="h-full bg-[#1D5CE5] rounded-full" style={{ width: `${pct}%` }} />
+                        <div className="w-full h-2 rounded-full bg-[#F5F8F6] dark:bg-[#182723] overflow-hidden">
+                          <div className="h-full bg-[#117560] rounded-full" style={{ width: `${pct}%` }} />
                         </div>
                       </div>
                     );
@@ -422,15 +422,15 @@ export default async function AdminTrafficDashboardPage({
               )}
             </div>
 
-            <div className="pt-4 border-t border-[#DCE4F0] dark:border-[#263348] space-y-2 text-xs">
+            <div className="pt-4 border-t border-[#DDE6E0] dark:border-[#223630] space-y-2 text-xs">
               <div className="flex justify-between">
                 <span className="font-bold">Rasio Perangkat</span>
-                <span className="tabular-nums text-[#475569] dark:text-[#94A3B8]">
+                <span className="tabular-nums text-[#49605a] dark:text-[#95ADA5]">
                   {desktopPct}% Desktop • {mobilePct}% Mobile
                 </span>
               </div>
-              <div className="w-full h-2.5 rounded-full bg-[#F4F7FB] dark:bg-[#1E293B] overflow-hidden flex">
-                <div className="bg-[#1D5CE5] h-full" style={{ width: `${desktopPct}%` }} />
+              <div className="w-full h-2.5 rounded-full bg-[#F5F8F6] dark:bg-[#182723] overflow-hidden flex">
+                <div className="bg-[#117560] h-full" style={{ width: `${desktopPct}%` }} />
                 <div className="bg-[#15803D] h-full" style={{ width: `${mobilePct}%` }} />
               </div>
             </div>
@@ -438,19 +438,19 @@ export default async function AdminTrafficDashboardPage({
         </div>
 
         {/* Top Pages & Admin Quick Actions */}
-        <section className="bg-white dark:bg-[#111827] border border-[#DCE4F0] dark:border-[#263348] rounded-2xl p-5 space-y-4">
+        <section className="bg-white dark:bg-[#101b18] border border-[#DDE6E0] dark:border-[#223630] rounded-2xl p-5 space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <h3 className="font-bold text-base">Halaman Paling Sering Dikunjungi</h3>
             <div className="flex flex-wrap gap-2">
               <Link
                 href="/admin/questions/import"
-                className="inline-flex items-center min-h-[44px] px-4 rounded-lg bg-[#1D5CE5] hover:bg-[#174AC0] text-white text-xs font-semibold"
+                className="inline-flex items-center min-h-[44px] px-4 rounded-lg bg-[#117560] hover:bg-[#0A5042] text-white text-xs font-semibold"
               >
                 Import Bank Soal (CSV)
               </Link>
               <Link
                 href="/admin/packages"
-                className="inline-flex items-center min-h-[44px] px-4 rounded-lg border border-[#DCE4F0] dark:border-[#263348] text-xs font-semibold hover:border-[#1D5CE5]"
+                className="inline-flex items-center min-h-[44px] px-4 rounded-lg border border-[#DDE6E0] dark:border-[#223630] text-xs font-semibold hover:border-[#117560]"
               >
                 Kelola Paket Tryout
               </Link>
@@ -458,23 +458,23 @@ export default async function AdminTrafficDashboardPage({
           </div>
 
           {topPaths.length === 0 ? (
-            <p className="text-sm text-[#475569] dark:text-[#94A3B8]">Belum ada halaman tercatat.</p>
+            <p className="text-sm text-[#49605a] dark:text-[#95ADA5]">Belum ada halaman tercatat.</p>
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full text-sm text-left">
-                <thead className="text-xs text-[#475569] dark:text-[#94A3B8] border-b border-[#DCE4F0] dark:border-[#263348]">
+                <thead className="text-xs text-[#49605a] dark:text-[#95ADA5] border-b border-[#DDE6E0] dark:border-[#223630]">
                   <tr>
                     <th className="py-2 pr-3">Path Halaman</th>
                     <th className="py-2 px-2 text-right">Jumlah Views</th>
                     <th className="py-2 pl-2 text-right">Porsi</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#DCE4F0] dark:divide-[#263348]">
+                <tbody className="divide-y divide-[#DDE6E0] dark:divide-[#223630]">
                   {topPaths.map(([path, count]) => (
                     <tr key={path}>
                       <td className="py-2.5 pr-3 font-mono text-xs sm:text-sm font-medium">{path}</td>
                       <td className="py-2.5 px-2 text-right font-bold tabular-nums">{count.toLocaleString("id-ID")}</td>
-                      <td className="py-2.5 pl-2 text-right text-xs tabular-nums text-[#475569] dark:text-[#94A3B8]">
+                      <td className="py-2.5 pl-2 text-right text-xs tabular-nums text-[#49605a] dark:text-[#95ADA5]">
                         {Math.round((count / Math.max(1, totalPageviews)) * 100)}%
                       </td>
                     </tr>
@@ -644,14 +644,14 @@ export default async function AdminTrafficDashboardPage({
         {/* Visitor IP Addresses List */}
         <section
           id="ip-log"
-          className="scroll-mt-20 bg-white dark:bg-[#111827] border border-[#DCE4F0] dark:border-[#263348] rounded-2xl p-5 space-y-4"
+          className="scroll-mt-20 bg-white dark:bg-[#101b18] border border-[#DDE6E0] dark:border-[#223630] rounded-2xl p-5 space-y-4"
         >
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
               <h3 className="font-bold text-base">
                 Daftar IP Pengunjung ({visitorIpList.length} IP Unik • {days} Hari Terakhir)
               </h3>
-              <p className="text-xs text-[#475569] dark:text-[#94A3B8]">
+              <p className="text-xs text-[#49605a] dark:text-[#95ADA5]">
                 Alamat IP pengunjung website beserta negara asal, jumlah akses, perangkat, akun terkait, dan halaman terakhir.
               </p>
             </div>
@@ -660,10 +660,10 @@ export default async function AdminTrafficDashboardPage({
                 {topCountries.map(([country, cnt]) => (
                   <span
                     key={country}
-                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#F4F7FB] dark:bg-[#1E293B] border border-[#DCE4F0] dark:border-[#334155] text-[11px] font-bold text-[#334155] dark:text-slate-200"
+                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#F5F8F6] dark:bg-[#182723] border border-[#DDE6E0] dark:border-[#2d423c] text-[11px] font-bold text-[#2d423c] dark:text-slate-200"
                   >
                     <span>{country}</span>
-                    <span className="text-[#1D5CE5] dark:text-[#60A5FA] tabular-nums">({cnt})</span>
+                    <span className="text-[#117560] dark:text-[#5EEAD4] tabular-nums">({cnt})</span>
                   </span>
                 ))}
               </div>
@@ -671,13 +671,13 @@ export default async function AdminTrafficDashboardPage({
           </div>
 
           {visitorIpList.length === 0 ? (
-            <p className="text-sm text-[#475569] dark:text-[#94A3B8]">
+            <p className="text-sm text-[#49605a] dark:text-[#95ADA5]">
               Belum ada IP pengunjung tercatat pada rentang ini.
             </p>
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full text-sm text-left">
-                <thead className="text-xs text-[#475569] dark:text-[#94A3B8] border-b border-[#DCE4F0] dark:border-[#263348]">
+                <thead className="text-xs text-[#49605a] dark:text-[#95ADA5] border-b border-[#DDE6E0] dark:border-[#223630]">
                   <tr>
                     <th className="py-2 pr-3">Alamat IP</th>
                     <th className="py-2 px-2">Negara / Lokasi</th>
@@ -688,7 +688,7 @@ export default async function AdminTrafficDashboardPage({
                     <th className="py-2 pl-2 text-right">Aktif Terakhir (WIB)</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#DCE4F0] dark:divide-[#263348]">
+                <tbody className="divide-y divide-[#DDE6E0] dark:divide-[#223630]">
                   {visitorIpList.map((row) => {
                     const geo = ipGeoMap.get(row.ip);
                     return (
@@ -699,35 +699,35 @@ export default async function AdminTrafficDashboardPage({
                         <td className="py-2.5 px-2 text-xs whitespace-nowrap">
                           <div className="inline-flex items-center gap-1.5">
                             {geo?.countryCode && (
-                              <span className="px-1.5 py-0.5 rounded bg-[#E8F1FD] dark:bg-[#172554] text-[#1D5CE5] dark:text-[#60A5FA] font-mono text-[10px] font-extrabold">
+                              <span className="px-1.5 py-0.5 rounded bg-[#E6F4F0] dark:bg-[#102b25] text-[#117560] dark:text-[#5EEAD4] font-mono text-[10px] font-extrabold">
                                 {geo.countryCode}
                               </span>
                             )}
-                            <span className="font-semibold text-[#1E293B] dark:text-slate-200">
+                            <span className="font-semibold text-[#182723] dark:text-slate-200">
                               {geo?.country || "Tidak diketahui"}
                             </span>
                             {geo?.city && (
-                              <span className="text-[#475569] dark:text-[#94A3B8]">
+                              <span className="text-[#49605a] dark:text-[#95ADA5]">
                                 ({geo.city})
                               </span>
                             )}
                           </div>
                         </td>
-                        <td className="py-2.5 px-2 text-xs text-[#334155] dark:text-slate-300">
+                        <td className="py-2.5 px-2 text-xs text-[#2d423c] dark:text-slate-300">
                           {row.userLabel || (
-                            <span className="text-[#475569] dark:text-[#94A3B8]">Pengunjung Tamu</span>
+                            <span className="text-[#49605a] dark:text-[#95ADA5]">Pengunjung Tamu</span>
                           )}
                         </td>
                         <td className="py-2.5 px-2">
-                          <span className="px-2 py-0.5 rounded bg-[#F4F7FB] dark:bg-[#1E293B] text-[11px] font-bold">
+                          <span className="px-2 py-0.5 rounded bg-[#F5F8F6] dark:bg-[#182723] text-[11px] font-bold">
                             {row.deviceType}
                           </span>
                         </td>
-                        <td className="py-2.5 px-2 font-mono text-xs text-[#475569] dark:text-[#94A3B8]">
+                        <td className="py-2.5 px-2 font-mono text-xs text-[#49605a] dark:text-[#95ADA5]">
                           {row.lastPath}
                         </td>
                         <td className="py-2.5 px-2 text-right font-bold tabular-nums">{row.hits.toLocaleString("id-ID")}</td>
-                        <td className="py-2.5 pl-2 text-right text-xs tabular-nums text-[#475569] dark:text-[#94A3B8] whitespace-nowrap">
+                        <td className="py-2.5 pl-2 text-right text-xs tabular-nums text-[#49605a] dark:text-[#95ADA5] whitespace-nowrap">
                           {row.lastSeen.toLocaleString("id-ID", {
                             day: "2-digit",
                             month: "short",

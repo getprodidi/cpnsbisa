@@ -100,7 +100,7 @@ export function PeluangJurusanClient({
   return (
     <div className="space-y-6">
       {/* Search Box + Popular Major Chips */}
-      <section className="rounded-3xl bg-white dark:bg-[#111827] border border-[#DCE4F0] dark:border-[#263348] p-5 sm:p-6 space-y-4">
+      <section className="rounded-3xl bg-white dark:bg-[#101b18] border border-[#DDE6E0] dark:border-[#223630] p-5 sm:p-6 space-y-4">
         <form
           onSubmit={(e) => {
             e.preventDefault();
@@ -125,16 +125,16 @@ export function PeluangJurusanClient({
                 if (e.key === "Escape") setShowDropdown(false);
               }}
               placeholder="Ketik jurusanmu (contoh: S-1 AKUNTANSI, S-1 ILMU HUKUM, D-III KEPERAWATAN)..."
-              className="w-full min-h-[48px] px-4 rounded-xl border border-[#DCE4F0] dark:border-[#334155] bg-[#F8FAFC] dark:bg-[#0F172A] text-sm font-semibold text-[#111318] dark:text-white focus:outline-none focus:border-[#1D5CE5]"
+              className="w-full min-h-[48px] px-4 rounded-xl border border-[#DDE6E0] dark:border-[#2d423c] bg-[#F8FAF9] dark:bg-[#0D1F1B] text-sm font-semibold text-[#0d1f1b] dark:text-white focus:outline-none focus:border-[#117560]"
             />
             {showDropdown && suggestions.length > 0 && (
-              <ul className="absolute left-0 right-0 top-[52px] z-30 max-h-64 overflow-y-auto rounded-xl bg-white dark:bg-[#111827] border border-[#DCE4F0] dark:border-[#334155] shadow-xl py-1">
+              <ul className="absolute left-0 right-0 top-[52px] z-30 max-h-64 overflow-y-auto rounded-xl bg-white dark:bg-[#101b18] border border-[#DDE6E0] dark:border-[#2d423c] shadow-xl py-1">
                 {suggestions.map((s) => (
                   <li key={s}>
                     <button
                       type="button"
                       onClick={() => runCheck(s)}
-                      className="w-full text-left px-4 py-2.5 text-xs font-semibold hover:bg-[#EEF2FF] dark:hover:bg-[#1E293B] text-[#111318] dark:text-white"
+                      className="w-full text-left px-4 py-2.5 text-xs font-semibold hover:bg-[#E6F4F0] dark:hover:bg-[#182723] text-[#0d1f1b] dark:text-white"
                     >
                       {s}
                     </button>
@@ -146,14 +146,14 @@ export function PeluangJurusanClient({
           <button
             type="submit"
             disabled={loading}
-            className="min-h-[48px] px-6 rounded-xl bg-[#1D5CE5] hover:bg-[#174BBF] disabled:opacity-60 text-white text-sm font-extrabold transition-colors shrink-0"
+            className="min-h-[48px] px-6 rounded-xl bg-[#117560] hover:bg-[#117560] disabled:opacity-60 text-white text-sm font-extrabold transition-colors shrink-0"
           >
             {loading ? "Menganalisis..." : "Cek Peluang Jurusan"}
           </button>
         </form>
 
         <div className="space-y-2">
-          <p className="text-xs font-bold text-[#64748B] dark:text-[#94A3B8]">
+          <p className="text-xs font-bold text-[#536B64] dark:text-[#95ADA5]">
             Jurusan populer di CASN 2026:
           </p>
           <div className="flex flex-wrap gap-2">
@@ -166,8 +166,8 @@ export function PeluangJurusanClient({
                   onClick={() => runCheck(m)}
                   className={`min-h-[44px] px-3.5 py-2 rounded-full text-xs font-bold border transition-colors ${
                     active
-                      ? "bg-[#121728] dark:bg-[#D9FA4D] text-white dark:text-[#111318] border-[#121728] dark:border-[#D9FA4D]"
-                      : "bg-[#F4F7FB] dark:bg-[#1E293B] text-[#334155] dark:text-[#CBD5E1] border-[#DCE4F0] dark:border-[#334155] hover:border-[#1D5CE5]"
+                      ? "bg-[#0a1f1b] dark:bg-[#5EEAD4] text-white dark:text-[#0d1f1b] border-[#0a1f1b] dark:border-[#5EEAD4]"
+                      : "bg-[#F5F8F6] dark:bg-[#182723] text-[#2d423c] dark:text-[#C3D2C8] border-[#DDE6E0] dark:border-[#2d423c] hover:border-[#117560]"
                   }`}
                 >
                   {m}
@@ -181,10 +181,10 @@ export function PeluangJurusanClient({
       </section>
 
       {/* Result Summary Hero Card */}
-      <section className="rounded-3xl bg-[#121728] text-white p-6 sm:p-8 space-y-6 border border-[#1E293B]">
+      <section className="rounded-3xl bg-[#0a1f1b] text-white p-6 sm:p-8 space-y-6 border border-[#182723]">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div className="space-y-1.5">
-            <span className="inline-block px-3 py-1 rounded-full bg-[#D9FA4D] text-[#111318] text-[11px] font-extrabold uppercase tracking-wide">
+            <span className="inline-block px-3 py-1 rounded-full bg-[#5EEAD4] text-[#0d1f1b] text-[11px] font-extrabold uppercase tracking-wide">
               RINGKASAN PELUANG • {data.namaEvent}
             </span>
             <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
@@ -199,7 +199,7 @@ export function PeluangJurusanClient({
           <div className="flex flex-wrap items-center gap-2.5">
             <Link
               href={`/formasi?pendidikan=${encodeURIComponent(data.jurusan)}`}
-              className="inline-flex items-center justify-center min-h-[44px] px-5 rounded-full bg-[#D9FA4D] hover:bg-[#C8F03A] text-[#111318] text-xs sm:text-sm font-extrabold transition-colors"
+              className="inline-flex items-center justify-center min-h-[44px] px-5 rounded-full bg-[#5EEAD4] hover:bg-[#2DD4BF] text-[#0d1f1b] text-xs sm:text-sm font-extrabold transition-colors"
             >
               Lihat Semua di /formasi →
             </Link>
@@ -214,7 +214,7 @@ export function PeluangJurusanClient({
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
           <div className="rounded-2xl bg-white/10 border border-white/10 p-4">
             <p className="text-[11px] font-semibold text-slate-300">Total Formasi</p>
-            <p className="text-2xl sm:text-3xl font-extrabold tabular-nums mt-1 text-[#D9FA4D]">
+            <p className="text-2xl sm:text-3xl font-extrabold tabular-nums mt-1 text-[#5EEAD4]">
               {fmtNum(data.totalFormasi)}
             </p>
           </div>
@@ -232,7 +232,7 @@ export function PeluangJurusanClient({
           </div>
           <div className="rounded-2xl bg-white/10 border border-white/10 p-4">
             <p className="text-[11px] font-semibold text-slate-300">Estimasi Gaji Tertinggi</p>
-            <p className="text-xl sm:text-2xl font-extrabold tabular-nums mt-1 text-[#93B4FF]">
+            <p className="text-xl sm:text-2xl font-extrabold tabular-nums mt-1 text-[#5EEAD4]">
               {fmtRp(data.highestSalaryMax)}
             </p>
           </div>
@@ -241,7 +241,7 @@ export function PeluangJurusanClient({
         {data.highestSalarySample && (
           <div className="rounded-2xl bg-white/5 border border-white/10 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
             <div>
-              <span className="font-bold text-[#D9FA4D] mr-2">GAJI TERTINGGI:</span>
+              <span className="font-bold text-[#5EEAD4] mr-2">GAJI TERTINGGI:</span>
               <span className="font-extrabold">{data.highestSalarySample.namaJabatan}</span>
               <span className="text-slate-300">
                 {" "}
@@ -259,10 +259,10 @@ export function PeluangJurusanClient({
       {data.totalFormasi > 0 && (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
           {/* Top Instansi for this major */}
-          <section className="lg:col-span-5 rounded-3xl bg-white dark:bg-[#111827] border border-[#DCE4F0] dark:border-[#263348] p-5 sm:p-6 space-y-4">
+          <section className="lg:col-span-5 rounded-3xl bg-white dark:bg-[#101b18] border border-[#DDE6E0] dark:border-[#223630] p-5 sm:p-6 space-y-4">
             <div>
               <h3 className="text-base font-extrabold">Instansi Kuota Terbanyak</h3>
-              <p className="text-xs text-[#475569] dark:text-[#94A3B8]">
+              <p className="text-xs text-[#49605a] dark:text-[#95ADA5]">
                 Instansi yang paling banyak menerima lulusan {data.jurusan}.
               </p>
             </div>
@@ -272,21 +272,21 @@ export function PeluangJurusanClient({
                 return (
                   <div key={inst.name} className="space-y-1.5">
                     <div className="flex items-center justify-between gap-2 text-xs">
-                      <span className="flex items-center gap-2 min-w-0 font-bold text-[#111318] dark:text-white">
+                      <span className="flex items-center gap-2 min-w-0 font-bold text-[#0d1f1b] dark:text-white">
                         <InstansiLogo name={inst.name} size="xs" />
                         <span className="truncate">{inst.name}</span>
                       </span>
-                      <span className="font-extrabold text-[#1D5CE5] dark:text-[#60A5FA] shrink-0 tabular-nums">
+                      <span className="font-extrabold text-[#117560] dark:text-[#5EEAD4] shrink-0 tabular-nums">
                         {fmtNum(inst.kebutuhan)} kuota
                       </span>
                     </div>
-                    <div className="w-full h-2.5 rounded-full bg-[#F1F5F9] dark:bg-[#1E293B] overflow-hidden">
+                    <div className="w-full h-2.5 rounded-full bg-[#EDF2EF] dark:bg-[#182723] overflow-hidden">
                       <div
-                        className="h-full rounded-full bg-[#1D5CE5] dark:bg-[#60A5FA]"
+                        className="h-full rounded-full bg-[#117560] dark:bg-[#5EEAD4]"
                         style={{ width: `${pct}%` }}
                       />
                     </div>
-                    <p className="text-[11px] text-[#64748B] dark:text-[#94A3B8]">
+                    <p className="text-[11px] text-[#536B64] dark:text-[#95ADA5]">
                       {fmtNum(inst.formasiCount)} formasi jabatan
                     </p>
                   </div>
@@ -296,37 +296,37 @@ export function PeluangJurusanClient({
           </section>
 
           {/* Top 8 Formasi Unggulan */}
-          <section className="lg:col-span-7 rounded-3xl bg-white dark:bg-[#111827] border border-[#DCE4F0] dark:border-[#263348] p-5 sm:p-6 space-y-4">
+          <section className="lg:col-span-7 rounded-3xl bg-white dark:bg-[#101b18] border border-[#DDE6E0] dark:border-[#223630] p-5 sm:p-6 space-y-4">
             <div className="flex items-center justify-between gap-2">
               <div>
                 <h3 className="text-base font-extrabold">Formasi Unggulan (Gaji &amp; Kuota)</h3>
-                <p className="text-xs text-[#475569] dark:text-[#94A3B8]">
+                <p className="text-xs text-[#49605a] dark:text-[#95ADA5]">
                   Diurutkan dari estimasi penghasilan tertinggi untuk {data.jurusan}.
                 </p>
               </div>
               <Link
                 href={`/formasi?pendidikan=${encodeURIComponent(data.jurusan)}`}
-                className="inline-flex items-center min-h-[44px] px-3 rounded-xl text-xs font-bold text-[#1D5CE5] dark:text-[#60A5FA] hover:underline shrink-0"
+                className="inline-flex items-center min-h-[44px] px-3 rounded-xl text-xs font-bold text-[#117560] dark:text-[#5EEAD4] hover:underline shrink-0"
               >
                 Buka semua
               </Link>
             </div>
-            <div className="divide-y divide-[#E5E9F8] dark:divide-[#263348]">
+            <div className="divide-y divide-[#DDE6E0] dark:divide-[#223630]">
               {data.topFormasi.map((f) => (
                 <div key={f.id} className="py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                   <div className="flex items-center gap-3 min-w-0">
                     <InstansiLogo name={f.instansi} size="sm" />
                     <div className="min-w-0">
-                      <p className="text-sm font-extrabold text-[#111318] dark:text-white truncate">
+                      <p className="text-sm font-extrabold text-[#0d1f1b] dark:text-white truncate">
                         {f.namaJabatan}
                       </p>
-                      <p className="text-xs text-[#475569] dark:text-[#94A3B8] truncate">
+                      <p className="text-xs text-[#49605a] dark:text-[#95ADA5] truncate">
                         {f.instansi} • {f.lokasiFormasi}
                       </p>
                     </div>
                   </div>
                   <div className="flex items-center gap-2 shrink-0">
-                    <span className="px-2.5 py-1 rounded-full bg-blue-50 dark:bg-blue-950/60 text-[#1D5CE5] dark:text-blue-300 text-xs font-bold tabular-nums">
+                    <span className="px-2.5 py-1 rounded-full bg-[#E6F4F0] dark:bg-[#102B25] text-[#117560] dark:text-[#5EEAD4] text-xs font-bold tabular-nums">
                       {fmtNum(f.jumlah)} kuota
                     </span>
                     <span className="px-2.5 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 text-xs font-extrabold tabular-nums">
