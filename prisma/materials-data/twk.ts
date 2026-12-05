@@ -12,15 +12,15 @@ export const TWK_MATERIALS: MaterialSeedInput[] = [
   {
     topicSlug: "twk-pilar-negara",
     slug: "pilar-negara-pancasila-uud-1945",
-    title: "Pilar Negara: Pancasila, UUD 1945, NKRI, dan Bhinneka Tunggal Ika",
+    title: "Empat Konsensus Negara: Pancasila, UUD 1945, NKRI, dan Bhinneka Tunggal Ika",
     summary:
-      "Rangkuman lengkap 4 Pilar Kebangsaan: kedudukan Pancasila sebagai dasar & ideologi negara, struktur UUD 1945 pasca amandemen, bentuk NKRI, dan implementasi Bhinneka Tunggal Ika dalam soal HOTS CPNS.",
+      "Rangkuman lengkap Empat Konsensus Negara (SKD 2026 KepmenPANRB 674/2026, menggantikan nomenklatur Pilar Negara): kedudukan Pancasila sebagai dasar & ideologi negara, struktur UUD 1945 pasca amandemen, bentuk NKRI, dan implementasi Bhinneka Tunggal Ika dalam soal HOTS CPNS.",
     estimatedReadMin: 12,
     orderNumber: 1,
-    contentMarkdown: `## 1. Gambaran Kisi-kisi Pilar Negara (PermenPANRB)
-Subtopik **Pilar Negara** menguji kemampuan peserta CPNS membentuk karakter positif melalui pemahaman dan pengamalan nilai-nilai dalam **Pancasila**, **UUD NRI Tahun 1945**, **NKRI**, dan **Bhinneka Tunggal Ika**. Pada tren CAT BKN terbaru, soal jarang menanyakan hafalan mentah, melainkan **studi kasus penerapannya** dalam kehidupan bermasyarakat dan tugas ASN.
+    contentMarkdown: `## 1. Gambaran Kisi-kisi Empat Konsensus Negara (KepmenPANRB 674/2026)
+Subtopik **Empat Konsensus Negara** (pada SKD 2024 dikenal sebagai *Pilar Negara*) menguji kemampuan peserta CPNS membentuk karakter positif melalui pemahaman, analisis, dan pengamalan nilai-nilai dalam **Pancasila**, **UUD NRI Tahun 1945**, **NKRI**, dan **Bhinneka Tunggal Ika**. Pada tren CAT BKN 2026, soal jarang menanyakan hafalan mentah, melainkan **studi kasus penerapannya** dalam kehidupan bermasyarakat dan tugas ASN.
 
-> **Tips Cepat CAT:** Saat membaca soal Pilar Negara yang panjang, langsung baca **kalimat pertanyaan terakhir** terlebih dahulu. Identifikasi apakah yang ditanyakan adalah **sila Pancasila**, **pasal UUD 1945**, **kewenangan lembaga negara**, atau **prinsip NKRI/otonomi daerah**.
+> **Tips Cepat CAT:** Saat membaca soal Empat Konsensus Negara yang panjang, langsung baca **kalimat pertanyaan terakhir** terlebih dahulu. Identifikasi apakah yang ditanyakan adalah **sila Pancasila**, **pasal UUD 1945**, **kewenangan lembaga negara**, atau **prinsip NKRI/otonomi daerah**.
 
 ## 2. Pancasila: Kedudukan, Fungsi, dan Tiga Dimensi Ideologi
 Pancasila disahkan sebagai dasar negara pada **18 Agustus 1945** oleh PPKI. Dalam sistem ketatanegaraan Indonesia, Pancasila memiliki kedudukan utama:
@@ -369,13 +369,13 @@ Dari 30 jenis tipikor dalam UU, semuanya dikelompokkan menjadi **7 jenis utama**
   {
     topicSlug: "twk-bahasa-negara",
     slug: "bahasa-negara-eyd-v-kalimat-efektif",
-    title: "Bahasa Negara: EYD V, Kata Baku, Kalimat Efektif & Ide Pokok",
+    title: "Bahasa Indonesia (SKD 2026): EYD V, Kata Baku, Kalimat Efektif & Ide Pokok",
     summary:
-      "Panduan super lengkap TWK Bahasa Indonesia: aturan terbaru EYD Edisi V, daftar 40+ pasangan kata baku KBBI jebakan, 6 syarat kalimat efektif, tanda baca, serta teknik cepat menentukan gagasan utama paragraf.",
+      "Panduan super lengkap TWK Bahasa Indonesia (KepmenPANRB 674/2026, menggantikan Bahasa Negara): aturan terbaru EYD Edisi V, daftar 40+ pasangan kata baku KBBI jebakan, 6 syarat kalimat efektif, tanda baca, serta teknik cepat menentukan gagasan utama paragraf.",
     estimatedReadMin: 12,
     orderNumber: 7,
-    contentMarkdown: `## 1. Fokus Kisi-kisi Bahasa Negara di TWK CPNS
-Materi Bahasa Negara menguji kemampuan menggunakan **Bahasa Indonesia sebagai bahasa persatuan dan bahasa resmi negara** secara tepat dalam naskah dinas maupun bacaan. Empat submateri paling dominan adalah:
+    contentMarkdown: `## 1. Fokus Kisi-kisi Bahasa Indonesia di TWK CPNS 2026
+Materi **Bahasa Indonesia** (pada SKD 2024 disebut *Bahasa Negara*) menguji kemampuan menggunakan Bahasa Indonesia secara baik, benar, baku, dan efektif sebagai bahasa persatuan maupun bahasa naskah dinas. Empat submateri paling dominan adalah:
 1. **Ide pokok / gagasan utama & simpulan paragraf**.
 2. **Kalimat efektif** (struktur Subjek-Predikat, kehematan, kesejajaran).
 3. **Ejaan yang Disempurnakan (EYD Edisi V)** (huruf kapital, miring, tanda baca, penulisan imbuhan & partikel).

@@ -36,6 +36,8 @@ export interface ReviewPdfInput {
 function toWinAnsi(input: string): string {
   return input
     .replace(/\[VISUAL:[^\]]+\]/gi, "[Gambar figural: lihat tampilan visual di aplikasi CPNSbisa!]")
+    .replace(/^\[(?:MATRIKS|FIGURAL)-[A-Z0-9-]+\]\s*/gi, "[Diagram figural: lihat tampilan visual di CPNSbisa!] ")
+    .replace(/^\[TABEL-(?:DERET|CERITA|AKBAR)-[A-Z0-9-]+\]\s*/gi, "")
     .normalize("NFKD")
     .replace(/[\u0300-\u036f]/g, "")
     .replace(/[\u2013\u2014]/g, "-")

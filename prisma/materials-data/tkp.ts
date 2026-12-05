@@ -6,10 +6,10 @@ export const TKP_MATERIALS: MaterialSeedInput[] = [
     slug: "strategi-tkp-enam-aspek-berakhlak",
     title: "Strategi Master TKP Poin 5: Membedah Enam Aspek & Jebakan Skor 4 vs 5",
     summary:
-      "Peta lengkap 6 aspek TKP PermenPANRB (Pelayanan Publik, Jejaring Kerja, Sosial Budaya, TIK, Profesionalisme, Anti Radikalisme), manajemen waktu 45 soal, dan rumus membedakan jawaban bernilai 5 vs 4.",
+      "Peta lengkap 6 aspek TKP KepmenPANRB 674/2026 (Pelayanan Publik, Jejaring Kerja, Sosial Budaya, Adaptasi terhadap Perkembangan TIK, Profesionalisme, Anti Radikalisme), manajemen waktu 45 soal, dan rumus membedakan jawaban bernilai 5 vs 4.",
     estimatedReadMin: 11,
     orderNumber: 15,
-    contentMarkdown: `## 1. Struktur Resmi TKP (KepmenPANRB No. 321/2024)
+    contentMarkdown: `## 1. Struktur Resmi TKP (KepmenPANRB No. 674/2026)
 - Jumlah soal: **45 soal** (terbanyak dalam SKD).
 - Nilai ambang batas (Passing Grade umum): **166** dari skor maksimal **225**.
 - Bobot skor: Setiap pilihan bernilai **1 sampai 5** (tidak dijawab = 0). **Wajib diisi semua, jangan pernah dikosongkan!**
@@ -22,7 +22,7 @@ export const TKP_MATERIALS: MaterialSeedInput[] = [
 | **1. Pelayanan Publik** | Ramah, cekatan, solutif, adil, dan mematuhi SOP demi kepuasan masyarakat | Mendengarkan keluhan dengan tenang, meminta maaf atas ketidaknyamanan, memberi solusi konkret sesuai SOP |
 | **2. Jejaring Kerja** | Mampu membangun kolaborasi, sinergi, dan berbagi informasi produktif | Aktif berkoordinasi, terbuka menerima masukan, menjalin relasi profesional yang saling menguntungkan |
 | **3. Sosial Budaya** | Mampu beradaptasi dan bekerja efektif di masyarakat majemuk | Menghargai adat & keberagaman, cepat beradaptasi, bersikap inklusif tanpa diskriminasi |
-| **4. TIK** | Mampu memanfaatkan teknologi informasi secara efektif & aman untuk kinerja | Antusias belajar sistem digital baru, mengotomatisasi kerja, patuh keamanan data |
+| **4. Adaptasi terhadap Perkembangan TIK** | Mampu beradaptasi dan memanfaatkan perkembangan teknologi informasi (SPBE, AI, keamanan data) secara efektif & aman untuk kinerja | Proaktif mempelajari sistem/AI baru, mengotomatisasi kerja, patuh keamanan data UU PDP, membimbing rekan kerja |
 | **5. Profesionalisme** | Fokus pada target tugas, integritas, dan netralitas di bawah tekanan | Menuntaskan pekerjaan tepat waktu, menolak suap/nepotisme, memisahkan urusan pribadi dan kantor |
 | **6. Anti Radikalisme** | Setia pada Pancasila/NKRI dan mampu mencegah paham ekstrem/intoleran | Melakukan tabayyun/cek fakta, dialog moderat, melaporkan indikasi ancaman ke pimpinan/pihak berwenang |
 
@@ -148,35 +148,39 @@ Carilah opsi yang mengandung kombinasi:
   {
     topicSlug: "tkp-tik",
     slug: "tkp-tik-transformasi-digital-keamanan-siber",
-    title: "TKP TIK: Transformasi Digital SPBE, Literasi Data & Keamanan Informasi ASN",
+    title: "TKP Adaptasi Perkembangan TIK (2026): SPBE, AI Birokrasi & Keamanan Siber ASN",
     summary:
-      "Kisi-kisi dan strategi menjawab soal TKP Teknologi Informasi & Komunikasi: adaptasi aplikasi baru pemerintah (SPBE), membantu rekan gaptek, pencegahan phishing/kebocoran data, dan etika media sosial ASN.",
-    estimatedReadMin: 9,
+      "Kisi-kisi terbaru TKP 2026 Adaptasi terhadap Perkembangan TIK (KepmenPANRB 674/2026): adopsi sistem digital SPBE/INA Digital, pemanfaatan etis AI generatif, mitigasi phishing & deepfake, perlindungan data UU PDP, dan pendampingan lintas generasi.",
+    estimatedReadMin: 10,
     orderNumber: 19,
-    contentMarkdown: `## 1. Inti Penilaian Aspek TIK
-Birokrasi modern menuju **SPBE (Sistem Pemerintahan Berbasis Elektronik)**. Aspek **TIK** menguji kemampuan Anda untuk **memanfaatkan teknologi informasi secara efektif guna meningkatkan kinerja**, mau belajar teknologi baru, serta disiplin menjaga keamanan data dan etika digital.
+    contentMarkdown: `## 1. Inti Penilaian Aspek Adaptasi terhadap Perkembangan TIK (SKD 2026)
+Pada **KepmenPANRB No. 674/2026**, subaspek TIK diperkuat menjadi **Adaptasi terhadap Perkembangan Teknologi Informasi dan Komunikasi**. Penilaian tidak hanya menanyakan kemauan memakai komputer, tetapi juga kelincahan ASN beradaptasi terhadap **transformasi SPBE/INA Digital, pemanfaatan AI generatif secara etis, perlindungan data pribadi (UU PDP), dan mitigasi ancaman siber modern (phishing, ransomware, deepfake)**.
 
-## 2. Lima Skenario Utama TKP TIK
+## 2. Enam Skenario Utama TKP Adaptasi TIK 2026
 
 ### A. Penerapan Aplikasi / Sistem Digital Baru di Instansi
 - **Poin 5**: Segera mempelajari buku panduan/pelatihan aplikasi baru, langsung mempraktikkannya dalam pekerjaan, serta proaktif membantu rekan kerja senior yang kesulitan beradaptasi.
 - **Hindari**: Menolak sistem baru dengan alasan cara manual lebih nyaman, atau menunggu rekan lain mencoba duluan.
 
-### B. Keamanan Data & Ancaman Siber (*Phishing*, Password, Data Pribadi)
-- **Poin 5**: Tidak mengklik tautan mencurigakan, tidak membagikan kata sandi/OTP akun dinas kepada siapa pun, menjaga kerahasiaan data pribadi warga sesuai prinsip **UU PDP (UU 27/2022)**, dan segera melapor ke tim IT jika menemukan indikasi kebocoran/malware.
+### B. Pemanfaatan AI Generatif & Otomasi Kerja di Kantor (Tren 2026)
+- **Poin 5**: Memanfaatkan perangkat AI/otomasi resmi untuk mempercepat penyusunan draf atau analisis data non-rahasia, **tetap memverifikasi akurasi faktual secara mandiri**, dan **tidak pernah mengunggah data rahasia negara atau data pribadi warga (NIK/dokumen sensitif)** ke layanan AI publik.
+- **Hindari**: Menyalin hasil AI mentah-mentah tanpa pengecekan, atau menolak mentah-mentah inovasi teknologi padahal aman dan diperbolehkan SOP.
 
-### C. Kendala Teknis / Jaringan Saat Bekerja
+### C. Keamanan Data & Ancaman Siber (*Phishing*, Deepfake, Password, Data Pribadi)
+- **Poin 5**: Tidak mengklik tautan mencurigakan, memverifikasi ulang permintaan transfer/data lewat saluran resmi bila ada indikasi penipuan suara/video (*deepfake*), tidak membagikan kata sandi/OTP akun dinas, menjaga kerahasiaan data pribadi warga sesuai **UU PDP (UU 27/2022)**, dan segera melapor ke tim CSIRT/IT bila menemukan insiden.
+
+### D. Kendala Teknis / Jaringan Saat Bekerja
 - **Poin 5**: Melakukan pengecekan dasar mandiri secara tenang, segera melapor ke tim IT dengan detail error yang jelas, sambil menyiapkan langkah mitigasi/pekerjaan offline agar layanan tidak lumpuh total.
 
-### D. Rekan Kerja Kesulitan Mengoperasikan Perangkat/Aplikasi
+### E. Rekan Kerja Kesulitan Mengoperasikan Perangkat/Aplikasi
 - **Poin 5**: Mengajari langkah demi langkah dengan sabar (bukan sekadar mengambil alih lalu mengerjakan semuanya terus-menerus) agar rekan tersebut menjadi mandiri.
 
-### E. Etika Media Sosial & Disinformasi Digital
+### F. Etika Media Sosial & Disinformasi Digital
 - **Poin 5**: Memverifikasi kebenaran informasi sebelum membagikan (*saring sebelum sharing*), tidak mengunggah dokumen internal kantor ke media sosial pribadi, dan menggunakan ruang digital untuk konten edukatif/layanan publik.
 
-## 3. Jebakan Skor 4 vs 5 pada TKP TIK
-- **Skor 4**: Mempelajari aplikasi baru secara mandiri hingga mahir untuk pekerjaan sendiri.
-- **Skor 5**: Mempelajari aplikasi baru hingga mahir **sekaligus membagikan cara penggunaan atau membantu rekan satu tim** agar kinerja seluruh unit meningkat.`,
+## 3. Jebakan Skor 4 vs 5 pada Adaptasi TIK 2026
+- **Skor 4**: Mempelajari teknologi/aplikasi baru secara mandiri hingga mahir untuk pekerjaan sendiri.
+- **Skor 5**: Mempelajari teknologi baru hingga mahir dengan tetap disiplin keamanan data **sekaligus membagikan panduan atau mendampingi rekan satu tim** agar kinerja seluruh unit meningkat.`,
   },
   {
     topicSlug: "tkp-profesionalisme",

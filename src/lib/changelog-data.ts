@@ -11,8 +11,28 @@ export interface ReleaseItem {
 
 export const CHANGELOG_RELEASES: ReleaseItem[] = [
   {
-    version: "v2.6",
+    version: "v2.7",
     date: "Pembaruan Terbaru",
+    title: "Upgrade Kurikulum SKD CPNS 2026 (KepmenPANRB 674/2026): +210 Soal Baru (Mudah s.d. HOTS), Peta Kisi-Kisi 2024 vs 2026, 4 Modul Baru & 18 Trik TIU",
+    shortTitle: "Kurikulum Resmi SKD 2026 (KepmenPANRB 674/2026) & +210 Soal Baru",
+    badge: "Fitur Baru",
+    summary:
+      "Rilis besar v2.7 menyelaraskan seluruh ekosistem CPNSbisa! dengan kisi-kisi resmi terbaru SKD CPNS 2026 berdasarkan KepmenPANRB Nomor 674 Tahun 2026. Tersedia 210 soal baru orisinal bertingkat dari level Mudah hingga HOTS Ekstrem, tabel perbandingan kisi-kisi 2024 vs 2026 di /kisi-kisi, 4 modul rangkuman baru, 6 trik cepat TIU baru (total 18 rumus), 10 flashcard baru, 47 visual SVG Matriks 3x3 & tabel data crisp, serta pembaruan otak Mimin AI.",
+    highlights: [
+      "Tryout Akbar SKD CPNS 2026 Edisi KepmenPANRB 674/2026 (Full 110 Soal / 100 Menit): simulasi penuh 100% kurikulum baru tanpa soal lama Analogi/Ketidaksamaan, mencakup TWK Empat Konsensus Negara & Bahasa Indonesia (30 soal), TIU kurikulum 2026 (35 soal), dan TKP Adaptasi Perkembangan TIK modern termasuk AI & keamanan data (45 soal).",
+      "Mini Drill TIU Kisi-Kisi Baru 2026 (100 Soal Progresif: Mudah, Sedang, Sulit, hingga HOTS Ekstrem): khusus melatih 8 materi baru TIU 2026 yaitu Silogisme 3 Premis & Narasi, Memperkuat/Memperlemah Argumen, Penalaran Induktif, Perkalian & Pembagian Setara, Matriks Deret & Pola Bilangan Tabel, Kecukupan Data (Aljabar, Bilangan, Soal Cerita), Tabel Pernyataan (Kombinasi & Optimal), serta Figural Penalaran Matriks 3x3 SVG.",
+      "Peta Perubahan Kisi-Kisi SKD 2024 vs 2026 (/kisi-kisi) + 4 Modul Rangkuman Baru: filter interaktif per subtes (TWK, TKP, TIU) dan tombol khusus materi yang berubah, ditambah 4 modul lengkap untuk Penalaran Induktif, Kecukupan Data, Tabel Pernyataan Optimal, dan Penalaran Matriks 3x3.",
+      "18 Trik Cepat TIU (/trik-tiu), +10 Flashcard 2026 (/flashcards) & Upgrade Mimin AI (/ai-tutor): tambahan 6 rumus cepat 2026 dengan uji soal interaktif langsung di tiap kartu, 47 diagram SVG Matriks 3x3 & tabel data responsif, serta perapihan presisi UI mobile di seluruh halaman.",
+    ],
+    links: [
+      { label: "Lihat Peta Kisi-Kisi 2024 vs 2026", href: "/kisi-kisi" },
+      { label: "Kerjakan Tryout Akbar & Mini Drill 2026", href: "/tryouts/skd" },
+      { label: "Buka 18 Trik Cepat TIU 2026", href: "/trik-tiu" },
+    ],
+  },
+  {
+    version: "v2.6",
+    date: "Rilis Sebelumnya",
     title: "Cheat Sheet & 12 Trik Cepat TIU Interaktif (/trik-tiu) serta Analisis Skor vs Target Cutoff 3x Formasi di Hasil Tryout SKD",
     shortTitle: "Cheat Sheet 12 Trik Cepat TIU & Analisis Cutoff Target SKD",
     badge: "Fitur Baru",

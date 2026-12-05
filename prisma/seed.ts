@@ -129,18 +129,18 @@ async function main() {
     {
       code: "TWK",
       name: "Tes Wawasan Kebangsaan",
-      description: "Nasionalisme, Integritas, Bela Negara, Pilar Negara, dan Bahasa Negara.",
+      description: "Nasionalisme, Integritas, Bela Negara, Empat Konsensus Negara, dan Bahasa Indonesia (KepmenPANRB 674/2026).",
     },
     {
       code: "TIU",
       name: "Tes Intelegensi Umum",
-      description: "Kemampuan verbal, numerik, dan penalaran logis analitis.",
+      description: "Verbal (Silogisme 3 Premis/Narasi, Analitis & Argumen, Penalaran Induktif), Numerik (Berhitung Setara, Deret & Matriks Tabel, Kecukupan Data, Tabel Pernyataan), dan Figural (Analogi, Serial, Penalaran Matriks).",
     },
     {
       code: "TKP",
       name: "Tes Karakteristik Pribadi",
       description:
-        "Pelayanan publik, jejaring kerja, sosial budaya, TIK, profesionalisme, dan anti radikalisme.",
+        "Pelayanan publik, jejaring kerja, sosial budaya, adaptasi perkembangan TIK, profesionalisme, dan anti radikalisme.",
     },
     {
       code: "SKB",
@@ -159,23 +159,27 @@ async function main() {
     subtestMap.set(s.code, rec.id);
   }
 
-  // 2. Topics (26 official topics across TWK, TIU, TKP, and 10 SKB formasi)
+  // 2. Topics (30 official topics across TWK, TIU 2026, TKP 2026, and 10 SKB formasi)
   const topicDefs = [
     { subtest: "TWK", slug: "twk-nasionalisme", name: "Nasionalisme" },
     { subtest: "TWK", slug: "twk-integritas", name: "Integritas" },
     { subtest: "TWK", slug: "twk-bela-negara", name: "Bela Negara" },
-    { subtest: "TWK", slug: "twk-pilar-negara", name: "Pilar Negara" },
-    { subtest: "TWK", slug: "twk-bahasa-negara", name: "Bahasa Negara" },
-    { subtest: "TIU", slug: "tiu-analogi", name: "Verbal: Analogi" },
+    { subtest: "TWK", slug: "twk-pilar-negara", name: "Empat Konsensus Negara" },
+    { subtest: "TWK", slug: "twk-bahasa-negara", name: "Bahasa Indonesia" },
+    { subtest: "TIU", slug: "tiu-analogi", name: "Verbal: Analogi (Arsip 2024)" },
+    { subtest: "TIU", slug: "tiu-penalaran-induktif", name: "Verbal: Penalaran Induktif" },
     { subtest: "TIU", slug: "tiu-silogisme", name: "Verbal: Silogisme" },
     { subtest: "TIU", slug: "tiu-analitis", name: "Verbal: Penalaran Analitis" },
-    { subtest: "TIU", slug: "tiu-deret-berhitung", name: "Numerik: Deret & Berhitung" },
-    { subtest: "TIU", slug: "tiu-soal-cerita", name: "Numerik: Perbandingan & Soal Cerita" },
-    { subtest: "TIU", slug: "tiu-figural", name: "Figural: Pola, Rotasi & Spasial" },
+    { subtest: "TIU", slug: "tiu-deret-berhitung", name: "Numerik: Berhitung, Deret & Matriks Pola" },
+    { subtest: "TIU", slug: "tiu-kecukupan-data", name: "Numerik: Kecukupan Data" },
+    { subtest: "TIU", slug: "tiu-tabel-pernyataan", name: "Numerik: Tabel Pernyataan & Kombinasi" },
+    { subtest: "TIU", slug: "tiu-soal-cerita", name: "Numerik: Kecukupan Data & Tabel Pernyataan" },
+    { subtest: "TIU", slug: "tiu-figural", name: "Figural: Analogi, Serial & Penalaran Matriks" },
+    { subtest: "TIU", slug: "tiu-penalaran-matriks", name: "Figural: Penalaran Matriks" },
     { subtest: "TKP", slug: "tkp-pelayanan-publik", name: "Pelayanan Publik" },
     { subtest: "TKP", slug: "tkp-jejaring-kerja", name: "Jejaring Kerja" },
     { subtest: "TKP", slug: "tkp-sosial-budaya", name: "Sosial Budaya" },
-    { subtest: "TKP", slug: "tkp-tik", name: "Teknologi Informasi & Komunikasi" },
+    { subtest: "TKP", slug: "tkp-tik", name: "Adaptasi terhadap Perkembangan TIK" },
     { subtest: "TKP", slug: "tkp-profesionalisme", name: "Profesionalisme" },
     { subtest: "TKP", slug: "tkp-anti-radikalisme", name: "Anti Radikalisme" },
     { subtest: "SKB", slug: "skb-prakom", name: "SKB Pranata Komputer" },

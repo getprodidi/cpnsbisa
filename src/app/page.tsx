@@ -389,7 +389,7 @@ export default async function HomePage() {
                       311+ Poin
                     </p>
                     <p className="text-[11px] text-[#49605a] dark:text-[#95ADA5]">
-                      KepmenPANRB 321/2024
+                      KepmenPANRB 674/2026
                     </p>
                   </div>
                   <ul className="space-y-1.5 text-xs pt-2 border-t border-slate-100 dark:border-slate-800">

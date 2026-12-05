@@ -7,7 +7,7 @@ const STORAGE_KEY = "cpnsbisa_flashcards_mastered_v1";
 
 const CATEGORIES = [
   { code: "ALL", label: "Semua Kartu" },
-  { code: "UUD", label: "UUD 1945 & Pilar" },
+  { code: "UUD", label: "Empat Konsensus & UUD" },
   { code: "BAHASA", label: "EYD V & Kata Baku" },
   { code: "TIU", label: "TIU Rumus & Logika" },
   { code: "INTEGRITAS", label: "Integritas & TKP" },

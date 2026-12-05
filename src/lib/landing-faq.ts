@@ -28,7 +28,7 @@ export function buildLandingFaqItems(stats: {
       id: "update-bank-soal-standar-bkn",
       question: "Seberapa sering bank soal diperbarui, dan apakah sudah sesuai standar BKN?",
       answer:
-        "Bank soal bertambah otomatis setiap pukul 07.00 WIB: Senin sampai Sabtu ada tambahan paket +100 soal baru (rotasi TWK, TIU, TKP), dan khusus hari Minggu dirilis Tryout Akbar penuh 110 soal. Penilaian mengikuti KepmenPANRB 321/2024 lengkap dengan bobot TKP 5-4-3-2-1 serta soal TIU Figural Visual.",
+        "Bank soal bertambah otomatis setiap pukul 07.00 WIB: Senin sampai Sabtu ada tambahan paket +100 soal baru (rotasi TWK, TIU, TKP), dan khusus hari Minggu dirilis Tryout Akbar penuh 110 soal. Kurikulum dan penilaian sudah mengikuti kisi-kisi terbaru KepmenPANRB 674/2026 (termasuk Empat Konsensus Negara, Adaptasi TIK, Silogisme 3 Premis & Narasi, Memperkuat/Memperlemah Argumen, Penalaran Induktif, Perkalian/Pembagian Setara, Matriks Deret & Pola Tabel, Kecukupan Data, Tabel Pernyataan Optimal, serta Figural Penalaran Matriks 3x3) dengan bobot TKP 5-4-3-2-1.",
     },
     {
       id: "tanpa-login-vs-member",

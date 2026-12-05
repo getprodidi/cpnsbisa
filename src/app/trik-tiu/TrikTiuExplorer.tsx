@@ -158,7 +158,7 @@ export function TrikTiuExplorer({
                 type="search"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="Contoh: EJOTY, diskon, De Morgan, kubus, meja bundar..."
+                placeholder="Contoh: Kecukupan data, matriks, setara, induktif, EJOTY, De Morgan..."
                 className="w-full min-h-[44px] pl-10 pr-4 rounded-xl bg-[#F5F8F6] dark:bg-[#182723] border border-[#C3D2C8] dark:border-[#2d423c] text-sm text-[#0D1F1B] dark:text-white placeholder:text-[#49605a] dark:placeholder:text-[#95ADA5]"
               />
             </div>
@@ -225,7 +225,7 @@ export function TrikTiuExplorer({
             }}
             className="inline-flex items-center justify-center min-h-[44px] px-5 rounded-xl bg-[#117560] hover:bg-[#0A5042] active:bg-[#0A5042] text-white text-sm font-bold transition-colors"
           >
-            Tampilkan Semua 12 Trik
+            Tampilkan Semua {TIU_TRICKS.length} Trik
           </button>
         </section>
       ) : (

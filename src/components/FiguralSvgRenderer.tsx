@@ -2117,16 +2117,23 @@ export const FiguralDiagramSvg: React.FC<{ spec: DiagramSpec }> = ({ spec }) => 
                     key={ri}
                     className={ri % 2 === 0 ? "bg-white" : "bg-slate-50"}
                   >
-                    {row.map((val, ci) => (
-                      <td
-                        key={ci}
-                        className={`py-2 px-3 border-t border-slate-200 ${
-                          ci === 0 ? "font-bold text-left" : "text-right font-semibold tabular-nums"
-                        }`}
-                      >
-                        {val}
-                      </td>
-                    ))}
+                    {row.map((val, ci) => {
+                      const isMystery = val.trim() === "?" || val.trim() === "(?)";
+                      return (
+                        <td
+                          key={ci}
+                          className={`py-2 px-3 border-t border-slate-200 ${
+                            isMystery
+                              ? "bg-[#E6F4F0] text-[#0A5042] font-extrabold text-right tabular-nums"
+                              : ci === 0
+                                ? "font-bold text-left"
+                                : "text-right font-semibold tabular-nums"
+                          }`}
+                        >
+                          {val}
+                        </td>
+                      );
+                    })}
                   </tr>
                 ))}
               </tbody>

@@ -11,9 +11,9 @@ import { TrikTiuExplorer } from "./TrikTiuExplorer";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Cheat Sheet & 12 Trik Cepat TIU CPNS 2026 (E-J-O-T-Y, Silogisme, Figural) | CPNSbisa!",
+  title: "Cheat Sheet & 18 Trik Cepat TIU CPNS 2026 (Kecukupan Data, Matriks, Silogisme) | CPNSbisa!",
   description:
-    "Kumpulan 12 rumus dan trik cepat TIU CPNS 2026 siap praktik: patokan huruf E-J-O-T-Y, pecahan istimewa per-8, diskon bertingkat, berpapasan vs menyusul, silogisme De Morgan & Venn, meja bundar, dan figural visual asli gratis tanpa login.",
+    "Kumpulan 18 rumus dan trik cepat TIU CPNS 2026 sesuai KepmenPANRB 674/2026: perkalian/pembagian setara, matriks deret, kecukupan data, tabel pernyataan optimal, penalaran induktif, argumen, silogisme 3 premis, dan penalaran matriks 3x3 gratis.",
   alternates: { canonical: "/trik-tiu" },
 };
 

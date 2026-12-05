@@ -4,6 +4,7 @@ import {
   detectSeriesTilesVisual,
   TIU_DATA_AND_NUMERIC_VISUALS,
 } from "./data-visuals";
+import { SKD2026_VISUALS } from "./skd2026-visuals";
 
 // Compact helper constructors for crystal-clear visual definitions
 const sh = (kind: ShapeKind, fill: ShapeFill = "black", rot?: number, size?: "xs" | "sm" | "md" | "lg", text?: string): ShapeSpec => ({
@@ -1336,6 +1337,11 @@ export const FIGURAL_REGISTRY: QuestionVisualEntry[] = [
 
 export function resolveQuestionVisual(content: string): QuestionVisualEntry | null {
   const lower = content.toLowerCase();
+  for (const entry of SKD2026_VISUALS) {
+    if (lower.includes(entry.match)) {
+      return entry;
+    }
+  }
   for (const entry of FIGURAL_REGISTRY) {
     if (lower.includes(entry.match)) {
       return entry;

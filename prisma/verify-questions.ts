@@ -1,4 +1,5 @@
 import { PrismaClient } from "@prisma/client";
+import { canRenderVisualOptions, resolveQuestionVisual } from "../src/lib/figural/registry";
 
 const prisma = new PrismaClient();
 
@@ -70,13 +71,40 @@ async function verify() {
     }
   }
 
-  // Verify all 100-question Mini Drill packages have >= 100 unique questions each
+  // Verify SKD 2026 packages (KepmenPANRB 674/2026)
+  const akbar2026 = await prisma.examPackage.findUnique({
+    where: { slug: "tryout-akbar-skd-2026-kepmen-674" },
+    include: {
+      questions: {
+        include: { topic: { include: { subtest: true } }, options: { orderBy: { label: "asc" } } },
+      },
+    },
+  });
+  if (!akbar2026) {
+    failures.push("Missing tryout-akbar-skd-2026-kepmen-674 package!");
+  } else {
+    const counts: Record<string, number> = {};
+    const uniq = new Set<string>();
+    for (const q of akbar2026.questions) {
+      const code = q.topic.subtest.code;
+      counts[code] = (counts[code] || 0) + 1;
+      uniq.add(q.content.trim().toLowerCase());
+    }
+    if (counts.TWK !== 30 || counts.TIU !== 35 || counts.TKP !== 45) {
+      failures.push(`SKD 2026 Akbar distribution wrong: ${JSON.stringify(counts)}`);
+    }
+    if (uniq.size !== akbar2026.questions.length) {
+      failures.push(`SKD 2026 Akbar has duplicate questions`);
+    }
+  }
+
   for (const slug of [
     "mini-drill-twk-wawasan",
     "mini-drill-tiu-penalaran",
     "mini-drill-tiu-beragam-100",
     "mini-drill-tiu-figural-30",
     "mini-drill-tkp-karakteristik",
+    "mini-drill-tiu-kisi-2026-100",
   ]) {
     const pkg = await prisma.examPackage.findUnique({
       where: { slug },
@@ -88,6 +116,22 @@ async function verify() {
       const uniqueContents = new Set(pkg.questions.map((q) => q.content.trim().toLowerCase()));
       if (uniqueContents.size !== pkg.questions.length) {
         failures.push(`${slug} has duplicate question texts (${pkg.questions.length - uniqueContents.size} duplicates)`);
+      }
+    }
+  }
+
+  // Verify every SKD 2026 tagged visual question resolves cleanly to SVG/DataTable & visual options
+  for (const q of questions) {
+    const c = q.content;
+    if (/^\[(?:MATRIKS|FIGURAL|TABEL)-[A-Z0-9-]+\]/i.test(c)) {
+      const vis = resolveQuestionVisual(c);
+      if (!vis || vis.diagram.type === "none") {
+        failures.push(`[${q.package.slug} #${q.orderNumber}] Missing visual registry match for tagged question`);
+      } else if (/^\[(?:MATRIKS|FIGURAL)-/i.test(c)) {
+        const optsOk = canRenderVisualOptions(c, q.options);
+        if (!optsOk || optsOk.cells.length !== 5) {
+          failures.push(`[${q.package.slug} #${q.orderNumber}] Visual SVG options failed to resolve for all 5 options`);
+        }
       }
     }
   }

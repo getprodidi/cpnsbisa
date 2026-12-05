@@ -4,13 +4,13 @@ export const TIU_MATERIALS: MaterialSeedInput[] = [
   {
     topicSlug: "tiu-silogisme",
     slug: "tiu-verbal-silogisme-dan-analogi",
-    title: "TIU Verbal: Silogisme, Ekuivalensi Logika, dan Kuantor",
+    title: "TIU Verbal 2026: Silogisme 3 Premis, Premis Narasi, Ekuivalensi & Kuantor",
     summary:
-      "Rangkuman lengkap penalaran logis TIU: Modus Ponens, Modus Tollens, Silogisme Hipotetis, Hukum Ekuivalensi & Kontraposisi, Negasi De Morgan, serta kaidah penarikan simpulan berkuantor (Semua/Sebagian).",
-    estimatedReadMin: 12,
+      "Rangkuman lengkap penalaran logis TIU 2026 (KepmenPANRB 674/2026): Silogisme 3 Premis, 2-3 Premis Narasi, Modus Ponens/Tollens, Kontraposisi, Hukum De Morgan, serta penarikan simpulan berkuantor (Semua/Sebagian).",
+    estimatedReadMin: 13,
     orderNumber: 8,
-    contentMarkdown: `## 1. Posisi Silogisme dalam Ujian TIU
-Berdasarkan KepmenPANRB No. 321/2024, nilai ambang batas TIU adalah **80** (35 soal, maksimal 175). Subtes **Verbal Silogisme** adalah ladang poin tercepat jika Anda menguasai aturan logika formal dan **tidak menggunakan perasaan atau pengetahuan luar teks**.
+    contentMarkdown: `## 1. Posisi Silogisme dalam Ujian TIU 2026
+Berdasarkan **KepmenPANRB No. 674/2026**, nilai ambang batas TIU adalah **80** (35 soal, maksimal 175). Pada edisi 2026, Silogisme ditingkatkan dari pola 2 premis pendek menjadi **Silogisme 3 Premis, 2 Premis Narasi, dan 3 Premis Narasi**. Subtes ini tetap menjadi ladang poin tercepat jika Anda memetakan teks menjadi simbol logika dan **tidak menggunakan perasaan atau asumsi luar teks**.
 
 > **Aturan Emas Silogisme:** Anggap semua premis di soal **100% BENAR**, meskipun terdengar aneh di dunia nyata. Jangan pernah menambahkan asumsi baru yang tidak tertulis di premis.
 
@@ -64,16 +64,28 @@ Perhatikan 4 hukum cepat untuk premis yang memakai kata **Semua/Setiap** (kuanto
   - Premis 1: \`Kartu -> Masuk\` (\`p -> q\`).
   - Premis 2: Sebagian sesi pagi \`~Masuk\` (\`~q\`).
   - Gabungkan Modus Tollens (\`~q -> ~p\`) + aturan Kuantor (\`Semua + Sebagian = Sebagian\`):
-  - **Simpulan Sah**: *Sebagian peserta sesi pagi tidak membawa kartu ujian.*`,
+  - **Simpulan Sah**: *Sebagian peserta sesi pagi tidak membawa kartu ujian.*
+
+## 6. Upgrade Kisi-Kisi 2026: Silogisme 3 Premis & Premis Narasi
+Pada SKD 2026, premis sering dibungkus menjadi paragraf cerita atau disusun dalam 3 rantai syarat sekaligus:
+1. **Rantai 3 Premis (Silogisme Hipotetis Berjenjang)**:
+   - \`P1: A -> B\`, \`P2: B -> C\`, \`P3: C -> D\` => Simpulan sah: **\`A -> D\`** atau kontraposisinya **\`~D -> ~A\`**.
+   - Jika \`P3\` berupa fakta negasi \`~C\`, mundurkan satu per satu dengan Modus Tollens: \`~C -> ~B -> ~A\`.
+2. **Membongkar Premis Narasi (2 atau 3 Premis dalam Paragraf)**:
+   - Abaikan kalimat latar belakang atau keterangan tambahan (nama kota, jabatan, tahun).
+   - Garis bawahi kata kunci penanda logika: *apabila/jika/setiap/seluruh* (implikasi/universal), *sebagian/beberapa/ada* (eksistensial), *hanya jika* (perhatikan arah: *"A hanya jika B"* berarti \`A -> B\`!), dan *kecuali* (\`~syarat -> akibat\`).
+3. **Contoh 3 Premis Narasi**:
+   - *"Setiap pegawai yang menguasai audit digital mendapat penugasan proyek nasional. Semua peserta proyek nasional wajib mengikuti diklat di Jakarta. Ternyata Rina tidak mengikuti diklat di Jakarta."*
+   - Pemetaan: \`Audit -> Proyek\`, \`Proyek -> Diklat\`, fakta \`~Diklat\`. Rantai: \`Audit -> Diklat\`, maka dengan Modus Tollens: **Rina tidak menguasai audit digital** (dan tidak mendapat penugasan proyek nasional).`,
   },
   {
     topicSlug: "tiu-analogi",
     slug: "tiu-verbal-analogi-hubungan-kata-padanan",
-    title: "TIU Verbal Analogi: 12 Pola Hubungan Kata & Trik Jembatan Kalimat",
+    title: "TIU Verbal Analogi (Arsip 2024): 12 Pola Hubungan Kata & Jembatan Kalimat",
     summary:
-      "Kumpulan 12 pola hubungan kata paling sering muncul pada TIU Analogi (termasuk format kalimat sejajar terbaru), teknik membuat jembatan kalimat yang presisi, dan jebakan arah hubungan.",
+      "Catatan arsip kurikulum SKD 2024: materi Analogi 2 kata/kalimat telah digantikan oleh Penalaran Induktif pada KepmenPANRB 674/2026. Tetap tersedia sebagai referensi latihan logika bahasa tambahan.",
     estimatedReadMin: 9,
-    orderNumber: 9,
+    orderNumber: 22,
     contentMarkdown: `## 1. Format Soal Analogi di CAT BKN Terbaru
 Soal TIU Analogi kini hadir dalam dua format:
 1. **Analogi Pasangan Kata**: \`DOKTER : STETOSKOP = ... : ...\`
@@ -114,10 +126,10 @@ Cocokkan satu per satu struktur peran pada pilihan A sampai E. Biasanya ada 2 op
   {
     topicSlug: "tiu-analitis",
     slug: "tiu-verbal-penalaran-analitis-urutan-meja",
-    title: "TIU Penalaran Analitis: Urutan, Meja Bundar, Jadwal & Kombinasi",
+    title: "TIU Penalaran Analitis 2026: Memperkuat/Memperlemah Argumen, Urutan & Jadwal",
     summary:
-      "Strategi sistematis menyelesaikan soal cerita logika analitis di bawah 45 detik menggunakan notasi simbol (<, >), sketsa slot kursi, lingkaran meja bundar, dan metode eliminasi syarat.",
-    estimatedReadMin: 10,
+      "Strategi sistematis TIU Analitis 2026 (KepmenPANRB 674/2026): membedah soal baru Memperkuat & Memperlemah Argumen, ditambah notasi cepat urutan peringkat, meja bundar, distribusi kategori, jadwal, dan rute.",
+    estimatedReadMin: 12,
     orderNumber: 10,
     contentMarkdown: `## 1. Empat Tipe Utama Soal Penalaran Analitis
 Penalaran analitis menguji kemampuan menyusun informasi bersyarat secara runtut. Ada 4 tipe klasik yang selalu muncul di TIU CPNS:
@@ -166,15 +178,28 @@ Siapakah yang duduk tepat di sebelah kiri A?
 3. \`C\` berhadapan dengan \`B\` (posisi 2) -> taruh \`C\` di posisi 5.
 4. \`E\` di antara \`D\` (4) dan \`B\` (2) -> taruh \`E\` di posisi 3.
 5. Tersisa posisi 6 untuk \`F\`. Posisi 6 berada tepat di sebelah kiri \`A\`.
-- **Jawaban**: **F**.`,
+- **Jawaban**: **F**.
+
+## 5. Materi Baru SKD 2026: Memperkuat & Memperlemah Argumen
+Pada KepmenPANRB 674/2026, subtopik Analitis menambahkan uji evaluasi kualitas argumen berbasis teks singkat:
+1. **Anatomi Argumen**: \`Bukti / Premis\` + \`[Asumsi Tersembunyi]\` -> \`Klaim / Simpulan\`.
+2. **Cara Cepat MEMPERLEMAH Argumen**:
+   - Temukan **faktor penyebab alternatif** (hasil naik bukan karena X, melainkan karena Y).
+   - Temukan **bias sampel / kelemahan data** (sampel terlalu kecil, tidak mewakili populasi).
+   - Temukan **contoh penyangkal langsung** (X terjadi, tetapi akibatnya justru sebaliknya).
+3. **Cara Cepat MEMPERKUAT Argumen**:
+   - Singkirkan penyebab alternatif (buktikan faktor lain tetap sama).
+   - Berikan data kelompok pembanding (kontrol) yang konsisten dengan klaim.
+   - Buktikan mekanisme sebab-akibat antara premis dan klaim benar terjadi.
+4. **Jebakan Opsi**: Opsi yang hanya **mengulang kalimat soal**, membahas topik di luar cakupan klaim, atau berisi opini emosional tanpa kaitan kausal **selalu salah**.`,
   },
   {
     topicSlug: "tiu-deret-berhitung",
     slug: "tiu-numerik-deret-angka-pola-berhitung-cepat",
-    title: "TIU Numerik: 10 Pola Deret Angka/Huruf & Teknik Berhitung Cepat",
+    title: "TIU Numerik 2026: Berhitung Setara, Deret Angka, Matriks Deret & Pola Tabel",
     summary:
-      "Panduan menguasai 10 pola deret angka/huruf yang paling sering keluar di CAT BKN, tabel konversi huruf A=1 sampai Z=26, serta trik cepat operasi hitung kuadrat, akar, persentase, dan sifat aljabar.",
-    estimatedReadMin: 12,
+      "Panduan lengkap Berhitung & Deret SKD 2026: operasi pecahan, materi baru Perkalian Setara & Pembagian Setara, 10 pola deret angka/huruf, serta pola baru Matriks Deret dan Pola Bilangan Tabel.",
+    estimatedReadMin: 14,
     orderNumber: 11,
     contentMarkdown: `## 1. Sepuluh Pola Deret Angka & Huruf yang Wajib Dikenali
 Jika dalam 10 detik Anda belum melihat pola selisih antar suku berdekatan, **segera cek pola lompat (larik)**!
@@ -224,7 +249,152 @@ Untuk bilangan \`N5^2\`: kalikan \`N x (N + 1)\`, lalu tempel **\`25\`** di bela
 ### D. Bilangan Kuadrat & Pangkat Wajib Hafal
 - Kuadrat 11-25: \`121, 144, 169, 196, 225, 256, 289, 324, 361, 400, 441, 484, 529, 576, 625\`.
 - Pangkat tiga 1-10: \`1, 8, 27, 64, 125, 216, 343, 512, 729, 1000\`.
-- Nilai akar populer: \`sqrt(2) ≈ 1,414\`, \`sqrt(3) ≈ 1,732\`, \`sqrt(5) ≈ 2,236\`.`,
+- Nilai akar populer: \`sqrt(2) ≈ 1,414\`, \`sqrt(3) ≈ 1,732\`, \`sqrt(5) ≈ 2,236\`.
+
+## 3. Materi Baru SKD 2026: Perkalian Setara & Pembagian Setara
+1. **Perkalian Setara (Kompensasi Berlawanan Arah)**:
+   - Prinsip: \`a x b = (a x k) x (b / k)\`. Jika satu faktor dikali \`k\`, faktor pasangannya wajib dibagi \`k\`.
+   - Contoh: \`125 x 32 = (125 x 8) x (32 / 8) = 1000 x 4 = 4000\`.
+   - Contoh pecahan/desimal: \`0,25 x 84 = 25 x 0,84 = (1/4) x 84 = 21\`.
+2. **Pembagian Setara (Skala Searah)**:
+   - Prinsip: \`a : b = (a x k) : (b x k) = (a / k) : (b / k)\`. Pembilang dan penyebut dikali atau dibagi bilangan yang **sama persis**.
+   - Contoh: \`315 : 45 = (315 x 2) : (45 x 2) = 630 : 90 = 7\`.
+   - Contoh desimal: \`7,2 : 0,15 = 720 : 15 = 1440 : 30 = 48\`.
+
+## 4. Materi Baru SKD 2026: Matriks Deret & Pola Bilangan Tabel
+Pada SKD 2026, deret tidak hanya memanjang 1 baris, melainkan disajikan dalam **grid 3x3 / 3x4 atau tabel angka**:
+- **Cek 1 (Pola Horizontal per Baris)**: Uji apakah \`Kolom 3 = f(Kolom 1, Kolom 2)\`, misal \`(A x B) + A\`, \`2A + B\`, atau \`(A + B)^2\`.
+- **Cek 2 (Pola Vertikal per Kolom)**: Jika baris tidak konsisten, uji dari atas ke bawah (\`Baris 1 & Baris 2 -> Baris 3\`).
+- **Cek 3 (Jumlah/Rasio Konstan)**: Terkadang jumlah angka tiap baris/kolom sama atau membentuk deret aritmetika (misal total baris = 30, 35, 40).
+- **Wajib Validasi 2 Baris/Kolom**: Jangan langsung menyimpulkan rumus sebelum cocok pada minimal 2 baris atau 2 kolom penuh!`,
+  },
+  {
+    topicSlug: "tiu-penalaran-induktif",
+    slug: "tiu-verbal-penalaran-induktif-2026",
+    title: "TIU Verbal 2026: Penalaran Induktif (Generalisasi, Pola & Prediksi Tren)",
+    summary:
+      "Modul resmi materi baru SKD 2026 (pengganti Analogi Kata/Kalimat): membedakan penalaran induktif vs deduktif, menarik generalisasi yang aman dari fakta khusus, mendeteksi kausalitas vs korelasi, dan memprediksi tren logis.",
+    estimatedReadMin: 11,
+    orderNumber: 9,
+    contentMarkdown: `## 1. Mengapa Penalaran Induktif Menggantikan Analogi pada SKD 2026?
+Dalam **KepmenPANRB No. 674/2026**, submateri *Analogi 2 Kata & Kalimat* dihapus dan digantikan oleh **Penalaran Induktif**. Tujuannya mengukur kemampuan calon ASN membaca sekumpulan fakta lapangan, laporan, atau data terpisah, lalu menarik **pola umum (generalisasi)** atau **prediksi rasional** secara cermat tanpa gegabah.
+
+## 2. Perbedaan Penalaran Deduktif vs Penalaran Induktif
+
+| Aspek | Penalaran Deduktif (Silogisme) | Penalaran Induktif (Baru 2026) |
+| :--- | :--- | :--- |
+| **Arah Logika** | Umum -> Khusus | Khusus (fakta/kasus) -> Umum (pola/kesimpulan) |
+| **Sifat Simpulan** | Pasti 100% jika premis benar | Paling mungkin / paling didukung bukti (*probable*) |
+| **Kunci Menjawab** | Hukum logika formal (Modus Ponens/Tollens) | Kecukupan pola bukti & hindari lompatan ekstrem |
+
+## 3. Empat Jenis Soal Penalaran Induktif yang Sering Keluar
+1. **Generalisasi Induktif**: Disajikan 3-5 contoh kasus nyata di beberapa instansi/daerah, lalu peserta memilih simpulan umum yang paling tepat mencakup seluruh fakta tersebut.
+2. **Analogi Induktif (Berbasis Kasus)**: Dua sistem/daerah memiliki banyak kesamaan fitur; jika daerah A berhasil dengan kebijakan X, kemungkinan besar daerah B dengan kondisi serupa akan mengalami kecenderungan yang sama (bukan jaminan mutlak).
+3. **Hubungan Sebab-Akibat (Kausalitas Induktif)**: Mengidentifikasi faktor pemicu bersama dari beberapa peristiwa (Metode Kesesuaian & Perbedaan Mill).
+4. **Prediksi Tren**: Melanjutkan pola perubahan perilaku/data berdasarkan 3-4 periode berturut-turut.
+
+## 4. Tiga Jebakan Fatal pada Opsi Penalaran Induktif
+- **Overgeneralisasi (Kata Ekstrem)**: Hati-hati dengan kata *"selalu"*, *"pasti seluruhnya"*, *"satu-satunya penyebab"*, atau *"tidak pernah"* jika teks hanya memberi beberapa sampel. Opsi induktif yang tepat biasanya memakai penanda terukur seperti *"cenderung"*, *"berpotensi"*, *"sebagian besar"*, atau *"berkorelasi dengan"*.
+- **Melompat di Luar Data**: Opsi terdengar bijak atau benar di dunia nyata, tetapi **tidak didukung satu pun fakta di paragraf**.
+- **Salah Arah Kausalitas**: Dua hal terjadi bersamaan belum tentu hal A menyebabkan hal B (bisa jadi keduanya dipicu faktor C).`,
+  },
+  {
+    topicSlug: "tiu-kecukupan-data",
+    slug: "tiu-numerik-kecukupan-data-2026",
+    title: "TIU Numerik 2026: Kecukupan Data (Aljabar, Bilangan & Soal Cerita)",
+    summary:
+      "Modul resmi materi baru SKD 2026 (pengganti Perbandingan Kuantitatif 2 variabel lama): kuasai 5 opsi baku Kecukupan Data, teknik uji pernyataan terpisah tanpa hitung tuntas, dan 6 jebakan klasik solusi ganda.",
+    estimatedReadMin: 12,
+    orderNumber: 12,
+    contentMarkdown: `## 1. Format Resmi Soal Kecukupan Data (SKD 2026)
+Pada **KepmenPANRB No. 674/2026**, Perbandingan Kuantitatif bergeser menjadi **Kecukupan Data** untuk tiga ranah: **Aljabar**, **Bilangan**, dan **Soal Cerita**. Anda diberi 1 pertanyaan dan 2 pernyataan **(1)** serta **(2)**, lalu diminta memutuskan kecukupannya memakai 5 pilihan baku:
+
+| Opsi | Makna Baku |
+| :--- | :--- |
+| **A** | Pernyataan (1) SAJA cukup untuk menjawab pertanyaan, tetapi pernyataan (2) SAJA tidak cukup. |
+| **B** | Pernyataan (2) SAJA cukup untuk menjawab pertanyaan, tetapi pernyataan (1) SAJA tidak cukup. |
+| **C** | DUA pernyataan BERSAMA-SAMA cukup untuk menjawab pertanyaan, tetapi SATU pernyataan saja tidak cukup. |
+| **D** | Pernyataan (1) SAJA cukup untuk menjawab pertanyaan dan pernyataan (2) SAJA cukup. |
+| **E** | Pernyataan (1) dan pernyataan (2) tidak cukup untuk menjawab pertanyaan. |
+
+## 2. Dua Jenis Pertanyaan & Syarat "Cukup"
+1. **Pertanyaan Nilai** (*"Berapakah nilai x?"*, *"Berapa rupiah harga 1 buku?"*):
+   - Dianggap **CUKUP** hanya jika menghasilkan **TEPAT SATU nilai tunggal**. Jika ada 2 kemungkinan nilai (misal \`x = 4\` atau \`x = -4\`), maka **TIDAK CUKUP**!
+2. **Pertanyaan Ya/Tidak** (*"Apakah x > 0?"*, *"Apakah n bilangan genap?"*):
+   - Dianggap **CUKUP** jika jawabannya **pasti YA** atau **pasti TIDAK** untuk semua kasus yang memenuhi syarat.
+   - **INGAT!** Jawaban *"Pasti TIDAK"* itu **TETAP CUKUP**! Yang dianggap tidak cukup adalah jika kadang Ya dan kadang Tidak.
+
+## 3. Algoritma 3 Langkah Anti-Tertipu (Metode 1-2-B-M-T)
+1. **Uji (1) Saja**: Tutup pernyataan (2).
+   - Jika (1) CUKUP -> jawaban hanya mungkin **A** atau **D** (coret B, C, E!).
+   - Jika (1) TIDAK CUKUP -> jawaban hanya mungkin **B, C, atau E** (coret A dan D!).
+2. **Reset Otak, Uji (2) Saja**: Lupakan informasi dari (1)!
+   - Jika tadi (1) cukup dan (2) juga cukup -> **D**; jika (2) tidak cukup -> **A**.
+   - Jika tadi (1) tidak cukup dan (2) cukup -> **B**.
+3. **Gabungkan (1) + (2)** (hanya bila keduanya gagal secara terpisah):
+   - Jika gabungan mengunci 1 jawaban pasti -> **C**; jika masih ambigu -> **E**.
+
+## 4. Enam Jebakan Klasik Kecukupan Data HOTS
+1. **Persamaan Kuadrat / Nilai Mutlak**: \`x^2 = 16\` atau \`|x| = 4\` punya 2 akar (\`+4\` dan \`-4\`) -> **tidak cukup** kecuali ada syarat tanda (\`x > 0\`).
+2. **Dua Persamaan Kelipatan Sama**: \`2x + 3y = 10\` dan \`4x + 6y = 20\` sejatinya **hanya 1 persamaan** -> tidak bisa menentukan \`x\` dan \`y\` tunggal (jawaban E)!
+3. **Bilangan Bulat vs Bilangan Real**: Cek apakah soal menyebut *"bilangan bulat positif"* atau tidak! Untuk \`1 < x < 3\`, jika \`x\` bilangan bulat maka tunggal (\`x = 2\`, CUKUP); jika bilangan real maka tak hingga nilai (TIDAK CUKUP).
+4. **Target Ekspresi Utuh**: Pertanyaan *"Berapakah nilai \`2x + 2y\`?"* tidak selalu butuh nilai \`x\` dan \`y\` masing-masing; jika pernyataan memberi \`x + y = 7\`, itu **langsung CUKUP** (\`2x + 2y = 14\`).
+5. **Pembagian dengan Nol / Bilangan Negatif**: Pada pertidaksamaan \`ax > ay\`, membagi dengan \`a\` bisa membalik tanda jika \`a < 0\`!
+6. **Terbawa Info (1) Saat Menguji (2)**: Kesalahan paling sering peserta yang terburu-buru; selalu anggap pernyataan (2) berdiri sendiri di ruang hampa.`,
+  },
+  {
+    topicSlug: "tiu-tabel-pernyataan",
+    slug: "tiu-numerik-tabel-pernyataan-optimal-2026",
+    title: "TIU Numerik 2026: Tabel Pernyataan (Kombinasi Pernyataan & Kombinasi Optimal)",
+    summary:
+      "Modul resmi materi baru Soal Cerita SKD 2026 (KepmenPANRB 674/2026): strategi membaca tabel multi-variabel, memvalidasi kombinasi pernyataan benar/salah, dan mencari kombinasi paling optimal di bawah syarat batas.",
+    estimatedReadMin: 11,
+    orderNumber: 13,
+    contentMarkdown: `## 1. Perubahan Besar Soal Cerita TIU 2026
+Pada **KepmenPANRB No. 674/2026**, soal cerita bergeser dari rumus hafalan tunggal (JKW/VDW/aritmetika sosial klasik) menjadi **Tabel Pernyataan**, yang terbagi ke dalam dua format utama:
+1. **Kombinasi Pernyataan**: Disajikan sebuah tabel data (jadwal, biaya, kapasitas, produksi, atau kinerja) diikuti 4 pernyataan (1), (2), (3), (4). Peserta harus menentukan kombinasi pernyataan mana saja yang **benar** (mis. 1 dan 3 saja, atau 1, 2, dan 4).
+2. **Kombinasi Optimal**: Disajikan tabel beberapa pilihan paket/produk/rute/tim beserta biaya, waktu, kapasitas, dan manfaat/skor. Peserta harus menentukan kombinasi terbaik (**maksimal manfaat** atau **minimal biaya**) yang memenuhi semua batasan (*constraints*).
+
+## 2. Trik Cepat Tipe 1: Kombinasi Pernyataan (Eliminasi Opsi!)
+Jangan cek semua 4 pernyataan dari nomor 1 sampai 4 secara buta!
+1. **Lihat pola kemunculan di opsi A-E**: Pilih pernyataan yang muncul di sekitar setengah opsi (misal pernyataan (2)).
+2. **Cek pernyataan termudah/tercepat dihitung lebih dulu**:
+   - Jika pernyataan (2) terbukti **SALAH**, langsung coret semua opsi yang memuat angka 2!
+   - Sering kali cukup mengecek **2 pernyataan** saja untuk langsung mengunci 1 jawaban benar dalam 25 detik.
+3. **Perhatikan kata kunci presisi**: *"paling sedikit"*, *"lebih dari 2 kali"*, *"selisih terbesar"*, *"rata-rata melebihi"*.
+
+## 3. Trik Cepat Tipe 2: Kombinasi Optimal (Constraint-First!)
+Pada soal optimasi (anggaran, kuota waktu, bobot maksimum, target minimal peserta):
+1. **Filter Batas Keras Dulu**: Coret kombinasi yang melebihi batas anggaran/waktu/kapasitas atau kurang dari syarat minimal.
+2. **Gunakan Rasio Efisiensi (Skor per Satuan Biaya/Waktu)** sebagai pemandu awal, lalu **uji kombinasi 'pas batas'**:
+   - Ingat jebakan klasik *knapsack*: item dengan rasio tertinggi belum tentu menang jika menyisakan sisa anggaran yang tidak terpakai! Bandingkan dengan kombinasi lain yang memanfaatkan 100% plafon anggaran.
+3. **Uji Opsi A-E Langsung**: Pada soal CAT pilihan ganda, menguji 5 kandidat opsi dari A ke E hampir selalu lebih cepat daripada mencoba semua kombinasi matematis dari nol.`,
+  },
+  {
+    topicSlug: "tiu-penalaran-matriks",
+    slug: "tiu-figural-penalaran-matriks-3x3-2026",
+    title: "TIU Figural 2026: Penalaran Matriks 3x3 (Distribusi, Progresi & Superposisi XOR)",
+    summary:
+      "Modul resmi materi baru TIU Figural SKD 2026 (pengganti Ketidaksamaan Gambar): bedah 5 pola utama Penalaran Matriks 3x3 mulai dari Latin Square, rotasi bertingkat, penjumlahan elemen, hingga superposisi XOR HOTS.",
+    estimatedReadMin: 10,
+    orderNumber: 14,
+    contentMarkdown: `## 1. Mengapa Penalaran Matriks 3x3 Penting di TIU 2026?
+Dalam **KepmenPANRB No. 674/2026**, submateri *Figural Ketidaksamaan* dihapus dan digantikan oleh **Penalaran Matriks**. Peserta diberikan grid gambar (umumnya **3x3** dengan 8 kotak terisi dan 1 kotak tanda tanya \`?\` di kanan bawah) lalu diminta menemukan aturan baris/kolom untuk mengisi kotak kosong.
+
+## 2. Lima Pola Utama Penalaran Matriks 3x3 (Dari Mudah hingga HOTS Ekstrem)
+
+| Level | Nama Pola | Ciri Utama di Grid 3x3 |
+| :--- | :--- | :--- |
+| **Mudah** | **1. Distribusi Latin Square** | Setiap baris & kolom memuat tepat 1 variasi bentuk (mis. Lingkaran, Persegi, Segitiga) dan/atau 1 variasi warna (Hitam, Putih, Abu) tanpa pengulangan. |
+| **Sedang** | **2. Progresi Arah / Rotasi** | Simbol berputar tetap (mis. \`+90° CW\` per kolom ke kanan dan \`+90°\` per baris ke bawah). |
+| **Sedang** | **3. Aritmetika Elemen** | Jumlah titik/garis/sisi pada \`Kolom 1 + Kolom 2 = Kolom 3\` (atau selisih \`Kolom 1 - Kolom 2 = Kolom 3\`). |
+| **Sulit** | **4. Superposisi (Gabung & XOR)** | Kotak Kolom 1 dan Kolom 2 ditumpuk menjadi Kolom 3: pada **Gabung (OR)** semua elemen muncul; pada **XOR**, elemen yang sama saling menghilangkan dan hanya elemen berbeda yang tersisa! |
+| **HOTS** | **5. Multi-Atribut Silang (Baris x Kolom)** | 2 sampai 3 atribut berjalan independen sekaligus: misal **bentuk** ikut aturan Latin Square baris, **warna** ikut kolom, dan **titik/panah** berputar \`90°\`! |
+
+## 3. Strategi 15 Detik Menaklukkan Matriks 3x3 HOTS
+1. **Pisahkan Atribut**: Jangan pandang kotak sebagai satu gambar utuh. Pecah menjadi: *(a) Bentuk luar*, *(b) Isi/warna*, *(c) Jumlah/posisi elemen kecil*, *(d) Orientasi rotasi*.
+2. **Selesaikan 1 Atribut -> Langsung Eliminasi Opsi**: Begitu Anda tahu bentuk kotak \`?\` pasti *Segitiga*, coret semua opsi selain Segitiga! Biasanya cukup 2 atribut untuk menyisakan tepat 1 jawaban benar.
+3. **Selalu Cek Baris Dulu, Lalu Verifikasi Lewat Kolom**: Pada matriks 3x3 yang baik, jawaban yang benar akan konsisten bila dibaca secara horizontal (Baris 3) maupun vertikal (Kolom 3).`,
   },
   {
     topicSlug: "tiu-soal-cerita",
@@ -233,7 +403,7 @@ Untuk bilangan \`N5^2\`: kalikan \`N x (N + 1)\`, lalu tempel **\`25\`** di bela
     summary:
       "Tabel wajib hafal pecahan istimewa ke desimal/persen, strategi cepat perbandingan kuantitatif X vs Y, serta pembedaan perbandingan senilai, berbalik nilai, dan perbandingan 3 variabel (O-S-W).",
     estimatedReadMin: 11,
-    orderNumber: 12,
+    orderNumber: 23,
     contentMarkdown: `## 1. Tabel Pecahan Istimewa (Wajib Hafal di Luar Kepala)
 Mengubah persen/desimal ke pecahan biasa memangkas waktu hitung hingga 70%:
 
@@ -293,7 +463,7 @@ Pada soal *"Manakah hubungan yang benar antara X dan Y?"*:
     summary:
       "Kumpulan rumus praktis dan contoh pembahasan soal cerita TIU: jarak-kecepatan (papasan & menyusul), kerja bersama, diskon ganda/untung-rugi/bunga bank, rata-rata gabungan, serta permutasi-kombinasi dasar.",
     estimatedReadMin: 12,
-    orderNumber: 13,
+    orderNumber: 24,
     contentMarkdown: `## 1. Jarak, Kecepatan, dan Waktu (Segitiga J-K-W)
 Rumus dasar: **\`J = K x W\`** (\`1 km/jam = 1000 m / 3600 detik\`).
 
@@ -349,11 +519,11 @@ Rumus dasar: **\`J = K x W\`** (\`1 km/jam = 1000 m / 3600 detik\`).
   {
     topicSlug: "tiu-figural",
     slug: "tiu-figural-rotasi-pencerminan-serial-spasial",
-    title: "TIU Figural: Rotasi, Pencerminan, Ketidaksamaan, Serial & Kubus",
+    title: "TIU Figural 2026: Analogi, Serial, Rotasi, Pencerminan & Kubus Spasial",
     summary:
-      "Panduan visual-logis menaklukkan semua subtopik TIU Figural: rotasi searah/berlawanan jarum jam, pencerminan (refleksi), ketidaksamaan gambar, deret gambar bertingkat, serta trik jaring-jaring kubus.",
+      "Panduan visual-logis menaklukkan subtopik TIU Figural Analogi dan Serial (KepmenPANRB 674/2026): rotasi searah/berlawanan jarum jam, refleksi, deret gambar bertingkat, serta trik spasial kubus (plus catatan Ketidaksamaan 2024).",
     estimatedReadMin: 10,
-    orderNumber: 14,
+    orderNumber: 25,
     contentMarkdown: `## 1. Mengapa TIU Figural Bisa Jadi Pendongkrak Skor Tercepat?
 Soal TIU Figural biasanya berjumlah **6 hingga 10 soal** dari 35 soal TIU. Tidak membutuhkan hitung-hitungan rumit, cukup ketelitian visual dan metode cek sistematis agar tidak tertipu detail kecil.
 
