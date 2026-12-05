@@ -26,22 +26,31 @@ function normalizeIp(raw: string): string {
 }
 
 function isPrivateOrLocalIp(ip: string): boolean {
-  if (!ip || ip === "unknown" || ip === "::1" || ip === "localhost") return true;
-  if (ip.startsWith("127.") || ip.startsWith("10.") || ip.startsWith("192.168.")) return true;
-  if (ip.startsWith("169.254.") || ip.startsWith("0.")) return true;
-  if (ip.startsWith("fc") || ip.startsWith("fd") || ip.startsWith("fe80:")) return true;
-  if (ip.startsWith("172.")) {
-    const second = Number(ip.split(".")[1]);
+  const low = ip.toLowerCase();
+  if (!low || low === "unknown" || low === "::" || low === "::1" || low === "localhost") return true;
+  if (low.startsWith("127.") || low.startsWith("10.") || low.startsWith("192.168.")) return true;
+  if (low.startsWith("169.254.") || low.startsWith("0.")) return true;
+  if (low.startsWith("fc") || low.startsWith("fd") || low.startsWith("fe80:")) return true;
+  if (low.startsWith("172.")) {
+    const second = Number(low.split(".")[1]);
     if (second >= 16 && second <= 31) return true;
+  }
+  if (low.startsWith("100.")) {
+    const second = Number(low.split(".")[1]);
+    if (second >= 64 && second <= 127) return true;
   }
   return false;
 }
 
+function isValidIpv4(ip: string): boolean {
+  const parts = ip.split(".");
+  if (parts.length !== 4) return false;
+  return parts.every((p) => /^\d{1,3}$/.test(p) && Number(p) >= 0 && Number(p) <= 255);
+}
+
 function isValidPublicIp(ip: string): boolean {
-  // Basic IPv4 or IPv6 syntax check
-  const ipv4 = /^(\d{1,3}\.){3}\d{1,3}$/;
-  const ipv6 = /^[0-9a-fA-F:]+$/;
-  return (ipv4.test(ip) || (ip.includes(":") && ipv6.test(ip))) && !isPrivateOrLocalIp(ip);
+  const ipv6 = /^[0-9a-fA-F:]{2,45}$/;
+  return (isValidIpv4(ip) || (ip.includes(":") && ipv6.test(ip))) && !isPrivateOrLocalIp(ip);
 }
 
 const PRIVATE_INFO: IpGeoInfo = {

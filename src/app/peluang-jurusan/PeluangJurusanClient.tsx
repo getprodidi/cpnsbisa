@@ -125,7 +125,7 @@ export function PeluangJurusanClient({
                 if (e.key === "Escape") setShowDropdown(false);
               }}
               placeholder="Ketik jurusanmu (contoh: S-1 AKUNTANSI, S-1 ILMU HUKUM, D-III KEPERAWATAN)..."
-              className="w-full min-h-[48px] px-4 rounded-xl border border-[#DDE6E0] dark:border-[#2d423c] bg-[#F8FAF9] dark:bg-[#0D1F1B] text-sm font-semibold text-[#0d1f1b] dark:text-white focus:outline-none focus:border-[#117560]"
+              className="w-full min-h-[48px] px-4 rounded-xl border border-[#DDE6E0] dark:border-[#2d423c] bg-[#F8FAF9] dark:bg-[#0D1F1B] text-sm font-semibold text-[#0d1f1b] dark:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#117560] dark:focus-visible:ring-[#5EEAD4] focus-visible:border-[#117560]"
             />
             {showDropdown && suggestions.length > 0 && (
               <ul className="absolute left-0 right-0 top-[52px] z-30 max-h-64 overflow-y-auto rounded-xl bg-white dark:bg-[#101b18] border border-[#DDE6E0] dark:border-[#2d423c] shadow-xl py-1">
@@ -146,7 +146,7 @@ export function PeluangJurusanClient({
           <button
             type="submit"
             disabled={loading}
-            className="min-h-[48px] px-6 rounded-xl bg-[#117560] hover:bg-[#117560] disabled:opacity-60 text-white text-sm font-extrabold transition-colors shrink-0"
+            className="min-h-[48px] px-6 rounded-xl bg-[#117560] hover:bg-[#0A5042] active:scale-[0.99] disabled:opacity-60 text-white text-sm font-extrabold transition-colors shrink-0"
           >
             {loading ? "Menganalisis..." : "Cek Peluang Jurusan"}
           </button>

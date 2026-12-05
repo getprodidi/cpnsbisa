@@ -24,20 +24,21 @@ export function middleware(req: NextRequest) {
     return NextResponse.next();
   }
 
-  const secFetchSite = req.headers.get("sec-fetch-site");
-  if (secFetchSite === "cross-site") {
+  const secFetchSite = req.headers.get("sec-fetch-site")?.toLowerCase() ?? "";
+  if (secFetchSite && secFetchSite !== "same-origin" && secFetchSite !== "none") {
     return NextResponse.json(
       { error: "Permintaan lintas situs (cross-site) tidak diizinkan." },
       { status: 403 }
     );
   }
 
+  // Trust only Host (explicitly overwritten by Nginx `proxy_set_header Host $host`),
+  // never client-spoofable X-Forwarded-Host.
+  const host = (req.headers.get("host") || "").split(",")[0].trim().toLowerCase();
   const origin = req.headers.get("origin");
-  if (origin) {
-    // Trust only Host (explicitly overwritten by Nginx `proxy_set_header Host $host`),
-    // never client-spoofable X-Forwarded-Host.
-    const host = (req.headers.get("host") || "").split(",")[0].trim().toLowerCase();
+  const referer = req.headers.get("referer");
 
+  if (origin) {
     try {
       const originHost = new URL(origin).host.toLowerCase();
       if (host && originHost !== host) {
@@ -49,6 +50,23 @@ export function middleware(req: NextRequest) {
     } catch {
       return NextResponse.json({ error: "Header Origin tidak valid." }, { status: 403 });
     }
+  } else if (referer) {
+    try {
+      const refererHost = new URL(referer).host.toLowerCase();
+      if (host && refererHost !== host) {
+        return NextResponse.json(
+          { error: "Referer permintaan tidak cocok dengan host server." },
+          { status: 403 }
+        );
+      }
+    } catch {
+      return NextResponse.json({ error: "Header Referer tidak valid." }, { status: 403 });
+    }
+  } else if (req.cookies.has("cpnsbisa_session") && secFetchSite !== "same-origin") {
+    return NextResponse.json(
+      { error: "Header asal permintaan (Origin/Referer) diperlukan untuk sesi terautentikasi." },
+      { status: 403 }
+    );
   }
 
   return NextResponse.next();

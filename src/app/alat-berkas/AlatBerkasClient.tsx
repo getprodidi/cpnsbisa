@@ -2,6 +2,7 @@
 
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
+import { IconBook, IconShield, IconUpload } from "@/components/Icons";
 
 type ImagePresetId = "pasfoto-3x4" | "pasfoto-4x6" | "ktp-swafoto" | "scan-jpg";
 
@@ -435,8 +436,8 @@ export function AlatBerkasClient() {
                 htmlFor="sscasn-img-input"
                 className="block w-full cursor-pointer rounded-2xl border-2 border-dashed border-[#117560]/50 hover:border-[#117560] bg-[#F8FAF9] dark:bg-[#08110F] p-6 text-center transition-colors"
               >
-                <div className="text-2xl mb-1" aria-hidden="true">
-                  📸
+                <div className="w-10 h-10 mx-auto mb-2 rounded-xl bg-[#E6F4F0] dark:bg-[#102b25] text-[#117560] dark:text-[#5EEAD4] flex items-center justify-center" aria-hidden="true">
+                  <IconUpload className="w-5 h-5" />
                 </div>
                 <p className="text-sm font-extrabold text-[#117560] dark:text-[#5EEAD4]">
                   {origFile ? "Ganti Foto / Gambar Lain" : "Pilih Pasfoto / Scan KTP dari HP atau Laptop"}
@@ -486,8 +487,8 @@ export function AlatBerkasClient() {
           <section className="lg:col-span-7 bg-white dark:bg-[#101b18] border border-[#DDE6E0] dark:border-[#223630] rounded-2xl p-5 flex flex-col justify-between gap-5">
             {!origFile ? (
               <div className="flex-1 flex flex-col items-center justify-center text-center py-12 px-4 space-y-3">
-                <div className="w-16 h-16 rounded-2xl bg-[#E6F4F0] dark:bg-[#102b25] text-[#117560] dark:text-[#5EEAD4] flex items-center justify-center text-3xl">
-                  🛡️
+                <div className="w-16 h-16 rounded-2xl bg-[#E6F4F0] dark:bg-[#102b25] text-[#117560] dark:text-[#5EEAD4] flex items-center justify-center" aria-hidden="true">
+                  <IconShield className="w-8 h-8" />
                 </div>
                 <h3 className="text-base font-extrabold">Siap Kompres Berkas Anti-TMS</h3>
                 <p className="text-xs sm:text-sm text-[#49605a] dark:text-slate-400 max-w-md">
@@ -509,6 +510,8 @@ export function AlatBerkasClient() {
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img
                           src={origPreviewUrl}
+                          width={origDims?.w ?? 472}
+                          height={origDims?.h ?? 630}
                           alt="Preview gambar asli"
                           className="w-full h-full object-contain"
                         />
@@ -540,6 +543,8 @@ export function AlatBerkasClient() {
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img
                           src={outUrl}
+                          width={outDims?.w ?? 472}
+                          height={outDims?.h ?? 630}
                           alt="Preview hasil kompresi SSCASN"
                           className="w-full h-full object-contain"
                         />
@@ -564,7 +569,7 @@ export function AlatBerkasClient() {
                             : "bg-rose-500 text-white"
                         }`}
                       >
-                        {isOutputUnderLimit ? "✓ LOLOS BATAS SSCASN" : "⚠ MASIH DI ATAS BATAS"}
+                        {isOutputUnderLimit ? "LOLOS BATAS SSCASN" : "MASIH DI ATAS BATAS"}
                       </span>
                       {outSize !== null && origFile.size > outSize && (
                         <span className="text-xs font-bold text-emerald-300 tabular-nums">
@@ -628,8 +633,8 @@ export function AlatBerkasClient() {
               htmlFor="sscasn-pdf-input"
               className="block w-full cursor-pointer rounded-2xl border-2 border-dashed border-[#117560]/50 hover:border-[#117560] bg-[#F8FAF9] dark:bg-[#08110F] p-6 text-center transition-colors"
             >
-              <div className="text-2xl mb-1" aria-hidden="true">
-                📄
+              <div className="w-10 h-10 mx-auto mb-2 rounded-xl bg-[#E6F4F0] dark:bg-[#102b25] text-[#117560] dark:text-[#5EEAD4] flex items-center justify-center" aria-hidden="true">
+                <IconBook className="w-5 h-5" />
               </div>
               <p className="text-sm font-extrabold text-[#117560] dark:text-[#5EEAD4]">
                 Pilih 1 atau Beberapa File PDF untuk Dicek

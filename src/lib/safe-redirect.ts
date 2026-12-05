@@ -26,3 +26,36 @@ export function sanitizeInternalNextPath(raw?: string): string {
     return FALLBACK_PATH;
   }
 }
+
+/**
+ * Validates CTA hrefs stored in announcements or external links:
+ * allows only safe internal relative paths or clean https:// URLs.
+ */
+export function sanitizeSafeHref(raw?: string | null): string | null {
+  if (typeof raw !== "string") return null;
+  const trimmed = raw.trim().slice(0, 200);
+  if (!trimmed || CONTROL_CHARS_RE.test(trimmed)) return null;
+
+  if (trimmed.startsWith("/")) {
+    if (trimmed.startsWith("//") || trimmed.includes("\\")) return null;
+    try {
+      const url = new URL(trimmed, PARSE_ORIGIN);
+      if (url.origin !== PARSE_ORIGIN) return null;
+      return `${url.pathname}${url.search}${url.hash}`;
+    } catch {
+      return null;
+    }
+  }
+
+  if (trimmed.startsWith("https://")) {
+    try {
+      const url = new URL(trimmed);
+      if (url.protocol !== "https:") return null;
+      return url.toString();
+    } catch {
+      return null;
+    }
+  }
+
+  return null;
+}

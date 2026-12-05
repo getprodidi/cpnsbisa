@@ -51,6 +51,8 @@ export const QuestionStem: React.FC<QuestionStemProps> = ({
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={imageSrc}
+              width={640}
+              height={360}
               alt="Diagram visual soal figural dan spasial"
               loading="lazy"
               className="max-w-full h-auto max-h-[460px] object-contain select-none"

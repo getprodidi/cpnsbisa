@@ -1,11 +1,17 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { getSessionUser } from "@/lib/auth";
+import { checkRateLimit } from "@/lib/rate-limit";
 
 export async function PATCH(req: Request) {
   const admin = await getSessionUser();
   if (!admin || admin.role !== "ADMIN") {
     return NextResponse.json({ error: "Akses admin diperlukan." }, { status: 403 });
+  }
+
+  const rl = checkRateLimit({ key: `admin:contact:patch:${admin.id}`, limit: 60, windowMs: 60 * 1000 });
+  if (!rl.allowed) {
+    return NextResponse.json({ error: "Terlalu banyak permintaan." }, { status: 429 });
   }
 
   try {
@@ -31,6 +37,11 @@ export async function DELETE(req: Request) {
   const admin = await getSessionUser();
   if (!admin || admin.role !== "ADMIN") {
     return NextResponse.json({ error: "Akses admin diperlukan." }, { status: 403 });
+  }
+
+  const rl = checkRateLimit({ key: `admin:contact:del:${admin.id}`, limit: 60, windowMs: 60 * 1000 });
+  if (!rl.allowed) {
+    return NextResponse.json({ error: "Terlalu banyak permintaan." }, { status: 429 });
   }
 
   try {

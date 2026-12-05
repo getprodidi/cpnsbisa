@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { getSessionUser } from "@/lib/auth";
 import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
+import { stripUnsafeControlChars } from "@/lib/chat-moderation";
 
 export async function POST(req: Request) {
   try {
@@ -16,12 +17,12 @@ export async function POST(req: Request) {
     }
 
     const body = await req.json();
-    const rawPath = String(body.path || "/").trim().slice(0, 200);
-    const path = rawPath.startsWith("/") && !rawPath.startsWith("//") ? rawPath : "/";
+    const rawPath = stripUnsafeControlChars(String(body.path || "/")).trim().slice(0, 200);
+    const path = rawPath.startsWith("/") && !rawPath.startsWith("//") && !rawPath.includes("\\") ? rawPath : "/";
     const sessionHash = String(body.sessionHash || "anon")
       .replace(/[^a-zA-Z0-9_-]/g, "")
       .slice(0, 64) || "anon";
-    const referrer = String(body.referrer || "Direct").trim().slice(0, 100) || "Direct";
+    const referrer = stripUnsafeControlChars(String(body.referrer || "Direct")).trim().slice(0, 100) || "Direct";
     const deviceType = body.deviceType === "MOBILE" ? "MOBILE" : "DESKTOP";
     const user = await getSessionUser();
 

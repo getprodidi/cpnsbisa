@@ -329,7 +329,7 @@ export function AiTutorChatClient({
                 ? "Kuota harian habis (reset pukul 00.00 WIB)"
                 : "Tanya rumus TIU, materi TWK, tips TKP, atau tempel soal yang bikin bingung..."
             }
-            className="flex-1 min-h-[46px] px-4 py-2.5 rounded-xl border border-[#C3D2C8] dark:border-[#2d423c] bg-white dark:bg-[#101b18] text-sm leading-relaxed resize-y focus:outline-none focus:border-[#117560] disabled:opacity-60"
+            className="flex-1 min-h-[46px] px-4 py-2.5 rounded-xl border border-[#C3D2C8] dark:border-[#2d423c] bg-white dark:bg-[#101b18] text-sm leading-relaxed resize-y focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#117560] dark:focus-visible:ring-[#5EEAD4] focus-visible:border-[#117560] disabled:opacity-60"
           />
           <button
             type="submit"

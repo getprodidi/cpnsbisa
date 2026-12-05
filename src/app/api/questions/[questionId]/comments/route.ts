@@ -3,6 +3,7 @@ import { prisma } from "@/lib/prisma";
 import { getSessionUser } from "@/lib/auth";
 import { checkRateLimit } from "@/lib/rate-limit";
 import { getQuestionLockReason } from "@/lib/question-guard";
+import { sanitizeAndValidateChatBody, stripUnsafeControlChars } from "@/lib/chat-moderation";
 
 export async function GET(
   _req: Request,
@@ -113,7 +114,7 @@ export async function POST(
   try {
     const { questionId } = await context.params;
     const body = await req.json();
-    const text = String(body.body || "").trim();
+    const text = stripUnsafeControlChars(String(body.body || "")).trim();
     const parentId = body.parentId ? String(body.parentId).trim() : null;
 
     if (text.length < 3) {
@@ -121,6 +122,17 @@ export async function POST(
     }
     if (text.length > 2000) {
       return NextResponse.json({ error: "Komentar maksimal 2.000 karakter." }, { status: 400 });
+    }
+    if (user.role !== "ADMIN") {
+      // Reuse spam/phishing link moderation in 320-char windows without clipping valid long explanations
+      for (let i = 0; i < text.length; i += 280) {
+        const slice = text.slice(i, i + 320).trim();
+        if (!slice) continue;
+        const mod = sanitizeAndValidateChatBody(slice, false);
+        if (!mod.ok) {
+          return NextResponse.json({ error: mod.error }, { status: 400 });
+        }
+      }
     }
 
     const question = await prisma.question.findUnique({

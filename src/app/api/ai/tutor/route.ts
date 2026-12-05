@@ -6,6 +6,7 @@ import { getTodayWibIso } from "@/lib/daily-quiz";
 import { getQuestionLockReason } from "@/lib/question-guard";
 import {
   ADMIN_DAILY_AI_LIMIT,
+  AiTutorUserError,
   generateGeminiTutorReply,
   isGeminiConfigured,
   MEMBER_DAILY_AI_LIMIT,
@@ -161,6 +162,7 @@ export async function POST(req: Request) {
     }
 
     let questionContext: TutorQuestionContext | undefined;
+    let isLockedDailyHint = false;
     if (mode === "hint" || mode === "explain") {
       if (!questionId) {
         return NextResponse.json(
@@ -195,14 +197,21 @@ export async function POST(req: Request) {
             { status: 403 }
           );
         }
-        if (lockReason === "UNSUBMITTED_DAILY" && (mode === "explain" || hintLevel === 3)) {
-          return NextResponse.json(
-            {
-              error:
-                "Selesaikan dan kirim jawaban Kuis Harian hari ini dulu sebelum membuka pembahasan AI.",
-            },
-            { status: 403 }
-          );
+        if (lockReason === "UNSUBMITTED_DAILY") {
+          if (mode === "explain" || hintLevel === 3) {
+            return NextResponse.json(
+              {
+                error:
+                  "Selesaikan dan kirim jawaban Kuis Harian hari ini dulu sebelum membuka pembahasan AI.",
+              },
+              { status: 403 }
+            );
+          }
+          isLockedDailyHint = true;
+          prompt =
+            hintLevel === 1
+              ? "Beri saya Hint 1 (konsep atau rumus kunci saja tanpa membocorkan jawaban)."
+              : "Beri saya Hint 2 (langkah awal dan cara menyingkirkan opsi pengecoh tanpa langsung menyebut kunci akhir).";
         }
         if (lockReason === "UNSUBMITTED_EXAM") {
           return NextResponse.json(
@@ -233,20 +242,21 @@ export async function POST(req: Request) {
       };
     }
 
-    const history: TutorChatMessage[] = Array.isArray(body.history)
-      ? body.history
-          .slice(-6)
-          .filter(
-            (m: unknown): m is { role: string; text: string } =>
-              Boolean(m) &&
-              typeof m === "object" &&
-              typeof (m as { text?: unknown }).text === "string"
-          )
-          .map((m: { role: string; text: string }) => ({
-            role: m.role === "model" ? "model" : "user",
-            text: m.text.slice(0, 1000),
-          }))
-      : [];
+    const history: TutorChatMessage[] =
+      !isLockedDailyHint && Array.isArray(body.history)
+        ? body.history
+            .slice(-6)
+            .filter(
+              (m: unknown): m is { role: string; text: string } =>
+                Boolean(m) &&
+                typeof m === "object" &&
+                typeof (m as { text?: unknown }).text === "string"
+            )
+            .map((m: { role: string; text: string }) => ({
+              role: m.role === "model" ? "model" : "user",
+              text: m.text.slice(0, 1000),
+            }))
+        : [];
 
     // Reserve quota atomically BEFORE calling external LLM (rollback on failure)
     const reserved = await prisma.aiTutorUsage.create({
@@ -280,9 +290,14 @@ export async function POST(req: Request) {
     if (reservedUsageId) {
       await prisma.aiTutorUsage.delete({ where: { id: reservedUsageId } }).catch(() => {});
     }
-    const msg =
-      err instanceof Error ? err.message : "Terjadi kendala saat memproses permintaan AI Tutor.";
-    return NextResponse.json({ error: msg }, { status: 500 });
+    if (err instanceof AiTutorUserError) {
+      return NextResponse.json({ error: err.message }, { status: 503 });
+    }
+    console.error("AI Tutor POST error:", err);
+    return NextResponse.json(
+      { error: "Terjadi kendala saat memproses permintaan AI Tutor. Coba lagi sebentar." },
+      { status: 500 }
+    );
   } finally {
     inFlight.delete(user.id);
   }

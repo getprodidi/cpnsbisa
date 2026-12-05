@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { getSessionUser } from "@/lib/auth";
 import { checkRateLimit } from "@/lib/rate-limit";
+import { sanitizeSafeHref } from "@/lib/safe-redirect";
 
 async function syncAnnouncementToDiscord(ann: {
   title: string;
@@ -16,14 +17,15 @@ async function syncAnnouncementToDiscord(ann: {
   }
 
   const badgeColors: Record<string, number> = {
-    INFO: 0x1d5ce5,
-    TRYOUT: 0xd9fa4d,
+    INFO: 0x117560,
+    TRYOUT: 0x5eead4,
     JADWAL: 0x10b981,
   };
+  const safeHref = sanitizeSafeHref(ann.ctaHref);
   const fullUrl =
-    ann.ctaHref && ann.ctaHref.startsWith("/")
-      ? `https://cpnsbisa.web.id${ann.ctaHref}`
-      : ann.ctaHref || "https://cpnsbisa.web.id";
+    safeHref && safeHref.startsWith("/")
+      ? `https://cpnsbisa.web.id${safeHref}`
+      : safeHref || "https://cpnsbisa.web.id";
 
   try {
     const controller = new AbortController();
@@ -36,10 +38,10 @@ async function syncAnnouncementToDiscord(ann: {
         username: "CPNSbisa! Pengumuman",
         embeds: [
           {
-            title: `📢 [${ann.badge}] ${ann.title}`,
+            title: `[${ann.badge}] ${ann.title}`,
             description: ann.body,
             url: fullUrl,
-            color: badgeColors[ann.badge] ?? 0x1d5ce5,
+            color: badgeColors[ann.badge] ?? 0x117560,
             fields: ann.ctaLabel
               ? [
                   {
@@ -87,12 +89,7 @@ export async function POST(req: Request) {
     const content = String(body.body || "").trim().slice(0, 800);
     const badge = ["INFO", "TRYOUT", "JADWAL"].includes(body.badge) ? body.badge : "INFO";
     const ctaLabel = body.ctaLabel ? String(body.ctaLabel).trim().slice(0, 60) : null;
-    const rawHref = body.ctaHref ? String(body.ctaHref).trim().slice(0, 200) : null;
-    const ctaHref =
-      rawHref &&
-      ((rawHref.startsWith("/") && !rawHref.startsWith("//")) || rawHref.startsWith("https://"))
-        ? rawHref
-        : null;
+    const ctaHref = sanitizeSafeHref(typeof body.ctaHref === "string" ? body.ctaHref : null);
 
     if (title.length < 4 || content.length < 8) {
       return NextResponse.json(
@@ -127,6 +124,18 @@ export async function PATCH(req: Request) {
     return NextResponse.json({ error: "Akses admin diperlukan." }, { status: 403 });
   }
 
+  const rl = checkRateLimit({
+    key: `admin:ann:patch:${admin.id}`,
+    limit: 60,
+    windowMs: 60 * 1000,
+  });
+  if (!rl.allowed) {
+    return NextResponse.json(
+      { error: "Terlalu banyak permintaan." },
+      { status: 429, headers: { "Retry-After": String(rl.retryAfterSec) } }
+    );
+  }
+
   try {
     const body = await req.json();
     const id = String(body.id || "").trim();
@@ -147,6 +156,18 @@ export async function DELETE(req: Request) {
   const admin = await getSessionUser();
   if (!admin || admin.role !== "ADMIN") {
     return NextResponse.json({ error: "Akses admin diperlukan." }, { status: 403 });
+  }
+
+  const rl = checkRateLimit({
+    key: `admin:ann:del:${admin.id}`,
+    limit: 40,
+    windowMs: 60 * 1000,
+  });
+  if (!rl.allowed) {
+    return NextResponse.json(
+      { error: "Terlalu banyak permintaan." },
+      { status: 429, headers: { "Retry-After": String(rl.retryAfterSec) } }
+    );
   }
 
   try {

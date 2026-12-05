@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
+import { stripUnsafeControlChars } from "@/lib/chat-moderation";
 
 const ALLOWED_CATEGORIES = new Set(["SARAN", "BUG", "PERTANYAAN", "LAINNYA"]);
 
@@ -26,13 +27,13 @@ export async function POST(req: Request) {
       return NextResponse.json({ ok: true });
     }
 
-    const name = String(body.name || "").trim().slice(0, 80);
-    const contact = String(body.contact || "").trim().slice(0, 120);
+    const name = stripUnsafeControlChars(String(body.name || "")).trim().slice(0, 80);
+    const contact = stripUnsafeControlChars(String(body.contact || "")).trim().slice(0, 120);
     const rawCat = String(body.category || "SARAN").trim().toUpperCase();
     const category = ALLOWED_CATEGORIES.has(rawCat) ? rawCat : "SARAN";
-    const message = String(body.message || "").trim().slice(0, 1500);
-    const rawPath = String(body.pagePath || "/").trim().slice(0, 200);
-    const pagePath = rawPath.startsWith("/") && !rawPath.startsWith("//") ? rawPath : "/";
+    const message = stripUnsafeControlChars(String(body.message || "")).trim().slice(0, 1500);
+    const rawPath = stripUnsafeControlChars(String(body.pagePath || "/")).trim().slice(0, 200);
+    const pagePath = rawPath.startsWith("/") && !rawPath.startsWith("//") && !rawPath.includes("\\") ? rawPath : "/";
 
     if (name.length < 2) {
       return NextResponse.json({ error: "Nama minimal 2 karakter." }, { status: 400 });

@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { getSessionUser } from "@/lib/auth";
 import { checkRateLimit } from "@/lib/rate-limit";
+import { stripUnsafeControlChars } from "@/lib/chat-moderation";
 
 export async function POST(req: Request) {
   const user = await getSessionUser();
@@ -22,7 +23,7 @@ export async function POST(req: Request) {
   try {
     const body = await req.json();
     const questionId = String(body.questionId || "").trim();
-    const reason = String(body.reason || "").trim();
+    const reason = stripUnsafeControlChars(String(body.reason || "")).trim();
 
     if (!questionId || reason.length < 5) {
       return NextResponse.json(

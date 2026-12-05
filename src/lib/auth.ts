@@ -40,7 +40,9 @@ export async function createSessionToken(payload: SessionPayload): Promise<strin
 
 export async function verifySessionToken(token: string): Promise<SessionPayload | null> {
   try {
-    const { payload } = await jwtVerify(token, getSecretKey());
+    const { payload } = await jwtVerify(token, getSecretKey(), {
+      algorithms: ["HS256"],
+    });
     if (!payload.userId || !payload.email || !payload.role) return null;
     return {
       userId: String(payload.userId),
@@ -52,6 +54,15 @@ export async function verifySessionToken(token: string): Promise<SessionPayload 
   } catch {
     return null;
   }
+}
+
+async function resolveIsHttpsCookie(): Promise<boolean> {
+  const hdrs = await headers();
+  const proto = hdrs.get("x-forwarded-proto") || "";
+  return (
+    process.env.COOKIE_SECURE === "true" ||
+    (process.env.COOKIE_SECURE !== "false" && proto === "https")
+  );
 }
 
 export async function setSessionCookie(payload: SessionPayload) {
@@ -67,11 +78,7 @@ export async function setSessionCookie(payload: SessionPayload) {
   }
   const token = await createSessionToken({ ...payload, pwdVer });
   const cookieStore = await cookies();
-  const hdrs = await headers();
-  const proto = hdrs.get("x-forwarded-proto") || "";
-  const isHttps =
-    process.env.COOKIE_SECURE === "true" ||
-    (process.env.COOKIE_SECURE !== "false" && proto === "https");
+  const isHttps = await resolveIsHttpsCookie();
 
   cookieStore.set(COOKIE_NAME, token, {
     httpOnly: true,
@@ -84,7 +91,14 @@ export async function setSessionCookie(payload: SessionPayload) {
 
 export async function clearSessionCookie() {
   const cookieStore = await cookies();
-  cookieStore.delete(COOKIE_NAME);
+  const isHttps = await resolveIsHttpsCookie();
+  cookieStore.set(COOKIE_NAME, "", {
+    httpOnly: true,
+    sameSite: "lax",
+    secure: isHttps,
+    path: "/",
+    maxAge: 0,
+  });
 }
 
 export async function getSessionUser() {
@@ -113,7 +127,9 @@ export async function getSessionUser() {
   });
 
   if (!user) return null;
-  if (derivePwdVersion(user.passwordHash) !== payload.pwdVer) {
+  const expectedBuf = Buffer.from(derivePwdVersion(user.passwordHash), "utf8");
+  const actualBuf = Buffer.from(payload.pwdVer, "utf8");
+  if (expectedBuf.length !== actualBuf.length || !crypto.timingSafeEqual(expectedBuf, actualBuf)) {
     return null;
   }
 

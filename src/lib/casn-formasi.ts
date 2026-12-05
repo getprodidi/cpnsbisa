@@ -1,3 +1,4 @@
+import crypto from "node:crypto";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
@@ -156,7 +157,7 @@ function safeCacheName(id: string): string {
 
 function readJsonDisk<T>(filePath: string): T | null {
   try {
-    if (!fs.existsSync(filePath)) return null;
+    if (!fs.existsSync(filePath) || fs.lstatSync(filePath).isSymbolicLink()) return null;
     return JSON.parse(fs.readFileSync(filePath, "utf8")) as T;
   } catch {
     return null;
@@ -165,9 +166,10 @@ function readJsonDisk<T>(filePath: string): T | null {
 
 function writeJsonDisk(filePath: string, data: unknown) {
   try {
-    fs.mkdirSync(DISK_CACHE_DIR, { recursive: true });
-    const tmp = `${filePath}.tmp`;
-    fs.writeFileSync(tmp, JSON.stringify(data), "utf8");
+    fs.mkdirSync(DISK_CACHE_DIR, { recursive: true, mode: 0o700 });
+    if (fs.existsSync(filePath) && fs.lstatSync(filePath).isSymbolicLink()) return;
+    const tmp = `${filePath}.${process.pid}.${crypto.randomBytes(4).toString("hex")}.tmp`;
+    fs.writeFileSync(tmp, JSON.stringify(data), { encoding: "utf8", mode: 0o600 });
     fs.renameSync(tmp, filePath);
   } catch {
     // ignore disk cache write failure

@@ -1,3 +1,10 @@
+export class AiTutorUserError extends Error {
+  constructor(message: string) {
+    super(message);
+    this.name = "AiTutorUserError";
+  }
+}
+
 export const GEMINI_MODELS = [
   "gemini-3.5-flash-lite",
   "gemini-3.1-flash-lite",
@@ -146,7 +153,9 @@ export async function generateGeminiTutorReply(params: {
   const apiKeys = getGeminiApiKeys();
   const backup = getBackupEndpointConfig();
   if (apiKeys.length === 0 && !backup) {
-    throw new Error("GEMINI_API_KEY atau AI_BACKUP_BASE_URL belum dikonfigurasi di server.");
+    throw new AiTutorUserError(
+      "Layanan AI Tutor sedang dalam tahap konfigurasi di server. Coba lagi sebentar."
+    );
   }
 
   let modeInstruction = "";
@@ -246,11 +255,14 @@ export async function generateGeminiTutorReply(params: {
     const remainingBudgetMs = deadlineMs - Date.now();
     if (remainingBudgetMs < 2500) break;
     const slotTimeoutMs = Math.min(GEMINI_SLOT_TIMEOUT_MS, remainingBudgetMs);
-    const url = `https://generativelanguage.googleapis.com/v1beta/models/${slot.model}:generateContent?key=${encodeURIComponent(slot.apiKey)}`;
+    const url = `https://generativelanguage.googleapis.com/v1beta/models/${slot.model}:generateContent`;
     try {
       const res = await fetch(url, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          "x-goog-api-key": slot.apiKey,
+        },
         body: payload,
         signal: AbortSignal.timeout(slotTimeoutMs),
       });
@@ -389,7 +401,7 @@ export async function generateGeminiTutorReply(params: {
   }
 
   if (sawRateLimit) {
-    throw new Error("Server AI sedang padat. Coba ulangi beberapa detik lagi.");
+    throw new AiTutorUserError("Server AI sedang padat. Coba ulangi beberapa detik lagi.");
   }
-  throw new Error("Gagal menghubungi layanan AI Tutor. Coba lagi sebentar.");
+  throw new AiTutorUserError("Gagal menghubungi layanan AI Tutor. Coba lagi sebentar.");
 }

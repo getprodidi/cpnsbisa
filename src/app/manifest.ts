@@ -5,7 +5,7 @@ export default function manifest(): MetadataRoute.Manifest {
     name: "CPNSbisa! | Latihan CAT SKD & SKB CPNS Gratis",
     short_name: "CPNSbisa!",
     description:
-      "Simulasi CAT SKD (TWK, TIU, TKP) & SKB 10 formasi, 31 modul kisi-kisi resmi, kuis harian 5 soal, dan flashcard hafalan gratis.",
+      "Simulasi CAT SKD (TWK, TIU, TKP) & SKB 22 formasi, 43 modul kisi-kisi resmi, kuis harian 5 soal, dan flashcard hafalan gratis.",
     start_url: "/dashboard",
     scope: "/",
     display: "standalone",

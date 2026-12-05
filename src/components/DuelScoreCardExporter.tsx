@@ -140,12 +140,12 @@ function renderDuelCanvas(
 
   const statusText =
     props.outcome === "WIN"
-      ? "🏆 PEMENANG DUEL 1V1!"
+      ? "PEMENANG DUEL 1V1!"
       : props.outcome === "DRAW"
-        ? "🤝 HASIL SERI SAMA KUAT!"
+        ? "HASIL SERI SAMA KUAT!"
         : props.outcome === "LOSS"
-          ? "🔥 KALAH TIPIS • SIAP REMATCH!"
-          : "⚔ SKOR DUEL 1V1";
+          ? "KALAH TIPIS • SIAP REMATCH!"
+          : "SKOR DUEL 1V1";
   const statusBg =
     props.outcome === "WIN"
       ? "#5EEAD4"
@@ -629,6 +629,8 @@ export function DuelScoreCardExporter(props: DuelScoreCardProps) {
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={previewDataUrl}
+              width={1080}
+              height={previewFormat === "story" ? 1920 : 1350}
               alt={`Kartu Hasil Duel CPNSbisa Room ${props.roomCode}`}
               className="w-full h-auto block"
             />

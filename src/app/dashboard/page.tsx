@@ -18,6 +18,7 @@ import {
 } from "@/components/Icons";
 import { computeStreak, formatTodayIso, SubtestScoreMap } from "@/lib/scoring";
 import { getTodayWibIso } from "@/lib/daily-quiz";
+import { sanitizeSafeHref } from "@/lib/safe-redirect";
 
 export const dynamic = "force-dynamic";
 
@@ -148,10 +149,12 @@ export default async function MemberDashboardPage() {
                   <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">{ann.body}</p>
                 </div>
                 <div className="grid grid-cols-[1fr_auto] sm:flex sm:flex-wrap items-center gap-2 w-full lg:w-auto lg:shrink-0">
-                  {ann.ctaLabel && ann.ctaHref && (
-                    ann.ctaHref.startsWith("https://") ? (
+                  {(() => {
+                    const safeHref = sanitizeSafeHref(ann.ctaHref);
+                    if (!ann.ctaLabel || !safeHref) return null;
+                    return safeHref.startsWith("https://") ? (
                       <a
-                        href={ann.ctaHref}
+                        href={safeHref}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="inline-flex items-center justify-center min-h-[44px] px-4 rounded-xl bg-[#5EEAD4] hover:bg-[#2DD4BF] active:bg-[#14B8A6] text-[#0d1f1b] text-xs font-extrabold transition-colors text-center"
@@ -160,14 +163,14 @@ export default async function MemberDashboardPage() {
                       </a>
                     ) : (
                       <Link
-                        href={ann.ctaHref}
+                        href={safeHref}
                         prefetch={false}
                         className="inline-flex items-center justify-center min-h-[44px] px-4 rounded-xl bg-[#5EEAD4] hover:bg-[#2DD4BF] active:bg-[#14B8A6] text-[#0d1f1b] text-xs font-extrabold transition-colors text-center"
                       >
                         {ann.ctaLabel}
                       </Link>
-                    )
-                  )}
+                    );
+                  })()}
                   <Link
                     href="/changelog"
                     className="inline-flex items-center justify-center min-h-[44px] px-3.5 rounded-xl bg-white/10 hover:bg-white/20 active:bg-white/25 text-white text-xs font-bold transition-colors"

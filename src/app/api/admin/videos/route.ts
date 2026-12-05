@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { getSessionUser } from "@/lib/auth";
+import { checkRateLimit } from "@/lib/rate-limit";
 import { extractYoutubeId } from "@/lib/youtube";
 
 const ALLOWED_CATEGORIES = new Set(["PANDUAN", "FORMASI", "TIU", "TWK", "TKP", "SKB"]);
@@ -9,6 +10,11 @@ export async function POST(req: Request) {
   const admin = await getSessionUser();
   if (!admin || admin.role !== "ADMIN") {
     return NextResponse.json({ error: "Akses admin diperlukan." }, { status: 403 });
+  }
+
+  const rl = checkRateLimit({ key: `admin:videos:post:${admin.id}`, limit: 30, windowMs: 60 * 1000 });
+  if (!rl.allowed) {
+    return NextResponse.json({ error: "Terlalu banyak permintaan." }, { status: 429 });
   }
 
   try {
@@ -56,6 +62,11 @@ export async function PATCH(req: Request) {
     return NextResponse.json({ error: "Akses admin diperlukan." }, { status: 403 });
   }
 
+  const rl = checkRateLimit({ key: `admin:videos:patch:${admin.id}`, limit: 60, windowMs: 60 * 1000 });
+  if (!rl.allowed) {
+    return NextResponse.json({ error: "Terlalu banyak permintaan." }, { status: 429 });
+  }
+
   try {
     const body = await req.json();
     const id = String(body.id || "").trim();
@@ -76,6 +87,11 @@ export async function DELETE(req: Request) {
   const admin = await getSessionUser();
   if (!admin || admin.role !== "ADMIN") {
     return NextResponse.json({ error: "Akses admin diperlukan." }, { status: 403 });
+  }
+
+  const rl = checkRateLimit({ key: `admin:videos:del:${admin.id}`, limit: 40, windowMs: 60 * 1000 });
+  if (!rl.allowed) {
+    return NextResponse.json({ error: "Terlalu banyak permintaan." }, { status: 429 });
   }
 
   try {

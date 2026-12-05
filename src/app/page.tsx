@@ -13,6 +13,7 @@ import { buildLandingFaqItems } from "@/lib/landing-faq";
 import { CHANGELOG_RELEASES } from "@/lib/changelog-data";
 import { getCasnNasionalSchedule } from "@/lib/bkn-tahapan";
 import { formatReviewerDisplayName, parseReviewTags } from "@/lib/tryout-review";
+import { sanitizeSafeHref } from "@/lib/safe-redirect";
 import {
   CpnsLogoMark,
   IconBook,
@@ -469,10 +470,12 @@ export default async function HomePage() {
                   {latestAnnouncement.body}
                 </p>
               </div>
-              {latestAnnouncement.ctaHref && latestAnnouncement.ctaLabel && (
-                latestAnnouncement.ctaHref.startsWith("https://") ? (
+              {(() => {
+                const safeHref = sanitizeSafeHref(latestAnnouncement.ctaHref);
+                if (!safeHref || !latestAnnouncement.ctaLabel) return null;
+                return safeHref.startsWith("https://") ? (
                   <a
-                    href={latestAnnouncement.ctaHref}
+                    href={safeHref}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center justify-center min-h-[44px] px-5 rounded-full bg-[#5EEAD4] hover:bg-[#2DD4BF] text-[#0d1f1b] text-xs sm:text-sm font-extrabold transition-colors shrink-0"
@@ -481,13 +484,13 @@ export default async function HomePage() {
                   </a>
                 ) : (
                   <Link
-                    href={latestAnnouncement.ctaHref}
+                    href={safeHref}
                     className="inline-flex items-center justify-center min-h-[44px] px-5 rounded-full bg-[#5EEAD4] hover:bg-[#2DD4BF] text-[#0d1f1b] text-xs sm:text-sm font-extrabold transition-colors shrink-0"
                   >
                     {latestAnnouncement.ctaLabel} →
                   </Link>
-                )
-              )}
+                );
+              })()}
             </section>
           )}
 

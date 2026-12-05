@@ -1,12 +1,27 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { getSessionUser } from "@/lib/auth";
+import { checkRateLimit } from "@/lib/rate-limit";
 import { ImportedQuestionRow } from "@/lib/csv";
+
+const ALLOWED_LABELS = new Set(["A", "B", "C", "D", "E"]);
 
 export async function POST(req: Request) {
   const user = await getSessionUser();
   if (!user || user.role !== "ADMIN") {
     return NextResponse.json({ error: "Akses admin diperlukan." }, { status: 403 });
+  }
+
+  const rl = checkRateLimit({
+    key: `admin:import:post:${user.id}`,
+    limit: 15,
+    windowMs: 5 * 60 * 1000,
+  });
+  if (!rl.allowed) {
+    return NextResponse.json(
+      { error: "Terlalu banyak permintaan import. Tunggu sebentar." },
+      { status: 429, headers: { "Retry-After": String(rl.retryAfterSec) } }
+    );
   }
 
   try {
@@ -26,14 +41,27 @@ export async function POST(req: Request) {
 
     for (let i = 0; i < rows.length; i++) {
       const r = rows[i];
-      if (!r?.content || !r?.explanation || !Array.isArray(r.options) || r.options.length < 2) {
+      if (
+        !r?.content ||
+        !r?.explanation ||
+        !Array.isArray(r.options) ||
+        r.options.length < 2 ||
+        r.options.length > 5
+      ) {
         return NextResponse.json(
-          { error: `Baris soal #${i + 1} tidak lengkap (konten, pembahasan, dan opsi wajib diisi).` },
+          { error: `Baris soal #${i + 1} tidak lengkap (konten, pembahasan, dan 2-5 opsi wajib diisi).` },
           { status: 400 }
         );
       }
       for (const o of r.options) {
+        const lbl = String(o.label || "").trim().toUpperCase();
         const w = Number(o.scoreWeight);
+        if (!ALLOWED_LABELS.has(lbl) || !String(o.content || "").trim()) {
+          return NextResponse.json(
+            { error: `Label/isi opsi tidak valid pada baris #${i + 1} (label harus A-E).` },
+            { status: 400 }
+          );
+        }
         if (!Number.isFinite(w) || w < 0 || w > 5) {
           return NextResponse.json(
             { error: `Bobot nilai tidak valid pada baris #${i + 1} (harus 0 sampai 5).` },
@@ -72,14 +100,14 @@ export async function POST(req: Request) {
             packageId,
             topicId: topicMap.get(q.topicSlug)!,
             orderNumber: nextOrder++,
-            content: q.content,
-            explanation: q.explanation,
-            sourceNote: q.sourceNote || "Import Bank Soal Admin",
+            content: String(q.content).trim().slice(0, 6000),
+            explanation: String(q.explanation).trim().slice(0, 6000),
+            sourceNote: String(q.sourceNote || "Import Bank Soal Admin").trim().slice(0, 200),
             options: {
               create: q.options.map((o) => ({
-                label: o.label,
-                content: o.content,
-                scoreWeight: Number(o.scoreWeight),
+                label: String(o.label).trim().toUpperCase(),
+                content: String(o.content).trim().slice(0, 1500),
+                scoreWeight: Math.round(Number(o.scoreWeight)),
               })),
             },
           },

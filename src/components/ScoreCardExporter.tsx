@@ -161,8 +161,8 @@ export function ScoreCardExporter({
         ctx.font = "800 22px system-ui, -apple-system, sans-serif";
         ctx.fillText(
           isProctorVerified
-            ? "🛡️ TERVERIFIKASI MODE KETAT BKN • 0 PELANGGARAN"
-            : `⚠ MODE KETAT BKN • ${violationCount} PELANGGARAN`,
+            ? "TERVERIFIKASI MODE KETAT BKN • 0 PELANGGARAN"
+            : `MODE KETAT BKN • ${violationCount} PELANGGARAN`,
           W / 2,
           388
         );
@@ -256,7 +256,7 @@ export function ScoreCardExporter({
         ctx.fillStyle = "#DDE6E0";
         ctx.font = "700 24px system-ui, -apple-system, sans-serif";
         ctx.fillText(
-          `⏱ Durasi: ${durationLabel || "Selesai"}   •   📷 ${isProctorVerified ? "Kamera Aktif 100%" : "Mode Ketat"}   •   🚫 ${violationCount} Pelanggaran`,
+          `Durasi: ${durationLabel || "Selesai"}   •   ${isProctorVerified ? "Kamera Aktif 100%" : "Mode Ketat"}   •   ${violationCount} Pelanggaran`,
           W / 2,
           1546
         );

@@ -140,7 +140,7 @@ export function BknJabatanSkbFinder({
                 value={query}
                 onChange={(e) => handleQueryChange(e.target.value)}
                 placeholder="Contoh: Polisi Kehutanan, Statistisi, Wali Asuh, Jaksa, Radiografer, Apoteker..."
-                className="flex-1 min-h-[44px] px-3.5 py-2 rounded-xl border border-[#C3D2C8] dark:border-[#2d423c] bg-[#F8FAF9] dark:bg-[#08110F] text-sm text-[#0D1F1B] dark:text-white placeholder:text-[#536B64] dark:placeholder:text-[#95ADA5] focus:outline-none focus:border-[#117560] dark:focus:border-[#5EEAD4]"
+                className="flex-1 min-h-[44px] px-3.5 py-2 rounded-xl border border-[#C3D2C8] dark:border-[#2d423c] bg-[#F8FAF9] dark:bg-[#08110F] text-sm text-[#0D1F1B] dark:text-white placeholder:text-[#536B64] dark:placeholder:text-[#95ADA5] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#117560] dark:focus-visible:ring-[#5EEAD4] focus-visible:border-[#117560]"
               />
               {trimmed.length > 0 && (
                 <button

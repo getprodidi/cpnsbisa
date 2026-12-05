@@ -20,10 +20,18 @@ const SIZE_MAP = {
   lg: "w-13 h-13 rounded-2xl p-1.5 text-sm",
 };
 
+const SIZE_PX: Record<NonNullable<InstansiLogoProps["size"]>, number> = {
+  xs: 24,
+  sm: 32,
+  md: 44,
+  lg: 52,
+};
+
 export function InstansiLogo({ name, size = "md", className = "" }: InstansiLogoProps) {
   const [imgFailed, setImgFailed] = useState(false);
   const logoPath = getInstansiLogoPath(name);
   const sizeCls = SIZE_MAP[size];
+  const dim = SIZE_PX[size];
 
   if (!logoPath || imgFailed) {
     return (
@@ -43,6 +51,8 @@ export function InstansiLogo({ name, size = "md", className = "" }: InstansiLogo
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         src={logoPath}
+        width={dim}
+        height={dim}
         alt={`Logo ${name}`}
         loading="lazy"
         decoding="async"

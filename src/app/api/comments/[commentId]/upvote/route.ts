@@ -3,6 +3,7 @@ import { Prisma } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
 import { getSessionUser } from "@/lib/auth";
 import { checkRateLimit } from "@/lib/rate-limit";
+import { getQuestionLockReason } from "@/lib/question-guard";
 
 export async function POST(
   _req: Request,
@@ -27,10 +28,27 @@ export async function POST(
     const { commentId } = await context.params;
     const comment = await prisma.questionComment.findUnique({
       where: { id: commentId },
-      select: { id: true },
+      select: {
+        id: true,
+        questionId: true,
+        question: { select: { packageId: true, package: { select: { isPublished: true } } } },
+      },
     });
-    if (!comment) {
+    if (!comment || (!comment.question.package.isPublished && user.role !== "ADMIN")) {
       return NextResponse.json({ error: "Komentar tidak ditemukan." }, { status: 404 });
+    }
+    if (user.role !== "ADMIN") {
+      const lockReason = await getQuestionLockReason(
+        user.id,
+        comment.questionId,
+        comment.question.packageId
+      );
+      if (lockReason) {
+        return NextResponse.json(
+          { error: "Diskusi soal dikunci selama sesi ujian/kuis belum selesai." },
+          { status: 403 }
+        );
+      }
     }
 
     const existing = await prisma.commentUpvote.findUnique({

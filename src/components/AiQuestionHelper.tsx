@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import { AiFormattedText } from "./AiFormattedText";
+import { IconChat } from "./Icons";
 
 interface ChatTurn {
   role: "user" | "model";
@@ -104,13 +105,13 @@ export function AiQuestionHelper({
         <button
           type="button"
           onClick={() => setOpen((v) => !v)}
-          className={`inline-flex items-center gap-2 min-h-[38px] px-3.5 rounded-xl border text-xs font-extrabold transition-colors ${
+          className={`inline-flex items-center gap-2 min-h-[44px] px-3.5 rounded-xl border text-xs font-extrabold transition-colors ${
             open
               ? "bg-[#0a1f1b] text-[#5EEAD4] border-[#0a1f1b] dark:bg-[#5EEAD4] dark:text-[#0d1f1b] dark:border-[#5EEAD4]"
               : "bg-[#F8FAF9] dark:bg-[#0D1F1B] border-[#C3D2C8] dark:border-[#2d423c] text-[#0A5042] dark:text-[#5EEAD4] hover:border-[#117560]"
           }`}
         >
-          <span aria-hidden="true">✦</span>
+          <IconChat className="w-4 h-4 shrink-0" aria-hidden="true" />
           <span>
             {mode === "hint"
               ? open
@@ -240,7 +241,7 @@ export function AiQuestionHelper({
           )}
 
           {loading && (
-            <div className="text-xs font-semibold text-[#117560] dark:text-[#5EEAD4] animate-pulse">
+            <div role="status" aria-live="polite" className="text-xs font-semibold text-[#117560] dark:text-[#5EEAD4]">
               Mimin AI sedang menyusun penjelasan...
             </div>
           )}
@@ -262,13 +263,14 @@ export function AiQuestionHelper({
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
                 maxLength={500}
+                aria-label="Tanya bagian soal yang masih membingungkan"
                 placeholder="Tanya bagian yang masih bikin bingung..."
-                className="flex-1 min-h-[40px] px-3.5 rounded-xl border border-[#C3D2C8] dark:border-[#2d423c] bg-white dark:bg-[#101b18] text-xs sm:text-sm focus:outline-none focus:border-[#117560]"
+                className="flex-1 min-h-[44px] px-3.5 rounded-xl border border-[#C3D2C8] dark:border-[#2d423c] bg-white dark:bg-[#101b18] text-xs sm:text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#117560] dark:focus-visible:ring-[#5EEAD4] focus-visible:border-[#117560]"
               />
               <button
                 type="submit"
                 disabled={loading || !input.trim()}
-                className="min-h-[40px] px-4 rounded-xl bg-[#117560] hover:bg-[#0A5042] disabled:opacity-50 text-white text-xs font-bold shrink-0 transition-colors"
+                className="min-h-[44px] px-4 rounded-xl bg-[#117560] hover:bg-[#0A5042] disabled:opacity-50 text-white text-xs font-bold shrink-0 transition-colors"
               >
                 Kirim
               </button>

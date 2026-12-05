@@ -43,7 +43,7 @@ export default async function PublicKisiKisiDetailPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const [user, material, orderedList] = await Promise.all([
+  const [user, material, orderedList, skdPackageCount] = await Promise.all([
     getSessionUser(),
     prisma.studyMaterial.findUnique({
       where: { slug },
@@ -53,6 +53,9 @@ export default async function PublicKisiKisiDetailPage({
       where: { isPublished: true },
       select: { slug: true, title: true, orderNumber: true },
       orderBy: { orderNumber: "asc" },
+    }),
+    prisma.examPackage.count({
+      where: { isPublished: true, type: "SKD" },
     }),
   ]);
 
@@ -157,7 +160,7 @@ export default async function PublicKisiKisiDetailPage({
                   Kerjakan Simulasi CAT {material.topic.subtest.code} Lengkap dengan Pembahasan Gratis
                 </p>
                 <p className="text-xs text-slate-300">
-                  Akses 3 Paket Tryout Akbar SKD (110 soal), Mini Drill 100 soal, Kuis Harian, &amp; Flashcard.
+                  Akses {skdPackageCount} Paket Tryout SKD, Mini Drill, Kuis Harian, &amp; Flashcard.
                 </p>
               </div>
               <Link

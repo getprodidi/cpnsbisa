@@ -209,7 +209,7 @@ export function AdminVideosManager({ initialItems }: { initialItems: AdminVideoI
           <button
             type="submit"
             disabled={submitting}
-            className="min-h-[44px] px-4 rounded-lg bg-[#117560] hover:bg-[#117560] disabled:opacity-60 text-white text-xs font-bold transition-colors"
+            className="min-h-[44px] px-4 rounded-lg bg-[#117560] hover:bg-[#0A5042] active:scale-[0.99] disabled:opacity-60 text-white text-xs font-bold transition-colors"
           >
             {submitting ? "Menyimpan..." : "+ Tambah Video Panduan"}
           </button>

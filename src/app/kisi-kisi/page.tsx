@@ -11,18 +11,19 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "Kisi-kisi & Rangkuman Materi CPNS 2026 Gratis (TWK, TIU, TKP & SKB)",
   description:
-    "Pelajari 31 modul rangkuman lengkap kisi-kisi resmi PermenPANRB untuk SKD (TWK, TIU, TKP) dan SKB 10 formasi CPNS lengkap dengan pasal UUD 1945, rumus cepat, tabel hafalan, dan pembahasan gratis.",
+    "Pelajari 43 modul rangkuman lengkap kisi-kisi resmi PermenPANRB untuk SKD (TWK, TIU, TKP) dan SKB 22 formasi CPNS lengkap dengan pasal UUD 1945, rumus cepat, tabel hafalan, dan pembahasan gratis.",
   alternates: { canonical: "/kisi-kisi" },
 };
 
 export default async function PublicKisiKisiPage() {
-  const [user, materials] = await Promise.all([
+  const [user, materials, formasiCount] = await Promise.all([
     getSessionUser(),
     prisma.studyMaterial.findMany({
       where: { isPublished: true },
       include: { topic: { include: { subtest: true } } },
       orderBy: { orderNumber: "asc" },
     }),
+    prisma.formasi.count(),
   ]);
 
   const items: PublicMaterialCard[] = materials.map((m) => ({
@@ -50,7 +51,7 @@ export default async function PublicKisiKisiPage() {
                 Kisi-kisi &amp; Rangkuman Lengkap SKD dan SKB CPNS
               </h1>
               <p className="text-sm sm:text-base text-[#182723] dark:text-[#C3D2C8] leading-relaxed">
-                Baca ringkasan terstruktur TWK, TIU, TKP, dan 10 Formasi SKB sesuai PermenPANRB
+                Baca ringkasan terstruktur TWK, TIU, TKP, dan {formasiCount} Formasi SKB sesuai PermenPANRB
                 lengkap dengan tabel pasal UUD 1945, rumus hitung cepat, dan pola jebakan CAT BKN.
               </p>
               <div className="flex flex-wrap gap-3 pt-1">

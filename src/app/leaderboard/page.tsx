@@ -214,9 +214,10 @@ export default async function LeaderboardPage({
                           {row.isProctorVerified && (
                             <span
                               title="Terverifikasi Mode Ujian Ketat BKN (0 Pelanggaran)"
-                              className="inline-flex items-center px-1.5 py-0.5 rounded bg-[#DCFCE7] dark:bg-emerald-950/60 text-[#15803D] dark:text-emerald-300 text-[10px] font-extrabold"
+                              className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-[#DCFCE7] dark:bg-emerald-950/60 text-[#15803D] dark:text-emerald-300 text-[10px] font-extrabold"
                             >
-                              🛡️ Terverifikasi
+                              <IconShield className="w-3 h-3 shrink-0" aria-hidden="true" />
+                              <span>Terverifikasi</span>
                             </span>
                           )}
                         </div>

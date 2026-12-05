@@ -25,7 +25,7 @@ export const metadata: Metadata = {
     template: "%s | CPNSbisa!",
   },
   description:
-    "Platform latihan CAT CPNS gratis untuk SKD (TWK, TIU, TKP) dan SKB 10 formasi dengan Tryout Akbar 110 soal, Mini Drill 100 soal, 31 modul rangkuman kisi-kisi resmi PermenPANRB, flashcard, kalkulator SKD+SKB, dan leaderboard nasional.",
+    "Platform latihan CAT CPNS gratis untuk SKD (TWK, TIU, TKP) dan SKB 22 formasi dengan Tryout Akbar 110 soal, Mini Drill, 43 modul rangkuman kisi-kisi resmi PermenPANRB, flashcard, kalkulator SKD+SKB, dan leaderboard nasional.",
   keywords: [
     "tryout CPNS gratis",
     "latihan CAT CPNS",
@@ -51,7 +51,7 @@ export const metadata: Metadata = {
     siteName: "CPNSbisa!",
     title: "CPNSbisa! | Latihan CAT SKD & SKB CPNS Gratis",
     description:
-      "Tryout Akbar SKD 110 Soal, Mini Drill 100 Soal, 10 Formasi SKB, 31 Modul Rangkuman Kisi-kisi Resmi, Flashcard & Pembahasan Lengkap Gratis.",
+      "Tryout Akbar SKD 110 Soal, Mini Drill TWK/TIU/TKP, 22 Formasi SKB, 43 Modul Rangkuman Kisi-kisi Resmi, Flashcard & Pembahasan Lengkap Gratis.",
   },
   twitter: {
     card: "summary_large_image",

@@ -107,8 +107,8 @@ export const CHANGELOG_RELEASES: ReleaseItem[] = [
       "Mode Ujian Ketat BKN (maks 3 percobaan/minggu untuk masing-masing paket SKD, reset Senin 00.00 WIB) tersedia di seluruh Tryout SKD Terpadu & Tryout Akbar Nasional, berdampingan dengan Mode Standar tanpa batas.",
       "Ruang Persiapan 3 Langkah sebelum mulai: cek kamera aktif (100% lokal di browser, tidak direkam/dikirim ke server), aktivasi layar penuh (Fullscreen), dan Pakta Integritas Digital.",
       "Pengawasan otomatis selama sesi (sistem 3 nyawa): deteksi pindah tab browser, keluar Fullscreen, kamera mati atau gelap/blank/warna polos selama lebih dari 1 menit, blokir copy-paste/klik kanan/DevTools, serta peringatan timer merah 10 menit terakhir.",
-      "Kertas Buram Digital (tombol 📝 Kertas Buram) di ruang ujian CAT untuk corat-coret hitungan TIU/Silogisme tanpa harus keluar layar.",
-      "Laporan Integritas Ujian + Stempel 🛡️ TERVERIFIKASI MODE KETAT pada Kartu Skor 9:16 (IG Story / TikTok) dan 2 Tab Filter di Leaderboard (/leaderboard & /tryout-akbar): Semua Peserta vs Khusus Mode Ketat.",
+      "Kertas Buram Digital (tombol Kertas Buram) di ruang ujian CAT untuk corat-coret hitungan TIU/Silogisme tanpa harus keluar layar.",
+      "Laporan Integritas Ujian + Stempel TERVERIFIKASI MODE KETAT pada Kartu Skor 9:16 (IG Story / TikTok) dan 2 Tab Filter di Leaderboard (/leaderboard & /tryout-akbar): Semua Peserta vs Khusus Mode Ketat.",
       "Perapihan UX Sidebar Member (4 grup menu terstruktur), Dashboard Member (urutan salam & Akses Cepat 2026), dan Quick-Jump Bar di Dashboard Admin.",
     ],
     links: [

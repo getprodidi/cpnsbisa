@@ -1,3 +1,4 @@
+import crypto from "node:crypto";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
@@ -120,7 +121,9 @@ async function fetchBknTahapanJsonWithRetry(): Promise<{ data?: RawBknRecord[] }
 
 function readTahapanDiskCache(): BknTahapanResponse | null {
   try {
-    if (!fs.existsSync(TAHAPAN_CACHE_FILE)) return null;
+    if (!fs.existsSync(TAHAPAN_CACHE_FILE) || fs.lstatSync(TAHAPAN_CACHE_FILE).isSymbolicLink()) {
+      return null;
+    }
     const parsed = JSON.parse(fs.readFileSync(TAHAPAN_CACHE_FILE, "utf8")) as BknTahapanResponse;
     if (parsed && Array.isArray(parsed.events) && parsed.events.length > 0) {
       return parsed;
@@ -133,9 +136,12 @@ function readTahapanDiskCache(): BknTahapanResponse | null {
 
 function writeTahapanDiskCache(payload: BknTahapanResponse) {
   try {
-    fs.mkdirSync(DISK_CACHE_DIR, { recursive: true });
-    const tmp = `${TAHAPAN_CACHE_FILE}.tmp`;
-    fs.writeFileSync(tmp, JSON.stringify(payload), "utf8");
+    fs.mkdirSync(DISK_CACHE_DIR, { recursive: true, mode: 0o700 });
+    if (fs.existsSync(TAHAPAN_CACHE_FILE) && fs.lstatSync(TAHAPAN_CACHE_FILE).isSymbolicLink()) {
+      return;
+    }
+    const tmp = `${TAHAPAN_CACHE_FILE}.${process.pid}.${crypto.randomBytes(4).toString("hex")}.tmp`;
+    fs.writeFileSync(tmp, JSON.stringify(payload), { encoding: "utf8", mode: 0o600 });
     fs.renameSync(tmp, TAHAPAN_CACHE_FILE);
   } catch {
     // ignore disk cache write failure

@@ -226,7 +226,7 @@ export function CustomDrillClient({
                       toggleTopic(id);
                     }
                   }}
-                  className="w-full min-h-[44px] pl-3.5 pr-9 rounded-xl text-sm font-semibold bg-[#F8FAF9] dark:bg-[#0D1F1B] border border-[#DDE6E0] dark:border-[#2d423c] text-[#0D1F1B] dark:text-white focus:outline-none focus:border-[#117560] cursor-pointer"
+                  className="w-full min-h-[44px] pl-3.5 pr-9 rounded-xl text-sm font-semibold bg-[#F8FAF9] dark:bg-[#0D1F1B] border border-[#DDE6E0] dark:border-[#2d423c] text-[#0D1F1B] dark:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#117560] dark:focus-visible:ring-[#5EEAD4] focus-visible:border-[#117560] cursor-pointer"
                 >
                   <option value="">
                     {selectedTopicIds.length === 0

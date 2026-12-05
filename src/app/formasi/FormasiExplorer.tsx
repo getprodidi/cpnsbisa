@@ -4,6 +4,7 @@ import React, { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { InstansiLogo } from "@/components/InstansiLogo";
+import { IconBook } from "@/components/Icons";
 import { CHECKLIST_STORAGE_KEY, type ChecklistItem } from "@/app/checklist/ChecklistClient";
 import type {
   CasnEvent,
@@ -654,8 +655,8 @@ export function FormasiExplorer({
     if (!detail) {
       return (
         <div className="p-10 text-center space-y-3">
-          <div className="w-14 h-14 mx-auto rounded-2xl bg-[#E6F4F0] dark:bg-[#182723] text-[#117560] dark:text-[#5EEAD4] flex items-center justify-center text-2xl">
-            📄
+          <div className="w-14 h-14 mx-auto rounded-2xl bg-[#E6F4F0] dark:bg-[#182723] text-[#117560] dark:text-[#5EEAD4] flex items-center justify-center">
+            <IconBook className="w-7 h-7" aria-hidden="true" />
           </div>
           <h3 className="text-base font-extrabold text-[#0d1f1b] dark:text-white">
             Pilih Formasi

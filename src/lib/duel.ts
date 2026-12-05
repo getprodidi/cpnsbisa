@@ -453,7 +453,7 @@ export async function buildDuelStateDto(
     remainingSec,
     viewerRole,
     winnerId: room.winnerId,
-    rematchCode: room.rematchCode,
+    rematchCode: isHost || isOpponent ? room.rematchCode : null,
     host: {
       id: room.host.id,
       name: room.host.name,

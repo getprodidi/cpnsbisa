@@ -230,16 +230,16 @@ export async function generateCertificatePdf(cert: CertificatePayload): Promise<
   const fontSerifBold = await pdfDoc.embedFont(StandardFonts.TimesRomanBold);
   const fontMonoBold = await pdfDoc.embedFont(StandardFonts.CourierBold);
 
-  // CPNSbisa! Design System palette (DESIGN.md)
+  // CPNSbisa! Design System palette (DESIGN.md: Botanical Pine + Bright Mint)
   const C_WHITE = rgb(1, 1, 1);
-  const C_PAPER_TINT = rgb(0.973, 0.984, 0.996); // #F8FAF9
-  const C_ROYAL = rgb(0.114, 0.361, 0.898); // #117560
-  const C_COBALT_SOFT = rgb(0.91, 0.945, 0.992); // #E6F4F0
-  const C_LIME = rgb(0.851, 0.98, 0.302); // #5EEAD4
-  const C_NAVY = rgb(0.071, 0.09, 0.157); // #0a1f1b
-  const C_INK = rgb(0.059, 0.09, 0.165); // #0D1F1B
-  const C_MUTED = rgb(0.278, 0.333, 0.412); // #49605a
-  const C_BORDER = rgb(0.863, 0.894, 0.941); // #DDE6E0
+  const C_PAPER_TINT = rgb(0.973, 0.98, 0.976); // #F8FAF9
+  const C_ROYAL = rgb(0.067, 0.459, 0.376); // #117560
+  const C_COBALT_SOFT = rgb(0.902, 0.957, 0.941); // #E6F4F0
+  const C_LIME = rgb(0.369, 0.918, 0.831); // #5EEAD4
+  const C_NAVY = rgb(0.039, 0.122, 0.106); // #0A1F1B
+  const C_INK = rgb(0.051, 0.122, 0.106); // #0D1F1B
+  const C_MUTED = rgb(0.286, 0.376, 0.353); // #49605A
+  const C_BORDER = rgb(0.867, 0.902, 0.878); // #DDE6E0
   const C_GREEN = rgb(0.082, 0.502, 0.239); // #15803D
   const C_GREEN_BG = rgb(0.863, 0.988, 0.906); // #DCFCE7
   const C_GOLD = rgb(0.706, 0.325, 0.035); // #B45309

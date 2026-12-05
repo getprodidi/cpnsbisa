@@ -489,7 +489,7 @@ export function DuelRoomClient({ initialState, currentUserId }: DuelRoomClientPr
             <div
               className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full font-mono text-sm font-extrabold tabular-nums shrink-0 ${
                 urgent
-                  ? "bg-[#FEE2E2] text-[#B91C1C] dark:bg-red-950/70 dark:text-red-300 animate-pulse"
+                  ? "bg-[#FEE2E2] text-[#B91C1C] border border-[#B91C1C]/40 dark:bg-red-950/70 dark:text-red-300 dark:border-red-500/40"
                   : "bg-[#E6F4F0] text-[#0A5042] dark:bg-[#102b25] dark:text-[#5EEAD4]"
               }`}
             >

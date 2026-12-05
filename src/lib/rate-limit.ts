@@ -16,13 +16,26 @@ function getStore(): Map<string, Bucket> {
   return globalStore.__cpnsRateLimitStore;
 }
 
+const SAFE_IP_RE = /^[0-9a-fA-F:.]{2,45}$/;
+
+function parseSafeIp(raw: string | undefined): string | null {
+  if (!raw) return null;
+  const trimmed = raw.trim().replace(/^\[|\]$/g, "");
+  if (!SAFE_IP_RE.test(trimmed)) return null;
+  return trimmed;
+}
+
 export function getClientIp(req: Request): string {
-  const realIp = req.headers.get("x-real-ip")?.trim();
-  if (realIp) return realIp.slice(0, 64);
+  const realIp = parseSafeIp(req.headers.get("x-real-ip") ?? undefined);
+  if (realIp) return realIp;
   const forwarded = req.headers.get("x-forwarded-for");
   if (forwarded) {
-    const first = forwarded.split(",")[0]?.trim();
-    if (first) return first.slice(0, 64);
+    // Use rightmost valid hop appended by the trusted reverse proxy to prevent client-header spoofing
+    const parts = forwarded.split(",");
+    for (let i = parts.length - 1; i >= 0; i--) {
+      const candidate = parseSafeIp(parts[i]);
+      if (candidate) return candidate;
+    }
   }
   return "unknown";
 }
