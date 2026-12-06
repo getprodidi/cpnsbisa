@@ -98,6 +98,38 @@ async function verify() {
     }
   }
 
+  // Verify SKD 2026 HOTS Ekstrem package
+  const hots2026 = await prisma.examPackage.findUnique({
+    where: { slug: "tryout-akbar-skd-2026-hots-ekstrem" },
+    include: {
+      questions: {
+        include: { topic: { include: { subtest: true } }, options: { orderBy: { label: "asc" } } },
+      },
+    },
+  });
+  if (!hots2026) {
+    failures.push("Missing tryout-akbar-skd-2026-hots-ekstrem package!");
+  } else {
+    const counts: Record<string, number> = {};
+    const uniq = new Set<string>();
+    const akbarSet = new Set(akbar2026?.questions.map((q) => q.content.trim().toLowerCase()) ?? []);
+    for (const q of hots2026.questions) {
+      const code = q.topic.subtest.code;
+      counts[code] = (counts[code] || 0) + 1;
+      const key = q.content.trim().toLowerCase();
+      uniq.add(key);
+      if (akbarSet.has(key)) {
+        failures.push(`SKD 2026 HOTS Ekstrem #${q.orderNumber} duplicates tryout-akbar-skd-2026-kepmen-674`);
+      }
+    }
+    if (counts.TWK !== 30 || counts.TIU !== 35 || counts.TKP !== 45) {
+      failures.push(`SKD 2026 HOTS Ekstrem distribution wrong: ${JSON.stringify(counts)}`);
+    }
+    if (uniq.size !== hots2026.questions.length) {
+      failures.push(`SKD 2026 HOTS Ekstrem has duplicate questions`);
+    }
+  }
+
   for (const slug of [
     "mini-drill-twk-wawasan",
     "mini-drill-tiu-penalaran",
