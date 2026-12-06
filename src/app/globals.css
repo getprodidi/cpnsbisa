@@ -306,3 +306,110 @@
     backdrop-filter: none;
   }
 }
+
+/* Adapted Earshot tinted squircle icon frames (ThinkUI pattern) */
+.icon-squircle-emerald {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border-radius: 0.75rem;
+  background-color: #ebf3ef;
+  border: 1px solid rgba(198, 222, 212, 0.85);
+  color: #0f6855;
+}
+
+.dark .icon-squircle-emerald {
+  background-color: #172420;
+  border-color: #28443c;
+  color: #6ee0cc;
+}
+
+.icon-squircle-subtle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border-radius: 0.75rem;
+  background-color: #f3f2ec;
+  border: 1px solid #e5e3db;
+  color: #0f6855;
+}
+
+.dark .icon-squircle-subtle {
+  background-color: #1b2320;
+  border-color: #25302c;
+  color: #7fd9c8;
+}
+
+.icon-squircle-dark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border-radius: 0.75rem;
+  background-color: #172420;
+  border: 1px solid #28443c;
+  color: #5eead4;
+}
+
+/* Adapted Uiverse "old emu 32" by KhaledMatalkah (MIT) - Frosted Glass Sweep for dark surfaces */
+.btn-frosted-sweep {
+  position: relative;
+  overflow: hidden;
+  background-color: rgba(23, 36, 32, 0.88);
+  border: 1px solid rgba(94, 234, 212, 0.36);
+  color: #5eead4;
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease, transform 0.2s ease;
+}
+
+.btn-frosted-sweep::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, rgba(94, 234, 212, 0.22) 0%, rgba(94, 234, 212, 0.04) 65%, transparent 100%);
+  transform: translateX(-105%);
+  transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.btn-frosted-sweep:hover,
+.btn-frosted-sweep:focus-visible {
+  background-color: rgba(28, 49, 43, 0.96);
+  border-color: rgba(94, 234, 212, 0.72);
+  color: #f2f7f4;
+}
+
+.btn-frosted-sweep:hover::before,
+.btn-frosted-sweep:focus-visible::before {
+  transform: translateX(0);
+}
+
+.btn-frosted-sheen {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-frosted-sheen::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, rgba(255, 255, 255, 0.32) 0%, rgba(255, 255, 255, 0) 68%);
+  transform: translateX(-105%);
+  transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.btn-frosted-sheen:hover::before,
+.btn-frosted-sheen:focus-visible::before {
+  transform: translateX(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-frosted-sweep::before,
+  .btn-frosted-sheen::before {
+    transition: none;
+  }
+}

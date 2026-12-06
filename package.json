@@ -11,6 +11,7 @@
   },
   "dependencies": {
     "@elevenlabs/elevenlabs-js": "^2.81.0",
+    "@phosphor-icons/react": "^2.1.10",
     "@prisma/client": "^6.19.3",
     "bcryptjs": "^3.0.3",
     "jose": "^6.2.19",

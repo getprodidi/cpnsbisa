@@ -1,6 +1,7 @@
 import React from "react";
 import Link from "next/link";
-import { IconCheckCircle, IconShield } from "./Icons";
+import { IconArrowRight, IconCheckCircle, IconShield } from "./Icons";
+import { EditorialCta } from "./EditorialCta";
 
 interface LandingFerruleWalkthroughProps {
   formasiCount: number;
@@ -34,12 +35,9 @@ export function LandingFerruleWalkthrough({
               mengerjakan CAT Mode Ketat, sampai mengantongi sertifikat dan analisis topik lemah.
             </p>
           </div>
-          <Link
-            href={ctaHref}
-            className="inline-flex items-center justify-center min-h-[44px] px-5 rounded-xl bg-[#5EEAD4] hover:bg-[#34D8C1] text-[#0C100F] text-sm font-bold transition-colors shrink-0"
-          >
+          <EditorialCta href={ctaHref} variant="frosted-accent" size="md">
             Mulai Alur Persiapan
-          </Link>
+          </EditorialCta>
         </div>
 
         {/* 3 Real Mini Product Surfaces (Ferrule 1:1 scale walkthrough pattern) */}
@@ -119,9 +117,10 @@ export function LandingFerruleWalkthrough({
                 <span>Impor syarat berkas ke Checklist</span>
                 <Link
                   href="/formasi"
-                  className="font-semibold text-[#5EEAD4] hover:underline"
+                  className="group inline-flex items-center gap-1 font-semibold text-[#5EEAD4] hover:underline"
                 >
-                  Buka Explorer
+                  <span>Buka Explorer</span>
+                  <IconArrowRight className="w-3 h-3 transition-transform group-hover:translate-x-0.5" />
                 </Link>
               </div>
             </div>

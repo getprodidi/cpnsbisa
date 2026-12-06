@@ -3,11 +3,12 @@ import Link from "next/link";
 import { prisma } from "@/lib/prisma";
 import { requireUser } from "@/lib/auth";
 import { AppShell } from "@/components/AppShell";
+import { EditorialCta } from "@/components/EditorialCta";
 import {
   IconAnimatedCheckAll,
   IconBookmark,
   IconBook,
-  IconChart,
+  IconCalculator,
   IconChat,
   IconCheckCircle,
   IconClock,
@@ -164,30 +165,28 @@ export default async function MemberDashboardPage() {
                     const safeHref = sanitizeSafeHref(ann.ctaHref);
                     if (!ann.ctaLabel || !safeHref) return null;
                     return safeHref.startsWith("https://") ? (
-                      <a
+                      <EditorialCta
                         href={safeHref}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center justify-center min-h-[44px] px-4 rounded-xl bg-white hover:bg-[#EBF3EF] text-[#101A17] text-xs font-bold transition-colors text-center"
+                        external
+                        variant="frosted-accent"
+                        size="md"
                       >
                         {ann.ctaLabel}
-                      </a>
+                      </EditorialCta>
                     ) : (
-                      <Link
+                      <EditorialCta
                         href={safeHref}
                         prefetch={false}
-                        className="inline-flex items-center justify-center min-h-[44px] px-4 rounded-xl bg-white hover:bg-[#EBF3EF] text-[#101A17] text-xs font-bold transition-colors text-center"
+                        variant="frosted-accent"
+                        size="md"
                       >
                         {ann.ctaLabel}
-                      </Link>
+                      </EditorialCta>
                     );
                   })()}
-                  <Link
-                    href="/changelog"
-                    className="inline-flex items-center justify-center min-h-[44px] px-3.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/10 text-[#F2F7F4] text-xs font-semibold transition-colors"
-                  >
+                  <EditorialCta href="/changelog" variant="frosted" size="md" hideArrow>
                     Changelog
-                  </Link>
+                  </EditorialCta>
                 </div>
               </div>
             ))}
@@ -210,12 +209,15 @@ export default async function MemberDashboardPage() {
             </p>
           </div>
           <div className="flex flex-col sm:flex-row sm:flex-wrap gap-2 w-full lg:w-auto lg:shrink-0">
-            <Link
+            <EditorialCta
               href="/tryouts/skd"
-              className="w-full sm:w-auto sm:order-3 inline-flex items-center justify-center min-h-[46px] sm:min-h-[44px] px-5 rounded-xl bg-[#117560] hover:bg-[#0D5D4C] text-white text-sm font-bold transition-colors"
+              variant="primary"
+              size="md"
+              mobileFullWidth
+              className="sm:order-3"
             >
               Mulai Tryout SKD
-            </Link>
+            </EditorialCta>
             <div className="grid grid-cols-2 sm:contents gap-2">
               <Link
                 href="/ai-tutor"
@@ -258,13 +260,16 @@ export default async function MemberDashboardPage() {
             </p>
           </div>
           <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2 w-full sm:w-auto sm:shrink-0">
-            <Link
+            <EditorialCta
               href="/daily"
               prefetch={false}
-              className="sm:order-2 inline-flex items-center justify-center min-h-[44px] px-3.5 sm:px-5 rounded-xl bg-[#117560] hover:bg-[#0D5D4C] active:bg-[#0D5D4C] active:scale-[0.99] text-white text-xs sm:text-sm font-bold transition-all text-center"
+              variant="primary"
+              size="md"
+              fullWidth
+              className="sm:w-auto sm:order-2"
             >
               {todayDailyQuiz ? "Skor Harian" : "Kuis Harian"}
-            </Link>
+            </EditorialCta>
             <Link
               href="/duel"
               prefetch={false}
@@ -414,12 +419,9 @@ export default async function MemberDashboardPage() {
                 <p className="text-xs text-[#3B4A45] dark:text-[#9FB2AA]">
                   Mulai dari Tryout SKD Terpadu untuk mengukur kesiapan TWK, TIU, dan TKP kamu.
                 </p>
-                <Link
-                  href="/tryouts/skd"
-                  className="w-full sm:w-auto inline-flex items-center justify-center min-h-[44px] px-4 rounded-xl bg-[#117560] hover:bg-[#0D5D4C] active:bg-[#0D5D4C] text-white text-sm font-semibold transition-colors"
-                >
+                <EditorialCta href="/tryouts/skd" variant="primary" size="md" mobileFullWidth>
                   Mulai Tryout Pertama
-                </Link>
+                </EditorialCta>
               </div>
             ) : (
               <>
@@ -670,15 +672,15 @@ export default async function MemberDashboardPage() {
                 { href: "/formasi", label: "Cari Formasi", icon: <IconSearch className="w-5 h-5" /> },
                 { href: "/checklist", label: "Anti-TMS", icon: <IconBookmark className="w-5 h-5" /> },
                 { href: "/alat-berkas", label: "Alat Berkas", icon: <IconUpload className="w-5 h-5" /> },
-                { href: "/calculator", label: "Simulasi 3x", icon: <IconChart className="w-5 h-5" /> },
+                { href: "/calculator", label: "Simulasi 3x", icon: <IconCalculator className="w-5 h-5" /> },
                 { href: "/ai-tutor", label: "AI Tutor", icon: <IconChat className="w-5 h-5" /> },
               ].map((tile) => (
                 <Link
                   key={tile.href}
                   href={tile.href}
-                  className="p-3 rounded-xl bg-[#FAF9F5] dark:bg-[#1B2320] hover:border-[#117560] border border-[#E5E3DB] dark:border-[#25302C] flex flex-col items-center justify-center gap-2 text-center transition-colors min-h-[84px]"
+                  className="group p-3 rounded-xl bg-[#FAF9F5] dark:bg-[#1B2320] hover:border-[#117560] border border-[#E5E3DB] dark:border-[#25302C] flex flex-col items-center justify-center gap-2 text-center transition-colors min-h-[84px]"
                 >
-                  <span className="w-9 h-9 rounded-lg bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] text-[#117560] dark:text-[#7FD9C8] flex items-center justify-center">
+                  <span className="icon-squircle-emerald w-10 h-10 transition-transform group-hover:-translate-y-0.5">
                     {tile.icon}
                   </span>
                   <span className="text-xs font-semibold">{tile.label}</span>

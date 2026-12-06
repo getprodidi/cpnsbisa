@@ -1,7 +1,45 @@
 import React from "react";
+import { ArrowLeftIcon } from "@phosphor-icons/react/dist/ssr/ArrowLeft";
+import { ArrowRightIcon } from "@phosphor-icons/react/dist/ssr/ArrowRight";
+import { ArrowUpRightIcon } from "@phosphor-icons/react/dist/ssr/ArrowUpRight";
+import { BookmarkSimpleIcon } from "@phosphor-icons/react/dist/ssr/BookmarkSimple";
+import { BookOpenIcon } from "@phosphor-icons/react/dist/ssr/BookOpen";
+import { BriefcaseIcon } from "@phosphor-icons/react/dist/ssr/Briefcase";
+import { CalculatorIcon } from "@phosphor-icons/react/dist/ssr/Calculator";
+import { CalendarCheckIcon } from "@phosphor-icons/react/dist/ssr/CalendarCheck";
+import { ChartBarIcon } from "@phosphor-icons/react/dist/ssr/ChartBar";
+import { ChatsCircleIcon } from "@phosphor-icons/react/dist/ssr/ChatsCircle";
+import { CheckCircleIcon } from "@phosphor-icons/react/dist/ssr/CheckCircle";
+import { ClipboardTextIcon } from "@phosphor-icons/react/dist/ssr/ClipboardText";
+import { ClockIcon } from "@phosphor-icons/react/dist/ssr/Clock";
+import { CompassIcon } from "@phosphor-icons/react/dist/ssr/Compass";
+import { DownloadSimpleIcon } from "@phosphor-icons/react/dist/ssr/DownloadSimple";
+import { FlagIcon } from "@phosphor-icons/react/dist/ssr/Flag";
+import { FlameIcon } from "@phosphor-icons/react/dist/ssr/Flame";
+import { GraduationCapIcon } from "@phosphor-icons/react/dist/ssr/GraduationCap";
+import { LinkSimpleIcon } from "@phosphor-icons/react/dist/ssr/LinkSimple";
+import { ListIcon } from "@phosphor-icons/react/dist/ssr/List";
+import { MagnifyingGlassIcon } from "@phosphor-icons/react/dist/ssr/MagnifyingGlass";
+import { MedalIcon } from "@phosphor-icons/react/dist/ssr/Medal";
+import { MoonIcon } from "@phosphor-icons/react/dist/ssr/Moon";
+import { PrinterIcon } from "@phosphor-icons/react/dist/ssr/Printer";
+import { ShieldCheckIcon } from "@phosphor-icons/react/dist/ssr/ShieldCheck";
+import { SignOutIcon } from "@phosphor-icons/react/dist/ssr/SignOut";
+import { SparkleIcon } from "@phosphor-icons/react/dist/ssr/Sparkle";
+import { SquaresFourIcon } from "@phosphor-icons/react/dist/ssr/SquaresFour";
+import { SunIcon } from "@phosphor-icons/react/dist/ssr/Sun";
+import { SwordIcon } from "@phosphor-icons/react/dist/ssr/Sword";
+import { TargetIcon } from "@phosphor-icons/react/dist/ssr/Target";
+import { TrophyIcon } from "@phosphor-icons/react/dist/ssr/Trophy";
+import { UploadSimpleIcon } from "@phosphor-icons/react/dist/ssr/UploadSimple";
+import { UserIcon } from "@phosphor-icons/react/dist/ssr/User";
+import { XIcon } from "@phosphor-icons/react/dist/ssr/X";
+
+export type PhosphorWeight = "thin" | "light" | "regular" | "bold" | "fill" | "duotone";
 
 interface IconProps {
   className?: string;
+  weight?: PhosphorWeight;
   "aria-hidden"?: boolean | "true" | "false";
 }
 
@@ -46,245 +84,145 @@ export function CpnsLogoMark({
   );
 }
 
-export function IconDashboard({ className = "w-5 h-5" }: IconProps) {
-  return (
-    <svg className={className} viewBox="0 0 24 24" fill="none" aria-hidden="true">
-      <rect x="3" y="3" width="8" height="8" rx="2" fill="currentColor" fillOpacity="0.22" stroke="currentColor" strokeWidth="1.8" />
-      <rect x="13" y="3" width="8" height="5" rx="1.8" stroke="currentColor" strokeWidth="1.8" />
-      <rect x="13" y="10" width="8" height="11" rx="2" fill="currentColor" fillOpacity="0.15" stroke="currentColor" strokeWidth="1.8" />
-      <rect x="3" y="13" width="8" height="8" rx="2" stroke="currentColor" strokeWidth="1.8" />
-    </svg>
-  );
+/* Phosphor Icons UI Set (MIT Licence: https://github.com/phosphor-icons/core) */
+export function IconDashboard({ className = "w-5 h-5", weight = "duotone" }: IconProps) {
+  return <SquaresFourIcon className={className} weight={weight} aria-hidden="true" />;
 }
 
-export function IconBook({ className = "w-5 h-5" }: IconProps) {
-  return (
-    <svg className={className} viewBox="0 0 24 24" fill="none" aria-hidden="true">
-      <path d="M4 5.5C4 4.4 4.9 3.5 6 3.5H11C12.1 3.5 13 4.4 13 5.5V20C13 18.9 12.1 18 11 18H4V5.5Z" fill="currentColor" fillOpacity="0.18" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" />
-      <path d="M20 5.5C20 4.4 19.1 3.5 18 3.5H13V20C13 18.9 13.9 18 15 18H20V5.5Z" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" />
-    </svg>
-  );
+export function IconBook({ className = "w-5 h-5", weight = "duotone" }: IconProps) {
+  return <BookOpenIcon className={className} weight={weight} aria-hidden="true" />;
 }
 
-export function IconExam({ className = "w-5 h-5" }: IconProps) {
-  return (
-    <svg className={className} viewBox="0 0 24 24" fill="none" aria-hidden="true">
-      <rect x="4" y="3" width="16" height="18" rx="2.5" fill="currentColor" fillOpacity="0.14" stroke="currentColor" strokeWidth="1.8" />
-      <path d="M8 8.5H16M8 12.5H16M8 16.5H12.5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
-    </svg>
-  );
+export function IconExam({ className = "w-5 h-5", weight = "duotone" }: IconProps) {
+  return <ClipboardTextIcon className={className} weight={weight} aria-hidden="true" />;
 }
 
-export function IconBriefcase({ className = "w-5 h-5" }: IconProps) {
-  return (
-    <svg className={className} viewBox="0 0 24 24" fill="none" aria-hidden="true">
-      <rect x="3" y="7" width="18" height="13" rx="2.5" fill="currentColor" fillOpacity="0.14" stroke="currentColor" strokeWidth="1.8" />
-      <path d="M8.5 7V5.2C8.5 4.3 9.2 3.5 10.2 3.5H13.8C14.8 3.5 15.5 4.3 15.5 5.2V7" stroke="currentColor" strokeWidth="1.8" />
-      <path d="M3 12.5H21" stroke="currentColor" strokeWidth="1.8" />
-    </svg>
-  );
+export function IconBriefcase({ className = "w-5 h-5", weight = "duotone" }: IconProps) {
+  return <BriefcaseIcon className={className} weight={weight} aria-hidden="true" />;
 }
 
-export function IconTrophy({ className = "w-5 h-5" }: IconProps) {
-  return (
-    <svg className={className} viewBox="0 0 24 24" fill="none" aria-hidden="true">
-      <path d="M7 4H17V10.5C17 13.3 14.8 15.5 12 15.5C9.2 15.5 7 13.3 7 10.5V4Z" fill="currentColor" fillOpacity="0.18" stroke="currentColor" strokeWidth="1.8" />
-      <path d="M7 6H4.5V8.5C4.5 10.2 5.6 11.4 7 11.7M17 6H19.5V8.5C19.5 10.2 18.4 11.4 17 11.7" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
-      <path d="M12 15.5V19.5M8.5 20H15.5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
-    </svg>
-  );
+export function IconTrophy({ className = "w-5 h-5", weight = "duotone" }: IconProps) {
+  return <TrophyIcon className={className} weight={weight} aria-hidden="true" />;
 }
 
-export function IconBookmark({ className = "w-5 h-5" }: IconProps) {
-  return (
-    <svg className={className} viewBox="0 0 24 24" fill="none" aria-hidden="true">
-      <path d="M6 4.5C6 3.7 6.7 3 7.5 3H16.5C17.3 3 18 3.7 18 4.5V20.5L12 16.8L6 20.5V4.5Z" fill="currentColor" fillOpacity="0.16" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" />
-    </svg>
-  );
+export function IconBookmark({ className = "w-5 h-5", weight = "duotone" }: IconProps) {
+  return <BookmarkSimpleIcon className={className} weight={weight} aria-hidden="true" />;
 }
 
-export function IconChart({ className = "w-5 h-5" }: IconProps) {
-  return (
-    <svg className={className} viewBox="0 0 24 24" fill="none" aria-hidden="true">
-      <path d="M4 19.5H20" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
-      <rect x="6" y="11" width="3.5" height="8.5" rx="1" fill="currentColor" fillOpacity="0.24" stroke="currentColor" strokeWidth="1.6" />
-      <rect x="11" y="7" width="3.5" height="12.5" rx="1" fill="currentColor" fillOpacity="0.35" stroke="currentColor" strokeWidth="1.6" />
-      <rect x="16" y="4" width="3.5" height="15.5" rx="1" fill="currentColor" fillOpacity="0.5" stroke="currentColor" strokeWidth="1.6" />
-    </svg>
-  );
+export function IconChart({ className = "w-5 h-5", weight = "duotone" }: IconProps) {
+  return <ChartBarIcon className={className} weight={weight} aria-hidden="true" />;
 }
 
-export function IconClock({ className = "w-5 h-5" }: IconProps) {
-  return (
-    <svg className={className} viewBox="0 0 24 24" fill="none" aria-hidden="true">
-      <circle cx="12" cy="12" r="8.5" fill="currentColor" fillOpacity="0.14" stroke="currentColor" strokeWidth="1.8" />
-      <path d="M12 7.5V12L15 14" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  );
+export function IconClock({ className = "w-5 h-5", weight = "duotone" }: IconProps) {
+  return <ClockIcon className={className} weight={weight} aria-hidden="true" />;
 }
 
-export function IconUser({ className = "w-5 h-5" }: IconProps) {
-  return (
-    <svg className={className} viewBox="0 0 24 24" fill="none" aria-hidden="true">
-      <circle cx="12" cy="8" r="3.8" fill="currentColor" fillOpacity="0.18" stroke="currentColor" strokeWidth="1.8" />
-      <path d="M5 19.5C5.6 16.2 8.4 14.5 12 14.5C15.6 14.5 18.4 16.2 19 19.5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
-    </svg>
-  );
+export function IconUser({ className = "w-5 h-5", weight = "duotone" }: IconProps) {
+  return <UserIcon className={className} weight={weight} aria-hidden="true" />;
 }
 
-export function IconUpload({ className = "w-5 h-5" }: IconProps) {
-  return (
-    <svg className={className} viewBox="0 0 24 24" fill="none" aria-hidden="true">
-      <path d="M12 15V4.5M12 4.5L8 8.5M12 4.5L16 8.5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-      <path d="M4.5 15.5V18C4.5 19.1 5.4 20 6.5 20H17.5C18.6 20 19.5 19.1 19.5 18V15.5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
-    </svg>
-  );
+export function IconUpload({ className = "w-5 h-5", weight = "duotone" }: IconProps) {
+  return <UploadSimpleIcon className={className} weight={weight} aria-hidden="true" />;
 }
 
-export function IconFlag({ className = "w-5 h-5" }: IconProps) {
-  return (
-    <svg className={className} viewBox="0 0 24 24" fill="none" aria-hidden="true">
-      <path d="M5.5 20.5V4.5H16.5L14.5 9L16.5 13.5H5.5" fill="currentColor" fillOpacity="0.16" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" strokeLinecap="round" />
-    </svg>
-  );
+export function IconFlag({ className = "w-5 h-5", weight = "duotone" }: IconProps) {
+  return <FlagIcon className={className} weight={weight} aria-hidden="true" />;
 }
 
-export function IconChat({ className = "w-5 h-5" }: IconProps) {
-  return (
-    <svg className={className} viewBox="0 0 24 24" fill="none" aria-hidden="true">
-      <path d="M4.5 6.5C4.5 5.1 5.6 4 7 4H17C18.4 4 19.5 5.1 19.5 6.5V14.5C19.5 15.9 18.4 17 17 17H10.5L6 20V17H7C5.6 17 4.5 15.9 4.5 14.5V6.5Z" fill="currentColor" fillOpacity="0.15" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" />
-    </svg>
-  );
+export function IconChat({ className = "w-5 h-5", weight = "duotone" }: IconProps) {
+  return <ChatsCircleIcon className={className} weight={weight} aria-hidden="true" />;
 }
 
-export function IconSun({ className = "w-5 h-5" }: IconProps) {
-  return (
-    <svg className={className} viewBox="0 0 24 24" fill="none" aria-hidden="true">
-      <circle cx="12" cy="12" r="4.2" fill="currentColor" fillOpacity="0.2" stroke="currentColor" strokeWidth="1.8" />
-      <path d="M12 2.5V5M12 19V21.5M4.5 12H2M22 12H19.5M5.6 5.6L7.4 7.4M16.6 16.6L18.4 18.4M18.4 5.6L16.6 7.4M7.4 16.6L5.6 18.4" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
-    </svg>
-  );
+export function IconSun({ className = "w-5 h-5", weight = "duotone" }: IconProps) {
+  return <SunIcon className={className} weight={weight} aria-hidden="true" />;
 }
 
-export function IconMoon({ className = "w-5 h-5" }: IconProps) {
-  return (
-    <svg className={className} viewBox="0 0 24 24" fill="none" aria-hidden="true">
-      <path d="M19.5 14.8A7.8 7.8 0 0 1 9.2 4.5A8.2 8.2 0 1 0 19.5 14.8Z" fill="currentColor" fillOpacity="0.2" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" />
-    </svg>
-  );
+export function IconMoon({ className = "w-5 h-5", weight = "duotone" }: IconProps) {
+  return <MoonIcon className={className} weight={weight} aria-hidden="true" />;
 }
 
-export function IconMenu({ className = "w-5 h-5" }: IconProps) {
-  return (
-    <svg className={className} viewBox="0 0 24 24" fill="none" aria-hidden="true">
-      <path d="M4 7H20M4 12H20M4 17H20" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" />
-    </svg>
-  );
+export function IconMenu({ className = "w-5 h-5", weight = "bold" }: IconProps) {
+  return <ListIcon className={className} weight={weight} aria-hidden="true" />;
 }
 
-export function IconClose({ className = "w-5 h-5" }: IconProps) {
-  return (
-    <svg className={className} viewBox="0 0 24 24" fill="none" aria-hidden="true">
-      <path d="M6 6L18 18M18 6L6 18" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" />
-    </svg>
-  );
+export function IconClose({ className = "w-5 h-5", weight = "bold" }: IconProps) {
+  return <XIcon className={className} weight={weight} aria-hidden="true" />;
 }
 
-export function IconLogout({ className = "w-5 h-5" }: IconProps) {
-  return (
-    <svg className={className} viewBox="0 0 24 24" fill="none" aria-hidden="true">
-      <path d="M10 4.5H6.5C5.4 4.5 4.5 5.4 4.5 6.5V17.5C4.5 18.6 5.4 19.5 6.5 19.5H10" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
-      <path d="M15.5 8.5L19.5 12L15.5 15.5M19.5 12H9.5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  );
+export function IconLogout({ className = "w-5 h-5", weight = "duotone" }: IconProps) {
+  return <SignOutIcon className={className} weight={weight} aria-hidden="true" />;
 }
 
-export function IconCheckCircle({ className = "w-5 h-5" }: IconProps) {
-  return (
-    <svg className={className} viewBox="0 0 24 24" fill="none" aria-hidden="true">
-      <circle cx="12" cy="12" r="8.5" fill="currentColor" fillOpacity="0.16" stroke="currentColor" strokeWidth="1.8" />
-      <path d="M8.5 12.2L10.8 14.5L15.8 9.5" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  );
+export function IconCheckCircle({ className = "w-5 h-5", weight = "duotone" }: IconProps) {
+  return <CheckCircleIcon className={className} weight={weight} aria-hidden="true" />;
 }
 
-export function IconSearch({ className = "w-5 h-5" }: IconProps) {
-  return (
-    <svg className={className} viewBox="0 0 24 24" fill="none" aria-hidden="true">
-      <circle cx="11" cy="11" r="6.5" stroke="currentColor" strokeWidth="1.8" />
-      <path d="M16 16L20 20" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
-    </svg>
-  );
+export function IconSearch({ className = "w-5 h-5", weight = "duotone" }: IconProps) {
+  return <MagnifyingGlassIcon className={className} weight={weight} aria-hidden="true" />;
 }
 
-export function IconShield({ className = "w-5 h-5" }: IconProps) {
-  return (
-    <svg className={className} viewBox="0 0 24 24" fill="none" aria-hidden="true">
-      <path d="M12 3L5 6V11.8C5 16.2 8 19.9 12 21C16 19.9 19 16.2 19 11.8V6L12 3Z" fill="currentColor" fillOpacity="0.16" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" />
-      <path d="M9.2 12.2L11.2 14.2L15 10.2" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  );
+export function IconShield({ className = "w-5 h-5", weight = "duotone" }: IconProps) {
+  return <ShieldCheckIcon className={className} weight={weight} aria-hidden="true" />;
 }
 
-export function IconAward({ className = "w-5 h-5" }: IconProps) {
-  return (
-    <svg className={className} viewBox="0 0 24 24" fill="none" aria-hidden="true">
-      <circle cx="12" cy="9.5" r="5.5" fill="currentColor" fillOpacity="0.16" stroke="currentColor" strokeWidth="1.8" />
-      <path d="M8.8 14.2L7.5 21L12 18.6L16.5 21L15.2 14.2" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-      <path d="M9.8 9.6L11.2 11L14.4 7.8" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  );
+export function IconAward({ className = "w-5 h-5", weight = "duotone" }: IconProps) {
+  return <MedalIcon className={className} weight={weight} aria-hidden="true" />;
 }
 
-export function IconDownload({ className = "w-5 h-5" }: IconProps) {
-  return (
-    <svg className={className} viewBox="0 0 24 24" fill="none" aria-hidden="true">
-      <path d="M12 4.5V15M12 15L8 11M12 15L16 11" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-      <path d="M4.5 15.5V18C4.5 19.1 5.4 20 6.5 20H17.5C18.6 20 19.5 19.1 19.5 18V15.5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
-    </svg>
-  );
+export function IconDownload({ className = "w-5 h-5", weight = "duotone" }: IconProps) {
+  return <DownloadSimpleIcon className={className} weight={weight} aria-hidden="true" />;
 }
 
-export function IconPrinter({ className = "w-5 h-5" }: IconProps) {
-  return (
-    <svg className={className} viewBox="0 0 24 24" fill="none" aria-hidden="true">
-      <path d="M7 9V4.5H17V9" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" />
-      <rect x="4" y="9" width="16" height="8" rx="2" fill="currentColor" fillOpacity="0.14" stroke="currentColor" strokeWidth="1.8" />
-      <path d="M7 14.5H17V20H7V14.5Z" fill="currentColor" fillOpacity="0.12" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" />
-    </svg>
-  );
+export function IconPrinter({ className = "w-5 h-5", weight = "duotone" }: IconProps) {
+  return <PrinterIcon className={className} weight={weight} aria-hidden="true" />;
 }
 
-export function IconLink({ className = "w-5 h-5" }: IconProps) {
-  return (
-    <svg className={className} viewBox="0 0 24 24" fill="none" aria-hidden="true">
-      <path d="M9.5 14.5L14.5 9.5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
-      <path d="M11 7.5L13.2 5.3C14.7 3.8 17.2 3.8 18.7 5.3C20.2 6.8 20.2 9.3 18.7 10.8L16.5 13" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
-      <path d="M13 16.5L10.8 18.7C9.3 20.2 6.8 20.2 5.3 18.7C3.8 17.2 3.8 14.7 5.3 13.2L7.5 11" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
-    </svg>
-  );
+export function IconLink({ className = "w-5 h-5", weight = "duotone" }: IconProps) {
+  return <LinkSimpleIcon className={className} weight={weight} aria-hidden="true" />;
 }
 
-export function IconArrowLeft({ className = "w-5 h-5" }: IconProps) {
-  return (
-    <svg className={className} viewBox="0 0 24 24" fill="none" aria-hidden="true">
-      <path d="M19 12H5M5 12L11 6M5 12L11 18" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  );
+export function IconArrowLeft({ className = "w-5 h-5", weight = "bold" }: IconProps) {
+  return <ArrowLeftIcon className={className} weight={weight} aria-hidden="true" />;
 }
 
-export function IconDuel({ className = "w-5 h-5" }: IconProps) {
-  return (
-    <svg className={className} viewBox="0 0 24 24" fill="none" aria-hidden="true">
-      <path
-        d="M5 19L16 8M14 5L19 5V10M11 19L5 13M19 19L14.5 14.5M9.5 9.5L5 5"
-        stroke="currentColor"
-        strokeWidth="1.9"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
+export function IconArrowRight({ className = "w-5 h-5", weight = "bold" }: IconProps) {
+  return <ArrowRightIcon className={className} weight={weight} aria-hidden="true" />;
+}
+
+export function IconArrowUpRight({ className = "w-5 h-5", weight = "bold" }: IconProps) {
+  return <ArrowUpRightIcon className={className} weight={weight} aria-hidden="true" />;
+}
+
+export function IconDuel({ className = "w-5 h-5", weight = "duotone" }: IconProps) {
+  return <SwordIcon className={className} weight={weight} aria-hidden="true" />;
+}
+
+export function IconCalculator({ className = "w-5 h-5", weight = "duotone" }: IconProps) {
+  return <CalculatorIcon className={className} weight={weight} aria-hidden="true" />;
+}
+
+export function IconSparkle({ className = "w-5 h-5", weight = "duotone" }: IconProps) {
+  return <SparkleIcon className={className} weight={weight} aria-hidden="true" />;
+}
+
+export function IconFlame({ className = "w-5 h-5", weight = "duotone" }: IconProps) {
+  return <FlameIcon className={className} weight={weight} aria-hidden="true" />;
+}
+
+export function IconTarget({ className = "w-5 h-5", weight = "duotone" }: IconProps) {
+  return <TargetIcon className={className} weight={weight} aria-hidden="true" />;
+}
+
+export function IconCalendar({ className = "w-5 h-5", weight = "duotone" }: IconProps) {
+  return <CalendarCheckIcon className={className} weight={weight} aria-hidden="true" />;
+}
+
+export function IconCompass({ className = "w-5 h-5", weight = "duotone" }: IconProps) {
+  return <CompassIcon className={className} weight={weight} aria-hidden="true" />;
+}
+
+export function IconGraduationCap({ className = "w-5 h-5", weight = "duotone" }: IconProps) {
+  return <GraduationCapIcon className={className} weight={weight} aria-hidden="true" />;
 }
 
 /* Material Line Icons (line-md) SMIL self-contained animated icons - MIT Licence (cyberalien/line-md) */
@@ -352,6 +290,208 @@ export function IconAnimatedBriefcaseCheck({ className = "w-5 h-5" }: IconProps)
         d="M16 19l1.75 1.75l3.75 -3.75"
       >
         <animate fill="freeze" attributeName="stroke-dashoffset" begin="0.8s" dur="0.2s" to="0" />
+      </path>
+    </svg>
+  );
+}
+
+export function IconAnimatedConfirm({ className = "w-5 h-5" }: IconProps) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" aria-hidden="true">
+      <path
+        fill="none"
+        stroke="currentColor"
+        strokeDasharray="26"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        strokeWidth="2"
+        d="M5 11l6 6l10 -10"
+      >
+        <animate fill="freeze" attributeName="stroke-dashoffset" dur="0.6s" values="26;0" />
+      </path>
+    </svg>
+  );
+}
+
+export function IconAnimatedDocument({ className = "w-5 h-5" }: IconProps) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" aria-hidden="true">
+      <g fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round">
+        <path strokeDasharray="64" strokeWidth="2" d="M13 3l6 6v12h-14v-18h8">
+          <animate fill="freeze" attributeName="stroke-dashoffset" dur="0.6s" values="64;0" />
+        </path>
+        <path strokeDasharray="14" strokeDashoffset="14" strokeWidth="1.8" d="M12.5 3v5.5h6.5">
+          <animate fill="freeze" attributeName="stroke-dashoffset" begin="0.7s" dur="0.2s" to="0" />
+        </path>
+      </g>
+    </svg>
+  );
+}
+
+export function IconAnimatedClipboardArrow({ className = "w-5 h-5" }: IconProps) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" aria-hidden="true">
+      <g fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round">
+        <g strokeWidth="2">
+          <path strokeDasharray="18" d="M12 3h7v8">
+            <animate fill="freeze" attributeName="stroke-dashoffset" dur="0.3s" values="18;0" />
+          </path>
+          <path strokeDasharray="46" strokeDashoffset="46" d="M19 17v4h-14v-18h7">
+            <animate fill="freeze" attributeName="stroke-dashoffset" begin="0.3s" dur="0.5s" to="0" />
+          </path>
+        </g>
+        <path strokeDasharray="14" strokeDashoffset="14" strokeWidth="2" d="M14.5 3.5v3h-5v-3">
+          <animate fill="freeze" attributeName="stroke-dashoffset" begin="0.8s" dur="0.2s" to="0" />
+        </path>
+        <g strokeWidth="2">
+          <path strokeDasharray="12" strokeDashoffset="12" d="M21 14h-8.5">
+            <animate fill="freeze" attributeName="stroke-dashoffset" begin="1s" dur="0.2s" to="0" />
+          </path>
+          <path strokeDasharray="8" strokeDashoffset="8" d="M12 14l3 3M12 14l3 -3">
+            <animate fill="freeze" attributeName="stroke-dashoffset" begin="1.15s" dur="0.2s" to="0" />
+          </path>
+        </g>
+      </g>
+    </svg>
+  );
+}
+
+export function IconAnimatedSpeedometer({ className = "w-5 h-5" }: IconProps) {
+  const maskId = React.useId();
+  return (
+    <svg className={className} viewBox="0 0 24 24" aria-hidden="true">
+      <defs>
+        <mask id={maskId}>
+          <path
+            fill="none"
+            stroke="#fff"
+            strokeDasharray="46"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            strokeWidth="2"
+            d="M5.64 19.36c-3.52 -3.51 -3.52 -9.21 0 -12.72c3.51 -3.52 9.21 -3.52 12.72 0c3.52 3.51 3.52 9.21 0 12.72"
+          >
+            <animate fill="freeze" attributeName="stroke-dashoffset" dur="0.5s" values="46;0" />
+          </path>
+          <path
+            d="M12 14c0 0 0 0 0 0c0 0 0 0 0 0c0 0 0 0 0 0c0 0 0 0 0 0Z"
+            transform="rotate(-100 12 13)"
+          >
+            <animate
+              fill="freeze"
+              attributeName="d"
+              begin="0.5s"
+              dur="0.2s"
+              to="M17 13c0 2.76 -2.24 5 -5 5c-2.76 0 -5 -2.24 -5 -5c0 -2.76 5 -15 5 -15c0 0 5 12.24 5 15Z"
+            />
+            <animateTransform
+              fill="freeze"
+              attributeName="transform"
+              begin="0.7s"
+              dur="0.3s"
+              type="rotate"
+              values="-100 12 13;65 12 13"
+            />
+          </path>
+        </mask>
+      </defs>
+      <g fill="currentColor">
+        <path d="M0 0h24v24H0z" mask={`url(#${maskId})`} />
+        <path
+          d="M15 13c0 1.66 -1.34 3 -3 3c-1.66 0 -3 -1.34 -3 -3c0 -1.66 3 -11 3 -11c0 0 3 9.34 3 11Z"
+          opacity="0"
+          transform="rotate(-100 12 13)"
+        >
+          <set fill="freeze" attributeName="opacity" begin="0.5s" to="1" />
+          <animate
+            fill="freeze"
+            attributeName="d"
+            begin="0.5s"
+            dur="0.2s"
+            values="M12 14c0 0 0 0 0 0c0 0 0 0 0 0c0 0 0 0 0 0c0 0 0 0 0 0Z;M15 13c0 1.66 -1.34 3 -3 3c-1.66 0 -3 -1.34 -3 -3c0 -1.66 3 -11 3 -11c0 0 3 9.34 3 11Z"
+          />
+          <animateTransform
+            fill="freeze"
+            attributeName="transform"
+            begin="0.7s"
+            dur="0.3s"
+            type="rotate"
+            values="-100 12 13;65 12 13"
+          />
+        </path>
+      </g>
+    </svg>
+  );
+}
+
+export function IconAnimatedCalendar({ className = "w-5 h-5" }: IconProps) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" aria-hidden="true">
+      <path
+        fill="none"
+        stroke="currentColor"
+        strokeDasharray="66"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        strokeWidth="2"
+        d="M12 4h7c0.55 0 1 0.45 1 1v14c0 0.55 -0.45 1 -1 1h-14c-0.55 0 -1 -0.45 -1 -1v-14c0 -0.55 0.45 -1 1 -1Z"
+      >
+        <animate fill="freeze" attributeName="stroke-dashoffset" dur="0.6s" values="66;0" />
+      </path>
+      <path fill="currentColor" d="M5 5h14v0h-14Z">
+        <animate fill="freeze" attributeName="d" begin="0.6s" dur="0.2s" to="M5 5h14v3h-14Z" />
+      </path>
+      <g fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2">
+        <path strokeDasharray="4" strokeDashoffset="4" d="M7 4v-2M17 4v-2">
+          <animate fill="freeze" attributeName="stroke-dashoffset" begin="0.8s" dur="0.2s" to="0" />
+        </path>
+        <path strokeDasharray="12" strokeDashoffset="12" d="M7 11h10">
+          <animate fill="freeze" attributeName="stroke-dashoffset" begin="0.8s" dur="0.2s" to="0" />
+        </path>
+        <path strokeDasharray="10" strokeDashoffset="10" d="M7 15h7">
+          <animate fill="freeze" attributeName="stroke-dashoffset" begin="0.8s" dur="0.2s" to="0" />
+        </path>
+      </g>
+    </svg>
+  );
+}
+
+export function IconAnimatedSearch({ className = "w-5 h-5" }: IconProps) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" aria-hidden="true">
+      <g fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2">
+        <path
+          strokeDasharray="40"
+          d="M10.76 13.24c-2.34 -2.34 -2.34 -6.14 0 -8.49c2.34 -2.34 6.14 -2.34 8.49 0c2.34 2.34 2.34 6.14 0 8.49c-2.34 2.34 -6.14 2.34 -8.49 0Z"
+        >
+          <animate fill="freeze" attributeName="stroke-dashoffset" dur="0.5s" values="40;0" />
+        </path>
+        <path strokeDasharray="14" strokeDashoffset="14" d="M10.5 13.5l-7.5 7.5">
+          <animate fill="freeze" attributeName="stroke-dashoffset" begin="0.5s" dur="0.2s" to="0" />
+        </path>
+      </g>
+    </svg>
+  );
+}
+
+/* EOS Icons SMIL Spinner - MIT Licence (https://gitlab.com/SUSE-UIUX/eos-icons) */
+export function IconAnimatedSpinner({ className = "w-4 h-4" }: IconProps) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" aria-hidden="true">
+      <path
+        fill="currentColor"
+        d="M12 2A10 10 0 1 0 22 12A10 10 0 0 0 12 2Zm0 18a8 8 0 1 1 8-8A8 8 0 0 1 12 20Z"
+        opacity=".35"
+      />
+      <path fill="currentColor" d="M20 12h2A10 10 0 0 0 12 2V4A8 8 0 0 1 20 12Z">
+        <animateTransform
+          attributeName="transform"
+          dur="1s"
+          from="0 12 12"
+          repeatCount="indefinite"
+          to="360 12 12"
+          type="rotate"
+        />
       </path>
     </svg>
   );

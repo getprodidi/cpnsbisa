@@ -4,7 +4,8 @@ import React, { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import type { BknTahapanStage, CasnNasionalSchedule } from "@/lib/bkn-tahapan";
 import { InstansiLogo } from "@/components/InstansiLogo";
-import { IconAnimatedCheckAll } from "@/components/Icons";
+import { EditorialCta } from "@/components/EditorialCta";
+import { IconAnimatedCalendar, IconAnimatedCheckAll } from "@/components/Icons";
 
 function formatDateId(iso: string): string {
   if (!iso) return "-";
@@ -150,11 +151,16 @@ export function JadwalLiveClient({ schedule }: { schedule: CasnNasionalSchedule 
         <section className="rounded-2xl bg-[#EBF3EF] dark:bg-[#172420] bg-editorial-dots text-[#101A17] dark:text-[#F2F7F4] p-6 sm:p-8 border border-[#C6DED4] dark:border-[#2A423A] space-y-5">
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
             <div className="space-y-1.5">
-              <span className="inline-block px-3 py-1 rounded-lg bg-white dark:bg-[#131917] border border-[#C6DED4] dark:border-[#2C5248] text-[#0F6855] dark:text-[#7FD9C8] text-xs font-bold">
-                {primaryCountdown.mode === "CLOSING"
-                  ? "SEDANG BERLANGSUNG • SISA WAKTU PENUTUPAN"
-                  : "HITUNG MUNDUR TAHAPAN BERIKUTNYA"}
-              </span>
+              <div className="flex items-center gap-2.5">
+                <span className="icon-squircle-emerald w-9 h-9 bg-white dark:bg-[#131917]">
+                  <IconAnimatedCalendar className="w-4 h-4" />
+                </span>
+                <span className="inline-block px-3 py-1 rounded-lg bg-white dark:bg-[#131917] border border-[#C6DED4] dark:border-[#2C5248] text-[#0F6855] dark:text-[#7FD9C8] text-xs font-bold">
+                  {primaryCountdown.mode === "CLOSING"
+                    ? "SEDANG BERLANGSUNG • SISA WAKTU PENUTUPAN"
+                    : "HITUNG MUNDUR TAHAPAN BERIKUTNYA"}
+                </span>
+              </div>
               <h2 className="font-editorial text-xl sm:text-2xl font-semibold text-[#101A17] dark:text-[#F2F7F4]">
                 {primaryCountdown.stage.nama} ({schedule.eventNama})
               </h2>
@@ -200,12 +206,9 @@ export function JadwalLiveClient({ schedule }: { schedule: CasnNasionalSchedule 
                   </strong>
                 </span>
               </div>
-              <Link
-                href="/tryouts/skd"
-                className="inline-flex items-center justify-center min-h-[44px] px-4 rounded-xl bg-[#117560] hover:bg-[#0D5D4C] dark:bg-[#5EEAD4] dark:hover:bg-[#34D8C1] text-white dark:text-[#0C100F] text-xs font-semibold transition-colors shrink-0"
-              >
+              <EditorialCta href="/tryouts/skd" variant="primary" size="md">
                 Kejar Target Skor SKD Sekarang
-              </Link>
+              </EditorialCta>
             </div>
           )}
         </section>

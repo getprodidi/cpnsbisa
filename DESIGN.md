@@ -24,9 +24,11 @@ Design Read: Reading this as an Indonesian CPNS CAT preparation platform (`CPNSb
   - Primary Ink / Heading: `#F2F7F4` (17.68:1 on canvas, 15.05:1 on `#172420`)
   - Reading Body Ink: `#D8E2DD` (13.44:1 on card, 12.16:1 on `#172420`)
   - Muted Metadata Ink: `#9FB2AA` (7.99:1 on card, 7.21:1 on `#172420`)
-- **Brand Action & Navigation Language (Adapted from *Tallyhand* & *Pollwise*):**
-  - Primary Buttons (All Screens): `rounded-xl bg-[#117560] hover:bg-[#0D5D4C] dark:bg-[#5EEAD4] dark:hover:bg-[#34D8C1] text-white dark:text-[#0C100F] font-semibold` (white on `#117560` 5.62:1 PASS; `#0C100F` on `#5EEAD4` 13.9:1 PASS)
-  - Secondary / Outline Buttons (All Screens): `rounded-xl bg-white dark:bg-[#131917] hover:bg-[#F3F2EC] dark:hover:bg-[#1B2320] text-[#101A17] dark:text-[#F2F7F4] border border-[#DDDAD0] dark:border-[#2C3A35] font-semibold`
+- **Brand Action & Navigation Language (Adapted from *Tallyhand*, *Pollwise*, HyperUI Icon-Bubble MIT, & Uiverse `old emu 32` MIT):**
+  - Primary Editorial Buttons (`EditorialCta` Light/Paper Surfaces): `rounded-xl bg-[#117560] hover:bg-[#0D5D4C] dark:bg-[#5EEAD4] dark:hover:bg-[#34D8C1] text-white dark:text-[#0C100F] font-semibold` paired with HyperUI trailing `bg-white/15` icon bubble + arrow nudge (white on `#117560` 5.62:1 PASS; `#0C100F` on `#5EEAD4` 13.9:1 PASS)
+  - Secondary / Outline Buttons (All Screens): `rounded-xl bg-white dark:bg-[#131917] hover:bg-[#F3F2EC] dark:hover:bg-[#1B2320] text-[#101A17] dark:text-[#F2F7F4] border border-[#DDDAD0] dark:border-[#2C3A35] font-semibold` with trailing directional arrow nudge
+  - Dark Console & Showcase Action Buttons: Frosted Glass Sweep (`.btn-frosted-sweep` adapted from Uiverse `old emu 32` by KhaledMatalkah, MIT) & Mint Frosted Sheen (`.btn-frosted-sheen`) on `#0C100F` / `#131917`
+  - Icon System & Containers: **Phosphor Icons** (`@phosphor-icons/react`, MIT, primary `duotone` weight + `bold` navigation/arrows) inside **Earshot-style Tinted Squircles** (`.icon-squircle-emerald`, `.icon-squircle-subtle`, `.icon-squircle-dark`), complemented by **Material Line Icons (`line-md`, MIT)** & **EOS Icons (`eos-icons`, MIT)** self-contained SMIL animated status glyphs
   - Active Tabs & Filter Chips (All Screens): `rounded-xl bg-[#117560] dark:bg-[#5EEAD4] text-white dark:text-[#0C100F]`
   - Inactive Tabs & Filter Chips (All Screens): `rounded-xl bg-[#F3F2EC] dark:bg-[#1B2320] text-[#354540] dark:text-[#C5D3CD] border border-[#E5E3DB] dark:border-[#25302C]`
   - Brand Links & Kickers: Light `#0F6855` (6.37:1 on paper, 5.77:1 on `#EBF3EF`); Dark `#6EE0CC` / `#7FD9C8` (11.19:1 on `#131917`, 9.57:1 on `#172420`)

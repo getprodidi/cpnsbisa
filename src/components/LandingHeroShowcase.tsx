@@ -1,8 +1,8 @@
 "use client";
 
 import React, { useState } from "react";
-import Link from "next/link";
 import { IconAnimatedCheckAll, IconChat, IconCheckCircle, IconClock, IconTrophy } from "./Icons";
+import { EditorialCta } from "./EditorialCta";
 
 interface SampleQuestionData {
   subtestCode: string;
@@ -195,12 +195,9 @@ export function LandingHeroShowcase({
                 Mendukung pintasan keyboard (A sampai E, R untuk ragu-ragu, panah kiri/kanan) dan
                 penilaian otomatis Passing Grade.
               </p>
-              <Link
-                href={ctaHref}
-                className="w-full inline-flex items-center justify-center min-h-[44px] rounded-xl bg-[#117560] hover:bg-[#0D5D4C] dark:bg-[#5EEAD4] dark:hover:bg-[#34D8C1] text-white dark:text-[#0C100F] text-xs sm:text-sm font-semibold transition-colors"
-              >
+              <EditorialCta href={ctaHref} variant="primary" size="md" fullWidth>
                 Buka Ruang Ujian Penuh
-              </Link>
+              </EditorialCta>
             </div>
           </div>
         )}
@@ -230,12 +227,9 @@ export function LandingHeroShowcase({
                 Berdiskusi langsung di bawah tiap nomor pembahasan untuk bertukar trik cepat TIU,
                 membedah bobot TKP 1 sampai 5, upvote jawaban terbaik, dan menyimpan Bookmark.
               </p>
-              <Link
-                href={ctaHref}
-                className="inline-flex items-center justify-center min-h-[44px] px-5 rounded-xl bg-[#117560] hover:bg-[#0D5D4C] dark:bg-[#5EEAD4] dark:hover:bg-[#34D8C1] text-white dark:text-[#0C100F] text-xs font-semibold transition-colors"
-              >
+              <EditorialCta href={ctaHref} variant="primary" size="md">
                 Mulai Latihan &amp; Diskusi
-              </Link>
+              </EditorialCta>
             </div>
           </div>
         )}

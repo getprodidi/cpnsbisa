@@ -16,14 +16,20 @@ import { CHANGELOG_RELEASES } from "@/lib/changelog-data";
 import { getCasnNasionalSchedule } from "@/lib/bkn-tahapan";
 import { formatReviewerDisplayName, parseReviewTags } from "@/lib/tryout-review";
 import { sanitizeSafeHref } from "@/lib/safe-redirect";
+import { EditorialCta } from "@/components/EditorialCta";
 import {
   CpnsLogoMark,
   IconAnimatedCheckAll,
-  IconBook,
-  IconBookmark,
-  IconChart,
-  IconExam,
-  IconSearch,
+  IconAnimatedClipboardArrow,
+  IconAnimatedDocument,
+  IconAnimatedSearch,
+  IconAnimatedSpeedometer,
+  IconArrowRight,
+  IconBriefcase,
+  IconCalculator,
+  IconFlame,
+  IconGraduationCap,
+  IconTarget,
 } from "@/components/Icons";
 
 export const dynamic = "force-dynamic";
@@ -184,21 +190,15 @@ export default async function HomePage() {
                   terupdate rutin.
                 </p>
 
-                {/* Primary & Secondary Actions (Unified rounded-xl across entire site) */}
+                {/* Primary & Secondary Actions (HyperUI Icon-Bubble CTA pattern adapted to Botanical) */}
                 <div className="grid grid-cols-1 sm:flex sm:flex-wrap items-center gap-2.5 sm:gap-3 pt-1">
-                  <Link
-                    href={primaryCtaHref}
-                    className="w-full sm:w-auto inline-flex items-center justify-center min-h-[48px] px-6 rounded-xl bg-[#117560] hover:bg-[#0D5D4C] dark:bg-[#5EEAD4] dark:hover:bg-[#34D8C1] text-white dark:text-[#0C100F] text-sm sm:text-base font-semibold transition-colors"
-                  >
+                  <EditorialCta href={primaryCtaHref} variant="primary" size="lg" mobileFullWidth>
                     {user ? "Lanjut ke Dashboard" : "Mulai Latihan Gratis"}
-                  </Link>
+                  </EditorialCta>
 
-                  <a
-                    href="#pratinjau-cat"
-                    className="w-full sm:w-auto inline-flex items-center justify-center min-h-[48px] px-5 rounded-xl bg-white hover:bg-[#F3F2EC] dark:bg-[#131917] dark:hover:bg-[#1B2320] border border-[#DDDAD0] dark:border-[#25302C] text-[#101A17] dark:text-[#F2F7F4] text-sm font-semibold transition-colors"
-                  >
+                  <EditorialCta href="#pratinjau-cat" variant="secondary" size="lg" mobileFullWidth>
                     Coba Soal CAT
-                  </a>
+                  </EditorialCta>
                 </div>
 
                 {/* Real DB Proof Metrics Strip with Aether vertical rules */}
@@ -260,9 +260,9 @@ export default async function HomePage() {
                 className="md:col-span-2 lg:col-span-5 group rounded-2xl bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] hover:border-[#117560] dark:hover:border-[#6EE0CC]/60 p-5 sm:p-6 flex flex-col justify-between gap-5 transition-colors"
               >
                 <div className="flex items-start justify-between gap-3">
-                  <div className="flex items-center gap-2.5">
-                    <span className="w-9 h-9 rounded-xl bg-[#EBF3EF] dark:bg-[#172420] text-[#0F6855] dark:text-[#7FD9C8] inline-flex items-center justify-center shrink-0">
-                      <IconExam className="w-4 h-4" />
+                  <div className="flex items-center gap-3">
+                    <span className="icon-squircle-emerald w-10 h-10">
+                      <IconAnimatedClipboardArrow className="w-5 h-5" />
                     </span>
                     <div>
                       <span className="block font-mono text-[11px] font-bold uppercase tracking-wider text-[#0F6855] dark:text-[#7FD9C8]">
@@ -313,8 +313,9 @@ export default async function HomePage() {
                   <span className="text-[#3B4A45] dark:text-[#B3C3BC]">
                     Peringkat adil Attempt #1 &amp; Mode Ketat
                   </span>
-                  <span className="font-bold text-[#0F6855] dark:text-[#6EE0CC] group-hover:underline">
-                    Ikuti Tryout Akbar
+                  <span className="inline-flex items-center gap-1 font-bold text-[#0F6855] dark:text-[#6EE0CC] group-hover:underline">
+                    <span>Ikuti Tryout Akbar</span>
+                    <IconArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
                   </span>
                 </div>
               </Link>
@@ -327,7 +328,9 @@ export default async function HomePage() {
                 >
                   <div className="flex items-center justify-between gap-2">
                     <span className="inline-flex items-center gap-2 text-xs font-bold text-[#0F6855] dark:text-[#7FD9C8]">
-                      <IconSearch className="w-4 h-4" />
+                      <span className="icon-squircle-emerald w-8 h-8 bg-white dark:bg-[#131917]">
+                        <IconAnimatedSearch className="w-4 h-4" />
+                      </span>
                       <span>Radar CASN 2026</span>
                     </span>
                     <span className="px-2 py-0.5 rounded-md bg-white dark:bg-[#131917] border border-[#C6DED4] dark:border-[#2A423A] text-[#0F6855] dark:text-[#7FD9C8] text-[11px] font-semibold">
@@ -349,10 +352,15 @@ export default async function HomePage() {
                   className="group rounded-2xl bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] hover:border-[#117560] dark:hover:border-[#6EE0CC]/50 p-5 flex flex-col justify-between gap-3 transition-colors"
                 >
                   <div className="flex items-center justify-between gap-2">
-                    <h2 className="text-base font-extrabold text-[#101A17] dark:text-[#F2F7F4] group-hover:text-[#0F6855] dark:group-hover:text-[#6EE0CC]">
-                      Drill Fokus Subtes SKD
-                    </h2>
-                    <span className="px-2 py-0.5 rounded-md bg-[#FAF9F5] dark:bg-[#1B2320] border border-[#E5E3DB] dark:border-[#25302C] text-[#0F6855] dark:text-[#7FD9C8] font-mono text-[11px] font-bold tabular-nums">
+                    <div className="flex items-center gap-2.5 min-w-0">
+                      <span className="icon-squircle-subtle w-8 h-8">
+                        <IconAnimatedSpeedometer className="w-4 h-4" />
+                      </span>
+                      <h2 className="text-base font-extrabold text-[#101A17] dark:text-[#F2F7F4] group-hover:text-[#0F6855] dark:group-hover:text-[#6EE0CC] truncate">
+                        Drill Fokus Subtes SKD
+                      </h2>
+                    </div>
+                    <span className="px-2 py-0.5 rounded-md bg-[#FAF9F5] dark:bg-[#1B2320] border border-[#E5E3DB] dark:border-[#25302C] text-[#0F6855] dark:text-[#7FD9C8] font-mono text-[11px] font-bold tabular-nums shrink-0">
                       {skdDrillCount} Paket
                     </span>
                   </div>
@@ -365,14 +373,19 @@ export default async function HomePage() {
               {/* Right Stacked Column (col-span-3): Ambang Batas 311+ + 22 Formasi SKB */}
               <div className="lg:col-span-3 grid grid-rows-2 gap-4">
                 <div className="rounded-2xl bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] p-5 flex flex-col justify-between gap-2.5">
-                  <div className="flex items-baseline justify-between gap-2">
-                    <div>
-                      <p className="text-[11px] font-semibold text-[#525E59] dark:text-[#9FB2AA]">
-                        Ambang Batas SKD
-                      </p>
-                      <p className="font-editorial text-2xl font-bold tabular-nums text-[#101A17] dark:text-[#F2F7F4]">
-                        311+ Poin
-                      </p>
+                  <div className="flex items-start justify-between gap-2">
+                    <div className="flex items-center gap-2.5">
+                      <span className="icon-squircle-subtle w-8 h-8">
+                        <IconTarget className="w-4 h-4" />
+                      </span>
+                      <div>
+                        <p className="text-[11px] font-semibold text-[#525E59] dark:text-[#9FB2AA]">
+                          Ambang Batas SKD
+                        </p>
+                        <p className="font-editorial text-2xl font-bold tabular-nums text-[#101A17] dark:text-[#F2F7F4]">
+                          311+ Poin
+                        </p>
+                      </div>
                     </div>
                     <span className="font-mono text-[10px] font-semibold text-[#0F6855] dark:text-[#7FD9C8]">
                       674/2026
@@ -399,10 +412,15 @@ export default async function HomePage() {
                   className="group rounded-2xl bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] hover:border-[#117560] dark:hover:border-[#6EE0CC]/50 p-5 flex flex-col justify-between gap-3 transition-colors"
                 >
                   <div className="flex items-center justify-between gap-2">
-                    <h2 className="text-base font-extrabold text-[#101A17] dark:text-[#F2F7F4] group-hover:text-[#0F6855] dark:group-hover:text-[#6EE0CC]">
-                      {formasiList.length} Formasi SKB
-                    </h2>
-                    <span className="text-xs font-semibold text-[#0F6855] dark:text-[#7FD9C8]">
+                    <div className="flex items-center gap-2.5 min-w-0">
+                      <span className="icon-squircle-emerald w-8 h-8">
+                        <IconBriefcase className="w-4 h-4" />
+                      </span>
+                      <h2 className="text-base font-extrabold text-[#101A17] dark:text-[#F2F7F4] group-hover:text-[#0F6855] dark:group-hover:text-[#6EE0CC] truncate">
+                        {formasiList.length} Formasi SKB
+                      </h2>
+                    </div>
+                    <span className="text-xs font-semibold text-[#0F6855] dark:text-[#7FD9C8] shrink-0">
                       Siap Dilatih
                     </span>
                   </div>
@@ -439,21 +457,13 @@ export default async function HomePage() {
                 const safeHref = sanitizeSafeHref(latestAnnouncement.ctaHref);
                 if (!safeHref || !latestAnnouncement.ctaLabel) return null;
                 return safeHref.startsWith("https://") ? (
-                  <a
-                    href={safeHref}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center min-h-[42px] px-4 rounded-xl bg-[#117560] hover:bg-[#0D5D4C] dark:bg-[#5EEAD4] dark:hover:bg-[#34D8C1] text-white dark:text-[#0C100F] text-xs sm:text-sm font-semibold transition-colors shrink-0"
-                  >
+                  <EditorialCta href={safeHref} external variant="primary" size="md">
                     {latestAnnouncement.ctaLabel}
-                  </a>
+                  </EditorialCta>
                 ) : (
-                  <Link
-                    href={safeHref}
-                    className="inline-flex items-center justify-center min-h-[42px] px-4 rounded-xl bg-[#117560] hover:bg-[#0D5D4C] dark:bg-[#5EEAD4] dark:hover:bg-[#34D8C1] text-white dark:text-[#0C100F] text-xs sm:text-sm font-semibold transition-colors shrink-0"
-                  >
+                  <EditorialCta href={safeHref} variant="primary" size="md">
                     {latestAnnouncement.ctaLabel}
-                  </Link>
+                  </EditorialCta>
                 );
               })()}
             </section>
@@ -545,9 +555,9 @@ export default async function HomePage() {
                 className="lg:col-span-7 group rounded-2xl bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] hover:border-[#117560] dark:hover:border-[#6EE0CC]/50 p-6 flex flex-col justify-between gap-5 transition-colors"
               >
                 <div className="flex items-center justify-between gap-3">
-                  <span className="inline-flex items-center gap-2 text-xs font-semibold text-[#0F6855] dark:text-[#6EE0CC]">
-                    <span className="w-9 h-9 rounded-xl bg-[#EBF3EF] dark:bg-[#172420] inline-flex items-center justify-center">
-                      <IconBook className="w-4 h-4" />
+                  <span className="inline-flex items-center gap-2.5 text-xs font-semibold text-[#0F6855] dark:text-[#6EE0CC]">
+                    <span className="icon-squircle-emerald w-10 h-10">
+                      <IconAnimatedDocument className="w-5 h-5" />
                     </span>
                     <span>Kisi-kisi Resmi Publik</span>
                   </span>
@@ -592,8 +602,9 @@ export default async function HomePage() {
                   <span className="text-[#525E59] dark:text-[#9FB2AA]">
                     Format artikel editorial Source Serif 4
                   </span>
-                  <span className="font-bold text-[#0F6855] dark:text-[#6EE0CC] group-hover:underline">
-                    Baca rangkuman gratis
+                  <span className="inline-flex items-center gap-1 font-bold text-[#0F6855] dark:text-[#6EE0CC] group-hover:underline">
+                    <span>Baca rangkuman gratis</span>
+                    <IconArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
                   </span>
                 </div>
               </Link>
@@ -604,8 +615,8 @@ export default async function HomePage() {
                 className="lg:col-span-5 group rounded-2xl bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] hover:border-[#117560] dark:hover:border-[#6EE0CC]/50 p-6 flex flex-col justify-between gap-5 transition-colors"
               >
                 <div className="flex items-center justify-between gap-2">
-                  <span className="w-9 h-9 rounded-xl bg-[#EBF3EF] dark:bg-[#172420] text-[#0F6855] dark:text-[#6EE0CC] inline-flex items-center justify-center">
-                    <IconSearch className="w-4 h-4" />
+                  <span className="icon-squircle-emerald w-10 h-10">
+                    <IconGraduationCap className="w-5 h-5" />
                   </span>
                   <span className="px-2 py-0.5 rounded-md bg-[#F3F2EC] dark:bg-[#1B2320] text-[#525E59] dark:text-[#9FB2AA] text-[11px] font-semibold">
                     Tanpa login
@@ -638,8 +649,9 @@ export default async function HomePage() {
                   </div>
                 </div>
 
-                <p className="text-xs font-bold text-[#0F6855] dark:text-[#6EE0CC] group-hover:underline">
-                  Cek peluang jurusanmu
+                <p className="inline-flex items-center gap-1 text-xs font-bold text-[#0F6855] dark:text-[#6EE0CC] group-hover:underline">
+                  <span>Cek peluang jurusanmu</span>
+                  <IconArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
                 </p>
               </Link>
 
@@ -649,8 +661,8 @@ export default async function HomePage() {
                 className="lg:col-span-5 group rounded-2xl bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] hover:border-[#117560] dark:hover:border-[#6EE0CC]/50 p-6 flex flex-col justify-between gap-5 transition-colors"
               >
                 <div className="flex items-center justify-between">
-                  <span className="w-9 h-9 rounded-xl bg-[#EBF3EF] dark:bg-[#172420] text-[#0F6855] dark:text-[#6EE0CC] inline-flex items-center justify-center">
-                    <IconChart className="w-4 h-4" />
+                  <span className="icon-squircle-emerald w-10 h-10">
+                    <IconCalculator className="w-5 h-5" />
                   </span>
                   <span className="font-mono text-[11px] font-bold text-[#0F6855] dark:text-[#7FD9C8]">
                     Bobot Resmi BKN
@@ -683,8 +695,9 @@ export default async function HomePage() {
                   </div>
                 </div>
 
-                <p className="text-xs font-bold text-[#0F6855] dark:text-[#6EE0CC] group-hover:underline">
-                  Simulasikan target nilai SKB
+                <p className="inline-flex items-center gap-1 text-xs font-bold text-[#0F6855] dark:text-[#6EE0CC] group-hover:underline">
+                  <span>Simulasikan target nilai SKB</span>
+                  <IconArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
                 </p>
               </Link>
 
@@ -694,9 +707,9 @@ export default async function HomePage() {
                 className="lg:col-span-7 group rounded-2xl bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] hover:border-[#117560] dark:hover:border-[#6EE0CC]/50 p-6 flex flex-col justify-between gap-5 transition-colors"
               >
                 <div className="flex items-center justify-between gap-2">
-                  <span className="inline-flex items-center gap-2 text-xs font-semibold text-[#0F6855] dark:text-[#6EE0CC]">
-                    <span className="w-9 h-9 rounded-xl bg-[#EBF3EF] dark:bg-[#172420] inline-flex items-center justify-center">
-                      <IconBookmark className="w-4 h-4" />
+                  <span className="inline-flex items-center gap-2.5 text-xs font-semibold text-[#0F6855] dark:text-[#6EE0CC]">
+                    <span className="icon-squircle-emerald w-10 h-10">
+                      <IconFlame className="w-5 h-5" />
                     </span>
                     <span>Kuis Harian, Flashcard &amp; Duel 1v1</span>
                   </span>
@@ -753,8 +766,9 @@ export default async function HomePage() {
                       </span>
                     ))}
                   </div>
-                  <span className="text-xs font-bold text-[#0F6855] dark:text-[#6EE0CC] group-hover:underline">
-                    Mulai Kuis Harian
+                  <span className="inline-flex items-center gap-1 text-xs font-bold text-[#0F6855] dark:text-[#6EE0CC] group-hover:underline">
+                    <span>Mulai Kuis Harian</span>
+                    <IconArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
                   </span>
                 </div>
               </Link>
@@ -904,14 +918,14 @@ export default async function HomePage() {
                   berkas Anti-TMS, dan share Kartu Skor Tryout Akbar bareng sesama pejuang NIP.
                 </p>
               </div>
-              <a
+              <EditorialCta
                 href="https://discord.gg/eQbHjGKwhn"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center min-h-[46px] px-5 rounded-xl bg-[#117560] hover:bg-[#0D5D4C] dark:bg-[#5EEAD4] dark:hover:bg-[#34D8C1] text-white dark:text-[#0C100F] text-sm font-semibold transition-colors shrink-0"
+                external
+                variant="primary"
+                size="md"
               >
                 Gabung Discord Gratis
-              </a>
+              </EditorialCta>
             </div>
           </section>
 

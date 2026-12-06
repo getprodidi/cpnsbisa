@@ -1,7 +1,8 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { IconCheckCircle } from "./Icons";
+import { CpnsLogoMark, IconCheckCircle, IconDownload } from "./Icons";
+import { EditorialCta } from "./EditorialCta";
 
 interface BeforeInstallPromptEvent extends Event {
   prompt: () => Promise<void>;
@@ -109,8 +110,8 @@ export function LandingPwaInstallSection() {
         {/* Left: Brand App Showcase & 1-Click Install CTA */}
         <div className="lg:col-span-6 space-y-5">
           <div className="flex items-center gap-3.5">
-            <div className="w-12 h-12 rounded-xl bg-[#117560] text-white flex items-center justify-center text-xl font-extrabold shrink-0">
-              C!
+            <div className="w-12 h-12 rounded-xl bg-[#117560] text-white flex items-center justify-center shrink-0">
+              <CpnsLogoMark className="w-7 h-7" />
             </div>
             <div>
               <p className="text-xs font-semibold text-[#0F6855] dark:text-[#6EE0CC]">
@@ -155,13 +156,14 @@ export function LandingPwaInstallSection() {
                 Aplikasi CPNSbisa! Sudah Terpasang
               </span>
             ) : (
-              <button
-                type="button"
+              <EditorialCta
                 onClick={handleInstallClick}
-                className="inline-flex items-center justify-center min-h-[46px] px-5 rounded-xl bg-[#117560] hover:bg-[#0D5D4C] dark:bg-[#5EEAD4] dark:hover:bg-[#34D8C1] text-white dark:text-[#0C100F] text-sm font-semibold transition-colors"
+                variant="primary"
+                size="md"
+                leadingIcon={<IconDownload className="w-4 h-4" />}
               >
                 {deferredPrompt ? "Install Aplikasi Sekarang" : "Lihat Cara Install di Perangkatmu"}
-              </button>
+              </EditorialCta>
             )}
           </div>
         </div>

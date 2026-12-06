@@ -4,6 +4,7 @@ import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { CpnsLogoMark, IconClose, IconMenu } from "./Icons";
+import { EditorialCta } from "./EditorialCta";
 import { ThemeToggle } from "./ThemeToggle";
 
 interface LandingNavbarProps {
@@ -89,12 +90,13 @@ export function LandingNavbar({ isLoggedIn, isAdmin }: LandingNavbarProps) {
                 Masuk
               </Link>
             )}
-            <Link
+            <EditorialCta
               href={isLoggedIn ? (isAdmin ? "/admin" : "/dashboard") : "/register"}
-              className="inline-flex items-center justify-center min-h-[40px] px-4 rounded-xl bg-[#117560] hover:bg-[#0D5D4C] dark:bg-[#5EEAD4] dark:hover:bg-[#34D8C1] text-white dark:text-[#0C100F] text-sm font-semibold transition-colors whitespace-nowrap"
+              variant="primary"
+              size="sm"
             >
               {isLoggedIn ? (isAdmin ? "Panel Admin" : "Dashboard") : "Daftar Gratis"}
-            </Link>
+            </EditorialCta>
           </div>
 
           {/* Mobile & Small Tablet controls (< 768px) */}
@@ -156,13 +158,16 @@ export function LandingNavbar({ isLoggedIn, isAdmin }: LandingNavbarProps) {
             ))}
             <div className="pt-2.5 mt-1 border-t border-[#E5E3DB] dark:border-[#25302C] grid grid-cols-2 gap-2">
               {isLoggedIn ? (
-                <Link
+                <EditorialCta
                   href={isAdmin ? "/admin" : "/dashboard"}
                   onClick={() => setOpen(false)}
-                  className="col-span-2 flex items-center justify-center min-h-[44px] px-4 rounded-xl bg-[#117560] dark:bg-[#5EEAD4] text-white dark:text-[#0C100F] text-sm font-semibold"
+                  variant="primary"
+                  size="md"
+                  fullWidth
+                  className="col-span-2"
                 >
                   {isAdmin ? "Buka Panel Admin" : "Masuk Dashboard"}
-                </Link>
+                </EditorialCta>
               ) : (
                 <>
                   <Link
@@ -172,13 +177,15 @@ export function LandingNavbar({ isLoggedIn, isAdmin }: LandingNavbarProps) {
                   >
                     Masuk
                   </Link>
-                  <Link
+                  <EditorialCta
                     href="/register"
                     onClick={() => setOpen(false)}
-                    className="flex items-center justify-center min-h-[44px] px-4 rounded-xl bg-[#117560] dark:bg-[#5EEAD4] text-white dark:text-[#0C100F] text-sm font-semibold"
+                    variant="primary"
+                    size="md"
+                    fullWidth
                   >
                     Daftar Gratis
-                  </Link>
+                  </EditorialCta>
                 </>
               )}
             </div>

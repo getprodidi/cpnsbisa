@@ -1,8 +1,8 @@
 "use client";
 
 import React, { useState } from "react";
-import Link from "next/link";
-import { IconAnimatedCheckAll, IconShield } from "./Icons";
+import { IconAnimatedCheckAll, IconAnimatedSpeedometer, IconShield } from "./Icons";
+import { EditorialCta } from "./EditorialCta";
 
 interface LandingHeroConsoleProps {
   questionCount: number;
@@ -51,6 +51,7 @@ export function LandingHeroConsole({
       {/* Top Console Header (Adapted from Aether console header) */}
       <div className="px-4 sm:px-5 h-12 border-b border-[#22302B] flex items-center justify-between gap-2">
         <div className="flex items-center gap-2 min-w-0">
+          <IconAnimatedSpeedometer className="w-4 h-4 text-[#5EEAD4] shrink-0" />
           <span className="font-mono text-xs font-bold tracking-tight text-[#F2F7F4] truncate">
             CAT BKN Console
           </span>
@@ -157,12 +158,9 @@ export function LandingHeroConsole({
               <strong className="text-[#F2F7F4]">{skdAkbarCount} Tryout Akbar</strong> (110 soal) +{" "}
               <strong className="text-[#F2F7F4]">{skdDrillCount} Paket Drill</strong>
             </div>
-            <a
-              href="#pratinjau-cat"
-              className="inline-flex items-center justify-center min-h-[34px] px-3 rounded-lg bg-[#5EEAD4] hover:bg-[#34D8C1] text-[#0C100F] text-xs font-bold transition-colors shrink-0"
-            >
+            <EditorialCta href="#pratinjau-cat" variant="frosted" size="sm">
               Tes Soal
-            </a>
+            </EditorialCta>
           </div>
         </div>
       ) : (
@@ -176,7 +174,7 @@ export function LandingHeroConsole({
                 Simulasi Disiplin CAT
               </p>
             </div>
-            <span className="w-9 h-9 rounded-xl bg-[#172420] border border-[#28443C] text-[#5EEAD4] inline-flex items-center justify-center shrink-0">
+            <span className="icon-squircle-dark w-9 h-9">
               <IconShield className="w-4 h-4" />
             </span>
           </div>
@@ -240,12 +238,9 @@ export function LandingHeroConsole({
             <span className="text-[11px] text-[#9FB2AA]">
               Tidak ada rekaman dikirim ke server
             </span>
-            <Link
-              href={ctaHref}
-              className="inline-flex items-center justify-center min-h-[34px] px-3 rounded-lg bg-[#5EEAD4] hover:bg-[#34D8C1] text-[#0C100F] text-xs font-bold transition-colors shrink-0"
-            >
+            <EditorialCta href={ctaHref} variant="frosted" size="sm">
               Coba Mode Ketat
-            </Link>
+            </EditorialCta>
           </div>
         </div>
       )}
