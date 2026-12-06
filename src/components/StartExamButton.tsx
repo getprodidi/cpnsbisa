@@ -15,8 +15,9 @@ interface StartExamButtonProps {
   strictLimit?: number;
   /** False once the user already submitted this package: only its first submission earns the badge. */
   strictBadgeEligible?: boolean;
-  /** Enables optional 130-minute standard CAT accommodation for visually impaired candidates (KepmenPANRB 674/2026 Hal. 18). */
+  /** Enables optional extended CAT duration for visually impaired candidates (KepmenPANRB 674/2026: 130m SKD / 120m SKB). */
   allowNetraDuration?: boolean;
+  netraMinutes?: 130 | 120;
 }
 
 export function StartExamButton({
@@ -30,6 +31,7 @@ export function StartExamButton({
   strictLimit = 3,
   strictBadgeEligible,
   allowNetraDuration = false,
+  netraMinutes = 130,
 }: StartExamButtonProps) {
   const router = useRouter();
   const [loadingMode, setLoadingMode] = useState<"standard" | "strict" | null>(null);
@@ -149,7 +151,7 @@ export function StartExamButton({
             className="w-4 h-4 rounded accent-[#117560] cursor-pointer shrink-0"
           />
           <span>
-            Durasi akomodasi disabilitas sensorik netra (130 menit, Mode Standar)
+            Durasi akomodasi disabilitas sensorik netra ({netraMinutes} menit, Mode Standar)
           </span>
         </label>
       )}

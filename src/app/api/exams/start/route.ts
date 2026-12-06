@@ -113,11 +113,15 @@ export async function POST(req: Request) {
       });
 
       const startedAt = new Date();
-      // KepmenPANRB 674/2026 Hal. 18: 100 menit umum, atau 130 menit khusus disabilitas sensorik netra
-      const effectiveDurationMinutes =
-        requestedNetraDuration && !strictMode && pkg.type === "SKD" && pkg.durationMinutes === 100
-          ? 130
-          : pkg.durationMinutes;
+      // KepmenPANRB 674/2026 Bagian F.2.b (SKD: 100 -> 130 mnt) & Bagian G.3.b (SKB: 90 -> 120 mnt)
+      let effectiveDurationMinutes = pkg.durationMinutes;
+      if (requestedNetraDuration && !strictMode) {
+        if (pkg.type === "SKD" && pkg.durationMinutes === 100) {
+          effectiveDurationMinutes = 130;
+        } else if (pkg.type === "SKB" && pkg.durationMinutes === 90) {
+          effectiveDurationMinutes = 120;
+        }
+      }
       const expiresAt = new Date(startedAt.getTime() + effectiveDurationMinutes * 60 * 1000);
 
       const attempt = await prisma.examAttempt.create({

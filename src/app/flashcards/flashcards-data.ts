@@ -456,7 +456,14 @@ export const CPNS_FLASHCARDS: FlashcardItem[] = [
     id: "skd26-11",
     category: "INTEGRITAS",
     categoryLabel: "Integritas & TKP",
-    front: "Sebutkan ketentuan durasi CAT BKN & 5 kategori Kebutuhan Khusus SKD 2026 (KepmenPANRB 674/2026)!",
-    back: "• Durasi: 100 menit (reguler) atau 130 menit khusus pelamar disabilitas sensorik netra pada kebutuhan khusus penyandang disabilitas.\n• Ambang Batas Umum: TWK 65, TIU 80, TKP 166 (total 110 soal: 30/35/45).\n• 5 Kebutuhan Khusus 2026: Cum Laude, Penyandang Disabilitas, Diaspora, Putra/Putri Papua, dan Olahragawan Berprestasi.",
+    front: "Sebutkan rincian Nilai Ambang Batas SKD 2026 (Umum & 5 Kebutuhan Khusus) pada Lampiran II KepmenPANRB 674/2026!",
+    back: "• Umum: TWK >= 65, TIU >= 80, TKP >= 166 (total min. 311).\n• Cum Laude & Diaspora: Kumulatif >= 311 & TIU >= 85 (tanpa batas minimal TWK/TKP).\n• Disabilitas & Putra/Putri Papua: Kumulatif >= 286 & TIU >= 60 (tanpa batas minimal TWK/TKP).\n• Olahragawan Berprestasi (Kemenpora): mengikuti nilai terendah pelamar kategori tersebut.",
+  },
+  {
+    id: "skd26-12",
+    category: "INTEGRITAS",
+    categoryLabel: "Integritas & TKP",
+    front: "Apa ketentuan pakai nilai SKD 2024, durasi SKB CAT BKN, dan bonus KDKMP/KNMP di KepmenPANRB 674/2026?",
+    back: "• Pakai SKD 2024: Boleh jika NIK & jenjang pendidikan sama, lulus administrasi 2026, memenuhi PG SKD 2026 (boleh lintas jabatan/instansi).\n• Durasi CAT: SKD 100 mnt (130 mnt disabilitas netra); SKB 90 mnt (120 mnt disabilitas netra), 80 soal hitungan / 100 soal non-hitungan.\n• Bonus SKB: +10% nilai maks SKB bagi pelamar SDM KDKMP/KNMP dengan TPK >= 120.",
   },
 ];

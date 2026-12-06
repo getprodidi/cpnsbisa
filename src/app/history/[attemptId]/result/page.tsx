@@ -19,6 +19,7 @@ import { ShareChallengeButton } from "@/components/ShareChallengeButton";
 import { SkdTargetAnalysisCard } from "@/components/SkdTargetAnalysisCard";
 import { TryoutReviewCard } from "@/components/TryoutReviewCard";
 import { SubtestScoreMap } from "@/lib/scoring";
+import { evaluateSkdKepmen674, KEBUTUHAN_SPECS } from "@/lib/kepmen-674-2026";
 import { getCurrentWeeklyAkbarWindow } from "@/lib/tryout-akbar";
 import { buildCertificateNo } from "@/lib/certificate";
 import { parseReviewTags } from "@/lib/tryout-review";
@@ -347,20 +348,81 @@ export default async function AttemptResultPage({
 
         {/* SKD Target Instansi & Cutoff 3x Formasi Analysis */}
         {attempt.package.type === "SKD" && (
-          <SkdTargetAnalysisCard
-            totalScore={attempt.totalScore}
-            maxTotal={maxTotal}
-            isPassed={attempt.isPassed}
-            targetInstansi={user.targetInstansi}
-            targetFormasiName={user.targetFormasi?.name ?? null}
-            previousBestScore={previousBestScore}
-            recommendedNextPackageTitle={recommendedNextPackageTitle}
-            subtests={{
-              TWK: subtestScores.TWK,
-              TIU: subtestScores.TIU,
-              TKP: subtestScores.TKP,
-            }}
-          />
+          <>
+            <SkdTargetAnalysisCard
+              totalScore={attempt.totalScore}
+              maxTotal={maxTotal}
+              isPassed={attempt.isPassed}
+              targetInstansi={user.targetInstansi}
+              targetFormasiName={user.targetFormasi?.name ?? null}
+              previousBestScore={previousBestScore}
+              recommendedNextPackageTitle={recommendedNextPackageTitle}
+              subtests={{
+                TWK: subtestScores.TWK,
+                TIU: subtestScores.TIU,
+                TKP: subtestScores.TKP,
+              }}
+            />
+
+            {/* Status Ambang Batas Lintas Kategori Kebutuhan (Lampiran II KepmenPANRB 674/2026) */}
+            <section className="bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] rounded-2xl p-4 sm:p-5 space-y-3">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <h3 className="text-sm font-extrabold text-[#101A17] dark:text-[#F2F7F4]">
+                    Simulasi Status Ambang Batas Lintas Kategori (Lampiran II KepmenPANRB 674/2026)
+                  </h3>
+                  <p className="text-xs text-[#525E59] dark:text-[#9FB2AA]">
+                    Evaluasi skor kamu (TWK {subtestScores.TWK?.score ?? 0}, TIU {subtestScores.TIU?.score ?? 0}, TKP {subtestScores.TKP?.score ?? 0}) terhadap seluruh kategori penetapan kebutuhan 2026.
+                  </p>
+                </div>
+                <Link
+                  href={`/calculator?twk=${subtestScores.TWK?.score ?? 0}&tiu=${subtestScores.TIU?.score ?? 0}&tkp=${subtestScores.TKP?.score ?? 0}`}
+                  className="text-xs font-bold text-[#0F6855] dark:text-[#6EE0CC] hover:underline"
+                >
+                  Uji di Kalkulator SKD+SKB &rarr;
+                </Link>
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+                {KEBUTUHAN_SPECS.map((spec) => {
+                  const res = evaluateSkdKepmen674(spec.id, {
+                    twk: subtestScores.TWK?.score ?? 0,
+                    tiu: subtestScores.TIU?.score ?? 0,
+                    tkp: subtestScores.TKP?.score ?? 0,
+                  });
+                  return (
+                    <div
+                      key={spec.id}
+                      className="rounded-xl bg-[#FAF9F5] dark:bg-[#0F1513] border border-[#E5E3DB] dark:border-[#25302C] px-3 py-2.5 flex items-start justify-between gap-2"
+                    >
+                      <div className="min-w-0">
+                        <p className="text-xs font-bold text-[#101A17] dark:text-[#F2F7F4] truncate">
+                          {spec.shortLabel}
+                        </p>
+                        <p className="text-[11px] text-[#525E59] dark:text-[#9FB2AA] tabular-nums">
+                          {spec.dynamicLowest
+                            ? "Nilai terendah (Kemenpora)"
+                            : spec.minTwk !== null
+                              ? `TWK ${spec.minTwk} • TIU ${spec.minTiu} • TKP ${spec.minTkp}`
+                              : `Total >= ${spec.minTotal} • TIU >= ${spec.minTiu}`}
+                        </p>
+                      </div>
+                      <span
+                        className={`shrink-0 px-2 py-0.5 rounded-md text-[11px] font-bold ${
+                          res.isDynamic
+                            ? "bg-[#EBF3EF] dark:bg-[#172420] text-[#0F6855] dark:text-[#7FD9C8]"
+                            : res.passed
+                              ? "bg-emerald-50 dark:bg-emerald-950/40 text-emerald-800 dark:text-emerald-300"
+                              : "bg-rose-50 dark:bg-rose-950/40 text-rose-800 dark:text-rose-300"
+                        }`}
+                      >
+                        {res.isDynamic ? "Dinamis" : res.passed ? "Lulus" : "Belum"}
+                      </span>
+                    </div>
+                  );
+                })}
+              </div>
+            </section>
+          </>
         )}
 
         {/* Separated 2-Column Utility Deck: Certificate vs Social Sharing */}

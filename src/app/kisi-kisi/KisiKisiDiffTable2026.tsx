@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import { KEBUTUHAN_SPECS, KEPMEN_674_PDF_URL } from "@/lib/kepmen-674-2026";
 
 interface DiffRow {
   id: string;
@@ -155,14 +156,6 @@ const KISI_DIFF_ROWS: DiffRow[] = [
 
 const FILTERS = ["ALL", "TIU", "TWK", "TKP"] as const;
 
-const KEBUTUHAN_KHUSUS_2026 = [
-  "Putra/Putri Lulusan Terbaik Berpredikat Dengan Pujian (Cum Laude)",
-  "Penyandang Disabilitas",
-  "Diaspora",
-  "Putra/Putri Papua",
-  "Olahragawan Berprestasi",
-];
-
 export function KisiKisiDiffTable2026() {
   const [subFilter, setSubFilter] = useState<(typeof FILTERS)[number]>("ALL");
   const [onlyChanged, setOnlyChanged] = useState(false);
@@ -254,51 +247,146 @@ export function KisiKisiDiffTable2026() {
         </div>
       </div>
 
-      {/* Ringkasan Ketentuan Baku CAT BKN & Lampiran II (Hal. 18 & 23) */}
+      {/* Ringkasan Ketentuan Baku CAT BKN & Lampiran I-II (Hal. 18-24) */}
       <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3">
         <div className="rounded-xl bg-[#FAF9F5] dark:bg-[#0F1513] border border-[#E5E3DB] dark:border-[#25302C] p-3.5 space-y-1">
           <p className="text-[11px] font-bold uppercase tracking-wide text-[#0F6855] dark:text-[#6EE0CC]">
-            Jumlah Soal (110 Butir)
+            SKD CAT BKN (110 Soal)
           </p>
           <p className="text-sm font-extrabold text-[#101A17] dark:text-[#F2F7F4] tabular-nums">
             TWK 30 • TIU 35 • TKP 45
           </p>
           <p className="text-xs text-[#525E59] dark:text-[#9FB2AA] leading-relaxed">
-            TWK &amp; TIU: benar +5, salah/kosong 0. TKP: nilai 1 sampai 5, tidak menjawab 0.
+            Durasi 100 menit (130 menit khusus disabilitas sensorik netra). Skor maks 550 (TWK 150, TIU 175, TKP 225).
           </p>
         </div>
 
         <div className="rounded-xl bg-[#FAF9F5] dark:bg-[#0F1513] border border-[#E5E3DB] dark:border-[#25302C] p-3.5 space-y-1">
           <p className="text-[11px] font-bold uppercase tracking-wide text-[#0F6855] dark:text-[#6EE0CC]">
-            Durasi CAT BKN
+            Pakai Nilai SKD 2024
           </p>
-          <p className="text-sm font-extrabold text-[#101A17] dark:text-[#F2F7F4] tabular-nums">
-            100 Menit / 130 Menit
+          <p className="text-sm font-extrabold text-[#101A17] dark:text-[#F2F7F4]">
+            Diperbolehkan (5 Syarat)
           </p>
           <p className="text-xs text-[#525E59] dark:text-[#9FB2AA] leading-relaxed">
-            100 menit umum, atau 130 menit khusus pelamar disabilitas sensorik netra pada kebutuhan khusus penyandang disabilitas.
+            NIK &amp; jenjang pendidikan sama, lulus administrasi 2026, memenuhi PG SKD 2026; boleh lintas jabatan/instansi; kuota SKB maks 3x formasi.
           </p>
         </div>
 
         <div className="rounded-xl bg-[#FAF9F5] dark:bg-[#0F1513] border border-[#E5E3DB] dark:border-[#25302C] p-3.5 space-y-1">
           <p className="text-[11px] font-bold uppercase tracking-wide text-[#0F6855] dark:text-[#6EE0CC]">
-            Ambang Batas Umum (Lampiran II)
+            SKB CAT BKN 2026
           </p>
           <p className="text-sm font-extrabold text-[#101A17] dark:text-[#F2F7F4] tabular-nums">
-            TWK 65 • TIU 80 • TKP 166
+            90/120 Mnt • 80/100 Soal
           </p>
           <p className="text-xs text-[#525E59] dark:text-[#9FB2AA] leading-relaxed">
-            Total minimal kelulusan ambang batas Kebutuhan Umum 311 dari skor maksimal 550.
+            80 soal (dominan hitungan) atau 100 soal (non-hitungan), benar +5. Bonus +10% maks SKB bagi SDM KDKMP/KNMP dengan TPK &ge; 120.
           </p>
         </div>
 
         <div className="rounded-xl bg-[#FAF9F5] dark:bg-[#0F1513] border border-[#E5E3DB] dark:border-[#25302C] p-3.5 space-y-1">
           <p className="text-[11px] font-bold uppercase tracking-wide text-[#0F6855] dark:text-[#6EE0CC]">
-            5 Jenis Kebutuhan Khusus 2026
+            Syarat &amp; Salinan Resmi
           </p>
           <p className="text-xs text-[#24322D] dark:text-[#D8E2DD] leading-relaxed">
-            {KEBUTUHAN_KHUSUS_2026.join("; ")}.
+            Usia 18-35 thn (s.d. 40 thn jabatan tertentu), JF Guru wajib Serdik linier (Kepdirjen GTK 59/2026).{" "}
+            <a
+              href={KEPMEN_674_PDF_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-bold text-[#0F6855] dark:text-[#6EE0CC] underline underline-offset-2"
+            >
+              Unduh PDF JDIH PANRB
+            </a>
           </p>
+        </div>
+      </div>
+
+      {/* Tabel Nilai Ambang Batas Lengkap Lampiran II (Umum + 5 Kebutuhan Khusus) */}
+      <div className="space-y-2.5">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h3 className="text-sm sm:text-base font-extrabold text-[#101A17] dark:text-[#F2F7F4]">
+            Nilai Ambang Batas SKD 2026 Lengkap (Lampiran II Hal. 23-24)
+          </h3>
+          <span className="text-xs font-medium text-[#525E59] dark:text-[#9FB2AA]">
+            Ditetapkan 20 November 2026
+          </span>
+        </div>
+
+        <div className="md:hidden space-y-2">
+          {KEBUTUHAN_SPECS.map((s) => (
+            <div
+              key={s.id}
+              className="rounded-xl bg-[#FAF9F5] dark:bg-[#0F1513] border border-[#E5E3DB] dark:border-[#25302C] p-3 space-y-1.5"
+            >
+              <div className="flex items-center justify-between gap-2 flex-wrap">
+                <span className="text-xs font-bold text-[#101A17] dark:text-[#F2F7F4]">
+                  {s.label}
+                </span>
+                <span className="px-2 py-0.5 rounded bg-[#EDF4F0] dark:bg-[#17211E] text-[#0F6855] dark:text-[#6EE0CC] text-[11px] font-semibold">
+                  {s.scope}
+                </span>
+              </div>
+              <div className="flex flex-wrap gap-1.5 text-[11px] font-bold tabular-nums">
+                <span className="px-2 py-0.5 rounded bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C]">
+                  Kumulatif: {s.minTotal !== null ? s.minTotal : "Menyesuaikan"}
+                </span>
+                <span className="px-2 py-0.5 rounded bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C]">
+                  TIU: {s.minTiu !== null ? s.minTiu : "Menyesuaikan"}
+                </span>
+                {s.minTwk !== null && s.minTkp !== null && (
+                  <span className="px-2 py-0.5 rounded bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C]">
+                    TWK: {s.minTwk} • TKP: {s.minTkp}
+                  </span>
+                )}
+              </div>
+              <p className="text-[11px] text-[#525E59] dark:text-[#9FB2AA] leading-relaxed">
+                {s.note}
+              </p>
+            </div>
+          ))}
+        </div>
+
+        <div className="hidden md:block overflow-hidden rounded-xl border border-[#E5E3DB] dark:border-[#25302C]">
+          <table className="w-full text-left text-xs sm:text-[13px] border-collapse">
+            <thead>
+              <tr className="bg-[#F3F2EC] dark:bg-[#1B2320] text-[#101A17] dark:text-[#F2F7F4]">
+                <th className="py-2.5 px-3.5 font-bold">Kategori Penetapan Kebutuhan</th>
+                <th className="py-2.5 px-3.5 font-bold text-center whitespace-nowrap">Kumulatif SKD Min.</th>
+                <th className="py-2.5 px-3.5 font-bold text-center whitespace-nowrap">TIU Min.</th>
+                <th className="py-2.5 px-3.5 font-bold">Keterangan Resmi Lampiran II</th>
+              </tr>
+            </thead>
+            <tbody>
+              {KEBUTUHAN_SPECS.map((s, idx) => (
+                <tr
+                  key={s.id}
+                  className={
+                    idx % 2 === 0
+                      ? "bg-white dark:bg-[#131917]"
+                      : "bg-[#FAF9F5] dark:bg-[#0F1513]"
+                  }
+                >
+                  <td className="py-2.5 px-3.5 border-t border-[#E5E3DB] dark:border-[#25302C] font-bold text-[#101A17] dark:text-[#F2F7F4]">
+                    <div>{s.label}</div>
+                    <span className="text-[11px] font-medium text-[#0F6855] dark:text-[#6EE0CC]">
+                      {s.scope}
+                    </span>
+                  </td>
+                  <td className="py-2.5 px-3.5 border-t border-[#E5E3DB] dark:border-[#25302C] text-center font-mono font-bold tabular-nums text-[#101A17] dark:text-[#F2F7F4]">
+                    {s.minTotal !== null ? s.minTotal : "Menyesuaikan"}
+                  </td>
+                  <td className="py-2.5 px-3.5 border-t border-[#E5E3DB] dark:border-[#25302C] text-center font-mono font-bold tabular-nums text-[#101A17] dark:text-[#F2F7F4]">
+                    {s.minTiu !== null ? s.minTiu : "Menyesuaikan"}
+                  </td>
+                  <td className="py-2.5 px-3.5 border-t border-[#E5E3DB] dark:border-[#25302C] text-[#3B4A45] dark:text-[#D8E2DD] leading-relaxed">
+                    {s.note}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </div>
       </div>
 

@@ -1,6 +1,11 @@
 "use client";
 
 import React, { useState } from "react";
+import {
+  evaluateSkdKepmen674,
+  KEBUTUHAN_SPECS,
+  type KebutuhanCategory,
+} from "@/lib/kepmen-674-2026";
 
 interface BestSkdPreset {
   twk: number;
@@ -23,6 +28,7 @@ export function CalculatorClient({
   bestSkd: BestSkdPreset | null;
   initialOverride?: InitialScoreOverride | null;
 }) {
+  const [kebutuhan, setKebutuhan] = useState<KebutuhanCategory>("umum");
   const [twk, setTwk] = useState(initialOverride?.twk ?? bestSkd?.twk ?? 105);
   const [tiu, setTiu] = useState(initialOverride?.tiu ?? bestSkd?.tiu ?? 130);
   const [tkp, setTkp] = useState(initialOverride?.tkp ?? bestSkd?.tkp ?? 185);
@@ -30,6 +36,7 @@ export function CalculatorClient({
   const [useAdditionalSkb, setUseAdditionalSkb] = useState(false);
   const [skbCatWeightPct, setSkbCatWeightPct] = useState(75);
   const [skbExtra, setSkbExtra] = useState(80);
+  const [useKdkmpBonus, setUseKdkmpBonus] = useState(false);
   const [rivalSkdTotal, setRivalSkdTotal] = useState(445);
   const [rivalSkbScore, setRivalSkbScore] = useState(74);
   // 3x Formasi SKD -> SKB simulator inputs
@@ -42,16 +49,23 @@ export function CalculatorClient({
   const safeTkp = Math.max(0, Math.min(225, Number(tkp) || 0));
   const skdTotal = safeTwk + safeTiu + safeTkp;
 
-  const skdPassed = safeTwk >= 65 && safeTiu >= 80 && safeTkp >= 166;
+  const skdEval = evaluateSkdKepmen674(kebutuhan, {
+    twk: safeTwk,
+    tiu: safeTiu,
+    tkp: safeTkp,
+  });
+  const skdPassed = skdEval.passed;
   const skdScaled = (skdTotal / 550) * 100;
   const skdWeighted = skdScaled * 0.4;
 
   const safeSkbCat = Math.max(0, Math.min(100, Number(skbCat) || 0));
   const safeSkbExtra = Math.max(0, Math.min(100, Number(skbExtra) || 0));
   const catPct = Math.max(50, Math.min(100, Number(skbCatWeightPct) || 75));
-  const skbFinal100 = useAdditionalSkb
+  const skbBase100 = useAdditionalSkb
     ? (safeSkbCat * catPct + safeSkbExtra * (100 - catPct)) / 100
     : safeSkbCat;
+  // KepmenPANRB 674/2026 Bagian G.6-7: Pelamar SDM KDKMP/KNMP dengan TPK >= 120 mendapat +10% nilai maks SKB (maks 100)
+  const skbFinal100 = useKdkmpBonus ? Math.min(100, skbBase100 + 10) : skbBase100;
   const skbWeighted = skbFinal100 * 0.6;
 
   const finalScore = skdWeighted + skbWeighted;
@@ -132,23 +146,43 @@ export function CalculatorClient({
         <div className="lg:col-span-7 space-y-5">
           {/* SKD Inputs */}
           <section className="bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] rounded-2xl p-5 space-y-4">
-            <div className="flex items-center justify-between gap-2">
+            <div className="flex flex-wrap items-center justify-between gap-2">
               <h3 className="font-bold text-base">1. Skor SKD (Bobot 40%)</h3>
               <span
                 className={`px-2.5 py-0.5 rounded-md text-xs font-bold ${
-                  skdPassed
-                    ? "bg-[#DCFCE7] dark:bg-green-950/50 text-[#15803D] dark:text-[#4ADE80]"
-                    : "bg-[#FEE2E2] dark:bg-red-950/50 text-[#B91C1C] dark:text-[#F87171]"
+                  skdEval.isDynamic
+                    ? "bg-[#EBF3EF] dark:bg-[#172420] text-[#0F6855] dark:text-[#7FD9C8]"
+                    : skdPassed
+                      ? "bg-[#DCFCE7] dark:bg-green-950/50 text-[#15803D] dark:text-[#4ADE80]"
+                      : "bg-[#FEE2E2] dark:bg-red-950/50 text-[#B91C1C] dark:text-[#F87171]"
                 }`}
               >
-                {skdPassed ? `Lulus PG (${skdTotal}/550)` : `Belum Lulus PG (${skdTotal}/550)`}
+                {skdEval.statusLabel}
               </span>
+            </div>
+
+            <div className="space-y-1.5">
+              <label htmlFor="calc-kebutuhan" className="text-xs font-bold block">
+                Jenis Penetapan Kebutuhan (Lampiran II KepmenPANRB 674/2026)
+              </label>
+              <select
+                id="calc-kebutuhan"
+                value={kebutuhan}
+                onChange={(e) => setKebutuhan(e.target.value as KebutuhanCategory)}
+                className="w-full min-h-[44px] px-3 rounded-lg bg-[#F3F2EC] dark:bg-[#1B2320] border border-[#7B8C84] dark:border-[#62786F] text-sm font-semibold text-[#101A17] dark:text-[#F2F7F4]"
+              >
+                {KEBUTUHAN_SPECS.map((s) => (
+                  <option key={s.id} value={s.id}>
+                    {s.label} ({s.scope})
+                  </option>
+                ))}
+              </select>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <div className="space-y-1">
                 <label htmlFor="calc-twk" className="text-xs font-bold block">
-                  TWK (PG 65 / Maks 150)
+                  TWK ({skdEval.spec.minTwk !== null ? `PG ${skdEval.spec.minTwk}` : "Tanpa PG subtes"} / Maks 150)
                 </label>
                 <input
                   id="calc-twk"
@@ -162,7 +196,7 @@ export function CalculatorClient({
               </div>
               <div className="space-y-1">
                 <label htmlFor="calc-tiu" className="text-xs font-bold block">
-                  TIU (PG 80 / Maks 175)
+                  TIU ({skdEval.spec.minTiu !== null ? `PG ${skdEval.spec.minTiu}` : "Menyesuaikan"} / Maks 175)
                 </label>
                 <input
                   id="calc-tiu"
@@ -176,7 +210,7 @@ export function CalculatorClient({
               </div>
               <div className="space-y-1">
                 <label htmlFor="calc-tkp" className="text-xs font-bold block">
-                  TKP (PG 166 / Maks 225)
+                  TKP ({skdEval.spec.minTkp !== null ? `PG ${skdEval.spec.minTkp}` : "Tanpa PG subtes"} / Maks 225)
                 </label>
                 <input
                   id="calc-tkp"
@@ -190,14 +224,26 @@ export function CalculatorClient({
               </div>
             </div>
 
-            <div className="rounded-xl bg-[#FAF9F5] dark:bg-[#0F1513] border border-[#E5E3DB] dark:border-[#25302C] px-3.5 py-2.5 text-xs text-[#3B4A45] dark:text-[#9FB2AA] leading-relaxed space-y-1">
-              <p>
-                <strong className="text-[#101A17] dark:text-[#F2F7F4]">Acuan Resmi KepmenPANRB No. 674 Tahun 2026 (Lampiran II):</strong>{" "}
-                Nilai Ambang Batas Kebutuhan Umum yaitu TWK 65, TIU 80, TKP 166 (total minimal 311/550; 110 soal; durasi 100 menit atau 130 menit khusus disabilitas sensorik netra).
-              </p>
-              <p>
-                Penetapan <strong className="text-[#101A17] dark:text-[#F2F7F4]">Kebutuhan Khusus 2026</strong> mencakup 5 kategori: Cum Laude, Penyandang Disabilitas, Diaspora, Putra/Putri Papua, dan Olahragawan Berprestasi (mengikuti ambang batas khusus pada Lampiran II).
-              </p>
+            {skdEval.checks.length > 0 && (
+              <div className="flex flex-wrap gap-2">
+                {skdEval.checks.map((c) => (
+                  <span
+                    key={c.label}
+                    className={`px-2.5 py-1 rounded-lg text-xs font-bold tabular-nums border ${
+                      c.passed
+                        ? "bg-emerald-50 dark:bg-emerald-950/35 border-emerald-200 dark:border-emerald-800/60 text-emerald-800 dark:text-emerald-300"
+                        : "bg-rose-50 dark:bg-rose-950/35 border-rose-200 dark:border-rose-800/60 text-rose-800 dark:text-rose-300"
+                    }`}
+                  >
+                    {c.label}: {c.actual} / min. {c.required} {c.passed ? "(Lulus)" : "(Kurang)"}
+                  </span>
+                ))}
+              </div>
+            )}
+
+            <div className="rounded-xl bg-[#FAF9F5] dark:bg-[#0F1513] border border-[#E5E3DB] dark:border-[#25302C] px-3.5 py-2.5 text-xs text-[#3B4A45] dark:text-[#9FB2AA] leading-relaxed">
+              <strong className="text-[#101A17] dark:text-[#F2F7F4]">{skdEval.spec.label}:</strong>{" "}
+              {skdEval.spec.note}
             </div>
           </section>
 
@@ -267,6 +313,21 @@ export function CalculatorClient({
                 </>
               )}
             </div>
+
+            <label className="flex items-start gap-2.5 pt-2 border-t border-[#E5E3DB] dark:border-[#25302C] text-xs text-[#3B4A45] dark:text-[#9FB2AA] cursor-pointer">
+              <input
+                type="checkbox"
+                checked={useKdkmpBonus}
+                onChange={(e) => setUseKdkmpBonus(e.target.checked)}
+                className="w-4 h-4 mt-0.5 accent-[#117560] cursor-pointer shrink-0"
+              />
+              <span>
+                <strong className="text-[#101A17] dark:text-[#F2F7F4]">
+                  Tambahan Nilai +10% Maks. SKB (SDM KDKMP / KNMP, TPK &ge; 120):
+                </strong>{" "}
+                sesuai Bagian G angka 6-7 KepmenPANRB 674/2026, nilai SKB ditambah +10 poin (maksimal tetap 100).
+              </span>
+            </label>
           </section>
 
           {/* Rival Simulator */}

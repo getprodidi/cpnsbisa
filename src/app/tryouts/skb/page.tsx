@@ -142,6 +142,8 @@ export default async function TryoutsSkbPage({
                       packageId={pkg.id}
                       label={best ? "Latihan Ulang SKB" : "Mulai Latihan SKB"}
                       forceNew={Boolean(best)}
+                      allowNetraDuration={pkg.durationMinutes === 90}
+                      netraMinutes={120}
                     />
                     <div className="flex flex-wrap items-center gap-2">
                       {pkg.formasi?.slug && SKB_MATERIAL_SLUG_BY_FORMASI[pkg.formasi.slug] && (
