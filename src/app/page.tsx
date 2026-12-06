@@ -4,6 +4,8 @@ import { prisma } from "@/lib/prisma";
 import { getSessionUser } from "@/lib/auth";
 import { LandingNavbar } from "@/components/LandingNavbar";
 import { LandingHeroShowcase } from "@/components/LandingHeroShowcase";
+import { LandingHeroConsole } from "@/components/LandingHeroConsole";
+import { LandingFerruleWalkthrough } from "@/components/LandingFerruleWalkthrough";
 import { LandingPwaInstallSection } from "@/components/LandingPwaInstallSection";
 import { LandingVideoGuideSection } from "@/components/LandingVideoGuideSection";
 import { LandingCountdownStrip } from "@/components/LandingCountdownStrip";
@@ -16,9 +18,11 @@ import { formatReviewerDisplayName, parseReviewTags } from "@/lib/tryout-review"
 import { sanitizeSafeHref } from "@/lib/safe-redirect";
 import {
   CpnsLogoMark,
+  IconAnimatedCheckAll,
   IconBook,
   IconBookmark,
   IconChart,
+  IconExam,
   IconSearch,
 } from "@/components/Icons";
 
@@ -108,7 +112,6 @@ export default async function HomePage() {
   for (const s of subtestCountsRaw) {
     subtestTotals[s.code] = s.topics.reduce((acc, t) => acc + t._count.questions, 0);
   }
-  const maxSubCount = Math.max(...Object.values(subtestTotals), 1);
 
   const skdAkbarCount = packages.filter(
     (p) => p.type === "SKD" && p._count.questions >= 110
@@ -153,8 +156,8 @@ export default async function HomePage() {
       <LandingCountdownStrip schedule={nasionalSchedule} />
 
       <main id="main-content">
-        {/* Hero warm editorial paper band */}
-        <section className="bg-[#FCFBF8] dark:bg-[#101514] border-b border-[#E5E3DB] dark:border-[#25302C]">
+        {/* Hero warm editorial paper band with subtle Uiverse dot matrix + Aether live console */}
+        <section className="bg-[#FCFBF8] dark:bg-[#101514] bg-editorial-dots border-b border-[#E5E3DB] dark:border-[#25302C]">
           <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-10 sm:pt-12 sm:pb-12 space-y-10">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 xl:gap-12 items-center">
               <div className="lg:col-span-7 space-y-5 sm:space-y-6">
@@ -198,7 +201,7 @@ export default async function HomePage() {
                   </a>
                 </div>
 
-                {/* Real DB Proof Metrics Strip */}
+                {/* Real DB Proof Metrics Strip with Aether vertical rules */}
                 <dl className="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-5 mt-2 border-t border-[#E5E3DB] dark:border-[#25302C]">
                   <div>
                     <dt className="text-xs font-medium text-[#525E59] dark:text-[#9FB2AA]">
@@ -235,193 +238,184 @@ export default async function HomePage() {
                 </dl>
               </div>
 
-              {/* Right Visual: Single Glassmorphism Accent Card (R-10 dose cap: 1 element) */}
+              {/* Right Visual: Interactive Aether-Style CAT BKN Live Console (Liquid Glass Dose Cap: 1 Hero Surface) */}
               <div className="lg:col-span-5 flex justify-center lg:justify-end">
-                <div className="w-full max-w-md rounded-2xl bg-white/92 dark:bg-[#131917]/90 backdrop-blur-md border border-[#E5E3DB] dark:border-[#25302C] p-5 sm:p-6 shadow-xs space-y-5">
-                  <div className="flex items-start justify-between gap-3">
-                    <div>
-                      <p className="text-xs font-semibold text-[#525E59] dark:text-[#9FB2AA]">
-                        Distribusi Bank Soal Aktif
-                      </p>
-                      <p className="font-editorial text-3xl sm:text-4xl font-bold tracking-tight text-[#101A17] dark:text-[#F2F7F4] tabular-nums mt-0.5">
-                        {questionCount.toLocaleString("id-ID")} Soal
-                      </p>
-                      <p className="text-xs text-[#525E59] dark:text-[#9FB2AA] mt-0.5">
-                        Siap dikerjakan di {packages.length} paket CAT
-                      </p>
-                    </div>
-                    <span className="px-2.5 py-1 rounded-lg bg-[#F3F2EC] dark:bg-[#1B2320] border border-[#E5E3DB] dark:border-[#25302C] text-[#3B4A45] dark:text-[#D8E2DD] text-[11px] font-semibold">
-                      Data live
-                    </span>
-                  </div>
-
-                  {/* Mini Bar Chart showing real DB question balance */}
-                  <div className="flex items-end gap-3 sm:gap-4 pt-2 px-1 min-h-[136px]">
-                    {(["TWK", "TIU", "TKP", "SKB"] as const).map((code, idx) => {
-                      const val = subtestTotals[code] || 0;
-                      const heightPx = Math.max(28, Math.round((val / maxSubCount) * 88));
-                      const barColor =
-                        idx === 1
-                          ? "bg-[#117560] dark:bg-[#5EEAD4]"
-                          : idx === 2
-                            ? "bg-[#2C4740] dark:bg-[#3A685C]"
-                            : "bg-[#659E8F] dark:bg-[#234A40]";
-                      return (
-                        <div
-                          key={code}
-                          className="flex-1 flex flex-col items-center justify-end gap-1.5"
-                        >
-                          <span className="text-xs font-extrabold tabular-nums text-[#101A17] dark:text-[#F2F7F4]">
-                            {val}
-                          </span>
-                          <div
-                            className={`w-full rounded-t-lg transition-all ${barColor}`}
-                            style={{ height: `${heightPx}px` }}
-                          />
-                          <span className="text-xs font-semibold text-[#525E59] dark:text-[#9FB2AA]">
-                            {code}
-                          </span>
-                        </div>
-                      );
-                    })}
-                  </div>
-
-                  <div className="pt-3 border-t border-[#E5E3DB] dark:border-[#25302C] flex items-center justify-between text-xs">
-                    <span className="text-[#525E59] dark:text-[#9FB2AA] font-medium">
-                      Termasuk {skdAkbarCount} Tryout Akbar 110 Soal + {skdDrillCount} Paket Drill SKD
-                    </span>
-                  </div>
-                </div>
+                <LandingHeroConsole
+                  questionCount={questionCount}
+                  totalPackages={packages.length}
+                  skdAkbarCount={skdAkbarCount}
+                  skdDrillCount={skdDrillCount}
+                  formasiCount={formasiList.length}
+                  subtestTotals={subtestTotals}
+                  ctaHref={primaryCtaHref}
+                />
               </div>
             </div>
 
-            {/* 5-card program strip (unified light cards + subtle botanical wash for Center Anchor, zero jarring black card) */}
-            <div id="program-skd" className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-3.5 items-stretch">
+            {/* Asymmetric Magic UI / Parallax 12-Col Bento Strip */}
+            <div id="program-skd" className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-4 items-stretch">
+              {/* Tall / Anchor Tile (col-span-5): Tryout Akbar SKD 110 Soal with mini CAT grid */}
               <Link
                 href="/tryout-akbar"
-                className="group rounded-2xl bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] p-5 flex flex-col justify-between gap-4 hover:border-[#117560] dark:hover:border-[#6EE0CC]/50 transition-colors"
+                className="md:col-span-2 lg:col-span-5 group rounded-2xl bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] hover:border-[#117560] dark:hover:border-[#6EE0CC]/60 p-5 sm:p-6 flex flex-col justify-between gap-5 transition-colors"
               >
-                <div>
-                  <h2 className="text-sm font-bold text-[#101A17] dark:text-[#F2F7F4] group-hover:text-[#0F6855] dark:group-hover:text-[#6EE0CC]">
-                    Tryout Akbar SKD
-                  </h2>
-                  <p className="text-xs text-[#525E59] dark:text-[#9FB2AA] mt-1 leading-relaxed">
-                    {skdAkbarCount} paket 110 soal penuh dalam 100 menit sesuai aturan BKN.
-                  </p>
+                <div className="flex items-start justify-between gap-3">
+                  <div className="flex items-center gap-2.5">
+                    <span className="w-9 h-9 rounded-xl bg-[#EBF3EF] dark:bg-[#172420] text-[#0F6855] dark:text-[#7FD9C8] inline-flex items-center justify-center shrink-0">
+                      <IconExam className="w-4 h-4" />
+                    </span>
+                    <div>
+                      <span className="block font-mono text-[11px] font-bold uppercase tracking-wider text-[#0F6855] dark:text-[#7FD9C8]">
+                        Simulasi Utama BKN
+                      </span>
+                      <h2 className="text-base sm:text-lg font-extrabold text-[#101A17] dark:text-[#F2F7F4] group-hover:text-[#0F6855] dark:group-hover:text-[#6EE0CC]">
+                        Tryout Akbar SKD ({skdAkbarCount} Paket)
+                      </h2>
+                    </div>
+                  </div>
+                  <span className="px-2.5 py-1 rounded-lg bg-[#EBF3EF] dark:bg-[#172420] text-[#0F6855] dark:text-[#7FD9C8] font-mono text-[11px] font-bold shrink-0">
+                    110 Soal
+                  </span>
                 </div>
-                <div className="rounded-xl bg-[#FAF9F5] dark:bg-[#1B2320] border border-[#E5E3DB] dark:border-[#25302C] p-2.5">
-                  <span className="text-xs font-semibold text-[#0F6855] dark:text-[#7FD9C8] tabular-nums">
-                    30 TWK • 35 TIU • 45 TKP
+
+                {/* Mini 10-number CAT tile matrix preview */}
+                <div className="rounded-xl bg-[#FAF9F5] dark:bg-[#1B2320] border border-[#E5E3DB] dark:border-[#25302C] p-3.5 space-y-2.5">
+                  <div className="grid grid-cols-5 sm:grid-cols-10 gap-1.5" aria-hidden="true">
+                    {Array.from({ length: 10 }, (_, idx) => {
+                      const num = idx + 1;
+                      const tileCls =
+                        num <= 5
+                          ? "bg-[#0369A1] text-white border-[#0369A1]"
+                          : num === 6
+                            ? "bg-[#117560] dark:bg-[#5EEAD4] text-white dark:text-[#0C100F] border-transparent"
+                            : num === 7
+                              ? "bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 border-amber-300 dark:border-amber-700"
+                              : "bg-white dark:bg-[#131917] text-[#525E59] dark:text-[#9FB2AA] border-[#E5E3DB] dark:border-[#25302C]";
+                      return (
+                        <span
+                          key={num}
+                          className={`h-7 rounded-md border font-mono text-[11px] font-bold flex items-center justify-center tabular-nums ${tileCls}`}
+                        >
+                          {num}
+                        </span>
+                      );
+                    })}
+                  </div>
+                  <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#525E59] dark:text-[#9FB2AA]">
+                    <span className="font-mono font-semibold text-[#0F6855] dark:text-[#7FD9C8]">
+                      30 TWK • 35 TIU • 45 TKP
+                    </span>
+                    <span>100 Menit Server Timer</span>
+                  </div>
+                </div>
+
+                <div className="flex items-center justify-between text-xs">
+                  <span className="text-[#3B4A45] dark:text-[#B3C3BC]">
+                    Peringkat adil Attempt #1 &amp; Mode Ketat
+                  </span>
+                  <span className="font-bold text-[#0F6855] dark:text-[#6EE0CC] group-hover:underline">
+                    Ikuti Tryout Akbar
                   </span>
                 </div>
               </Link>
 
-              <Link
-                href={user ? "/tryouts/skd" : "/register"}
-                className="group rounded-2xl bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] p-5 flex flex-col justify-between gap-4 hover:border-[#117560] dark:hover:border-[#6EE0CC]/50 transition-colors"
-              >
-                <div>
-                  <h2 className="text-sm font-bold text-[#101A17] dark:text-[#F2F7F4] group-hover:text-[#0F6855] dark:group-hover:text-[#6EE0CC]">
-                    Drill Fokus Subtes SKD
-                  </h2>
-                  <p className="text-xs text-[#525E59] dark:text-[#9FB2AA] mt-1 leading-relaxed">
-                    {skdDrillCount} paket latihan intensif TWK, TIU (termasuk Figural Visual), dan TKP.
-                  </p>
-                </div>
-                <div className="rounded-xl bg-[#FAF9F5] dark:bg-[#1B2320] border border-[#E5E3DB] dark:border-[#25302C] p-2.5">
-                  <span className="text-xs font-semibold text-[#0F6855] dark:text-[#7FD9C8] tabular-nums">
-                    {skdDrillQuestions.toLocaleString("id-ID")} Soal Drill SKD
-                  </span>
-                </div>
-              </Link>
+              {/* Middle Stacked Column (col-span-4): Cek Formasi 2026 + Drill Subtes */}
+              <div className="lg:col-span-4 grid grid-rows-2 gap-4">
+                <Link
+                  href="/formasi"
+                  className="group rounded-2xl bg-[#EBF3EF] dark:bg-[#172420] border border-[#C6DED4] dark:border-[#2A423A] hover:border-[#117560] dark:hover:border-[#6EE0CC]/60 text-[#101A17] dark:text-[#F2F7F4] p-5 flex flex-col justify-between gap-3 transition-colors"
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="inline-flex items-center gap-2 text-xs font-bold text-[#0F6855] dark:text-[#7FD9C8]">
+                      <IconSearch className="w-4 h-4" />
+                      <span>Radar CASN 2026</span>
+                    </span>
+                    <span className="px-2 py-0.5 rounded-md bg-white dark:bg-[#131917] border border-[#C6DED4] dark:border-[#2A423A] text-[#0F6855] dark:text-[#7FD9C8] text-[11px] font-semibold">
+                      Tanpa login
+                    </span>
+                  </div>
+                  <div>
+                    <h2 className="text-base font-extrabold leading-snug group-hover:text-[#0F6855] dark:group-hover:text-[#6EE0CC]">
+                      Cek 21.429 Formasi &amp; Pelamar BKN
+                    </h2>
+                    <p className="text-xs text-[#3B4A45] dark:text-[#B3C3BC] mt-1 leading-relaxed">
+                      Filter instansi, jurusan, estimasi gaji, rasio keketatan, dan impor syarat berkas.
+                    </p>
+                  </div>
+                </Link>
 
-              {/* Card 3: Soft Botanical Wash Anchor -> Cek Formasi CASN 2026 */}
-              <Link
-                href="/formasi"
-                className="group rounded-2xl bg-[#EBF3EF] dark:bg-[#172420] border border-[#C6DED4] dark:border-[#2A423A] hover:border-[#117560] dark:hover:border-[#6EE0CC]/60 text-[#101A17] dark:text-[#F2F7F4] p-5 flex flex-col justify-between gap-4 transition-colors"
-              >
-                <div className="flex items-center justify-between gap-2">
-                  <span className="w-8 h-8 rounded-lg bg-white dark:bg-[#131917] border border-[#C6DED4] dark:border-[#2A423A] text-[#0F6855] dark:text-[#6EE0CC] inline-flex items-center justify-center shrink-0">
-                    <IconSearch className="w-4 h-4" />
-                  </span>
-                  <span className="px-2 py-0.5 rounded-md bg-white dark:bg-[#131917] border border-[#C6DED4] dark:border-[#2A423A] text-[#0F6855] dark:text-[#7FD9C8] text-[11px] font-semibold">
-                    Tanpa login
-                  </span>
-                </div>
-                <div className="space-y-1">
-                  <h2 className="text-sm font-bold leading-snug text-[#101A17] dark:text-[#F2F7F4] group-hover:text-[#0F6855] dark:group-hover:text-[#6EE0CC] transition-colors">
-                    Cek 21.429 Formasi CASN 2026
-                  </h2>
-                  <p className="text-xs text-[#3B4A45] dark:text-[#B3C3BC] leading-relaxed">
-                    Filter jurusan, instansi, estimasi gaji, dan syarat dokumen.
-                  </p>
-                </div>
-                <span className="text-xs font-bold text-[#0F6855] dark:text-[#6EE0CC] group-hover:underline">
-                  Buka pencari formasi
-                </span>
-              </Link>
-
-              {/* Card 4: Real Passing Grade SKD Breakdown */}
-              <div className="rounded-2xl bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] p-5 flex flex-col justify-between gap-3">
-                <div>
-                  <p className="text-xs font-semibold text-[#525E59] dark:text-[#9FB2AA]">
-                    Ambang Batas SKD
-                  </p>
-                  <p className="font-editorial text-2xl font-bold tabular-nums text-[#101A17] dark:text-[#F2F7F4] mt-0.5">
-                    311+ Poin
-                  </p>
-                  <p className="text-[11px] text-[#525E59] dark:text-[#9FB2AA]">
-                    KepmenPANRB 674/2026
-                  </p>
-                </div>
-                <ul className="space-y-1.5 text-xs pt-2 border-t border-[#E5E3DB] dark:border-[#25302C]">
-                  <li className="flex items-center justify-between">
-                    <span className="inline-flex items-center gap-1.5 text-[#3B4A45] dark:text-[#B3C3BC]">
-                      <span aria-hidden="true" className="w-2 h-2 rounded-full bg-[#117560]" />
-                      TWK (30 soal)
+                <Link
+                  href={user ? "/tryouts/skd" : "/register"}
+                  className="group rounded-2xl bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] hover:border-[#117560] dark:hover:border-[#6EE0CC]/50 p-5 flex flex-col justify-between gap-3 transition-colors"
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <h2 className="text-base font-extrabold text-[#101A17] dark:text-[#F2F7F4] group-hover:text-[#0F6855] dark:group-hover:text-[#6EE0CC]">
+                      Drill Fokus Subtes SKD
+                    </h2>
+                    <span className="px-2 py-0.5 rounded-md bg-[#FAF9F5] dark:bg-[#1B2320] border border-[#E5E3DB] dark:border-[#25302C] text-[#0F6855] dark:text-[#7FD9C8] font-mono text-[11px] font-bold tabular-nums">
+                      {skdDrillCount} Paket
                     </span>
-                    <span className="font-bold tabular-nums">65 / 150</span>
-                  </li>
-                  <li className="flex items-center justify-between">
-                    <span className="inline-flex items-center gap-1.5 text-[#3B4A45] dark:text-[#B3C3BC]">
-                      <span aria-hidden="true" className="w-2 h-2 rounded-full bg-[#528C7E]" />
-                      TIU (35 soal)
-                    </span>
-                    <span className="font-bold tabular-nums">80 / 175</span>
-                  </li>
-                  <li className="flex items-center justify-between">
-                    <span className="inline-flex items-center gap-1.5 text-[#3B4A45] dark:text-[#B3C3BC]">
-                      <span aria-hidden="true" className="w-2 h-2 rounded-full bg-[#2C3C37] dark:bg-[#9FB2AA]" />
-                      TKP (45 soal)
-                    </span>
-                    <span className="font-bold tabular-nums">166 / 225</span>
-                  </li>
-                </ul>
+                  </div>
+                  <p className="text-xs text-[#525E59] dark:text-[#9FB2AA] leading-relaxed">
+                    {skdDrillQuestions.toLocaleString("id-ID")} soal intensif TWK, TIU Figural Matriks 3×3, dan TKP.
+                  </p>
+                </Link>
               </div>
 
-              <Link
-                href={user ? "/tryouts/skb" : "/register"}
-                className="sm:col-span-2 lg:col-span-2 xl:col-span-1 group rounded-2xl bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] p-5 flex flex-col justify-between gap-4 hover:border-[#117560] dark:hover:border-[#6EE0CC]/50 transition-colors"
-              >
-                <div>
-                  <h2 className="text-sm font-bold text-[#101A17] dark:text-[#F2F7F4] group-hover:text-[#0F6855] dark:group-hover:text-[#6EE0CC]">
-                    {formasiList.length} Formasi SKB
-                  </h2>
-                  <p className="text-xs text-[#525E59] dark:text-[#9FB2AA] mt-1 leading-relaxed">
-                    Prakom, Guru, Perawat, Bidan, Dokter, Hukum, Humas, Arsiparis.
+              {/* Right Stacked Column (col-span-3): Ambang Batas 311+ + 22 Formasi SKB */}
+              <div className="lg:col-span-3 grid grid-rows-2 gap-4">
+                <div className="rounded-2xl bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] p-5 flex flex-col justify-between gap-2.5">
+                  <div className="flex items-baseline justify-between gap-2">
+                    <div>
+                      <p className="text-[11px] font-semibold text-[#525E59] dark:text-[#9FB2AA]">
+                        Ambang Batas SKD
+                      </p>
+                      <p className="font-editorial text-2xl font-bold tabular-nums text-[#101A17] dark:text-[#F2F7F4]">
+                        311+ Poin
+                      </p>
+                    </div>
+                    <span className="font-mono text-[10px] font-semibold text-[#0F6855] dark:text-[#7FD9C8]">
+                      674/2026
+                    </span>
+                  </div>
+                  <ul className="space-y-1 text-xs pt-2 border-t border-[#E5E3DB] dark:border-[#25302C]">
+                    <li className="flex items-center justify-between">
+                      <span className="text-[#3B4A45] dark:text-[#B3C3BC]">TWK (30 soal)</span>
+                      <span className="font-mono font-bold tabular-nums">65 / 150</span>
+                    </li>
+                    <li className="flex items-center justify-between">
+                      <span className="text-[#3B4A45] dark:text-[#B3C3BC]">TIU (35 soal)</span>
+                      <span className="font-mono font-bold tabular-nums">80 / 175</span>
+                    </li>
+                    <li className="flex items-center justify-between">
+                      <span className="text-[#3B4A45] dark:text-[#B3C3BC]">TKP (45 soal)</span>
+                      <span className="font-mono font-bold tabular-nums">166 / 225</span>
+                    </li>
+                  </ul>
+                </div>
+
+                <Link
+                  href={user ? "/tryouts/skb" : "/register"}
+                  className="group rounded-2xl bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] hover:border-[#117560] dark:hover:border-[#6EE0CC]/50 p-5 flex flex-col justify-between gap-3 transition-colors"
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <h2 className="text-base font-extrabold text-[#101A17] dark:text-[#F2F7F4] group-hover:text-[#0F6855] dark:group-hover:text-[#6EE0CC]">
+                      {formasiList.length} Formasi SKB
+                    </h2>
+                    <span className="text-xs font-semibold text-[#0F6855] dark:text-[#7FD9C8]">
+                      Siap Dilatih
+                    </span>
+                  </div>
+                  <p className="text-xs text-[#525E59] dark:text-[#9FB2AA] leading-relaxed">
+                    Prakom, Guru, Perawat, Bidan, Dokter, Hukum, Humas, Arsiparis, dan 14 rumpun lainnya.
                   </p>
-                </div>
-                <div className="rounded-xl bg-[#FAF9F5] dark:bg-[#1B2320] border border-[#E5E3DB] dark:border-[#25302C] px-3 py-2 text-center">
-                  <span className="text-xs font-semibold text-[#0F6855] dark:text-[#7FD9C8]">
-                    22 Rumpun Teknis SKB
-                  </span>
-                </div>
-              </Link>
+                </Link>
+              </div>
             </div>
           </div>
         </section>
 
-        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 space-y-12 sm:space-y-16 py-10 sm:py-14">
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 space-y-12 sm:space-y-14 py-10 sm:py-12">
           {/* Live announcement notice strip (Tallyhand soft wash banner) */}
           {latestAnnouncement && (
             <section
@@ -495,6 +489,12 @@ export default async function HomePage() {
             </div>
           </section>
 
+          {/* High-Contrast Dark 3-Step Product Walkthrough Band (Ferrule pattern) */}
+        </div>
+
+        <LandingFerruleWalkthrough formasiCount={formasiList.length} ctaHref={primaryCtaHref} />
+
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 space-y-12 sm:space-y-16 py-10 sm:py-14">
           {/* Interactive CAT preview */}
           <section id="pratinjau-cat">
             <LandingHeroShowcase
@@ -522,12 +522,86 @@ export default async function HomePage() {
             />
           </section>
 
-          {/* Supporting tools grid (uniform crisp white cards with pine icon containers) */}
-          <section>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          {/* Supporting tools asymmetric 12-col Bento Grid (Parallax + Magic UI pattern) */}
+          <section className="space-y-5">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+              <div className="space-y-1">
+                <p className="text-xs font-semibold text-[#0F6855] dark:text-[#6EE0CC]">
+                  Ekosistem Belajar Lengkap
+                </p>
+                <h2 className="font-editorial text-2xl sm:text-3xl font-bold tracking-[-0.015em] text-[#101A17] dark:text-[#F2F7F4]">
+                  Semua alat persiapan dalam satu alur.
+                </h2>
+              </div>
+              <span className="text-xs text-[#525E59] dark:text-[#9FB2AA]">
+                Kisi-kisi publik tanpa login + ruang latihan terstruktur
+              </span>
+            </div>
+
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
+              {/* Bento Tile 1 (Wide 7 cols): Kisi-kisi Resmi Publik */}
+              <Link
+                href="/kisi-kisi"
+                className="lg:col-span-7 group rounded-2xl bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] hover:border-[#117560] dark:hover:border-[#6EE0CC]/50 p-6 flex flex-col justify-between gap-5 transition-colors"
+              >
+                <div className="flex items-center justify-between gap-3">
+                  <span className="inline-flex items-center gap-2 text-xs font-semibold text-[#0F6855] dark:text-[#6EE0CC]">
+                    <span className="w-9 h-9 rounded-xl bg-[#EBF3EF] dark:bg-[#172420] inline-flex items-center justify-center">
+                      <IconBook className="w-4 h-4" />
+                    </span>
+                    <span>Kisi-kisi Resmi Publik</span>
+                  </span>
+                  <span className="px-2.5 py-0.5 rounded-md bg-[#EBF3EF] dark:bg-[#172420] text-[#0F6855] dark:text-[#7FD9C8] text-[11px] font-semibold">
+                    Tanpa login
+                  </span>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-12 gap-4 items-end">
+                  <div className="sm:col-span-7 space-y-1.5">
+                    <p className="font-editorial text-2xl sm:text-3xl font-bold tabular-nums text-[#101A17] dark:text-[#F2F7F4] group-hover:text-[#0F6855] dark:group-hover:text-[#6EE0CC] transition-colors">
+                      {materialCount} Modul Rangkuman
+                    </p>
+                    <p className="text-xs sm:text-[13px] text-[#3B4A45] dark:text-[#B3C3BC] leading-relaxed">
+                      Materi terstruktur TWK, TIU, TKP, dan {formasiList.length} formasi SKB lengkap
+                      dengan daftar isi sticky dan progress baca.
+                    </p>
+                  </div>
+                  <div className="sm:col-span-5 grid grid-cols-2 gap-1.5">
+                    {[
+                      { k: "TWK", v: "Pancasila & UUD" },
+                      { k: "TIU", v: "Silogisme & Matriks" },
+                      { k: "TKP", v: "Anti-Radikalisme" },
+                      { k: "SKB", v: "22 Rumpun Jabatan" },
+                    ].map((sub) => (
+                      <div
+                        key={sub.k}
+                        className="rounded-xl bg-[#FAF9F5] dark:bg-[#1B2320] border border-[#E5E3DB] dark:border-[#25302C] px-2.5 py-2"
+                      >
+                        <p className="font-mono text-[10px] font-bold text-[#0F6855] dark:text-[#7FD9C8]">
+                          {sub.k}
+                        </p>
+                        <p className="text-[11px] font-medium text-[#24322D] dark:text-[#D8E2DD] truncate">
+                          {sub.v}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="flex items-center justify-between pt-3 border-t border-[#E5E3DB] dark:border-[#25302C] text-xs">
+                  <span className="text-[#525E59] dark:text-[#9FB2AA]">
+                    Format artikel editorial Source Serif 4
+                  </span>
+                  <span className="font-bold text-[#0F6855] dark:text-[#6EE0CC] group-hover:underline">
+                    Baca rangkuman gratis
+                  </span>
+                </div>
+              </Link>
+
+              {/* Bento Tile 2 (5 cols): Peluang Jurusan */}
               <Link
                 href="/peluang-jurusan"
-                className="group rounded-2xl bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] hover:border-[#117560] dark:hover:border-[#6EE0CC]/50 p-6 flex flex-col justify-between gap-5 transition-colors"
+                className="lg:col-span-5 group rounded-2xl bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] hover:border-[#117560] dark:hover:border-[#6EE0CC]/50 p-6 flex flex-col justify-between gap-5 transition-colors"
               >
                 <div className="flex items-center justify-between gap-2">
                   <span className="w-9 h-9 rounded-xl bg-[#EBF3EF] dark:bg-[#172420] text-[#0F6855] dark:text-[#6EE0CC] inline-flex items-center justify-center">
@@ -537,43 +611,140 @@ export default async function HomePage() {
                     Tanpa login
                   </span>
                 </div>
-                <div>
-                  <p className="text-xs font-medium text-[#525E59] dark:text-[#9FB2AA]">
-                    Cek Peluang Jurusan
-                  </p>
-                  <p className="font-editorial text-2xl font-bold mt-1 text-[#101A17] dark:text-[#F2F7F4] group-hover:text-[#0F6855] dark:group-hover:text-[#6EE0CC] transition-colors">
-                    Analisis Jurusan
-                  </p>
-                  <p className="text-xs text-[#3B4A45] dark:text-[#B3C3BC] mt-2 leading-relaxed">
-                    Masukkan jurusan kuliahmu untuk lihat jumlah formasi terbuka, kisaran gaji, dan instansi tujuan.
-                  </p>
-                  <p className="text-xs font-bold text-[#0F6855] dark:text-[#6EE0CC] mt-3 group-hover:underline">
-                    Cek peluang jurusanmu
-                  </p>
-                </div>
-              </Link>
 
-              <Link
-                href={user ? "/daily" : "/register"}
-                className="group rounded-2xl bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] hover:border-[#117560] dark:hover:border-[#6EE0CC]/50 p-6 flex flex-col justify-between gap-5 transition-colors"
-              >
-                <span className="w-9 h-9 rounded-xl bg-[#EBF3EF] dark:bg-[#172420] text-[#0F6855] dark:text-[#6EE0CC] inline-flex items-center justify-center">
-                  <IconBookmark className="w-4 h-4" />
-                </span>
                 <div className="space-y-3">
                   <div>
                     <p className="text-xs font-medium text-[#525E59] dark:text-[#9FB2AA]">
-                      Kuis Harian &amp; Flashcard
+                      Cek Peluang Jurusan
                     </p>
-                    <p className="font-editorial text-2xl font-bold tabular-nums mt-1 text-[#101A17] dark:text-[#F2F7F4] group-hover:text-[#0F6855] dark:group-hover:text-[#6EE0CC] transition-colors">
-                      5 + 52
+                    <p className="font-editorial text-2xl font-bold mt-1 text-[#101A17] dark:text-[#F2F7F4] group-hover:text-[#0F6855] dark:group-hover:text-[#6EE0CC] transition-colors">
+                      Analisis Kualifikasi
                     </p>
-                    <p className="text-xs text-[#3B4A45] dark:text-[#B3C3BC] mt-2 leading-relaxed">
-                      Latihan singkat 5 soal tiap hari untuk jaga streak plus 52 kartu hafalan cepat.
+                    <p className="text-xs text-[#3B4A45] dark:text-[#B3C3BC] mt-1.5 leading-relaxed">
+                      Ketik jurusan kuliahmu untuk lihat jumlah formasi terbuka, kisaran gaji, dan
+                      instansi tujuan.
                     </p>
                   </div>
-                  <div className="flex flex-wrap gap-1.5 pt-1">
-                    {["Kuis 5 Menit", "Flashcard", "Drill Salah"].map((tag) => (
+
+                  <div className="flex flex-wrap gap-1.5">
+                    {["S-1 Teknik Informatika", "S-1 Ilmu Hukum", "S-1 Akuntansi"].map((jur) => (
+                      <span
+                        key={jur}
+                        className="px-2.5 py-1 rounded-lg bg-[#FAF9F5] dark:bg-[#1B2320] border border-[#E5E3DB] dark:border-[#25302C] text-[11px] font-medium text-[#3B4A45] dark:text-[#D8E2DD]"
+                      >
+                        {jur}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+
+                <p className="text-xs font-bold text-[#0F6855] dark:text-[#6EE0CC] group-hover:underline">
+                  Cek peluang jurusanmu
+                </p>
+              </Link>
+
+              {/* Bento Tile 3 (5 cols): Kalkulator SKD 40% + SKB 60% */}
+              <Link
+                href={user ? "/calculator" : "/register"}
+                className="lg:col-span-5 group rounded-2xl bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] hover:border-[#117560] dark:hover:border-[#6EE0CC]/50 p-6 flex flex-col justify-between gap-5 transition-colors"
+              >
+                <div className="flex items-center justify-between">
+                  <span className="w-9 h-9 rounded-xl bg-[#EBF3EF] dark:bg-[#172420] text-[#0F6855] dark:text-[#6EE0CC] inline-flex items-center justify-center">
+                    <IconChart className="w-4 h-4" />
+                  </span>
+                  <span className="font-mono text-[11px] font-bold text-[#0F6855] dark:text-[#7FD9C8]">
+                    Bobot Resmi BKN
+                  </span>
+                </div>
+
+                <div className="space-y-3">
+                  <div>
+                    <p className="text-xs font-medium text-[#525E59] dark:text-[#9FB2AA]">
+                      Kalkulator Nilai Akhir &amp; Ranking 3×
+                    </p>
+                    <p className="font-editorial text-2xl font-bold tabular-nums mt-1 text-[#101A17] dark:text-[#F2F7F4] group-hover:text-[#0F6855] dark:group-hover:text-[#6EE0CC] transition-colors">
+                      40% SKD + 60% SKB
+                    </p>
+                    <p className="text-xs text-[#3B4A45] dark:text-[#B3C3BC] mt-1.5 leading-relaxed">
+                      Simulasikan target nilai SKB dan cek peluang kelulusan akhir formasi pilihanmu.
+                    </p>
+                  </div>
+
+                  {/* Proportional split bar */}
+                  <div className="space-y-1.5">
+                    <div className="h-2.5 rounded-full bg-[#F3F2EC] dark:bg-[#1B2320] overflow-hidden flex gap-0.5">
+                      <div className="w-[40%] h-full bg-[#528C7E] rounded-l-full" />
+                      <div className="w-[60%] h-full bg-[#117560] dark:bg-[#5EEAD4] rounded-r-full" />
+                    </div>
+                    <div className="flex justify-between font-mono text-[10px] font-semibold text-[#525E59] dark:text-[#9FB2AA]">
+                      <span>40% SKD (Skor/550)</span>
+                      <span className="text-[#0F6855] dark:text-[#7FD9C8]">60% SKB (Skor/100)</span>
+                    </div>
+                  </div>
+                </div>
+
+                <p className="text-xs font-bold text-[#0F6855] dark:text-[#6EE0CC] group-hover:underline">
+                  Simulasikan target nilai SKB
+                </p>
+              </Link>
+
+              {/* Bento Tile 4 (Wide 7 cols): Daily 5 + Flashcards with Daybook/Recall Room preview */}
+              <Link
+                href={user ? "/daily" : "/register"}
+                className="lg:col-span-7 group rounded-2xl bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] hover:border-[#117560] dark:hover:border-[#6EE0CC]/50 p-6 flex flex-col justify-between gap-5 transition-colors"
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <span className="inline-flex items-center gap-2 text-xs font-semibold text-[#0F6855] dark:text-[#6EE0CC]">
+                    <span className="w-9 h-9 rounded-xl bg-[#EBF3EF] dark:bg-[#172420] inline-flex items-center justify-center">
+                      <IconBookmark className="w-4 h-4" />
+                    </span>
+                    <span>Kuis Harian, Flashcard &amp; Duel 1v1</span>
+                  </span>
+                  <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#0F6855] dark:text-[#7FD9C8]">
+                    <IconAnimatedCheckAll className="w-4 h-4" />
+                    <span>Jaga Streak Harian</span>
+                  </span>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-12 gap-4 items-center">
+                  <div className="sm:col-span-7 space-y-1.5">
+                    <p className="font-editorial text-2xl sm:text-3xl font-bold tabular-nums text-[#101A17] dark:text-[#F2F7F4] group-hover:text-[#0F6855] dark:group-hover:text-[#6EE0CC] transition-colors">
+                      5 Soal Harian + 52 Kartu
+                    </p>
+                    <p className="text-xs sm:text-[13px] text-[#3B4A45] dark:text-[#B3C3BC] leading-relaxed">
+                      Latihan cepat 3 menit setiap hari, hafalan UUD &amp; perundang-undangan gaya
+                      flashcard, plus mode mabar Duel 1v1 berwaktu.
+                    </p>
+                  </div>
+
+                  {/* Mini Daybook 7-day consistency preview */}
+                  <div className="sm:col-span-5 rounded-xl bg-[#FAF9F5] dark:bg-[#1B2320] border border-[#E5E3DB] dark:border-[#25302C] p-3.5 space-y-2.5">
+                    <div className="flex items-center justify-between text-[11px] font-semibold">
+                      <span className="text-[#3B4A45] dark:text-[#D8E2DD]">Konsistensi 7 Hari</span>
+                      <span className="font-mono text-[#0F6855] dark:text-[#7FD9C8]">5 / 7 aktif</span>
+                    </div>
+                    <div className="grid grid-cols-7 gap-1.5" aria-hidden="true">
+                      {["S", "S", "R", "K", "J", "S", "M"].map((day, idx) => (
+                        <div key={idx} className="flex flex-col items-center gap-1">
+                          <span
+                            className={`w-full h-6 rounded-md border ${
+                              idx < 5
+                                ? "bg-[#117560] border-[#117560] dark:bg-[#5EEAD4] dark:border-[#5EEAD4]"
+                                : "bg-white dark:bg-[#131917] border-[#E5E3DB] dark:border-[#25302C]"
+                            }`}
+                          />
+                          <span className="font-mono text-[10px] text-[#525E59] dark:text-[#9FB2AA]">
+                            {day}
+                          </span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+
+                <div className="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-[#E5E3DB] dark:border-[#25302C]">
+                  <div className="flex flex-wrap gap-1.5">
+                    {["Kuis 5 Menit", "Flashcard 1-4", "Drill Salah", "Duel 1v1"].map((tag) => (
                       <span
                         key={tag}
                         className="px-2 py-0.5 rounded-md bg-[#F3F2EC] dark:bg-[#1B2320] text-[#3B4A45] dark:text-[#D8E2DD] text-[11px] font-medium"
@@ -582,54 +753,9 @@ export default async function HomePage() {
                       </span>
                     ))}
                   </div>
-                </div>
-              </Link>
-
-              <Link
-                href={user ? "/calculator" : "/register"}
-                className="group rounded-2xl bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] hover:border-[#117560] dark:hover:border-[#6EE0CC]/50 p-6 flex flex-col justify-between gap-5 transition-colors"
-              >
-                <span className="w-9 h-9 rounded-xl bg-[#EBF3EF] dark:bg-[#172420] text-[#0F6855] dark:text-[#6EE0CC] inline-flex items-center justify-center">
-                  <IconChart className="w-4 h-4" />
-                </span>
-                <div className="space-y-3">
-                  <div>
-                    <p className="text-xs font-medium text-[#525E59] dark:text-[#9FB2AA]">
-                      Kalkulator Nilai Akhir
-                    </p>
-                    <p className="font-editorial text-2xl font-bold tabular-nums mt-1 text-[#101A17] dark:text-[#F2F7F4] group-hover:text-[#0F6855] dark:group-hover:text-[#6EE0CC] transition-colors">
-                      40% + 60%
-                    </p>
-                    <p className="text-xs text-[#3B4A45] dark:text-[#B3C3BC] mt-2 leading-relaxed">
-                      Hitung bobot integrasi SKD 40% dan SKB 60% untuk simulasi target nilai akhir.
-                    </p>
-                  </div>
-                  <p className="text-xs font-bold text-[#0F6855] dark:text-[#6EE0CC] group-hover:underline">
-                    Simulasikan target nilai SKB
-                  </p>
-                </div>
-              </Link>
-
-              <Link
-                href="/kisi-kisi"
-                className="group rounded-2xl bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] hover:border-[#117560] dark:hover:border-[#6EE0CC]/50 p-6 flex flex-col justify-between gap-5 transition-colors"
-              >
-                <span className="w-9 h-9 rounded-xl bg-[#EBF3EF] dark:bg-[#172420] text-[#0F6855] dark:text-[#6EE0CC] inline-flex items-center justify-center">
-                  <IconBook className="w-4 h-4" />
-                </span>
-                <div>
-                  <p className="text-xs font-medium text-[#525E59] dark:text-[#9FB2AA]">
-                    Kisi-kisi Resmi Publik
-                  </p>
-                  <p className="font-editorial text-2xl font-bold tabular-nums mt-1 text-[#101A17] dark:text-[#F2F7F4] group-hover:text-[#0F6855] dark:group-hover:text-[#6EE0CC] transition-colors">
-                    {materialCount} Modul
-                  </p>
-                  <p className="text-xs text-[#3B4A45] dark:text-[#B3C3BC] mt-2 leading-relaxed">
-                    Rangkuman TWK, TIU, TKP, dan {formasiList.length} formasi SKB bebas dibaca tanpa login.
-                  </p>
-                  <p className="text-xs font-bold text-[#0F6855] dark:text-[#6EE0CC] mt-3 group-hover:underline">
-                    Baca rangkuman gratis
-                  </p>
+                  <span className="text-xs font-bold text-[#0F6855] dark:text-[#6EE0CC] group-hover:underline">
+                    Mulai Kuis Harian
+                  </span>
                 </div>
               </Link>
             </div>

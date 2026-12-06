@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { IconCheckCircle, IconClock, IconChat, IconTrophy } from "./Icons";
+import { IconAnimatedCheckAll, IconChat, IconCheckCircle, IconClock, IconTrophy } from "./Icons";
 
 interface SampleQuestionData {
   subtestCode: string;
@@ -130,7 +130,10 @@ export function LandingHeroShowcase({
                           {opt.content}
                         </span>
                         {pickedLabel && isRight && (
-                          <span className="text-xs font-bold shrink-0">Benar (+5)</span>
+                          <span className="inline-flex items-center gap-1 text-xs font-bold shrink-0">
+                            <IconAnimatedCheckAll className="w-4 h-4" />
+                            <span>Benar (+5)</span>
+                          </span>
                         )}
                       </button>
                     );
@@ -138,10 +141,19 @@ export function LandingHeroShowcase({
                 </div>
               )}
 
-              {pickedLabel && sampleQuestion && (
+              {pickedLabel && sampleQuestion ? (
                 <div className="text-xs sm:text-sm text-[#24322D] dark:text-[#D8E2DD] bg-[#EBF3EF] dark:bg-[#172420] border-l-[3px] border-[#117560] dark:border-[#6EE0CC] px-4 py-3 rounded-r-xl leading-[1.72]">
                   <strong className="text-[#101A17] dark:text-[#F2F7F4]">Pembahasan Resmi:</strong>{" "}
                   {sampleQuestion.explanation}
+                </div>
+              ) : (
+                <div className="rounded-xl bg-[#FAF9F5] dark:bg-[#1B2320] border border-[#E5E3DB] dark:border-[#25302C] px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#525E59] dark:text-[#9FB2AA]">
+                  <span>Di ruang ujian penuh mendukung pintasan keyboard:</span>
+                  <div className="flex flex-wrap items-center gap-2 font-mono">
+                    <span>[A-E] Pilih</span>
+                    <span>[R] Ragu</span>
+                    <span>[Z] Undo</span>
+                  </div>
                 </div>
               )}
             </div>

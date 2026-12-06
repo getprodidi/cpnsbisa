@@ -286,3 +286,73 @@ export function IconDuel({ className = "w-5 h-5" }: IconProps) {
     </svg>
   );
 }
+
+/* Material Line Icons (line-md) SMIL self-contained animated icons - MIT Licence (cyberalien/line-md) */
+export function IconAnimatedCheckAll({ className = "w-5 h-5" }: IconProps) {
+  const maskId = React.useId();
+  return (
+    <svg className={className} viewBox="0 0 24 24" aria-hidden="true">
+      <defs>
+        <mask id={maskId}>
+          <g fill="none" strokeDasharray="24" strokeLinecap="round" strokeLinejoin="round">
+            <path stroke="#fff" strokeWidth="2" d="M2 13.5l4 4l10.75 -10.75">
+              <animate fill="freeze" attributeName="stroke-dashoffset" dur="0.45s" values="24;0" />
+            </path>
+            <path stroke="#000" strokeDashoffset="24" strokeWidth="6" d="M7.5 13.5l4 4l10.75 -10.75">
+              <animate fill="freeze" attributeName="stroke-dashoffset" begin="0.45s" dur="0.3s" to="0" />
+            </path>
+          </g>
+        </mask>
+      </defs>
+      <path fill="currentColor" d="M0 0h24v24H0z" mask={`url(#${maskId})`} />
+      <path
+        fill="none"
+        stroke="currentColor"
+        strokeDasharray="24"
+        strokeDashoffset="24"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        strokeWidth="2"
+        d="M7.5 13.5l4 4l10.75 -10.75"
+      >
+        <animate fill="freeze" attributeName="stroke-dashoffset" begin="0.45s" dur="0.3s" to="0" />
+      </path>
+    </svg>
+  );
+}
+
+export function IconAnimatedBriefcaseCheck({ className = "w-5 h-5" }: IconProps) {
+  const maskId = React.useId();
+  return (
+    <svg className={className} viewBox="0 0 24 24" aria-hidden="true">
+      <defs>
+        <mask id={maskId}>
+          <g fill="none" stroke="#fff" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2">
+            <path strokeDasharray="64" d="M9 7h11c0.55 0 1 0.45 1 1v11c0 0.55 -0.45 1 -1 1h-16c-0.55 0 -1 -0.45 -1 -1v-11c0 -0.55 0.45 -1 1 -1Z">
+              <animate fill="freeze" attributeName="stroke-dashoffset" dur="0.5s" values="64;0" />
+            </path>
+            <path strokeDasharray="16" strokeDashoffset="16" d="M9 7v-3c0 -0.55 0.45 -1 1 -1h4c0.55 0 1 0.45 1 1v3">
+              <animate fill="freeze" attributeName="stroke-dashoffset" begin="0.5s" dur="0.25s" to="0" />
+            </path>
+          </g>
+          <path d="M19 13c3.31 0 6 2.69 6 6c0 3.31 -2.69 6 -6 6c-3.31 0 -6 -2.69 -6 -6c0 -3.31 2.69 -6 6 -6Z" opacity="0">
+            <set fill="freeze" attributeName="opacity" begin="0.8s" to="1" />
+          </path>
+        </mask>
+      </defs>
+      <path fill="currentColor" d="M0 0h24v24H0z" mask={`url(#${maskId})`} />
+      <path
+        fill="none"
+        stroke="currentColor"
+        strokeDasharray="10"
+        strokeDashoffset="10"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        strokeWidth="2"
+        d="M16 19l1.75 1.75l3.75 -3.75"
+      >
+        <animate fill="freeze" attributeName="stroke-dashoffset" begin="0.8s" dur="0.2s" to="0" />
+      </path>
+    </svg>
+  );
+}

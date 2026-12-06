@@ -1,0 +1,260 @@
+"use client";
+
+import React, { useState } from "react";
+import Link from "next/link";
+import { IconAnimatedCheckAll, IconShield } from "./Icons";
+
+interface LandingHeroConsoleProps {
+  questionCount: number;
+  totalPackages: number;
+  skdAkbarCount: number;
+  skdDrillCount: number;
+  formasiCount: number;
+  subtestTotals: Record<string, number>;
+  ctaHref: string;
+}
+
+const SUBTEST_META: Array<{
+  code: "TWK" | "TIU" | "TKP" | "SKB";
+  name: string;
+  target: string;
+}> = [
+  { code: "TWK", name: "Wawasan Kebangsaan", target: "PG 65 / 150" },
+  { code: "TIU", name: "Intelegensia Umum", target: "PG 80 / 175" },
+  { code: "TKP", name: "Karakteristik Pribadi", target: "PG 166 / 225" },
+  { code: "SKB", name: "22 Rumpun Jabatan", target: "Bobot 60%" },
+];
+
+export function LandingHeroConsole({
+  questionCount,
+  totalPackages,
+  skdAkbarCount,
+  skdDrillCount,
+  formasiCount,
+  subtestTotals,
+  ctaHref,
+}: LandingHeroConsoleProps) {
+  const [tab, setTab] = useState<"distribusi" | "proktor">("distribusi");
+  const [strictPreview, setStrictPreview] = useState(true);
+
+  const safeTotal = Math.max(1, questionCount);
+  const maxVal = Math.max(
+    1,
+    subtestTotals.TWK || 0,
+    subtestTotals.TIU || 0,
+    subtestTotals.TKP || 0,
+    subtestTotals.SKB || 0
+  );
+
+  return (
+    <div className="w-full max-w-[460px] thinkui-console-glass rounded-2xl border border-[#253530] text-[#F2F7F4] overflow-hidden">
+      {/* Top Console Header (Adapted from Aether console header) */}
+      <div className="px-4 sm:px-5 h-12 border-b border-[#22302B] flex items-center justify-between gap-2">
+        <div className="flex items-center gap-2 min-w-0">
+          <span className="font-mono text-xs font-bold tracking-tight text-[#F2F7F4] truncate">
+            CAT BKN Console
+          </span>
+          <span className="hidden sm:inline-block font-mono text-[11px] text-[#9FB2AA]">
+            v2.7 / prod-2026
+          </span>
+        </div>
+        <div className="flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-[#172420] border border-[#28443C] shrink-0">
+          <span aria-hidden="true" className="w-1.5 h-1.5 rounded-full bg-[#5EEAD4]" />
+          <span className="font-mono text-[10px] font-bold tracking-wider text-[#5EEAD4]">
+            LIVE • GRATIS
+          </span>
+        </div>
+      </div>
+
+      {/* Mode Switcher */}
+      <div className="px-4 sm:px-5 pt-3.5">
+        <div
+          role="tablist"
+          aria-label="Mode tampilan konsol CAT"
+          className="grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-[#0A0F0E] border border-[#1F2C28]"
+        >
+          <button
+            type="button"
+            role="tab"
+            aria-selected={tab === "distribusi"}
+            onClick={() => setTab("distribusi")}
+            className={`min-h-[36px] rounded-lg text-xs font-semibold transition-colors ${
+              tab === "distribusi"
+                ? "bg-[#172420] text-[#5EEAD4] border border-[#2B4940]"
+                : "text-[#9FB2AA] hover:text-[#F2F7F4]"
+            }`}
+          >
+            Distribusi Soal
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={tab === "proktor"}
+            onClick={() => setTab("proktor")}
+            className={`min-h-[36px] rounded-lg text-xs font-semibold transition-colors ${
+              tab === "proktor"
+                ? "bg-[#172420] text-[#5EEAD4] border border-[#2B4940]"
+                : "text-[#9FB2AA] hover:text-[#F2F7F4]"
+            }`}
+          >
+            Mode Ketat BKN
+          </button>
+        </div>
+      </div>
+
+      {tab === "distribusi" ? (
+        <div className="p-4 sm:p-5 space-y-4">
+          <div className="flex items-baseline justify-between gap-3">
+            <div>
+              <p className="font-mono text-[11px] uppercase tracking-wider text-[#9FB2AA]">
+                Bank Soal Terindeks
+              </p>
+              <p className="font-editorial text-3xl sm:text-[34px] font-bold tracking-tight text-[#F2F7F4] tabular-nums leading-tight mt-0.5">
+                {questionCount.toLocaleString("id-ID")} Soal
+              </p>
+            </div>
+            <div className="text-right font-mono text-[11px] text-[#9FB2AA] tabular-nums">
+              <span className="block text-[#5EEAD4] font-bold">{totalPackages} Paket CAT</span>
+              <span>{formasiCount} Rumpun SKB</span>
+            </div>
+          </div>
+
+          {/* Exposure-style real DB progress bars (Aether pattern) */}
+          <div className="space-y-3 pt-1">
+            {SUBTEST_META.map((item) => {
+              const count = subtestTotals[item.code] || 0;
+              const pctShare = Math.round((count / safeTotal) * 100);
+              const widthPct = Math.max(12, Math.round((count / maxVal) * 100));
+              return (
+                <div key={item.code} className="space-y-1.5">
+                  <div className="flex items-baseline justify-between gap-2 text-xs">
+                    <div className="flex items-center gap-2 min-w-0">
+                      <span className="font-mono font-bold text-[#5EEAD4] w-8 shrink-0">
+                        {item.code}
+                      </span>
+                      <span className="text-[#D8E2DD] truncate">{item.name}</span>
+                    </div>
+                    <div className="flex items-center gap-2 shrink-0 tabular-nums font-mono text-[11px]">
+                      <span className="text-[#9FB2AA]">{item.target}</span>
+                      <span className="text-[#F2F7F4] font-bold">{count}</span>
+                    </div>
+                  </div>
+                  <div className="h-1.5 rounded-full bg-[#1C2824] overflow-hidden">
+                    <div
+                      className="h-full rounded-full bg-gradient-to-r from-[#117560] to-[#5EEAD4] transition-all duration-300"
+                      style={{ width: `${widthPct}%` }}
+                      title={`${item.code}: ${count} soal (${pctShare}% total)`}
+                    />
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+
+          {/* Mini comparison bars */}
+          <div className="pt-3 border-t border-[#1F2C28] flex items-center justify-between gap-3">
+            <div className="text-xs text-[#9FB2AA] tabular-nums">
+              <strong className="text-[#F2F7F4]">{skdAkbarCount} Tryout Akbar</strong> (110 soal) +{" "}
+              <strong className="text-[#F2F7F4]">{skdDrillCount} Paket Drill</strong>
+            </div>
+            <a
+              href="#pratinjau-cat"
+              className="inline-flex items-center justify-center min-h-[34px] px-3 rounded-lg bg-[#5EEAD4] hover:bg-[#34D8C1] text-[#0C100F] text-xs font-bold transition-colors shrink-0"
+            >
+              Tes Soal
+            </a>
+          </div>
+        </div>
+      ) : (
+        <div className="p-4 sm:p-5 space-y-4">
+          <div className="flex items-start justify-between gap-3">
+            <div>
+              <p className="font-mono text-[11px] uppercase tracking-wider text-[#9FB2AA]">
+                Integritas Leaderboard &amp; Sertifikat
+              </p>
+              <p className="font-editorial text-2xl font-bold text-[#F2F7F4] mt-0.5">
+                Simulasi Disiplin CAT
+              </p>
+            </div>
+            <span className="w-9 h-9 rounded-xl bg-[#172420] border border-[#28443C] text-[#5EEAD4] inline-flex items-center justify-center shrink-0">
+              <IconShield className="w-4 h-4" />
+            </span>
+          </div>
+
+          {/* Interactive Switch Row (Aether kill-switch pattern adapted for Proctor Mode) */}
+          <div className="rounded-xl bg-[#131C19] border border-[#24352F] p-3.5 flex items-center justify-between gap-3">
+            <div className="min-w-0">
+              <p className="text-xs font-bold text-[#F2F7F4]">
+                Pengawasan Mandiri {strictPreview ? "Aktif" : "Mode Santai"}
+              </p>
+              <p className="text-[11px] text-[#9FB2AA] mt-0.5">
+                {strictPreview
+                  ? "Fullscreen + kamera lokal + kunci skor Attempt #1"
+                  : "Latihan bebas tanpa batas pelanggaran layar penuh"}
+              </p>
+            </div>
+            <button
+              type="button"
+              role="switch"
+              aria-checked={strictPreview}
+              aria-label="Pratinjau sakelar Mode Ketat"
+              onClick={() => setStrictPreview((prev) => !prev)}
+              className={`relative w-12 h-7 rounded-full transition-colors shrink-0 border ${
+                strictPreview
+                  ? "bg-[#5EEAD4] border-[#5EEAD4]"
+                  : "bg-[#1C2824] border-[#384B44]"
+              }`}
+            >
+              <span
+                className={`block w-5 h-5 rounded-full transition-transform ${
+                  strictPreview
+                    ? "translate-x-6 bg-[#0C100F]"
+                    : "translate-x-1 bg-[#9FB2AA]"
+                }`}
+              />
+            </button>
+          </div>
+
+          <ul className="space-y-2 text-xs">
+            {[
+              { label: "Kamera Lokal Browser-Only", status: strictPreview ? "SIAP" : "OPSIONAL" },
+              { label: "Timer Server Anti-Reset", status: "AKTIF" },
+              { label: "Badge Sertifikat QR A4", status: strictPreview ? "TERVERIFIKASI" : "STANDAR" },
+            ].map((row) => (
+              <li
+                key={row.label}
+                className="flex items-center justify-between py-1.5 border-b border-[#1D2824] last:border-b-0"
+              >
+                <span className="inline-flex items-center gap-2 text-[#D8E2DD]">
+                  <IconAnimatedCheckAll className="w-4 h-4 text-[#5EEAD4]" />
+                  <span>{row.label}</span>
+                </span>
+                <span className="font-mono text-[10px] font-bold tracking-wider text-[#5EEAD4]">
+                  {row.status}
+                </span>
+              </li>
+            ))}
+          </ul>
+
+          <div className="pt-2 flex items-center justify-between gap-3">
+            <span className="text-[11px] text-[#9FB2AA]">
+              Tidak ada rekaman dikirim ke server
+            </span>
+            <Link
+              href={ctaHref}
+              className="inline-flex items-center justify-center min-h-[34px] px-3 rounded-lg bg-[#5EEAD4] hover:bg-[#34D8C1] text-[#0C100F] text-xs font-bold transition-colors shrink-0"
+            >
+              Coba Mode Ketat
+            </Link>
+          </div>
+        </div>
+      )}
+
+      {/* Bottom Live Telemetry Strip */}
+      <div className="min-h-9 py-2 px-4 sm:px-5 bg-[#0A0E0D] border-t border-[#1F2C28] flex flex-wrap items-center justify-between gap-x-3 gap-y-1 font-mono text-[10.5px] sm:text-[11px] text-[#9FB2AA]">
+        <span>KepmenPANRB 674/2026</span>
+        <span className="text-[#5EEAD4]">Autosave • Attempt #1 Fair Rank</span>
+      </div>
+    </div>
+  );
+}

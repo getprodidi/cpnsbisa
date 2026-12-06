@@ -1,6 +1,6 @@
 # CPNSbisa! Design System & Direction
 
-Design Read: Reading this as an Indonesian CPNS CAT preparation platform (`CPNSbisa!`) unified across public editorial, explorer, member study, CAT exam, and admin screens under **ThinkUI Warm Editorial Study (90 / 8 / 2)**: 90% warm paper (`#FAF9F5`) / crisp `#FFFFFF` cards / warm stone (`#F3F2EC`) and matte charcoal dark surfaces (`#0C100F` / `#131917` / `#1B2320`), 8% Botanical Pine (`#117560` / `#0F6855` / `#EBF3EF`), and at most 2% Mint CTA (`#5EEAD4` dark-mode primary action), dial `ENERGY 2 / RHYTHM 3 / MOTION 1`.
+Design Read: Reading this as an Indonesian CPNS CAT preparation platform (`CPNSbisa!`) unified across public editorial, explorer, member study, CAT exam, and admin screens under **ThinkUI Rich Editorial + Dark Showcase Hybrid (90 / 8 / 2)**: 90% warm paper (`#FAF9F5` / `#FCFBF8` with `.bg-editorial-dots` dot-matrix micro-texture MIT) / crisp `#FFFFFF` cards / warm stone (`#F3F2EC`) and matte charcoal dark surfaces (`#0C100F` / `#131917` / `#1B2320`), 8% Botanical Pine (`#117560` / `#0F6855` / `#EBF3EF`) plus one high-contrast dark forest showcase band (`#0C100F` + `.bg-dark-forest-grid`) inspired by *Ferrule* & *Aether*, and at most 2% Mint CTA (`#5EEAD4` dark-mode & console accent), dial `ENERGY 3 / RHYTHM 4 / MOTION 2`.
 
 ## Single Canonical Token Set (WCAG AA Verified via contrast-check.py)
 - **Light Mode:**

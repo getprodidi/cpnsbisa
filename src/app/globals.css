@@ -267,3 +267,42 @@
 .cpns-paused {
   animation-play-state: paused !important;
 }
+
+/* ThinkUI surface & Uiverse pattern utilities (MIT): subtle dot paper & obsidian pine grid */
+.bg-editorial-dots {
+  background-image: radial-gradient(circle, rgba(16, 26, 23, 0.065) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.dark .bg-editorial-dots {
+  background-image: radial-gradient(circle, rgba(94, 234, 212, 0.08) 1px, transparent 1px);
+}
+
+.bg-dark-forest-grid {
+  background-color: #0c100f;
+  background-image:
+    radial-gradient(62% 55% at 50% 0%, rgba(17, 117, 96, 0.24) 0%, transparent 72%),
+    linear-gradient(to right, rgba(94, 234, 212, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(94, 234, 212, 0.045) 1px, transparent 1px);
+  background-size: 100% 100%, 36px 36px, 36px 36px;
+}
+
+/* Adapted ThinkUI Liquid Glass dark variant (MIT) for hero floating console frame */
+.thinkui-console-glass {
+  position: relative;
+  background: linear-gradient(155deg, rgba(19, 27, 24, 0.96) 0%, rgba(12, 16, 15, 0.98) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    inset 0 0 0 1px rgba(94, 234, 212, 0.12),
+    0 20px 44px -18px rgba(10, 22, 19, 0.42);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  backdrop-filter: blur(14px) saturate(140%);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .thinkui-console-glass {
+    background: #101614;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}

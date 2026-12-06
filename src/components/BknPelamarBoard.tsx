@@ -64,6 +64,19 @@ export function getTightnessBadge(pelamarPerKuota: number): {
   };
 }
 
+function getPollwiseHeatClass(pct: number): string {
+  if (pct >= 75) {
+    return "bg-[#117560]/20 dark:bg-[#5EEAD4]/20 text-[#0A4D3E] dark:text-[#7FD9C8] border-[#117560]/30 dark:border-[#5EEAD4]/35";
+  }
+  if (pct >= 45) {
+    return "bg-[#117560]/12 dark:bg-[#5EEAD4]/12 text-[#0F6855] dark:text-[#5EEAD4] border-[#117560]/20 dark:border-[#5EEAD4]/25";
+  }
+  if (pct >= 25) {
+    return "bg-[#EBF3EF] dark:bg-[#172420] text-[#24322D] dark:text-[#D8E2DD] border-[#C6DED4] dark:border-[#2A423A]";
+  }
+  return "bg-[#F3F2EC] dark:bg-[#1B2320] text-[#3B4A45] dark:text-[#9FB2AA] border-[#E5E3DB] dark:border-[#25302C]";
+}
+
 const SORT_OPTIONS: Array<{ id: SortKey; label: string }> = [
   { id: "bkn_rank", label: "Submit Terbanyak (BKN)" },
   { id: "pelamar_desc", label: "Pelamar Terbanyak" },
@@ -327,10 +340,17 @@ export function BknPelamarBoard({
                       </td>
                       <td className="py-3 px-2 text-right whitespace-nowrap">
                         <div className="inline-flex flex-col items-end gap-1">
-                          <span className="font-semibold tabular-nums text-[#101A17] dark:text-[#F2F7F4]">
-                            {fmtNum(row.submit)}
-                          </span>
-                          <div className="w-20 h-1.5 rounded-full bg-[#E8EFEA] dark:bg-[#1E2925] overflow-hidden" title={`Progres submit ${fmtRatio(row.submitPct)}%`}>
+                          <div className="inline-flex items-center gap-1.5">
+                            <span className="font-semibold tabular-nums text-[#101A17] dark:text-[#F2F7F4]">
+                              {fmtNum(row.submit)}
+                            </span>
+                            <span
+                              className={`min-w-[54px] text-center px-1.5 py-0.5 rounded-md border font-mono text-[10px] font-bold tabular-nums ${getPollwiseHeatClass(row.submitPct)}`}
+                            >
+                              {fmtRatio(row.submitPct)}%
+                            </span>
+                          </div>
+                          <div className="w-24 h-1.5 rounded-full bg-[#E8EFEA] dark:bg-[#1E2925] overflow-hidden" title={`Progres submit ${fmtRatio(row.submitPct)}%`}>
                             <div
                               className="h-full rounded-full bg-[#117560] dark:bg-[#6EE0CC]"
                               style={{ width: `${Math.min(100, Math.max(4, Math.round(row.submitPct)))}%` }}

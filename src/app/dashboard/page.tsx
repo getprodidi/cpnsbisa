@@ -4,6 +4,7 @@ import { prisma } from "@/lib/prisma";
 import { requireUser } from "@/lib/auth";
 import { AppShell } from "@/components/AppShell";
 import {
+  IconAnimatedCheckAll,
   IconBookmark,
   IconBook,
   IconChart,
@@ -107,19 +108,29 @@ export default async function MemberDashboardPage() {
     }
   }
 
-  // Last 14 calendar days for activity grid
+  // Last 14 calendar days in WIB (UTC+7) for Daybook-style activity matrix
   const activitySet = new Set(activityDates);
+  const wibOffsetMs = 7 * 60 * 60 * 1000;
+  const oneDayMs = 24 * 60 * 60 * 1000;
+  const nowMs = Date.now();
   const last14Days = Array.from({ length: 14 }, (_, idx) => {
-    const dt = new Date();
-    dt.setDate(dt.getDate() - (13 - idx));
-    const iso = `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, "0")}-${String(dt.getDate()).padStart(2, "0")}`;
+    const dtWib = new Date(nowMs + wibOffsetMs - (13 - idx) * oneDayMs);
+    const iso = `${dtWib.getUTCFullYear()}-${String(dtWib.getUTCMonth() + 1).padStart(2, "0")}-${String(dtWib.getUTCDate()).padStart(2, "0")}`;
     return {
       iso,
-      dayNum: dt.getDate(),
+      dayNum: dtWib.getUTCDate(),
       active: activitySet.has(iso),
       isToday: iso === todayIso,
     };
   });
+  const active14Count = last14Days.filter((d) => d.active).length;
+  const active14Pct = Math.round((active14Count / 14) * 100);
+
+  const dailyGoalTotal = Math.max(1, user.dailyTargetQuestions || 20);
+  const dailyGoalPct = Math.min(100, Math.round((todayQuestions / dailyGoalTotal) * 100));
+  const dailyRingRadius = 18;
+  const dailyRingCirc = 2 * Math.PI * dailyRingRadius;
+  const dailyRingOffset = dailyRingCirc - (dailyGoalPct / 100) * dailyRingCirc;
 
   const materialPct =
     totalMaterials > 0 ? Math.round((completedMaterials / totalMaterials) * 100) : 0;
@@ -335,20 +346,51 @@ export default async function MemberDashboardPage() {
             </div>
           </div>
 
-          <div className="col-span-2 lg:col-span-1 bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] rounded-xl p-4 space-y-2">
-            <div className="flex items-center justify-between gap-2">
-              <p className="text-xs font-medium text-[#525E59] dark:text-[#9FB2AA] truncate">
-                Target Harian
-              </p>
-              <IconBookmark aria-hidden="true" className="w-4 h-4 text-[#525E59] dark:text-[#9FB2AA] shrink-0" />
-            </div>
-            <div>
+          <div className="col-span-2 lg:col-span-1 bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] rounded-xl p-4 flex items-center justify-between gap-3">
+            <div className="min-w-0 space-y-1">
+              <div className="flex items-center gap-1.5">
+                <p className="text-xs font-medium text-[#525E59] dark:text-[#9FB2AA] truncate">
+                  Target Harian
+                </p>
+                {dailyGoalPct >= 100 && (
+                  <IconAnimatedCheckAll className="w-4 h-4 text-[#0F6855] dark:text-[#5EEAD4] shrink-0" />
+                )}
+              </div>
               <p className="text-2xl font-extrabold tracking-tight tabular-nums text-[#101A17] dark:text-[#F2F7F4]">
                 {todayQuestions}/{user.dailyTargetQuestions}
               </p>
-              <p className="text-xs text-[#525E59] dark:text-[#9FB2AA] mt-0.5 truncate">
+              <p className="text-xs text-[#525E59] dark:text-[#9FB2AA] truncate">
                 {bookmarkCount} soal tersimpan
               </p>
+            </div>
+            {/* Pipit-inspired compact circular daily goal ring */}
+            <div className="relative w-12 h-12 shrink-0" aria-hidden="true">
+              <svg viewBox="0 0 44 44" className="w-full h-full -rotate-90">
+                <circle
+                  cx="22"
+                  cy="22"
+                  r={dailyRingRadius}
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="4.5"
+                  className="text-[#E5E3DB] dark:text-[#25302C]"
+                />
+                <circle
+                  cx="22"
+                  cy="22"
+                  r={dailyRingRadius}
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="4.5"
+                  strokeLinecap="round"
+                  strokeDasharray={dailyRingCirc}
+                  strokeDashoffset={dailyRingOffset}
+                  className="text-[#117560] dark:text-[#5EEAD4]"
+                />
+              </svg>
+              <span className="absolute inset-0 flex items-center justify-center font-mono text-[10px] font-bold tabular-nums text-[#101A17] dark:text-[#F2F7F4]">
+                {dailyGoalPct}%
+              </span>
             </div>
           </div>
         </section>
@@ -408,7 +450,7 @@ export default async function MemberDashboardPage() {
                         <div className="flex items-center justify-between gap-2 pt-1 border-t border-[#E5E3DB] dark:border-[#25302C]">
                           <div className="flex items-center gap-2 min-w-0">
                             {isClosed ? (
-                              <span className="inline-block px-2 py-0.5 rounded-md bg-slate-200 dark:bg-slate-800 text-[#24322D] dark:text-slate-300 text-xs font-bold">
+                              <span className="inline-block px-2 py-0.5 rounded-md bg-[#F3F2EC] dark:bg-[#1B2320] text-[#3B4A45] dark:text-[#D8E2DD] text-xs font-bold">
                                 Tidak Selesai
                               </span>
                             ) : att.status === "IN_PROGRESS" ? (
@@ -483,7 +525,7 @@ export default async function MemberDashboardPage() {
                           </td>
                           <td className="py-3 px-2 whitespace-nowrap">
                             {att.status === "CANCELLED" || (att.status === "IN_PROGRESS" && att.strictMode) ? (
-                              <span className="inline-block px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-[#24322D] dark:text-slate-300 text-xs font-bold">
+                              <span className="inline-block px-2 py-0.5 rounded-md bg-[#F3F2EC] dark:bg-[#1B2320] text-[#3B4A45] dark:text-[#D8E2DD] text-xs font-bold">
                                 Tidak Selesai
                               </span>
                             ) : att.status === "IN_PROGRESS" ? (
@@ -577,12 +619,17 @@ export default async function MemberDashboardPage() {
 
         {/* Bottom Row: Activity Calendar, Quick Access (6 tiles), Performance Overview Donut */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-          {/* Study Activity 14-day Calendar */}
+          {/* Study Activity 14-day Calendar (Daybook consistency matrix pattern) */}
           <section className="bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] rounded-2xl p-5 space-y-4">
-            <div className="flex items-center justify-between">
-              <h3 className="font-bold text-base">Aktivitas 14 Hari Terakhir</h3>
-              <span className="text-xs font-semibold text-[#117560] dark:text-[#5EEAD4]">
-                {activities.length} hari aktif
+            <div className="flex items-center justify-between gap-2">
+              <div>
+                <h3 className="font-bold text-base">Aktivitas 14 Hari Terakhir</h3>
+                <p className="text-[11px] text-[#525E59] dark:text-[#9FB2AA] tabular-nums">
+                  {active14Count}/14 hari aktif ({active14Pct}% konsisten)
+                </p>
+              </div>
+              <span className="px-2.5 py-1 rounded-lg bg-[#EBF3EF] dark:bg-[#172420] text-xs font-bold font-mono text-[#0F6855] dark:text-[#5EEAD4] tabular-nums shrink-0">
+                {activities.length} hari total
               </span>
             </div>
             <div className="grid grid-cols-7 gap-2">
@@ -661,7 +708,7 @@ export default async function MemberDashboardPage() {
                     fill="none"
                     stroke="currentColor"
                     strokeWidth="10"
-                    className="text-slate-200 dark:text-slate-700"
+                    className="text-[#E5E3DB] dark:text-[#25302C]"
                   />
                   <circle
                     cx="50"

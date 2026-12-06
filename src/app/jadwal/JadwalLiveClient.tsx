@@ -4,6 +4,7 @@ import React, { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import type { BknTahapanStage, CasnNasionalSchedule } from "@/lib/bkn-tahapan";
 import { InstansiLogo } from "@/components/InstansiLogo";
+import { IconAnimatedCheckAll } from "@/components/Icons";
 
 function formatDateId(iso: string): string {
   if (!iso) return "-";
@@ -146,7 +147,7 @@ export function JadwalLiveClient({ schedule }: { schedule: CasnNasionalSchedule 
     <div className="space-y-6">
       {/* Live National Countdown Banner */}
       {primaryCountdown ? (
-        <section className="rounded-2xl bg-[#EBF3EF] dark:bg-[#172420] text-[#101A17] dark:text-[#F2F7F4] p-6 sm:p-8 border border-[#C6DED4] dark:border-[#2A423A] space-y-5">
+        <section className="rounded-2xl bg-[#EBF3EF] dark:bg-[#172420] bg-editorial-dots text-[#101A17] dark:text-[#F2F7F4] p-6 sm:p-8 border border-[#C6DED4] dark:border-[#2A423A] space-y-5">
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
             <div className="space-y-1.5">
               <span className="inline-block px-3 py-1 rounded-lg bg-white dark:bg-[#131917] border border-[#C6DED4] dark:border-[#2C5248] text-[#0F6855] dark:text-[#7FD9C8] text-xs font-bold">
@@ -233,67 +234,75 @@ export function JadwalLiveClient({ schedule }: { schedule: CasnNasionalSchedule 
           </span>
         </div>
 
-        {stagesWithStatus.map((st, idx) => {
-          const isActive = st.status === "ACTIVE";
-          const isDone = st.status === "DONE";
-          const action = quickActionForStage(st.nama);
+        {/* HyperUI Vertical Timeline (MIT) */}
+        <ol className="relative space-y-4 pl-6 sm:pl-8 before:content-[''] before:absolute before:left-[15px] sm:before:left-[19px] before:top-4 before:bottom-4 before:w-0.5 before:rounded-full before:bg-[#E5E3DB] dark:before:bg-[#25302C]">
+          {stagesWithStatus.map((st, idx) => {
+            const isActive = st.status === "ACTIVE";
+            const isDone = st.status === "DONE";
+            const action = quickActionForStage(st.nama);
 
-          return (
-            <article
-              key={st.id}
-              className={`rounded-2xl border p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 transition-colors ${
-                isActive
-                  ? "bg-[#EBF3EF]/60 dark:bg-[#172420] border-[#117560] shadow-xs"
-                  : "bg-white dark:bg-[#131917] border-[#E5E3DB] dark:border-[#25302C]"
-              }`}
-            >
-              <div className="flex items-start gap-4">
-                <div
-                  className={`w-10 h-10 rounded-xl font-mono text-sm font-bold flex items-center justify-center shrink-0 ${
+            return (
+              <li key={st.id} className="relative">
+                {/* Timeline Spine Node Marker */}
+                <span
+                  aria-hidden="true"
+                  className={`absolute -left-6 sm:-left-8 top-5 w-8 h-8 sm:w-10 sm:h-10 rounded-xl font-mono text-xs sm:text-sm font-bold flex items-center justify-center border-2 border-[#FAF9F5] dark:border-[#0C100F] ${
                     isActive
-                      ? "bg-[#117560] text-white"
+                      ? "bg-[#117560] dark:bg-[#5EEAD4] text-white dark:text-[#0C100F]"
                       : isDone
                         ? "bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300"
-                        : "bg-[#F3F2EC] dark:bg-[#1B2320] text-[#3B4A45] dark:text-[#D8E2DD] border border-[#E5E3DB] dark:border-[#25302C]"
+                        : "bg-white dark:bg-[#131917] text-[#3B4A45] dark:text-[#D8E2DD] ring-1 ring-[#E5E3DB] dark:ring-[#25302C]"
                   }`}
                 >
-                  {isDone ? "✓" : String(idx + 1).padStart(2, "0")}
-                </div>
+                  {isDone ? (
+                    <IconAnimatedCheckAll className="w-4 h-4" />
+                  ) : (
+                    String(idx + 1).padStart(2, "0")
+                  )}
+                </span>
 
-                <div className="space-y-1.5">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <span
-                      className={`px-2.5 py-0.5 rounded-lg text-[11px] font-bold ${
-                        isActive
-                          ? "bg-[#117560] text-white"
-                          : isDone
-                            ? "bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300"
-                            : "bg-[#EBF3EF] dark:bg-[#172420] text-[#0F6855] dark:text-[#7FD9C8]"
-                      }`}
-                    >
-                      {isActive ? "Sedang Berlangsung" : isDone ? "Selesai" : "Akan Datang"}
-                    </span>
-                    <span className="text-xs font-bold text-[#117560] dark:text-[#5EEAD4] tabular-nums">
-                      {formatDateId(st.tanggalMulaiIso)} - {formatDateId(st.tanggalAkhirIso)}
-                    </span>
-                  </div>
-                  <h4 className="text-base font-extrabold text-[#101A17] dark:text-white">
-                    {st.nama}
-                  </h4>
-                </div>
-              </div>
-
-              {action && (
-                <Link
-                  href={action.href}
-                  className="inline-flex items-center justify-center min-h-[44px] px-4 rounded-xl bg-[#F3F2EC] dark:bg-[#1B2320] border border-[#E5E3DB] dark:border-[#25302C] hover:border-[#117560] text-xs font-semibold text-[#101A17] dark:text-white transition-colors shrink-0"
+                <article
+                  className={`ml-3 sm:ml-4 rounded-2xl border p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 transition-colors ${
+                    isActive
+                      ? "bg-[#EBF3EF]/75 dark:bg-[#172420] border-[#117560] dark:border-[#5EEAD4]/60 shadow-xs"
+                      : "bg-white dark:bg-[#131917] border-[#E5E3DB] dark:border-[#25302C]"
+                  }`}
                 >
-                  {action.label}
-                </Link>
-              )}
-            </article>
-          );
-        })}
+                  <div className="space-y-1.5 min-w-0">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span
+                        className={`px-2.5 py-0.5 rounded-lg text-[11px] font-bold ${
+                          isActive
+                            ? "bg-[#117560] dark:bg-[#5EEAD4] text-white dark:text-[#0C100F]"
+                            : isDone
+                              ? "bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300"
+                              : "bg-[#EBF3EF] dark:bg-[#172420] text-[#0F6855] dark:text-[#7FD9C8]"
+                        }`}
+                      >
+                        {isActive ? "Sedang Berlangsung" : isDone ? "Selesai" : "Akan Datang"}
+                      </span>
+                      <span className="text-xs font-bold text-[#117560] dark:text-[#5EEAD4] tabular-nums">
+                        {formatDateId(st.tanggalMulaiIso)} - {formatDateId(st.tanggalAkhirIso)}
+                      </span>
+                    </div>
+                    <h4 className="text-base font-extrabold text-[#101A17] dark:text-white">
+                      {st.nama}
+                    </h4>
+                  </div>
+
+                  {action && (
+                    <Link
+                      href={action.href}
+                      className="inline-flex items-center justify-center min-h-[44px] px-4 rounded-xl bg-[#F3F2EC] dark:bg-[#1B2320] border border-[#E5E3DB] dark:border-[#25302C] hover:border-[#117560] text-xs font-semibold text-[#101A17] dark:text-white transition-colors shrink-0"
+                    >
+                      {action.label}
+                    </Link>
+                  )}
+                </article>
+              </li>
+            );
+          })}
+        </ol>
       </section>
 
       {/* Directory of 22 Official Instansi Portals */}
