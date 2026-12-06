@@ -56,7 +56,7 @@ export function LandingHeroConsole({
             CAT BKN Console
           </span>
           <span className="hidden sm:inline-block font-mono text-[11px] text-[#9FB2AA]">
-            v2.7 / prod-2026
+            v2.8 / prod-2026
           </span>
         </div>
         <div className="flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-[#172420] border border-[#28443C] shrink-0">

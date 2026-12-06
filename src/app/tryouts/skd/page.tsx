@@ -175,6 +175,7 @@ export default async function TryoutsSkdPage({
               allowStrictMode={!isMini}
               strictRemaining={!isMini ? pkgStrictRemaining : undefined}
               strictBadgeEligible={isMini ? undefined : !bestSubmitted}
+              allowNetraDuration={!isMini && pkg.durationMinutes === 100}
             />
           )}
 

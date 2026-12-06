@@ -162,6 +162,11 @@ export default async function TryoutAkbarPage({
               <p className="text-base sm:text-lg font-extrabold tabular-nums">
                 {featuredPkg.durationMinutes} Menit
               </p>
+              {featuredPkg.durationMinutes === 100 && (
+                <p className="text-[11px] text-[#525E59] dark:text-[#9FB2AA]">
+                  130 mnt disabilitas netra
+                </p>
+              )}
             </div>
 
             <div className="rounded-xl bg-[#FAF9F5] dark:bg-[#1B2320] border border-[#E5E3DB] dark:border-[#25302C] p-3 sm:p-3.5 space-y-1">
@@ -206,6 +211,7 @@ export default async function TryoutAkbarPage({
                 allowStrictMode
                 strictRemaining={strictRemaining}
                 strictBadgeEligible={submittedOnFeatured === 0}
+                allowNetraDuration={featuredPkg.durationMinutes === 100}
               />
               {myEntry && (
                 <Link

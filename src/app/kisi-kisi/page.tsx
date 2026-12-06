@@ -13,7 +13,7 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "Kisi-kisi & Rangkuman Materi CPNS 2026 Gratis (KepmenPANRB 674/2026)",
   description:
-    "Pelajari rangkuman lengkap kisi-kisi terbaru SKD 2026 (KepmenPANRB 674/2026: Empat Konsensus Negara, Penalaran Induktif, Kecukupan Data, Tabel Pernyataan, Penalaran Matriks 3x3) dan SKB 22 formasi CPNS gratis.",
+    "Pelajari rangkuman lengkap kisi-kisi resmi SKD 2026 sesuai salinan KepmenPANRB 674/2026 (Empat Konsensus Kebangsaan, Bahasa Indonesia, Penalaran Induktif, Perbandingan Kuantitatif 2-3 data, Soal Cerita, Penalaran Matriks, Adaptasi TIK, & Ambang Batas) plus SKB 22 formasi CPNS gratis.",
   alternates: { canonical: "/kisi-kisi" },
 };
 

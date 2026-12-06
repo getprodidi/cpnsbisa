@@ -11,15 +11,35 @@ export interface ReleaseItem {
 
 export const CHANGELOG_RELEASES: ReleaseItem[] = [
   {
-    version: "v2.7",
+    version: "v2.8",
     date: "Pembaruan Terbaru",
+    title: "Penyelarasan Salinan Resmi KepmenPANRB 674/2026, Paket Tryout Akbar HOTS Ekstrem (110 Soal) & Akomodasi Durasi 130 Menit Disabilitas Netra",
+    shortTitle: "Salinan Resmi KepmenPANRB 674/2026, Tryout HOTS Ekstrem & Durasi 130 Menit",
+    badge: "Fitur Baru",
+    summary:
+      "Rilis v2.8 menyelaraskan seluruh istilah, peta kisi-kisi, kalkulator, Mimin AI, dan mekanisme CAT BKN dengan salinan resmi KepmenPANRB Nomor 674 Tahun 2026 (jdih.menpan.go.id), menghadirkan paket Tryout Akbar SKD 2026 Edisi HOTS Ekstrem (110 soal), opsi durasi akomodasi 130 menit bagi pelamar disabilitas sensorik netra, serta normalisasi bobot TKP 1-5 di seluruh 3.070+ bank soal.",
+    highlights: [
+      "Penyelarasan 100% Salinan Resmi KepmenPANRB 674/2026 (Bagian F & Lampiran II): memperbarui nomenklatur resmi Empat Konsensus Kebangsaan, Tes Intelegensia Umum (TIU), penegasan bahwa Perbandingan Kuantitatif (kini 2 atau 3 data kuantitatif) dan Soal Cerita tetap resmi diuji bersama materi baru Penalaran Induktif & Penalaran Matriks, definisi etis Adaptasi Perkembangan TIK, serta 5 kategori Kebutuhan Khusus 2026 (termasuk Olahragawan Berprestasi).",
+      "Opsi Durasi Resmi 130 Menit Disabilitas Sensorik Netra di Simulasi CAT SKD (/tryouts/skd & /tryout-akbar): sesuai Bagian F angka 2 huruf b KepmenPANRB 674/2026, peserta dapat mengaktifkan akomodasi durasi 130 menit pada Mode Standar paket full SKD 110 soal.",
+      "Paket Baru Tryout Akbar SKD CPNS 2026: Edisi HOTS Ekstrem (Full 110 Soal): 30 TWK penalaran konstitusional/etika/bahasa, 35 TIU HOTS lengkap dengan 11 visual SVG & tabel data baru, serta 45 TKP dilema etis kompleks termasuk AI, UU PDP, dan anti-radikalisme.",
+      "Normalisasi Penuh Bobot TKP 1-5: merapikan bobot 136 soal TKP arsip menjadi tepat 1, 2, 3, 4, 5 serta membersihkan artefak teks agar seluruh bank soal terverifikasi 100% bersih.",
+    ],
+    links: [
+      { label: "Baca Peta Resmi KepmenPANRB 674/2026", href: "/kisi-kisi" },
+      { label: "Coba Tryout HOTS Ekstrem 110 Soal", href: "/tryouts/skd" },
+      { label: "Buka Kalkulator SKD + SKB", href: "/calculator" },
+    ],
+  },
+  {
+    version: "v2.7",
+    date: "Rilis Sebelumnya",
     title: "Upgrade Kurikulum SKD CPNS 2026 (KepmenPANRB 674/2026): +210 Soal Baru (Mudah s.d. HOTS), Peta Kisi-Kisi 2024 vs 2026, 4 Modul Baru & 18 Trik TIU",
     shortTitle: "Kurikulum Resmi SKD 2026 (KepmenPANRB 674/2026) & +210 Soal Baru",
     badge: "Fitur Baru",
     summary:
       "Rilis besar v2.7 menyelaraskan seluruh ekosistem CPNSbisa! dengan kisi-kisi resmi terbaru SKD CPNS 2026 berdasarkan KepmenPANRB Nomor 674 Tahun 2026. Tersedia 210 soal baru orisinal bertingkat dari level Mudah hingga HOTS Ekstrem, tabel perbandingan kisi-kisi 2024 vs 2026 di /kisi-kisi, 4 modul rangkuman baru, 6 trik cepat TIU baru (total 18 rumus), 10 flashcard baru, 47 visual SVG Matriks 3x3 & tabel data crisp, serta pembaruan otak Mimin AI.",
     highlights: [
-      "Tryout Akbar SKD CPNS 2026 Edisi KepmenPANRB 674/2026 (Full 110 Soal / 100 Menit): simulasi penuh 100% kurikulum baru tanpa soal lama Analogi/Ketidaksamaan, mencakup TWK Empat Konsensus Negara & Bahasa Indonesia (30 soal), TIU kurikulum 2026 (35 soal), dan TKP Adaptasi Perkembangan TIK modern termasuk AI & keamanan data (45 soal).",
+      "Tryout Akbar SKD CPNS 2026 Edisi KepmenPANRB 674/2026 (Full 110 Soal / 100 Menit): simulasi penuh 100% kurikulum baru tanpa soal lama Analogi/Ketidaksamaan, mencakup TWK Empat Konsensus Kebangsaan & Bahasa Indonesia (30 soal), TIU kurikulum 2026 (35 soal), dan TKP Adaptasi Perkembangan TIK modern termasuk AI & keamanan data (45 soal).",
       "Mini Drill TIU Kisi-Kisi Baru 2026 (100 Soal Progresif: Mudah, Sedang, Sulit, hingga HOTS Ekstrem): khusus melatih 8 materi baru TIU 2026 yaitu Silogisme 3 Premis & Narasi, Memperkuat/Memperlemah Argumen, Penalaran Induktif, Perkalian & Pembagian Setara, Matriks Deret & Pola Bilangan Tabel, Kecukupan Data (Aljabar, Bilangan, Soal Cerita), Tabel Pernyataan (Kombinasi & Optimal), serta Figural Penalaran Matriks 3x3 SVG.",
       "Peta Perubahan Kisi-Kisi SKD 2024 vs 2026 (/kisi-kisi) + 4 Modul Rangkuman Baru: filter interaktif per subtes (TWK, TKP, TIU) dan tombol khusus materi yang berubah, ditambah 4 modul lengkap untuk Penalaran Induktif, Kecukupan Data, Tabel Pernyataan Optimal, dan Penalaran Matriks 3x3.",
       "18 Trik Cepat TIU (/trik-tiu), +10 Flashcard 2026 (/flashcards) & Upgrade Mimin AI (/ai-tutor): tambahan 6 rumus cepat 2026 dengan uji soal interaktif langsung di tiap kartu, 47 diagram SVG Matriks 3x3 & tabel data responsif, serta perapihan presisi UI mobile di seluruh halaman.",

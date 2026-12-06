@@ -10,6 +10,7 @@ interface DiffRow {
   removed2024?: string;
   new2026: string;
   added2026?: string;
+  note?: string;
   status: "baru" | "diperbarui" | "tetap";
 }
 
@@ -19,17 +20,19 @@ const KISI_DIFF_ROWS: DiffRow[] = [
     subtest: "TWK",
     group: "Inti Kebangsaan",
     old2024: "Nasionalisme, Integritas, Bela Negara",
-    new2026: "Nasionalisme, Integritas, Bela Negara",
+    new2026:
+      "Nasionalisme (mempertahankan identitas nasional), Integritas (keselarasan pikiran, perkataan, sikap, dan tindakan), Bela Negara (5 nilai dasar & kemampuan awal bela negara)",
     status: "tetap",
   },
   {
     id: "twk-konsensus",
     subtest: "TWK",
-    group: "Pilar -> Konsensus",
+    group: "Pilar -> Empat Konsensus",
     old2024: "",
     removed2024: "Pilar Negara",
     new2026: "",
-    added2026: "Empat Konsensus Negara (Pancasila, UUD 1945, NKRI, Bhinneka Tunggal Ika)",
+    added2026:
+      "Empat Konsensus Kebangsaan (Pancasila sebagai dasar & ideologi negara, UUD NRI 1945 sebagai hukum dasar tertulis, NKRI sebagai bentuk negara, Bhinneka Tunggal Ika sebagai semboyan negara)",
     status: "diperbarui",
   },
   {
@@ -39,15 +42,102 @@ const KISI_DIFF_ROWS: DiffRow[] = [
     old2024: "",
     removed2024: "Bahasa Negara",
     new2026: "",
-    added2026: "Bahasa Indonesia",
+    added2026:
+      "Bahasa Indonesia (pengetahuan kebahasaan & kemampuan berbahasa untuk memahami, menggunakan, mengevaluasi, dan merefleksi informasi)",
     status: "diperbarui",
+  },
+  {
+    id: "tiu-silogisme",
+    subtest: "TIU",
+    group: "Verbal - Silogisme",
+    old2024: "Silogisme (menarik simpulan dari dua pernyataan yang diberikan)",
+    new2026: "Silogisme deduktif: ",
+    added2026:
+      "menghubungkan premis-premis yang diberikan untuk menarik satu kesimpulan logis yang pasti benar tanpa menambahkan asumsi di luar batas informasi",
+    status: "diperbarui",
+  },
+  {
+    id: "tiu-induktif",
+    subtest: "TIU",
+    group: "Verbal - Penalaran Induktif",
+    old2024: "",
+    removed2024: "Analogi (perbandingan 2 kata / kalimat)",
+    new2026: "",
+    added2026:
+      "Penalaran Induktif (mengidentifikasi pola hubungan, tren, atau prinsip umum dari serangkaian informasi terpisah untuk merumuskan generalisasi, penjelasan, atau perkiraan paling berpeluang benar)",
+    status: "baru",
+  },
+  {
+    id: "tiu-analitis",
+    subtest: "TIU",
+    group: "Verbal - Analitis",
+    old2024: "Analitis (menganalisis informasi & menarik simpulan)",
+    new2026: "Analitis: ",
+    added2026:
+      "mengurai informasi kompleks, memetakan struktur hubungan antar variabel, serta menyusun atau mengevaluasi kombinasi keputusan valid berdasarkan syarat dan batasan",
+    status: "diperbarui",
+  },
+  {
+    id: "tiu-berhitung",
+    subtest: "TIU",
+    group: "Numerik - Berhitung",
+    old2024: "Berhitung (kemampuan hitung sederhana)",
+    new2026: "Berhitung (mengukur kemampuan hitung sederhana)",
+    status: "tetap",
+  },
+  {
+    id: "tiu-deret",
+    subtest: "TIU",
+    group: "Numerik - Deret Angka",
+    old2024: "Deret Angka (melihat pola hubungan angka)",
+    new2026: "Deret Angka (melihat pola hubungan angka, termasuk pola larik ganda, bertingkat, & matriks pola)",
+    status: "tetap",
+  },
+  {
+    id: "tiu-perbandingan",
+    subtest: "TIU",
+    group: "Numerik - Perbandingan Kuantitatif",
+    old2024: "Menarik kesimpulan berdasarkan dua data kuantitatif",
+    new2026: "Menarik kesimpulan berdasarkan ",
+    added2026: "dua atau tiga data kuantitatif",
+    note: "Diperluas dari 2 data (2024) menjadi 2 atau 3 data kuantitatif (2026). Latihan HOTS mencakup relasi X/Y/Z hingga Kecukupan Data.",
+    status: "diperbarui",
+  },
+  {
+    id: "tiu-soal-cerita",
+    subtest: "TIU",
+    group: "Numerik - Soal Cerita",
+    old2024: "Soal Cerita (analisis kuantitatif dari informasi yang diberikan)",
+    new2026: "Soal Cerita (analisis kuantitatif dari informasi yang diberikan)",
+    note: "Tetap resmi diuji pada SKD 2026. Latihan HOTS mencakup JKW, perbandingan, aritmetika sosial, statistika, hingga Tabel Pernyataan & optimasi kendala.",
+    status: "tetap",
+  },
+  {
+    id: "tiu-figural-tetap",
+    subtest: "TIU",
+    group: "Figural - Serial & Analogi",
+    old2024: "Serial (pola hubungan gambar) & Analogi (perbandingan 2 gambar)",
+    new2026: "Serial (pola hubungan gambar) & Analogi (perbandingan 2 gambar)",
+    status: "tetap",
+  },
+  {
+    id: "tiu-figural-matriks",
+    subtest: "TIU",
+    group: "Figural - Penalaran Matriks",
+    old2024: "",
+    removed2024: "Ketidaksamaan (melihat perbedaan beberapa gambar)",
+    new2026: "",
+    added2026:
+      "Penalaran Matriks (memahami pola melalui berbagai macam perspektif dan menentukan perspektif yang dapat menyelesaikan permasalahan)",
+    status: "baru",
   },
   {
     id: "tkp-tetap",
     subtest: "TKP",
-    group: "5 Aspek Inti",
+    group: "5 Aspek Inti TKP",
     old2024: "Pelayanan Publik, Jejaring Kerja, Sosial Budaya, Profesionalisme, Anti Radikalisme",
-    new2026: "Pelayanan Publik, Jejaring Kerja, Sosial Budaya, Profesionalisme, Anti Radikalisme",
+    new2026:
+      "Pelayanan Publik, Jejaring Kerja, Sosial Budaya, Profesionalisme, dan Anti Radikalisme (menolak kekerasan/pemaksaan kehendak atas keyakinan pribadi agama/politik/aliran serta menerima perbedaan ideologi yang tidak bertentangan dengan ideologi bangsa)",
     status: "tetap",
   },
   {
@@ -57,96 +147,21 @@ const KISI_DIFF_ROWS: DiffRow[] = [
     old2024: "",
     removed2024: "Teknologi Informasi dan Komunikasi",
     new2026: "",
-    added2026: "Adaptasi terhadap Perkembangan Teknologi Informasi dan Komunikasi",
+    added2026:
+      "Adaptasi terhadap Perkembangan Teknologi Informasi dan Komunikasi (penerimaan serta pemanfaatan TIK secara bijak dengan tetap mematuhi prinsip-prinsip etis yang relevan)",
     status: "diperbarui",
-  },
-  {
-    id: "tiu-silogisme",
-    subtest: "TIU",
-    group: "Verbal - Silogisme",
-    old2024: "Silogisme: 2 Premis",
-    new2026: "Silogisme: ",
-    added2026: "3 Premis, 2 Premis Narasi, 3 Premis Narasi",
-    status: "baru",
-  },
-  {
-    id: "tiu-analitis",
-    subtest: "TIU",
-    group: "Verbal - Analitis",
-    old2024: "Susunan & Posisi, Urutan & Peringkat, Jadwal, Logika Pernyataan, Distribusi & Kategori, Rute & Jalur",
-    new2026: "Susunan & Posisi, Urutan & Peringkat, Jadwal, Logika Pernyataan, Distribusi & Kategori, Rute & Jalur + ",
-    added2026: "Memperkuat / Memperlemah Argumen",
-    status: "baru",
-  },
-  {
-    id: "tiu-induktif",
-    subtest: "TIU",
-    group: "Verbal - Induktif",
-    old2024: "",
-    removed2024: "Analogi: 2 Kata, Kalimat",
-    new2026: "",
-    added2026: "Penalaran Induktif",
-    status: "baru",
-  },
-  {
-    id: "tiu-berhitung",
-    subtest: "TIU",
-    group: "Numerik - Berhitung",
-    old2024: "Operasi Hitung - Pecahan Sederhana",
-    new2026: "Operasi Hitung - Pecahan Sederhana, ",
-    added2026: "Perkalian Setara, Pembagian Setara",
-    status: "baru",
-  },
-  {
-    id: "tiu-deret",
-    subtest: "TIU",
-    group: "Numerik - Deret Angka",
-    old2024: "1 Larik, 2 Larik, 3 Larik, Bertingkat, Campuran, Fibonacci",
-    new2026: "1-3 Larik, Bertingkat, Campuran, Fibonacci + ",
-    added2026: "Matriks Deret, Pola Bilangan Tabel",
-    status: "baru",
-  },
-  {
-    id: "tiu-kecukupan",
-    subtest: "TIU",
-    group: "Numerik - Perbandingan Kuantitatif",
-    old2024: "",
-    removed2024: "Hubungan 2 Variabel & Tabel (Berhitung / Soal Cerita)",
-    new2026: "",
-    added2026: "Kecukupan Data (Aljabar, Bilangan, Soal Cerita)",
-    status: "baru",
-  },
-  {
-    id: "tiu-tabel-pernyataan",
-    subtest: "TIU",
-    group: "Numerik - Soal Cerita",
-    old2024: "",
-    removed2024: "Rata-rata, Perbandingan Senilai/Berbalik, Proyek, JKW, VDW, Aritmatika Sosial",
-    new2026: "",
-    added2026: "Tabel Pernyataan (Kombinasi Pernyataan & Kombinasi Optimal)",
-    status: "baru",
-  },
-  {
-    id: "tiu-figural-tetap",
-    subtest: "TIU",
-    group: "Figural - Analogi & Serial",
-    old2024: "Analogi Gambar, Serial Gambar",
-    new2026: "Analogi Gambar, Serial Gambar",
-    status: "tetap",
-  },
-  {
-    id: "tiu-figural-matriks",
-    subtest: "TIU",
-    group: "Figural - Matriks",
-    old2024: "",
-    removed2024: "Ketidaksamaan Gambar",
-    new2026: "",
-    added2026: "Penalaran Matriks (Grid 3x3)",
-    status: "baru",
   },
 ];
 
 const FILTERS = ["ALL", "TIU", "TWK", "TKP"] as const;
+
+const KEBUTUHAN_KHUSUS_2026 = [
+  "Putra/Putri Lulusan Terbaik Berpredikat Dengan Pujian (Cum Laude)",
+  "Penyandang Disabilitas",
+  "Diaspora",
+  "Putra/Putri Papua",
+  "Olahragawan Berprestasi",
+];
 
 export function KisiKisiDiffTable2026() {
   const [subFilter, setSubFilter] = useState<(typeof FILTERS)[number]>("ALL");
@@ -175,7 +190,7 @@ export function KisiKisiDiffTable2026() {
     }
     return (
       <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-[#F3F2EC] dark:bg-[#1B2320] text-[#525E59] dark:text-[#9FB2AA] text-[11px] font-semibold">
-        Tetap
+        Tetap Resmi
       </span>
     );
   };
@@ -183,20 +198,23 @@ export function KisiKisiDiffTable2026() {
   return (
     <section
       aria-labelledby="diff-2026-heading"
-      className="rounded-2xl bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] p-5 sm:p-6 space-y-4"
+      className="rounded-2xl bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] p-5 sm:p-6 space-y-5"
     >
       <div className="flex flex-col xl:flex-row xl:items-end justify-between gap-4">
-        <div className="space-y-1 min-w-0 max-w-2xl">
+        <div className="space-y-1 min-w-0 max-w-3xl">
           <p className="text-xs font-semibold text-[#0F6855] dark:text-[#6EE0CC]">
-            Update resmi KepmenPANRB 674/2026
+            Salinan Resmi KepmenPANRB Nomor 674 Tahun 2026 (jdih.menpan.go.id)
           </p>
-          <h2 id="diff-2026-heading" className="font-editorial text-xl sm:text-2xl font-bold tracking-[-0.015em] text-[#101A17] dark:text-[#F2F7F4]">
-            Peta Perubahan Kisi-Kisi SKD CPNS 2024 vs 2026
+          <h2
+            id="diff-2026-heading"
+            className="font-editorial text-xl sm:text-2xl font-bold tracking-[-0.015em] text-[#101A17] dark:text-[#F2F7F4]"
+          >
+            Ketentuan Resmi &amp; Peta Perubahan SKD CPNS 2024 vs 2026
           </h2>
           <p className="text-sm text-[#3B4A45] dark:text-[#9FB2AA] leading-relaxed">
-            Seluruh modul rangkuman, trik cepat TIU, dan bank soal terbaru CPNSbisa! sudah diselaraskan dengan kisi-kisi SKD 2026. Teks{" "}
-            <span className="font-bold text-emerald-800 dark:text-emerald-300">hijau</span> menandai materi baru/diperbarui, sedangkan teks{" "}
-            <span className="line-through text-rose-700 dark:text-rose-300 font-semibold">merah dicoret</span> menandai cakupan 2024 yang dihapus.
+            Mengacu langsung pada Bagian F dan Lampiran II KepmenPANRB No. 674 Tahun 2026. Teks{" "}
+            <span className="font-bold text-emerald-800 dark:text-emerald-300">hijau</span> menandai materi baru atau perluasan cakupan 2026, sedangkan teks{" "}
+            <span className="line-through text-rose-700 dark:text-rose-300 font-semibold">merah dicoret</span> menandai materi/nomenklatur 2024 yang resmi diganti.
           </p>
         </div>
 
@@ -236,6 +254,54 @@ export function KisiKisiDiffTable2026() {
         </div>
       </div>
 
+      {/* Ringkasan Ketentuan Baku CAT BKN & Lampiran II (Hal. 18 & 23) */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3">
+        <div className="rounded-xl bg-[#FAF9F5] dark:bg-[#0F1513] border border-[#E5E3DB] dark:border-[#25302C] p-3.5 space-y-1">
+          <p className="text-[11px] font-bold uppercase tracking-wide text-[#0F6855] dark:text-[#6EE0CC]">
+            Jumlah Soal (110 Butir)
+          </p>
+          <p className="text-sm font-extrabold text-[#101A17] dark:text-[#F2F7F4] tabular-nums">
+            TWK 30 • TIU 35 • TKP 45
+          </p>
+          <p className="text-xs text-[#525E59] dark:text-[#9FB2AA] leading-relaxed">
+            TWK &amp; TIU: benar +5, salah/kosong 0. TKP: nilai 1 sampai 5, tidak menjawab 0.
+          </p>
+        </div>
+
+        <div className="rounded-xl bg-[#FAF9F5] dark:bg-[#0F1513] border border-[#E5E3DB] dark:border-[#25302C] p-3.5 space-y-1">
+          <p className="text-[11px] font-bold uppercase tracking-wide text-[#0F6855] dark:text-[#6EE0CC]">
+            Durasi CAT BKN
+          </p>
+          <p className="text-sm font-extrabold text-[#101A17] dark:text-[#F2F7F4] tabular-nums">
+            100 Menit / 130 Menit
+          </p>
+          <p className="text-xs text-[#525E59] dark:text-[#9FB2AA] leading-relaxed">
+            100 menit umum, atau 130 menit khusus pelamar disabilitas sensorik netra pada kebutuhan khusus penyandang disabilitas.
+          </p>
+        </div>
+
+        <div className="rounded-xl bg-[#FAF9F5] dark:bg-[#0F1513] border border-[#E5E3DB] dark:border-[#25302C] p-3.5 space-y-1">
+          <p className="text-[11px] font-bold uppercase tracking-wide text-[#0F6855] dark:text-[#6EE0CC]">
+            Ambang Batas Umum (Lampiran II)
+          </p>
+          <p className="text-sm font-extrabold text-[#101A17] dark:text-[#F2F7F4] tabular-nums">
+            TWK 65 • TIU 80 • TKP 166
+          </p>
+          <p className="text-xs text-[#525E59] dark:text-[#9FB2AA] leading-relaxed">
+            Total minimal kelulusan ambang batas Kebutuhan Umum 311 dari skor maksimal 550.
+          </p>
+        </div>
+
+        <div className="rounded-xl bg-[#FAF9F5] dark:bg-[#0F1513] border border-[#E5E3DB] dark:border-[#25302C] p-3.5 space-y-1">
+          <p className="text-[11px] font-bold uppercase tracking-wide text-[#0F6855] dark:text-[#6EE0CC]">
+            5 Jenis Kebutuhan Khusus 2026
+          </p>
+          <p className="text-xs text-[#24322D] dark:text-[#D8E2DD] leading-relaxed">
+            {KEBUTUHAN_KHUSUS_2026.join("; ")}.
+          </p>
+        </div>
+      </div>
+
       {/* Mobile stacked cards (zero horizontal overflow on 360px-767px) */}
       <div className="md:hidden space-y-2.5">
         {visibleRows.map((row) => (
@@ -268,7 +334,7 @@ export function KisiKisiDiffTable2026() {
               </div>
               <div className="rounded-lg bg-white dark:bg-[#131917] border border-[#C6DED4] dark:border-[#2A423A] px-2.5 py-2">
                 <span className="block text-[11px] font-semibold text-[#0F6855] dark:text-[#6EE0CC]">
-                  SKD 2026 (Baru)
+                  SKD 2026 (KepmenPANRB 674/2026)
                 </span>
                 <p className="mt-0.5 text-[#101A17] dark:text-[#F2F7F4]">
                   {row.new2026}
@@ -278,6 +344,11 @@ export function KisiKisiDiffTable2026() {
                     </span>
                   )}
                 </p>
+                {row.note && (
+                  <p className="mt-1 text-[11px] text-[#525E59] dark:text-[#9FB2AA]">
+                    {row.note}
+                  </p>
+                )}
               </div>
             </div>
           </div>
@@ -289,7 +360,7 @@ export function KisiKisiDiffTable2026() {
         <table className="w-full text-left text-[13.5px] sm:text-sm border-collapse">
           <thead>
             <tr className="bg-[#F3F2EC] dark:bg-[#1B2320] text-[#101A17] dark:text-[#F2F7F4]">
-              <th className="py-3 px-4 font-bold w-48">Subtes &amp; Ruang Lingkup</th>
+              <th className="py-3 px-4 font-bold w-52">Subtes &amp; Ruang Lingkup</th>
               <th className="py-3 px-4 font-bold">SKD 2024 (Lama)</th>
               <th className="py-3 px-4 font-bold">SKD 2026 (KepmenPANRB 674/2026)</th>
               <th className="py-3 px-4 font-bold text-right w-40">Status</th>
@@ -322,11 +393,18 @@ export function KisiKisiDiffTable2026() {
                   )}
                 </td>
                 <td className="py-3 px-4 border-t border-[#E5E3DB] dark:border-[#25302C] align-top text-[#101A17] dark:text-[#F2F7F4] leading-relaxed">
-                  {row.new2026}
-                  {row.added2026 && (
-                    <span className="font-bold text-emerald-800 dark:text-emerald-300">
-                      {row.added2026}
-                    </span>
+                  <div>
+                    {row.new2026}
+                    {row.added2026 && (
+                      <span className="font-bold text-emerald-800 dark:text-emerald-300">
+                        {row.added2026}
+                      </span>
+                    )}
+                  </div>
+                  {row.note && (
+                    <p className="mt-1 text-xs text-[#525E59] dark:text-[#9FB2AA]">
+                      {row.note}
+                    </p>
                   )}
                 </td>
                 <td className="py-3 px-4 border-t border-[#E5E3DB] dark:border-[#25302C] align-top text-right whitespace-nowrap">

@@ -15,6 +15,8 @@ interface StartExamButtonProps {
   strictLimit?: number;
   /** False once the user already submitted this package: only its first submission earns the badge. */
   strictBadgeEligible?: boolean;
+  /** Enables optional 130-minute standard CAT accommodation for visually impaired candidates (KepmenPANRB 674/2026 Hal. 18). */
+  allowNetraDuration?: boolean;
 }
 
 export function StartExamButton({
@@ -27,9 +29,11 @@ export function StartExamButton({
   strictRemaining,
   strictLimit = 3,
   strictBadgeEligible,
+  allowNetraDuration = false,
 }: StartExamButtonProps) {
   const router = useRouter();
   const [loadingMode, setLoadingMode] = useState<"standard" | "strict" | null>(null);
+  const [netraDuration, setNetraDuration] = useState(false);
   const [error, setError] = useState("");
   const strictExhausted = typeof strictRemaining === "number" && strictRemaining <= 0;
 
@@ -46,7 +50,12 @@ export function StartExamButton({
       const res = await fetch("/api/exams/start", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ packageId, forceNew, strictMode }),
+        body: JSON.stringify({
+          packageId,
+          forceNew,
+          strictMode,
+          extendedDurationNetra: !strictMode && allowNetraDuration && netraDuration,
+        }),
       });
       const data = await res.json();
       if (!res.ok) {
@@ -130,6 +139,20 @@ export function StartExamButton({
           </button>
         )}
       </div>
+
+      {allowNetraDuration && (
+        <label className="inline-flex items-center gap-2 min-h-[32px] text-xs text-[#3B4A45] dark:text-[#9FB2AA] cursor-pointer select-none">
+          <input
+            type="checkbox"
+            checked={netraDuration}
+            onChange={(e) => setNetraDuration(e.target.checked)}
+            className="w-4 h-4 rounded accent-[#117560] cursor-pointer shrink-0"
+          />
+          <span>
+            Durasi akomodasi disabilitas sensorik netra (130 menit, Mode Standar)
+          </span>
+        </label>
+      )}
 
       {allowStrictMode && strictBadgeEligible === false && (
         <p className={noteCls}>

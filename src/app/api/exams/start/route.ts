@@ -40,6 +40,7 @@ export async function POST(req: Request) {
     const packageId = String(body.packageId || "");
     const forceNew = Boolean(body.forceNew);
     const requestedStrictMode = Boolean(body.strictMode);
+    const requestedNetraDuration = Boolean(body.extendedDurationNetra);
 
     const pkg = await prisma.examPackage.findUnique({
       where: { id: packageId },
@@ -112,7 +113,12 @@ export async function POST(req: Request) {
       });
 
       const startedAt = new Date();
-      const expiresAt = new Date(startedAt.getTime() + pkg.durationMinutes * 60 * 1000);
+      // KepmenPANRB 674/2026 Hal. 18: 100 menit umum, atau 130 menit khusus disabilitas sensorik netra
+      const effectiveDurationMinutes =
+        requestedNetraDuration && !strictMode && pkg.type === "SKD" && pkg.durationMinutes === 100
+          ? 130
+          : pkg.durationMinutes;
+      const expiresAt = new Date(startedAt.getTime() + effectiveDurationMinutes * 60 * 1000);
 
       const attempt = await prisma.examAttempt.create({
         data: {

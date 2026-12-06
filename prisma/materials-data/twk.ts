@@ -12,15 +12,15 @@ export const TWK_MATERIALS: MaterialSeedInput[] = [
   {
     topicSlug: "twk-pilar-negara",
     slug: "pilar-negara-pancasila-uud-1945",
-    title: "Empat Konsensus Negara: Pancasila, UUD 1945, NKRI, dan Bhinneka Tunggal Ika",
+    title: "Empat Konsensus Kebangsaan: Pancasila, UUD 1945, NKRI, dan Bhinneka Tunggal Ika",
     summary:
-      "Rangkuman lengkap Empat Konsensus Negara (SKD 2026 KepmenPANRB 674/2026, menggantikan nomenklatur Pilar Negara): kedudukan Pancasila sebagai dasar & ideologi negara, struktur UUD 1945 pasca amandemen, bentuk NKRI, dan implementasi Bhinneka Tunggal Ika dalam soal HOTS CPNS.",
+      "Rangkuman lengkap Empat Konsensus Kebangsaan (SKD 2026 KepmenPANRB 674/2026, menggantikan nomenklatur Pilar Negara): Pancasila sebagai dasar & ideologi negara, UUD NRI 1945 sebagai hukum dasar tertulis, NKRI sebagai bentuk negara, dan Bhinneka Tunggal Ika sebagai semboyan negara.",
     estimatedReadMin: 12,
     orderNumber: 1,
-    contentMarkdown: `## 1. Gambaran Kisi-kisi Empat Konsensus Negara (KepmenPANRB 674/2026)
-Subtopik **Empat Konsensus Negara** (pada SKD 2024 dikenal sebagai *Pilar Negara*) menguji kemampuan peserta CPNS membentuk karakter positif melalui pemahaman, analisis, dan pengamalan nilai-nilai dalam **Pancasila**, **UUD NRI Tahun 1945**, **NKRI**, dan **Bhinneka Tunggal Ika**. Pada tren CAT BKN 2026, soal jarang menanyakan hafalan mentah, melainkan **studi kasus penerapannya** dalam kehidupan bermasyarakat dan tugas ASN.
+    contentMarkdown: `## 1. Gambaran Kisi-kisi Empat Konsensus Kebangsaan (KepmenPANRB 674/2026)
+Subtopik **Empat Konsensus Kebangsaan** (pada SKD 2024 dikenal sebagai *Pilar Negara*) menguji kemampuan peserta CPNS memahami, menganalisis, dan menerapkan nilai-nilai yang terkandung dalam **Pancasila** (dasar dan ideologi negara), **UUD NRI Tahun 1945** (hukum dasar tertulis), **NKRI** (bentuk negara), dan **Bhinneka Tunggal Ika** (semboyan negara yang menegaskan persatuan dalam keberagaman) sebagai landasan kehidupan bermasyarakat, berbangsa, dan bernegara.
 
-> **Tips Cepat CAT:** Saat membaca soal Empat Konsensus Negara yang panjang, langsung baca **kalimat pertanyaan terakhir** terlebih dahulu. Identifikasi apakah yang ditanyakan adalah **sila Pancasila**, **pasal UUD 1945**, **kewenangan lembaga negara**, atau **prinsip NKRI/otonomi daerah**.
+> **Tips Cepat CAT:** Saat membaca soal Empat Konsensus Kebangsaan yang panjang, langsung baca **kalimat pertanyaan terakhir** terlebih dahulu. Identifikasi apakah yang ditanyakan adalah **sila Pancasila**, **pasal UUD 1945**, **kewenangan lembaga negara**, atau **prinsip NKRI/otonomi daerah**.
 
 ## 2. Pancasila: Kedudukan, Fungsi, dan Tiga Dimensi Ideologi
 Pancasila disahkan sebagai dasar negara pada **18 Agustus 1945** oleh PPKI. Dalam sistem ketatanegaraan Indonesia, Pancasila memiliki kedudukan utama:
@@ -375,7 +375,7 @@ Dari 30 jenis tipikor dalam UU, semuanya dikelompokkan menjadi **7 jenis utama**
     estimatedReadMin: 12,
     orderNumber: 7,
     contentMarkdown: `## 1. Fokus Kisi-kisi Bahasa Indonesia di TWK CPNS 2026
-Materi **Bahasa Indonesia** (pada SKD 2024 disebut *Bahasa Negara*) menguji kemampuan menggunakan Bahasa Indonesia secara baik, benar, baku, dan efektif sebagai bahasa persatuan maupun bahasa naskah dinas. Empat submateri paling dominan adalah:
+Materi **Bahasa Indonesia** (pada SKD 2024 disebut *Bahasa Negara*) berdasarkan **KepmenPANRB No. 674/2026** bertujuan menilai pengetahuan tentang bahasa (*kebahasaan*) dan kemampuan menggunakan bahasa (*berbahasa*) Indonesia sebagai bahasa nasional dan bahasa negara secara baik dan/atau benar untuk **memahami, menggunakan, mengevaluasi, dan merefleksi informasi** dalam berbagai bidang kehidupan bermasyarakat, berbangsa, dan bernegara. Empat submateri paling dominan adalah:
 1. **Ide pokok / gagasan utama & simpulan paragraf**.
 2. **Kalimat efektif** (struktur Subjek-Predikat, kehematan, kesejajaran).
 3. **Ejaan yang Disempurnakan (EYD Edisi V)** (huruf kapital, miring, tanda baca, penulisan imbuhan & partikel).

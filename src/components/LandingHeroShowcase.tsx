@@ -91,7 +91,7 @@ export function LandingHeroShowcase({
                     {sampleQuestion?.subtestCode || "TWK"}
                   </span>
                   <span className="text-xs font-medium text-[#525E59] dark:text-[#9FB2AA]">
-                    {sampleQuestion?.topicName || "Empat Konsensus Negara"}
+                    {sampleQuestion?.topicName || "Empat Konsensus Kebangsaan"}
                   </span>
                 </div>
                 <span className="text-xs text-[#525E59] dark:text-[#9FB2AA]">

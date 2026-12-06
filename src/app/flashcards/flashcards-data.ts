@@ -385,8 +385,8 @@ export const CPNS_FLASHCARDS: FlashcardItem[] = [
     id: "skd26-1",
     category: "UUD",
     categoryLabel: "Empat Konsensus & UUD",
-    front: "Apa 4 elemen Empat Konsensus Negara yang menggantikan nomenklatur Pilar Negara di TWK 2026 (KepmenPANRB 674/2026)?",
-    back: "1. Pancasila (dasar & ideologi negara)\n2. UUD NRI Tahun 1945 (konstitusi negara)\n3. Negara Kesatuan Republik Indonesia / NKRI (bentuk negara final)\n4. Bhinneka Tunggal Ika (semboyan persatuan dalam keberagaman).",
+    front: "Apa 4 elemen Empat Konsensus Kebangsaan yang menggantikan nomenklatur Pilar Negara di TWK 2026 (KepmenPANRB 674/2026)?",
+    back: "1. Pancasila (dasar negara dan ideologi negara)\n2. UUD NRI Tahun 1945 (hukum dasar tertulis)\n3. Negara Kesatuan Republik Indonesia / NKRI (bentuk negara)\n4. Bhinneka Tunggal Ika (semboyan negara yang menegaskan persatuan dalam keberagaman).",
   },
   {
     id: "skd26-2",
@@ -435,8 +435,8 @@ export const CPNS_FLASHCARDS: FlashcardItem[] = [
     id: "skd26-8",
     category: "TIU",
     categoryLabel: "TIU Rumus & Logika",
-    front: "Apa 2 jenis utama soal Tabel Pernyataan di TIU Soal Cerita 2026?",
-    back: "1. Kombinasi Pernyataan: Menentukan himpunan pernyataan (mis. 1 & 3) yang pasti benar berdasarkan data tabel.\n2. Kombinasi Optimal: Memilih kombinasi item terbaik (nilai/poin tertinggi atau biaya terendah) yang memenuhi seluruh syarat batas.",
+    front: "Apa pembaruan resmi Kemampuan Numerik TIU 2026 (KepmenPANRB 674/2026) pada Perbandingan Kuantitatif & Soal Cerita?",
+    back: "• Berhitung, Deret Angka, Perbandingan Kuantitatif, dan Soal Cerita TETAP resmi diuji.\n• Perbandingan Kuantitatif diperluas menjadi menarik kesimpulan berdasarkan DUA ATAU TIGA data kuantitatif (di CPNSbisa! dilengkapi latihan HOTS Kecukupan Data).\n• Soal Cerita menguji analisis kuantitatif (termasuk variasi HOTS Tabel Pernyataan & kombinasi optimal).",
   },
   {
     id: "skd26-9",
@@ -450,6 +450,13 @@ export const CPNS_FLASHCARDS: FlashcardItem[] = [
     category: "INTEGRITAS",
     categoryLabel: "Integritas & TKP",
     front: "Apa kata kunci skor 5 untuk aspek TKP 2026 'Adaptasi terhadap Perkembangan TIK'?",
-    back: "Proaktif mempelajari teknologi baru (SPBE/AI/otomasi), menggunakannya secara etis sesuai keamanan data (UU PDP/anti-phishing), sekaligus membimbing rekan kerja agar seluruh unit bertransformasi bersama.",
+    back: "Menyesuaikan diri terhadap perkembangan TIK melalui penerimaan serta pemanfaatan TIK secara bijak guna mempermudah penyelesaian tugas dengan tetap mematuhi prinsip-prinsip etis yang relevan (SPBE, AI etis, UU PDP, anti-phishing).",
+  },
+  {
+    id: "skd26-11",
+    category: "INTEGRITAS",
+    categoryLabel: "Integritas & TKP",
+    front: "Sebutkan ketentuan durasi CAT BKN & 5 kategori Kebutuhan Khusus SKD 2026 (KepmenPANRB 674/2026)!",
+    back: "• Durasi: 100 menit (reguler) atau 130 menit khusus pelamar disabilitas sensorik netra pada kebutuhan khusus penyandang disabilitas.\n• Ambang Batas Umum: TWK 65, TIU 80, TKP 166 (total 110 soal: 30/35/45).\n• 5 Kebutuhan Khusus 2026: Cum Laude, Penyandang Disabilitas, Diaspora, Putra/Putri Papua, dan Olahragawan Berprestasi.",
   },
 ];

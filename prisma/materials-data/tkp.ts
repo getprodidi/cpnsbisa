@@ -11,8 +11,9 @@ export const TKP_MATERIALS: MaterialSeedInput[] = [
     orderNumber: 15,
     contentMarkdown: `## 1. Struktur Resmi TKP (KepmenPANRB No. 674/2026)
 - Jumlah soal: **45 soal** (terbanyak dalam SKD).
-- Nilai ambang batas (Passing Grade umum): **166** dari skor maksimal **225**.
-- Bobot skor: Setiap pilihan bernilai **1 sampai 5** (tidak dijawab = 0). **Wajib diisi semua, jangan pernah dikosongkan!**
+- Nilai ambang batas (Passing Grade Kebutuhan Umum Lampiran II): **166** dari skor maksimal **225**.
+- Durasi SKD total: **100 menit** (atau **130 menit** khusus pelamar penyandang disabilitas sensorik netra pada kebutuhan khusus penyandang disabilitas).
+- Bobot skor: Setiap pilihan bernilai paling rendah **1** dan paling tinggi **5**, serta tidak menjawab bernilai **0**. **Wajib diisi semua, jangan pernah dikosongkan!**
 - Target aman: Rata-rata skor **4,2+ per soal** (\`>= 190\` poin) untuk mendongkrak total ranking SKD.
 
 ## 2. Peta 6 Aspek TKP & Kata Kunci Poin 5
@@ -154,7 +155,7 @@ Carilah opsi yang mengandung kombinasi:
     estimatedReadMin: 10,
     orderNumber: 19,
     contentMarkdown: `## 1. Inti Penilaian Aspek Adaptasi terhadap Perkembangan TIK (SKD 2026)
-Pada **KepmenPANRB No. 674/2026**, subaspek TIK diperkuat menjadi **Adaptasi terhadap Perkembangan Teknologi Informasi dan Komunikasi**. Penilaian tidak hanya menanyakan kemauan memakai komputer, tetapi juga kelincahan ASN beradaptasi terhadap **transformasi SPBE/INA Digital, pemanfaatan AI generatif secara etis, perlindungan data pribadi (UU PDP), dan mitigasi ancaman siber modern (phishing, ransomware, deepfake)**.
+Pada **KepmenPANRB No. 674/2026**, subaspek TIK diperkuat menjadi **Adaptasi terhadap Perkembangan Teknologi Informasi dan Komunikasi**, dengan tujuan mampu menyesuaikan diri terhadap perkembangan dan perubahan TIK melalui penerimaan serta pemanfaatan TIK secara bijak guna mempermudah penyelesaian tugas **dengan tetap mematuhi prinsip-prinsip etis yang relevan** (SPBE/INA Digital, pemanfaatan AI generatif secara etis, perlindungan data pribadi UU PDP, dan mitigasi ancaman siber seperti phishing, ransomware, serta deepfake).
 
 ## 2. Enam Skenario Utama TKP Adaptasi TIK 2026
 
@@ -221,7 +222,7 @@ Aspek **Profesionalisme** mengukur komitmen ASN dalam **melaksanakan tugas dan f
     estimatedReadMin: 10,
     orderNumber: 21,
     contentMarkdown: `## 1. Mengapa Anti Radikalisme Memiliki Porsi Soal Besar?
-Aspek **Anti Radikalisme** dimasukkan secara khusus oleh KemenPANRB sejak 2021 untuk memastikan calon ASN **setia pada Pancasila, UUD 1945, NKRI, dan Bhinneka Tunggal Ika**, serta mampu bersikap tenang, terukur, dan konstruktif dalam mencegah radikalisme.
+Aspek **Anti Radikalisme** berdasarkan **KepmenPANRB No. 674/2026** bertujuan memastikan calon ASN dapat **berpikir dan bertindak secara bijak, menolak segala bentuk perilaku kekerasan dan/atau pemaksaan kehendak atas keyakinan pribadi (agama, politik, aliran), serta menerima perbedaan ideologi yang tidak bertentangan dengan ideologi bangsa**.
 
 ## 2. Empat Indikator Moderasi Beragama (Kemenag) & Ciri Radikalisme
 ASN diharapkan menjunjung **4 indikator moderasi**:

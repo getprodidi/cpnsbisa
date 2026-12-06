@@ -405,6 +405,9 @@ export default async function HomePage() {
                       <span className="font-mono font-bold tabular-nums">166 / 225</span>
                     </li>
                   </ul>
+                  <p className="text-[11px] text-[#525E59] dark:text-[#9FB2AA] leading-snug">
+                    Kebutuhan Umum • 100 mnt (130 mnt disabilitas netra)
+                  </p>
                 </div>
 
                 <Link

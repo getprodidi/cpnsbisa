@@ -11,9 +11,9 @@ import { TrikTiuExplorer } from "./TrikTiuExplorer";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Cheat Sheet & 18 Trik Cepat TIU CPNS 2026 (Kecukupan Data, Matriks, Silogisme) | CPNSbisa!",
+  title: "Cheat Sheet & 18 Trik Cepat TIU CPNS 2026 (KepmenPANRB 674/2026) | CPNSbisa!",
   description:
-    "Kumpulan 18 rumus dan trik cepat TIU CPNS 2026 sesuai KepmenPANRB 674/2026: perkalian/pembagian setara, matriks deret, kecukupan data, tabel pernyataan optimal, penalaran induktif, argumen, silogisme 3 premis, dan penalaran matriks 3x3 gratis.",
+    "Kumpulan 18 rumus dan trik cepat Tes Intelegensia Umum (TIU) CPNS 2026 sesuai KepmenPANRB 674/2026: berhitung setara, deret & matriks pola, perbandingan kuantitatif 2-3 data & kecukupan data, soal cerita & tabel pernyataan, silogisme, penalaran induktif, analitis, dan penalaran matriks 3x3 gratis.",
   alternates: { canonical: "/trik-tiu" },
 };
 

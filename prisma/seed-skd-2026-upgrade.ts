@@ -115,19 +115,19 @@ async function main() {
       code: "TWK",
       name: "Tes Wawasan Kebangsaan",
       description:
-        "Nasionalisme, Integritas, Bela Negara, Empat Konsensus Negara, dan Bahasa Indonesia (KepmenPANRB 674/2026).",
+        "Nasionalisme, Integritas, Bela Negara, Empat Konsensus Kebangsaan, dan Bahasa Indonesia (KepmenPANRB 674/2026).",
     },
     {
       code: "TIU",
-      name: "Tes Intelegensi Umum",
+      name: "Tes Intelegensia Umum",
       description:
-        "Verbal (Silogisme 3 Premis/Narasi, Analitis & Argumen, Penalaran Induktif), Numerik (Berhitung Setara, Deret & Matriks Tabel, Kecukupan Data, Tabel Pernyataan), dan Figural (Analogi, Serial, Penalaran Matriks).",
+        "Kemampuan Verbal (Silogisme, Penalaran Induktif, Analitis), Kemampuan Numerik (Berhitung, Deret Angka, Perbandingan Kuantitatif 2-3 Data, Soal Cerita), dan Kemampuan Figural (Serial, Analogi, Penalaran Matriks) sesuai KepmenPANRB 674/2026.",
     },
     {
       code: "TKP",
       name: "Tes Karakteristik Pribadi",
       description:
-        "Pelayanan publik, jejaring kerja, sosial budaya, adaptasi perkembangan TIK, profesionalisme, dan anti radikalisme.",
+        "Pelayanan Publik, Jejaring Kerja, Sosial Budaya, Adaptasi terhadap Perkembangan TIK, Profesionalisme, dan Anti Radikalisme (KepmenPANRB 674/2026).",
     },
   ];
 
@@ -143,17 +143,17 @@ async function main() {
 
   // 2. Rename existing SKD topics safely (preserving slugs & historical attempts) + upsert 4 new 2026 topics
   const topicUpdates = [
-    { subtest: "TWK", slug: "twk-pilar-negara", name: "Empat Konsensus Negara" },
+    { subtest: "TWK", slug: "twk-pilar-negara", name: "Empat Konsensus Kebangsaan" },
     { subtest: "TWK", slug: "twk-bahasa-negara", name: "Bahasa Indonesia" },
     { subtest: "TKP", slug: "tkp-tik", name: "Adaptasi terhadap Perkembangan TIK" },
     { subtest: "TIU", slug: "tiu-analogi", name: "Verbal: Analogi (Arsip 2024)" },
-    { subtest: "TIU", slug: "tiu-deret-berhitung", name: "Numerik: Berhitung, Deret & Matriks Pola" },
-    { subtest: "TIU", slug: "tiu-soal-cerita", name: "Numerik: Kecukupan Data & Tabel Pernyataan" },
-    { subtest: "TIU", slug: "tiu-figural", name: "Figural: Analogi, Serial & Penalaran Matriks" },
-    // 4 New Official 2026 TIU Topics
+    { subtest: "TIU", slug: "tiu-deret-berhitung", name: "Numerik: Berhitung & Deret Angka" },
+    { subtest: "TIU", slug: "tiu-soal-cerita", name: "Numerik: Perbandingan Kuantitatif (2-3 Data) & Soal Cerita" },
+    { subtest: "TIU", slug: "tiu-figural", name: "Figural: Serial, Analogi & Penalaran Matriks" },
+    // 4 New Official/HOTS 2026 TIU Topics
     { subtest: "TIU", slug: "tiu-penalaran-induktif", name: "Verbal: Penalaran Induktif" },
-    { subtest: "TIU", slug: "tiu-kecukupan-data", name: "Numerik: Kecukupan Data" },
-    { subtest: "TIU", slug: "tiu-tabel-pernyataan", name: "Numerik: Tabel Pernyataan & Kombinasi" },
+    { subtest: "TIU", slug: "tiu-kecukupan-data", name: "Numerik: Perbandingan Kuantitatif & Kecukupan Data (HOTS)" },
+    { subtest: "TIU", slug: "tiu-tabel-pernyataan", name: "Numerik: Soal Cerita & Tabel Pernyataan (HOTS)" },
     { subtest: "TIU", slug: "tiu-penalaran-matriks", name: "Figural: Penalaran Matriks" },
   ];
 

@@ -189,6 +189,16 @@ export function CalculatorClient({
                 />
               </div>
             </div>
+
+            <div className="rounded-xl bg-[#FAF9F5] dark:bg-[#0F1513] border border-[#E5E3DB] dark:border-[#25302C] px-3.5 py-2.5 text-xs text-[#3B4A45] dark:text-[#9FB2AA] leading-relaxed space-y-1">
+              <p>
+                <strong className="text-[#101A17] dark:text-[#F2F7F4]">Acuan Resmi KepmenPANRB No. 674 Tahun 2026 (Lampiran II):</strong>{" "}
+                Nilai Ambang Batas Kebutuhan Umum yaitu TWK 65, TIU 80, TKP 166 (total minimal 311/550; 110 soal; durasi 100 menit atau 130 menit khusus disabilitas sensorik netra).
+              </p>
+              <p>
+                Penetapan <strong className="text-[#101A17] dark:text-[#F2F7F4]">Kebutuhan Khusus 2026</strong> mencakup 5 kategori: Cum Laude, Penyandang Disabilitas, Diaspora, Putra/Putri Papua, dan Olahragawan Berprestasi (mengikuti ambang batas khusus pada Lampiran II).
+              </p>
+            </div>
           </section>
 
           {/* SKB Inputs */}

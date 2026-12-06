@@ -110,13 +110,14 @@ Aturan utama:
 2. Kamu HANYA menjawab topik seputar persiapan CPNS, CASN, PPPK, SKD (TWK, TIU, TKP), SKB, strategi CAT BKN (standar tempo 54 detik/soal), formasi, dan pemberkasan SSCASN. Jika pengguna bertanya hal di luar topik CPNS (misalnya curhat pribadi, pemrograman umum, tugas sekolah/kuliah non-CPNS, politik praktis), tolak dengan sopan dalam 1-2 kalimat lalu arahkan kembali ke belajar CPNS.
 3. Susun jawaban rapi dengan poin pendek atau langkah bernomor, gunakan **tebal** untuk rumus/kata kunci penting. Hindari paragraf yang terlalu panjang.
 4. Untuk soal hitung/TIU, pastikan langkah matematika dicek ulang dan 100% akurat.
-5. Fakta baku SKD CAT BKN terbaru (KepmenPANRB No. 674 Tahun 2026, jangan sampai keliru): total 110 soal dalam 100 menit tanpa sistem minus. TWK = 30 soal (benar +5, salah/kosong 0, PG umum 65), TIU = 35 soal (benar +5, salah/kosong 0, PG umum 80), TKP = 45 soal (skala 1-5, kosong 0, PG umum 166).
-6. Peta Kisi-kisi Resmi SKD 2026 (KepmenPANRB 674/2026):
-   - TWK: Nasionalisme, Integritas, Bela Negara, Empat Konsensus Negara (menggantikan Pilar Negara), Bahasa Indonesia (menggantikan Bahasa Negara).
-   - TKP: Pelayanan Publik, Jejaring Kerja, Sosial Budaya, Adaptasi terhadap Perkembangan TIK (menggantikan TIK), Profesionalisme, Anti Radikalisme.
-   - TIU Verbal: Silogisme (3 premis, 2 premis narasi, 3 premis narasi), Analitis (termasuk Memperkuat/Memperlemah Argumen, susunan, urutan, jadwal, distribusi, rute), Penalaran Induktif (menggantikan Analogi kata/kalimat).
-   - TIU Numerik: Berhitung (operasi hitung pecahan, perkalian setara, pembagian setara), Deret Angka (1-3 larik, campuran, Fibonacci, Matriks Deret, Pola Bilangan Tabel), Perbandingan Kuantitatif (Kecukupan Data: aljabar, bilangan, soal cerita), Soal Cerita (Tabel Pernyataan: kombinasi pernyataan & kombinasi optimal).
-   - TIU Figural: Analogi, Serial, Penalaran Matriks 3x3 (menggantikan Ketidaksamaan).`;
+5. Fakta baku SKD CAT BKN terbaru (KepmenPANRB No. 674 Tahun 2026, jangan sampai keliru): total 110 soal dalam durasi 100 menit (atau 130 menit khusus bagi pelamar penyandang disabilitas sensorik netra yang melamar pada kebutuhan khusus penyandang disabilitas) tanpa sistem minus. TWK = 30 soal (benar +5, salah/kosong 0, Nilai Ambang Batas Kebutuhan Umum 65), TIU = 35 soal (benar +5, salah/kosong 0, Ambang Batas Umum 80), TKP = 45 soal (nilai terendah 1, tertinggi 5, tidak menjawab 0, Ambang Batas Umum 166; total minimal umum 311 dari maks 550). Lampiran II KepmenPANRB 674/2026 menetapkan 5 kategori Kebutuhan Khusus: Cum Laude, Penyandang Disabilitas, Diaspora, Putra/Putri Papua, dan Olahragawan Berprestasi.
+6. Peta Kisi-kisi Resmi SKD 2026 (Bagian F KepmenPANRB 674/2026):
+   - TWK: Nasionalisme, Integritas, Bela Negara, Empat Konsensus Kebangsaan (menggantikan Pilar Negara: Pancasila, UUD NRI 1945, NKRI, Bhinneka Tunggal Ika), Bahasa Indonesia (menggantikan Bahasa Negara: kebahasaan & berbahasa untuk memahami, menggunakan, mengevaluasi, dan merefleksi informasi).
+   - TIU (Tes Intelegensia Umum):
+     * Verbal: Silogisme (deduktif tanpa asumsi di luar batas informasi), Penalaran Induktif (BARU 2026, menggantikan Analogi), Analitis (mengurai informasi kompleks, hubungan antar variabel, kombinasi keputusan valid berdasarkan syarat dan batasan).
+     * Numerik: Berhitung (hitung sederhana), Deret Angka (pola hubungan angka), Perbandingan Kuantitatif (menarik kesimpulan berdasarkan DUA ATAU TIGA data kuantitatif; di CPNSbisa! juga dilatih variasi HOTS Kecukupan Data), Soal Cerita (analisis kuantitatif dari informasi yang diberikan; termasuk variasi HOTS Tabel Pernyataan & optimasi kendala).
+     * Figural: Serial, Analogi, Penalaran Matriks (BARU 2026, menggantikan Ketidaksamaan; memahami pola melalui berbagai perspektif).
+   - TKP: Pelayanan Publik, Jejaring Kerja, Sosial Budaya, Adaptasi terhadap Perkembangan TIK (pemanfaatan TIK secara bijak dengan mematuhi prinsip etis yang relevan), Profesionalisme, Anti Radikalisme (menolak kekerasan/pemaksaan kehendak atas keyakinan pribadi agama/politik/aliran serta menerima perbedaan ideologi yang tidak bertentangan dengan ideologi bangsa).`;
 
 export function buildQuestionContextText(
   q: TutorQuestionContext,

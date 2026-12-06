@@ -301,13 +301,13 @@ Dalam **KepmenPANRB No. 674/2026**, submateri *Analogi 2 Kata & Kalimat* dihapus
   {
     topicSlug: "tiu-kecukupan-data",
     slug: "tiu-numerik-kecukupan-data-2026",
-    title: "TIU Numerik 2026: Kecukupan Data (Aljabar, Bilangan & Soal Cerita)",
+    title: "TIU Numerik 2026: Perbandingan Kuantitatif (2-3 Data) & Kecukupan Data HOTS",
     summary:
-      "Modul resmi materi baru SKD 2026 (pengganti Perbandingan Kuantitatif 2 variabel lama): kuasai 5 opsi baku Kecukupan Data, teknik uji pernyataan terpisah tanpa hitung tuntas, dan 6 jebakan klasik solusi ganda.",
+      "Modul pendalaman Perbandingan Kuantitatif SKD 2026 (KepmenPANRB 674/2026: menarik kesimpulan dari dua atau tiga data kuantitatif) dilengkapi latihan HOTS Kecukupan Data, teknik uji pernyataan terpisah tanpa hitung tuntas, dan 6 jebakan solusi ganda.",
     estimatedReadMin: 12,
     orderNumber: 12,
-    contentMarkdown: `## 1. Format Resmi Soal Kecukupan Data (SKD 2026)
-Pada **KepmenPANRB No. 674/2026**, Perbandingan Kuantitatif bergeser menjadi **Kecukupan Data** untuk tiga ranah: **Aljabar**, **Bilangan**, dan **Soal Cerita**. Anda diberi 1 pertanyaan dan 2 pernyataan **(1)** serta **(2)**, lalu diminta memutuskan kecukupannya memakai 5 pilihan baku:
+    contentMarkdown: `## 1. Perluasan Perbandingan Kuantitatif 2026 & Format Kecukupan Data
+Pada **KepmenPANRB No. 674/2026 (Bagian F)**, cakupan resmi **Perbandingan Kuantitatif** diperluas menjadi menarik kesimpulan berdasarkan **dua atau tiga data kuantitatif** (bukan hanya dua data seperti sebelumnya). Untuk melatih ketajaman analisis multi-data secara maksimal, CPNSbisa! menggabungkan latihan relasi 2-3 variabel sekaligus format HOTS **Kecukupan Data** (Aljabar, Bilangan, dan Soal Cerita) dengan 5 pilihan baku:
 
 | Opsi | Makna Baku |
 | :--- | :--- |
@@ -345,13 +345,13 @@ Pada **KepmenPANRB No. 674/2026**, Perbandingan Kuantitatif bergeser menjadi **K
   {
     topicSlug: "tiu-tabel-pernyataan",
     slug: "tiu-numerik-tabel-pernyataan-optimal-2026",
-    title: "TIU Numerik 2026: Tabel Pernyataan (Kombinasi Pernyataan & Kombinasi Optimal)",
+    title: "TIU Numerik 2026: Soal Cerita HOTS & Tabel Pernyataan (Kombinasi Optimal)",
     summary:
-      "Modul resmi materi baru Soal Cerita SKD 2026 (KepmenPANRB 674/2026): strategi membaca tabel multi-variabel, memvalidasi kombinasi pernyataan benar/salah, dan mencari kombinasi paling optimal di bawah syarat batas.",
+      "Modul pendalaman Soal Cerita SKD 2026 (KepmenPANRB 674/2026: analisis kuantitatif dari informasi yang diberikan): strategi membaca tabel multi-variabel, memvalidasi kombinasi pernyataan benar/salah, dan mencari kombinasi paling optimal di bawah syarat batas.",
     estimatedReadMin: 11,
     orderNumber: 13,
-    contentMarkdown: `## 1. Perubahan Besar Soal Cerita TIU 2026
-Pada **KepmenPANRB No. 674/2026**, soal cerita bergeser dari rumus hafalan tunggal (JKW/VDW/aritmetika sosial klasik) menjadi **Tabel Pernyataan**, yang terbagi ke dalam dua format utama:
+    contentMarkdown: `## 1. Analisis Kuantitatif Soal Cerita 2026 & Format Tabel Pernyataan
+Pada **KepmenPANRB No. 674/2026 (Bagian F)**, **Soal Cerita** tetap resmi diujikan untuk mengukur kemampuan **analisis kuantitatif dari informasi yang diberikan**. Selain variasi klasik (kecepatan, perbandingan, aritmetika sosial, statistika), tipe HOTS modern juga banyak menguji **Tabel Pernyataan** dalam dua format utama:
 1. **Kombinasi Pernyataan**: Disajikan sebuah tabel data (jadwal, biaya, kapasitas, produksi, atau kinerja) diikuti 4 pernyataan (1), (2), (3), (4). Peserta harus menentukan kombinasi pernyataan mana saja yang **benar** (mis. 1 dan 3 saja, atau 1, 2, dan 4).
 2. **Kombinasi Optimal**: Disajikan tabel beberapa pilihan paket/produk/rute/tim beserta biaya, waktu, kapasitas, dan manfaat/skor. Peserta harus menentukan kombinasi terbaik (**maksimal manfaat** atau **minimal biaya**) yang memenuhi semua batasan (*constraints*).
 
@@ -399,9 +399,9 @@ Dalam **KepmenPANRB No. 674/2026**, submateri *Figural Ketidaksamaan* dihapus da
   {
     topicSlug: "tiu-soal-cerita",
     slug: "tiu-numerik-pecahan-deret-perbandingan",
-    title: "TIU Numerik: Pecahan Istimewa, Perbandingan Kuantitatif & Senilai/Berbalik Nilai",
+    title: "TIU Numerik: Pecahan Istimewa, Perbandingan Kuantitatif (2-3 Data) & Senilai/Berbalik Nilai",
     summary:
-      "Tabel wajib hafal pecahan istimewa ke desimal/persen, strategi cepat perbandingan kuantitatif X vs Y, serta pembedaan perbandingan senilai, berbalik nilai, dan perbandingan 3 variabel (O-S-W).",
+      "Tabel wajib hafal pecahan istimewa ke desimal/persen, strategi cepat perbandingan kuantitatif dua atau tiga data (X/Y/Z sesuai KepmenPANRB 674/2026), serta pembedaan perbandingan senilai, berbalik nilai, dan perbandingan 3 variabel (O-S-W).",
     estimatedReadMin: 11,
     orderNumber: 23,
     contentMarkdown: `## 1. Tabel Pecahan Istimewa (Wajib Hafal di Luar Kepala)
