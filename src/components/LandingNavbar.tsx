@@ -30,12 +30,19 @@ export function LandingNavbar({ isLoggedIn, isAdmin }: LandingNavbarProps) {
 
   const navLinks = [
     { href: "/formasi", label: "Formasi 2026" },
-    { href: "/peluang-jurusan", label: "Peluang Jurusan" },
+    { href: "/sprint-tiu", label: "Sprint TIU" },
+    { href: "/diagnostik", label: "Diagnostik 10m" },
+    { href: "/#alat-gratis", label: "Alat Gratis" },
     { href: "/kisi-kisi", label: "Kisi-kisi" },
-    { href: "/#pratinjau-cat", label: "Coba CAT" },
-    { href: "/#panduan-video", label: "Tutorial" },
     { href: "/leaderboard", label: "Leaderboard" },
-    { href: "/#faq", label: "FAQ" },
+  ];
+
+  const mobileQuickTools = [
+    { href: "/banding-formasi", label: "Banding Formasi Head-to-Head" },
+    { href: "/alat-berkas", label: "Alat Berkas & Surat PDF" },
+    { href: "/gaji-pns", label: "Kalkulator Gaji & Tukin PNS" },
+    { href: "/rencana-belajar", label: "Rencana Belajar 30/45/60 Hari" },
+    { href: "/ruang-belajar", label: "Ruang Mabar Grup (3-20 Org)" },
   ];
 
   function isLinkActive(href: string) {
@@ -45,7 +52,7 @@ export function LandingNavbar({ isLoggedIn, isAdmin }: LandingNavbarProps) {
 
   return (
     <header className="w-full bg-white dark:bg-[#131917] border-b border-[#E5E3DB] dark:border-[#25302C]">
-      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-3">
+      <div className="max-w-[1440px] 2xl:max-w-[1800px] mx-auto px-4 sm:px-6 lg:px-8 2xl:px-14 py-3 2xl:py-3.5">
         <div className="flex items-center justify-between gap-3 sm:gap-4">
           <Link
             href="/"
@@ -60,7 +67,7 @@ export function LandingNavbar({ isLoggedIn, isAdmin }: LandingNavbarProps) {
           </Link>
 
           {/* Desktop nav links */}
-          <nav aria-label="Navigasi utama" className="hidden lg:flex items-center gap-6 xl:gap-7">
+          <nav aria-label="Navigasi utama" className="hidden lg:flex items-center gap-6 xl:gap-7 2xl:gap-9">
             {navLinks.map((item) => {
               const active = isLinkActive(item.href);
               return (
@@ -68,7 +75,7 @@ export function LandingNavbar({ isLoggedIn, isAdmin }: LandingNavbarProps) {
                   key={item.href}
                   href={item.href}
                   aria-current={active ? "page" : undefined}
-                  className={`text-sm py-2 transition-colors whitespace-nowrap ${
+                  className={`text-sm 2xl:text-[15px] py-2 transition-colors whitespace-nowrap ${
                     active
                       ? "font-semibold text-[#0F6855] dark:text-[#6EE0CC]"
                       : "font-medium text-[#525E59] dark:text-[#9FB2AA] hover:text-[#101A17] dark:hover:text-[#F2F7F4]"
@@ -156,6 +163,25 @@ export function LandingNavbar({ isLoggedIn, isAdmin }: LandingNavbarProps) {
                 {item.label}
               </Link>
             ))}
+            <div className="pt-2 mt-1 border-t border-[#E5E3DB] dark:border-[#25302C] space-y-1">
+              <p className="px-3 pt-1 text-[11px] font-bold uppercase tracking-wider text-[#525E59] dark:text-[#9FB2AA]">
+                Alat &amp; Fitur Cepat
+              </p>
+              {mobileQuickTools.map((item) => (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  onClick={() => setOpen(false)}
+                  className={`flex items-center min-h-[44px] px-3 rounded-xl text-sm font-semibold ${
+                    isLinkActive(item.href)
+                      ? "bg-[#EBF3EF] dark:bg-[#172420] text-[#0F6855] dark:text-[#7FD9C8]"
+                      : "text-[#101A17] dark:text-[#F2F7F4] hover:bg-white dark:hover:bg-[#131917]"
+                  }`}
+                >
+                  {item.label}
+                </Link>
+              ))}
+            </div>
             <div className="pt-2.5 mt-1 border-t border-[#E5E3DB] dark:border-[#25302C] grid grid-cols-2 gap-2">
               {isLoggedIn ? (
                 <EditorialCta

@@ -17,7 +17,7 @@ export function LandingFerruleWalkthrough({
       aria-labelledby="ferrule-walkthrough-heading"
       className="bg-dark-forest-grid text-[#F2F7F4] border-y border-[#1F2C28]"
     >
-      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-8">
+      <div className="max-w-[1440px] 2xl:max-w-[1800px] mx-auto px-4 sm:px-6 lg:px-8 2xl:px-14 py-12 sm:py-16 2xl:py-20 space-y-8 2xl:space-y-10">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
           <div className="space-y-2 max-w-2xl">
             <p className="font-mono text-xs font-bold tracking-wider uppercase text-[#5EEAD4]">
@@ -41,7 +41,7 @@ export function LandingFerruleWalkthrough({
         </div>
 
         {/* 3 Real Mini Product Surfaces (Ferrule 1:1 scale walkthrough pattern) */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 2xl:gap-8">
           {/* Step 01: Pilih Formasi BKN */}
           <div className="flex flex-col space-y-3">
             <div className="flex items-baseline gap-2">

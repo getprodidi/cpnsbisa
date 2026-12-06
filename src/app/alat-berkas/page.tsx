@@ -8,9 +8,9 @@ import { AlatBerkasClient } from "./AlatBerkasClient";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Alat Cek & Kompres Berkas SSCASN CPNS 2026 (Pasfoto & PDF) | CPNSbisa!",
+  title: "Alat Berkas SSCASN CPNS 2026: Kompres Pasfoto, Ganti Background, Cek & Generator Surat PDF | CPNSbisa!",
   description:
-    "Kompres pasfoto 3x4 dan 4x6 ke bawah 200 KB, rapikan scan KTP, dan cek validitas ukuran PDF Ijazah/Transkrip sesuai batas resmi SSCASN CPNS 2026. 100% gratis dan diproses lokal di browser.",
+    "Kompres pasfoto 3x4 dan 4x6 ke bawah 200 KB, ganti background merah/biru/putih, cek validitas PDF Ijazah/Transkrip, dan buat PDF Surat Lamaran serta Surat Pernyataan 5 Poin BKN 100% lokal di browser.",
   alternates: { canonical: "/alat-berkas" },
 };
 
@@ -29,8 +29,9 @@ export default async function AlatBerkasPage() {
               Alat Cek &amp; Kompres Berkas SSCASN 2026
             </h2>
             <p className="text-xs sm:text-sm text-[#3B4A45] dark:text-[#B3C3BC] max-w-2xl">
-              Crop dan kompres pasfoto 3x4 / 4x6 ke bawah 200 KB serta validasi ukuran PDF Ijazah,
-              Transkrip, dan Surat Lamaran sebelum unggah ke portal SSCASN.
+              Crop dan kompres pasfoto 3x4 / 4x6 ke bawah 200 KB, ganti background merah/biru/putih,
+              validasi ukuran PDF, serta buat PDF Surat Lamaran dan Surat Pernyataan 5 Poin BKN
+              langsung di browser.
             </p>
           </section>
           <AlatBerkasClient />
@@ -52,8 +53,9 @@ export default async function AlatBerkasPage() {
               Alat Cek &amp; Kompres Berkas SSCASN 2026
             </h1>
             <p className="text-[15.5px] sm:text-base text-[#3B4A45] dark:text-[#B3C3BC] leading-[1.72] max-w-[60ch]">
-              Rapikan ukuran pasfoto 3x4 / 4x6 (&le; 200 KB), scan KTP, dan cek kelayakan file PDF
-              sebelum mendaftar CPNS 2026. Diproses 100% langsung di perangkat kamu.
+              Rapikan pasfoto 3x4 / 4x6 (&le; 200 KB), ganti latar merah/biru/putih, cek kelayakan
+              PDF, dan buat PDF Surat Lamaran serta Surat Pernyataan 5 Poin CPNS 2026. Diproses 100%
+              langsung di perangkat kamu.
             </p>
           </div>
         </div>

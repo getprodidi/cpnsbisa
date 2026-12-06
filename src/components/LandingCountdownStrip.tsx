@@ -94,7 +94,7 @@ export function LandingCountdownStrip({
       aria-label="Hitung mundur resmi CASN Nasional 2026"
       className="w-full bg-[#F3F2EC] dark:bg-[#101514] border-b border-[#E5E3DB] dark:border-[#25302C]"
     >
-      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-[1440px] 2xl:max-w-[1800px] mx-auto px-4 sm:px-6 lg:px-8 2xl:px-14">
         {/* Mobile & Small Tablet: Northline-style compact single-row ticker */}
         <Link
           href="/jadwal"

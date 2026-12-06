@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { IconClock, IconDuel, IconLink, IconTrophy } from "@/components/Icons";
+import { IconClock, IconDuel, IconLink, IconTrophy, IconUser } from "@/components/Icons";
 import { RoomCodeShakeInput } from "@/components/UiMoments";
 import {
   DUEL_COUNTS,
@@ -108,6 +108,26 @@ export function DuelLobbyClient({ countsByCode, stats, history }: DuelLobbyClien
 
   return (
     <div className="max-w-5xl space-y-6">
+      {/* Mode Switcher: Duel 1v1 vs Ruang Mabar Grup 3-20 Orang */}
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#E5E3DB] dark:border-[#25302C] bg-white dark:bg-[#131917] p-3.5">
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="inline-flex items-center gap-1.5 min-h-[42px] px-4 rounded-xl bg-[#117560] dark:bg-[#5EEAD4] text-white dark:text-[#0C100F] text-xs font-bold">
+            <IconDuel className="w-4 h-4" />
+            Duel 1v1
+          </span>
+          <Link
+            href="/ruang-belajar"
+            className="inline-flex items-center gap-1.5 min-h-[42px] px-4 rounded-xl border border-[#E5E3DB] dark:border-[#25302C] text-xs font-bold text-[#3B4A45] dark:text-[#D8E2DD] hover:border-[#117560] dark:hover:border-[#5EEAD4] transition-colors"
+          >
+            <IconUser className="w-4 h-4" />
+            Ruang Mabar Grup (3 sampai 20 Orang)
+          </Link>
+        </div>
+        <p className="text-xs text-[#525E59] dark:text-[#9FB2AA]">
+          Mau mabar satu grup WhatsApp atau kelas belajar? Coba mode Ruang Mabar Grup.
+        </p>
+      </div>
+
       {/* Arena Header */}
       <section className="rounded-2xl bg-[#EBF3EF] dark:bg-[#172420] border border-[#C6DED4] dark:border-[#2A423A] text-[#101A17] dark:text-[#F2F7F4] p-5 sm:p-7 flex flex-col md:flex-row md:items-center justify-between gap-5">
         <div className="space-y-2 max-w-xl">

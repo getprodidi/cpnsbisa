@@ -47,7 +47,7 @@ export function LandingHeroConsole({
   );
 
   return (
-    <div className="w-full max-w-[460px] thinkui-console-glass rounded-2xl border border-[#253530] text-[#F2F7F4] overflow-hidden">
+    <div className="w-full max-w-[460px] 2xl:max-w-[580px] thinkui-console-glass rounded-2xl border border-[#253530] text-[#F2F7F4] overflow-hidden">
       {/* Top Console Header (Adapted from Aether console header) */}
       <div className="px-4 sm:px-5 h-12 border-b border-[#22302B] flex items-center justify-between gap-2">
         <div className="flex items-center gap-2 min-w-0">

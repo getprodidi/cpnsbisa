@@ -164,9 +164,9 @@ export default async function HomePage() {
       <main id="main-content">
         {/* Hero warm editorial paper band with subtle Uiverse dot matrix + Aether live console */}
         <section className="bg-[#FCFBF8] dark:bg-[#101514] bg-editorial-dots border-b border-[#E5E3DB] dark:border-[#25302C]">
-          <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-10 sm:pt-12 sm:pb-12 space-y-10">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 xl:gap-12 items-center">
-              <div className="lg:col-span-7 space-y-5 sm:space-y-6">
+          <div className="max-w-[1440px] 2xl:max-w-[1800px] mx-auto px-4 sm:px-6 lg:px-8 2xl:px-14 pt-8 pb-10 sm:pt-12 sm:pb-12 2xl:pt-10 2xl:pb-12 2xl:min-h-[calc(100vh-116px)] 2xl:flex 2xl:flex-col 2xl:justify-center space-y-10 2xl:space-y-9">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 xl:gap-12 2xl:gap-16 items-center">
+              <div className="lg:col-span-7 space-y-5 sm:space-y-6 2xl:space-y-7">
                 <a
                   href="#pembaruan-terbaru"
                   className="inline-flex items-center gap-2 max-w-full min-h-[40px] px-3 py-1 rounded-xl bg-white hover:bg-[#F3F2EC] dark:bg-[#1B2320] dark:hover:bg-[#222C28] border border-[#E5E3DB] dark:border-[#25302C] text-xs font-semibold text-[#101A17] dark:text-[#F2F7F4] transition-colors"
@@ -177,14 +177,14 @@ export default async function HomePage() {
                   <span className="truncate">{CHANGELOG_RELEASES[0].shortTitle}</span>
                 </a>
 
-                <h1 className="font-editorial text-[clamp(2.35rem,4.5vw,4.15rem)] font-bold tracking-[-0.02em] leading-[1.06] text-[#101A17] dark:text-[#F2F7F4]">
+                <h1 className="font-editorial text-[clamp(2.35rem,4.5vw,4.15rem)] 2xl:text-[4.65rem] font-bold tracking-[-0.022em] leading-[1.05] text-[#101A17] dark:text-[#F2F7F4]">
                   Latihan terukur.
                   <span className="block italic text-[#117560] dark:text-[#6EE0CC]">
                     Lulus CPNS lebih siap.
                   </span>
                 </h1>
 
-                <p className="text-[15.5px] sm:text-[17px] text-[#3B4A45] dark:text-[#B3C3BC] max-w-[54ch] leading-[1.72]">
+                <p className="text-[15.5px] sm:text-[17px] 2xl:text-[18.5px] text-[#3B4A45] dark:text-[#B3C3BC] max-w-[54ch] 2xl:max-w-[58ch] leading-[1.72]">
                   CPNSbisa! membantu peserta menguasai kisi-kisi resmi PermenPANRB lewat rangkuman
                   materi, simulasi CAT ber-timer, pembahasan lengkap per nomor, dan bank soal
                   terupdate rutin.
@@ -202,36 +202,36 @@ export default async function HomePage() {
                 </div>
 
                 {/* Real DB Proof Metrics Strip with Aether vertical rules */}
-                <dl className="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-5 mt-2 border-t border-[#E5E3DB] dark:border-[#25302C]">
+                <dl className="grid grid-cols-2 sm:grid-cols-4 gap-4 2xl:gap-6 pt-5 2xl:pt-6 mt-2 border-t border-[#E5E3DB] dark:border-[#25302C]">
                   <div>
-                    <dt className="text-xs font-medium text-[#525E59] dark:text-[#9FB2AA]">
+                    <dt className="text-xs 2xl:text-[13px] font-medium text-[#525E59] dark:text-[#9FB2AA]">
                       Soal terverifikasi
                     </dt>
-                    <dd className="font-editorial text-lg sm:text-xl font-bold tracking-tight tabular-nums whitespace-nowrap text-[#101A17] dark:text-[#F2F7F4] mt-0.5">
+                    <dd className="font-editorial text-lg sm:text-xl 2xl:text-2xl font-bold tracking-tight tabular-nums whitespace-nowrap text-[#101A17] dark:text-[#F2F7F4] mt-0.5">
                       {questionCount.toLocaleString("id-ID")}
                     </dd>
                   </div>
-                  <div className="sm:border-l sm:border-[#E5E3DB] sm:dark:border-[#25302C] sm:pl-4">
-                    <dt className="text-xs font-medium text-[#525E59] dark:text-[#9FB2AA]">
+                  <div className="sm:border-l sm:border-[#E5E3DB] sm:dark:border-[#25302C] sm:pl-4 2xl:pl-6">
+                    <dt className="text-xs 2xl:text-[13px] font-medium text-[#525E59] dark:text-[#9FB2AA]">
                       Paket CAT aktif
                     </dt>
-                    <dd className="font-editorial text-lg sm:text-xl font-bold tracking-tight tabular-nums whitespace-nowrap text-[#101A17] dark:text-[#F2F7F4] mt-0.5">
+                    <dd className="font-editorial text-lg sm:text-xl 2xl:text-2xl font-bold tracking-tight tabular-nums whitespace-nowrap text-[#101A17] dark:text-[#F2F7F4] mt-0.5">
                       {packages.length} paket
                     </dd>
                   </div>
-                  <div className="sm:border-l sm:border-[#E5E3DB] sm:dark:border-[#25302C] sm:pl-4">
-                    <dt className="text-xs font-medium text-[#525E59] dark:text-[#9FB2AA]">
+                  <div className="sm:border-l sm:border-[#E5E3DB] sm:dark:border-[#25302C] sm:pl-4 2xl:pl-6">
+                    <dt className="text-xs 2xl:text-[13px] font-medium text-[#525E59] dark:text-[#9FB2AA]">
                       Rumpun SKB
                     </dt>
-                    <dd className="font-editorial text-lg sm:text-xl font-bold tracking-tight tabular-nums whitespace-nowrap text-[#101A17] dark:text-[#F2F7F4] mt-0.5">
+                    <dd className="font-editorial text-lg sm:text-xl 2xl:text-2xl font-bold tracking-tight tabular-nums whitespace-nowrap text-[#101A17] dark:text-[#F2F7F4] mt-0.5">
                       {formasiList.length} formasi
                     </dd>
                   </div>
-                  <div className="sm:border-l sm:border-[#E5E3DB] sm:dark:border-[#25302C] sm:pl-4">
-                    <dt className="text-xs font-medium text-[#525E59] dark:text-[#9FB2AA]">
+                  <div className="sm:border-l sm:border-[#E5E3DB] sm:dark:border-[#25302C] sm:pl-4 2xl:pl-6">
+                    <dt className="text-xs 2xl:text-[13px] font-medium text-[#525E59] dark:text-[#9FB2AA]">
                       Akses belajar
                     </dt>
-                    <dd className="font-editorial text-lg sm:text-xl font-bold tracking-tight tabular-nums whitespace-nowrap text-[#0F6855] dark:text-[#6EE0CC] mt-0.5">
+                    <dd className="font-editorial text-lg sm:text-xl 2xl:text-2xl font-bold tracking-tight tabular-nums whitespace-nowrap text-[#0F6855] dark:text-[#6EE0CC] mt-0.5">
                       100% gratis
                     </dd>
                   </div>
@@ -253,7 +253,7 @@ export default async function HomePage() {
             </div>
 
             {/* Asymmetric Magic UI / Parallax 12-Col Bento Strip */}
-            <div id="program-skd" className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-4 items-stretch">
+            <div id="program-skd" className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-4 2xl:gap-6 items-stretch">
               {/* Tall / Anchor Tile (col-span-5): Tryout Akbar SKD 110 Soal with mini CAT grid */}
               <Link
                 href="/tryout-akbar"
@@ -433,7 +433,7 @@ export default async function HomePage() {
           </div>
         </section>
 
-        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 space-y-12 sm:space-y-14 py-10 sm:py-12">
+        <div className="max-w-[1440px] 2xl:max-w-[1800px] mx-auto px-4 sm:px-6 lg:px-8 2xl:px-14 space-y-12 sm:space-y-14 2xl:space-y-16 py-10 sm:py-12 2xl:py-16">
           {/* Live announcement notice strip (Tallyhand soft wash banner) */}
           {latestAnnouncement && (
             <section
@@ -471,7 +471,7 @@ export default async function HomePage() {
 
           {/* Editorial about split */}
           <section id="tentang" className="py-2 sm:py-4">
-            <div className="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-6 sm:gap-10 items-start">
+            <div className="max-w-5xl 2xl:max-w-none mx-auto grid grid-cols-1 md:grid-cols-12 gap-6 sm:gap-10 2xl:gap-14 items-start">
               <div className="md:col-span-7 space-y-3">
                 <p className="text-xs font-semibold text-[#0F6855] dark:text-[#6EE0CC]">
                   Tentang CPNSbisa!
@@ -504,7 +504,7 @@ export default async function HomePage() {
 
         <LandingFerruleWalkthrough formasiCount={formasiList.length} ctaHref={primaryCtaHref} />
 
-        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 space-y-12 sm:space-y-16 py-10 sm:py-14">
+        <div className="max-w-[1440px] 2xl:max-w-[1800px] mx-auto px-4 sm:px-6 lg:px-8 2xl:px-14 space-y-12 sm:space-y-16 2xl:space-y-20 py-10 sm:py-14 2xl:py-18">
           {/* Interactive CAT preview */}
           <section id="pratinjau-cat">
             <LandingHeroShowcase
@@ -548,7 +548,7 @@ export default async function HomePage() {
               </span>
             </div>
 
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 2xl:gap-6 items-stretch">
               {/* Bento Tile 1 (Wide 7 cols): Kisi-kisi Resmi Publik */}
               <Link
                 href="/kisi-kisi"
@@ -775,6 +775,109 @@ export default async function HomePage() {
             </div>
           </section>
 
+          {/* Alat Cepat & Latihan Tanpa Login (7 fitur baru CPNS 2026) */}
+          <section id="alat-gratis" className="space-y-6">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+              <div className="space-y-1.5 max-w-2xl">
+                <p className="text-xs font-semibold text-[#0F6855] dark:text-[#6EE0CC]">
+                  Perangkat Persiapan Lengkap • Gratis
+                </p>
+                <h2 className="font-editorial text-2xl sm:text-3xl font-bold tracking-[-0.02em] text-[#101A17] dark:text-[#F2F7F4]">
+                  Alat Cepat CPNS 2026 Langsung Pakai
+                </h2>
+                <p className="text-sm text-[#3B4A45] dark:text-[#B3C3BC] leading-relaxed">
+                  Mulai dari tes refleks TIU 60 detik, diagnostik SKD 10 menit, banding formasi BKN,
+                  ganti latar pasfoto, sampai ruang mabar grup hingga 20 orang.
+                </p>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 2xl:gap-6">
+              {[
+                {
+                  href: "/sprint-tiu",
+                  tag: "Tanpa login",
+                  title: "Sprint TIU 60 Detik",
+                  desc: "Latihan refleks pecahan kilat, E-J-O-T-Y, tanda perbandingan, dan silogisme plus unduh kartu skor PNG.",
+                },
+                {
+                  href: "/diagnostik",
+                  tag: "Tanpa login",
+                  title: "Tes Diagnostik SKD 10 Menit",
+                  desc: "15 soal riil bank SKD (5 TWK, 5 TIU, 5 TKP) dengan proyeksi passing grade BKN dan peta topik terlemah.",
+                },
+                {
+                  href: "/banding-formasi",
+                  tag: "Data BKN",
+                  title: "Banding Formasi Head-to-Head",
+                  desc: "Bandingkan hingga 3 formasi SSCASN berdampingan: kuota, penghasilan, batas usia, dan rasio pelamar.",
+                },
+                {
+                  href: "/alat-berkas",
+                  tag: "100% di browser",
+                  title: "Pasfoto Background & Surat PDF",
+                  desc: "Kompres pasfoto, ganti background merah/biru/putih, cek PDF, serta buat PDF Surat Lamaran & 5 Poin BKN.",
+                },
+                {
+                  href: "/gaji-pns",
+                  tag: "PP No. 5/2024",
+                  title: "Kalkulator Gaji & Tukin PNS",
+                  desc: "Simulasi take-home pay CPNS (80%) vs PNS (100%) lengkap dengan tunjangan melekat, Tukin/TPP, dan IWP/BPJS.",
+                },
+                {
+                  href: "/rencana-belajar",
+                  tag: "30 / 45 / 60 hari",
+                  title: "Rencana Belajar Otomatis",
+                  desc: "Jadwal harian terstruktur sesuai waktu luang dan topik rawanmu yang langsung terhubung ke latihan CAT.",
+                },
+              ].map((tool) => (
+                <Link
+                  key={tool.href}
+                  href={tool.href}
+                  className="group rounded-2xl bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] hover:border-[#117560] dark:hover:border-[#5EEAD4] p-5 2xl:p-7 flex flex-col justify-between gap-4 2xl:gap-5 transition-colors"
+                >
+                  <div className="space-y-2">
+                    <span className="inline-block px-2.5 py-0.5 rounded-md bg-[#EBF3EF] dark:bg-[#172420] text-[#0F6855] dark:text-[#6EE0CC] text-[11px] font-bold">
+                      {tool.tag}
+                    </span>
+                    <h3 className="font-editorial text-xl 2xl:text-2xl font-bold text-[#101A17] dark:text-[#F2F7F4] group-hover:text-[#0F6855] dark:group-hover:text-[#6EE0CC] transition-colors">
+                      {tool.title}
+                    </h3>
+                    <p className="text-xs 2xl:text-sm text-[#3B4A45] dark:text-[#B3C3BC] leading-relaxed">
+                      {tool.desc}
+                    </p>
+                  </div>
+                  <span className="inline-flex items-center gap-1 text-xs 2xl:text-[13px] font-bold text-[#0F6855] dark:text-[#6EE0CC] group-hover:underline">
+                    Buka sekarang
+                    <IconArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
+                  </span>
+                </Link>
+              ))}
+            </div>
+
+            <Link
+              href="/ruang-belajar"
+              className="group rounded-2xl bg-[#EBF3EF]/80 dark:bg-[#172420]/80 border border-[#CADED5] dark:border-[#28443C] hover:border-[#117560] dark:hover:border-[#5EEAD4] p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 transition-colors"
+            >
+              <div className="space-y-1">
+                <p className="text-xs font-bold text-[#0F6855] dark:text-[#6EE0CC]">
+                  Belajar Bareng Komunitas • 3 sampai 20 Peserta
+                </p>
+                <h3 className="font-editorial text-xl font-bold text-[#101A17] dark:text-[#F2F7F4]">
+                  Mode Ruang Mabar Grup CPNS 2026
+                </h3>
+                <p className="text-xs sm:text-sm text-[#3B4A45] dark:text-[#B3C3BC] max-w-2xl">
+                  Bagikan 1 kode ruang ke grup WhatsApp atau Telegram, kerjakan set soal yang sama
+                  serentak dengan timer sinkron, lalu lihat papan peringkat akhir dan pembahasan.
+                </p>
+              </div>
+              <span className="inline-flex items-center gap-1.5 min-h-[44px] px-4 rounded-xl bg-[#117560] dark:bg-[#5EEAD4] text-white dark:text-[#0C100F] text-xs font-bold shrink-0">
+                Buka Ruang Mabar Grup
+                <IconArrowRight className="w-4 h-4" />
+              </span>
+            </Link>
+          </section>
+
           {/* Video guide section */}
           <div className="[&>section]:!px-0 [&>section]:!pb-0">
             <LandingVideoGuideSection
@@ -936,7 +1039,7 @@ export default async function HomePage() {
 
       {/* Site footer */}
       <footer className="border-t border-[#E5E3DB] dark:border-[#25302C] bg-white dark:bg-[#131917]">
-        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 pt-7 pb-20 sm:pb-24 flex flex-col sm:flex-row sm:items-center justify-between gap-5 sm:gap-4">
+        <div className="max-w-[1440px] 2xl:max-w-[1800px] mx-auto px-4 sm:px-6 lg:px-8 2xl:px-14 pt-7 pb-20 sm:pb-24 flex flex-col sm:flex-row sm:items-center justify-between gap-5 sm:gap-4">
           <div className="flex items-center gap-2.5">
             <CpnsLogoMark className="w-7 h-7 sm:w-6 sm:h-6 text-[#117560] dark:text-[#6EE0CC] shrink-0" />
             <div className="min-w-0">

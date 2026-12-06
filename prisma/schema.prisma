@@ -39,6 +39,8 @@ model User {
   tryoutReviews        TryoutReview[]
   duelsHosted          DuelRoom[]             @relation("DuelHost")
   duelsJoined          DuelRoom[]             @relation("DuelOpponent")
+  studyRoomsHosted     StudyRoom[]            @relation("StudyRoomHost")
+  studyRoomEntries     StudyRoomParticipant[]
 }
 
 model Formasi {
@@ -464,4 +466,47 @@ model DuelRoom {
   @@index([hostId, createdAt])
   @@index([opponentId, createdAt])
   @@index([status, updatedAt])
+}
+
+model StudyRoom {
+  id              String                 @id @default(cuid())
+  code            String                 @unique
+  title           String
+  hostId          String
+  host            User                   @relation("StudyRoomHost", fields: [hostId], references: [id], onDelete: Cascade)
+  subtestFilter   String                 @default("ALL") // ALL | TWK | TIU | TKP | SKB
+  questionCount   Int                    @default(10) // 5 | 10 | 15 | 20
+  durationSec     Int                    @default(420) // 180 | 300 | 420 | 600 | 900
+  maxParticipants Int                    @default(20)
+  questionIdsJson String
+  status          String                 @default("WAITING") // WAITING | IN_PROGRESS | COMPLETED | CANCELLED
+  startedAt       DateTime?
+  expiresAt       DateTime?
+  createdAt       DateTime               @default(now())
+  updatedAt       DateTime               @updatedAt
+
+  participants    StudyRoomParticipant[]
+
+  @@index([hostId, createdAt])
+  @@index([status, updatedAt])
+}
+
+model StudyRoomParticipant {
+  id            String    @id @default(cuid())
+  roomId        String
+  room          StudyRoom @relation(fields: [roomId], references: [id], onDelete: Cascade)
+  userId        String
+  user          User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  answersJson   String    @default("{}")
+  answeredCount Int       @default(0)
+  score         Int       @default(0)
+  maxScore      Int       @default(0)
+  correctCount  Int       @default(0)
+  finishedAt    DateTime?
+  elapsedSec    Int?
+  joinedAt      DateTime  @default(now())
+
+  @@unique([roomId, userId])
+  @@index([roomId, score, elapsedSec])
+  @@index([userId, joinedAt])
 }

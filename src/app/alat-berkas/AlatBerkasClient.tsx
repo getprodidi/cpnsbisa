@@ -3,6 +3,8 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { IconBook, IconShield, IconUpload } from "@/components/Icons";
+import { PasfotoBgTool } from "./PasfotoBgTool";
+import { SuratCpnsGenerator } from "./SuratCpnsGenerator";
 
 type ImagePresetId = "pasfoto-3x4" | "pasfoto-4x6" | "ktp-swafoto" | "scan-jpg";
 
@@ -155,7 +157,7 @@ async function compressCanvasToJpeg(
 }
 
 export function AlatBerkasClient() {
-  const [activeTab, setActiveTab] = useState<"image" | "pdf">("image");
+  const [activeTab, setActiveTab] = useState<"image" | "pdf" | "bg-foto" | "surat-pdf">("image");
 
   // Image Compressor State
   const [presetId, setPresetId] = useState<ImagePresetId>("pasfoto-3x4");
@@ -367,28 +369,62 @@ export function AlatBerkasClient() {
       </div>
 
       {/* Mode Switcher Tabs (clean full-width stacked buttons on mobile, inline pills on sm+) */}
-      <div className="grid grid-cols-1 sm:flex sm:flex-wrap items-center gap-2">
+      <div
+        role="tablist"
+        aria-label="Pilihan alat berkas SSCASN"
+        className="grid grid-cols-1 sm:flex sm:flex-wrap items-center gap-2"
+      >
         <button
           type="button"
+          role="tab"
+          aria-selected={activeTab === "image"}
           onClick={() => setActiveTab("image")}
-          className={`w-full sm:w-auto min-h-[44px] px-4 sm:px-5 rounded-xl text-xs sm:text-sm font-semibold transition-colors text-left sm:text-center border ${
+          className={`w-full sm:w-auto min-h-[44px] px-4 rounded-xl text-xs sm:text-sm font-semibold transition-colors text-left sm:text-center border ${
             activeTab === "image"
               ? "bg-[#117560] dark:bg-[#5EEAD4] text-white dark:text-[#0C100F] border-[#117560] dark:border-[#5EEAD4]"
               : "bg-white dark:bg-[#131917] border-[#E5E3DB] dark:border-[#25302C] text-[#3B4A45] dark:text-[#D8E2DD] hover:border-[#117560]"
           }`}
         >
-          1. Kompres &amp; Crop Pasfoto / KTP (JPG)
+          1. Kompres &amp; Crop JPG
         </button>
         <button
           type="button"
+          role="tab"
+          aria-selected={activeTab === "pdf"}
           onClick={() => setActiveTab("pdf")}
-          className={`w-full sm:w-auto min-h-[44px] px-4 sm:px-5 rounded-xl text-xs sm:text-sm font-semibold transition-colors text-left sm:text-center border ${
+          className={`w-full sm:w-auto min-h-[44px] px-4 rounded-xl text-xs sm:text-sm font-semibold transition-colors text-left sm:text-center border ${
             activeTab === "pdf"
               ? "bg-[#117560] dark:bg-[#5EEAD4] text-white dark:text-[#0C100F] border-[#117560] dark:border-[#5EEAD4]"
               : "bg-white dark:bg-[#131917] border-[#E5E3DB] dark:border-[#25302C] text-[#3B4A45] dark:text-[#D8E2DD] hover:border-[#117560]"
           }`}
         >
-          2. Cek Validitas &amp; Ukuran PDF SSCASN
+          2. Cek Validitas PDF
+        </button>
+        <button
+          type="button"
+          role="tab"
+          aria-selected={activeTab === "bg-foto"}
+          onClick={() => setActiveTab("bg-foto")}
+          className={`w-full sm:w-auto min-h-[44px] px-4 rounded-xl text-xs sm:text-sm font-semibold transition-colors text-left sm:text-center border ${
+            activeTab === "bg-foto"
+              ? "bg-[#117560] dark:bg-[#5EEAD4] text-white dark:text-[#0C100F] border-[#117560] dark:border-[#5EEAD4]"
+              : "bg-white dark:bg-[#131917] border-[#E5E3DB] dark:border-[#25302C] text-[#3B4A45] dark:text-[#D8E2DD] hover:border-[#117560]"
+          }`}
+        >
+          3. Ganti Background Pasfoto
+        </button>
+        <button
+          type="button"
+          role="tab"
+          aria-selected={activeTab === "surat-pdf"}
+          onClick={() => setActiveTab("surat-pdf")}
+          className={`w-full sm:w-auto min-h-[44px] px-4 rounded-xl text-xs sm:text-sm font-semibold transition-colors text-left sm:text-center border ${
+            activeTab === "surat-pdf"
+              ? "bg-[#117560] dark:bg-[#5EEAD4] text-white dark:text-[#0C100F] border-[#117560] dark:border-[#5EEAD4]"
+              : "bg-white dark:bg-[#131917] border-[#E5E3DB] dark:border-[#25302C] text-[#3B4A45] dark:text-[#D8E2DD] hover:border-[#117560]"
+          }`}
+        >
+          4. Generator Surat CPNS (PDF)
         </button>
       </div>
 
@@ -731,6 +767,12 @@ export function AlatBerkasClient() {
           </section>
         </div>
       )}
+
+      {/* TAB 3: GANTI BACKGROUND PASFOTO MERAH / BIRU / PUTIH */}
+      {activeTab === "bg-foto" && <PasfotoBgTool />}
+
+      {/* TAB 4: GENERATOR SURAT LAMARAN & PERNYATAAN 5 POIN CPNS (PDF A4) */}
+      {activeTab === "surat-pdf" && <SuratCpnsGenerator />}
     </div>
   );
 }

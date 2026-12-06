@@ -1,0 +1,84 @@
+import { NextRequest, NextResponse } from "next/server";
+import { getSessionUser } from "@/lib/auth";
+import { prisma } from "@/lib/prisma";
+import {
+  evaluateDuelAnswers,
+  loadOrderedDuelQuestions,
+  parseAnswersJson,
+  parseQuestionIdsJson,
+} from "@/lib/duel";
+import { normalizeDuelCode, syncStudyRoomLifecycle } from "@/lib/study-room";
+
+export const dynamic = "force-dynamic";
+
+export async function POST(
+  _request: NextRequest,
+  context: { params: Promise<{ code: string }> }
+) {
+  const user = await getSessionUser();
+  if (!user) {
+    return NextResponse.json({ error: "Silakan masuk terlebih dahulu." }, { status: 401 });
+  }
+
+  const { code: rawCode } = await context.params;
+  const code = normalizeDuelCode(rawCode);
+  const room = await prisma.studyRoom.findUnique({ where: { code } });
+  if (!room) {
+    return NextResponse.json({ error: "Ruang mabar tidak ditemukan." }, { status: 404 });
+  }
+
+  const synced = await syncStudyRoomLifecycle(room.id);
+  if (!synced) {
+    return NextResponse.json({ error: "Ruang tidak ditemukan." }, { status: 404 });
+  }
+
+  const participant = synced.participants.find((p) => p.userId === user.id);
+  if (!participant) {
+    return NextResponse.json({ error: "Kamu bukan peserta di ruang ini." }, { status: 403 });
+  }
+
+  if (participant.finishedAt !== null) {
+    return NextResponse.json({
+      ok: true,
+      score: participant.score,
+      maxScore: participant.maxScore,
+    });
+  }
+
+  if (synced.status !== "IN_PROGRESS" || !synced.startedAt) {
+    return NextResponse.json({ error: "Sesi belum dimulai atau sudah berakhir." }, { status: 409 });
+  }
+
+  const questionIds = parseQuestionIdsJson(synced.questionIdsJson);
+  const questions = await loadOrderedDuelQuestions(questionIds);
+  const answers = parseAnswersJson(participant.answersJson);
+  const evaluated = evaluateDuelAnswers(questions, answers);
+
+  const elapsedSec = Math.min(
+    synced.durationSec,
+    Math.max(1, Math.round((Date.now() - synced.startedAt.getTime()) / 1000))
+  );
+
+  await prisma.studyRoomParticipant.update({
+    where: { id: participant.id },
+    data: {
+      score: evaluated.score,
+      maxScore: evaluated.maxScore,
+      correctCount: evaluated.correctCount,
+      answeredCount: Object.keys(answers).length,
+      elapsedSec,
+      finishedAt: new Date(),
+    },
+  });
+
+  // Check if all participants have finished to auto-complete room
+  await syncStudyRoomLifecycle(synced.id);
+
+  return NextResponse.json({
+    ok: true,
+    score: evaluated.score,
+    maxScore: evaluated.maxScore,
+    correctCount: evaluated.correctCount,
+    elapsedSec,
+  });
+}
