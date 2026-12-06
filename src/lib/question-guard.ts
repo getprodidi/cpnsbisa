@@ -5,6 +5,7 @@ export type QuestionLockReason =
   | "ACTIVE_EXAM"
   | "UNSUBMITTED_DAILY"
   | "ACTIVE_DUEL"
+  | "ACTIVE_STUDY_ROOM"
   | "UNSUBMITTED_EXAM"
   | null;
 
@@ -89,6 +90,26 @@ export async function getQuestionLockReason(
     }
   }
 
+  const activeStudyRooms = await prisma.studyRoom.findMany({
+    where: {
+      status: "IN_PROGRESS",
+      participants: { some: { userId, finishedAt: null } },
+    },
+    select: {
+      questionIdsJson: true,
+      startedAt: true,
+      durationSec: true,
+    },
+  });
+  for (const room of activeStudyRooms) {
+    if (room.startedAt && room.startedAt.getTime() + room.durationSec * 1000 <= now.getTime()) {
+      continue;
+    }
+    if (parseJsonIdArray(room.questionIdsJson).includes(questionId)) {
+      return "ACTIVE_STUDY_ROOM";
+    }
+  }
+
   const todayIso = getTodayWibIso();
   const dailyQuestions = await getDailyQuizQuestions(todayIso);
   if (dailyQuestions.some((q) => q.id === questionId)) {
@@ -115,7 +136,7 @@ export async function getLockedQuestionFilters(userId: string): Promise<{
 }> {
   const now = new Date();
   const todayIso = getTodayWibIso();
-  const [activeAttempts, activeDuels, dailyAttempt, dailyQuestions] = await Promise.all([
+  const [activeAttempts, activeDuels, activeStudyRooms, dailyAttempt, dailyQuestions] = await Promise.all([
     prisma.examAttempt.findMany({
       where: {
         userId,
@@ -134,6 +155,17 @@ export async function getLockedQuestionFilters(userId: string): Promise<{
         expiresAt: true,
       },
     }),
+    prisma.studyRoom.findMany({
+      where: {
+        status: "IN_PROGRESS",
+        participants: { some: { userId, finishedAt: null } },
+      },
+      select: {
+        questionIdsJson: true,
+        startedAt: true,
+        durationSec: true,
+      },
+    }),
     prisma.dailyQuizAttempt.findUnique({
       where: { userId_quizDate: { userId, quizDate: todayIso } },
       select: { id: true },
@@ -146,6 +178,14 @@ export async function getLockedQuestionFilters(userId: string): Promise<{
   for (const duel of activeDuels) {
     if (duel.expiresAt && duel.expiresAt <= now) continue;
     for (const qId of parseJsonIdArray(duel.questionIdsJson)) {
+      lockedQuestionIds.add(qId);
+    }
+  }
+  for (const room of activeStudyRooms) {
+    if (room.startedAt && room.startedAt.getTime() + room.durationSec * 1000 <= now.getTime()) {
+      continue;
+    }
+    for (const qId of parseJsonIdArray(room.questionIdsJson)) {
       lockedQuestionIds.add(qId);
     }
   }

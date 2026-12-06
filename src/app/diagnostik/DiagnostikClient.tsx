@@ -94,6 +94,7 @@ export function DiagnostikClient({
 }) {
   const [phase, setPhase] = useState<Phase>("intro");
   const [errorMsg, setErrorMsg] = useState<string>("");
+  const [diagToken, setDiagToken] = useState<string>("");
   const [questions, setQuestions] = useState<DiagQuestion[]>([]);
   const [answers, setAnswers] = useState<Record<string, string>>({});
   const [currentIdx, setCurrentIdx] = useState<number>(0);
@@ -112,6 +113,7 @@ export function DiagnostikClient({
         setPhase("intro");
         return;
       }
+      setDiagToken(typeof data.diagToken === "string" ? data.diagToken : "");
       setQuestions(data.questions ?? []);
       setAnswers({});
       setCurrentIdx(0);
@@ -133,7 +135,7 @@ export function DiagnostikClient({
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          questionIds: questions.map((q) => q.id),
+          diagToken,
           answers,
         }),
       });
@@ -150,7 +152,7 @@ export function DiagnostikClient({
       setErrorMsg("Koneksi bermasalah saat mengirim jawaban. Coba klik Selesai lagi.");
       setPhase("active");
     }
-  }, [questions, answers]);
+  }, [questions, diagToken, answers]);
 
   useEffect(() => {
     if (phase !== "active") return;

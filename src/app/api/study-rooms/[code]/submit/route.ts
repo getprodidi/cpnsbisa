@@ -7,17 +7,31 @@ import {
   parseAnswersJson,
   parseQuestionIdsJson,
 } from "@/lib/duel";
+import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
 import { normalizeDuelCode, syncStudyRoomLifecycle } from "@/lib/study-room";
 
 export const dynamic = "force-dynamic";
 
 export async function POST(
-  _request: NextRequest,
+  request: NextRequest,
   context: { params: Promise<{ code: string }> }
 ) {
   const user = await getSessionUser();
   if (!user) {
     return NextResponse.json({ error: "Silakan masuk terlebih dahulu." }, { status: 401 });
+  }
+
+  const ip = getClientIp(request);
+  const rate = checkRateLimit({
+    key: `studyroom:submit:${user.id}:${ip}`,
+    limit: 20,
+    windowMs: 5 * 60 * 1000,
+  });
+  if (!rate.allowed) {
+    return NextResponse.json(
+      { error: "Terlalu banyak pengiriman ruang mabar." },
+      { status: 429, headers: { "Retry-After": String(rate.retryAfterSec) } }
+    );
   }
 
   const { code: rawCode } = await context.params;
@@ -59,8 +73,8 @@ export async function POST(
     Math.max(1, Math.round((Date.now() - synced.startedAt.getTime()) / 1000))
   );
 
-  await prisma.studyRoomParticipant.update({
-    where: { id: participant.id },
+  await prisma.studyRoomParticipant.updateMany({
+    where: { id: participant.id, finishedAt: null },
     data: {
       score: evaluated.score,
       maxScore: evaluated.maxScore,
@@ -71,7 +85,6 @@ export async function POST(
     },
   });
 
-  // Check if all participants have finished to auto-complete room
   await syncStudyRoomLifecycle(synced.id);
 
   return NextResponse.json({

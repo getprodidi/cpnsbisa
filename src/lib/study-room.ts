@@ -151,6 +151,7 @@ export interface StudyRoomStatePayload {
   questionCount: number;
   durationSec: number;
   maxParticipants: number;
+  participantCount: number;
   hostId: string;
   hostName: string;
   isHost: boolean;
@@ -248,20 +249,22 @@ export async function getStudyRoomStateForUser(
     return a.joinedAt.getTime() - b.joinedAt.getTime();
   });
 
-  const participants = sortedParticipants.map((p, idx) => ({
-    userId: p.userId,
-    name: p.user.name,
-    isHost: p.userId === room.hostId,
-    isMe: p.userId === userId,
-    answeredCount: p.answeredCount,
-    finished: p.finishedAt !== null,
-    // Hide live score of other participants until they finish or room completes
-    score: p.finishedAt !== null || room.status === "COMPLETED" ? p.score : 0,
-    maxScore: p.maxScore || room.questionCount * 5,
-    correctCount: p.finishedAt !== null || room.status === "COMPLETED" ? p.correctCount : 0,
-    elapsedSec: p.elapsedSec ?? 0,
-    rank: idx + 1,
-  }));
+  // Non-participants only receive participantCount, never other users' display names.
+  const participants = isParticipant
+    ? sortedParticipants.map((p, idx) => ({
+        userId: p.userId,
+        name: p.user.name,
+        isHost: p.userId === room.hostId,
+        isMe: p.userId === userId,
+        answeredCount: p.answeredCount,
+        finished: p.finishedAt !== null,
+        score: p.finishedAt !== null || room.status === "COMPLETED" ? p.score : 0,
+        maxScore: p.maxScore || room.questionCount * 5,
+        correctCount: p.finishedAt !== null || room.status === "COMPLETED" ? p.correctCount : 0,
+        elapsedSec: p.elapsedSec ?? 0,
+        rank: idx + 1,
+      }))
+    : [];
 
   const myAnswers = myRow ? parseAnswersJson(myRow.answersJson) : {};
 
@@ -297,6 +300,7 @@ export async function getStudyRoomStateForUser(
     questionCount: room.questionCount,
     durationSec: room.durationSec,
     maxParticipants: room.maxParticipants,
+    participantCount: room.participants.length,
     hostId: room.hostId,
     hostName: room.host.name,
     isHost,

@@ -13,10 +13,23 @@ import {
 
 export const dynamic = "force-dynamic";
 
-export async function GET() {
+export async function GET(request: NextRequest) {
   const user = await getSessionUser();
   if (!user) {
     return NextResponse.json({ error: "Silakan masuk untuk melihat ruang mabar." }, { status: 401 });
+  }
+
+  const ip = getClientIp(request);
+  const rate = checkRateLimit({
+    key: `studyroom:list:${user.id}:${ip}`,
+    limit: 60,
+    windowMs: 60 * 1000,
+  });
+  if (!rate.allowed) {
+    return NextResponse.json(
+      { error: "Terlalu banyak permintaan daftar ruang." },
+      { status: 429, headers: { "Retry-After": String(rate.retryAfterSec) } }
+    );
   }
 
   const entries = await prisma.studyRoomParticipant.findMany({

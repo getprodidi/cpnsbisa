@@ -345,7 +345,6 @@ export function PasfotoBgTool() {
 
   return (
     <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
-      {/* Controls */}
       <section className="lg:col-span-5 bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] rounded-2xl p-5 space-y-5">
         <div>
           <h2 className="text-base font-extrabold text-[#101A17] dark:text-[#F2F7F4]">
@@ -357,7 +356,6 @@ export function PasfotoBgTool() {
           </p>
         </div>
 
-        {/* Upload Box */}
         <label
           htmlFor="bg-foto-input"
           className="block w-full cursor-pointer rounded-2xl border-2 border-dashed border-[#117560]/50 hover:border-[#117560] bg-[#FAF9F5] dark:bg-[#0C100F] p-5 text-center transition-colors"
@@ -386,7 +384,6 @@ export function PasfotoBgTool() {
           </p>
         )}
 
-        {/* Target Background Color */}
         <div className="space-y-2">
           <p className="text-xs font-extrabold text-[#101A17] dark:text-[#F2F7F4]">
             1. Pilih Warna Latar Belakang
@@ -419,7 +416,6 @@ export function PasfotoBgTool() {
           </div>
         </div>
 
-        {/* Size Ratio */}
         <div className="space-y-2">
           <p className="text-xs font-extrabold text-[#101A17] dark:text-[#F2F7F4]">
             2. Ukuran Pasfoto Output
@@ -442,7 +438,6 @@ export function PasfotoBgTool() {
           </div>
         </div>
 
-        {/* Fine-Tuning Sliders */}
         <div className="space-y-3.5 pt-2 border-t border-[#E5E3DB] dark:border-[#25302C]">
           <div className="space-y-1">
             <div className="flex items-center justify-between text-xs font-bold">
@@ -505,7 +500,6 @@ export function PasfotoBgTool() {
         </p>
       </section>
 
-      {/* Preview & Download */}
       <section className="lg:col-span-7 bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] rounded-2xl p-5 flex flex-col justify-between gap-5">
         <div className="space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2">

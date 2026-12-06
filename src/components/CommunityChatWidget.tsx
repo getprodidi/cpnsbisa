@@ -195,13 +195,17 @@ export function CommunityChatWidget() {
     lastSeenRef.current = readStoredLastSeen();
   }, []);
 
-  // Exclusive to authenticated member pages; never shown on landing, auth, active CAT exams, or printable certificates
+  // Exclusive to authenticated member pages; hidden during active timed exams/rooms, auth, or certificates
   const isHidden =
     pathname === "/" ||
     pathname.startsWith("/exam") ||
     pathname.startsWith("/login") ||
     pathname.startsWith("/register") ||
-    pathname.startsWith("/sertifikat");
+    pathname.startsWith("/sertifikat") ||
+    pathname.startsWith("/duel/") ||
+    pathname.startsWith("/ruang-belajar/") ||
+    pathname === "/diagnostik" ||
+    pathname === "/sprint-tiu";
 
   const markChannelSeen = useCallback((ch: ChatChannelId, iso?: string) => {
     const ts = iso || new Date().toISOString();

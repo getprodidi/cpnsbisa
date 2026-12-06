@@ -1,5 +1,8 @@
+import crypto from "crypto";
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
+import { getSessionUser } from "@/lib/auth";
+import { getLockedQuestionFilters } from "@/lib/question-guard";
 import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
 
 export const dynamic = "force-dynamic";
@@ -16,10 +19,76 @@ const FULL_SKD_COUNTS = {
   TKP: 45,
 } as const;
 
+const DIAG_TOKEN_TTL_MS = 60 * 60 * 1000;
+
+function getDiagSigningSecret(): string {
+  const envSecret = process.env.JWT_SECRET?.trim();
+  if (process.env.NODE_ENV === "production") {
+    if (!envSecret || envSecret.length < 32) {
+      throw new Error("JWT_SECRET must be set (min 32 chars) in production.");
+    }
+    return `diagnostik-v1:${envSecret}`;
+  }
+  return `diagnostik-v1:${envSecret || "cpnsbisa-local-dev-secret-change-in-production-2026"}`;
+}
+
+function signDiagToken(questionIds: string[]): string {
+  const payload = JSON.stringify({
+    ids: questionIds,
+    exp: Date.now() + DIAG_TOKEN_TTL_MS,
+  });
+  const encoded = Buffer.from(payload, "utf8").toString("base64url");
+  const sig = crypto
+    .createHmac("sha256", getDiagSigningSecret())
+    .update(encoded)
+    .digest("base64url");
+  return `${encoded}.${sig}`;
+}
+
+function verifyDiagToken(token: unknown): string[] | null {
+  if (typeof token !== "string" || token.length < 16 || token.length > 4096) {
+    return null;
+  }
+  const dotIdx = token.indexOf(".");
+  if (dotIdx <= 0 || dotIdx === token.length - 1) return null;
+
+  const encoded = token.slice(0, dotIdx);
+  const sig = token.slice(dotIdx + 1);
+  const expectedSig = crypto
+    .createHmac("sha256", getDiagSigningSecret())
+    .update(encoded)
+    .digest("base64url");
+
+  const sigBuf = Buffer.from(sig, "utf8");
+  const expBuf = Buffer.from(expectedSig, "utf8");
+  if (sigBuf.length !== expBuf.length || !crypto.timingSafeEqual(sigBuf, expBuf)) {
+    return null;
+  }
+
+  try {
+    const parsed = JSON.parse(Buffer.from(encoded, "base64url").toString("utf8")) as {
+      ids?: unknown;
+      exp?: unknown;
+    };
+    if (typeof parsed.exp !== "number" || parsed.exp < Date.now()) {
+      return null;
+    }
+    if (!Array.isArray(parsed.ids) || parsed.ids.length === 0 || parsed.ids.length > 20) {
+      return null;
+    }
+    const cleanIds = parsed.ids.filter(
+      (id): id is string => typeof id === "string" && id.length > 0 && id.length <= 64
+    );
+    return cleanIds.length === parsed.ids.length ? cleanIds : null;
+  } catch {
+    return null;
+  }
+}
+
 function sampleBalanced<T extends { topicId: string }>(rows: T[], count: number): T[] {
   const shuffled = [...rows];
   for (let i = shuffled.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
+    const j = crypto.randomInt(0, i + 1);
     [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
   }
   const picked: T[] = [];
@@ -55,13 +124,24 @@ export async function GET(request: NextRequest) {
   }
 
   try {
+    const user = await getSessionUser();
+    const locks =
+      user && user.role !== "ADMIN"
+        ? await getLockedQuestionFilters(user.id)
+        : { lockedPackageIds: new Set<string>(), lockedQuestionIds: new Set<string>() };
+    const lockedPackageIds = Array.from(locks.lockedPackageIds);
+    const lockedQuestionIds = Array.from(locks.lockedQuestionIds);
+
     const subtestCodes = ["TWK", "TIU", "TKP"] as const;
+    // Diagnostik reveals full explanations on submit, so sealed Tryout Akbar (SKD) packages are excluded.
     const grouped = await Promise.all(
       subtestCodes.map((code) =>
         prisma.question.findMany({
           where: {
-            package: { isPublished: true, type: "SKD" },
+            package: { isPublished: true, type: { not: "SKD" } },
             topic: { subtest: { code } },
+            ...(lockedPackageIds.length > 0 ? { packageId: { notIn: lockedPackageIds } } : {}),
+            ...(lockedQuestionIds.length > 0 ? { id: { notIn: lockedQuestionIds } } : {}),
           },
           select: {
             id: true,
@@ -91,13 +171,16 @@ export async function GET(request: NextRequest) {
 
     if (selected.length === 0) {
       return NextResponse.json(
-        { error: "Bank soal SKD belum tersedia saat ini." },
+        { error: "Bank soal diagnostik belum tersedia saat ini." },
         { status: 404 }
       );
     }
 
+    const diagToken = signDiagToken(selected.map((q) => q.id));
+
     return NextResponse.json({
       durationSec: 600,
+      diagToken,
       questions: selected.map((q, idx) => ({
         number: idx + 1,
         id: q.id,
@@ -131,29 +214,50 @@ export async function POST(request: NextRequest) {
     );
   }
 
+  let body: Record<string, unknown>;
   try {
-    const body = await request.json();
-    const rawIds = Array.isArray(body?.questionIds) ? body.questionIds : [];
-    const questionIds: string[] = Array.from(
-      new Set(
-        rawIds
-          .filter((id: unknown): id is string => typeof id === "string" && id.length > 0 && id.length <= 64)
-          .slice(0, 20)
-      )
-    );
-    const answersMap: Record<string, string> =
-      body?.answers && typeof body.answers === "object" && !Array.isArray(body.answers)
-        ? body.answers
-        : {};
+    const raw = await request.json();
+    body = raw && typeof raw === "object" && !Array.isArray(raw) ? raw : {};
+  } catch {
+    return NextResponse.json({ error: "Format permintaan tidak valid." }, { status: 400 });
+  }
 
-    if (questionIds.length === 0) {
-      return NextResponse.json({ error: "Daftar soal tidak valid." }, { status: 400 });
+  try {
+    // Only grade the exact server-signed question set issued by GET /api/diagnostik.
+    const verifiedIds = verifyDiagToken(body.diagToken);
+    if (!verifiedIds || verifiedIds.length === 0) {
+      return NextResponse.json(
+        { error: "Sesi diagnostik tidak valid atau sudah kedaluwarsa. Mulai paket diagnostik baru." },
+        { status: 403 }
+      );
     }
+
+    const rawAnswers =
+      body.answers && typeof body.answers === "object" && !Array.isArray(body.answers)
+        ? (body.answers as Record<string, unknown>)
+        : {};
+    const answersMap: Record<string, string> = {};
+    for (const qId of verifiedIds) {
+      const val = rawAnswers[qId];
+      if (typeof val === "string" && val.length > 0 && val.length <= 64) {
+        answersMap[qId] = val;
+      }
+    }
+
+    const user = await getSessionUser();
+    const locks =
+      user && user.role !== "ADMIN"
+        ? await getLockedQuestionFilters(user.id)
+        : { lockedPackageIds: new Set<string>(), lockedQuestionIds: new Set<string>() };
+    const lockedPackageIds = Array.from(locks.lockedPackageIds);
+    const lockedQuestionIds = Array.from(locks.lockedQuestionIds);
 
     const questions = await prisma.question.findMany({
       where: {
-        id: { in: questionIds },
-        package: { isPublished: true },
+        id: { in: verifiedIds },
+        package: { isPublished: true, type: { not: "SKD" } },
+        ...(lockedPackageIds.length > 0 ? { packageId: { notIn: lockedPackageIds } } : {}),
+        ...(lockedQuestionIds.length > 0 ? { id: { notIn: lockedQuestionIds } } : {}),
       },
       include: {
         topic: { include: { subtest: true } },
@@ -162,7 +266,9 @@ export async function POST(request: NextRequest) {
     });
 
     const byId = new Map(questions.map((q) => [q.id, q]));
-    const ordered = questionIds.map((id) => byId.get(id)).filter((q): q is NonNullable<typeof q> => Boolean(q));
+    const ordered = verifiedIds
+      .map((id) => byId.get(id))
+      .filter((q): q is NonNullable<typeof q> => Boolean(q));
 
     const subtestAgg: Record<
       "TWK" | "TIU" | "TKP",
@@ -179,23 +285,24 @@ export async function POST(request: NextRequest) {
     >();
 
     const reviews = ordered.map((q, idx) => {
-      const code = (q.topic.subtest.code as "TWK" | "TIU" | "TKP") || "TIU";
-      const chosenOptionId = typeof answersMap[q.id] === "string" ? answersMap[q.id] : null;
-      const chosenOption = chosenOptionId ? q.options.find((o) => o.id === chosenOptionId) ?? null : null;
-      const bestOption = q.options.reduce((best, opt) => (opt.scoreWeight > best.scoreWeight ? opt : best), q.options[0]);
-      const maxPoints = bestOption?.scoreWeight ?? 5;
-      const earned = chosenOption?.scoreWeight ?? 0;
+      const code = q.topic.subtest.code as "TWK" | "TIU" | "TKP";
+      const chosenId = answersMap[q.id] ?? null;
+      const chosenOpt = q.options.find((o) => o.id === chosenId) ?? null;
+      const bestOpt = [...q.options].sort((a, b) => b.scoreWeight - a.scoreWeight)[0] ?? null;
+      const maxWeight = bestOpt?.scoreWeight ?? 5;
+      const earned = chosenOpt?.scoreWeight ?? 0;
 
-      if (code in subtestAgg) {
+      if (subtestAgg[code]) {
         subtestAgg[code].rawScore += earned;
-        subtestAgg[code].maxRaw += maxPoints;
+        subtestAgg[code].maxRaw += maxWeight;
         subtestAgg[code].count += 1;
-        if (earned === maxPoints) {
+        if (earned === maxWeight) {
           subtestAgg[code].fullScoreCount += 1;
         }
       }
 
-      const prevTopic = topicAgg.get(q.topicId) ?? {
+      const topicKey = `${code}::${q.topic.name}`;
+      const prevTopic = topicAgg.get(topicKey) ?? {
         topicName: q.topic.name,
         subtestCode: code,
         earned: 0,
@@ -203,9 +310,9 @@ export async function POST(request: NextRequest) {
         count: 0,
       };
       prevTopic.earned += earned;
-      prevTopic.max += maxPoints;
+      prevTopic.max += maxWeight;
       prevTopic.count += 1;
-      topicAgg.set(q.topicId, prevTopic);
+      topicAgg.set(topicKey, prevTopic);
 
       return {
         number: idx + 1,
@@ -213,13 +320,13 @@ export async function POST(request: NextRequest) {
         subtestCode: code,
         topicName: q.topic.name,
         content: q.content,
-        chosenLabel: chosenOption?.label ?? null,
-        chosenContent: chosenOption?.content ?? null,
-        bestLabel: bestOption?.label ?? "A",
-        bestContent: bestOption?.content ?? "",
+        chosenLabel: chosenOpt?.label ?? null,
+        chosenContent: chosenOpt?.content ?? null,
+        bestLabel: bestOpt?.label ?? "-",
+        bestContent: bestOpt?.content ?? "",
         earnedPoints: earned,
-        maxPoints,
-        isFullScore: earned === maxPoints,
+        maxPoints: maxWeight,
+        isFullScore: earned === maxWeight,
         explanation: q.explanation,
       };
     });
@@ -227,7 +334,8 @@ export async function POST(request: NextRequest) {
     const subtests = (["TWK", "TIU", "TKP"] as const).map((code) => {
       const agg = subtestAgg[code];
       const fullMax = FULL_SKD_COUNTS[code] * 5;
-      const projectedScore = agg.maxRaw > 0 ? Math.round((agg.rawScore / agg.maxRaw) * fullMax) : 0;
+      const projectedScore =
+        agg.maxRaw > 0 ? Math.round((agg.rawScore / agg.maxRaw) * fullMax) : 0;
       const passingGrade = PASSING_GRADES[code];
       return {
         code,
@@ -249,10 +357,15 @@ export async function POST(request: NextRequest) {
 
     const weakTopics = Array.from(topicAgg.values())
       .map((t) => ({
-        ...t,
+        topicName: t.topicName,
+        subtestCode: t.subtestCode,
+        earned: t.earned,
+        max: t.max,
+        count: t.count,
         pct: t.max > 0 ? Math.round((t.earned / t.max) * 100) : 0,
       }))
-      .sort((a, b) => a.pct - b.pct);
+      .sort((a, b) => a.pct - b.pct)
+      .slice(0, 5);
 
     return NextResponse.json({
       totalRaw,

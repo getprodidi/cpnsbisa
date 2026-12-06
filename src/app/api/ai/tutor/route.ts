@@ -186,13 +186,19 @@ export async function POST(req: Request) {
       // Prevent cheating during an active CAT exam, live Duel 1v1, or unsubmitted Daily Quiz
       if (user.role !== "ADMIN") {
         const lockReason = await getQuestionLockReason(user.id, question.id, question.packageId);
-        if (lockReason === "ACTIVE_EXAM" || lockReason === "ACTIVE_DUEL") {
+        if (
+          lockReason === "ACTIVE_EXAM" ||
+          lockReason === "ACTIVE_DUEL" ||
+          lockReason === "ACTIVE_STUDY_ROOM"
+        ) {
           return NextResponse.json(
             {
               error:
                 lockReason === "ACTIVE_DUEL"
                   ? "AI Tutor dikunci untuk soal Duel 1v1 yang sedang berlangsung. Selesaikan duel dulu untuk melihat pembahasan."
-                  : "AI Tutor tidak dapat digunakan untuk soal dari sesi Tryout CAT yang sedang berlangsung. Selesaikan ujian dulu untuk melihat pembahasan.",
+                  : lockReason === "ACTIVE_STUDY_ROOM"
+                    ? "AI Tutor dikunci untuk soal Ruang Mabar Grup yang sedang berlangsung. Kumpulkan jawaban dulu untuk melihat pembahasan."
+                    : "AI Tutor tidak dapat digunakan untuk soal dari sesi Tryout CAT yang sedang berlangsung. Selesaikan ujian dulu untuk melihat pembahasan.",
             },
             { status: 403 }
           );

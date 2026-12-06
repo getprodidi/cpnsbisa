@@ -255,7 +255,6 @@ export default function BandingFormasiClient({
 
   return (
     <div className="space-y-6">
-      {/* Header */}
       <header className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-[#E5E3DB] dark:border-[#25302C] pb-5">
         <div className="space-y-1.5 max-w-2xl">
           <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#0F6855] dark:text-[#6EE0CC]">
@@ -300,7 +299,6 @@ export default function BandingFormasiClient({
         </div>
       </header>
 
-      {/* Active Comparison Slots */}
       <section aria-label="Slot formasi yang dibandingkan" className="space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h2 className="text-sm font-extrabold text-[#101A17] dark:text-[#F2F7F4]">
@@ -446,7 +444,6 @@ export default function BandingFormasiClient({
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#E5E3DB] dark:divide-[#25302C] text-sm">
-                {/* Kuota */}
                 <tr>
                   <th scope="row" className="p-4 text-xs font-bold text-[#3B4A45] dark:text-[#9FB2AA] bg-[#FAF9F5]/60 dark:bg-[#0C100F]/40">
                     Kuota Kebutuhan
@@ -475,7 +472,6 @@ export default function BandingFormasiClient({
                   })}
                 </tr>
 
-                {/* Rentang Penghasilan */}
                 <tr>
                   <th scope="row" className="p-4 text-xs font-bold text-[#3B4A45] dark:text-[#9FB2AA] bg-[#FAF9F5]/60 dark:bg-[#0C100F]/40">
                     Rentang Penghasilan (Data BKN)
@@ -502,7 +498,6 @@ export default function BandingFormasiClient({
                   })}
                 </tr>
 
-                {/* Keketatan Instansi */}
                 <tr>
                   <th scope="row" className="p-4 text-xs font-bold text-[#3B4A45] dark:text-[#9FB2AA] bg-[#FAF9F5]/60 dark:bg-[#0C100F]/40">
                     Statistik Pelamar Instansi (BKN)
@@ -547,7 +542,6 @@ export default function BandingFormasiClient({
                   })}
                 </tr>
 
-                {/* Usia & STR & Disabilitas */}
                 <tr>
                   <th scope="row" className="p-4 text-xs font-bold text-[#3B4A45] dark:text-[#9FB2AA] bg-[#FAF9F5]/60 dark:bg-[#0C100F]/40">
                     Batas Usia &amp; Ketentuan Khusus
@@ -569,7 +563,6 @@ export default function BandingFormasiClient({
                   ))}
                 </tr>
 
-                {/* Pendidikan */}
                 <tr>
                   <th scope="row" className="p-4 text-xs font-bold text-[#3B4A45] dark:text-[#9FB2AA] bg-[#FAF9F5]/60 dark:bg-[#0C100F]/40 align-top">
                     Kualifikasi Pendidikan
@@ -601,7 +594,6 @@ export default function BandingFormasiClient({
                   ))}
                 </tr>
 
-                {/* Lokasi */}
                 <tr>
                   <th scope="row" className="p-4 text-xs font-bold text-[#3B4A45] dark:text-[#9FB2AA] bg-[#FAF9F5]/60 dark:bg-[#0C100F]/40 align-top">
                     Unit / Lokasi Penempatan
@@ -613,7 +605,6 @@ export default function BandingFormasiClient({
                   ))}
                 </tr>
 
-                {/* Persyaratan */}
                 <tr>
                   <th scope="row" className="p-4 text-xs font-bold text-[#3B4A45] dark:text-[#9FB2AA] bg-[#FAF9F5]/60 dark:bg-[#0C100F]/40 align-top">
                     Dokumen Persyaratan BKN
@@ -643,7 +634,6 @@ export default function BandingFormasiClient({
                   ))}
                 </tr>
 
-                {/* Aksi Persiapan */}
                 <tr>
                   <th scope="row" className="p-4 text-xs font-bold text-[#3B4A45] dark:text-[#9FB2AA] bg-[#FAF9F5]/60 dark:bg-[#0C100F]/40">
                     Langkah Persiapan
@@ -785,7 +775,6 @@ export default function BandingFormasiClient({
         </section>
       )}
 
-      {/* Search & Picker */}
       <section
         aria-label="Cari formasi untuk ditambahkan"
         className="rounded-2xl border border-[#E5E3DB] dark:border-[#25302C] bg-white dark:bg-[#131917] p-5 space-y-4"
@@ -814,7 +803,6 @@ export default function BandingFormasiClient({
           </div>
         </div>
 
-        {/* Quick Keywords */}
         <div className="flex flex-wrap items-center gap-1.5">
           <span className="text-xs font-semibold text-[#525E59] dark:text-[#9FB2AA] mr-1">
             Cari cepat:
@@ -835,7 +823,6 @@ export default function BandingFormasiClient({
           ))}
         </div>
 
-        {/* Search States */}
         {searching ? (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3" aria-busy="true">
             {Array.from({ length: 6 }).map((_, i) => (

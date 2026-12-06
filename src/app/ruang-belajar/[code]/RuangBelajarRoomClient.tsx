@@ -158,7 +158,6 @@ export function RuangBelajarRoomClient({ initialState }: RuangBelajarRoomClientP
 
   return (
     <div className="space-y-5">
-      {/* Top Room Status Header */}
       <header className="rounded-2xl border border-[#CADED5] dark:border-[#28443C] bg-[#EBF3EF]/80 dark:bg-[#172420]/80 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="space-y-1 min-w-0">
           <div className="flex flex-wrap items-center gap-2 text-xs font-bold">
@@ -221,13 +220,20 @@ export function RuangBelajarRoomClient({ initialState }: RuangBelajarRoomClientP
           <section className="lg:col-span-7 bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] rounded-2xl p-5 space-y-4">
             <div className="flex items-center justify-between">
               <h2 className="text-base font-extrabold">
-                Peserta di Lobi ({room.participants.length}/{room.maxParticipants})
+                Peserta di Lobi ({room.participantCount}/{room.maxParticipants})
               </h2>
               <span className="text-xs font-semibold text-[#525E59] dark:text-[#9FB2AA]">
                 Menunggu Host memulai sesi
               </span>
             </div>
 
+            {!room.isParticipant ? (
+              <p className="rounded-xl border border-[#E5E3DB] dark:border-[#25302C] bg-[#FAF9F5] dark:bg-[#0C100F] p-4 text-xs text-[#3B4A45] dark:text-[#9FB2AA]">
+                Saat ini ada <strong className="tabular-nums">{room.participantCount}</strong>{" "}
+                peserta di ruang ini. Gabung dulu untuk melihat daftar peserta lengkap dan ikut
+                mengerjakan soal bersama.
+              </p>
+            ) : (
             <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               {room.participants.map((p) => (
                 <li
@@ -247,6 +253,7 @@ export function RuangBelajarRoomClient({ initialState }: RuangBelajarRoomClientP
                 </li>
               ))}
             </ul>
+            )}
           </section>
 
           <section className="lg:col-span-5 bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] rounded-2xl p-5 space-y-4">

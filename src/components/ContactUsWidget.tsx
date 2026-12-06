@@ -22,11 +22,15 @@ export function ContactUsWidget() {
   const [error, setError] = useState<string | null>(null);
   const [sent, setSent] = useState(false);
 
-  // Hide during active CAT exams, inside admin pages, and on printable/QR certificate pages
+  // Hide during active exams/timed drills, admin pages, and printable certificate pages
   const isHidden =
     pathname.startsWith("/exam") ||
     pathname.startsWith("/admin") ||
-    pathname.startsWith("/sertifikat");
+    pathname.startsWith("/sertifikat") ||
+    pathname.startsWith("/duel/") ||
+    pathname.startsWith("/ruang-belajar/") ||
+    pathname === "/diagnostik" ||
+    pathname === "/sprint-tiu";
 
   useEffect(() => {
     if (!open) return;

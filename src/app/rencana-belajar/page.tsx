@@ -30,7 +30,7 @@ export default async function RencanaBelajarPage() {
     const [completedTryouts, completedMaterials, dailyQuizCount, recentAnswers] =
       await Promise.all([
         prisma.examAttempt.count({
-          where: { userId: user.id, status: "COMPLETED" },
+          where: { userId: user.id, status: "SUBMITTED" },
         }),
         prisma.userMaterialProgress.count({
           where: { userId: user.id, isCompleted: true },
@@ -40,7 +40,7 @@ export default async function RencanaBelajarPage() {
         }),
         prisma.attemptAnswer.findMany({
           where: {
-            attempt: { userId: user.id, status: "COMPLETED" },
+            attempt: { userId: user.id, status: "SUBMITTED" },
             selectedOptionId: { not: null },
           },
           select: {

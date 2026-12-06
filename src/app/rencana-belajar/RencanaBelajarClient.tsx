@@ -218,10 +218,8 @@ export function RencanaBelajarClient({
         </section>
       )}
 
-      {/* Customizer Controls + Progress Summary */}
       <section className="bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] rounded-2xl p-5 space-y-5">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          {/* Duration */}
           <div className="space-y-2">
             <p className="text-xs font-extrabold text-[#101A17] dark:text-[#F2F7F4]">
               1. Target Durasi Persiapan
@@ -244,7 +242,6 @@ export function RencanaBelajarClient({
             </div>
           </div>
 
-          {/* Daily Time */}
           <div className="space-y-2">
             <p className="text-xs font-extrabold text-[#101A17] dark:text-[#F2F7F4]">
               2. Waktu Luang per Hari
@@ -267,7 +264,6 @@ export function RencanaBelajarClient({
             </div>
           </div>
 
-          {/* Focus */}
           <div className="space-y-2">
             <p className="text-xs font-extrabold text-[#101A17] dark:text-[#F2F7F4]">
               3. Fokus Subtes Utama
@@ -291,7 +287,6 @@ export function RencanaBelajarClient({
           </div>
         </div>
 
-        {/* Overall Progress Bar */}
         <div className="pt-3 border-t border-[#E5E3DB] dark:border-[#25302C] space-y-2">
           <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
             <span className="font-extrabold text-[#101A17] dark:text-[#F2F7F4] inline-flex items-center gap-1.5">
@@ -311,7 +306,6 @@ export function RencanaBelajarClient({
         </div>
       </section>
 
-      {/* Week Selector Tabs */}
       <div
         role="tablist"
         aria-label="Pilih minggu belajar"
@@ -340,7 +334,6 @@ export function RencanaBelajarClient({
         })}
       </div>
 
-      {/* Selected Week Schedule */}
       <section className="space-y-4">
         <div className="rounded-2xl border border-[#E5E3DB] dark:border-[#25302C] bg-[#FAF9F5] dark:bg-[#131917] p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div>

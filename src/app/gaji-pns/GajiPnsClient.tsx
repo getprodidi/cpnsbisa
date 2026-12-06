@@ -59,7 +59,6 @@ export function GajiPnsClient() {
   return (
     <div className="space-y-6">
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
-        {/* Left: Parameters */}
         <section className="lg:col-span-5 bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] rounded-2xl p-5 space-y-5">
           <div>
             <h2 className="text-base font-extrabold text-[#101A17] dark:text-[#F2F7F4]">
@@ -70,7 +69,6 @@ export function GajiPnsClient() {
             </p>
           </div>
 
-          {/* Golongan */}
           <div className="space-y-1.5">
             <label htmlFor="gaji-golongan" className="block text-xs font-extrabold">
               Golongan Ruang &amp; Jenjang Umum
@@ -89,7 +87,6 @@ export function GajiPnsClient() {
             </select>
           </div>
 
-          {/* MKG */}
           <div className="space-y-1.5">
             <label htmlFor="gaji-mkg" className="block text-xs font-extrabold">
               Masa Kerja Golongan (MKG)
@@ -108,7 +105,6 @@ export function GajiPnsClient() {
             </select>
           </div>
 
-          {/* Family Status */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1 border-t border-[#E5E3DB] dark:border-[#25302C]">
             <div className="space-y-1.5">
               <p className="text-xs font-extrabold">Status Pernikahan</p>
@@ -159,7 +155,6 @@ export function GajiPnsClient() {
             </div>
           </div>
 
-          {/* Tunjangan Umum vs JF */}
           <div className="space-y-2 pt-1 border-t border-[#E5E3DB] dark:border-[#25302C]">
             <div className="flex items-center justify-between gap-2">
               <p className="text-xs font-extrabold">Tunjangan Umum / Jabatan Fungsional</p>
@@ -199,7 +194,6 @@ export function GajiPnsClient() {
             )}
           </div>
 
-          {/* Tukin / TPP */}
           <div className="space-y-2.5 pt-1 border-t border-[#E5E3DB] dark:border-[#25302C]">
             <div className="flex items-center justify-between gap-2">
               <label htmlFor="gaji-tukin" className="text-xs font-extrabold">
@@ -265,9 +259,7 @@ export function GajiPnsClient() {
           </div>
         </section>
 
-        {/* Right: Take-Home Pay Summary & Breakdown */}
         <section className="lg:col-span-7 space-y-4">
-          {/* Headline Comparison Cards */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <button
               type="button"
@@ -310,7 +302,6 @@ export function GajiPnsClient() {
             </button>
           </div>
 
-          {/* Detailed Ledger */}
           <div className="bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] rounded-2xl p-5 space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E3DB] dark:border-[#25302C] pb-3">
               <div className="flex items-center gap-2">

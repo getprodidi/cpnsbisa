@@ -20,7 +20,8 @@ export default async function DiagnostikPage() {
     getSessionUser(),
     prisma.question.count({
       where: {
-        package: { isPublished: true, type: "SKD" },
+        package: { isPublished: true, type: { not: "SKD" } },
+        topic: { subtest: { code: { in: ["TWK", "TIU", "TKP"] } } },
       },
     }),
   ]);
