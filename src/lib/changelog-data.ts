@@ -13,21 +13,23 @@ export const CHANGELOG_RELEASES: ReleaseItem[] = [
   {
     version: "v2.8",
     date: "Pembaruan Terbaru",
-    title: "Penyelarasan Salinan Resmi KepmenPANRB 674/2026, Paket Tryout Akbar HOTS Ekstrem (110 Soal) & Akomodasi Durasi 130 Menit Disabilitas Netra",
-    shortTitle: "Salinan Resmi KepmenPANRB 674/2026, Tryout HOTS Ekstrem & Durasi 130 Menit",
+    title: "Rilis Besar v2.8: Salinan Resmi KepmenPANRB 674/2026 (Lampiran I & II), Tryout Akbar HOTS Ekstrem (110 Soal), +7 Fitur Baru & Akomodasi CAT Netra",
+    shortTitle: "Salinan Resmi KepmenPANRB 674/2026, Tryout HOTS Ekstrem & +7 Fitur Baru",
     badge: "Fitur Baru",
     summary:
-      "Rilis v2.8 menyelaraskan seluruh istilah, peta kisi-kisi, kalkulator, Mimin AI, dan mekanisme CAT BKN dengan salinan resmi KepmenPANRB Nomor 674 Tahun 2026 (jdih.menpan.go.id), menghadirkan paket Tryout Akbar SKD 2026 Edisi HOTS Ekstrem (110 soal), opsi durasi akomodasi 130 menit bagi pelamar disabilitas sensorik netra, serta normalisasi bobot TKP 1-5 di seluruh 3.070+ bank soal.",
+      "Rilis besar v2.8 menyelaraskan seluruh ekosistem CPNSbisa! dengan naskah salinan resmi 24 halaman KepmenPANRB Nomor 674 Tahun 2026 (jdih.menpan.go.id), menghadirkan paket Tryout Akbar SKD 2026 Edisi HOTS Ekstrem (110 soal), meluncurkan 7 fitur baru persiapan CPNS 2026 (Sprint TIU, Tes Diagnostik, Bandingkan Formasi, Simulator Gaji PNS, Rencana Belajar, Ruang Belajar Bareng, & Upgrade Alat Berkas), dukungan durasi akomodasi disabilitas sensorik netra 130/120 menit, serta normalisasi penuh bobot TKP 1-5 pada seluruh 3.070 soal.",
     highlights: [
-      "Penyelarasan Penuh Salinan Resmi KepmenPANRB 674/2026 (Lampiran I & II, ditetapkan 20 November 2026): memperbarui nomenklatur resmi Empat Konsensus Kebangsaan & Tes Intelegensia Umum (TIU), tabel kisi-kisi akurat (Perbandingan Kuantitatif kini 2-3 data & Soal Cerita tetap resmi bersama Penalaran Induktif & Penalaran Matriks), tabel lengkap Ambang Batas 6 Kategori (Umum, Cum Laude/Diaspora 311 & TIU 85, Disabilitas/Papua 286 & TIU 60, Olahragawan Berprestasi Kemenpora), ketentuan pakai nilai SKD 2024, serta tautan langsung PDF JDIH PANRB.",
-      "Upgrade Kalkulator SKD+SKB & Hasil Tryout (/calculator & /history/[id]/result): selector interaktif 6 kategori penetapan kebutuhan Lampiran II, simulasi otomatis status ambang batas lintas kategori pada halaman hasil tryout SKD, serta opsi tambahan nilai SKB +10% maks bagi pelamar SDM KDKMP/KNMP dengan TPK >= 120.",
-      "Opsi Durasi Akomodasi Disabilitas Sensorik Netra (/tryouts/skd, /tryout-akbar, /tryouts/skb): dukungan durasi 130 menit (SKD) dan 120 menit (SKB 90 mnt) pada Mode Standar sesuai Bagian F.2.b dan G.3.b KepmenPANRB 674/2026.",
-      "Paket Baru Tryout Akbar SKD CPNS 2026: Edisi HOTS Ekstrem (Full 110 Soal) + Normalisasi 136 Soal TKP Arsip: 110 soal HOTS baru lengkap 11 visual SVG/tabel + seluruh 3.070 soal & 47 materi terverifikasi 100% bersih.",
+      "Penyelarasan Penuh Salinan Resmi KepmenPANRB 674/2026 (Lampiran I & II, ditetapkan 20 November 2026): nomenklatur resmi Empat Konsensus Kebangsaan & Tes Intelegensia Umum (TIU), peta kisi-kisi akurat (Perbandingan Kuantitatif 2-3 data & Soal Cerita tetap resmi bersama Penalaran Induktif & Penalaran Matriks), tabel lengkap Ambang Batas 6 Kategori (Umum 65/80/166, Cum Laude & Diaspora 311/TIU 85, Disabilitas & Putra/Putri Papua 286/TIU 60, Olahragawan Berprestasi Kemenpora), ketentuan pakai nilai SKD 2024, ketentuan SKB 80/100 soal, serta tautan langsung PDF JDIH PANRB di /kisi-kisi.",
+      "Upgrade Kalkulator SKD+SKB & Halaman Hasil Tryout (/calculator & /history/[id]/result): selector interaktif 6 kategori penetapan kebutuhan Lampiran II, simulasi otomatis status ambang batas lintas kategori di hasil tryout SKD, serta opsi tambahan nilai +10% maks SKB bagi pelamar SDM KDKMP/KNMP dengan TPK >= 120.",
+      "Akomodasi Durasi CAT Disabilitas Sensorik Netra (/tryouts/skd, /tryout-akbar, /tryouts/skb): opsi resmi durasi 130 menit (SKD) dan 120 menit (SKB 90 mnt) pada Mode Standar sesuai Bagian F.2.b dan G.3.b KepmenPANRB 674/2026.",
+      "Paket Baru Tryout Akbar SKD CPNS 2026: Edisi HOTS Ekstrem (Full 110 Soal) + Normalisasi 136 Soal TKP Arsip: 30 TWK penalaran konstitusi/integritas/bahasa, 35 TIU HOTS lengkap 11 visual SVG & tabel data baru, 45 TKP dilema etis kompleks (AI/UU PDP/SPBE/anti-radikalisme), serta verifikasi 100% bersih pada seluruh 3.070 soal & 47 materi.",
+      "7 Fitur Baru Persiapan CPNS 2026 + Upgrade Landing 1920x1080 & Audit Keamanan: Sprint TIU 60 Detik (/sprint-tiu), Tes Diagnostik Cepat (/diagnostik), Bandingkan Formasi (/banding-formasi), Simulator Gaji & Tukin PNS (/gaji-pns), Rencana Belajar Adaptif (/rencana-belajar), Ruang Belajar Bareng (/ruang-belajar), upgrade Alat Berkas SSCASN (/alat-berkas), penyempurnaan tata letak Full HD 1920x1080, serta penguatan keamanan API & rate limit.",
     ],
     links: [
-      { label: "Baca Peta Resmi KepmenPANRB 674/2026", href: "/kisi-kisi" },
+      { label: "Baca Peta & Ambang Batas 674/2026", href: "/kisi-kisi" },
       { label: "Coba Tryout HOTS Ekstrem 110 Soal", href: "/tryouts/skd" },
-      { label: "Buka Kalkulator SKD + SKB", href: "/calculator" },
+      { label: "Buka Kalkulator 6 Kategori", href: "/calculator" },
+      { label: "Coba Sprint TIU & Diagnostik", href: "/sprint-tiu" },
     ],
   },
   {
