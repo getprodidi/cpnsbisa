@@ -1,5 +1,22 @@
 import type { NextConfig } from "next";
 
+function resolveExtraHttpsR2Origin(): string {
+  const raw = (process.env.NEXT_PUBLIC_R2_PUBLIC_URL || process.env.R2_PUBLIC_URL || "").trim();
+  if (!raw || !raw.startsWith("https://")) return "";
+  try {
+    return new URL(raw).origin;
+  } catch {
+    return "";
+  }
+}
+
+const EXTRA_R2_ORIGIN = resolveExtraHttpsR2Origin();
+const R2_MEDIA_ORIGINS = [
+  "https://*.r2.dev",
+  "https://*.cpnsbisa.web.id",
+  ...(EXTRA_R2_ORIGIN ? [EXTRA_R2_ORIGIN] : []),
+].join(" ");
+
 const CONTENT_SECURITY_POLICY = [
   "default-src 'self'",
   "base-uri 'self'",
@@ -8,10 +25,10 @@ const CONTENT_SECURITY_POLICY = [
   "object-src 'none'",
   "script-src 'self' 'unsafe-inline'",
   "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data: blob: https://i.ytimg.com",
+  `img-src 'self' data: blob: https://i.ytimg.com ${R2_MEDIA_ORIGINS}`,
   "font-src 'self' data:",
   "connect-src 'self'",
-  "media-src 'self' blob:",
+  `media-src 'self' blob: ${R2_MEDIA_ORIGINS}`,
   "frame-src 'self' https://www.youtube-nocookie.com",
   "worker-src 'self'",
   "manifest-src 'self'",

@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import { isDirectVideoUrl } from "@/lib/youtube";
 
 export interface AdminVideoItem {
   id: string;
@@ -108,16 +109,16 @@ export function AdminVideosManager({ initialItems }: { initialItems: AdminVideoI
   return (
     <section className="bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] rounded-2xl p-5 space-y-5">
       <div>
-        <h3 className="font-bold text-base">Video Panduan &amp; Tutorial YouTube ({items.length})</h3>
+        <h3 className="font-bold text-base">Video Panduan &amp; Seri Bedah TIU ({items.length})</h3>
         <p className="text-xs text-[#3B4A45] dark:text-[#9FB2AA]">
-          Tempel link YouTube (normal, youtu.be, atau Shorts) agar langsung tampil sebagai pemutar ringan (Lite Embed) di landing page tanpa membebani disk VPS.
+          Tempel link langsung MP4 Cloudflare R2 (mis. https://media.cpnsbisa.web.id/bedah-tiu/eps-13.mp4) atau link YouTube. Kategori TIU otomatis masuk ke halaman /bedah-tiu.
         </p>
       </div>
 
       <form onSubmit={handleCreate} className="grid grid-cols-1 md:grid-cols-2 gap-3 p-4 rounded-xl bg-[#FAF9F5] dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C]">
         <div>
           <label htmlFor="video-youtube-url" className="block text-xs font-bold mb-1">
-            Link atau ID YouTube *
+            Link MP4 Cloudflare R2 atau YouTube *
           </label>
           <input
             id="video-youtube-url"
@@ -125,7 +126,7 @@ export function AdminVideosManager({ initialItems }: { initialItems: AdminVideoI
             required
             value={youtubeUrl}
             onChange={(e) => setYoutubeUrl(e.target.value)}
-            placeholder="https://youtu.be/... atau https://youtube.com/watch?v=..."
+            placeholder="https://media.cpnsbisa.web.id/bedah-tiu/eps-13.mp4 atau https://youtu.be/..."
             className="w-full min-h-[44px] px-3 rounded-lg border border-[#7B8C84] dark:border-[#62786F] bg-white dark:bg-[#131917] text-xs"
           />
         </div>
@@ -203,7 +204,7 @@ export function AdminVideosManager({ initialItems }: { initialItems: AdminVideoI
             </p>
           ) : (
             <span className="text-[11px] text-[#3B4A45] dark:text-[#9FB2AA]">
-              Upload video MP4 ke YouTube (Public/Unlisted), lalu tempel linknya di sini.
+              Mendukung URL MP4 Cloudflare R2 (https://...mp4) dan link YouTube/Shorts.
             </span>
           )}
           <button
@@ -222,19 +223,28 @@ export function AdminVideosManager({ initialItems }: { initialItems: AdminVideoI
         </p>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-          {items.map((v) => (
+          {items.map((v) => {
+            const isMp4 = isDirectVideoUrl(v.youtubeId);
+            return (
             <div
               key={v.id}
               className="flex gap-3 p-3 rounded-xl border border-[#E5E3DB] dark:border-[#25302C] bg-[#FAF9F5] dark:bg-[#131917]"
             >
-              <img
-                src={`https://i.ytimg.com/vi/${v.youtubeId}/hqdefault.jpg`}
-                alt={v.title}
-                width={224}
-                height={160}
-                loading="lazy"
-                className="w-28 h-20 object-cover rounded-lg shrink-0 bg-slate-900"
-              />
+              {isMp4 ? (
+                <div className="w-28 h-20 rounded-lg shrink-0 bg-[#101A17] border border-[#25302C] flex flex-col items-center justify-center text-center px-2">
+                  <span className="font-mono text-[10px] font-bold text-[#5EEAD4]">R2 MP4</span>
+                  <span className="text-[10px] text-[#9FB2AA] mt-0.5">{v.duration}</span>
+                </div>
+              ) : (
+                <img
+                  src={`https://i.ytimg.com/vi/${v.youtubeId}/hqdefault.jpg`}
+                  alt={v.title}
+                  width={224}
+                  height={160}
+                  loading="lazy"
+                  className="w-28 h-20 object-cover rounded-lg shrink-0 bg-slate-900"
+                />
+              )}
               <div className="min-w-0 flex-1 flex flex-col justify-between gap-1.5">
                 <div>
                   <div className="flex items-center gap-1.5 flex-wrap">
@@ -258,7 +268,7 @@ export function AdminVideosManager({ initialItems }: { initialItems: AdminVideoI
                     {v.title}
                   </p>
                   <p className="text-[11px] font-mono text-[#3B4A45] dark:text-[#9FB2AA] truncate">
-                    youtu.be/{v.youtubeId}
+                    {isMp4 ? v.youtubeId : `youtu.be/${v.youtubeId}`}
                   </p>
                 </div>
                 <div className="flex items-center gap-2">
@@ -281,7 +291,8 @@ export function AdminVideosManager({ initialItems }: { initialItems: AdminVideoI
                 </div>
               </div>
             </div>
-          ))}
+            );
+          })}
         </div>
       )}
     </section>

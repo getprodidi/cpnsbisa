@@ -109,6 +109,7 @@ export function AppShell({ user, mode, title, children }: AppShellProps) {
         { href: "/tryouts/skb", label: "Latihan SKB", icon: <IconBriefcase className="w-5 h-5" /> },
         { href: "/drill/custom", label: "Latihan Custom", icon: <IconExam className="w-5 h-5" /> },
         { href: "/materials", label: "Materi Bacaan", icon: <IconBook className="w-5 h-5" /> },
+        { href: "/bedah-tiu", label: "Video Bedah TIU", icon: <IconFlame className="w-5 h-5" /> },
         { href: "/trik-tiu", label: "Trik Cepat TIU", icon: <IconBook className="w-5 h-5" /> },
         { href: "/flashcards", label: "Flashcard Hafalan", icon: <IconBookmark className="w-5 h-5" /> },
       ],

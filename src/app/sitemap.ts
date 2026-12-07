@@ -93,6 +93,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.95,
     },
     {
+      url: `${baseUrl}/bedah-tiu`,
+      lastModified: now,
+      changeFrequency: "weekly",
+      priority: 0.94,
+    },
+    {
       url: `${baseUrl}/latihan-matriks`,
       lastModified: now,
       changeFrequency: "weekly",

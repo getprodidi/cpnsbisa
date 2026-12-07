@@ -65,6 +65,12 @@ export default async function TrikTiuPage() {
             : `Daftar Gratis (${totalTiuQuestions.toLocaleString("id-ID")} Soal TIU)`}
         </Link>
         <Link
+          href="/bedah-tiu"
+          className="w-full sm:w-auto inline-flex items-center justify-center min-h-[44px] px-4 rounded-xl bg-white dark:bg-[#131917] border border-[#117560] dark:border-[#5EEAD4] text-[#0F6855] dark:text-[#6EE0CC] hover:bg-[#ECF7F4] dark:hover:bg-[#112A24] text-sm font-bold transition-colors text-center"
+        >
+          Tonton 12 Video Bedah TIU
+        </Link>
+        <Link
           href={user ? "/materials" : "/kisi-kisi"}
           className="w-full sm:w-auto inline-flex items-center justify-center min-h-[44px] px-4 rounded-xl bg-white dark:bg-[#131917] border border-[#DDDAD0] dark:border-[#25302C] text-[#101A17] dark:text-[#F2F7F4] hover:border-[#117560] text-sm font-semibold transition-colors text-center"
         >

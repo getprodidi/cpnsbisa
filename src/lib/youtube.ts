@@ -1,4 +1,5 @@
 const YT_ID_REGEX = /^[a-zA-Z0-9_-]{11}$/;
+const DIRECT_VIDEO_EXT_REGEX = /\.(mp4|webm|m4v)(\?.*)?$/i;
 
 /**
  * Extracts and validates an 11-character YouTube video ID from standard watch URLs,
@@ -30,6 +31,51 @@ export function extractYoutubeId(raw: string): string | null {
   } catch {
     return null;
   }
+
+  return null;
+}
+
+/**
+ * Validates a direct HTTPS MP4/WebM video URL (for Cloudflare R2 public buckets or custom CDN domains).
+ * Rejects non-HTTPS schemes and local/private hostnames.
+ */
+export function extractDirectVideoUrl(raw: string): string | null {
+  const input = String(raw || "").trim();
+  if (!input || !/^https:\/\//i.test(input)) return null;
+
+  try {
+    const url = new URL(input);
+    const host = url.hostname.toLowerCase();
+    if (
+      !host ||
+      host === "localhost" ||
+      host.endsWith(".local") ||
+      /^(127\.|10\.|192\.168\.|169\.254\.|0\.)/.test(host)
+    ) {
+      return null;
+    }
+    if (!DIRECT_VIDEO_EXT_REGEX.test(url.pathname)) {
+      return null;
+    }
+    return url.toString();
+  } catch {
+    return null;
+  }
+}
+
+export function isDirectVideoUrl(value: string): boolean {
+  return extractDirectVideoUrl(value) !== null;
+}
+
+export function normalizeVideoStorageValue(raw: string): {
+  kind: "mp4" | "youtube";
+  value: string;
+} | null {
+  const direct = extractDirectVideoUrl(raw);
+  if (direct) return { kind: "mp4", value: direct };
+
+  const yt = extractYoutubeId(raw);
+  if (yt) return { kind: "youtube", value: yt };
 
   return null;
 }

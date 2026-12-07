@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
+import { isDirectVideoUrl } from "@/lib/youtube";
 
 export interface PublicTutorialVideo {
   id: string;
@@ -81,14 +82,29 @@ export function LandingVideoGuideSection({
               : "Alur belajar terstruktur dari riset formasi 2026 sampai simulasi CAT BKN 110 soal yang semuanya gratis."}
           </p>
         </div>
+        <Link
+          href="/bedah-tiu"
+          className="inline-flex items-center justify-center min-h-[42px] px-4 rounded-xl bg-white dark:bg-[#131917] border border-[#DDDAD0] dark:border-[#25302C] hover:border-[#117560] dark:hover:border-[#5EEAD4] text-xs sm:text-sm font-bold text-[#0F6855] dark:text-[#6EE0CC] transition-colors shrink-0"
+        >
+          Tonton Seri Video Bedah TIU (12 Eps) -&gt;
+        </Link>
       </div>
 
       {activeVideo ? (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-          {/* Primary Lite YouTube Player */}
+          {/* Primary Lite YouTube or Cloudflare R2 MP4 Player */}
           <div className="lg:col-span-8 rounded-2xl overflow-hidden bg-[#131917] border border-[#25302C]">
             <div className="relative w-full aspect-video bg-black">
-              {playingId === activeVideo.youtubeId ? (
+              {isDirectVideoUrl(activeVideo.youtubeId) ? (
+                <video
+                  key={activeVideo.youtubeId}
+                  src={activeVideo.youtubeId}
+                  controls
+                  playsInline
+                  preload="metadata"
+                  className="absolute inset-0 w-full h-full object-contain bg-black"
+                />
+              ) : playingId === activeVideo.youtubeId ? (
                 <iframe
                   title={activeVideo.title}
                   src={`https://www.youtube-nocookie.com/embed/${activeVideo.youtubeId}?autoplay=1&rel=0`}
@@ -162,14 +178,20 @@ export function LandingVideoGuideSection({
                           : "bg-transparent border-transparent hover:bg-[#FAF9F5] dark:hover:bg-[#1B2320]/60"
                       }`}
                     >
-                      <img
-                        src={`https://i.ytimg.com/vi/${v.youtubeId}/hqdefault.jpg`}
-                        alt={v.title}
-                        width={160}
-                        height={112}
-                        loading="lazy"
-                        className="w-20 h-14 object-cover rounded-xl shrink-0 bg-slate-900"
-                      />
+                      {isDirectVideoUrl(v.youtubeId) ? (
+                        <div className="w-20 h-14 rounded-xl shrink-0 bg-[#101A17] border border-[#25302C] flex items-center justify-center font-mono text-[10px] font-bold text-[#5EEAD4]">
+                          R2 MP4
+                        </div>
+                      ) : (
+                        <img
+                          src={`https://i.ytimg.com/vi/${v.youtubeId}/hqdefault.jpg`}
+                          alt={v.title}
+                          width={160}
+                          height={112}
+                          loading="lazy"
+                          className="w-20 h-14 object-cover rounded-xl shrink-0 bg-slate-900"
+                        />
+                      )}
                       <div className="min-w-0">
                         <p className="text-[11px] font-semibold text-[#0F6855] dark:text-[#6EE0CC]">
                           {v.category} • {v.duration}

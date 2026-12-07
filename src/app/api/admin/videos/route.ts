@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { getSessionUser } from "@/lib/auth";
 import { checkRateLimit } from "@/lib/rate-limit";
-import { extractYoutubeId } from "@/lib/youtube";
+import { normalizeVideoStorageValue } from "@/lib/youtube";
 
 const ALLOWED_CATEGORIES = new Set(["PANDUAN", "FORMASI", "TIU", "TWK", "TKP", "SKB"]);
 
@@ -24,14 +24,19 @@ export async function POST(req: Request) {
     const duration = String(body.duration || "1 Menit").trim().slice(0, 24) || "1 Menit";
     const rawCat = String(body.category || "PANDUAN").trim().toUpperCase();
     const category = ALLOWED_CATEGORIES.has(rawCat) ? rawCat : "PANDUAN";
-    const youtubeId = extractYoutubeId(String(body.youtubeUrl || body.youtubeId || ""));
+    const parsedSource = normalizeVideoStorageValue(
+      String(body.youtubeUrl || body.youtubeId || "")
+    );
 
     if (title.length < 4) {
       return NextResponse.json({ error: "Judul video minimal 4 karakter." }, { status: 400 });
     }
-    if (!youtubeId) {
+    if (!parsedSource) {
       return NextResponse.json(
-        { error: "Link atau ID YouTube tidak valid. Contoh: https://youtu.be/dQw4w9WgXcQ" },
+        {
+          error:
+            "Link video tidak valid. Masukkan link YouTube atau link MP4 HTTPS langsung (Cloudflare R2, mis. https://media.cpnsbisa.web.id/bedah-tiu/eps-13.mp4).",
+        },
         { status: 400 }
       );
     }
@@ -42,7 +47,7 @@ export async function POST(req: Request) {
         title,
         description,
         category,
-        youtubeId,
+        youtubeId: parsedSource.value,
         duration,
         orderNumber: count + 1,
         isActive: true,
