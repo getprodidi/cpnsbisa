@@ -102,6 +102,7 @@ export function AppShell({ user, mode, title, children }: AppShellProps) {
       label: "Latihan & Materi",
       items: [
         { href: "/diagnostik", label: "Tes Diagnostik 10m", icon: <IconTarget className="w-5 h-5" /> },
+        { href: "/latihan-matriks", label: "Matriks 3x3 Figural", icon: <IconTarget className="w-5 h-5" /> },
         { href: "/sprint-tiu", label: "Sprint TIU 60 Detik", icon: <IconFlame className="w-5 h-5" /> },
         { href: "/tryout-akbar", label: "Tryout Akbar", icon: <IconTrophy className="w-5 h-5" /> },
         { href: "/tryouts/skd", label: "Tryout SKD", icon: <IconExam className="w-5 h-5" /> },
@@ -116,10 +117,12 @@ export function AppShell({ user, mode, title, children }: AppShellProps) {
       label: "Formasi & Berkas 2026",
       items: [
         { href: "/formasi", label: "Cari Formasi 2026", icon: <IconSearch className="w-5 h-5" /> },
+        { href: "/formasi-sepi", label: "Radar Formasi Sepi", icon: <IconTarget className="w-5 h-5" /> },
         { href: "/banding-formasi", label: "Banding Formasi", icon: <IconChart className="w-5 h-5" /> },
         { href: "/peluang-jurusan", label: "Peluang Jurusan", icon: <IconSearch className="w-5 h-5" /> },
         { href: "/statistik-formasi", label: "Statistik & Top Gaji", icon: <IconChart className="w-5 h-5" /> },
         { href: "/gaji-pns", label: "Kalkulator Gaji PNS", icon: <IconCalculator className="w-5 h-5" /> },
+        { href: "/generator-surat", label: "Generator Surat SSCASN", icon: <IconBook className="w-5 h-5" /> },
         { href: "/checklist", label: "Checklist Berkas", icon: <IconBookmark className="w-5 h-5" /> },
         { href: "/alat-berkas", label: "Alat Berkas SSCASN", icon: <IconUpload className="w-5 h-5" /> },
         { href: "/jadwal", label: "Jadwal CPNS 2026", icon: <IconExam className="w-5 h-5" /> },
@@ -131,6 +134,7 @@ export function AppShell({ user, mode, title, children }: AppShellProps) {
         { href: "/progress", label: "Progres & Radar", icon: <IconChart className="w-5 h-5" /> },
         { href: "/bookmarks", label: "Bookmark & Salah", icon: <IconBookmark className="w-5 h-5" /> },
         { href: "/calculator", label: "Kalkulator SKD+SKB", icon: <IconChart className="w-5 h-5" /> },
+        { href: "/simulasi-ranking", label: "Simulasi Ranking 3x", icon: <IconTarget className="w-5 h-5" /> },
         { href: "/leaderboard", label: "Leaderboard", icon: <IconTrophy className="w-5 h-5" /> },
         { href: "/profile", label: "Profil & Target", icon: <IconUser className="w-5 h-5" /> },
         ...(user.role === "ADMIN"

@@ -18,6 +18,8 @@ import { ScoreCardExporter } from "@/components/ScoreCardExporter";
 import { ShareChallengeButton } from "@/components/ShareChallengeButton";
 import { SkdTargetAnalysisCard } from "@/components/SkdTargetAnalysisCard";
 import { TryoutReviewCard } from "@/components/TryoutReviewCard";
+import { ExamTimeHeatmapCard, type HeatmapQuestionEntry } from "@/components/ExamTimeHeatmapCard";
+import { orderPackageQuestionsForAttempt } from "@/lib/exam-order";
 import { SubtestScoreMap } from "@/lib/scoring";
 import { evaluateSkdKepmen674, KEBUTUHAN_SPECS } from "@/lib/kepmen-674-2026";
 import { getCurrentWeeklyAkbarWindow } from "@/lib/tryout-akbar";
@@ -148,8 +150,34 @@ export default async function AttemptResultPage({
     subtestScores = {};
   }
 
-  // Topic breakdown analytics
+  // Topic breakdown & per-question time heatmap analytics
   const ansMap = new Map(attempt.answers.map((a) => [a.questionId, a.selectedOptionId]));
+  const answerRecordMap = new Map(attempt.answers.map((a) => [a.questionId, a]));
+  const orderedQuestions = orderPackageQuestionsForAttempt(attempt.package.questions, {
+    attemptId: attempt.id,
+    packageType: attempt.package.type,
+  });
+  const heatmapEntries: HeatmapQuestionEntry[] = orderedQuestions.map((q, idx) => {
+    const rec = answerRecordMap.get(q.id);
+    const maxW = Math.max(...q.options.map((o) => o.scoreWeight), 5);
+    const chosenOpt = rec?.selectedOptionId
+      ? q.options.find((o) => o.id === rec.selectedOptionId)
+      : undefined;
+    return {
+      number: idx + 1,
+      questionId: q.id,
+      subtestCode: q.topic.subtest.code,
+      topicName: q.topic.name,
+      timeSpentSec: rec?.timeSpentSec ?? 0,
+      earned: chosenOpt?.scoreWeight ?? 0,
+      maxWeight: maxW,
+      answered: Boolean(rec?.selectedOptionId),
+    };
+  });
+  const idealSecPerQuestion = Math.max(
+    20,
+    Math.round((attempt.package.durationMinutes * 60) / Math.max(1, orderedQuestions.length))
+  );
   const topicStats = new Map<
     string,
     { topicId: string; topicName: string; subtestCode: string; earned: number; max: number; count: number }
@@ -592,6 +620,13 @@ export default async function AttemptResultPage({
             );
           })}
         </section>
+
+        {/* Per-Question CAT Time Management Heatmap */}
+        <ExamTimeHeatmapCard
+          attemptId={attempt.id}
+          idealSecPerQuestion={idealSecPerQuestion}
+          entries={heatmapEntries}
+        />
 
         {/* Topic Weakness Analysis */}
         <section className="bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] rounded-2xl p-5 sm:p-6 space-y-4">

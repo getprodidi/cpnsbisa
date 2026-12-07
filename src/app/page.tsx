@@ -990,6 +990,24 @@ export default async function HomePage() {
                   desc: "Latihan refleks pecahan kilat, E-J-O-T-Y, tanda perbandingan, dan silogisme plus unduh kartu skor PNG.",
                 },
                 {
+                  href: "/simulasi-ranking",
+                  tag: "Kepmen 674/2026",
+                  title: "Simulasi Ranking SKD + SKB",
+                  desc: "Hitung skor SKB minimal untuk menyalip pesaing (40% SKD + 60% SKB, bonus +10% KDKMP) dan batas ranking 3x kuota.",
+                },
+                {
+                  href: "/formasi-sepi",
+                  tag: "Data BKN 2026",
+                  title: "Radar Formasi Paling Sepi",
+                  desc: "Urutkan otomatis Top 20 formasi berpeluang tertinggi per jurusan berdasarkan rasio pelamar BKN dan kuota kursi.",
+                },
+                {
+                  href: "/generator-surat",
+                  tag: "100% di browser",
+                  title: "Generator Surat Lamaran & 5 Poin",
+                  desc: "Buat Surat Lamaran CPNS 2026, Pernyataan 5 Poin BKN, dan Tidak Pindah 10 Tahun rapi siap e-Meterai (PDF & Word).",
+                },
+                {
                   href: "/diagnostik",
                   tag: "Tanpa login",
                   title: "Tes Diagnostik SKD 10 Menit",
@@ -1004,8 +1022,8 @@ export default async function HomePage() {
                 {
                   href: "/alat-berkas",
                   tag: "100% di browser",
-                  title: "Pasfoto Background & Surat PDF",
-                  desc: "Kompres pasfoto, ganti background merah/biru/putih, cek PDF, serta buat PDF Surat Lamaran & 5 Poin BKN.",
+                  title: "Pasfoto Background & Kompres PDF",
+                  desc: "Ganti background pasfoto merah/biru/putih otomatis, gabung & kompres PDF sesuai batas ukuran SSCASN.",
                 },
                 {
                   href: "/gaji-pns",
@@ -1044,27 +1062,51 @@ export default async function HomePage() {
               ))}
             </div>
 
-            <Link
-              href="/ruang-belajar"
-              className="group rounded-2xl bg-[#EBF3EF]/80 dark:bg-[#172420]/80 border border-[#CADED5] dark:border-[#28443C] hover:border-[#117560] dark:hover:border-[#5EEAD4] p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 transition-colors"
-            >
-              <div className="space-y-1">
-                <p className="text-xs font-bold text-[#0F6855] dark:text-[#6EE0CC]">
-                  Belajar Bareng Komunitas • 3 sampai 20 Peserta
-                </p>
-                <h3 className="font-editorial text-xl font-bold text-[#101A17] dark:text-[#F2F7F4]">
-                  Mode Ruang Mabar Grup CPNS 2026
-                </h3>
-                <p className="text-xs sm:text-sm text-[#3B4A45] dark:text-[#B3C3BC] max-w-2xl">
-                  Bagikan 1 kode ruang ke grup WhatsApp atau Telegram, kerjakan set soal yang sama
-                  serentak dengan timer sinkron, lalu lihat papan peringkat akhir dan pembahasan.
-                </p>
-              </div>
-              <span className="inline-flex items-center gap-1.5 min-h-[44px] px-4 rounded-xl bg-[#117560] dark:bg-[#5EEAD4] text-white dark:text-[#0C100F] text-xs font-bold shrink-0">
-                Buka Ruang Mabar Grup
-                <IconArrowRight className="w-4 h-4" />
-              </span>
-            </Link>
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 2xl:gap-6">
+              <Link
+                href="/latihan-matriks"
+                className="group rounded-2xl bg-[#EBF3EF]/85 dark:bg-[#172420]/85 border border-[#CADED5] dark:border-[#28443C] hover:border-[#117560] dark:hover:border-[#5EEAD4] p-5 sm:p-6 flex flex-col justify-between gap-4 transition-colors"
+              >
+                <div className="space-y-1.5">
+                  <p className="text-xs font-bold text-[#0F6855] dark:text-[#6EE0CC]">
+                    Kisi-Kisi Baru KepmenPANRB 674/2026 • Generator Tanpa Batas
+                  </p>
+                  <h3 className="font-editorial text-xl font-bold text-[#101A17] dark:text-[#F2F7F4]">
+                    Simulator Matriks Figural 3x3 Interaktif
+                  </h3>
+                  <p className="text-xs sm:text-sm text-[#3B4A45] dark:text-[#B3C3BC] leading-relaxed">
+                    Latih 6 pola resmi (rotasi, distribusi Latin, aritmetika elemen, XOR garis,
+                    geser grid, dan HOTS 2 aturan) dengan sorotan langkah pembahasan otomatis.
+                  </p>
+                </div>
+                <span className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-4 rounded-xl bg-[#117560] dark:bg-[#5EEAD4] text-white dark:text-[#0C100F] text-xs font-bold self-start">
+                  Mulai Latihan Matriks 3x3
+                  <IconArrowRight className="w-4 h-4" />
+                </span>
+              </Link>
+
+              <Link
+                href="/ruang-belajar"
+                className="group rounded-2xl bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] hover:border-[#117560] dark:hover:border-[#5EEAD4] p-5 sm:p-6 flex flex-col justify-between gap-4 transition-colors"
+              >
+                <div className="space-y-1.5">
+                  <p className="text-xs font-bold text-[#0F6855] dark:text-[#6EE0CC]">
+                    Belajar Bareng Komunitas • 3 sampai 20 Peserta
+                  </p>
+                  <h3 className="font-editorial text-xl font-bold text-[#101A17] dark:text-[#F2F7F4]">
+                    Mode Ruang Mabar Grup CPNS 2026
+                  </h3>
+                  <p className="text-xs sm:text-sm text-[#3B4A45] dark:text-[#B3C3BC] leading-relaxed">
+                    Bagikan 1 kode ruang ke grup WhatsApp atau Telegram, kerjakan set soal yang sama
+                    serentak dengan timer sinkron, lalu lihat papan peringkat akhir dan pembahasan.
+                  </p>
+                </div>
+                <span className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-4 rounded-xl bg-[#FAF9F5] dark:bg-[#1B2320] border border-[#DDDAD0] dark:border-[#2C3A35] text-[#101A17] dark:text-[#F2F7F4] group-hover:border-[#117560] text-xs font-bold self-start">
+                  Buka Ruang Mabar Grup
+                  <IconArrowRight className="w-4 h-4" />
+                </span>
+              </Link>
+            </div>
           </section>
 
           {/* Video guide section */}

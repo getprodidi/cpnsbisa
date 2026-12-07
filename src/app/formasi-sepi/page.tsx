@@ -1,0 +1,84 @@
+import React from "react";
+import type { Metadata } from "next";
+import { getSessionUser } from "@/lib/auth";
+import { AppShell } from "@/components/AppShell";
+import { LandingNavbar } from "@/components/LandingNavbar";
+import { getCasnLowCompetitionOpportunities } from "@/lib/casn-formasi";
+import { FormasiSepiClient } from "./FormasiSepiClient";
+
+export const dynamic = "force-dynamic";
+
+export const metadata: Metadata = {
+  title: "Radar Formasi CPNS 2026 Paling Sepi & Peluang Tertinggi per Jurusan | CPNSbisa!",
+  description:
+    "Temukan otomatis Top 20 formasi CPNS 2026 paling longgar berdasarkan jurusan, kuota BKN, rasio pelamar resmi BKN, jenis kebutuhan, dan estimasi gaji tertinggi.",
+  alternates: { canonical: "/formasi-sepi" },
+};
+
+interface PageProps {
+  searchParams: Promise<{ jurusan?: string; jenis?: string; sort?: string }>;
+}
+
+export default async function FormasiSepiPage({ searchParams }: PageProps) {
+  const [user, sp] = await Promise.all([getSessionUser(), searchParams]);
+  const initialJurusan = typeof sp.jurusan === "string" ? sp.jurusan.slice(0, 100) : "";
+  const initialJenis = typeof sp.jenis === "string" ? sp.jenis.slice(0, 30) : "semua";
+  const initialSort = typeof sp.sort === "string" ? sp.sort.slice(0, 30) : "peluang";
+
+  const initialData = await getCasnLowCompetitionOpportunities({
+    jurusan: initialJurusan,
+    jenis: initialJenis,
+    sort: initialSort,
+    limit: 20,
+  });
+
+  if (user) {
+    return (
+      <AppShell user={user} mode="member" title="Radar Formasi Sepi">
+        <div className="max-w-5xl space-y-6">
+          <section className="rounded-2xl bg-[#EBF3EF] dark:bg-[#172420] border border-[#CADED5] dark:border-[#28443C] p-5 sm:p-6 space-y-1.5">
+            <p className="text-xs font-semibold text-[#0F6855] dark:text-[#6EE0CC]">
+              Auto-Ranking Peluang • 21.429 Formasi + Snapshot Pelamar Resmi BKN
+            </p>
+            <h1 className="font-editorial text-2xl sm:text-3xl font-bold tracking-[-0.015em] text-[#101A17] dark:text-[#F2F7F4]">
+              Radar Formasi Paling Sepi &amp; Peluang Tertinggi
+            </h1>
+            <p className="text-sm text-[#3B4A45] dark:text-[#B3C3BC] max-w-2xl">
+              Masukkan jurusanmu untuk mengurutkan otomatis formasi dengan rasio pelamar paling
+              longgar, kuota kursi terbanyak, atau estimasi penghasilan tertinggi.
+            </p>
+          </section>
+          <FormasiSepiClient initialData={initialData} />
+        </div>
+      </AppShell>
+    );
+  }
+
+  return (
+    <div className="min-h-screen bg-[#FAF9F5] dark:bg-[#0C100F] text-[#101A17] dark:text-[#F2F7F4]">
+      <LandingNavbar isLoggedIn={false} isAdmin={false} />
+      <main id="main-content">
+        <section className="bg-[#FCFBF8] dark:bg-[#101514] border-b border-[#E5E3DB] dark:border-[#25302C]">
+          <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-7 sm:py-10">
+            <div className="max-w-3xl space-y-2.5">
+              <p className="text-xs font-semibold text-[#0F6855] dark:text-[#6EE0CC]">
+                Gratis tanpa login • Data Resmi Formasi &amp; Pelamar BKN 2026
+              </p>
+              <h1 className="font-editorial text-3xl sm:text-4xl font-bold tracking-[-0.02em] text-[#101A17] dark:text-[#F2F7F4]">
+                Radar Formasi Paling Sepi &amp; Peluang Tertinggi per Jurusan
+              </h1>
+              <p className="text-sm sm:text-base text-[#3B4A45] dark:text-[#B3C3BC] leading-relaxed">
+                Ketik jurusanmu, lalu langsung lihat daftar formasi CPNS 2026 dengan rasio
+                persaingan paling longgar dan langsung buat surat lamaran atau bandingkan kuotanya.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-7 sm:py-9">
+          <FormasiSepiClient initialData={initialData} />
+        </div>
+      </main>
+    </div>
+  );
+}

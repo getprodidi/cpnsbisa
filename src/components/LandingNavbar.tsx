@@ -38,8 +38,12 @@ export function LandingNavbar({ isLoggedIn, isAdmin }: LandingNavbarProps) {
   ];
 
   const mobileQuickTools = [
+    { href: "/latihan-matriks", label: "Simulator Matriks Figural 3x3" },
+    { href: "/simulasi-ranking", label: "Simulasi Ranking SKD 40% + SKB 60%" },
+    { href: "/formasi-sepi", label: "Radar Formasi Paling Sepi" },
+    { href: "/generator-surat", label: "Generator Surat Lamaran & 5 Poin" },
     { href: "/banding-formasi", label: "Banding Formasi Head-to-Head" },
-    { href: "/alat-berkas", label: "Alat Berkas & Surat PDF" },
+    { href: "/alat-berkas", label: "Alat Berkas & Pasfoto SSCASN" },
     { href: "/gaji-pns", label: "Kalkulator Gaji & Tukin PNS" },
     { href: "/rencana-belajar", label: "Rencana Belajar 30/45/60 Hari" },
     { href: "/ruang-belajar", label: "Ruang Mabar Grup (3-20 Org)" },

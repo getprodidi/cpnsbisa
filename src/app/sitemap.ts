@@ -93,6 +93,30 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.95,
     },
     {
+      url: `${baseUrl}/latihan-matriks`,
+      lastModified: now,
+      changeFrequency: "weekly",
+      priority: 0.95,
+    },
+    {
+      url: `${baseUrl}/simulasi-ranking`,
+      lastModified: now,
+      changeFrequency: "weekly",
+      priority: 0.92,
+    },
+    {
+      url: `${baseUrl}/generator-surat`,
+      lastModified: now,
+      changeFrequency: "weekly",
+      priority: 0.94,
+    },
+    {
+      url: `${baseUrl}/formasi-sepi`,
+      lastModified: now,
+      changeFrequency: "daily",
+      priority: 0.95,
+    },
+    {
       url: `${baseUrl}/leaderboard`,
       lastModified: now,
       changeFrequency: "hourly",

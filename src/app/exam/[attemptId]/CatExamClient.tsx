@@ -187,9 +187,29 @@ export function CatExamClient({
     }
   }, []);
 
+  const prevQuestionIdRef = useRef<string | null>(null);
+
+  // Flush elapsed dwell time when moving away from a question (even if skipped without answering!)
   useEffect(() => {
-    questionShownAtRef.current = Date.now();
-  }, [currentIdx]);
+    const activeQ = questions[currentIdx];
+    const now = Date.now();
+    const prevQId = prevQuestionIdRef.current;
+    if (prevQId && prevQId !== activeQ?.id && questionShownAtRef.current > 0 && !submittingRef.current) {
+      const elapsedSec = Math.round((now - questionShownAtRef.current) / 1000);
+      if (elapsedSec >= 2) {
+        fetch(`/api/exams/${attemptId}/answer`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            questionId: prevQId,
+            timeSpentSec: Math.min(600, elapsedSec),
+          }),
+        }).catch(() => {});
+      }
+    }
+    prevQuestionIdRef.current = activeQ?.id ?? null;
+    questionShownAtRef.current = now;
+  }, [attemptId, currentIdx, questions]);
 
   const submitExam = useCallback(async () => {
     if (submittingRef.current) return;
@@ -198,6 +218,21 @@ export function CatExamClient({
     setSubmitError("");
     const camOk = Boolean(strictMode && cameraHealthy && cameraStreamRef.current);
     try {
+      // Flush final dwell time on the currently active question before scoring
+      const activeQId = prevQuestionIdRef.current;
+      if (activeQId && questionShownAtRef.current > 0) {
+        const finalSec = Math.round((Date.now() - questionShownAtRef.current) / 1000);
+        if (finalSec >= 1) {
+          await fetch(`/api/exams/${attemptId}/answer`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              questionId: activeQId,
+              timeSpentSec: Math.min(600, finalSec),
+            }),
+          }).catch(() => {});
+        }
+      }
       const res = await fetch(`/api/exams/${attemptId}/submit`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },

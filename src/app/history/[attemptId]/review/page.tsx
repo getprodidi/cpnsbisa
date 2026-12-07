@@ -11,11 +11,14 @@ export const dynamic = "force-dynamic";
 
 export default async function AttemptReviewPage({
   params,
+  searchParams,
 }: {
   params: Promise<{ attemptId: string }>;
+  searchParams: Promise<{ q?: string }>;
 }) {
   const user = await requireUser();
-  const { attemptId } = await params;
+  const [{ attemptId }, query] = await Promise.all([params, searchParams]);
+  const requestedNum = Number(query.q ?? "");
 
   const [attempt, bookmarks] = await Promise.all([
     prisma.examAttempt.findUnique({
@@ -101,12 +104,18 @@ export default async function AttemptReviewPage({
     })),
   }));
 
+  const initialIndex =
+    Number.isFinite(requestedNum) && requestedNum >= 1 && requestedNum <= questions.length
+      ? Math.floor(requestedNum) - 1
+      : 0;
+
   return (
     <AppShell user={user} mode="member" title="Pembahasan & Diskusi">
       <ReviewClient
         attemptId={attempt.id}
         packageTitle={attempt.package.title}
         questions={questions}
+        initialIndex={initialIndex}
       />
     </AppShell>
   );

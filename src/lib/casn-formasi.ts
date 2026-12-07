@@ -1397,3 +1397,135 @@ export async function getBknJabatanCatalog(): Promise<BknJabatanCatalogItem[]> {
     return cached?.items ?? [];
   }
 }
+
+export interface LowCompetitionFormasiItem {
+  id: string;
+  instansi: string;
+  namaJabatan: string;
+  lokasiFormasi: string;
+  jenisFormasi: string;
+  namaPendidikan: string;
+  jumlah: number;
+  penghasilanMin: number | null;
+  penghasilanMax: number | null;
+  isDisabilitas: boolean;
+  instansiPelamar: number | null;
+  instansiSubmit: number | null;
+  pelamarPerKuota: number | null;
+  submitPerKuota: number | null;
+  tier: "Sangat Longgar" | "Longgar" | "Menengah" | "Ketat" | "Belum Rilis BKN";
+}
+
+export interface LowCompetitionResult {
+  eventId: string;
+  namaEvent: string;
+  jurusan: string;
+  jenis: string;
+  sort: string;
+  asOf: string;
+  totalMatched: number;
+  totalKebutuhan: number;
+  trackedInstansiMatched: number;
+  items: LowCompetitionFormasiItem[];
+}
+
+export async function getCasnLowCompetitionOpportunities(params: {
+  jurusan?: string | null;
+  jenis?: string | null;
+  sort?: string | null;
+  limit?: number;
+  eventId?: string | null;
+}): Promise<LowCompetitionResult> {
+  const dataset = await getEventDataset(params.eventId);
+  const jurusan = (params.jurusan || "").trim();
+  const needle = jurusan.toLowerCase();
+  const jenis = (params.jenis || "semua").trim().toLowerCase();
+  const sort = (params.sort || "peluang").trim().toLowerCase();
+  const limit = Math.min(30, Math.max(5, params.limit ?? 20));
+
+  const facetByInst = new Map(dataset.facets.instansi.map((f) => [f.name, f]));
+
+  const matched: LowCompetitionFormasiItem[] = [];
+  let totalKebutuhan = 0;
+  let trackedInstansiMatched = 0;
+
+  for (let i = 0; i < dataset.rows.length; i++) {
+    const r = dataset.rows[i];
+    if (needle.length >= 2 && !r._pendidikan.includes(needle) && !r._jabatan.includes(needle)) {
+      continue;
+    }
+    if (jenis !== "semua") {
+      if (jenis === "disabilitas") {
+        if (!r.isDisabilitas && !r._jenisFormasi.includes("disabilitas")) continue;
+      } else if (jenis === "cumlaude") {
+        if (!r._jenisFormasi.includes("cumlaude") && !r._jenisFormasi.includes("lulusan terbaik")) continue;
+      } else if (jenis === "papua") {
+        if (!r._jenisFormasi.includes("papua")) continue;
+      } else if (jenis === "umum") {
+        if (!r._jenisFormasi.includes("umum")) continue;
+      }
+    }
+
+    const instFacet = facetByInst.get(r.instansi);
+    const pelamar = instFacet?.pelamar ?? null;
+    const submit = instFacet?.submit ?? null;
+    const pelamarPerKuota = instFacet?.pelamarPerKuota ?? null;
+    const submitPerKuota = instFacet?.submitPerKuota ?? null;
+
+    if (pelamarPerKuota !== null) trackedInstansiMatched += 1;
+    totalKebutuhan += r.jumlah;
+
+    let tier: LowCompetitionFormasiItem["tier"] = "Belum Rilis BKN";
+    if (pelamarPerKuota !== null) {
+      if (pelamarPerKuota <= 10) tier = "Sangat Longgar";
+      else if (pelamarPerKuota <= 25) tier = "Longgar";
+      else if (pelamarPerKuota <= 60) tier = "Menengah";
+      else tier = "Ketat";
+    }
+
+    matched.push({
+      id: r.id,
+      instansi: r.instansi,
+      namaJabatan: r.namaJabatan,
+      lokasiFormasi: r.lokasiFormasi,
+      jenisFormasi: r.jenisFormasi,
+      namaPendidikan: r.namaPendidikan,
+      jumlah: r.jumlah,
+      penghasilanMin: r.penghasilanMin,
+      penghasilanMax: r.penghasilanMax,
+      isDisabilitas: r.isDisabilitas,
+      instansiPelamar: pelamar,
+      instansiSubmit: submit,
+      pelamarPerKuota,
+      submitPerKuota,
+      tier,
+    });
+  }
+
+  if (sort === "kuota") {
+    matched.sort((a, b) => b.jumlah - a.jumlah || (a.pelamarPerKuota ?? 99999) - (b.pelamarPerKuota ?? 99999));
+  } else if (sort === "gaji") {
+    matched.sort((a, b) => (b.penghasilanMax ?? 0) - (a.penghasilanMax ?? 0) || b.jumlah - a.jumlah);
+  } else {
+    // Default "peluang": prioritize tracked BKN instansi with lowest pelamarPerKuota, then highest formasi kuota
+    matched.sort((a, b) => {
+      const ra = a.pelamarPerKuota ?? Number.MAX_SAFE_INTEGER;
+      const rb = b.pelamarPerKuota ?? Number.MAX_SAFE_INTEGER;
+      if (ra !== rb) return ra - rb;
+      return b.jumlah - a.jumlah || (b.penghasilanMax ?? 0) - (a.penghasilanMax ?? 0);
+    });
+  }
+
+  return {
+    eventId: dataset.eventId,
+    namaEvent: dataset.rows[0]?.namaEvent || "Seleksi CASN 2026",
+    jurusan,
+    jenis,
+    sort,
+    asOf: BKN_PELAMAR_2026_TOTALS.shortAsOf,
+    totalMatched: matched.length,
+    totalKebutuhan,
+    trackedInstansiMatched,
+    items: matched.slice(0, limit),
+  };
+}

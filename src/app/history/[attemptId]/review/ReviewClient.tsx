@@ -48,10 +48,18 @@ interface ReviewClientProps {
   attemptId: string;
   packageTitle: string;
   questions: ReviewQuestionItem[];
+  initialIndex?: number;
 }
 
-export function ReviewClient({ attemptId, packageTitle, questions }: ReviewClientProps) {
-  const [idx, setIdx] = useState(0);
+export function ReviewClient({
+  attemptId,
+  packageTitle,
+  questions,
+  initialIndex = 0,
+}: ReviewClientProps) {
+  const [idx, setIdx] = useState(() =>
+    Math.min(Math.max(0, initialIndex), Math.max(0, questions.length - 1))
+  );
   const [searchQuery, setSearchQuery] = useState("");
   const [statusFilter, setStatusFilter] = useState<
     "all" | "wrong" | "correct" | "empty" | "bookmarked"
