@@ -14,6 +14,11 @@ import { LandingFaqSection } from "@/components/LandingFaqSection";
 import { buildLandingFaqItems } from "@/lib/landing-faq";
 import { CHANGELOG_RELEASES } from "@/lib/changelog-data";
 import { getCasnNasionalSchedule } from "@/lib/bkn-tahapan";
+import {
+  BKN_PELAMAR_2026_ROWS,
+  BKN_PELAMAR_2026_SHORT_AS_OF,
+  BKN_PELAMAR_2026_TOTALS,
+} from "@/lib/bkn-pelamar-2026";
 import { formatReviewerDisplayName, parseReviewTags } from "@/lib/tryout-review";
 import { sanitizeSafeHref } from "@/lib/safe-redirect";
 import { EditorialCta } from "@/components/EditorialCta";
@@ -119,14 +124,21 @@ export default async function HomePage() {
     subtestTotals[s.code] = s.topics.reduce((acc, t) => acc + t._count.questions, 0);
   }
 
-  const skdAkbarCount = packages.filter(
+  const skdAkbarPackages = packages.filter(
     (p) => p.type === "SKD" && p._count.questions >= 110
-  ).length;
+  );
+  const skdAkbarCount = skdAkbarPackages.length;
+  const featuredAkbarPackages = [...skdAkbarPackages].reverse().slice(0, 2);
   const skdDrillPackages = packages.filter(
     (p) => p.type !== "SKB" && !(p.type === "SKD" && p._count.questions >= 110)
   );
   const skdDrillCount = skdDrillPackages.length;
   const skdDrillQuestions = skdDrillPackages.reduce((acc, p) => acc + p._count.questions, 0);
+  const topBknInstansi = BKN_PELAMAR_2026_ROWS.slice(0, 2);
+  const featuredSkbFormasi = [...formasiList]
+    .sort((a, b) => b._count.packages - a._count.packages || a.name.localeCompare(b.name))
+    .slice(0, 6);
+  const remainingSkbFormasi = Math.max(0, formasiList.length - featuredSkbFormasi.length);
 
   const faqItems = buildLandingFaqItems({
     questionCount,
@@ -252,43 +264,57 @@ export default async function HomePage() {
               </div>
             </div>
 
-            {/* Asymmetric Magic UI / Parallax 12-Col Bento Strip */}
-            <div id="program-skd" className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-4 2xl:gap-6 items-stretch">
-              {/* Tall / Anchor Tile (col-span-5): Tryout Akbar SKD 110 Soal with mini CAT grid */}
+            {/* Asymmetric 12-Col Program Overview Strip with Live Data Previews */}
+            <div id="program-skd" className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-4 2xl:gap-5 items-stretch">
+              {/* Tall / Anchor Tile (col-span-5): Tryout Akbar SKD 110 Soal with 20-tile CAT grid + real latest packages */}
               <Link
                 href="/tryout-akbar"
-                className="md:col-span-2 lg:col-span-5 group rounded-2xl bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] hover:border-[#117560] dark:hover:border-[#6EE0CC]/60 p-5 sm:p-6 flex flex-col justify-between gap-5 transition-colors"
+                className="md:col-span-2 lg:col-span-5 group rounded-2xl bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] hover:border-[#117560] dark:hover:border-[#6EE0CC]/60 p-5 sm:p-6 flex flex-col justify-between gap-4 transition-colors"
               >
-                <div className="flex items-start justify-between gap-3">
-                  <div className="flex items-center gap-3">
-                    <span className="icon-squircle-emerald w-10 h-10">
-                      <IconAnimatedClipboardArrow className="w-5 h-5" />
-                    </span>
-                    <div>
-                      <span className="block font-mono text-[11px] font-bold uppercase tracking-wider text-[#0F6855] dark:text-[#7FD9C8]">
-                        Simulasi Utama BKN
+                <div className="space-y-2">
+                  <div className="flex items-start justify-between gap-3">
+                    <div className="flex items-center gap-3 min-w-0">
+                      <span className="icon-squircle-emerald w-10 h-10 shrink-0">
+                        <IconAnimatedClipboardArrow className="w-5 h-5" />
                       </span>
-                      <h2 className="text-base sm:text-lg font-extrabold text-[#101A17] dark:text-[#F2F7F4] group-hover:text-[#0F6855] dark:group-hover:text-[#6EE0CC]">
-                        Tryout Akbar SKD ({skdAkbarCount} Paket)
-                      </h2>
+                      <div className="min-w-0">
+                        <span className="block font-mono text-[11px] font-bold uppercase tracking-wider text-[#0F6855] dark:text-[#7FD9C8]">
+                          Simulasi Utama BKN
+                        </span>
+                        <h2 className="text-base sm:text-lg font-extrabold leading-snug text-[#101A17] dark:text-[#F2F7F4] group-hover:text-[#0F6855] dark:group-hover:text-[#6EE0CC]">
+                          Tryout Akbar SKD ({skdAkbarCount} Paket)
+                        </h2>
+                      </div>
                     </div>
+                    <span className="px-2.5 py-1 rounded-lg bg-[#EBF3EF] dark:bg-[#172420] text-[#0F6855] dark:text-[#7FD9C8] font-mono text-[11px] font-bold shrink-0">
+                      110 Soal
+                    </span>
                   </div>
-                  <span className="px-2.5 py-1 rounded-lg bg-[#EBF3EF] dark:bg-[#172420] text-[#0F6855] dark:text-[#7FD9C8] font-mono text-[11px] font-bold shrink-0">
-                    110 Soal
-                  </span>
+                  <p className="text-xs text-[#3B4A45] dark:text-[#B3C3BC] leading-relaxed">
+                    Simulasi 110 soal ber-timer server sesuai KepmenPANRB 674/2026 lengkap dengan pemeringkatan nasional adil dan pembahasan tiap nomor.
+                  </p>
                 </div>
 
-                {/* Mini 10-number CAT tile matrix preview */}
-                <div className="rounded-xl bg-[#FAF9F5] dark:bg-[#1B2320] border border-[#E5E3DB] dark:border-[#25302C] p-3.5 space-y-2.5">
+                {/* Authentic 20-tile CAT BKN grid + proportional subtest composition */}
+                <div className="rounded-xl bg-[#FAF9F5] dark:bg-[#1B2320] border border-[#E5E3DB] dark:border-[#25302C] p-3.5 space-y-3">
+                  <div className="flex items-center justify-between gap-2 text-[11px]">
+                    <span className="font-semibold text-[#24322D] dark:text-[#D8E2DD]">
+                      Pratinjau Navigasi CAT BKN
+                    </span>
+                    <span className="font-mono font-semibold text-[#0F6855] dark:text-[#7FD9C8] tabular-nums">
+                      100 mnt (130m Netra)
+                    </span>
+                  </div>
+
                   <div className="grid grid-cols-5 sm:grid-cols-10 gap-1.5" aria-hidden="true">
-                    {Array.from({ length: 10 }, (_, idx) => {
+                    {Array.from({ length: 20 }, (_, idx) => {
                       const num = idx + 1;
                       const tileCls =
-                        num <= 5
+                        num <= 11
                           ? "bg-[#0369A1] text-white border-[#0369A1]"
-                          : num === 6
+                          : num === 12
                             ? "bg-[#117560] dark:bg-[#5EEAD4] text-white dark:text-[#0C100F] border-transparent"
-                            : num === 7
+                            : num === 13 || num === 14
                               ? "bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 border-amber-300 dark:border-amber-700"
                               : "bg-white dark:bg-[#131917] text-[#525E59] dark:text-[#9FB2AA] border-[#E5E3DB] dark:border-[#25302C]";
                       return (
@@ -301,19 +327,65 @@ export default async function HomePage() {
                       );
                     })}
                   </div>
-                  <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#525E59] dark:text-[#9FB2AA]">
-                    <span className="font-mono font-semibold text-[#0F6855] dark:text-[#7FD9C8]">
-                      30 TWK • 35 TIU • 45 TKP
-                    </span>
-                    <span>100 Menit Server Timer</span>
+
+                  {/* Proportional 110-question subtest composition bar (30 TWK, 35 TIU, 45 TKP) */}
+                  <div className="space-y-1.5 pt-0.5">
+                    <div className="h-2 w-full rounded-full overflow-hidden flex gap-0.5 bg-[#E5E3DB] dark:bg-[#25302C]" aria-hidden="true">
+                      <span className="h-full bg-[#0F6855] dark:bg-[#5EEAD4]" style={{ width: "27.3%" }} />
+                      <span className="h-full bg-[#0369A1] dark:bg-[#38BDF8]" style={{ width: "31.8%" }} />
+                      <span className="h-full bg-[#64748B] dark:bg-[#94A3B8]" style={{ width: "40.9%" }} />
+                    </div>
+                    <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#525E59] dark:text-[#9FB2AA]">
+                      <span className="font-mono font-semibold text-[#24322D] dark:text-[#D8E2DD] tabular-nums">
+                        30 TWK • 35 TIU • 45 TKP
+                      </span>
+                      <span className="inline-flex items-center gap-2.5 text-[10px] font-medium">
+                        <span className="inline-flex items-center gap-1">
+                          <span className="w-2 h-2 rounded-sm bg-[#0369A1]" aria-hidden="true" />
+                          Dijawab
+                        </span>
+                        <span className="inline-flex items-center gap-1">
+                          <span className="w-2 h-2 rounded-sm bg-[#117560] dark:bg-[#5EEAD4]" aria-hidden="true" />
+                          Aktif
+                        </span>
+                        <span className="inline-flex items-center gap-1">
+                          <span className="w-2 h-2 rounded-sm bg-amber-400" aria-hidden="true" />
+                          Ragu
+                        </span>
+                      </span>
+                    </div>
                   </div>
                 </div>
 
-                <div className="flex items-center justify-between text-xs">
+                {/* Live newest Tryout Akbar packages directly from database */}
+                {featuredAkbarPackages.length > 0 && (
+                  <div className="space-y-1.5">
+                    <p className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#525E59] dark:text-[#9FB2AA]">
+                      Paket Terbaru Siap Dikerjakan
+                    </p>
+                    <ul className="space-y-1.5">
+                      {featuredAkbarPackages.map((pkg) => (
+                        <li
+                          key={pkg.id}
+                          className="flex items-center justify-between gap-2.5 rounded-lg bg-[#FAF9F5] dark:bg-[#1B2320] border border-[#E5E3DB] dark:border-[#25302C] px-3 py-2 text-xs"
+                        >
+                          <span className="font-semibold text-[#101A17] dark:text-[#F2F7F4] truncate">
+                            {pkg.title}
+                          </span>
+                          <span className="font-mono text-[11px] font-bold text-[#0F6855] dark:text-[#7FD9C8] shrink-0 tabular-nums">
+                            {pkg._count.questions} soal
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+
+                <div className="flex items-center justify-between gap-2 pt-2 border-t border-[#E5E3DB] dark:border-[#25302C] text-xs">
                   <span className="text-[#3B4A45] dark:text-[#B3C3BC]">
                     Peringkat adil Attempt #1 &amp; Mode Ketat
                   </span>
-                  <span className="inline-flex items-center gap-1 font-bold text-[#0F6855] dark:text-[#6EE0CC] group-hover:underline">
+                  <span className="inline-flex items-center gap-1 font-bold text-[#0F6855] dark:text-[#6EE0CC] group-hover:underline shrink-0">
                     <span>Ikuti Tryout Akbar</span>
                     <IconArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
                   </span>
@@ -324,91 +396,181 @@ export default async function HomePage() {
               <div className="lg:col-span-4 grid grid-rows-2 gap-4">
                 <Link
                   href="/formasi"
-                  className="group rounded-2xl bg-[#EBF3EF] dark:bg-[#172420] border border-[#C6DED4] dark:border-[#2A423A] hover:border-[#117560] dark:hover:border-[#6EE0CC]/60 text-[#101A17] dark:text-[#F2F7F4] p-5 flex flex-col justify-between gap-3 transition-colors"
+                  className="group rounded-2xl bg-[#EBF3EF] dark:bg-[#172420] border border-[#C6DED4] dark:border-[#2A423A] hover:border-[#117560] dark:hover:border-[#6EE0CC]/60 text-[#101A17] dark:text-[#F2F7F4] p-5 flex flex-col justify-between gap-3.5 transition-colors"
                 >
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="inline-flex items-center gap-2 text-xs font-bold text-[#0F6855] dark:text-[#7FD9C8]">
-                      <span className="icon-squircle-emerald w-8 h-8 bg-white dark:bg-[#131917]">
-                        <IconAnimatedSearch className="w-4 h-4" />
+                  <div className="space-y-2">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="inline-flex items-center gap-2 text-xs font-bold text-[#0F6855] dark:text-[#7FD9C8]">
+                        <span className="icon-squircle-emerald w-8 h-8 bg-white dark:bg-[#131917]">
+                          <IconAnimatedSearch className="w-4 h-4" />
+                        </span>
+                        <span>Radar CASN 2026</span>
                       </span>
-                      <span>Radar CASN 2026</span>
-                    </span>
-                    <span className="px-2 py-0.5 rounded-md bg-white dark:bg-[#131917] border border-[#C6DED4] dark:border-[#2A423A] text-[#0F6855] dark:text-[#7FD9C8] text-[11px] font-semibold">
-                      Tanpa login
-                    </span>
+                      <span className="px-2 py-0.5 rounded-md bg-white dark:bg-[#131917] border border-[#C6DED4] dark:border-[#2A423A] text-[#0F6855] dark:text-[#7FD9C8] text-[11px] font-semibold">
+                        Tanpa login
+                      </span>
+                    </div>
+                    <div>
+                      <h2 className="text-base font-extrabold leading-snug group-hover:text-[#0F6855] dark:group-hover:text-[#6EE0CC]">
+                        Cek 21.429 Formasi &amp; Pelamar BKN
+                      </h2>
+                      <p className="text-xs text-[#3B4A45] dark:text-[#B3C3BC] mt-0.5 leading-relaxed">
+                        Filter instansi, jurusan, estimasi gaji, dan rasio keketatan pelamar.
+                      </p>
+                    </div>
                   </div>
-                  <div>
-                    <h2 className="text-base font-extrabold leading-snug group-hover:text-[#0F6855] dark:group-hover:text-[#6EE0CC]">
-                      Cek 21.429 Formasi &amp; Pelamar BKN
-                    </h2>
-                    <p className="text-xs text-[#3B4A45] dark:text-[#B3C3BC] mt-1 leading-relaxed">
-                      Filter instansi, jurusan, estimasi gaji, rasio keketatan, dan impor syarat berkas.
-                    </p>
+
+                  {/* Real BKN 2026 Top Applicant Snapshot */}
+                  <div className="rounded-xl bg-white/90 dark:bg-[#131917] border border-[#C6DED4] dark:border-[#2A423A] p-3 space-y-2">
+                    <div className="flex items-center justify-between text-[10px] font-mono font-bold uppercase tracking-wider text-[#525E59] dark:text-[#9FB2AA]">
+                      <span>Top Pelamar BKN</span>
+                      <span className="tabular-nums">{BKN_PELAMAR_2026_SHORT_AS_OF}</span>
+                    </div>
+                    <ul className="space-y-1.5">
+                      {topBknInstansi.map((row) => (
+                        <li key={row.rank} className="flex items-center justify-between gap-2 text-xs">
+                          <span className="truncate font-medium text-[#24322D] dark:text-[#D8E2DD]">
+                            #{row.rank} {row.bknLabel}
+                          </span>
+                          <span className="font-mono font-bold text-[#0F6855] dark:text-[#7FD9C8] shrink-0 tabular-nums">
+                            {row.pelamar.toLocaleString("id-ID")}
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <div className="flex items-center justify-between text-xs pt-0.5">
+                    <span className="text-[#3B4A45] dark:text-[#B3C3BC] font-medium tabular-nums">
+                      {BKN_PELAMAR_2026_TOTALS.instansiCount} instansi terpantau
+                    </span>
+                    <span className="inline-flex items-center gap-1 font-bold text-[#0F6855] dark:text-[#6EE0CC] group-hover:underline">
+                      <span>Cari Formasi</span>
+                      <IconArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
+                    </span>
                   </div>
                 </Link>
 
                 <Link
                   href={user ? "/tryouts/skd" : "/register"}
-                  className="group rounded-2xl bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] hover:border-[#117560] dark:hover:border-[#6EE0CC]/50 p-5 flex flex-col justify-between gap-3 transition-colors"
+                  className="group rounded-2xl bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] hover:border-[#117560] dark:hover:border-[#6EE0CC]/50 p-5 flex flex-col justify-between gap-3.5 transition-colors"
                 >
-                  <div className="flex items-center justify-between gap-2">
-                    <div className="flex items-center gap-2.5 min-w-0">
-                      <span className="icon-squircle-subtle w-8 h-8">
-                        <IconAnimatedSpeedometer className="w-4 h-4" />
+                  <div className="space-y-1.5">
+                    <div className="flex items-center justify-between gap-2">
+                      <div className="flex items-center gap-2.5 min-w-0">
+                        <span className="icon-squircle-subtle w-8 h-8 shrink-0">
+                          <IconAnimatedSpeedometer className="w-4 h-4" />
+                        </span>
+                        <h2 className="text-base font-extrabold text-[#101A17] dark:text-[#F2F7F4] group-hover:text-[#0F6855] dark:group-hover:text-[#6EE0CC] truncate">
+                          Drill Fokus Subtes SKD
+                        </h2>
+                      </div>
+                      <span className="px-2 py-0.5 rounded-md bg-[#FAF9F5] dark:bg-[#1B2320] border border-[#E5E3DB] dark:border-[#25302C] text-[#0F6855] dark:text-[#7FD9C8] font-mono text-[11px] font-bold tabular-nums shrink-0">
+                        {skdDrillCount} Paket
                       </span>
-                      <h2 className="text-base font-extrabold text-[#101A17] dark:text-[#F2F7F4] group-hover:text-[#0F6855] dark:group-hover:text-[#6EE0CC] truncate">
-                        Drill Fokus Subtes SKD
-                      </h2>
                     </div>
-                    <span className="px-2 py-0.5 rounded-md bg-[#FAF9F5] dark:bg-[#1B2320] border border-[#E5E3DB] dark:border-[#25302C] text-[#0F6855] dark:text-[#7FD9C8] font-mono text-[11px] font-bold tabular-nums shrink-0">
-                      {skdDrillCount} Paket
+                    <p className="text-xs text-[#3B4A45] dark:text-[#B3C3BC] leading-relaxed">
+                      Latihan intensif per subtes untuk mengejar kelemahan nilai dengan pembahasan langsung tiap soal.
+                    </p>
+                  </div>
+
+                  {/* Real DB 3-Column Subtest Breakdown */}
+                  <div className="grid grid-cols-3 gap-2">
+                    {[
+                      { code: "TWK", count: subtestTotals.TWK, tag: "4 Konsensus" },
+                      { code: "TIU", count: subtestTotals.TIU, tag: "Matriks 3x3" },
+                      { code: "TKP", count: subtestTotals.TKP, tag: "Adaptasi TIK" },
+                    ].map((sub) => (
+                      <div
+                        key={sub.code}
+                        className="rounded-xl bg-[#FAF9F5] dark:bg-[#1B2320] border border-[#E5E3DB] dark:border-[#25302C] px-2.5 py-2"
+                      >
+                        <span className="block font-mono text-[10px] font-bold text-[#0F6855] dark:text-[#7FD9C8]">
+                          {sub.code}
+                        </span>
+                        <span className="block font-editorial text-base font-bold text-[#101A17] dark:text-[#F2F7F4] tabular-nums leading-tight mt-0.5">
+                          {sub.count.toLocaleString("id-ID")}
+                        </span>
+                        <span className="block text-[10px] text-[#525E59] dark:text-[#9FB2AA] truncate mt-0.5">
+                          {sub.tag}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+
+                  <div className="flex items-center justify-between gap-2 text-xs">
+                    <span className="text-[#525E59] dark:text-[#9FB2AA] tabular-nums">
+                      {skdDrillQuestions.toLocaleString("id-ID")} soal drill per subtes
+                    </span>
+                    <span className="inline-flex items-center gap-1 font-bold text-[#0F6855] dark:text-[#6EE0CC] group-hover:underline shrink-0">
+                      <span>Mulai Drill</span>
+                      <IconArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
                     </span>
                   </div>
-                  <p className="text-xs text-[#525E59] dark:text-[#9FB2AA] leading-relaxed">
-                    {skdDrillQuestions.toLocaleString("id-ID")} soal intensif TWK, TIU Figural Matriks 3×3, dan TKP.
-                  </p>
                 </Link>
               </div>
 
               {/* Right Stacked Column (col-span-3): Ambang Batas 311+ + 22 Formasi SKB */}
               <div className="lg:col-span-3 grid grid-rows-2 gap-4">
-                <div className="rounded-2xl bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] p-5 flex flex-col justify-between gap-2.5">
+                <Link
+                  href={user ? "/calculator" : "/kisi-kisi"}
+                  className="group rounded-2xl bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] hover:border-[#117560] dark:hover:border-[#6EE0CC]/50 p-5 flex flex-col justify-between gap-3 transition-colors"
+                >
                   <div className="flex items-start justify-between gap-2">
                     <div className="flex items-center gap-2.5">
-                      <span className="icon-squircle-subtle w-8 h-8">
+                      <span className="icon-squircle-subtle w-8 h-8 shrink-0">
                         <IconTarget className="w-4 h-4" />
                       </span>
                       <div>
                         <p className="text-[11px] font-semibold text-[#525E59] dark:text-[#9FB2AA]">
                           Ambang Batas SKD
                         </p>
-                        <p className="font-editorial text-2xl font-bold tabular-nums text-[#101A17] dark:text-[#F2F7F4]">
+                        <p className="font-editorial text-2xl font-bold tabular-nums text-[#101A17] dark:text-[#F2F7F4] leading-none mt-0.5 group-hover:text-[#0F6855] dark:group-hover:text-[#6EE0CC]">
                           311+ Poin
                         </p>
                       </div>
                     </div>
-                    <span className="font-mono text-[10px] font-semibold text-[#0F6855] dark:text-[#7FD9C8]">
+                    <span className="px-2 py-0.5 rounded-md bg-[#FAF9F5] dark:bg-[#1B2320] border border-[#E5E3DB] dark:border-[#25302C] font-mono text-[10px] font-bold text-[#0F6855] dark:text-[#7FD9C8] shrink-0">
                       674/2026
                     </span>
                   </div>
-                  <ul className="space-y-1 text-xs pt-2 border-t border-[#E5E3DB] dark:border-[#25302C]">
-                    <li className="flex items-center justify-between">
-                      <span className="text-[#3B4A45] dark:text-[#B3C3BC]">TWK (30 soal)</span>
-                      <span className="font-mono font-bold tabular-nums">65 / 150</span>
-                    </li>
-                    <li className="flex items-center justify-between">
-                      <span className="text-[#3B4A45] dark:text-[#B3C3BC]">TIU (35 soal)</span>
-                      <span className="font-mono font-bold tabular-nums">80 / 175</span>
-                    </li>
-                    <li className="flex items-center justify-between">
-                      <span className="text-[#3B4A45] dark:text-[#B3C3BC]">TKP (45 soal)</span>
-                      <span className="font-mono font-bold tabular-nums">166 / 225</span>
-                    </li>
+
+                  {/* Proportional Passing Grade Threshold Bars */}
+                  <ul className="space-y-2 text-xs pt-2 border-t border-[#E5E3DB] dark:border-[#25302C]">
+                    {[
+                      { label: "TWK (30)", val: "65 / 150", pct: "43%" },
+                      { label: "TIU (35)", val: "80 / 175", pct: "46%" },
+                      { label: "TKP (45)", val: "166 / 225", pct: "74%" },
+                    ].map((row) => (
+                      <li key={row.label} className="space-y-1">
+                        <div className="flex items-center justify-between">
+                          <span className="text-[#3B4A45] dark:text-[#B3C3BC] font-medium">
+                            {row.label}
+                          </span>
+                          <span className="font-mono font-bold tabular-nums text-[#101A17] dark:text-[#F2F7F4]">
+                            {row.val}
+                          </span>
+                        </div>
+                        <div className="h-1.5 w-full rounded-full bg-[#F3F2EC] dark:bg-[#1B2320] overflow-hidden" aria-hidden="true">
+                          <div
+                            className="h-full rounded-full bg-[#117560] dark:bg-[#5EEAD4]"
+                            style={{ width: row.pct }}
+                          />
+                        </div>
+                      </li>
+                    ))}
                   </ul>
-                  <p className="text-[11px] text-[#525E59] dark:text-[#9FB2AA] leading-snug">
-                    Kebutuhan Umum • 100 mnt (130 mnt disabilitas netra)
-                  </p>
-                </div>
+
+                  <div className="flex items-center justify-between gap-2 text-[11px]">
+                    <span className="text-[#525E59] dark:text-[#9FB2AA]">
+                      6 Kategori • 130m Netra
+                    </span>
+                    <span className="inline-flex items-center gap-1 font-bold text-[#0F6855] dark:text-[#6EE0CC] group-hover:underline shrink-0">
+                      <span>{user ? "Kalkulator" : "Kisi-Kisi"}</span>
+                      <IconArrowRight className="w-3 h-3 transition-transform group-hover:translate-x-0.5" />
+                    </span>
+                  </div>
+                </Link>
 
                 <Link
                   href={user ? "/tryouts/skb" : "/register"}
@@ -416,20 +578,44 @@ export default async function HomePage() {
                 >
                   <div className="flex items-center justify-between gap-2">
                     <div className="flex items-center gap-2.5 min-w-0">
-                      <span className="icon-squircle-emerald w-8 h-8">
+                      <span className="icon-squircle-emerald w-8 h-8 shrink-0">
                         <IconBriefcase className="w-4 h-4" />
                       </span>
                       <h2 className="text-base font-extrabold text-[#101A17] dark:text-[#F2F7F4] group-hover:text-[#0F6855] dark:group-hover:text-[#6EE0CC] truncate">
                         {formasiList.length} Formasi SKB
                       </h2>
                     </div>
-                    <span className="text-xs font-semibold text-[#0F6855] dark:text-[#7FD9C8] shrink-0">
+                    <span className="text-[11px] font-semibold text-[#0F6855] dark:text-[#7FD9C8] shrink-0">
                       Siap Dilatih
                     </span>
                   </div>
-                  <p className="text-xs text-[#525E59] dark:text-[#9FB2AA] leading-relaxed">
-                    Prakom, Guru, Perawat, Bidan, Dokter, Hukum, Humas, Arsiparis, dan 14 rumpun lainnya.
-                  </p>
+
+                  {/* Real Database SKB Formasi Tags */}
+                  <div className="flex flex-wrap gap-1.5">
+                    {featuredSkbFormasi.map((f) => (
+                      <span
+                        key={f.id}
+                        className="px-2 py-1 rounded-lg bg-[#FAF9F5] dark:bg-[#1B2320] border border-[#E5E3DB] dark:border-[#25302C] text-[11px] font-medium text-[#24322D] dark:text-[#D8E2DD] max-w-full truncate"
+                      >
+                        {f.name}
+                      </span>
+                    ))}
+                    {remainingSkbFormasi > 0 && (
+                      <span className="px-2 py-1 rounded-lg bg-[#EBF3EF] dark:bg-[#172420] border border-[#C6DED4] dark:border-[#2A423A] font-mono text-[11px] font-bold text-[#0F6855] dark:text-[#7FD9C8]">
+                        +{remainingSkbFormasi} lainnya
+                      </span>
+                    )}
+                  </div>
+
+                  <div className="flex items-center justify-between gap-2 text-xs pt-0.5">
+                    <span className="text-[#525E59] dark:text-[#9FB2AA] tabular-nums">
+                      {subtestTotals.SKB.toLocaleString("id-ID")} soal bidang
+                    </span>
+                    <span className="inline-flex items-center gap-1 font-bold text-[#0F6855] dark:text-[#6EE0CC] group-hover:underline shrink-0">
+                      <span>Latihan SKB</span>
+                      <IconArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
+                    </span>
+                  </div>
                 </Link>
               </div>
             </div>
