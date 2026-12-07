@@ -1,0 +1,746 @@
+package units_test
+
+import (
+	"bytes"
+	"database/sql"
+	"encoding/json"
+	"io"
+	"net/http"
+	"net/http/httptest"
+	"os"
+	"path/filepath"
+	"strings"
+	"testing"
+
+	"next/internal/adminapi"
+	"next/internal/aiapi"
+	"next/internal/auth"
+	"next/internal/authapi"
+	"next/internal/casn"
+	"next/internal/config"
+	"next/internal/db"
+	"next/internal/examapi"
+	"next/internal/httpx"
+	"next/internal/pdfapi"
+	"next/internal/publicapi"
+	"next/internal/ratelimit"
+	"next/internal/security"
+	"next/internal/seoapi"
+	"next/internal/socialapi"
+)
+
+type testEnv struct {
+	t       *testing.T
+	db      *sql.DB
+	handler http.Handler
+	authSvc *auth.Service
+}
+
+func newTestEnv(t *testing.T) *testEnv {
+	t.Helper()
+	ratelimit.ResetAll()
+
+	seedPath := filepath.Join("..", "..", "..", "prisma", "dev.seed.db")
+	rawDB, err := os.ReadFile(seedPath)
+	if err != nil {
+		seedPath = filepath.Join("..", "..", "..", "prisma", "dev.db")
+		rawDB, err = os.ReadFile(seedPath)
+	}
+	if err != nil {
+		t.Skipf("skipping integration test: no local sqlite seed db found (%v)", err)
+	}
+	tmpDBPath := filepath.Join(t.TempDir(), "test.db")
+	if err := os.WriteFile(tmpDBPath, rawDB, 0o600); err != nil {
+		t.Fatalf("write temp db: %v", err)
+	}
+
+	conn, err := db.Open(tmpDBPath)
+	if err != nil {
+		t.Fatalf("open temp sqlite: %v", err)
+	}
+	t.Cleanup(func() { _ = conn.Close() })
+
+	cfg := &config.Config{
+		RootDir:      filepath.Join("..", "..", ".."),
+		DatabasePath: tmpDBPath,
+		JWTSecret:    "cpnsbisa-local-dev-secret-change-in-production-2026",
+		NodeEnv:      "test",
+	}
+	sec := httpx.BuildSecurityHeaders(cfg)
+	authSvc := auth.NewService(cfg, conn)
+
+	mux := http.NewServeMux()
+	casn.NewHandler(sec).Register(mux)
+	authapi.NewHandler(conn, authSvc, sec).Register(mux)
+	publicapi.NewHandler(conn, authSvc, sec).Register(mux)
+	examapi.NewHandler(cfg, conn, authSvc, sec).Register(mux)
+	socialapi.NewHandler(conn, authSvc, sec).Register(mux)
+	aiapi.NewHandler(conn, authSvc, sec).Register(mux)
+	pdfapi.NewHandler(conn, authSvc, sec).Register(mux)
+	adminapi.NewHandler(conn, authSvc, sec).Register(mux)
+	seoapi.NewHandler(conn, sec).Register(mux)
+
+	return &testEnv{
+		t:       t,
+		db:      conn,
+		handler: security.Middleware(sec, mux),
+		authSvc: authSvc,
+	}
+}
+
+func (e *testEnv) req(method, path string, body any, cookie *http.Cookie, headers map[string]string) *httptest.ResponseRecorder {
+	e.t.Helper()
+	var reader io.Reader
+	if body != nil {
+		b, err := json.Marshal(body)
+		if err != nil {
+			e.t.Fatalf("marshal body: %v", err)
+		}
+		reader = bytes.NewReader(b)
+	}
+	r := httptest.NewRequest(method, "http://localhost:3000"+path, reader)
+	r.Host = "localhost:3000"
+	if body != nil {
+		r.Header.Set("Content-Type", "application/json")
+	}
+	if cookie != nil {
+		r.AddCookie(cookie)
+		r.Header.Set("Origin", "http://localhost:3000")
+	}
+	for k, v := range headers {
+		r.Header.Set(k, v)
+	}
+	w := httptest.NewRecorder()
+	e.handler.ServeHTTP(w, r)
+	return w
+}
+
+func decodeMap(t *testing.T, w *httptest.ResponseRecorder) map[string]any {
+	t.Helper()
+	var m map[string]any
+	if err := json.Unmarshal(w.Body.Bytes(), &m); err != nil {
+		t.Fatalf("decode JSON (status=%d, body=%q): %v", w.Code, w.Body.String(), err)
+	}
+	return m
+}
+
+func extractSessionCookie(w *httptest.ResponseRecorder) *http.Cookie {
+	for _, c := range w.Result().Cookies() {
+		if c.Name == auth.CookieName && c.Value != "" {
+			return c
+		}
+	}
+	return nil
+}
+
+func (e *testEnv) makeCookieForEmail(email string) (*http.Cookie, string) {
+	e.t.Helper()
+	var id, name, role, pwdHash string
+	if err := e.db.QueryRow(`SELECT id, name, role, passwordHash FROM User WHERE email = ?`, email).
+		Scan(&id, &name, &role, &pwdHash); err != nil {
+		e.t.Fatalf("lookup user %s: %v", email, err)
+	}
+	tok, err := e.authSvc.CreateSessionToken(auth.SessionPayload{
+		UserID: id,
+		Email:  email,
+		Role:   role,
+		Name:   name,
+		PwdVer: auth.DerivePwdVersion(pwdHash),
+	})
+	if err != nil {
+		e.t.Fatalf("create token: %v", err)
+	}
+	return &http.Cookie{Name: auth.CookieName, Value: tok}, id
+}
+
+func TestSecurityMiddleware(t *testing.T) {
+	env := newTestEnv(t)
+
+	w1 := env.req("POST", "/api/contact", map[string]any{"name": "Test"}, nil, map[string]string{"Next-Action": "probe"})
+	if w1.Code != 400 {
+		t.Fatalf("Next-Action expected 400, got %d", w1.Code)
+	}
+
+	w2 := env.req("POST", "/api/contact", map[string]any{"name": "Test"}, nil, map[string]string{"Sec-Fetch-Site": "cross-site"})
+	if w2.Code != 403 {
+		t.Fatalf("cross-site expected 403, got %d", w2.Code)
+	}
+
+	w3 := env.req("POST", "/api/contact", map[string]any{"name": "Test"}, nil, map[string]string{"Origin": "https://evil.example"})
+	if w3.Code != 403 {
+		t.Fatalf("origin mismatch expected 403, got %d", w3.Code)
+	}
+}
+
+func TestWave1_CASNFormasiEngine(t *testing.T) {
+	env := newTestEnv(t)
+
+	w := env.req("GET", "/api/casn/events", nil, nil, nil)
+	if w.Code != 200 {
+		t.Fatalf("events status=%d", w.Code)
+	}
+	m := decodeMap(t, w)
+	if len(m["events"].([]any)) == 0 {
+		t.Fatal("expected non-empty events")
+	}
+
+	w = env.req("GET", "/api/casn/formasi?q=pranata&limit=5&sort=ketat_asc&includeFacets=1", nil, nil, nil)
+	if w.Code != 200 {
+		t.Fatalf("formasi list status=%d body=%s", w.Code, w.Body.String())
+	}
+	fm := decodeMap(t, w)
+	items := fm["items"].([]any)
+	if len(items) == 0 {
+		t.Fatal("expected formasi items for pranata")
+	}
+	firstID := items[0].(map[string]any)["id"].(string)
+
+	w = env.req("GET", "/api/casn/formasi/"+firstID, nil, nil, nil)
+	if w.Code != 200 {
+		t.Fatalf("formasi detail status=%d", w.Code)
+	}
+	detail := decodeMap(t, w)["detail"].(map[string]any)
+	if detail["recommendedSkbSlug"] == nil {
+		t.Fatal("expected recommendedSkbSlug")
+	}
+
+	w = env.req("GET", "/api/casn/formasi-sepi?jurusan=informatika&limit=5", nil, nil, nil)
+	if w.Code != 200 {
+		t.Fatalf("formasi-sepi status=%d", w.Code)
+	}
+
+	w = env.req("GET", "/api/casn/peluang?jurusan=informatika", nil, nil, nil)
+	if w.Code != 200 {
+		t.Fatalf("peluang status=%d", w.Code)
+	}
+	if decodeMap(t, w)["totalFormasi"].(float64) < 1 {
+		t.Fatal("expected peluang totalFormasi >= 1")
+	}
+
+	w = env.req("GET", "/api/casn/suggest?field=pendidikan&q=informatika", nil, nil, nil)
+	if w.Code != 200 {
+		t.Fatalf("suggest status=%d", w.Code)
+	}
+
+	w = env.req("GET", "/api/casn/tahapan", nil, nil, nil)
+	if w.Code != 200 {
+		t.Fatalf("tahapan status=%d", w.Code)
+	}
+}
+
+func TestWave2_AuthProfilePublic(t *testing.T) {
+	env := newTestEnv(t)
+
+	w := env.req("POST", "/api/auth/register", map[string]any{
+		"name":                 "Budi Santoso",
+		"email":                "budi.go.test@example.com",
+		"password":             "Rahasia12345!",
+		"targetInstansi":       "Kementerian Keuangan",
+		"dailyTargetQuestions": 30,
+	}, nil, nil)
+	if w.Code != 200 {
+		t.Fatalf("register status=%d body=%s", w.Code, w.Body.String())
+	}
+	cookie := extractSessionCookie(w)
+	if cookie == nil {
+		t.Fatal("expected session cookie on register")
+	}
+
+	wDup := env.req("POST", "/api/auth/register", map[string]any{
+		"name":     "Budi 2",
+		"email":    "budi.go.test@example.com",
+		"password": "Rahasia12345!",
+	}, nil, nil)
+	if wDup.Code != 409 {
+		t.Fatalf("duplicate register expected 409, got %d", wDup.Code)
+	}
+
+	wLogin := env.req("POST", "/api/auth/login", map[string]any{
+		"email":    "budi.go.test@example.com",
+		"password": "Rahasia12345!",
+	}, nil, nil)
+	if wLogin.Code != 200 || extractSessionCookie(wLogin) == nil {
+		t.Fatalf("login failed status=%d body=%s", wLogin.Code, wLogin.Body.String())
+	}
+
+	wProf := env.req("PATCH", "/api/profile", map[string]any{
+		"name":                 "Budi Santoso CPNS",
+		"targetInstansi":       "Badan Pusat Statistik",
+		"dailyTargetQuestions": 45,
+	}, cookie, nil)
+	if wProf.Code != 200 {
+		t.Fatalf("profile patch status=%d body=%s", wProf.Code, wProf.Body.String())
+	}
+
+	if env.req("POST", "/api/analytics/pageview", map[string]any{"path": "/dashboard", "deviceType": "DESKTOP"}, cookie, nil).Code != 200 {
+		t.Fatal("pageview failed")
+	}
+	if env.req("POST", "/api/contact", map[string]any{
+		"name":     "Budi",
+		"category": "SARAN",
+		"message":  "Mantap sekali aplikasi CPNSbisa versi Go!",
+	}, nil, nil).Code != 200 {
+		t.Fatal("contact failed")
+	}
+	if env.req("GET", "/api/formasi", nil, nil, nil).Code != 200 {
+		t.Fatal("formasi list failed")
+	}
+
+	if env.req("POST", "/api/auth/logout", nil, cookie, nil).Code != 200 {
+		t.Fatal("logout failed")
+	}
+}
+
+func TestWave3AndWave5_ExamLifecycleAndPDFs(t *testing.T) {
+	env := newTestEnv(t)
+	userCookie, _ := env.makeCookieForEmail("peserta@cpnsbisa.id")
+	adminCookie, _ := env.makeCookieForEmail("admin@cpnsbisa.id")
+
+	var pkgID string
+	if err := env.db.QueryRow(`SELECT id FROM ExamPackage WHERE isPublished = 1 AND type = 'SKD' LIMIT 1`).Scan(&pkgID); err != nil {
+		t.Fatalf("find SKD package: %v", err)
+	}
+
+	wStart := env.req("POST", "/api/exams/start", map[string]any{
+		"packageId": pkgID,
+		"forceNew":  true,
+	}, userCookie, nil)
+	if wStart.Code != 200 {
+		t.Fatalf("exam start status=%d body=%s", wStart.Code, wStart.Body.String())
+	}
+	attemptID := decodeMap(t, wStart)["attemptId"].(string)
+
+	wQs := env.req("GET", "/api/exams/"+attemptID+"/questions", nil, userCookie, nil)
+	if wQs.Code != 200 {
+		t.Fatalf("exam questions status=%d body=%s", wQs.Code, wQs.Body.String())
+	}
+	qs := decodeMap(t, wQs)["questions"].([]any)
+	if len(qs) == 0 {
+		t.Fatal("expected exam questions")
+	}
+
+	// Pick highest-weight option so the attempt passes PG and unlocks the certificate PDF.
+	for _, rawQ := range qs {
+		q := rawQ.(map[string]any)
+		qID := q["id"].(string)
+		var bestOptID string
+		if err := env.db.QueryRow(`SELECT id FROM Option WHERE questionId = ? ORDER BY scoreWeight DESC, label ASC LIMIT 1`, qID).Scan(&bestOptID); err != nil {
+			t.Fatalf("find best option: %v", err)
+		}
+		wAns := env.req("POST", "/api/exams/"+attemptID+"/answer", map[string]any{
+			"questionId":       qID,
+			"selectedOptionId": bestOptID,
+			"timeSpentSec":     12,
+		}, userCookie, nil)
+		if wAns.Code != 200 {
+			t.Fatalf("exam answer status=%d body=%s", wAns.Code, wAns.Body.String())
+		}
+	}
+
+	wSub := env.req("POST", "/api/exams/"+attemptID+"/submit", map[string]any{"cameraVerified": false}, userCookie, nil)
+	if wSub.Code != 200 {
+		t.Fatalf("exam submit status=%d body=%s", wSub.Code, wSub.Body.String())
+	}
+	subResp := decodeMap(t, wSub)
+	if subResp["totalScore"].(float64) <= 0 {
+		t.Fatalf("expected positive totalScore, got %v", subResp["totalScore"])
+	}
+
+	wRev := env.req("POST", "/api/reviews", map[string]any{
+		"attemptId":   attemptID,
+		"rating":      5,
+		"tags":        []string{"mirip-bkn", "pembahasan-jelas"},
+		"comment":     "Tryout sangat cepat dan akurat!",
+		"allowPublic": true,
+	}, userCookie, nil)
+	if wRev.Code != 200 {
+		t.Fatalf("review post status=%d body=%s", wRev.Code, wRev.Body.String())
+	}
+	reviewID := decodeMap(t, wRev)["review"].(map[string]any)["id"].(string)
+
+	if w := env.req("PATCH", "/api/admin/reviews", map[string]any{"id": reviewID, "isApproved": true}, adminCookie, nil); w.Code != 200 {
+		t.Fatalf("admin review approve status=%d body=%s", w.Code, w.Body.String())
+	}
+
+	if subResp["isPassed"].(bool) {
+		wCert := env.req("GET", "/api/sertifikat/"+attemptID+"/pdf", nil, userCookie, nil)
+		if wCert.Code != 200 || wCert.Header().Get("Content-Type") != "application/pdf" || !strings.HasPrefix(wCert.Body.String(), "%PDF-") {
+			t.Fatalf("certificate pdf invalid: status=%d ct=%s len=%d", wCert.Code, wCert.Header().Get("Content-Type"), wCert.Body.Len())
+		}
+	}
+
+	wRevPDF := env.req("GET", "/api/history/"+attemptID+"/review-pdf", nil, userCookie, nil)
+	if wRevPDF.Code != 200 || wRevPDF.Header().Get("Content-Type") != "application/pdf" || !strings.HasPrefix(wRevPDF.Body.String(), "%PDF-") {
+		t.Fatalf("review pdf invalid: status=%d ct=%s len=%d", wRevPDF.Code, wRevPDF.Header().Get("Content-Type"), wRevPDF.Body.Len())
+	}
+
+	wStrict := env.req("POST", "/api/exams/start", map[string]any{"packageId": pkgID, "strictMode": true}, userCookie, nil)
+	if wStrict.Code != 200 {
+		t.Fatalf("strict start status=%d body=%s", wStrict.Code, wStrict.Body.String())
+	}
+	strictID := decodeMap(t, wStrict)["attemptId"].(string)
+	if w := env.req("POST", "/api/exams/"+strictID+"/violation", map[string]any{"type": "TAB_SWITCH", "detail": "test"}, userCookie, nil); w.Code != 200 {
+		t.Fatalf("violation status=%d", w.Code)
+	}
+	if w := env.req("POST", "/api/exams/"+strictID+"/cancel", nil, userCookie, nil); w.Code != 200 {
+		t.Fatalf("cancel status=%d", w.Code)
+	}
+
+	wDaily := env.req("POST", "/api/daily", map[string]any{"answers": map[string]string{}}, userCookie, nil)
+	if wDaily.Code != 200 {
+		t.Fatalf("daily submit status=%d body=%s", wDaily.Code, wDaily.Body.String())
+	}
+	if wDaily2 := env.req("POST", "/api/daily", map[string]any{"answers": map[string]string{}}, userCookie, nil); wDaily2.Code != 409 {
+		t.Fatalf("daily duplicate expected 409, got %d", wDaily2.Code)
+	}
+
+	if w := env.req("POST", "/api/drill/custom", map[string]any{"subtestCode": "TIU", "count": 5}, userCookie, nil); w.Code != 200 {
+		t.Fatalf("custom drill status=%d body=%s", w.Code, w.Body.String())
+	}
+	if w := env.req("PATCH", "/api/drill/custom", map[string]any{"answeredCount": 5, "minutesStudied": 4}, userCookie, nil); w.Code != 200 {
+		t.Fatalf("custom drill patch status=%d", w.Code)
+	}
+
+	wDiagGet := env.req("GET", "/api/diagnostik", nil, userCookie, nil)
+	if wDiagGet.Code != 200 {
+		t.Fatalf("diagnostik GET status=%d", wDiagGet.Code)
+	}
+	diagToken := decodeMap(t, wDiagGet)["diagToken"].(string)
+	wDiagPost := env.req("POST", "/api/diagnostik", map[string]any{"diagToken": diagToken, "answers": map[string]string{}}, userCookie, nil)
+	if wDiagPost.Code != 200 {
+		t.Fatalf("diagnostik POST status=%d body=%s", wDiagPost.Code, wDiagPost.Body.String())
+	}
+
+	firstQID := qs[0].(map[string]any)["id"].(string)
+	if w := env.req("POST", "/api/bookmarks", map[string]any{"questionId": firstQID, "note": "Penting"}, userCookie, nil); w.Code != 200 {
+		t.Fatalf("bookmark status=%d body=%s", w.Code, w.Body.String())
+	}
+
+	var matID string
+	_ = env.db.QueryRow(`SELECT id FROM StudyMaterial WHERE isPublished = 1 LIMIT 1`).Scan(&matID)
+	if w := env.req("POST", "/api/materials/"+matID+"/progress", nil, userCookie, nil); w.Code != 200 {
+		t.Fatalf("material progress status=%d", w.Code)
+	}
+
+	wCom := env.req("POST", "/api/questions/"+firstQID+"/comments", map[string]any{"body": "Pembahasan soal ini jelas sekali!"}, userCookie, nil)
+	if wCom.Code != 200 {
+		t.Fatalf("create comment status=%d body=%s", wCom.Code, wCom.Body.String())
+	}
+	comID := decodeMap(t, wCom)["comment"].(map[string]any)["id"].(string)
+	if w := env.req("GET", "/api/questions/"+firstQID+"/comments", nil, userCookie, nil); w.Code != 200 {
+		t.Fatalf("get comments status=%d", w.Code)
+	}
+	if w := env.req("POST", "/api/comments/"+comID+"/upvote", nil, userCookie, nil); w.Code != 200 {
+		t.Fatalf("upvote status=%d", w.Code)
+	}
+	if w := env.req("POST", "/api/reports", map[string]any{"questionId": firstQID, "reason": "Cek typo tanda baca di opsi B"}, userCookie, nil); w.Code != 200 {
+		t.Fatalf("report status=%d body=%s", w.Code, w.Body.String())
+	}
+}
+
+func TestWave4_ChatSkbDuelsStudyRoomsAI(t *testing.T) {
+	env := newTestEnv(t)
+	hostCookie, _ := env.makeCookieForEmail("peserta@cpnsbisa.id")
+	oppCookie, _ := env.makeCookieForEmail("bagus@test.com")
+	adminCookie, _ := env.makeCookieForEmail("admin@cpnsbisa.id")
+
+	if w := env.req("GET", "/api/chat?mode=summary", nil, nil, nil); w.Code != 200 {
+		t.Fatalf("guest chat summary expected 200, got %d", w.Code)
+	}
+	if w := env.req("GET", "/api/chat?channel=umum", nil, hostCookie, nil); w.Code != 200 {
+		t.Fatalf("member chat get status=%d", w.Code)
+	}
+	wSpam := env.req("POST", "/api/chat", map[string]any{"channel": "umum", "body": "daftar slot gacor maxwin disini"}, oppCookie, nil)
+	if wSpam.Code != 400 {
+		t.Fatalf("spam filter expected 400, got %d", wSpam.Code)
+	}
+	wMsg := env.req("POST", "/api/chat", map[string]any{"channel": "umum", "body": "Semangat pejuang NIP 2026!"}, hostCookie, nil)
+	if wMsg.Code != 201 {
+		t.Fatalf("chat post status=%d body=%s", wMsg.Code, wMsg.Body.String())
+	}
+	msgID := decodeMap(t, wMsg)["message"].(map[string]any)["id"].(string)
+	if w := env.req("PATCH", "/api/chat/"+msgID, map[string]any{"action": "pin"}, adminCookie, nil); w.Code != 200 {
+		t.Fatalf("chat pin status=%d", w.Code)
+	}
+	if w := env.req("DELETE", "/api/chat/"+msgID, nil, hostCookie, nil); w.Code != 200 {
+		t.Fatalf("chat delete status=%d", w.Code)
+	}
+
+	if w := env.req("GET", "/api/skb-requests", nil, nil, nil); w.Code != 200 {
+		t.Fatalf("skb list status=%d", w.Code)
+	}
+	wSkb := env.req("POST", "/api/skb-requests", map[string]any{
+		"title":    "Analis Anggaran Ahli Pertama",
+		"instansi": "Kementerian Keuangan",
+		"notes":    "APBN, PNBP & penyusunan RKA-KL",
+	}, hostCookie, nil)
+	if wSkb.Code != 201 {
+		t.Fatalf("skb post status=%d body=%s", wSkb.Code, wSkb.Body.String())
+	}
+	skbID := decodeMap(t, wSkb)["item"].(map[string]any)["id"].(string)
+	if w := env.req("PATCH", "/api/skb-requests", map[string]any{"id": skbID}, oppCookie, nil); w.Code != 200 {
+		t.Fatalf("skb upvote status=%d", w.Code)
+	}
+	if w := env.req("DELETE", "/api/skb-requests?id="+skbID, nil, hostCookie, nil); w.Code != 200 {
+		t.Fatalf("skb delete status=%d", w.Code)
+	}
+
+	wDuel := env.req("POST", "/api/duels", map[string]any{"subtestFilter": "TIU", "questionCount": 5, "durationSec": 300}, hostCookie, nil)
+	if wDuel.Code != 201 {
+		t.Fatalf("duel create status=%d body=%s", wDuel.Code, wDuel.Body.String())
+	}
+	duelCode := decodeMap(t, wDuel)["code"].(string)
+	if w := env.req("POST", "/api/duels/"+duelCode+"/join", nil, oppCookie, nil); w.Code != 200 {
+		t.Fatalf("duel join status=%d body=%s", w.Code, w.Body.String())
+	}
+	if w := env.req("POST", "/api/duels/"+duelCode+"/start", nil, hostCookie, nil); w.Code != 200 {
+		t.Fatalf("duel start status=%d", w.Code)
+	}
+	// Fast-forward countdownStartAt by 5s so reconcile transitions to IN_PROGRESS.
+	_, _ = env.db.Exec(`UPDATE DuelRoom SET countdownStartAt = countdownStartAt - 5000 WHERE code = ?`, duelCode)
+	wState := env.req("GET", "/api/duels/"+duelCode, nil, hostCookie, nil)
+	stateMap := decodeMap(t, wState)
+	if stateMap["status"] != "IN_PROGRESS" {
+		t.Fatalf("expected IN_PROGRESS, got %v", stateMap["status"])
+	}
+	firstDuelQ := stateMap["questions"].([]any)[0].(map[string]any)
+	firstDuelOpt := firstDuelQ["options"].([]any)[0].(map[string]any)["id"].(string)
+	if w := env.req("PATCH", "/api/duels/"+duelCode+"/answer", map[string]any{
+		"questionId": firstDuelQ["id"],
+		"optionId":   firstDuelOpt,
+	}, hostCookie, nil); w.Code != 200 {
+		t.Fatalf("duel answer status=%d body=%s", w.Code, w.Body.String())
+	}
+	if w := env.req("POST", "/api/duels/"+duelCode+"/submit", map[string]any{}, hostCookie, nil); w.Code != 200 {
+		t.Fatalf("duel host submit status=%d", w.Code)
+	}
+	wOppSub := env.req("POST", "/api/duels/"+duelCode+"/submit", map[string]any{}, oppCookie, nil)
+	if wOppSub.Code != 200 || decodeMap(t, wOppSub)["status"] != "COMPLETED" {
+		t.Fatalf("duel complete expected COMPLETED, got status=%d body=%s", wOppSub.Code, wOppSub.Body.String())
+	}
+	if w := env.req("POST", "/api/duels/"+duelCode+"/rematch", nil, hostCookie, nil); w.Code != 200 {
+		t.Fatalf("duel rematch status=%d", w.Code)
+	}
+
+	wSR := env.req("POST", "/api/study-rooms", map[string]any{
+		"title":           "Mabar TIU Go Migration",
+		"subtestFilter":   "TIU",
+		"questionCount":   10,
+		"durationSec":     300,
+		"maxParticipants": 5,
+	}, hostCookie, nil)
+	if wSR.Code != 201 {
+		t.Fatalf("study room create status=%d body=%s", wSR.Code, wSR.Body.String())
+	}
+	srCode := decodeMap(t, wSR)["code"].(string)
+	if w := env.req("POST", "/api/study-rooms/"+srCode+"/join", nil, oppCookie, nil); w.Code != 200 {
+		t.Fatalf("study room join status=%d", w.Code)
+	}
+	if w := env.req("POST", "/api/study-rooms/"+srCode+"/start", nil, hostCookie, nil); w.Code != 200 {
+		t.Fatalf("study room start status=%d", w.Code)
+	}
+	wSRState := env.req("GET", "/api/study-rooms/"+srCode, nil, hostCookie, nil)
+	srQ := decodeMap(t, wSRState)["questions"].([]any)[0].(map[string]any)
+	srOpt := srQ["options"].([]any)[0].(map[string]any)["id"].(string)
+	if w := env.req("POST", "/api/study-rooms/"+srCode+"/answer", map[string]any{
+		"questionId": srQ["id"],
+		"optionId":   srOpt,
+	}, hostCookie, nil); w.Code != 200 {
+		t.Fatalf("study room answer status=%d", w.Code)
+	}
+	if w := env.req("POST", "/api/study-rooms/"+srCode+"/submit", nil, hostCookie, nil); w.Code != 200 {
+		t.Fatalf("study room submit status=%d", w.Code)
+	}
+	if w := env.req("GET", "/api/study-rooms", nil, hostCookie, nil); w.Code != 200 {
+		t.Fatalf("study rooms list status=%d", w.Code)
+	}
+
+	if w := env.req("GET", "/api/ai/tutor", nil, hostCookie, nil); w.Code != 200 {
+		t.Fatalf("ai tutor GET status=%d", w.Code)
+	}
+}
+
+func TestWave5_AllAdminAPIs(t *testing.T) {
+	env := newTestEnv(t)
+	userCookie, _ := env.makeCookieForEmail("peserta@cpnsbisa.id")
+	adminCookie, _ := env.makeCookieForEmail("admin@cpnsbisa.id")
+
+	if w := env.req("POST", "/api/admin/announcements", map[string]any{"title": "Test", "body": "Test announcement body"}, userCookie, nil); w.Code != 403 {
+		t.Fatalf("non-admin expected 403, got %d", w.Code)
+	}
+
+	wAnn := env.req("POST", "/api/admin/announcements", map[string]any{
+		"title":    "Rilis Backend Go CPNSbisa",
+		"body":     "Migrasi 59 API route ke pure Go selesai 100%.",
+		"badge":    "INFO",
+		"ctaLabel": "Lihat",
+		"ctaHref":  "/dashboard",
+	}, adminCookie, nil)
+	if wAnn.Code != 200 {
+		t.Fatalf("admin ann post status=%d body=%s", wAnn.Code, wAnn.Body.String())
+	}
+	annID := decodeMap(t, wAnn)["announcement"].(map[string]any)["id"].(string)
+	if env.req("PATCH", "/api/admin/announcements", map[string]any{"id": annID, "isActive": false}, adminCookie, nil).Code != 200 {
+		t.Fatal("admin ann patch failed")
+	}
+	if env.req("DELETE", "/api/admin/announcements", map[string]any{"id": annID}, adminCookie, nil).Code != 200 {
+		t.Fatal("admin ann delete failed")
+	}
+
+	wPkg := env.req("POST", "/api/admin/packages", map[string]any{
+		"title":           "Paket Test Go Import",
+		"description":     "Paket pengujian import soal Go",
+		"type":            "MINI_DRILL",
+		"durationMinutes": 20,
+	}, adminCookie, nil)
+	if wPkg.Code != 200 {
+		t.Fatalf("admin pkg post status=%d body=%s", wPkg.Code, wPkg.Body.String())
+	}
+	pkgID := decodeMap(t, wPkg)["package"].(map[string]any)["id"].(string)
+	if env.req("PATCH", "/api/admin/packages", map[string]any{"id": pkgID, "isPublished": false}, adminCookie, nil).Code != 200 {
+		t.Fatal("admin pkg patch failed")
+	}
+
+	var topicSlug, topicID string
+	_ = env.db.QueryRow(`SELECT id, slug FROM Topic LIMIT 1`).Scan(&topicID, &topicSlug)
+	wImp := env.req("POST", "/api/admin/questions/import", map[string]any{
+		"packageId": pkgID,
+		"questions": []map[string]any{{
+			"topicSlug":   topicSlug,
+			"content":     "Ibu kota NKRI saat proklamasi 1945 adalah?",
+			"explanation": "Proklamasi dibacakan di Jalan Pegangsaan Timur 56 Jakarta.",
+			"options": []map[string]any{
+				{"label": "A", "content": "Jakarta", "scoreWeight": 5},
+				{"label": "B", "content": "Bandung", "scoreWeight": 0},
+			},
+		}},
+	}, adminCookie, nil)
+	if wImp.Code != 200 || decodeMap(t, wImp)["importedCount"].(float64) != 1 {
+		t.Fatalf("admin import failed status=%d body=%s", wImp.Code, wImp.Body.String())
+	}
+
+	wMat := env.req("POST", "/api/admin/materials", map[string]any{
+		"topicId":          topicID,
+		"title":            "Ringkasan Materi Test Go",
+		"contentMarkdown":  "Ini adalah ringkasan materi uji coba migrasi Go yang cukup panjang.",
+		"estimatedReadMin": 6,
+	}, adminCookie, nil)
+	if wMat.Code != 200 {
+		t.Fatalf("admin material post status=%d body=%s", wMat.Code, wMat.Body.String())
+	}
+	matID := decodeMap(t, wMat)["material"].(map[string]any)["id"].(string)
+	if env.req("PATCH", "/api/admin/materials", map[string]any{"id": matID, "isPublished": false}, adminCookie, nil).Code != 200 {
+		t.Fatal("admin material patch failed")
+	}
+
+	wVid := env.req("POST", "/api/admin/videos", map[string]any{
+		"title":      "Bedah TIU Test Episode",
+		"category":   "TIU",
+		"youtubeUrl": "https://cpnsbisa.web.id/media/bedah-tiu/eps-01.mp4",
+	}, adminCookie, nil)
+	if wVid.Code != 200 {
+		t.Fatalf("admin video post status=%d body=%s", wVid.Code, wVid.Body.String())
+	}
+	vidID := decodeMap(t, wVid)["video"].(map[string]any)["id"].(string)
+	if env.req("PATCH", "/api/admin/videos", map[string]any{"id": vidID, "isActive": false}, adminCookie, nil).Code != 200 {
+		t.Fatal("admin video patch failed")
+	}
+	if env.req("DELETE", "/api/admin/videos", map[string]any{"id": vidID}, adminCookie, nil).Code != 200 {
+		t.Fatal("admin video delete failed")
+	}
+
+	if w := env.req("GET", "/api/admin/promo-voiceover", nil, adminCookie, nil); w.Code != 200 {
+		t.Fatalf("admin promo-voiceover GET status=%d", w.Code)
+	}
+
+	_, targetUserID := env.makeCookieForEmail("promo@cpnsbisa.local")
+	if w := env.req("PATCH", "/api/admin/users", map[string]any{"userId": targetUserID, "action": "resetPassword", "newPassword": "NewPassword99!"}, adminCookie, nil); w.Code != 200 {
+		t.Fatalf("admin resetPassword status=%d body=%s", w.Code, w.Body.String())
+	}
+	if w := env.req("PATCH", "/api/admin/users", map[string]any{"userId": targetUserID, "action": "toggleRole"}, adminCookie, nil); w.Code != 200 {
+		t.Fatalf("admin toggleRole status=%d", w.Code)
+	}
+	if w := env.req("DELETE", "/api/admin/users", map[string]any{"userId": targetUserID}, adminCookie, nil); w.Code != 200 {
+		t.Fatalf("admin delete user status=%d", w.Code)
+	}
+}
+
+func TestHybridExtras_HealthSeoPwaCasnSSR(t *testing.T) {
+	env := newTestEnv(t)
+
+	wHealth := env.req("GET", "/api/health", nil, nil, nil)
+	if wHealth.Code != 200 || decodeMap(t, wHealth)["ok"] != true {
+		t.Fatalf("health expected 200 ok=true, got status=%d body=%s", wHealth.Code, wHealth.Body.String())
+	}
+
+	wRob := env.req("GET", "/robots.txt", nil, nil, nil)
+	if wRob.Code != 200 || !strings.Contains(wRob.Body.String(), "Sitemap: https://cpnsbisa.web.id/sitemap.xml") {
+		t.Fatalf("robots.txt invalid: status=%d", wRob.Code)
+	}
+
+	wMap := env.req("GET", "/sitemap.xml", nil, nil, nil)
+	if wMap.Code != 200 || !strings.Contains(wMap.Body.String(), "<urlset") || !strings.Contains(wMap.Body.String(), "/kisi-kisi/") {
+		t.Fatalf("sitemap.xml invalid: status=%d len=%d", wMap.Code, wMap.Body.Len())
+	}
+
+	wMan := env.req("GET", "/manifest.webmanifest", nil, nil, nil)
+	if wMan.Code != 200 || decodeMap(t, wMan)["short_name"] != "CPNSbisa!" {
+		t.Fatalf("manifest invalid: status=%d body=%s", wMan.Code, wMan.Body.String())
+	}
+
+	pngMagic := []byte{0x89, 'P', 'N', 'G', '\r', '\n', 0x1a, '\n'}
+	for _, sz := range []string{"192", "512"} {
+		wIcon := env.req("GET", "/pwa-icon/"+sz, nil, nil, nil)
+		if wIcon.Code != 200 || wIcon.Header().Get("Content-Type") != "image/png" || !bytes.HasPrefix(wIcon.Body.Bytes(), pngMagic) {
+			t.Fatalf("pwa-icon/%s invalid: status=%d ct=%s len=%d", sz, wIcon.Code, wIcon.Header().Get("Content-Type"), wIcon.Body.Len())
+		}
+	}
+
+	wStats := env.req("GET", "/api/casn/stats", nil, nil, nil)
+	if wStats.Code != 200 || decodeMap(t, wStats)["totalFormasi"].(float64) < 1000 {
+		t.Fatalf("casn stats invalid: status=%d", wStats.Code)
+	}
+	wCat := env.req("GET", "/api/casn/jabatan-catalog", nil, nil, nil)
+	if wCat.Code != 200 || len(decodeMap(t, wCat)["items"].([]any)) == 0 {
+		t.Fatalf("casn jabatan-catalog invalid: status=%d", wCat.Code)
+	}
+	wNas := env.req("GET", "/api/casn/tahapan/nasional", nil, nil, nil)
+	if wNas.Code != 200 || decodeMap(t, wNas)["schedule"] == nil {
+		t.Fatalf("casn tahapan/nasional invalid: status=%d", wNas.Code)
+	}
+}
+
+func TestSecurityHardening_AuditRegressions(t *testing.T) {
+	env := newTestEnv(t)
+	adminCookie, _ := env.makeCookieForEmail("admin@cpnsbisa.id")
+
+	// Reject private IPv4/IPv6/CGNAT video URLs in admin videos handler.
+	for _, badURL := range []string{
+		"https://172.16.0.5/vid.mp4",
+		"https://100.64.1.2/vid.mp4",
+		"https://[::1]/vid.mp4",
+		"https://[fe80::1]/vid.mp4",
+	} {
+		w := env.req("POST", "/api/admin/videos", map[string]any{
+			"title":      "Private SSRF Video Test",
+			"category":   "TIU",
+			"youtubeUrl": badURL,
+		}, adminCookie, nil)
+		if w.Code != 400 {
+			t.Fatalf("expected 400 for private video URL %s, got %d", badURL, w.Code)
+		}
+	}
+
+	// Verify diagnostik fails closed in production when JWT_SECRET is too short.
+	prodCfg := &config.Config{NodeEnv: "production", JWTSecret: "too-short"}
+	prodSec := httpx.BuildSecurityHeaders(prodCfg)
+	prodAuth := auth.NewService(prodCfg, env.db)
+	prodMux := http.NewServeMux()
+	examapi.NewHandler(prodCfg, env.db, prodAuth, prodSec).Register(prodMux)
+	req := httptest.NewRequest("GET", "/api/diagnostik", nil)
+	rec := httptest.NewRecorder()
+	prodMux.ServeHTTP(rec, req)
+	if rec.Code != 500 {
+		t.Fatalf("expected 500 when production JWT_SECRET < 32 chars for /api/diagnostik, got %d", rec.Code)
+	}
+}

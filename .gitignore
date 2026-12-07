@@ -57,3 +57,8 @@ prisma/*.db-*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Go compiled binaries and local replay recordings
+/go/app/bin/
+/go/.app-record/
+/go/app-cases/

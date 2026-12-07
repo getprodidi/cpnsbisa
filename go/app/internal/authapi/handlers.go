@@ -1,0 +1,379 @@
+package authapi
+
+import (
+	"database/sql"
+	"math"
+	"net/http"
+	"regexp"
+	"strconv"
+	"strings"
+
+	"next/internal/auth"
+	"next/internal/db"
+	"next/internal/httpx"
+	"next/internal/moderation"
+	"next/internal/ratelimit"
+)
+
+const (
+	dummyPasswordHash   = "$2b$10$C6UzMDM.H6dfI/f/IKcEeO6W4lE7Z1K8iV8vJ9B6r4p0oR9V5j7yS"
+	loginWindowMs       = 15 * 60 * 1000
+	failLimitPerIP      = 5
+	failLimitPerAccount = 50
+)
+
+var emailRe = regexp.MustCompile(`^[^\s@]+@[^\s@]+\.[^\s@]{2,}$`)
+
+type Handler struct {
+	db   *sql.DB
+	auth *auth.Service
+	sec  httpx.SecurityHeaders
+}
+
+func NewHandler(database *sql.DB, authSvc *auth.Service, sec httpx.SecurityHeaders) *Handler {
+	return &Handler{db: database, auth: authSvc, sec: sec}
+}
+
+func (h *Handler) Register(mux *http.ServeMux) {
+	mux.HandleFunc("/api/auth/login", h.handleLogin)
+	mux.HandleFunc("/api/auth/register", h.handleRegister)
+	mux.HandleFunc("/api/auth/logout", h.handleLogout)
+	mux.HandleFunc("/api/profile", h.handleProfile)
+}
+
+func sliceCap(s string, maxLen int) string {
+	r := []rune(s)
+	if len(r) > maxLen {
+		return string(r[:maxLen])
+	}
+	return s
+}
+
+func anyString(m map[string]any, key string) string {
+	v, ok := m[key]
+	if !ok || v == nil {
+		return ""
+	}
+	switch x := v.(type) {
+	case string:
+		return x
+	case float64:
+		return strconv.FormatFloat(x, 'f', -1, 64)
+	case bool:
+		return strconv.FormatBool(x)
+	default:
+		return ""
+	}
+}
+
+func anyNumberOr(m map[string]any, key string, def float64) float64 {
+	v, ok := m[key]
+	if !ok || v == nil {
+		return def
+	}
+	switch x := v.(type) {
+	case float64:
+		if math.IsNaN(x) || math.IsInf(x, 0) || x == 0 {
+			return def
+		}
+		return x
+	case string:
+		if f, err := strconv.ParseFloat(strings.TrimSpace(x), 64); err == nil && !math.IsNaN(f) && !math.IsInf(f, 0) && f != 0 {
+			return f
+		}
+	}
+	return def
+}
+
+func (h *Handler) handleLogin(w http.ResponseWriter, r *http.Request) {
+	if r.Method != http.MethodPost {
+		httpx.WriteMethodNotAllowed(w, h.sec)
+		return
+	}
+
+	ip := ratelimit.GetClientIP(r)
+	ipLimit := ratelimit.Check("login:ip:"+ip, 15, loginWindowMs)
+	if !ipLimit.Allowed {
+		httpx.WriteError(w, h.sec, http.StatusTooManyRequests,
+			"Terlalu banyak percobaan masuk. Coba lagi beberapa menit lagi.",
+			map[string]string{"Retry-After": strconv.Itoa(ipLimit.RetryAfterSec)})
+		return
+	}
+
+	var body map[string]any
+	if err := httpx.DecodeJSON(r, &body); err != nil || body == nil {
+		httpx.WriteError(w, h.sec, http.StatusBadRequest, "Format permintaan tidak valid.")
+		return
+	}
+
+	email := sliceCap(strings.ToLower(strings.TrimSpace(anyString(body, "email"))), 120)
+	password := anyString(body, "password")
+	if email == "" || password == "" || len(password) > 128 {
+		httpx.WriteError(w, h.sec, http.StatusBadRequest, "Email dan kata sandi wajib diisi.")
+		return
+	}
+
+	ipFailKey := "login:fail-ip:" + email + ":" + ip
+	accountFailKey := "login:fail-account:" + email
+
+	ipFailCnt, ipFailRetry := ratelimit.Peek(ipFailKey)
+	if ipFailCnt >= failLimitPerIP {
+		httpx.WriteError(w, h.sec, http.StatusTooManyRequests,
+			"Terlalu banyak percobaan pada akun ini. Tunggu beberapa menit sebelum mencoba lagi.",
+			map[string]string{"Retry-After": strconv.Itoa(ipFailRetry)})
+		return
+	}
+	accFailCnt, accFailRetry := ratelimit.Peek(accountFailKey)
+	if accFailCnt >= failLimitPerAccount && ipFailCnt > 0 {
+		httpx.WriteError(w, h.sec, http.StatusTooManyRequests,
+			"Terlalu banyak percobaan pada akun ini. Tunggu beberapa menit sebelum mencoba lagi.",
+			map[string]string{"Retry-After": strconv.Itoa(accFailRetry)})
+		return
+	}
+
+	var id, name, userEmail, role, passwordHash string
+	err := h.db.QueryRow(`SELECT id, name, email, role, passwordHash FROM User WHERE email = ?`, email).
+		Scan(&id, &name, &userEmail, &role, &passwordHash)
+
+	ok := false
+	if err == nil {
+		ok = auth.ComparePassword(passwordHash, password)
+	} else {
+		_ = auth.ComparePassword(dummyPasswordHash, password)
+	}
+
+	if !ok {
+		ratelimit.Check(ipFailKey, failLimitPerIP, loginWindowMs)
+		ratelimit.Check(accountFailKey, failLimitPerAccount, loginWindowMs)
+		httpx.WriteError(w, h.sec, http.StatusUnauthorized, "Email atau kata sandi tidak sesuai.")
+		return
+	}
+
+	ratelimit.Reset(ipFailKey)
+	_, _ = h.db.Exec(`UPDATE User SET lastLoginIp = ?, updatedAt = ? WHERE id = ?`, ip, db.NowMillis(), id)
+
+	_ = h.auth.SetSessionCookie(w, r, auth.SessionPayload{
+		UserID: id,
+		Email:  userEmail,
+		Role:   role,
+		Name:   name,
+		PwdVer: auth.DerivePwdVersion(passwordHash),
+	})
+
+	httpx.WriteJSON(w, h.sec, http.StatusOK, map[string]any{
+		"user": map[string]any{
+			"id":    id,
+			"name":  name,
+			"email": userEmail,
+			"role":  role,
+		},
+	}, nil)
+}
+
+func (h *Handler) handleRegister(w http.ResponseWriter, r *http.Request) {
+	if r.Method != http.MethodPost {
+		httpx.WriteMethodNotAllowed(w, h.sec)
+		return
+	}
+
+	ip := ratelimit.GetClientIP(r)
+	ipLimit := ratelimit.Check("register:ip:"+ip, 5, 15*60*1000)
+	if !ipLimit.Allowed {
+		httpx.WriteError(w, h.sec, http.StatusTooManyRequests,
+			"Terlalu banyak percobaan pendaftaran dari jaringan ini. Coba lagi nanti.",
+			map[string]string{"Retry-After": strconv.Itoa(ipLimit.RetryAfterSec)})
+		return
+	}
+
+	var body map[string]any
+	if err := httpx.DecodeJSON(r, &body); err != nil || body == nil {
+		httpx.WriteError(w, h.sec, http.StatusBadRequest, "Format permintaan tidak valid.")
+		return
+	}
+
+	name := sliceCap(strings.TrimSpace(moderation.StripUnsafeControlChars(anyString(body, "name"))), 80)
+	email := sliceCap(strings.ToLower(strings.TrimSpace(anyString(body, "email"))), 120)
+	password := anyString(body, "password")
+
+	var targetInstansi *string
+	if rawInst := strings.TrimSpace(moderation.StripUnsafeControlChars(anyString(body, "targetInstansi"))); rawInst != "" {
+		v := sliceCap(rawInst, 120)
+		targetInstansi = &v
+	}
+	rawFormasiID := strings.TrimSpace(anyString(body, "targetFormasiId"))
+	dailyTarget := int(math.Floor(anyNumberOr(body, "dailyTargetQuestions", 20) + 0.5))
+	if dailyTarget < 5 {
+		dailyTarget = 5
+	}
+	if dailyTarget > 110 {
+		dailyTarget = 110
+	}
+
+	if len([]rune(name)) < 2 {
+		httpx.WriteError(w, h.sec, http.StatusBadRequest, "Nama lengkap minimal 2 karakter.")
+		return
+	}
+	if moderation.IsReservedDisplayName(name) {
+		httpx.WriteError(w, h.sec, http.StatusBadRequest,
+			"Nama tersebut dicadangkan untuk tim pengelola CPNSbisa. Gunakan nama asli atau panggilan lain.")
+		return
+	}
+	if !emailRe.MatchString(email) {
+		httpx.WriteError(w, h.sec, http.StatusBadRequest, "Format email tidak valid.")
+		return
+	}
+	if len(password) < 8 || len(password) > 128 {
+		httpx.WriteError(w, h.sec, http.StatusBadRequest, "Kata sandi harus antara 8 hingga 128 karakter.")
+		return
+	}
+
+	var validFormasiID *string
+	if rawFormasiID != "" {
+		var fid string
+		if err := h.db.QueryRow(`SELECT id FROM Formasi WHERE id = ?`, rawFormasiID).Scan(&fid); err == nil {
+			validFormasiID = &fid
+		}
+	}
+
+	var existingID string
+	if err := h.db.QueryRow(`SELECT id FROM User WHERE email = ?`, email).Scan(&existingID); err == nil {
+		httpx.WriteError(w, h.sec, http.StatusConflict, "Email sudah terdaftar. Silakan masuk dengan akun tersebut.")
+		return
+	}
+
+	passwordHash, err := auth.HashPassword(password)
+	if err != nil {
+		httpx.WriteError(w, h.sec, http.StatusInternalServerError, "Gagal mendaftarkan akun. Coba lagi.")
+		return
+	}
+
+	nowMs := db.NowMillis()
+	newID := db.NewID()
+	_, err = h.db.Exec(`
+		INSERT INTO User (id, name, email, passwordHash, role, targetInstansi, targetFormasiId, dailyTargetQuestions, registeredIp, lastLoginIp, createdAt, updatedAt)
+		VALUES (?, ?, ?, ?, 'USER', ?, ?, ?, ?, ?, ?, ?)
+	`, newID, name, email, passwordHash, targetInstansi, validFormasiID, dailyTarget, ip, ip, nowMs, nowMs)
+	if err != nil {
+		if strings.Contains(strings.ToLower(err.Error()), "unique") {
+			httpx.WriteError(w, h.sec, http.StatusConflict, "Email sudah terdaftar. Silakan masuk dengan akun tersebut.")
+			return
+		}
+		httpx.WriteError(w, h.sec, http.StatusInternalServerError, "Gagal mendaftarkan akun. Coba lagi.")
+		return
+	}
+
+	_ = h.auth.SetSessionCookie(w, r, auth.SessionPayload{
+		UserID: newID,
+		Email:  email,
+		Role:   "USER",
+		Name:   name,
+		PwdVer: auth.DerivePwdVersion(passwordHash),
+	})
+
+	httpx.WriteJSON(w, h.sec, http.StatusOK, map[string]any{
+		"user": map[string]any{
+			"id":    newID,
+			"name":  name,
+			"email": email,
+			"role":  "USER",
+		},
+	}, nil)
+}
+
+func (h *Handler) handleLogout(w http.ResponseWriter, r *http.Request) {
+	if r.Method != http.MethodPost {
+		httpx.WriteMethodNotAllowed(w, h.sec)
+		return
+	}
+	rl := ratelimit.Check("logout:ip:"+ratelimit.GetClientIP(r), 30, 60*1000)
+	if !rl.Allowed {
+		httpx.WriteError(w, h.sec, http.StatusTooManyRequests, "Terlalu banyak permintaan keluar.",
+			map[string]string{"Retry-After": strconv.Itoa(rl.RetryAfterSec)})
+		return
+	}
+	h.auth.ClearSessionCookie(w, r)
+	httpx.WriteJSON(w, h.sec, http.StatusOK, map[string]bool{"ok": true}, nil)
+}
+
+func (h *Handler) handleProfile(w http.ResponseWriter, r *http.Request) {
+	if r.Method != http.MethodPatch {
+		httpx.WriteMethodNotAllowed(w, h.sec)
+		return
+	}
+	user := h.auth.GetSessionUser(r)
+	if user == nil {
+		httpx.WriteError(w, h.sec, http.StatusUnauthorized, "Silakan login terlebih dahulu.")
+		return
+	}
+
+	rate := ratelimit.Check("profile:patch:user:"+user.ID, 20, 10*60*1000)
+	if !rate.Allowed {
+		httpx.WriteError(w, h.sec, http.StatusTooManyRequests,
+			"Terlalu sering mengubah profil. Coba lagi sebentar lagi.",
+			map[string]string{"Retry-After": strconv.Itoa(rate.RetryAfterSec)})
+		return
+	}
+
+	var body map[string]any
+	if err := httpx.DecodeJSON(r, &body); err != nil || body == nil {
+		httpx.WriteError(w, h.sec, http.StatusInternalServerError, "Gagal menyimpan profil.")
+		return
+	}
+
+	rawName := anyString(body, "name")
+	if rawName == "" {
+		rawName = user.Name
+	}
+	name := sliceCap(strings.TrimSpace(moderation.StripUnsafeControlChars(rawName)), 80)
+
+	var targetInstansi *string
+	if rawInst := strings.TrimSpace(moderation.StripUnsafeControlChars(anyString(body, "targetInstansi"))); rawInst != "" {
+		v := sliceCap(rawInst, 120)
+		targetInstansi = &v
+	}
+	rawFormasiID := strings.TrimSpace(anyString(body, "targetFormasiId"))
+	dailyTarget := int(math.Floor(anyNumberOr(body, "dailyTargetQuestions", 20) + 0.5))
+	if dailyTarget < 5 {
+		dailyTarget = 5
+	}
+	if dailyTarget > 110 {
+		dailyTarget = 110
+	}
+
+	if len([]rune(name)) < 2 {
+		httpx.WriteError(w, h.sec, http.StatusBadRequest, "Nama minimal 2 karakter.")
+		return
+	}
+	if user.Role != "ADMIN" && moderation.IsReservedDisplayName(name) {
+		httpx.WriteError(w, h.sec, http.StatusBadRequest, "Nama tersebut dicadangkan untuk tim pengelola CPNSbisa.")
+		return
+	}
+
+	var validFormasiID *string
+	if rawFormasiID != "" {
+		var fid string
+		if err := h.db.QueryRow(`SELECT id FROM Formasi WHERE id = ?`, rawFormasiID).Scan(&fid); err == nil {
+			validFormasiID = &fid
+		}
+	}
+
+	_, err := h.db.Exec(`
+		UPDATE User SET name = ?, targetInstansi = ?, targetFormasiId = ?, dailyTargetQuestions = ?, updatedAt = ?
+		WHERE id = ?
+	`, name, targetInstansi, validFormasiID, dailyTarget, db.NowMillis(), user.ID)
+	if err != nil {
+		httpx.WriteError(w, h.sec, http.StatusInternalServerError, "Gagal menyimpan profil.")
+		return
+	}
+
+	httpx.WriteJSON(w, h.sec, http.StatusOK, map[string]any{
+		"user": map[string]any{
+			"id":                   user.ID,
+			"name":                 name,
+			"email":                user.Email,
+			"targetInstansi":       targetInstansi,
+			"targetFormasiId":      validFormasiID,
+			"dailyTargetQuestions": dailyTarget,
+		},
+	}, nil)
+}

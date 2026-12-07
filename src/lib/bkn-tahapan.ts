@@ -323,6 +323,22 @@ export async function getBknTahapanData(): Promise<BknTahapanResponse> {
 const CASN_NASIONAL_EVENT_ID = "01a1f6d0-b9de-7098-8ffc-ea929f5ad285";
 
 export async function getCasnNasionalSchedule(): Promise<CasnNasionalSchedule | null> {
+  const goBase = process.env.GO_API_BASE_URL?.trim().replace(/\/+$/, "");
+  if (goBase) {
+    try {
+      const res = await fetch(`${goBase}/api/casn/tahapan/nasional`, {
+        signal: AbortSignal.timeout(4000),
+        cache: "no-store",
+      });
+      if (res.ok) {
+        const json = (await res.json()) as { schedule?: CasnNasionalSchedule | null };
+        if (json && "schedule" in json) return json.schedule ?? null;
+      }
+    } catch {
+      // Fallback to local BKN reader if Go backend is temporarily unavailable
+    }
+  }
+
   const data = await getBknTahapanData();
   const nasional =
     data.events.find((e) => e.eventId === CASN_NASIONAL_EVENT_ID) ||

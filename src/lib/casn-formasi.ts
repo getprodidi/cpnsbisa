@@ -166,6 +166,23 @@ const EVENT_CACHE_TTL_MS = 60 * 60 * 1000; // 1 hour
 const SPF_CACHE_TTL_MS = 60 * 60 * 1000; // 1 hour (with disk-backed Stale-While-Revalidate)
 const DISK_CACHE_DIR = path.join(os.tmpdir(), "cpnsbisa-bkn-cache");
 
+async function fetchGoCasnJson<T>(
+  pathWithQuery: string
+): Promise<{ status: number; data: T | null } | null> {
+  const goBase = process.env.GO_API_BASE_URL?.trim().replace(/\/+$/, "");
+  if (!goBase) return null;
+  try {
+    const res = await fetch(`${goBase}${pathWithQuery}`, {
+      signal: AbortSignal.timeout(4000),
+      cache: "no-store",
+    });
+    if (!res.ok) return { status: res.status, data: null };
+    return { status: res.status, data: (await res.json()) as T };
+  } catch {
+    return null;
+  }
+}
+
 function safeCacheName(id: string): string {
   return id.replace(/[^a-zA-Z0-9_-]/g, "_").slice(0, 64);
 }
@@ -422,6 +439,11 @@ function sortEventsDefaultFirst(events: CasnEvent[]): CasnEvent[] {
 }
 
 export async function getCasnEvents(): Promise<CasnEvent[]> {
+  const fromGo = await fetchGoCasnJson<{ events?: CasnEvent[] }>("/api/casn/events");
+  if (fromGo?.data && Array.isArray(fromGo.data.events) && fromGo.data.events.length > 0) {
+    return fromGo.data.events;
+  }
+
   const eventsCachePath = path.join(DISK_CACHE_DIR, "events.json");
   if (!globalForCasn.__casnEventsCache) {
     const disk = readJsonDisk<{ fetchedAt: number; events: CasnEvent[] }>(eventsCachePath);
@@ -739,6 +761,35 @@ export interface QueryFormasiParams {
 }
 
 export async function queryCasnFormasi(params: QueryFormasiParams) {
+  if (process.env.GO_API_BASE_URL) {
+    const qs = new URLSearchParams();
+    if (params.eventId) qs.set("eventId", params.eventId);
+    if (params.instansi) qs.set("instansi", params.instansi);
+    if (params.jabatan) qs.set("jabatan", params.jabatan);
+    if (params.lokasi) qs.set("lokasi", params.lokasi);
+    if (params.jenisFormasi) qs.set("jenisFormasi", params.jenisFormasi);
+    if (params.pendidikan) qs.set("pendidikan", params.pendidikan);
+    if (params.jenjang) qs.set("jenjang", params.jenjang);
+    if (params.q) qs.set("q", params.q);
+    if (params.sort) qs.set("sort", params.sort);
+    if (params.ids && params.ids.length > 0) qs.set("ids", params.ids.join(","));
+    if (params.page) qs.set("page", String(params.page));
+    if (params.limit) qs.set("limit", String(params.limit));
+    if (params.includeFacets) qs.set("includeFacets", "1");
+    const fromGo = await fetchGoCasnJson<{
+      eventId: string;
+      fetchedAt: number;
+      total: number;
+      totalKebutuhan: number;
+      page: number;
+      limit: number;
+      hasMore: boolean;
+      items: FormasiSummaryItem[];
+      facets?: EventFacets;
+    }>(`/api/casn/formasi?${qs.toString()}`);
+    if (fromGo?.data) return fromGo.data;
+  }
+
   const dataset = await getEventDataset(params.eventId);
 
   const instQ = (params.instansi || "").trim().toLowerCase();
@@ -877,6 +928,17 @@ export async function getCasnFormasiDetail(
   eventId: string | null,
   id: string
 ): Promise<FormasiDetailItem | null> {
+  if (process.env.GO_API_BASE_URL) {
+    const qs = eventId ? `?eventId=${encodeURIComponent(eventId)}` : "";
+    const fromGo = await fetchGoCasnJson<{ detail?: FormasiDetailItem }>(
+      `/api/casn/formasi/${encodeURIComponent(id)}${qs}`
+    );
+    if (fromGo) {
+      if (fromGo.status === 404 || fromGo.status === 400) return null;
+      if (fromGo.data?.detail) return fromGo.data.detail;
+    }
+  }
+
   const dataset = await getEventDataset(eventId);
   const r = dataset.byId.get(id);
   if (!r) return null;
@@ -995,6 +1057,12 @@ export interface CasnFormasiStats {
 export async function getCasnFormasiStats(
   requestedEventId?: string | null
 ): Promise<CasnFormasiStats> {
+  if (process.env.GO_API_BASE_URL) {
+    const qs = requestedEventId ? `?eventId=${encodeURIComponent(requestedEventId)}` : "";
+    const fromGo = await fetchGoCasnJson<CasnFormasiStats>(`/api/casn/stats${qs}`);
+    if (fromGo?.data) return fromGo.data;
+  }
+
   const dataset = await getEventDataset(requestedEventId);
 
   let salarySum = 0;
@@ -1221,6 +1289,13 @@ export async function getCasnMajorOpportunity(
   jurusanRaw: string,
   requestedEventId?: string | null
 ): Promise<CasnMajorOpportunity> {
+  if (process.env.GO_API_BASE_URL && jurusanRaw.trim().length >= 2) {
+    const qs = new URLSearchParams({ jurusan: jurusanRaw.trim() });
+    if (requestedEventId) qs.set("event", requestedEventId);
+    const fromGo = await fetchGoCasnJson<CasnMajorOpportunity>(`/api/casn/peluang?${qs.toString()}`);
+    if (fromGo?.data) return fromGo.data;
+  }
+
   const dataset = await getEventDataset(requestedEventId);
   const jurusan = jurusanRaw.trim();
   const needle = jurusan.toLowerCase();
@@ -1316,6 +1391,13 @@ function trimJobdescSnippet(raw: string): string {
 }
 
 export async function getBknJabatanCatalog(): Promise<BknJabatanCatalogItem[]> {
+  if (process.env.GO_API_BASE_URL) {
+    const fromGo = await fetchGoCasnJson<{ items?: BknJabatanCatalogItem[] }>("/api/casn/jabatan-catalog");
+    if (fromGo?.data && Array.isArray(fromGo.data.items) && fromGo.data.items.length > 0) {
+      return fromGo.data.items;
+    }
+  }
+
   const cached = globalForCasn.__casnJabatanCatalogCache;
   if (cached && Date.now() - cached.fetchedAt < SPF_CACHE_TTL_MS && cached.items.length > 0) {
     return cached.items;
@@ -1436,6 +1518,16 @@ export async function getCasnLowCompetitionOpportunities(params: {
   limit?: number;
   eventId?: string | null;
 }): Promise<LowCompetitionResult> {
+  if (process.env.GO_API_BASE_URL) {
+    const qs = new URLSearchParams();
+    if (params.jurusan) qs.set("jurusan", params.jurusan);
+    if (params.jenis) qs.set("jenis", params.jenis);
+    if (params.sort) qs.set("sort", params.sort);
+    if (params.limit) qs.set("limit", String(params.limit));
+    const fromGo = await fetchGoCasnJson<LowCompetitionResult>(`/api/casn/formasi-sepi?${qs.toString()}`);
+    if (fromGo?.data) return fromGo.data;
+  }
+
   const dataset = await getEventDataset(params.eventId);
   const jurusan = (params.jurusan || "").trim();
   const needle = jurusan.toLowerCase();
