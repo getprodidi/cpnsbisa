@@ -257,11 +257,17 @@ export function CommunityChatWidget() {
         return false;
       }
       if (!res.ok) return true;
-      setIsMember(true);
-      if (!notifEnabledRef.current) return true;
       const data = (await res.json()) as {
+        authenticated?: boolean;
         channels?: Partial<Record<ChatChannelId, ChannelLatestSummary | null>>;
       };
+      if (data.authenticated === false) {
+        setIsMember(false);
+        setOpen(false);
+        return false;
+      }
+      setIsMember(true);
+      if (!notifEnabledRef.current) return true;
       const channelsMap = data.channels || {};
 
       if (!summaryInitializedRef.current) {

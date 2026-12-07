@@ -11,8 +11,32 @@ export interface ReleaseItem {
 
 export const CHANGELOG_RELEASES: ReleaseItem[] = [
   {
-    version: "v2.8",
+    version: "v2.9",
     date: "Pembaruan Terbaru",
+    title: "Rilis v2.9: Seri Video Bedah TIU 12 Episode (Cloudflare R2), Simulator Matriks 3x3 Tanpa Batas, Radar Formasi Sepi, Generator Surat SSCASN, Simulasi Ranking 40/60 & Heatmap Waktu CAT",
+    shortTitle: "Seri Video Bedah TIU 12 Eps, Matriks 3x3, Radar Formasi Sepi & Generator Surat",
+    badge: "Fitur Baru",
+    summary:
+      "Rilis v2.9 menghadirkan 6 alat baru berdaya guna tinggi untuk pejuang CPNS 2026: halaman seri video vertikal Bedah TIU Bareng Mimin 12 episode lengkap dengan mini kuis interaktif, simulator prosedural Matriks Figural 3x3 tanpa batas, radar otomatis formasi paling sepi peminat per jurusan, generator surat lamaran & 5 poin SSCASN 100% lokal di browser, simulator integrasi ranking 40% SKD + 60% SKB + batas 3x formasi, serta Heatmap Manajemen Waktu per nomor soal di hasil simulasi CAT.",
+    highlights: [
+      "Seri Video Bedah TIU Bareng Mimin 12 Episode (/bedah-tiu): pemutar vertikal 9:16 cepat via Cloudflare R2 lengkap dengan kontrol kecepatan (1x/1.25x/1.5x), kotak Awas Jebakan Klasik BKN, catatan rumus cepat 3 langkah, uji paham 1 soal asli interaktif per episode, pelacakan progres tonton lokal, dan deep-link langsung per episode (?ep=1 s.d. ?ep=12).",
+      "Simulator Matriks Figural 3x3 Tanpa Batas (/latihan-matriks): generator soal visual SVG prosedural dengan 6 keluarga pola resmi KepmenPANRB 674/2026 (Rotasi Bertahap, Distribusi Latin, Aritmetika Elemen, XOR Garis, Pergeseran Grid 3x3, dan HOTS Kombinasi 2 Aturan), lengkap dengan sorotan kotak kunci per langkah pembahasan, pintasan keyboard A-E, dan mode timer 45 detik.",
+      "Radar Formasi Paling Sepi & Peluang Tertinggi (/formasi-sepi): mengurutkan otomatis Top 20 formasi berpeluang paling longgar per jurusan dari 21.429 formasi BKN dan data pelamar resmi, filter jenis kebutuhan (Umum, Cum Laude, Disabilitas, Papua, Diaspora), serta tombol langsung ke Bandingkan Formasi dan Generator Surat.",
+      "Generator Surat Lamaran & Pernyataan 5 Poin SSCASN (/generator-surat): berjalan 100% lokal di browser tanpa mengirim data pribadi ke server, menyediakan 3 template resmi (Surat Lamaran CPNS 2026, Pernyataan 5 Poin BKN, Tidak Pindah 10 Tahun), pratinjau kertas A4 live, ekspor PDF siap cetak & Word (.doc), serta pre-fill otomatis dari Radar Formasi Sepi.",
+      "Simulator Ranking 40% SKD + 60% SKB & Rasio 3x Kuota (/simulasi-ranking): menghitung skor SKB minimal untuk menyalip pesaing dengan 6 kategori kebutuhan resmi, preset bobot CAT/Non-CAT, bonus +10% KDKMP/KNMP, afirmasi Sertifikat Pendidik (SKB 100), dan referensi pelamar BKN 2026.",
+      "Heatmap Manajemen Waktu CAT per Nomor (/exam/[id] & /history/[id]/result) + Kartu Pratinjau Share Dinamis: merekam durasi pengerjaan per nomor (termasuk soal dilewati), menampilkan peta warna kecepatan per subtes, Top 5 soal penguras waktu dengan tautan langsung ke nomor soal di pembahasan (?q=N), kartu OpenGraph khusus per fitur saat dibagikan ke WA/Telegram, serta perapihan chat tamu tanpa error 401.",
+    ],
+    links: [
+      { label: "Tonton 12 Episode Bedah TIU", href: "/bedah-tiu" },
+      { label: "Coba Simulator Matriks 3x3", href: "/latihan-matriks" },
+      { label: "Cek Radar Formasi Sepi", href: "/formasi-sepi" },
+      { label: "Buat Surat Lamaran & 5 Poin", href: "/generator-surat" },
+      { label: "Simulasi Ranking SKD + SKB", href: "/simulasi-ranking" },
+    ],
+  },
+  {
+    version: "v2.8",
+    date: "Rilis Sebelumnya",
     title: "Rilis Besar v2.8: Salinan Resmi KepmenPANRB 674/2026 (Lampiran I & II), Tryout Akbar HOTS Ekstrem (110 Soal), +7 Fitur Baru & Akomodasi CAT Netra",
     shortTitle: "Salinan Resmi KepmenPANRB 674/2026, Tryout HOTS Ekstrem & +7 Fitur Baru",
     badge: "Fitur Baru",

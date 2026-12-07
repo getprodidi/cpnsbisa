@@ -87,16 +87,18 @@ export async function GET(req: Request) {
       return NextResponse.json({ error: "Terlalu banyak permintaan." }, { status: 429 });
     }
 
+    const url = new URL(req.url);
+    const mode = url.searchParams.get("mode");
     const sessionUser = await getSessionUser();
     if (!sessionUser) {
+      if (mode === "summary") {
+        return NextResponse.json({ authenticated: false, channels: {} });
+      }
       return NextResponse.json(
         { error: "Chat komunitas khusus untuk member yang sudah masuk." },
         { status: 401 }
       );
     }
-
-    const url = new URL(req.url);
-    const mode = url.searchParams.get("mode");
 
     // Lightweight notification poll across all 3 channels when widget is minimized
     if (mode === "summary") {
@@ -129,6 +131,7 @@ export async function GET(req: Request) {
       );
 
       return NextResponse.json({
+        authenticated: true,
         channels: Object.fromEntries(latestEntries),
       });
     }
