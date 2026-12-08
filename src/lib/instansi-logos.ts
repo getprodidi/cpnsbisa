@@ -18,6 +18,10 @@ const LOGO_RULES: Array<{ match: string[]; file: string }> = [
   { match: ["kementerian koperasi"], file: "/logos/instansi/kemenkop.png" },
   { match: ["kementerian luar negeri"], file: "/logos/instansi/kemenlu.png" },
   { match: ["pendidikan dasar dan menengah", "kemendikdasmen"], file: "/logos/instansi/kemendikdasmen.png" },
+  {
+    match: ["pendidikan tinggi, sains, dan teknologi", "pendidikan tinggi", "kemdiktisaintek", "kemendikti"],
+    file: "/logos/instansi/kemdiktisaintek.png",
+  },
   { match: ["kementerian pertanian"], file: "/logos/instansi/kementan.png" },
   { match: ["kepolisian negara", "polri"], file: "/logos/instansi/polri.png" },
   { match: ["mahkamah agung"], file: "/logos/instansi/ma.png" },
