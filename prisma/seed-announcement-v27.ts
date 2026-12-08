@@ -94,7 +94,7 @@ async function main() {
               {
                 name: "📚 Peta Perubahan 2024 vs 2026, 4 Modul Baru & 18 Trik Cepat TIU",
                 value:
-                  "Cek tabel perbandingan lengkap di **[cpnsbisa.web.id/kisi-kisi](https://cpnsbisa.web.id/kisi-kisi)**, pelajari **18 Trik Cepat TIU** di **[cpnsbisa.web.id/trik-tiu](https://cpnsbisa.web.id/trik-tiu)**, +10 Flashcard 2026, serta Mimin AI yang sudah paham penuh kisi-kisi 2026.",
+                  "Cek tabel perbandingan lengkap di **[cpnsbisa.com/kisi-kisi](https://cpnsbisa.com/kisi-kisi)**, pelajari **18 Trik Cepat TIU** di **[cpnsbisa.com/trik-tiu](https://cpnsbisa.com/trik-tiu)**, +10 Flashcard 2026, serta Mimin AI yang sudah paham penuh kisi-kisi 2026.",
                 inline: false,
               },
             ],

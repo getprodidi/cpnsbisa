@@ -1,6 +1,6 @@
 const FALLBACK_PATH = "/dashboard";
 // Only a parsing base so relative inputs resolve against a known origin.
-const PARSE_ORIGIN = "https://cpnsbisa.web.id";
+const PARSE_ORIGIN = "https://cpnsbisa.com";
 // Browsers strip tab/newline from URLs and trim leading/trailing control characters,
 // which is how "/<tab>/evil.com" slips past a plain startsWith("//") check.
 const CONTROL_CHARS_RE = /[\u0000-\u001F\u007F]/;

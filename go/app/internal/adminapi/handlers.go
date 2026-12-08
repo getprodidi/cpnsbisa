@@ -26,7 +26,7 @@ import (
 
 const (
 	defaultTTSModel = "eleven_v4"
-	parseOrigin     = "https://cpnsbisa.web.id"
+	parseOrigin     = "https://cpnsbisa.com"
 )
 
 type voiceInfo struct {
@@ -230,7 +230,7 @@ func syncAnnouncementToDiscord(title, body, badge string, ctaLabel, ctaHref *str
 			"url":         fullURL,
 			"color":       color,
 			"fields":      fields,
-			"footer":      map[string]string{"text": "Pengumuman Resmi cpnsbisa.web.id • Auto-Sync"},
+			"footer":      map[string]string{"text": "Pengumuman Resmi cpnsbisa.com • Auto-Sync"},
 			"timestamp":   db.FormatJSISO(time.Now()),
 		}},
 	})
@@ -1309,7 +1309,7 @@ func (h *Handler) handleVideos(w http.ResponseWriter, r *http.Request) {
 		}
 		if parsedSrc == "" {
 			httpx.WriteError(w, h.sec, http.StatusBadRequest,
-				"Link video tidak valid. Masukkan link YouTube atau link MP4 HTTPS langsung (Cloudflare R2, mis. https://media.cpnsbisa.web.id/bedah-tiu/eps-13.mp4).")
+				"Link video tidak valid. Masukkan link YouTube atau link MP4 HTTPS langsung (Cloudflare R2, mis. https://media.cpnsbisa.com/bedah-tiu/eps-13.mp4).")
 			return
 		}
 

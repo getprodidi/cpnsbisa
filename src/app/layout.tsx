@@ -27,7 +27,7 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://cpnsbisa.web.id"),
+  metadataBase: new URL("https://cpnsbisa.com"),
   title: {
     default: "CPNSbisa! | Latihan CAT SKD & SKB CPNS Gratis",
     template: "%s | CPNSbisa!",
@@ -55,7 +55,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "id_ID",
-    url: "https://cpnsbisa.web.id",
+    url: "https://cpnsbisa.com",
     siteName: "CPNSbisa!",
     title: "CPNSbisa! | Latihan CAT SKD & SKB CPNS Gratis",
     description:

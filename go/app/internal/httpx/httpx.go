@@ -33,7 +33,7 @@ func BuildSecurityHeaders(cfg *config.Config) SecurityHeaders {
 			extraOrigin = u.Scheme + "://" + u.Host
 		}
 	}
-	r2Origins := []string{"https://*.r2.dev", "https://*.cpnsbisa.web.id"}
+	r2Origins := []string{"https://*.r2.dev", "https://*.cpnsbisa.com"}
 	if extraOrigin != "" {
 		r2Origins = append(r2Origins, extraOrigin)
 	}

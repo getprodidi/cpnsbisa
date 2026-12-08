@@ -327,7 +327,7 @@ export function SprintTiuClient({ isLoggedIn, totalTiuBank }: SprintTiuClientPro
 
     ctx.fillStyle = "#F2F7F4";
     ctx.font = "600 30px system-ui, sans-serif";
-    ctx.fillText("Coba gratis tanpa login di cpnsbisa.web.id/sprint-tiu", 142, 1076);
+    ctx.fillText("Coba gratis tanpa login di cpnsbisa.com/sprint-tiu", 142, 1076);
 
     ctx.fillStyle = "#525E59";
     ctx.font = "600 24px system-ui, sans-serif";

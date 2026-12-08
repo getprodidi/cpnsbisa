@@ -636,7 +636,7 @@ func TestWave5_AllAdminAPIs(t *testing.T) {
 	wVid := env.req("POST", "/api/admin/videos", map[string]any{
 		"title":      "Bedah TIU Test Episode",
 		"category":   "TIU",
-		"youtubeUrl": "https://cpnsbisa.web.id/media/bedah-tiu/eps-01.mp4",
+		"youtubeUrl": "https://cpnsbisa.com/media/bedah-tiu/eps-01.mp4",
 	}, adminCookie, nil)
 	if wVid.Code != 200 {
 		t.Fatalf("admin video post status=%d body=%s", wVid.Code, wVid.Body.String())
@@ -674,7 +674,7 @@ func TestHybridExtras_HealthSeoPwaCasnSSR(t *testing.T) {
 	}
 
 	wRob := env.req("GET", "/robots.txt", nil, nil, nil)
-	if wRob.Code != 200 || !strings.Contains(wRob.Body.String(), "Sitemap: https://cpnsbisa.web.id/sitemap.xml") {
+	if wRob.Code != 200 || !strings.Contains(wRob.Body.String(), "Sitemap: https://cpnsbisa.com/sitemap.xml") {
 		t.Fatalf("robots.txt invalid: status=%d", wRob.Code)
 	}
 

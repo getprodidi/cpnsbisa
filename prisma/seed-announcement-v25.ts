@@ -70,7 +70,7 @@ async function main() {
           {
             title: "⚔️ RILIS v2.5: MABAR DUEL 1V1 + KARTU HASIL PNG RESMI HADIR!",
             description:
-              "Bosan latihan sendirian? Sekarang kamu bisa **tantang teman adu cepat & akurat 1 lawan 1** lewat Link Room di **[cpnsbisa.web.id/duel](https://cpnsbisa.web.id/duel)**!\n\n" +
+              "Bosan latihan sendirian? Sekarang kamu bisa **tantang teman adu cepat & akurat 1 lawan 1** lewat Link Room di **[cpnsbisa.com/duel](https://cpnsbisa.com/duel)**!\n\n" +
               "**Apa yang baru di Update v2.5:**",
             color: 0xd9fa4d,
             fields: [
@@ -99,7 +99,7 @@ async function main() {
                 inline: false,
               },
             ],
-            footer: { text: "CPNSbisa! v2.5 • Lihat detail lengkap di cpnsbisa.web.id/changelog" },
+            footer: { text: "CPNSbisa! v2.5 • Lihat detail lengkap di cpnsbisa.com/changelog" },
             timestamp: new Date().toISOString(),
           },
         ],

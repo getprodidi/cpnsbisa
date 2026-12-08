@@ -430,7 +430,7 @@ function renderDuelCanvas(
 
   ctx.fillStyle = "#117560";
   ctx.font = `900 ${isStory ? 44 : 38}px system-ui, -apple-system, sans-serif`;
-  ctx.fillText("cpnsbisa.web.id/duel", W / 2, ctaY + (isStory ? 122 : 104));
+  ctx.fillText("cpnsbisa.com/duel", W / 2, ctaY + (isStory ? 122 : 104));
 
   return canvas;
 }
@@ -444,7 +444,7 @@ export function DuelScoreCardExporter(props: DuelScoreCardProps) {
 
   const buildShareText = useCallback(() => {
     const opp = props.oppScore !== null ? ` vs ${props.oppName} (${props.oppScore})` : "";
-    return `Hasil Duel 1v1 CPNSbisa! (${props.subtestLabel}, ${props.questionCount} soal): ${props.myName} (${props.myScore}/${props.myMaxScore})${opp}. Berani adu cepat? Buka https://cpnsbisa.web.id/duel`;
+    return `Hasil Duel 1v1 CPNSbisa! (${props.subtestLabel}, ${props.questionCount} soal): ${props.myName} (${props.myScore}/${props.myMaxScore})${opp}. Berani adu cepat? Buka https://cpnsbisa.com/duel`;
   }, [props]);
 
   const generatePreview = useCallback(

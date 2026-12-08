@@ -207,7 +207,7 @@ export function PeluangJurusanClient({
               fullWidthMobile
               title={`Peluang Jurusan ${data.jurusan} di CASN 2026`}
               message={shareText}
-              url={`https://cpnsbisa.web.id/peluang-jurusan?jurusan=${encodeURIComponent(data.jurusan)}`}
+              url={`https://cpnsbisa.com/peluang-jurusan?jurusan=${encodeURIComponent(data.jurusan)}`}
             />
           </div>
         </div>

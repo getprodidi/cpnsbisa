@@ -12,7 +12,7 @@ export default function OpenGraphImage() {
     description:
       "Ketik jurusan kuliahmu untuk urutkan otomatis Top 20 formasi CPNS 2026 paling longgar berdasarkan rasio pelamar BKN dan kuota kursi.",
     pills: ["Filter Jurusan", "Umum & Cum Laude", "1 Klik Buat Surat"],
-    routeLabel: "cpnsbisa.web.id/formasi-sepi",
+    routeLabel: "cpnsbisa.com/formasi-sepi",
     highlightLabel: "Basis Data BKN",
     highlightValue: "21.429",
     highlightSub: "Formasi resmi terpantau rasio pelamar & estimasi gaji.",

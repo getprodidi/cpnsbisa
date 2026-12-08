@@ -35,7 +35,7 @@ export async function POST(req: Request) {
       return NextResponse.json(
         {
           error:
-            "Link video tidak valid. Masukkan link YouTube atau link MP4 HTTPS langsung (Cloudflare R2, mis. https://media.cpnsbisa.web.id/bedah-tiu/eps-13.mp4).",
+            "Link video tidak valid. Masukkan link YouTube atau link MP4 HTTPS langsung (Cloudflare R2, mis. https://media.cpnsbisa.com/bedah-tiu/eps-13.mp4).",
         },
         { status: 400 }
       );

@@ -538,7 +538,7 @@ export default async function AttemptResultPage({
                 fullWidthMobile
                 title={`Hasil ${attempt.package.title} di CPNSbisa!`}
                 message={`Skor ${attempt.package.title} aku di CPNSbisa! tembus ${attempt.totalScore}/${maxTotal} (${attempt.isPassed ? "Lulus Passing Grade" : "lagi ngejar Passing Grade"}). Yuk adu skor di tryout gratis ini!`}
-                url={`https://cpnsbisa.web.id/leaderboard?package=${attempt.package.slug}`}
+                url={`https://cpnsbisa.com/leaderboard?package=${attempt.package.slug}`}
               />
               <a
                 href={`/api/history/${attempt.id}/review-pdf`}

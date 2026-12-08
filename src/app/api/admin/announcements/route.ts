@@ -25,8 +25,8 @@ async function syncAnnouncementToDiscord(ann: {
   const safeHref = sanitizeSafeHref(ann.ctaHref);
   const fullUrl =
     safeHref && safeHref.startsWith("/")
-      ? `https://cpnsbisa.web.id${safeHref}`
-      : safeHref || "https://cpnsbisa.web.id";
+      ? `https://cpnsbisa.com${safeHref}`
+      : safeHref || "https://cpnsbisa.com";
 
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), 5000);
@@ -52,7 +52,7 @@ async function syncAnnouncementToDiscord(ann: {
                   },
                 ]
               : [],
-            footer: { text: "Pengumuman Resmi cpnsbisa.web.id • Auto-Sync" },
+            footer: { text: "Pengumuman Resmi cpnsbisa.com • Auto-Sync" },
             timestamp: new Date().toISOString(),
           },
         ],

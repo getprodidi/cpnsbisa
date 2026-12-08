@@ -62,7 +62,7 @@ function isAllowedCommunityLink(rawMatch: string): boolean {
     if (parsed.protocol !== "https:") return false;
     if (parsed.username || parsed.password || parsed.port) return false;
     const host = parsed.hostname.toLowerCase();
-    if (host === "cpnsbisa.web.id" || host === "sscasn.bkn.go.id") {
+    if (host === "cpnsbisa.com" || host === "cpnsbisa.web.id" || host === "sscasn.bkn.go.id") {
       return true;
     }
     if (

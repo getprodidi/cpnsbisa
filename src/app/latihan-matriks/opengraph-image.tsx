@@ -12,7 +12,7 @@ export default function OpenGraphImage() {
     description:
       "Latih 6 keluarga pola resmi (Rotasi, Distribusi Latin, Aritmetika, XOR Garis, Geser Grid, dan HOTS 2 Aturan) dengan sorotan langkah.",
     pills: ["6 Pola Resmi", "Timer 45 Detik", "Gratis Tanpa Login"],
-    routeLabel: "cpnsbisa.web.id/latihan-matriks",
+    routeLabel: "cpnsbisa.com/latihan-matriks",
     highlightLabel: "Generator Soal",
     highlightValue: "3x3 SVG",
     highlightSub: "Soal visual tak terbatas + kunci sorotan per kotak.",

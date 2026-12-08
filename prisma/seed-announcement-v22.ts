@@ -50,7 +50,7 @@ async function main() {
           {
             title: "🛡️ RILIS v2.2: MODE UJIAN KETAT BKN RESMI HADIR!",
             description:
-              "Berani uji skor murni tanpa nyontek seperti di ruang CAT BKN sungguhan? Sekarang kamu bisa pilih **🛡️ Mode Ketat BKN** di Tryout SKD & Tryout Akbar **[cpnsbisa.web.id](https://cpnsbisa.web.id/tryout-akbar)**!\n\n" +
+              "Berani uji skor murni tanpa nyontek seperti di ruang CAT BKN sungguhan? Sekarang kamu bisa pilih **🛡️ Mode Ketat BKN** di Tryout SKD & Tryout Akbar **[cpnsbisa.com](https://cpnsbisa.com/tryout-akbar)**!\n\n" +
               "**Aturan & Fitur Mode Ujian Ketat BKN:**",
             color: 0xd9fa4d,
             fields: [
@@ -79,7 +79,7 @@ async function main() {
                 inline: false,
               },
             ],
-            footer: { text: "CPNSbisa! v2.2 • Cek detail di cpnsbisa.web.id/changelog" },
+            footer: { text: "CPNSbisa! v2.2 • Cek detail di cpnsbisa.com/changelog" },
             timestamp: new Date().toISOString(),
           },
         ],

@@ -112,7 +112,7 @@ export function DailyQuizClient({
                 compact
                 title="Tantangan Kuis Harian CPNSbisa!"
                 message={`Skor Kuis Harian CPNS aku hari ini (${quizDateLabel}) ${completedAttempt.score}/${completedAttempt.maxScore} di CPNSbisa! Berani kalahin skor aku?`}
-                url="https://cpnsbisa.web.id/daily"
+                url="https://cpnsbisa.com/daily"
               />
             </div>
           )}

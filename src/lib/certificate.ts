@@ -54,7 +54,7 @@ export interface AttemptForCertificate {
   };
 }
 
-const SITE_BASE_URL = "https://cpnsbisa.web.id";
+const SITE_BASE_URL = "https://cpnsbisa.com";
 
 export function buildCertificateNo(
   packageType: string,
@@ -767,7 +767,7 @@ export async function generateCertificatePdf(cert: CertificatePayload): Promise<
     color: C_MUTED,
   });
 
-  const qrUrlShort = "cpnsbisa.web.id";
+  const qrUrlShort = "cpnsbisa.com";
   const qrUrlW = fontMonoBold.widthOfTextAtSize(qrUrlShort, 8);
   page.drawText(qrUrlShort, {
     x: qrBoxX - 14 - qrUrlW,

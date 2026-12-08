@@ -405,7 +405,7 @@ export function CustomDrillClient({
           <ShareChallengeButton
             title="Skor Latihan Custom CPNSbisa!"
             message={`Baru kelar latihan custom ${questions.length} soal CPNS di CPNSbisa! Skor aku ${score}/${maxScore} (${fullPoints}/${questions.length} poin penuh). Berani coba kalahin?`}
-            url="https://cpnsbisa.web.id/drill/custom"
+            url="https://cpnsbisa.com/drill/custom"
           />
         </section>
       )}

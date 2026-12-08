@@ -520,7 +520,7 @@ export async function generateReviewPdf(input: ReviewPdfInput): Promise<Uint8Arr
       thickness: 0.6,
       color: C_BORDER,
     });
-    p.drawText("cpnsbisa.web.id | Catatan Belajar Mandiri CPNS", {
+    p.drawText("cpnsbisa.com | Catatan Belajar Mandiri CPNS", {
       x: marginX,
       y: 22,
       size: 7.5,

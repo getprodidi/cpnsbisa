@@ -28,7 +28,7 @@ const GUIDES: Record<
     label: "iPhone / iPad",
     title: "Cara Pasang di iPhone / iPad (Safari)",
     steps: [
-      "Buka cpnsbisa.web.id menggunakan browser Safari.",
+      "Buka cpnsbisa.com menggunakan browser Safari.",
       "Ketuk ikon Bagikan (kotak dengan panah ke atas) di bagian bawah layar.",
       "Pilih \"Tambahkan ke Layar Utama\" (Add to Home Screen), lalu ketuk \"Tambah\".",
     ],

@@ -12,7 +12,7 @@ export default function OpenGraphImage() {
     description:
       "Hitung persis skor SKB minimal untuk menyalip pesaing, bonus +10% KDKMP/KNMP, afirmasi Serdik, dan batas ranking 3x kuota formasi.",
     pills: ["6 Kategori PG", "Bonus +10% KDKMP", "Kalkulator 3x Kuota"],
-    routeLabel: "cpnsbisa.web.id/simulasi-ranking",
+    routeLabel: "cpnsbisa.com/simulasi-ranking",
     highlightLabel: "Bobot Resmi",
     highlightValue: "40 / 60",
     highlightSub: "Integrasi SKD & SKB lengkap preset CAT dan Non-CAT.",

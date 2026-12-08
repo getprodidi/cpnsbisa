@@ -83,23 +83,23 @@ async function main() {
               {
                 name: "1. Seri Video Bedah TIU Bareng Mimin (12 Episode)",
                 value:
-                  "Tonton maraton 12 episode trik 3-5 detik (Aljabar, De Morgan, Pecahan 1/8, Deret 2 Larik, Analitis 5 Kotak, Kubus 3D, Analogi Kalimat, E-J-O-T-Y, Venn HOTS) lengkap dengan rumus cepat & 1 soal uji paham interaktif di **[cpnsbisa.web.id/bedah-tiu](https://cpnsbisa.web.id/bedah-tiu)**.",
+                  "Tonton maraton 12 episode trik 3-5 detik (Aljabar, De Morgan, Pecahan 1/8, Deret 2 Larik, Analitis 5 Kotak, Kubus 3D, Analogi Kalimat, E-J-O-T-Y, Venn HOTS) lengkap dengan rumus cepat & 1 soal uji paham interaktif di **[cpnsbisa.com/bedah-tiu](https://cpnsbisa.com/bedah-tiu)**.",
                 inline: false,
               },
               {
                 name: "2. Simulator Matriks Figural 3x3 Tanpa Batas & Heatmap Waktu CAT",
                 value:
-                  "Latih 6 pola resmi Matriks 3x3 (termasuk XOR Garis & HOTS 2 Aturan) dengan sorotan langkah otomatis di **[cpnsbisa.web.id/latihan-matriks](https://cpnsbisa.web.id/latihan-matriks)**. Di halaman hasil tryout CAT kini juga tersedia **Heatmap Manajemen Waktu per Nomor** untuk melacak 5 soal penguras waktu terbesar.",
+                  "Latih 6 pola resmi Matriks 3x3 (termasuk XOR Garis & HOTS 2 Aturan) dengan sorotan langkah otomatis di **[cpnsbisa.com/latihan-matriks](https://cpnsbisa.com/latihan-matriks)**. Di halaman hasil tryout CAT kini juga tersedia **Heatmap Manajemen Waktu per Nomor** untuk melacak 5 soal penguras waktu terbesar.",
                 inline: false,
               },
               {
                 name: "3. Radar Formasi Sepi, Generator Surat SSCASN & Simulasi Ranking 40/60",
                 value:
-                  "Cari Top 20 formasi paling longgar per jurusan di **[cpnsbisa.web.id/formasi-sepi](https://cpnsbisa.web.id/formasi-sepi)**, cetak **Surat Lamaran & Pernyataan 5 Poin** (PDF & Word, 100% lokal di browser) di **[cpnsbisa.web.id/generator-surat](https://cpnsbisa.web.id/generator-surat)**, dan hitung skor SKB minimal penyalip pesaing di **[cpnsbisa.web.id/simulasi-ranking](https://cpnsbisa.web.id/simulasi-ranking)**.",
+                  "Cari Top 20 formasi paling longgar per jurusan di **[cpnsbisa.com/formasi-sepi](https://cpnsbisa.com/formasi-sepi)**, cetak **Surat Lamaran & Pernyataan 5 Poin** (PDF & Word, 100% lokal di browser) di **[cpnsbisa.com/generator-surat](https://cpnsbisa.com/generator-surat)**, dan hitung skor SKB minimal penyalip pesaing di **[cpnsbisa.com/simulasi-ranking](https://cpnsbisa.com/simulasi-ranking)**.",
                 inline: false,
               },
             ],
-            footer: { text: "CPNSbisa! v2.9 • 100% Gratis • cpnsbisa.web.id/changelog" },
+            footer: { text: "CPNSbisa! v2.9 • 100% Gratis • cpnsbisa.com/changelog" },
             timestamp: new Date().toISOString(),
           },
         ],

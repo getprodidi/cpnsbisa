@@ -2,7 +2,7 @@
 
 Platform latihan simulasi CAT SKD & SKB CPNS 2026 gratis berbasis web dengan arsitektur **Hybrid Pure Go API + Next.js 15 SSR**.
 
-Live: [https://cpnsbisa.web.id](https://cpnsbisa.web.id)
+Live: [https://cpnsbisa.com](https://cpnsbisa.com)
 
 ## Arsitektur
 

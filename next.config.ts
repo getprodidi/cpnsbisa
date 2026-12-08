@@ -13,7 +13,7 @@ function resolveExtraHttpsR2Origin(): string {
 const EXTRA_R2_ORIGIN = resolveExtraHttpsR2Origin();
 const R2_MEDIA_ORIGINS = [
   "https://*.r2.dev",
-  "https://*.cpnsbisa.web.id",
+  "https://*.cpnsbisa.com",
   ...(EXTRA_R2_ORIGIN ? [EXTRA_R2_ORIGIN] : []),
 ].join(" ");
 

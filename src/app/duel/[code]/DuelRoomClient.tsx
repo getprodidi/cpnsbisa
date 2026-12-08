@@ -43,7 +43,7 @@ export function DuelRoomClient({ initialState, currentUserId }: DuelRoomClientPr
   const shareUrl =
     typeof window !== "undefined"
       ? `${window.location.origin}/duel/${state.code}`
-      : `https://cpnsbisa.web.id/duel/${state.code}`;
+      : `https://cpnsbisa.com/duel/${state.code}`;
 
   const isHost = state.viewerRole === "HOST";
   const isOpponent = state.viewerRole === "OPPONENT";
@@ -851,7 +851,7 @@ export function DuelRoomClient({ initialState, currentUserId }: DuelRoomClientPr
             fullWidthMobile
             title={`Hasil Duel CPNSbisa Room ${state.code}`}
             message={shareMessage}
-            url="https://cpnsbisa.web.id/duel"
+            url="https://cpnsbisa.com/duel"
             label="Bagikan Link"
           />
 

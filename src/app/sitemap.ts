@@ -4,7 +4,7 @@ import { prisma } from "@/lib/prisma";
 export const dynamic = "force-dynamic";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const baseUrl = "https://cpnsbisa.web.id";
+  const baseUrl = "https://cpnsbisa.com";
   const now = new Date();
 
   const materials = await prisma.studyMaterial.findMany({

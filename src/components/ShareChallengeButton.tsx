@@ -16,7 +16,7 @@ interface ShareChallengeButtonProps {
 export function ShareChallengeButton({
   title,
   message,
-  url = "https://cpnsbisa.web.id",
+  url = "https://cpnsbisa.com",
   compact = false,
   label = "Tantang Teman",
   fullWidthMobile = false,

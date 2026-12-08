@@ -143,7 +143,7 @@ func GenerateReviewPDF(input ReviewPDFInput) ([]byte, error) {
 		pdf.Line(marginX, H-36, W-marginX, H-36)
 		pdf.SetFont("Helvetica", "", 7.5)
 		pdf.SetTextColor(73, 96, 90)
-		pdf.Text(marginX, H-22, "cpnsbisa.web.id | Catatan Belajar Mandiri CPNS")
+		pdf.Text(marginX, H-22, "cpnsbisa.com | Catatan Belajar Mandiri CPNS")
 		pdf.SetFont("Helvetica", "B", 7.5)
 		pgLbl := fmt.Sprintf("Halaman %d dari {nb}", pdf.PageNo())
 		pdf.Text(W-marginX-pdf.GetStringWidth(pgLbl)+12, H-22, pgLbl)

@@ -130,7 +130,7 @@ func isAllowedCommunityLink(rawMatch string) bool {
 		return false
 	}
 	host := strings.ToLower(u.Hostname())
-	if host == "cpnsbisa.web.id" || host == "sscasn.bkn.go.id" {
+	if host == "cpnsbisa.com" || host == "cpnsbisa.web.id" || host == "sscasn.bkn.go.id" {
 		return true
 	}
 	if host == "discord.gg" &&

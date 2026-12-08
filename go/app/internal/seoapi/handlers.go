@@ -17,7 +17,7 @@ import (
 	"next/internal/httpx"
 )
 
-const siteBaseURL = "https://cpnsbisa.web.id"
+const siteBaseURL = "https://cpnsbisa.com"
 
 type Handler struct {
 	db        *sql.DB
@@ -98,7 +98,7 @@ Disallow: /tryouts/skb
 Disallow: /ai-tutor
 Disallow: /flashcards
 
-Sitemap: https://cpnsbisa.web.id/sitemap.xml
+Sitemap: https://cpnsbisa.com/sitemap.xml
 `
 
 func (h *Handler) handleRobots(w http.ResponseWriter, _ *http.Request) {

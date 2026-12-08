@@ -44,6 +44,6 @@ export default function robots(): MetadataRoute.Robots {
         ],
       },
     ],
-    sitemap: "https://cpnsbisa.web.id/sitemap.xml",
+    sitemap: "https://cpnsbisa.com/sitemap.xml",
   };
 }

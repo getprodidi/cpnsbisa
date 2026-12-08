@@ -12,7 +12,7 @@ export default function OpenGraphImage() {
     description:
       "Buat Surat Lamaran CPNS 2026, Pernyataan 5 Poin, dan Tidak Pindah 10 Tahun rapi siap e-Meterai. Data pribadi tidak dikirim ke server.",
     pills: ["PDF A4 Siap Cetak", "Editable Word .doc", "Privasi 100% Lokal"],
-    routeLabel: "cpnsbisa.web.id/generator-surat",
+    routeLabel: "cpnsbisa.com/generator-surat",
     highlightLabel: "Template Resmi",
     highlightValue: "3 Surat",
     highlightSub: "Pratinjau A4 langsung + pre-fill otomatis dari Formasi.",

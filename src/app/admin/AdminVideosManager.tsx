@@ -111,7 +111,7 @@ export function AdminVideosManager({ initialItems }: { initialItems: AdminVideoI
       <div>
         <h3 className="font-bold text-base">Video Panduan &amp; Seri Bedah TIU ({items.length})</h3>
         <p className="text-xs text-[#3B4A45] dark:text-[#9FB2AA]">
-          Tempel link langsung MP4 Cloudflare R2 (mis. https://media.cpnsbisa.web.id/bedah-tiu/eps-13.mp4) atau link YouTube. Kategori TIU otomatis masuk ke halaman /bedah-tiu.
+          Tempel link langsung MP4 Cloudflare R2 (mis. https://media.cpnsbisa.com/bedah-tiu/eps-13.mp4) atau link YouTube. Kategori TIU otomatis masuk ke halaman /bedah-tiu.
         </p>
       </div>
 
@@ -126,7 +126,7 @@ export function AdminVideosManager({ initialItems }: { initialItems: AdminVideoI
             required
             value={youtubeUrl}
             onChange={(e) => setYoutubeUrl(e.target.value)}
-            placeholder="https://media.cpnsbisa.web.id/bedah-tiu/eps-13.mp4 atau https://youtu.be/..."
+            placeholder="https://media.cpnsbisa.com/bedah-tiu/eps-13.mp4 atau https://youtu.be/..."
             className="w-full min-h-[44px] px-3 rounded-lg border border-[#7B8C84] dark:border-[#62786F] bg-white dark:bg-[#131917] text-xs"
           />
         </div>

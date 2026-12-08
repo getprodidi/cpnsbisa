@@ -31,7 +31,7 @@ export async function generateMetadata({
     alternates: { canonical: `/kisi-kisi/${material.slug}` },
     openGraph: {
       type: "article",
-      url: `https://cpnsbisa.web.id/kisi-kisi/${material.slug}`,
+      url: `https://cpnsbisa.com/kisi-kisi/${material.slug}`,
       title: `${material.title} | CPNSbisa!`,
       description: material.summary,
     },
@@ -79,9 +79,9 @@ export default async function PublicKisiKisiDetailPage({
     publisher: {
       "@type": "Organization",
       name: "CPNSbisa!",
-      url: "https://cpnsbisa.web.id",
+      url: "https://cpnsbisa.com",
     },
-    mainEntityOfPage: `https://cpnsbisa.web.id/kisi-kisi/${material.slug}`,
+    mainEntityOfPage: `https://cpnsbisa.com/kisi-kisi/${material.slug}`,
   };
 
   return (

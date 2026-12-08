@@ -280,7 +280,7 @@ export function ScoreCardExporter({
       );
       ctx.font = "900 44px system-ui, -apple-system, sans-serif";
       ctx.fillStyle = "#117560";
-      ctx.fillText("cpnsbisa.web.id", W / 2, ctaY + 118);
+      ctx.fillText("cpnsbisa.com", W / 2, ctaY + 118);
 
       const url = canvas.toDataURL("image/png");
       const link = document.createElement("a");
@@ -426,7 +426,7 @@ export function ScoreCardExporter({
       ctx.fillText("Uji skormu gratis sekarang di:", 138, H - 154);
       ctx.font = "900 30px system-ui, -apple-system, sans-serif";
       ctx.fillStyle = "#117560";
-      ctx.fillText("https://cpnsbisa.web.id", 138, H - 118);
+      ctx.fillText("https://cpnsbisa.com", 138, H - 118);
 
       ctx.textAlign = "right";
       ctx.fillStyle = "#0a1f1b";
@@ -454,7 +454,7 @@ export function ScoreCardExporter({
         (s) => `- ${s.code}: ${s.score}/${s.maxScore} (PG ${s.passingGrade}, ${s.passed ? "Lulus" : "Belum"})`
       ),
       ``,
-      `Coba latihan CAT CPNS gratis di https://cpnsbisa.web.id`,
+      `Coba latihan CAT CPNS gratis di https://cpnsbisa.com`,
     ];
     try {
       await navigator.clipboard.writeText(lines.join("\n"));

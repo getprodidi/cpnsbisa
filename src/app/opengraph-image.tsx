@@ -87,7 +87,7 @@ export default function OpenGraphImage() {
             ))}
           </div>
           <div style={{ fontSize: "24px", fontWeight: 800, color: "#0a1f1b" }}>
-            cpnsbisa.web.id
+            cpnsbisa.com
           </div>
         </div>
       </div>

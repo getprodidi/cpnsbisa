@@ -24,7 +24,7 @@ import (
 	"next/internal/ratelimit"
 )
 
-const siteBaseURL = "https://cpnsbisa.web.id"
+const siteBaseURL = "https://cpnsbisa.com"
 
 var (
 	reSafeID      = regexp.MustCompile(`^[a-zA-Z0-9_-]{8,64}$`)
@@ -457,7 +457,7 @@ func GenerateCertificatePDF(cert CertificatePayload) ([]byte, error) {
 
 	pdf.SetFont("Courier", "B", 8)
 	pdf.SetTextColor(13, 31, 27)
-	uShort := "cpnsbisa.web.id"
+	uShort := "cpnsbisa.com"
 	pdf.Text(qrBoxX-14-pdf.GetStringWidth(uShort), footerY+48, uShort)
 
 	var buf bytes.Buffer

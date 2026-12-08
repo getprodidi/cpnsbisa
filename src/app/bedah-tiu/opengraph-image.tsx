@@ -12,7 +12,7 @@ export default function OpenGraphImage() {
     description:
       "Maraton trik cepat Numerik, Verbal, dan Figural CAT BKN lengkap dengan catatan rumus 3 langkah & mini kuis asli per episode.",
     pills: ["Aljabar & Pecahan 1/8", "Analitis 5 Kotak", "E-J-O-T-Y & Venn"],
-    routeLabel: "cpnsbisa.web.id/bedah-tiu",
+    routeLabel: "cpnsbisa.com/bedah-tiu",
     highlightLabel: "Seri Lengkap",
     highlightValue: "12 Eps",
     highlightSub: "Video HD cepat + 1 soal uji paham langsung di tiap episode.",

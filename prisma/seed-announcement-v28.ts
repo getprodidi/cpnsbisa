@@ -82,19 +82,19 @@ async function main() {
               {
                 name: "1. Salinan Resmi KepmenPANRB 674/2026 (Lampiran I & II)",
                 value:
-                  "Tabel resmi & Kalkulator **6 Kategori Ambang Batas** (Umum 65/80/166, Cum Laude & Diaspora 311 & TIU 85, Disabilitas & Putra/Putri Papua 286 & TIU 60, Olahragawan Berprestasi Kemenpora), bonus **+10% maks SKB** SDM KDKMP/KNMP (TPK >= 120), syarat pakai nilai SKD 2024, opsi akomodasi durasi **130 menit SKD / 120 menit SKB** disabilitas sensorik netra, serta peta kisi-kisi terbaru (**Empat Konsensus Kebangsaan**, **Perbandingan Kuantitatif 2-3 data**, **Penalaran Induktif**, **Penalaran Matriks**, **Adaptasi TIK**). Cek di **[cpnsbisa.web.id/kisi-kisi](https://cpnsbisa.web.id/kisi-kisi)**.",
+                  "Tabel resmi & Kalkulator **6 Kategori Ambang Batas** (Umum 65/80/166, Cum Laude & Diaspora 311 & TIU 85, Disabilitas & Putra/Putri Papua 286 & TIU 60, Olahragawan Berprestasi Kemenpora), bonus **+10% maks SKB** SDM KDKMP/KNMP (TPK >= 120), syarat pakai nilai SKD 2024, opsi akomodasi durasi **130 menit SKD / 120 menit SKB** disabilitas sensorik netra, serta peta kisi-kisi terbaru (**Empat Konsensus Kebangsaan**, **Perbandingan Kuantitatif 2-3 data**, **Penalaran Induktif**, **Penalaran Matriks**, **Adaptasi TIK**). Cek di **[cpnsbisa.com/kisi-kisi](https://cpnsbisa.com/kisi-kisi)**.",
                 inline: false,
               },
               {
                 name: "2. Tryout Akbar SKD 2026: Edisi HOTS Ekstrem (Full 110 Soal)",
                 value:
-                  "30 TWK penalaran konstitusi/integritas/bahasa, 35 TIU HOTS lengkap 11 visual SVG & tabel data baru, dan 45 TKP dilema etis modern (AI, UU PDP, SPBE, anti-radikalisme), plus normalisasi bobot TKP 1-5 di seluruh **3.070+ bank soal**. Kerjakan di **[cpnsbisa.web.id/tryouts/skd](https://cpnsbisa.web.id/tryouts/skd)**.",
+                  "30 TWK penalaran konstitusi/integritas/bahasa, 35 TIU HOTS lengkap 11 visual SVG & tabel data baru, dan 45 TKP dilema etis modern (AI, UU PDP, SPBE, anti-radikalisme), plus normalisasi bobot TKP 1-5 di seluruh **3.070+ bank soal**. Kerjakan di **[cpnsbisa.com/tryouts/skd](https://cpnsbisa.com/tryouts/skd)**.",
                 inline: false,
               },
               {
                 name: "3. 7 Fitur Baru Persiapan CPNS 2026",
                 value:
-                  "**Sprint TIU 60 Detik** (`/sprint-tiu`), **Tes Diagnostik Cepat** (`/diagnostik`), **Bandingkan Formasi** (`/banding-formasi`), **Simulator Gaji & Tukin PNS** (`/gaji-pns`), **Rencana Belajar** (`/rencana-belajar`), **Ruang Belajar Bareng** (`/ruang-belajar`), dan upgrade **Alat Berkas SSCASN** (`/alat-berkas`). Baca detail lengkap di **[cpnsbisa.web.id/changelog](https://cpnsbisa.web.id/changelog)**.",
+                  "**Sprint TIU 60 Detik** (`/sprint-tiu`), **Tes Diagnostik Cepat** (`/diagnostik`), **Bandingkan Formasi** (`/banding-formasi`), **Simulator Gaji & Tukin PNS** (`/gaji-pns`), **Rencana Belajar** (`/rencana-belajar`), **Ruang Belajar Bareng** (`/ruang-belajar`), dan upgrade **Alat Berkas SSCASN** (`/alat-berkas`). Baca detail lengkap di **[cpnsbisa.com/changelog](https://cpnsbisa.com/changelog)**.",
                 inline: false,
               },
             ],

@@ -68,7 +68,7 @@ async function notifyDiscord({ pkg, totalQuestions, totalPackages, remainingDays
     description:
       `**${pkg.title}** baru saja dirilis otomatis untuk latihan hari ini (${dateLabel})!\n\n` +
       `${pkg.description}\n\n` +
-      `👉 Kerjakan gratis sekarang: https://cpnsbisa.web.id/tryouts/skd?tab=${tabHint}`,
+      `👉 Kerjakan gratis sekarang: https://cpnsbisa.com/tryouts/skd?tab=${tabHint}`,
     color: isSundayFull ? 0xd9fa4d : 0x1d5ce5,
     fields: [
       {
