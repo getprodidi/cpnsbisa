@@ -10,7 +10,7 @@ import {
   getTightnessBadge,
   type BknPelamarBoardRow,
 } from "@/components/BknPelamarBoard";
-import { BKN_PELAMAR_2026_SHORT_AS_OF } from "@/lib/bkn-pelamar-2026";
+import { BKN_PELAMAR_2026_SHORT_AS_OF, BKN_PELAMAR_2026_TOTALS } from "@/lib/bkn-pelamar-2026";
 import { CHECKLIST_STORAGE_KEY, type ChecklistItem } from "@/app/checklist/ChecklistClient";
 import type {
   CasnEvent,
@@ -1937,7 +1937,7 @@ export function FormasiExplorer({
       <div className="rounded-2xl bg-[#F3F2EC] dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] p-4 text-xs text-[#3B4A45] dark:text-[#9FB2AA] leading-relaxed">
         <strong className="text-[#101A17] dark:text-white">Catatan Sumber Data:</strong> Informasi
         daftar formasi di halaman ini disinkronkan secara berkala dari API portal terbuka BKN,
-        sedangkan statistik pelamar &amp; submit 22 instansi CASN Nasional 2026 bersumber dari
+        sedangkan statistik pelamar &amp; submit {BKN_PELAMAR_2026_TOTALS.instansiCount} instansi CASN Nasional 2026 bersumber dari
         infografis resmi BKN per {BKN_PELAMAR_2026_SHORT_AS_OF} (rekap agregat tingkat instansi).
         Seluruh proses pendaftaran resmi tetap dilakukan melalui portal resmi{" "}
         <a

@@ -162,7 +162,11 @@ export function BknPelamarBoard({
               aria-expanded={expanded}
               className="w-full sm:w-auto inline-flex items-center justify-center gap-2 min-h-[44px] px-4 rounded-xl bg-[#117560] hover:bg-[#0D5D4C] dark:bg-[#5EEAD4] dark:hover:bg-[#34D8C1] text-white dark:text-[#0C100F] text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap"
             >
-              <span>{expanded ? "Tutup Tabel 22 Instansi" : "Lihat Peta 22 Instansi"}</span>
+              <span>
+                {expanded
+                  ? `Tutup Tabel ${BKN_PELAMAR_2026_TOTALS.instansiCount} Instansi`
+                  : `Lihat Peta ${BKN_PELAMAR_2026_TOTALS.instansiCount} Instansi`}
+              </span>
               <span aria-hidden="true">{expanded ? "▴" : "▾"}</span>
             </button>
           )}

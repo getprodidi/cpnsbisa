@@ -101,7 +101,7 @@ export default async function StatistikFormasiPage({
         </div>
       </section>
 
-      {/* Rekap Pelamar & Submit Resmi BKN (22 Instansi CASN Nasional 2026) */}
+      {/* Rekap Pelamar & Submit Resmi BKN (23 Instansi CASN Nasional 2026) */}
       {stats.pelamarSnapshot && (
         <BknPelamarBoard
           rows={stats.pelamarSnapshot.rows}

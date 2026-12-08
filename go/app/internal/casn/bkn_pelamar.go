@@ -7,8 +7,8 @@ import (
 
 const (
 	BknPelamar2026EventID   = "01a1f6d0-b9de-7098-8ffc-ea929f5ad285"
-	BknPelamar2026AsOf      = "4 Desember 2026 pukul 11.00 WIB"
-	BknPelamar2026ShortAsOf = "4 Des 2026 11.00 WIB"
+	BknPelamar2026AsOf      = "8 Desember 2026 pukul 09.30 WIB"
+	BknPelamar2026ShortAsOf = "8 Des 2026 09.30 WIB"
 	BknPelamar2026Source    = "Infografis Resmi BKN (@BKNgoidofficial)"
 )
 
@@ -33,34 +33,35 @@ type InstansiPelamarSnapshot struct {
 }
 
 var BknPelamar2026Rows = []BknInstansiPelamarEntry{
-	{Rank: 1, BknLabel: "Kementerian Kehutanan", CanonicalInstansi: "Kementerian Kehutanan", Pelamar: 97788, Submit: 36262},
-	{Rank: 2, BknLabel: "Kementerian Hukum", CanonicalInstansi: "Kementerian Hukum", Pelamar: 67288, Submit: 28817},
-	{Rank: 3, BknLabel: "Kementerian Hak Asasi Manusia", CanonicalInstansi: "Kementerian Hak Asasi Manusia", Pelamar: 51403, Submit: 21761},
-	{Rank: 4, BknLabel: "Kementerian Imigrasi dan Pemasyarakatan", CanonicalInstansi: "Kementerian Imigrasi dan Pemasyarakatan", Pelamar: 62059, Submit: 20454},
-	{Rank: 5, BknLabel: "Badan Pengawasan Keuangan dan Pembangunan", CanonicalInstansi: "Badan Pengawasan Keuangan dan Pembangunan", Pelamar: 29724, Submit: 11784},
-	{Rank: 6, BknLabel: "Kementerian Koperasi", CanonicalInstansi: "Kementerian Koperasi", Pelamar: 27315, Submit: 11208},
-	{Rank: 7, BknLabel: "Kementerian Pertanian", CanonicalInstansi: "Kementerian Pertanian", Pelamar: 26942, Submit: 9456},
-	{Rank: 8, BknLabel: "Badan Pusat Statistik", CanonicalInstansi: "Badan Pusat Statistik", Pelamar: 28378, Submit: 9191},
-	{Rank: 9, BknLabel: "Badan Pemeriksa Keuangan", CanonicalInstansi: "Badan Pemeriksa Keuangan", Pelamar: 25861, Submit: 7770},
-	{Rank: 10, BknLabel: "Kementerian Kelautan dan Perikanan", CanonicalInstansi: "Kementerian Kelautan dan Perikanan", Pelamar: 16415, Submit: 6169},
-	{Rank: 11, BknLabel: "Badan Gizi Nasional", CanonicalInstansi: "Badan Gizi Nasional", Pelamar: 21353, Submit: 5639},
-	{Rank: 12, BknLabel: "Kementerian Keuangan", CanonicalInstansi: "Kementerian Keuangan", Pelamar: 11426, Submit: 4093},
-	{Rank: 13, BknLabel: "Mahkamah Agung RI", CanonicalInstansi: "Mahkamah Agung RI", Pelamar: 29982, Submit: 4013},
-	{Rank: 14, BknLabel: "Kementerian Kesehatan", CanonicalInstansi: "Kementerian Kesehatan", Pelamar: 12074, Submit: 3577},
-	{Rank: 15, BknLabel: "Kementerian Pendidikan Dasar dan Menengah", CanonicalInstansi: "Kementerian Pendidikan Dasar dan Menengah", Pelamar: 18442, Submit: 3242},
-	{Rank: 16, BknLabel: "Kementerian Agama", CanonicalInstansi: "Kementerian Agama", Pelamar: 8395, Submit: 3049},
-	{Rank: 17, BknLabel: "Kepolisian Negara", CanonicalInstansi: "Kepolisian Negara", Pelamar: 8329, Submit: 1698},
-	{Rank: 18, BknLabel: "Badan Siber dan Sandi Negara", CanonicalInstansi: "Badan Siber dan Sandi Negara", Pelamar: 16337, Submit: 1426},
+	{Rank: 1, BknLabel: "Kementerian Kehutanan", CanonicalInstansi: "Kementerian Kehutanan", Pelamar: 146865, Submit: 64802},
+	{Rank: 2, BknLabel: "Kementerian Imigrasi dan Pemasyarakatan", CanonicalInstansi: "Kementerian Imigrasi dan Pemasyarakatan", Pelamar: 114674, Submit: 48644},
+	{Rank: 3, BknLabel: "Kementerian Hukum", CanonicalInstansi: "Kementerian Hukum", Pelamar: 92694, Submit: 45923},
+	{Rank: 4, BknLabel: "Kementerian Hak Asasi Manusia", CanonicalInstansi: "Kementerian Hak Asasi Manusia", Pelamar: 73630, Submit: 36008},
+	{Rank: 5, BknLabel: "Badan Pusat Statistik", CanonicalInstansi: "Badan Pusat Statistik", Pelamar: 59562, Submit: 24457},
+	{Rank: 6, BknLabel: "Kementerian Pertanian", CanonicalInstansi: "Kementerian Pertanian", Pelamar: 47054, Submit: 20119},
+	{Rank: 7, BknLabel: "Mahkamah Agung RI", CanonicalInstansi: "Mahkamah Agung RI", Pelamar: 41532, Submit: 7781},
+	{Rank: 8, BknLabel: "Badan Pengawasan Keuangan dan Pembangunan", CanonicalInstansi: "Badan Pengawasan Keuangan dan Pembangunan", Pelamar: 41156, Submit: 18834},
+	{Rank: 9, BknLabel: "Kementerian Pendidikan Dasar dan Menengah", CanonicalInstansi: "Kementerian Pendidikan Dasar dan Menengah", Pelamar: 37433, Submit: 9649},
+	{Rank: 10, BknLabel: "Kementerian Koperasi", CanonicalInstansi: "Kementerian Koperasi", Pelamar: 34138, Submit: 16193},
+	{Rank: 11, BknLabel: "Badan Gizi Nasional", CanonicalInstansi: "Badan Gizi Nasional", Pelamar: 33413, Submit: 11234},
+	{Rank: 12, BknLabel: "Badan Pemeriksa Keuangan", CanonicalInstansi: "Badan Pemeriksa Keuangan", Pelamar: 31255, Submit: 11451},
+	{Rank: 13, BknLabel: "Kementerian Kelautan dan Perikanan", CanonicalInstansi: "Kementerian Kelautan dan Perikanan", Pelamar: 25172, Submit: 11084},
+	{Rank: 14, BknLabel: "Kementerian Kesehatan", CanonicalInstansi: "Kementerian Kesehatan", Pelamar: 20608, Submit: 7843},
+	{Rank: 15, BknLabel: "Kementerian Keuangan", CanonicalInstansi: "Kementerian Keuangan", Pelamar: 19279, Submit: 8350},
+	{Rank: 16, BknLabel: "Badan Siber dan Sandi Negara", CanonicalInstansi: "Badan Siber dan Sandi Negara", Pelamar: 18192, Submit: 2352},
+	{Rank: 17, BknLabel: "Kementerian Agama", CanonicalInstansi: "Kementerian Agama", Pelamar: 15234, Submit: 6748},
+	{Rank: 18, BknLabel: "Kepolisian Negara", CanonicalInstansi: "Kepolisian Negara", Pelamar: 10646, Submit: 2760},
 	{
 		Rank:              19,
 		BknLabel:          "Kementerian Kependudukan Dan Pembangunan Keluarga/BKKBN",
 		CanonicalInstansi: "Kementerian Kependudukan Dan Pembangunan Keluarga/Badan Kependudukan Dan Keluarga Berencana Nasional",
-		Pelamar:           4641,
-		Submit:            1024,
+		Pelamar:           8549,
+		Submit:            2745,
 	},
-	{Rank: 20, BknLabel: "Kejaksaan Republik Indonesia", CanonicalInstansi: "Kejaksaan Republik Indonesia", Pelamar: 2811, Submit: 345},
-	{Rank: 21, BknLabel: "Kementerian Luar Negeri", CanonicalInstansi: "Kementerian Luar Negeri", Pelamar: 1620, Submit: 294},
-	{Rank: 22, BknLabel: "Badan Intelijen Negara", CanonicalInstansi: "Badan Intelijen Negara", Pelamar: 1963, Submit: 154},
+	{Rank: 20, BknLabel: "Kementerian Pendidikan Tinggi, Sains, dan Teknologi", CanonicalInstansi: "Kementerian Pendidikan Tinggi, Sains, dan Teknologi", Pelamar: 4698, Submit: 573},
+	{Rank: 21, BknLabel: "Kejaksaan Republik Indonesia", CanonicalInstansi: "Kejaksaan Republik Indonesia", Pelamar: 4211, Submit: 736},
+	{Rank: 22, BknLabel: "Badan Intelijen Negara", CanonicalInstansi: "Badan Intelijen Negara", Pelamar: 3555, Submit: 399},
+	{Rank: 23, BknLabel: "Kementerian Luar Negeri", CanonicalInstansi: "Kementerian Luar Negeri", Pelamar: 3033, Submit: 766},
 }
 
 type BknPelamarTotals struct {
