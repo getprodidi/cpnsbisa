@@ -94,7 +94,7 @@ export function AdminIpLogTable({ days, topCountries, rows }: AdminIpLogTablePro
                   }`}
                 >
                   <span>{country}</span>
-                  <span className={`tabular-nums ${active ? "text-[#A7F3D0]" : "text-[#0F6855] dark:text-[#5EEAD4]"}`}>
+                  <span className={`tabular-nums ${active ? "text-[#ECFDF5]" : "text-[#0F6855] dark:text-[#5EEAD4]"}`}>
                     ({cnt})
                   </span>
                 </button>
@@ -104,7 +104,6 @@ export function AdminIpLogTable({ days, topCountries, rows }: AdminIpLogTablePro
         )}
       </div>
 
-      {/* Pollwise Activity Log Filter Bar */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-2.5 pt-1">
         <div className="flex flex-wrap items-center gap-2 flex-1">
           <div className="relative flex-1 min-w-[200px] max-w-sm">
@@ -118,7 +117,7 @@ export function AdminIpLogTable({ days, topCountries, rows }: AdminIpLogTablePro
               }}
               placeholder="Cari IP, path, negara, atau akun..."
               aria-label="Cari log IP pengunjung"
-              className="w-full min-h-[42px] pl-9 pr-3 rounded-xl bg-[#FAF9F5] dark:bg-[#0C100F] border border-[#E5E3DB] dark:border-[#25302C] focus:border-[#117560] text-xs sm:text-sm text-[#101A17] dark:text-[#F2F7F4] placeholder:text-[#525E59] dark:placeholder:text-[#8CA098]"
+              className="w-full min-h-[42px] pl-9 pr-3 rounded-xl bg-[#FAF9F5] dark:bg-[#0C100F] border border-[#7B8C84] dark:border-[#62786F] focus:border-[#117560] text-xs sm:text-sm text-[#101A17] dark:text-[#F2F7F4] placeholder:text-[#525E59] dark:placeholder:text-[#8CA098]"
             />
           </div>
 
@@ -153,7 +152,7 @@ export function AdminIpLogTable({ days, topCountries, rows }: AdminIpLogTablePro
               setCountryFilter(e.target.value);
               setPage(1);
             }}
-            className="min-h-[42px] px-3 rounded-xl bg-[#FAF9F5] dark:bg-[#0C100F] border border-[#E5E3DB] dark:border-[#25302C] text-xs font-semibold text-[#101A17] dark:text-[#F2F7F4]"
+            className="min-h-[42px] px-3 rounded-xl bg-[#FAF9F5] dark:bg-[#0C100F] border border-[#7B8C84] dark:border-[#62786F] text-xs font-semibold text-[#101A17] dark:text-[#F2F7F4]"
           >
             <option value="ALL">Semua Negara ({rows.length})</option>
             {countryOptions.map(([c, cnt]) => (

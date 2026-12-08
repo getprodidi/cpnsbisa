@@ -481,10 +481,16 @@ export async function buildDuelStateDto(
   const opponentAnswers = parseAnswersJson(room.opponentAnswersJson);
   const myAnswers = isHost ? hostAnswers : isOpponent ? opponentAnswers : {};
 
-  // Only reveal opponent scores once viewer also finished or match is completed
-  const canSeeHostScore = room.status === "COMPLETED" || (isHost && Boolean(room.hostFinishedAt));
+  const isParticipantOrAdmin = isHost || isOpponent || viewerIsAdmin;
+  const showHostName = isParticipantOrAdmin || room.status === "WAITING";
+
+  // Only reveal scores to participants/admin once viewer also finished or match is completed
+  const canSeeHostScore =
+    isParticipantOrAdmin &&
+    (room.status === "COMPLETED" || (isHost && Boolean(room.hostFinishedAt)));
   const canSeeOppScore =
-    room.status === "COMPLETED" || (isOpponent && Boolean(room.opponentFinishedAt));
+    isParticipantOrAdmin &&
+    (room.status === "COMPLETED" || (isOpponent && Boolean(room.opponentFinishedAt)));
 
   const countdownRemainingMs =
     room.status === "COUNTDOWN" && room.countdownStartAt
@@ -509,13 +515,13 @@ export async function buildDuelStateDto(
     countdownRemainingMs,
     remainingSec,
     viewerRole,
-    winnerId: room.winnerId,
+    winnerId: isParticipantOrAdmin ? room.winnerId : null,
     rematchCode: isHost || isOpponent ? room.rematchCode : null,
     host: {
-      id: room.host.id,
-      name: room.host.name,
-      targetInstansi: room.host.targetInstansi,
-      answeredCount: room.hostAnsweredCount,
+      id: isParticipantOrAdmin ? room.host.id : "",
+      name: showHostName ? room.host.name : "Peserta 1",
+      targetInstansi: isParticipantOrAdmin ? room.host.targetInstansi : null,
+      answeredCount: isParticipantOrAdmin ? room.hostAnsweredCount : 0,
       finished: Boolean(room.hostFinishedAt),
       score: canSeeHostScore ? room.hostScore : null,
       maxScore: canSeeHostScore ? room.hostMaxScore : null,
@@ -524,10 +530,10 @@ export async function buildDuelStateDto(
     },
     opponent: room.opponent
       ? {
-          id: room.opponent.id,
-          name: room.opponent.name,
-          targetInstansi: room.opponent.targetInstansi,
-          answeredCount: room.opponentAnsweredCount,
+          id: isParticipantOrAdmin ? room.opponent.id : "",
+          name: isParticipantOrAdmin ? room.opponent.name : "Peserta 2",
+          targetInstansi: isParticipantOrAdmin ? room.opponent.targetInstansi : null,
+          answeredCount: isParticipantOrAdmin ? room.opponentAnsweredCount : 0,
           finished: Boolean(room.opponentFinishedAt),
           score: canSeeOppScore ? room.opponentScore : null,
           maxScore: canSeeOppScore ? room.opponentMaxScore : null,

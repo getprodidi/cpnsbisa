@@ -235,7 +235,6 @@ export default async function MemberDashboardPage() {
           );
         })()}
 
-        {/* Studyhall Header Row: Personal Greeting + Live Date / SKD Countdown Pill */}
         <header className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 pt-0.5">
           <div className="space-y-1 min-w-0">
             <h2 className="font-editorial text-2xl sm:text-[30px] font-bold text-[#101A17] dark:text-[#F2F7F4] tracking-[-0.02em] leading-tight">
@@ -266,9 +265,7 @@ export default async function MemberDashboardPage() {
           </div>
         </header>
 
-        {/* Studyhall Asymmetric Hero Row (7/5): Continue Learning Card + This Week Streak & Daily Mission Card */}
         <section className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5">
-          {/* Left (7 cols): Single unmistakable primary focus card */}
           <div className="lg:col-span-7 rounded-2xl bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] p-5 sm:p-6 flex flex-col justify-between gap-5">
             {activeResumableAttempt ? (
               <>
@@ -409,7 +406,6 @@ export default async function MemberDashboardPage() {
             )}
           </div>
 
-          {/* Right (5 cols): Studyhall Weekly Streak + Target Harian + Kuis Harian */}
           <div className="lg:col-span-5 rounded-2xl bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] p-5 sm:p-6 flex flex-col justify-between gap-4">
             <div className="space-y-4">
               <div className="flex items-center justify-between gap-2">
@@ -426,7 +422,6 @@ export default async function MemberDashboardPage() {
                 </span>
               </div>
 
-              {/* 7 Circular Day Pills (Studyhall rhythm) */}
               <div className="grid grid-cols-7 gap-1.5">
                 {last7Days.map((d) => (
                   <div
@@ -517,7 +512,6 @@ export default async function MemberDashboardPage() {
           </div>
         </section>
 
-        {/* Quiet 4-KPI Tabular Row (Pollwise / Shadcn Admin editorial density) */}
         <section aria-label="Ringkasan statistik belajar" className="grid grid-cols-2 xl:grid-cols-4 gap-3 sm:gap-4">
           <div className="bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] rounded-xl p-4 space-y-1.5">
             <div className="flex items-center justify-between gap-2">

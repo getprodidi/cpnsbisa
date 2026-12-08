@@ -17,7 +17,6 @@
     "jose": "^6.2.19",
     "next": "15.5.29",
     "pdf-lib": "^1.17.1",
-    "prisma": "^6.19.3",
     "qrcode": "^1.5.4",
     "react": "19.1.0",
     "react-dom": "19.1.0"
@@ -32,6 +31,7 @@
     "@types/react-dom": "^19",
     "eslint": "^9",
     "eslint-config-next": "15.5.29",
+    "prisma": "^6.19.3",
     "tailwindcss": "^4",
     "tsx": "^4.23.15",
     "typescript": "^5"

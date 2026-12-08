@@ -105,7 +105,6 @@ export function AdminTrafficAnalytics({
 
   return (
     <div className="space-y-5">
-      {/* Pollwise Quiet 4-KPI Tabular Cards */}
       <section aria-label="Ringkasan metrik admin" className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
         <div className="bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] rounded-xl p-4 space-y-1.5">
           <div className="flex items-center justify-between gap-2">
@@ -181,9 +180,7 @@ export function AdminTrafficAnalytics({
         </div>
       </section>
 
-      {/* Pollwise 2-Column Analytics Split: Stacked Proportion Bar (Left) + SVG Area Trend Chart (Right) */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
-        {/* Left (5 cols): Stacked Referrer Bar + Device Ratio */}
         <section className="lg:col-span-5 bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] rounded-2xl p-5 flex flex-col justify-between gap-5">
           <div className="space-y-4">
             <div>
@@ -201,7 +198,6 @@ export function AdminTrafficAnalytics({
               </p>
             ) : (
               <>
-                {/* Pollwise-style continuous stacked proportion bar */}
                 <div className="h-7 rounded-lg overflow-hidden flex bg-[#F3F2EC] dark:bg-[#1B2320] border border-[#E5E3DB] dark:border-[#25302C]">
                   {topReferrers.map(([ref, cnt], idx) => {
                     const share = referrerTotal > 0 ? (cnt / referrerTotal) * 100 : 0;
@@ -263,7 +259,6 @@ export function AdminTrafficAnalytics({
           </div>
         </section>
 
-        {/* Right (7 cols): Pollwise SVG Area/Line Trend Chart */}
         <section className="lg:col-span-7 bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] rounded-2xl p-5 space-y-4">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
@@ -412,9 +407,19 @@ export function AdminTrafficAnalytics({
                         width={colW}
                         height={chartStats.innerH}
                         fill="transparent"
+                        role="button"
+                        tabIndex={0}
+                        aria-label={`${pt.label}: ${pt.views.toLocaleString("id-ID")} pageviews, ${pt.visitors.toLocaleString("id-ID")} unique`}
                         className="cursor-pointer"
                         onMouseEnter={() => setHoveredIdx(idx)}
+                        onFocus={() => setHoveredIdx(idx)}
                         onClick={() => setHoveredIdx(idx)}
+                        onKeyDown={(e) => {
+                          if (e.key === "Enter" || e.key === " ") {
+                            e.preventDefault();
+                            setHoveredIdx(idx);
+                          }
+                        }}
                       />
                     </g>
                   );

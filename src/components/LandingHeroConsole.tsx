@@ -83,10 +83,9 @@ export function LandingHeroConsole({
             v2.9 / prod-2026
           </span>
         </div>
-        <div className="flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-[#172420] border border-[#28443C] shrink-0">
-          <span aria-hidden="true" className="w-1.5 h-1.5 rounded-full bg-[#5EEAD4]" />
+        <div className="flex items-center px-2 py-0.5 rounded-md bg-[#172420] border border-[#28443C] shrink-0">
           <span className="font-mono text-[10px] font-bold tracking-wider text-[#5EEAD4]">
-            LIVE • GRATIS
+            DATA 2026 • GRATIS
           </span>
         </div>
       </div>

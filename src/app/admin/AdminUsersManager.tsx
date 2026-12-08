@@ -183,7 +183,7 @@ export function AdminUsersManager({ currentAdminId, initialUsers }: AdminUsersMa
                 setPage(1);
               }}
               placeholder="Cari nama, email, IP..."
-              className="w-full min-h-[42px] px-3 rounded-xl bg-[#FAF9F5] dark:bg-[#0C100F] border border-[#E5E3DB] dark:border-[#25302C] focus:border-[#117560] text-xs sm:text-sm"
+              className="w-full min-h-[42px] px-3 rounded-xl bg-[#FAF9F5] dark:bg-[#0C100F] border border-[#7B8C84] dark:border-[#62786F] focus:border-[#117560] text-xs sm:text-sm"
             />
           </div>
         </div>

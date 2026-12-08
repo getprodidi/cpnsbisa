@@ -298,12 +298,10 @@ export default async function HomePage() {
         }}
       />
 
-      {/* Top header + Northline-style live BKN index strip */}
       <LandingNavbar isLoggedIn={Boolean(user)} isAdmin={user?.role === "ADMIN"} />
       <LandingCountdownStrip schedule={nasionalSchedule} bknTicker={bknTicker} />
 
       <main id="main-content">
-        {/* Hero warm editorial paper band with split Aether live console + 4-step workflow rail */}
         <section className="bg-[#FCFBF8] dark:bg-[#101514] bg-editorial-dots border-b border-[#E5E3DB] dark:border-[#25302C]">
           <div className="max-w-[1440px] 2xl:max-w-[1800px] mx-auto px-4 sm:px-6 lg:px-8 2xl:px-14 pt-6 pb-8 sm:pt-9 sm:pb-10 lg:pt-10 lg:pb-10 space-y-8 lg:space-y-9">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 xl:gap-10 2xl:gap-14 items-center">

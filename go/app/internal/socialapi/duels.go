@@ -538,8 +538,11 @@ func (h *Handler) buildDuelStateDTO(room *duelRoomRecord, viewerUserID string, v
 		myAnswers = oppAnswers
 	}
 
-	canSeeHostScore := room.status == "COMPLETED" || (isHost && room.hostFinishedAt.Valid)
-	canSeeOppScore := room.status == "COMPLETED" || (isOpponent && room.opponentFinishedAt.Valid)
+	isParticipantOrAdmin := isHost || isOpponent || viewerIsAdmin
+	showHostName := isParticipantOrAdmin || room.status == "WAITING"
+
+	canSeeHostScore := isParticipantOrAdmin && (room.status == "COMPLETED" || (isHost && room.hostFinishedAt.Valid))
+	canSeeOppScore := isParticipantOrAdmin && (room.status == "COMPLETED" || (isOpponent && room.opponentFinishedAt.Valid))
 
 	countdownRemMs := int64(0)
 	if room.status == "COUNTDOWN" && room.countdownStartAt.Valid {
@@ -576,11 +579,21 @@ func (h *Handler) buildDuelStateDTO(room *duelRoomRecord, viewerUserID string, v
 			oCorrect = room.opponentCorrectCount
 			oElapsed = room.opponentElapsedSec
 		}
+		oppID := ""
+		oppName := "Peserta 2"
+		var oppInst any
+		oppAnswered := 0
+		if isParticipantOrAdmin {
+			oppID = *room.opponentID
+			oppName = *room.opponentName
+			oppInst = room.opponentTargetInst
+			oppAnswered = room.opponentAnsweredCount
+		}
 		oppDTO = map[string]any{
-			"id":             *room.opponentID,
-			"name":           *room.opponentName,
-			"targetInstansi": room.opponentTargetInst,
-			"answeredCount":  room.opponentAnsweredCount,
+			"id":             oppID,
+			"name":           oppName,
+			"targetInstansi": oppInst,
+			"answeredCount":  oppAnswered,
 			"finished":       room.opponentFinishedAt.Valid,
 			"score":          oScore,
 			"maxScore":       oMaxScore,
@@ -608,6 +621,21 @@ func (h *Handler) buildDuelStateDTO(room *duelRoomRecord, viewerUserID string, v
 		label = room.subtestFilter
 	}
 
+	var winnerDTO any
+	hostID := ""
+	hostName := "Peserta 1"
+	var hostInst any
+	hostAnswered := 0
+	if showHostName {
+		hostName = room.hostName
+	}
+	if isParticipantOrAdmin {
+		winnerDTO = room.winnerID
+		hostID = room.hostID
+		hostInst = room.hostTargetInstansi
+		hostAnswered = room.hostAnsweredCount
+	}
+
 	return map[string]any{
 		"code":                 room.code,
 		"status":               room.status,
@@ -619,13 +647,13 @@ func (h *Handler) buildDuelStateDTO(room *duelRoomRecord, viewerUserID string, v
 		"countdownRemainingMs": countdownRemMs,
 		"remainingSec":         remainingSec,
 		"viewerRole":           viewerRole,
-		"winnerId":             room.winnerID,
+		"winnerId":             winnerDTO,
 		"rematchCode":          rematch,
 		"host": map[string]any{
-			"id":             room.hostID,
-			"name":           room.hostName,
-			"targetInstansi": room.hostTargetInstansi,
-			"answeredCount":  room.hostAnsweredCount,
+			"id":             hostID,
+			"name":           hostName,
+			"targetInstansi": hostInst,
+			"answeredCount":  hostAnswered,
 			"finished":       room.hostFinishedAt.Valid,
 			"score":          hostScore,
 			"maxScore":       hostMaxScore,

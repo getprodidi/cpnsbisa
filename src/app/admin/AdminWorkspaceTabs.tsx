@@ -93,7 +93,6 @@ export function AdminWorkspaceTabs({
 
   return (
     <div className="space-y-5">
-      {/* Pollwise Editorial Admin Header Bar */}
       <header className="flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div className="space-y-1.5 min-w-0">
           <div className="flex flex-wrap items-center gap-2.5">
@@ -139,7 +138,6 @@ export function AdminWorkspaceTabs({
         </div>
       </header>
 
-      {/* Real Workspace Tabs (replaces 10,000px vertical monolith) */}
       <div className="border-b border-[#E5E3DB] dark:border-[#25302C]">
         <div
           role="tablist"
@@ -183,7 +181,6 @@ export function AdminWorkspaceTabs({
         </div>
       </div>
 
-      {/* Active Workspace Panel */}
       <div role="tabpanel" aria-label={`Tab ${activeTab}`}>
         {panels[activeTab]}
       </div>

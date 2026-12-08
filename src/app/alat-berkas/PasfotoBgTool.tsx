@@ -533,6 +533,8 @@ export function PasfotoBgTool() {
                   <img
                     src={sourceUrl}
                     alt="Pratinjau foto asli sebelum ganti latar"
+                    width={300}
+                    height={400}
                     className="w-full h-full object-contain"
                   />
                 </div>
@@ -553,6 +555,8 @@ export function PasfotoBgTool() {
                     <img
                       src={outputUrl}
                       alt={`Hasil pasfoto berlatar ${bgKey}`}
+                      width={300}
+                      height={400}
                       className="w-full h-full object-contain"
                     />
                   )}

@@ -275,6 +275,8 @@ export function BedahTiuClient({
                   <img
                     src={`https://i.ytimg.com/vi/${activeMedia.youtubeId}/hqdefault.jpg`}
                     alt={activeEpisode.title}
+                    width={480}
+                    height={360}
                     className="w-full h-full object-cover opacity-90 group-hover:opacity-100 transition-opacity"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/25 to-transparent flex flex-col items-center justify-center p-5 text-center">
@@ -610,6 +612,8 @@ export function BedahTiuClient({
                       <img
                         src={media.posterUrl}
                         alt={ep.title}
+                        width={640}
+                        height={360}
                         loading="lazy"
                         onError={() =>
                           setPosterFailedSlugs((prev) => ({ ...prev, [ep.slug]: true }))
