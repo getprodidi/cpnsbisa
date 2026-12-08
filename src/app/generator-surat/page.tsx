@@ -9,9 +9,9 @@ import { GeneratorSuratClient } from "./GeneratorSuratClient";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Generator Surat Lamaran & Surat Pernyataan 5 Poin CPNS 2026 (PDF & Word) | CPNSbisa!",
+  title: "Generator Surat Resmi Instansi & Pernyataan CPNS 2026 (PDF & Word) | CPNSbisa!",
   description:
-    "Buat Surat Lamaran CPNS 2026, Surat Pernyataan 5 Poin BKN, dan Pernyataan Tidak Pindah 10 Tahun rapi siap e-Meterai. 100% diproses lokal di browser tanpa kirim NIK ke server.",
+    "Template resmi CPNS 2026 per instansi (BPK RI 9 Poin, Kejaksaan Jaksa 7 Poin, Kemendikdasmen Lampiran III), Draf Lamaran, Pernyataan 5 Poin BKN, dan direktori portal 23 instansi. 100% lokal di browser & siap e-Meterai bersih.",
   alternates: { canonical: "/generator-surat" },
 };
 
@@ -44,11 +44,12 @@ export default async function GeneratorSuratPage({ searchParams }: PageProps) {
               Alat Berkas SSCASN 2026 • Unduh PDF A4 &amp; Word (.doc)
             </p>
             <h1 className="font-editorial text-2xl sm:text-3xl font-bold tracking-[-0.015em] text-[#101A17] dark:text-[#F2F7F4]">
-              Generator Surat Lamaran &amp; Pernyataan 5 Poin
+              Generator Surat Resmi Instansi &amp; Pernyataan CPNS 2026
             </h1>
             <p className="text-sm text-[#3B4A45] dark:text-[#B3C3BC] max-w-2xl">
-              Susun berkas administrasi CPNS 2026 tanpa pusing merapikan margin Word, lengkap dengan
-              kotak e-Meterai Rp10.000.
+              Lengkapi berkas administrasi memakai redaksi resmi instansi 2026 (BPK RI, Kejaksaan RI,
+              Kemendikdasmen) atau draf standar BKN, dengan area tanda tangan &amp; e-Meterai bersih
+              tanpa kotak tercetak.
             </p>
           </section>
           {clientNode}
@@ -68,11 +69,12 @@ export default async function GeneratorSuratPage({ searchParams }: PageProps) {
                 Gratis tanpa login • 100% Lokal di Browser (Privasi Aman)
               </p>
               <h1 className="font-editorial text-3xl sm:text-4xl font-bold tracking-[-0.02em] text-[#101A17] dark:text-[#F2F7F4]">
-                Generator Surat Lamaran &amp; Pernyataan 5 Poin CPNS 2026
+                Generator Surat Resmi Instansi &amp; Pernyataan CPNS 2026
               </h1>
               <p className="text-sm sm:text-base text-[#3B4A45] dark:text-[#B3C3BC] leading-relaxed">
-                Buat surat lamaran, surat pernyataan 5 poin BKN, dan pernyataan tidak pindah 10
-                tahun berformat kertas A4 rapi siap bubuh e-Meterai.
+                Gunakan redaksi resmi 2026 per instansi (BPK RI 9 Poin, Kejaksaan Jaksa 7 Poin,
+                Kemendikdasmen Lampiran III), draf standar PerBKN 14/2018, dan cek status portal 23
+                instansi CPNS 2026. PDF A4 multi-halaman bersih siap e-Meterai.
               </p>
             </div>
           </div>
