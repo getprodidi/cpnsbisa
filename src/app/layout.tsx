@@ -47,6 +47,9 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "/",
   },
+  verification: {
+    google: "mnYFM-Jq2oQAsgSH29CzJGNmO8JYcKsGyKkzJy1lVj8",
+  },
   appleWebApp: {
     capable: true,
     title: "CPNSbisa!",
