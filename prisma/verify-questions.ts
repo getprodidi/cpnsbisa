@@ -130,6 +130,49 @@ async function verify() {
     }
   }
 
+  // Verify SKD 2026 HOTS Ekstrem Seri 2 package
+  const hotsSeri2 = await prisma.examPackage.findUnique({
+    where: { slug: "tryout-akbar-skd-2026-hots-seri-2" },
+    include: {
+      questions: {
+        include: { topic: { include: { subtest: true } }, options: { orderBy: { label: "asc" } } },
+      },
+    },
+  });
+  if (!hotsSeri2) {
+    failures.push("Missing tryout-akbar-skd-2026-hots-seri-2 package!");
+  } else {
+    const counts: Record<string, number> = {};
+    const uniq = new Set<string>();
+    const otherQuestions = await prisma.question.findMany({
+      where: { packageId: { not: hotsSeri2.id } },
+      select: { content: true, package: { select: { slug: true } } },
+    });
+    const otherMap = new Map<string, string>();
+    for (const oq of otherQuestions) {
+      otherMap.set(oq.content.trim().toLowerCase(), oq.package.slug);
+    }
+    for (const q of hotsSeri2.questions) {
+      const code = q.topic.subtest.code;
+      counts[code] = (counts[code] || 0) + 1;
+      if (q.topic.slug === "tiu-analogi") {
+        failures.push(`SKD 2026 HOTS Seri 2 #${q.orderNumber} illegally uses tiu-analogi`);
+      }
+      const key = q.content.trim().toLowerCase();
+      uniq.add(key);
+      const dupPkg = otherMap.get(key);
+      if (dupPkg) {
+        failures.push(`SKD 2026 HOTS Seri 2 #${q.orderNumber} duplicates ${dupPkg}`);
+      }
+    }
+    if (counts.TWK !== 30 || counts.TIU !== 35 || counts.TKP !== 45) {
+      failures.push(`SKD 2026 HOTS Seri 2 distribution wrong: ${JSON.stringify(counts)}`);
+    }
+    if (uniq.size !== hotsSeri2.questions.length) {
+      failures.push(`SKD 2026 HOTS Seri 2 has duplicate questions`);
+    }
+  }
+
   for (const slug of [
     "mini-drill-twk-wawasan",
     "mini-drill-tiu-penalaran",

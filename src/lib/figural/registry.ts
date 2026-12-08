@@ -6,6 +6,7 @@ import {
 } from "./data-visuals";
 import { SKD2026_VISUALS } from "./skd2026-visuals";
 import { SKD2026_HOTS_VISUALS } from "./skd2026-hots-visuals";
+import { SKD2026_HOTS_SERI2_VISUALS } from "./skd2026-hots-seri2-visuals";
 
 // Compact helper constructors for crystal-clear visual definitions
 const sh = (kind: ShapeKind, fill: ShapeFill = "black", rot?: number, size?: "xs" | "sm" | "md" | "lg", text?: string): ShapeSpec => ({
@@ -1344,6 +1345,11 @@ export function resolveQuestionVisual(content: string): QuestionVisualEntry | nu
     }
   }
   for (const entry of SKD2026_HOTS_VISUALS) {
+    if (lower.includes(entry.match)) {
+      return entry;
+    }
+  }
+  for (const entry of SKD2026_HOTS_SERI2_VISUALS) {
     if (lower.includes(entry.match)) {
       return entry;
     }
