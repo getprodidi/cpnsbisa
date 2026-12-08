@@ -24,6 +24,8 @@ export function AdminUsersManager({ currentAdminId, initialUsers }: AdminUsersMa
   const router = useRouter();
   const [users, setUsers] = useState(initialUsers);
   const [query, setQuery] = useState("");
+  const [roleFilter, setRoleFilter] = useState<"ALL" | "USER" | "ADMIN">("ALL");
+  const [page, setPage] = useState(1);
   const [resetTarget, setResetTarget] = useState<AdminUserRow | null>(null);
   const [newPassword, setNewPassword] = useState("");
   const [busyId, setBusyId] = useState<string | null>(null);
@@ -31,13 +33,20 @@ export function AdminUsersManager({ currentAdminId, initialUsers }: AdminUsersMa
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
-    if (!q) return users;
-    return users.filter((u) =>
-      `${u.name} ${u.email} ${u.role} ${u.lastIp || ""} ${u.targetFormasiName || ""}`
+    return users.filter((u) => {
+      if (roleFilter !== "ALL" && u.role !== roleFilter) return false;
+      if (!q) return true;
+      return `${u.name} ${u.email} ${u.role} ${u.lastIp || ""} ${u.targetFormasiName || ""}`
         .toLowerCase()
-        .includes(q)
-    );
-  }, [users, query]);
+        .includes(q);
+    });
+  }, [users, query, roleFilter]);
+
+  const PAGE_SIZE = 15;
+  const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+  const safePage = Math.min(page, totalPages);
+  const startIdx = (safePage - 1) * PAGE_SIZE;
+  const visibleUsers = filtered.slice(startIdx, startIdx + PAGE_SIZE);
 
   async function handleResetPassword(e: React.FormEvent) {
     e.preventDefault();
@@ -130,25 +139,53 @@ export function AdminUsersManager({ currentAdminId, initialUsers }: AdminUsersMa
 
   return (
     <section className="bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] rounded-2xl p-5 space-y-4">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
         <div>
           <h3 className="font-bold text-base">Daftar Akun Terdaftar ({users.length})</h3>
-          <p className="text-xs text-[#3B4A45] dark:text-[#9FB2AA]">
-            Cari peserta, reset kata sandi jika lupa, ubah role, atau hapus akun spam.
+          <p className="text-xs text-[#525E59] dark:text-[#9FB2AA]">
+            Cari peserta, filter role, reset kata sandi, ubah role, atau hapus akun spam.
           </p>
         </div>
-        <div className="w-full sm:w-64">
-          <label htmlFor="admin-user-search" className="sr-only">
-            Cari nama, email, atau IP
-          </label>
-          <input
-            id="admin-user-search"
-            type="search"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder="Cari nama, email, IP..."
-            className="w-full min-h-[44px] px-3 rounded-lg bg-[#F3F2EC] dark:bg-[#131917] border border-[#7B8C84] dark:border-[#62786F] text-xs sm:text-sm"
-          />
+        <div className="flex flex-wrap items-center gap-2">
+          <div
+            role="group"
+            aria-label="Filter role akun"
+            className="inline-flex p-1 rounded-xl bg-[#FAF9F5] dark:bg-[#0C100F] border border-[#E5E3DB] dark:border-[#25302C]"
+          >
+            {(["ALL", "USER", "ADMIN"] as const).map((r) => (
+              <button
+                key={r}
+                type="button"
+                onClick={() => {
+                  setRoleFilter(r);
+                  setPage(1);
+                }}
+                className={`min-h-[34px] px-2.5 rounded-lg text-xs font-semibold transition-colors ${
+                  roleFilter === r
+                    ? "bg-[#117560] text-white"
+                    : "text-[#525E59] dark:text-[#9FB2AA] hover:text-[#101A17] dark:hover:text-[#F2F7F4]"
+                }`}
+              >
+                {r === "ALL" ? "Semua" : r}
+              </button>
+            ))}
+          </div>
+          <div className="w-full sm:w-64">
+            <label htmlFor="admin-user-search" className="sr-only">
+              Cari nama, email, atau IP
+            </label>
+            <input
+              id="admin-user-search"
+              type="search"
+              value={query}
+              onChange={(e) => {
+                setQuery(e.target.value);
+                setPage(1);
+              }}
+              placeholder="Cari nama, email, IP..."
+              className="w-full min-h-[42px] px-3 rounded-xl bg-[#FAF9F5] dark:bg-[#0C100F] border border-[#E5E3DB] dark:border-[#25302C] focus:border-[#117560] text-xs sm:text-sm"
+            />
+          </div>
         </div>
       </div>
 
@@ -226,7 +263,7 @@ export function AdminUsersManager({ currentAdminId, initialUsers }: AdminUsersMa
               </tr>
             </thead>
             <tbody className="divide-y divide-[#E5E3DB] dark:divide-[#25302C]">
-              {filtered.map((u) => {
+              {visibleUsers.map((u) => {
                 const isSelf = u.id === currentAdminId;
                 return (
                   <tr key={u.id}>
@@ -300,6 +337,32 @@ export function AdminUsersManager({ currentAdminId, initialUsers }: AdminUsersMa
               })}
             </tbody>
           </table>
+        </div>
+      )}
+
+      {filtered.length > PAGE_SIZE && (
+        <div className="flex items-center justify-between gap-3 pt-3 border-t border-[#E5E3DB] dark:border-[#25302C]">
+          <span className="font-mono text-xs text-[#525E59] dark:text-[#9FB2AA] tabular-nums">
+            {startIdx + 1}-{Math.min(startIdx + PAGE_SIZE, filtered.length)} dari {filtered.length} akun · Hal {safePage}/{totalPages}
+          </span>
+          <div className="flex items-center gap-1.5">
+            <button
+              type="button"
+              disabled={safePage <= 1}
+              onClick={() => setPage((p) => Math.max(1, p - 1))}
+              className="min-h-[40px] px-3 rounded-lg border border-[#E5E3DB] dark:border-[#25302C] text-xs font-semibold disabled:opacity-40 hover:border-[#117560] transition-colors"
+            >
+              Sebelumnya
+            </button>
+            <button
+              type="button"
+              disabled={safePage >= totalPages}
+              onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
+              className="min-h-[40px] px-3 rounded-lg border border-[#E5E3DB] dark:border-[#25302C] text-xs font-semibold disabled:opacity-40 hover:border-[#117560] transition-colors"
+            >
+              Berikutnya
+            </button>
+          </div>
         </div>
       )}
     </section>
