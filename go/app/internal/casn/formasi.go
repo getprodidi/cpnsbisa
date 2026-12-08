@@ -1039,9 +1039,13 @@ func QueryCasnFormasi(params QueryFormasiParams) (*QueryFormasiResult, error) {
 	if limit > 50 {
 		limit = 50
 	}
+	const maxCasnPage = 100_000
 	page := params.Page
 	if page < 1 {
 		page = 1
+	}
+	if page > maxCasnPage {
+		page = maxCasnPage
 	}
 	start := (page - 1) * limit
 
@@ -1055,7 +1059,7 @@ func QueryCasnFormasi(params QueryFormasiParams) (*QueryFormasiResult, error) {
 		total = len(dataset.rows)
 		totalKebutuhan = dataset.facets.TotalKebutuhan
 		end := start + limit
-		if start < total {
+		if start >= 0 && start < total {
 			if end > total {
 				end = total
 			}
@@ -1150,7 +1154,7 @@ func QueryCasnFormasi(params QueryFormasiParams) (*QueryFormasiResult, error) {
 		}
 
 		total = len(filtered)
-		if start < total {
+		if start >= 0 && start < total {
 			end := start + limit
 			if end > total {
 				end = total

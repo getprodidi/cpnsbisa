@@ -54,7 +54,7 @@ func checkCasnRate(r *http.Request, prefix string, externalLimit int) ratelimit.
 	if ratelimit.IsDirectLoopback(r) {
 		return ratelimit.Check(prefix+":ssr-loopback", 600, 60*1000)
 	}
-	return ratelimit.Check(prefix+":"+ratelimit.GetClientIP(r), externalLimit, 60*1000)
+	return ratelimit.Check(prefix+":"+ratelimit.GetRateLimitIP(r), externalLimit, 60*1000)
 }
 
 func (h *Handler) HandleEvents(w http.ResponseWriter, r *http.Request) {
@@ -189,7 +189,7 @@ func (h *Handler) HandleFormasiSepi(w http.ResponseWriter, r *http.Request) {
 }
 
 func (h *Handler) HandleSuggest(w http.ResponseWriter, r *http.Request) {
-	ip := ratelimit.GetClientIP(r)
+	ip := ratelimit.GetRateLimitIP(r)
 	rate := ratelimit.Check("casn:suggest:ip:"+ip, 80, 60*1000)
 	if !rate.Allowed {
 		httpx.WriteJSON(w, h.sec, http.StatusTooManyRequests,
@@ -244,7 +244,7 @@ func (h *Handler) HandlePeluang(w http.ResponseWriter, r *http.Request) {
 }
 
 func (h *Handler) HandleTahapan(w http.ResponseWriter, r *http.Request) {
-	ip := ratelimit.GetClientIP(r)
+	ip := ratelimit.GetRateLimitIP(r)
 	rate := ratelimit.Check("casn:tahapan:"+ip, 40, 60*1000)
 	if !rate.Allowed {
 		httpx.WriteError(w, h.sec, http.StatusTooManyRequests, "Terlalu banyak permintaan. Coba lagi sebentar lagi.")

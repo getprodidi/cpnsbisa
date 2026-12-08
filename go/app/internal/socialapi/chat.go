@@ -196,7 +196,7 @@ func (h *Handler) fetchChatMessages(whereClause string, args []any, limit int) [
 func (h *Handler) handleChat(w http.ResponseWriter, r *http.Request) {
 	switch r.Method {
 	case http.MethodGet:
-		ip := ratelimit.GetClientIP(r)
+		ip := ratelimit.GetRateLimitIP(r)
 		rl := ratelimit.Check("chat-read:"+ip, 120, 60_000)
 		if !rl.Allowed {
 			httpx.WriteError(w, h.sec, http.StatusTooManyRequests, "Terlalu banyak permintaan.")
@@ -323,7 +323,7 @@ func (h *Handler) handleChat(w http.ResponseWriter, r *http.Request) {
 
 		isAdmin := dbRole == "ADMIN"
 		if !isAdmin {
-			ip := ratelimit.GetClientIP(r)
+			ip := ratelimit.GetRateLimitIP(r)
 			if !ratelimit.Check("chat-post-ip:"+ip, 25, 5*60_000).Allowed {
 				httpx.WriteError(w, h.sec, http.StatusTooManyRequests, "Terlalu banyak pesan dari jaringan ini. Coba beberapa menit lagi.")
 				return
@@ -553,7 +553,7 @@ func cleanSkbText(raw string, maxLen int) string {
 func (h *Handler) handleSkbRequests(w http.ResponseWriter, r *http.Request) {
 	switch r.Method {
 	case http.MethodGet:
-		ip := ratelimit.GetClientIP(r)
+		ip := ratelimit.GetRateLimitIP(r)
 		if !ratelimit.Check("skb-req-get:"+ip, 90, 60_000).Allowed {
 			httpx.WriteError(w, h.sec, http.StatusTooManyRequests, "Terlalu banyak permintaan.")
 			return
@@ -666,7 +666,7 @@ func (h *Handler) handleSkbRequests(w http.ResponseWriter, r *http.Request) {
 		}
 		isAdmin := dbRole == "ADMIN"
 		if !isAdmin {
-			ip := ratelimit.GetClientIP(r)
+			ip := ratelimit.GetRateLimitIP(r)
 			if !ratelimit.Check("skb-req-post-ip:"+ip, 12, 24*60*60*1000).Allowed {
 				httpx.WriteError(w, h.sec, http.StatusTooManyRequests, "Terlalu banyak request dari jaringan ini. Coba lagi besok.")
 				return

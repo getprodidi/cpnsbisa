@@ -1231,7 +1231,7 @@ func normalizeVideoStorageValue(raw string) string {
 		return ""
 	}
 	if strings.HasPrefix(strings.ToLower(input), "https://") {
-		if u, err := url.Parse(input); err == nil {
+		if u, err := url.Parse(input); err == nil && u.User == nil {
 			host := strings.ToLower(u.Hostname())
 			if host != "" && !isPrivateOrLocalHost(host) && reDirectVidExt.MatchString(u.Path) {
 				return u.String()

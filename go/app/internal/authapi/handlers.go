@@ -92,7 +92,8 @@ func (h *Handler) handleLogin(w http.ResponseWriter, r *http.Request) {
 	}
 
 	ip := ratelimit.GetClientIP(r)
-	ipLimit := ratelimit.Check("login:ip:"+ip, 15, loginWindowMs)
+	rlIP := ratelimit.NormalizeIPForRateLimit(ip)
+	ipLimit := ratelimit.Check("login:ip:"+rlIP, 15, loginWindowMs)
 	if !ipLimit.Allowed {
 		httpx.WriteError(w, h.sec, http.StatusTooManyRequests,
 			"Terlalu banyak percobaan masuk. Coba lagi beberapa menit lagi.",
@@ -113,7 +114,7 @@ func (h *Handler) handleLogin(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	ipFailKey := "login:fail-ip:" + email + ":" + ip
+	ipFailKey := "login:fail-ip:" + email + ":" + rlIP
 	accountFailKey := "login:fail-account:" + email
 
 	ipFailCnt, ipFailRetry := ratelimit.Peek(ipFailKey)
@@ -124,7 +125,7 @@ func (h *Handler) handleLogin(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	accFailCnt, accFailRetry := ratelimit.Peek(accountFailKey)
-	if accFailCnt >= failLimitPerAccount && ipFailCnt > 0 {
+	if accFailCnt >= failLimitPerAccount {
 		httpx.WriteError(w, h.sec, http.StatusTooManyRequests,
 			"Terlalu banyak percobaan pada akun ini. Tunggu beberapa menit sebelum mencoba lagi.",
 			map[string]string{"Retry-After": strconv.Itoa(accFailRetry)})
@@ -150,6 +151,7 @@ func (h *Handler) handleLogin(w http.ResponseWriter, r *http.Request) {
 	}
 
 	ratelimit.Reset(ipFailKey)
+	ratelimit.Reset(accountFailKey)
 	_, _ = h.db.Exec(`UPDATE User SET lastLoginIp = ?, updatedAt = ? WHERE id = ?`, ip, db.NowMillis(), id)
 
 	_ = h.auth.SetSessionCookie(w, r, auth.SessionPayload{
@@ -176,7 +178,7 @@ func (h *Handler) handleRegister(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	ip := ratelimit.GetClientIP(r)
+	ip := ratelimit.GetRateLimitIP(r)
 	ipLimit := ratelimit.Check("register:ip:"+ip, 5, 15*60*1000)
 	if !ipLimit.Allowed {
 		httpx.WriteError(w, h.sec, http.StatusTooManyRequests,
@@ -285,7 +287,7 @@ func (h *Handler) handleLogout(w http.ResponseWriter, r *http.Request) {
 		httpx.WriteMethodNotAllowed(w, h.sec)
 		return
 	}
-	rl := ratelimit.Check("logout:ip:"+ratelimit.GetClientIP(r), 30, 60*1000)
+	rl := ratelimit.Check("logout:ip:"+ratelimit.GetRateLimitIP(r), 30, 60*1000)
 	if !rl.Allowed {
 		httpx.WriteError(w, h.sec, http.StatusTooManyRequests, "Terlalu banyak permintaan keluar.",
 			map[string]string{"Retry-After": strconv.Itoa(rl.RetryAfterSec)})

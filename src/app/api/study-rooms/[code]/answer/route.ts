@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { getSessionUser } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { parseAnswersJson, parseQuestionIdsJson } from "@/lib/duel";
-import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
+import { checkRateLimit, getRateLimitIp } from "@/lib/rate-limit";
 import { normalizeDuelCode, syncStudyRoomLifecycle } from "@/lib/study-room";
 
 export const dynamic = "force-dynamic";
@@ -16,7 +16,7 @@ export async function POST(
     return NextResponse.json({ error: "Silakan masuk terlebih dahulu." }, { status: 401 });
   }
 
-  const ip = getClientIp(request);
+  const ip = getRateLimitIp(request);
   const rate = checkRateLimit({
     key: `studyroom:answer:${user.id}:${ip}`,
     limit: 120,
@@ -78,13 +78,16 @@ export async function POST(
   const currentAnswers = parseAnswersJson(participant.answersJson);
   currentAnswers[questionId] = optionId;
 
-  await prisma.studyRoomParticipant.update({
-    where: { id: participant.id },
+  const updated = await prisma.studyRoomParticipant.updateMany({
+    where: { id: participant.id, finishedAt: null },
     data: {
       answersJson: JSON.stringify(currentAnswers),
       answeredCount: Object.keys(currentAnswers).length,
     },
   });
+  if (updated.count === 0) {
+    return NextResponse.json({ error: "Jawabanmu sudah dikumpulkan." }, { status: 409 });
+  }
 
   return NextResponse.json({
     ok: true,

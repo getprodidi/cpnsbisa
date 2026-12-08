@@ -443,7 +443,7 @@ func sampleBalanced(rows []ExamQuestionFull, count int) []ExamQuestionFull {
 func (h *Handler) handleDiagnostik(w http.ResponseWriter, r *http.Request) {
 	switch r.Method {
 	case http.MethodGet:
-		ip := ratelimit.GetClientIP(r)
+		ip := ratelimit.GetRateLimitIP(r)
 		rate := ratelimit.Check("diagnostik:get:"+ip, 20, 5*60*1000)
 		if !rate.Allowed {
 			httpx.WriteError(w, h.sec, http.StatusTooManyRequests,
@@ -550,7 +550,7 @@ func (h *Handler) handleDiagnostik(w http.ResponseWriter, r *http.Request) {
 		}, nil)
 
 	case http.MethodPost:
-		ip := ratelimit.GetClientIP(r)
+		ip := ratelimit.GetRateLimitIP(r)
 		rate := ratelimit.Check("diagnostik:post:"+ip, 20, 5*60*1000)
 		if !rate.Allowed {
 			httpx.WriteError(w, h.sec, http.StatusTooManyRequests,

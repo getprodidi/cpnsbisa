@@ -1,4 +1,5 @@
 import { prisma } from "./prisma";
+import { getLockedQuestionFilters } from "./question-guard";
 import {
   DUEL_SUBTESTS,
   DUEL_SUBTEST_LABELS,
@@ -90,9 +91,12 @@ export async function syncStudyRoomLifecycle(roomId: string) {
   const now = Date.now();
 
   if (room.status === "WAITING" && room.expiresAt && room.expiresAt.getTime() < now) {
-    return prisma.studyRoom.update({
-      where: { id: room.id },
+    await prisma.studyRoom.updateMany({
+      where: { id: room.id, status: "WAITING" },
       data: { status: "EXPIRED" },
+    });
+    return prisma.studyRoom.findUnique({
+      where: { id: room.id },
       include: { participants: true },
     });
   }
@@ -116,8 +120,8 @@ export async function syncStudyRoomLifecycle(roomId: string) {
             Math.max(1, Math.round((Math.min(now, deadlineMs) - room.startedAt.getTime()) / 1000))
           );
 
-          await prisma.studyRoomParticipant.update({
-            where: { id: participant.id },
+          await prisma.studyRoomParticipant.updateMany({
+            where: { id: participant.id, finishedAt: null },
             data: {
               score: evaluated.score,
               maxScore: evaluated.maxScore,
@@ -130,9 +134,12 @@ export async function syncStudyRoomLifecycle(roomId: string) {
         }
       }
 
-      return prisma.studyRoom.update({
-        where: { id: room.id },
+      await prisma.studyRoom.updateMany({
+        where: { id: room.id, status: "IN_PROGRESS" },
         data: { status: "COMPLETED" },
+      });
+      return prisma.studyRoom.findUnique({
+        where: { id: room.id },
         include: { participants: true },
       });
     }
@@ -192,7 +199,8 @@ export interface StudyRoomStatePayload {
 
 export async function getStudyRoomStateForUser(
   rawCode: string,
-  userId: string
+  userId: string,
+  isAdmin = false
 ): Promise<StudyRoomStatePayload | null> {
   const code = normalizeDuelCode(rawCode);
   if (!code) return null;
@@ -272,21 +280,35 @@ export async function getStudyRoomStateForUser(
   let questions: StudyRoomStatePayload["questions"] = [];
   if (isParticipant && (room.status === "IN_PROGRESS" || room.status === "COMPLETED")) {
     const questionIds = parseQuestionIdsJson(room.questionIdsJson);
-    const loaded = await loadOrderedDuelQuestions(questionIds);
     const revealAnswers = room.status === "COMPLETED";
+    const [loaded, locks] = await Promise.all([
+      loadOrderedDuelQuestions(questionIds),
+      revealAnswers && !isAdmin
+        ? getLockedQuestionFilters(userId)
+        : Promise.resolve({
+            lockedPackageIds: new Set<string>(),
+            lockedQuestionIds: new Set<string>(),
+          }),
+    ]);
 
-    questions = loaded.map((q) => ({
-      id: q.id,
-      content: q.content,
-      topicName: q.topic.name,
-      subtestCode: q.topic.subtest.code,
-      options: q.options.map((o) =>
-        revealAnswers
-          ? { id: o.id, label: o.label, content: o.content, scoreWeight: o.scoreWeight }
-          : { id: o.id, label: o.label, content: o.content }
-      ),
-      ...(revealAnswers ? { explanation: q.explanation } : {}),
-    }));
+    questions = loaded.map((q) => {
+      const canReveal =
+        revealAnswers &&
+        !locks.lockedPackageIds.has(q.packageId) &&
+        !locks.lockedQuestionIds.has(q.id);
+      return {
+        id: q.id,
+        content: q.content,
+        topicName: q.topic.name,
+        subtestCode: q.topic.subtest.code,
+        options: q.options.map((o) =>
+          canReveal
+            ? { id: o.id, label: o.label, content: o.content, scoreWeight: o.scoreWeight }
+            : { id: o.id, label: o.label, content: o.content }
+        ),
+        ...(canReveal ? { explanation: q.explanation } : {}),
+      };
+    });
   }
 
   return {

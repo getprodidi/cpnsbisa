@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { isDirectVideoUrl } from "@/lib/youtube";
+import { extractDirectVideoUrl, extractYoutubeId } from "@/lib/youtube";
 
 export interface PublicTutorialVideo {
   id: string;
@@ -59,6 +59,9 @@ export function LandingVideoGuideSection({
   const [playingId, setPlayingId] = useState<string | null>(null);
 
   const activeVideo = videos[selectedIdx] || videos[0] || null;
+  const activeDirectUrl = activeVideo ? extractDirectVideoUrl(activeVideo.youtubeId) : null;
+  const activeYoutubeId =
+    activeVideo && !activeDirectUrl ? extractYoutubeId(activeVideo.youtubeId) : null;
   const guideSteps = buildGuideSteps(materialCount, skdDrillCount);
 
   return (
@@ -95,32 +98,32 @@ export function LandingVideoGuideSection({
           {/* Primary Lite YouTube or Cloudflare R2 MP4 Player */}
           <div className="lg:col-span-8 rounded-2xl overflow-hidden bg-[#131917] border border-[#25302C]">
             <div className="relative w-full aspect-video bg-black">
-              {isDirectVideoUrl(activeVideo.youtubeId) ? (
+              {activeDirectUrl ? (
                 <video
-                  key={activeVideo.youtubeId}
-                  src={activeVideo.youtubeId}
+                  key={activeDirectUrl}
+                  src={activeDirectUrl}
                   controls
                   playsInline
                   preload="metadata"
                   className="absolute inset-0 w-full h-full object-contain bg-black"
                 />
-              ) : playingId === activeVideo.youtubeId ? (
+              ) : activeYoutubeId && playingId === activeYoutubeId ? (
                 <iframe
                   title={activeVideo.title}
-                  src={`https://www.youtube-nocookie.com/embed/${activeVideo.youtubeId}?autoplay=1&rel=0`}
+                  src={`https://www.youtube-nocookie.com/embed/${activeYoutubeId}?autoplay=1&rel=0`}
                   className="absolute inset-0 w-full h-full"
                   allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                   allowFullScreen
                 />
-              ) : (
+              ) : activeYoutubeId ? (
                 <button
                   type="button"
-                  onClick={() => setPlayingId(activeVideo.youtubeId)}
+                  onClick={() => setPlayingId(activeYoutubeId)}
                   aria-label={`Putar video ${activeVideo.title}`}
                   className="group relative w-full h-full block text-left"
                 >
                   <img
-                    src={`https://i.ytimg.com/vi/${activeVideo.youtubeId}/hqdefault.jpg`}
+                    src={`https://i.ytimg.com/vi/${activeYoutubeId}/hqdefault.jpg`}
                     alt={activeVideo.title}
                     width={480}
                     height={360}
@@ -143,6 +146,10 @@ export function LandingVideoGuideSection({
                     </span>
                   </div>
                 </button>
+              ) : (
+                <div className="w-full h-full flex items-center justify-center text-xs text-slate-300 px-6 text-center">
+                  Sumber video sedang dalam pembaruan.
+                </div>
               )}
             </div>
             <div className="p-5 text-white space-y-1">
@@ -164,6 +171,8 @@ export function LandingVideoGuideSection({
                 </p>
                 {videos.map((v, idx) => {
                   const isSelected = idx === selectedIdx;
+                  const itemDirect = extractDirectVideoUrl(v.youtubeId);
+                  const itemYtId = itemDirect ? null : extractYoutubeId(v.youtubeId);
                   return (
                     <button
                       key={v.id}
@@ -178,19 +187,23 @@ export function LandingVideoGuideSection({
                           : "bg-transparent border-transparent hover:bg-[#FAF9F5] dark:hover:bg-[#1B2320]/60"
                       }`}
                     >
-                      {isDirectVideoUrl(v.youtubeId) ? (
+                      {itemDirect ? (
                         <div className="w-20 h-14 rounded-xl shrink-0 bg-[#101A17] border border-[#25302C] flex items-center justify-center font-mono text-[10px] font-bold text-[#5EEAD4]">
                           R2 MP4
                         </div>
-                      ) : (
+                      ) : itemYtId ? (
                         <img
-                          src={`https://i.ytimg.com/vi/${v.youtubeId}/hqdefault.jpg`}
+                          src={`https://i.ytimg.com/vi/${itemYtId}/hqdefault.jpg`}
                           alt={v.title}
                           width={160}
                           height={112}
                           loading="lazy"
                           className="w-20 h-14 object-cover rounded-xl shrink-0 bg-slate-900"
                         />
+                      ) : (
+                        <div className="w-20 h-14 rounded-xl shrink-0 bg-[#101A17] border border-[#25302C] flex items-center justify-center font-mono text-[10px] font-bold text-[#9FB2AA]">
+                          VIDEO
+                        </div>
                       )}
                       <div className="min-w-0">
                         <p className="text-[11px] font-semibold text-[#0F6855] dark:text-[#6EE0CC]">

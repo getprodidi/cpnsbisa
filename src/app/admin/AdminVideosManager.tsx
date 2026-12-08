@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { isDirectVideoUrl } from "@/lib/youtube";
+import { extractDirectVideoUrl, extractYoutubeId } from "@/lib/youtube";
 
 export interface AdminVideoItem {
   id: string;
@@ -224,26 +224,31 @@ export function AdminVideosManager({ initialItems }: { initialItems: AdminVideoI
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
           {items.map((v) => {
-            const isMp4 = isDirectVideoUrl(v.youtubeId);
+            const directUrl = extractDirectVideoUrl(v.youtubeId);
+            const safeYtId = directUrl ? null : extractYoutubeId(v.youtubeId);
             return (
             <div
               key={v.id}
               className="flex gap-3 p-3 rounded-xl border border-[#E5E3DB] dark:border-[#25302C] bg-[#FAF9F5] dark:bg-[#131917]"
             >
-              {isMp4 ? (
+              {directUrl ? (
                 <div className="w-28 h-20 rounded-lg shrink-0 bg-[#101A17] border border-[#25302C] flex flex-col items-center justify-center text-center px-2">
                   <span className="font-mono text-[10px] font-bold text-[#5EEAD4]">R2 MP4</span>
                   <span className="text-[10px] text-[#9FB2AA] mt-0.5">{v.duration}</span>
                 </div>
-              ) : (
+              ) : safeYtId ? (
                 <img
-                  src={`https://i.ytimg.com/vi/${v.youtubeId}/hqdefault.jpg`}
+                  src={`https://i.ytimg.com/vi/${safeYtId}/hqdefault.jpg`}
                   alt={v.title}
                   width={224}
                   height={160}
                   loading="lazy"
                   className="w-28 h-20 object-cover rounded-lg shrink-0 bg-slate-900"
                 />
+              ) : (
+                <div className="w-28 h-20 rounded-lg shrink-0 bg-[#101A17] border border-[#25302C] flex items-center justify-center text-center px-2">
+                  <span className="font-mono text-[10px] font-bold text-[#9FB2AA]">VIDEO</span>
+                </div>
               )}
               <div className="min-w-0 flex-1 flex flex-col justify-between gap-1.5">
                 <div>
@@ -268,7 +273,7 @@ export function AdminVideosManager({ initialItems }: { initialItems: AdminVideoI
                     {v.title}
                   </p>
                   <p className="text-[11px] font-mono text-[#3B4A45] dark:text-[#9FB2AA] truncate">
-                    {isMp4 ? v.youtubeId : `youtu.be/${v.youtubeId}`}
+                    {directUrl ? directUrl : safeYtId ? `youtu.be/${safeYtId}` : v.youtubeId}
                   </p>
                 </div>
                 <div className="flex items-center gap-2">

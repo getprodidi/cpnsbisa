@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getSessionUser } from "@/lib/auth";
-import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
+import { checkRateLimit, getRateLimitIp } from "@/lib/rate-limit";
 import { getStudyRoomStateForUser } from "@/lib/study-room";
 
 export const dynamic = "force-dynamic";
@@ -14,7 +14,7 @@ export async function GET(
     return NextResponse.json({ error: "Silakan masuk untuk mengakses ruang mabar." }, { status: 401 });
   }
 
-  const ip = getClientIp(request);
+  const ip = getRateLimitIp(request);
   const rate = checkRateLimit({
     key: `studyroom:get:${user.id}:${ip}`,
     limit: 90,
@@ -28,7 +28,7 @@ export async function GET(
   }
 
   const { code } = await context.params;
-  const state = await getStudyRoomStateForUser(code, user.id);
+  const state = await getStudyRoomStateForUser(code, user.id, user.role === "ADMIN");
   if (!state) {
     return NextResponse.json({ error: "Kode ruang mabar tidak ditemukan." }, { status: 404 });
   }

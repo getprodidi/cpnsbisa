@@ -115,7 +115,7 @@ func (h *Handler) syncStudyRoomLifecycle(roomID string) *studyRoomRow {
 	nowMs := time.Now().UnixMilli()
 
 	if room.status == "WAITING" && room.expiresAt.Valid && room.expiresAt.Time.UnixMilli() < nowMs {
-		_, _ = h.db.Exec(`UPDATE StudyRoom SET status = 'EXPIRED', updatedAt = ? WHERE id = ?`, nowMs, room.id)
+		_, _ = h.db.Exec(`UPDATE StudyRoom SET status = 'EXPIRED', updatedAt = ? WHERE id = ? AND status = 'WAITING'`, nowMs, room.id)
 		return h.loadStudyRoomByID(room.id)
 	}
 
@@ -149,11 +149,11 @@ func (h *Handler) syncStudyRoomLifecycle(roomID string) *studyRoomRow {
 					_, _ = h.db.Exec(`
 						UPDATE StudyRoomParticipant
 						SET score = ?, maxScore = ?, correctCount = ?, answeredCount = ?, elapsedSec = ?, finishedAt = ?
-						WHERE id = ?
+						WHERE id = ? AND finishedAt IS NULL
 					`, score, maxScore, correctCount, len(answers), el, endCapMs, p.id)
 				}
 			}
-			_, _ = h.db.Exec(`UPDATE StudyRoom SET status = 'COMPLETED', updatedAt = ? WHERE id = ?`, nowMs, room.id)
+			_, _ = h.db.Exec(`UPDATE StudyRoom SET status = 'COMPLETED', updatedAt = ? WHERE id = ? AND status = 'IN_PROGRESS'`, nowMs, room.id)
 			return h.loadStudyRoomByID(room.id)
 		}
 	}
@@ -168,7 +168,7 @@ func (h *Handler) handleStudyRooms(w http.ResponseWriter, r *http.Request) {
 			httpx.WriteError(w, h.sec, http.StatusUnauthorized, "Silakan masuk untuk melihat ruang mabar.")
 			return
 		}
-		ip := ratelimit.GetClientIP(r)
+		ip := ratelimit.GetRateLimitIP(r)
 		rate := ratelimit.Check("studyroom:list:"+user.ID+":"+ip, 60, 60*1000)
 		if !rate.Allowed {
 			httpx.WriteError(w, h.sec, http.StatusTooManyRequests,
@@ -231,7 +231,7 @@ func (h *Handler) handleStudyRooms(w http.ResponseWriter, r *http.Request) {
 			httpx.WriteError(w, h.sec, http.StatusUnauthorized, "Silakan masuk untuk membuat ruang mabar.")
 			return
 		}
-		ip := ratelimit.GetClientIP(r)
+		ip := ratelimit.GetRateLimitIP(r)
 		if !ratelimit.Check("studyroom:create:"+user.ID+":"+ip, 12, 10*60*1000).Allowed {
 			httpx.WriteError(w, h.sec, http.StatusTooManyRequests, "Terlalu banyak ruang dibuat. Tunggu beberapa menit sebelum membuat lagi.")
 			return
@@ -316,7 +316,7 @@ func (h *Handler) handleStudyRoomByCode(w http.ResponseWriter, r *http.Request) 
 		httpx.WriteError(w, h.sec, http.StatusUnauthorized, "Silakan masuk untuk mengakses ruang mabar.")
 		return
 	}
-	ip := ratelimit.GetClientIP(r)
+	ip := ratelimit.GetRateLimitIP(r)
 	rate := ratelimit.Check("studyroom:get:"+user.ID+":"+ip, 90, 60*1000)
 	if !rate.Allowed {
 		httpx.WriteError(w, h.sec, http.StatusTooManyRequests,
@@ -520,7 +520,7 @@ func (h *Handler) handleStudyRoomJoin(w http.ResponseWriter, r *http.Request) {
 		httpx.WriteError(w, h.sec, http.StatusUnauthorized, "Silakan masuk untuk bergabung ke ruang mabar.")
 		return
 	}
-	ip := ratelimit.GetClientIP(r)
+	ip := ratelimit.GetRateLimitIP(r)
 	rate := ratelimit.Check("studyroom:join:"+user.ID+":"+ip, 20, 5*60*1000)
 	if !rate.Allowed {
 		httpx.WriteError(w, h.sec, http.StatusTooManyRequests,
@@ -605,7 +605,7 @@ func (h *Handler) handleStudyRoomStart(w http.ResponseWriter, r *http.Request) {
 		httpx.WriteError(w, h.sec, http.StatusUnauthorized, "Silakan masuk terlebih dahulu.")
 		return
 	}
-	ip := ratelimit.GetClientIP(r)
+	ip := ratelimit.GetRateLimitIP(r)
 	rate := ratelimit.Check("studyroom:start:"+user.ID+":"+ip, 15, 5*60*1000)
 	if !rate.Allowed {
 		httpx.WriteError(w, h.sec, http.StatusTooManyRequests,
@@ -654,7 +654,7 @@ func (h *Handler) handleStudyRoomAnswer(w http.ResponseWriter, r *http.Request) 
 		httpx.WriteError(w, h.sec, http.StatusUnauthorized, "Silakan masuk terlebih dahulu.")
 		return
 	}
-	ip := ratelimit.GetClientIP(r)
+	ip := ratelimit.GetRateLimitIP(r)
 	rate := ratelimit.Check("studyroom:answer:"+user.ID+":"+ip, 120, 60*1000)
 	if !rate.Allowed {
 		httpx.WriteError(w, h.sec, http.StatusTooManyRequests,
@@ -723,8 +723,16 @@ func (h *Handler) handleStudyRoomAnswer(w http.ResponseWriter, r *http.Request) 
 	curAns := parseAnswersJSON(part.answersJSON)
 	curAns[questionID] = optionID
 	ansBytes, _ := json.Marshal(curAns)
-	_, _ = h.db.Exec(`UPDATE StudyRoomParticipant SET answersJson = ?, answeredCount = ? WHERE id = ?`,
+	res, err := h.db.Exec(`UPDATE StudyRoomParticipant SET answersJson = ?, answeredCount = ? WHERE id = ? AND finishedAt IS NULL`,
 		string(ansBytes), len(curAns), part.id)
+	if err != nil {
+		httpx.WriteError(w, h.sec, http.StatusInternalServerError, "Gagal menyimpan jawaban.")
+		return
+	}
+	if n, _ := res.RowsAffected(); n == 0 {
+		httpx.WriteError(w, h.sec, http.StatusConflict, "Jawabanmu sudah dikumpulkan.")
+		return
+	}
 	httpx.WriteJSON(w, h.sec, http.StatusOK, map[string]any{"ok": true, "answeredCount": len(curAns)}, nil)
 }
 
@@ -738,7 +746,7 @@ func (h *Handler) handleStudyRoomSubmit(w http.ResponseWriter, r *http.Request) 
 		httpx.WriteError(w, h.sec, http.StatusUnauthorized, "Silakan masuk terlebih dahulu.")
 		return
 	}
-	ip := ratelimit.GetClientIP(r)
+	ip := ratelimit.GetRateLimitIP(r)
 	rate := ratelimit.Check("studyroom:submit:"+user.ID+":"+ip, 20, 5*60*1000)
 	if !rate.Allowed {
 		httpx.WriteError(w, h.sec, http.StatusTooManyRequests,

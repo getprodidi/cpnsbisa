@@ -1,13 +1,13 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
-import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
+import { checkRateLimit, getRateLimitIp } from "@/lib/rate-limit";
 import { stripUnsafeControlChars } from "@/lib/chat-moderation";
 
 const ALLOWED_CATEGORIES = new Set(["SARAN", "BUG", "PERTANYAAN", "LAINNYA"]);
 
 export async function POST(req: Request) {
   try {
-    const ip = getClientIp(req);
+    const ip = getRateLimitIp(req);
     const rate = checkRateLimit({
       key: `contact:ip:${ip}`,
       limit: 5,

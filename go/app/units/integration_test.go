@@ -743,4 +743,63 @@ func TestSecurityHardening_AuditRegressions(t *testing.T) {
 	if rec.Code != 500 {
 		t.Fatalf("expected 500 when production JWT_SECRET < 32 chars for /api/diagnostik, got %d", rec.Code)
 	}
+
+	// Regression: huge page numbers must not trigger signed integer overflow panic in QueryCasnFormasi.
+	for _, path := range []string{
+		"/api/casn/formasi?page=999999999999999999&limit=50",
+		"/api/casn/formasi?q=pranata&page=999999999999999999&limit=50",
+	} {
+		w := env.req("GET", path, nil, nil, nil)
+		if w.Code != 200 {
+			t.Fatalf("huge page query %s expected 200, got %d body=%s", path, w.Code, w.Body.String())
+		}
+		if items, ok := decodeMap(t, w)["items"].([]any); !ok || len(items) != 0 {
+			t.Fatalf("huge page query %s expected empty items slice, got %v", path, items)
+		}
+	}
+
+	// Regression: IPv6 addresses in the same /64 must share a single rate-limit bucket, and
+	// IPv4-mapped IPv6 must unwrap to canonical IPv4.
+	k1 := ratelimit.NormalizeIPForRateLimit("2001:db8:abcd:0012::1")
+	k2 := ratelimit.NormalizeIPForRateLimit("2001:0db8:abcd:12:ffff:9999::2")
+	if k1 != k2 || !strings.HasSuffix(k1, "/64") {
+		t.Fatalf("expected matching /64 bucket keys, got %q vs %q", k1, k2)
+	}
+	if got := ratelimit.NormalizeIPForRateLimit("::ffff:203.0.113.7"); got != "203.0.113.7" {
+		t.Fatalf("expected canonical IPv4 203.0.113.7, got %q", got)
+	}
+
+	// Verify IPv6 host-suffix rotation hits login per-IP/prefix fail limit after 5 attempts.
+	ratelimit.ResetAll()
+	for i := 1; i <= 5; i++ {
+		hdr := map[string]string{"X-Real-Ip": "2001:db8:feed:1::" + string(rune('0'+i))}
+		w := env.req("POST", "/api/auth/login", map[string]any{
+			"email":    "ipv6.audit@example.com",
+			"password": "WrongPassword123!",
+		}, nil, hdr)
+		if w.Code != 401 {
+			t.Fatalf("ipv6 attempt %d expected 401, got %d", i, w.Code)
+		}
+	}
+	wIPv6Blocked := env.req("POST", "/api/auth/login", map[string]any{
+		"email":    "ipv6.audit@example.com",
+		"password": "WrongPassword123!",
+	}, nil, map[string]string{"X-Real-Ip": "2001:db8:feed:1:aaaa::99"})
+	if wIPv6Blocked.Code != 429 {
+		t.Fatalf("expected 429 on 6th attempt from same IPv6 /64, got %d", wIPv6Blocked.Code)
+	}
+
+	// Regression: global distributed brute-force circuit breaker blocks fresh IPs once account hits 50 failures.
+	ratelimit.ResetAll()
+	targetEmail := "distributed.audit@example.com"
+	for i := 0; i < 50; i++ {
+		ratelimit.Check("login:fail-account:"+targetEmail, 50, 15*60*1000)
+	}
+	wDistBlocked := env.req("POST", "/api/auth/login", map[string]any{
+		"email":    targetEmail,
+		"password": "SomeGuessPassword!",
+	}, nil, map[string]string{"X-Real-Ip": "198.51.100.42"})
+	if wDistBlocked.Code != 429 {
+		t.Fatalf("expected 429 from global per-account circuit breaker on fresh IP, got %d", wDistBlocked.Code)
+	}
 }

@@ -107,7 +107,7 @@ func (h *Handler) handlePageview(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	ip := ratelimit.GetClientIP(r)
-	rate := ratelimit.Check("pv:ip:"+ip, 60, 60*1000)
+	rate := ratelimit.Check("pv:ip:"+ratelimit.NormalizeIPForRateLimit(ip), 60, 60*1000)
 	if !rate.Allowed {
 		httpx.WriteJSON(w, h.sec, http.StatusOK, map[string]any{"ok": true, "throttled": true}, nil)
 		return
@@ -169,7 +169,7 @@ func (h *Handler) handleContact(w http.ResponseWriter, r *http.Request) {
 		httpx.WriteMethodNotAllowed(w, h.sec)
 		return
 	}
-	ip := ratelimit.GetClientIP(r)
+	ip := ratelimit.GetRateLimitIP(r)
 	rate := ratelimit.Check("contact:ip:"+ip, 5, 10*60*1000)
 	if !rate.Allowed {
 		httpx.WriteError(w, h.sec, http.StatusTooManyRequests,
@@ -333,7 +333,7 @@ type formasiRow struct {
 func (h *Handler) handleFormasi(w http.ResponseWriter, r *http.Request) {
 	switch r.Method {
 	case http.MethodGet:
-		rate := ratelimit.Check("formasi-list:ip:"+ratelimit.GetClientIP(r), 60, 60*1000)
+		rate := ratelimit.Check("formasi-list:ip:"+ratelimit.GetRateLimitIP(r), 60, 60*1000)
 		if !rate.Allowed {
 			httpx.WriteError(w, h.sec, http.StatusTooManyRequests, "Terlalu banyak permintaan. Coba lagi sebentar lagi.",
 				map[string]string{"Retry-After": strconv.Itoa(rate.RetryAfterSec)})

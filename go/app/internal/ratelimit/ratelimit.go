@@ -19,7 +19,8 @@ type bucket struct {
 const maxStoreSize = 10_000
 
 var (
-	safeIPRe = regexp.MustCompile(`^[0-9a-fA-F:.]{2,45}$`)
+	safeIPRe       = regexp.MustCompile(`^[0-9a-fA-F:.]{2,45}$`)
+	ipv6PrefixMask = net.CIDRMask(64, 128)
 
 	mu        sync.Mutex
 	store     = make(map[string]*bucket)
@@ -58,6 +59,32 @@ func GetClientIP(r *http.Request) string {
 		return cand
 	}
 	return "unknown"
+}
+
+// NormalizeIPForRateLimit converts IPv4-mapped IPv6 addresses to canonical IPv4 and collapses
+// IPv6 client addresses to their /64 prefix so host-suffix rotation cannot bypass IP rate limits.
+func NormalizeIPForRateLimit(raw string) string {
+	trimmed := strings.Trim(strings.TrimSpace(raw), "[]")
+	ip := net.ParseIP(trimmed)
+	if ip == nil {
+		if trimmed == "" {
+			return "unknown"
+		}
+		return trimmed
+	}
+	if ip4 := ip.To4(); ip4 != nil {
+		return ip4.String()
+	}
+	ip16 := ip.To16()
+	if ip16 == nil {
+		return trimmed
+	}
+	return ip16.Mask(ipv6PrefixMask).String() + "/64"
+}
+
+// GetRateLimitIP returns the normalized IP bucket key for rate-limiting (IPv4 or IPv6 /64).
+func GetRateLimitIP(r *http.Request) string {
+	return NormalizeIPForRateLimit(GetClientIP(r))
 }
 
 // IsDirectLoopback reports true only for unproxied localhost requests (e.g., Next.js SSR offload).

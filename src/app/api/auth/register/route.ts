@@ -3,14 +3,14 @@ import bcrypt from "bcryptjs";
 import { Prisma } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
 import { setSessionCookie } from "@/lib/auth";
-import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
+import { checkRateLimit, getRateLimitIp } from "@/lib/rate-limit";
 import { isReservedDisplayName, stripUnsafeControlChars } from "@/lib/chat-moderation";
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 export async function POST(req: Request) {
   try {
-    const ip = getClientIp(req);
+    const ip = getRateLimitIp(req);
     const ipLimit = checkRateLimit({
       key: `register:ip:${ip}`,
       limit: 5,

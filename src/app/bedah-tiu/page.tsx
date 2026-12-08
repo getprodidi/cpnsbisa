@@ -10,7 +10,7 @@ import {
   resolveR2PublicBaseUrl,
   type BedahTiuEpisode,
 } from "@/lib/bedah-tiu-series";
-import { isDirectVideoUrl } from "@/lib/youtube";
+import { extractDirectVideoUrl, extractYoutubeId } from "@/lib/youtube";
 import { BedahTiuClient } from "./BedahTiuClient";
 
 export const dynamic = "force-dynamic";
@@ -47,7 +47,9 @@ export default async function BedahTiuPage({
   let nextNum = episodes.length + 1;
 
   for (const row of adminTiuVideos) {
-    const isMp4 = isDirectVideoUrl(row.youtubeId);
+    const safeDirectUrl = extractDirectVideoUrl(row.youtubeId);
+    const safeYtId = safeDirectUrl ? null : extractYoutubeId(row.youtubeId);
+    if (!safeDirectUrl && !safeYtId) continue;
     const epMatch = row.title.match(/(?:episode|eps\.?)\s*#?(\d{1,2})/i);
     const matchedNum = epMatch ? Number(epMatch[1]) : null;
     const existing = matchedNum
@@ -55,10 +57,10 @@ export default async function BedahTiuPage({
       : undefined;
 
     if (existing) {
-      if (isMp4) {
-        existing.overrideVideoUrl = row.youtubeId;
-      } else {
-        existing.overrideYoutubeId = row.youtubeId;
+      if (safeDirectUrl) {
+        existing.overrideVideoUrl = safeDirectUrl;
+      } else if (safeYtId) {
+        existing.overrideYoutubeId = safeYtId;
       }
       continue;
     }
@@ -99,8 +101,8 @@ export default async function BedahTiuPage({
       },
       practiceHref: "/tryouts/skd?tab=tiu",
       practiceLabel: "Latihan Drill TIU Sekarang",
-      overrideVideoUrl: isMp4 ? row.youtubeId : null,
-      overrideYoutubeId: isMp4 ? null : row.youtubeId,
+      overrideVideoUrl: safeDirectUrl,
+      overrideYoutubeId: safeYtId,
     });
     nextNum += 1;
   }

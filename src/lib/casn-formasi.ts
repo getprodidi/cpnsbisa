@@ -805,8 +805,8 @@ export async function queryCasnFormasi(params: QueryFormasiParams) {
   const hasFilters = Boolean(
     idSet || instQ || jfQ || jabQ || lokQ || pendQ || jenjQ || freeQ
   );
-  const limit = Math.min(50, Math.max(1, params.limit ?? 20));
-  const page = Math.max(1, params.page ?? 1);
+  const limit = Math.min(50, Math.max(1, Number.isFinite(params.limit) ? Math.floor(params.limit!) : 20));
+  const page = Math.min(100_000, Math.max(1, Number.isFinite(params.page) ? Math.floor(params.page!) : 1));
   const start = (page - 1) * limit;
 
   let total = 0;

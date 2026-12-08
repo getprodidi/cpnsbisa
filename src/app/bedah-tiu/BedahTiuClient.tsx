@@ -7,6 +7,7 @@ import {
   type BedahTiuCategory,
   type BedahTiuEpisode,
 } from "@/lib/bedah-tiu-series";
+import { extractYoutubeId } from "@/lib/youtube";
 import {
   IconArrowLeft,
   IconArrowRight,
@@ -252,45 +253,48 @@ export function BedahTiuClient({
               >
                 Browser Anda belum mendukung pemutar video MP4 HTML5.
               </video>
-            ) : activeMedia.youtubeId ? (
-              ytPlayingSlug === activeEpisode.slug ? (
-                <iframe
-                  title={activeEpisode.title}
-                  src={`https://www.youtube-nocookie.com/embed/${activeMedia.youtubeId}?autoplay=1&rel=0`}
-                  className="absolute inset-0 w-full h-full"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                  allowFullScreen
-                />
-              ) : (
-                <button
-                  type="button"
-                  onClick={() => {
-                    setYtPlayingSlug(activeEpisode.slug);
-                    toggleWatched(activeEpisode.episodeNumber, true);
-                  }}
-                  className="group relative w-full h-full block text-left"
-                  aria-label={`Putar video ${activeEpisode.title}`}
-                >
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={`https://i.ytimg.com/vi/${activeMedia.youtubeId}/hqdefault.jpg`}
-                    alt={activeEpisode.title}
-                    width={480}
-                    height={360}
-                    className="w-full h-full object-cover opacity-90 group-hover:opacity-100 transition-opacity"
+            ) : activeMedia.youtubeId && extractYoutubeId(activeMedia.youtubeId) ? (
+              (() => {
+                const safeYtId = extractYoutubeId(activeMedia.youtubeId)!;
+                return ytPlayingSlug === activeEpisode.slug ? (
+                  <iframe
+                    title={activeEpisode.title}
+                    src={`https://www.youtube-nocookie.com/embed/${safeYtId}?autoplay=1&rel=0`}
+                    className="absolute inset-0 w-full h-full"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowFullScreen
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/25 to-transparent flex flex-col items-center justify-center p-5 text-center">
-                    <span className="w-14 h-14 rounded-full bg-[#117560] text-white flex items-center justify-center shadow-lg">
-                      <svg className="w-6 h-6 ml-0.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                        <path d="M8 5v14l11-7z" />
-                      </svg>
-                    </span>
-                    <span className="mt-3 text-xs font-bold text-white/95">
-                      Klik untuk Memutar Video
-                    </span>
-                  </div>
-                </button>
-              )
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setYtPlayingSlug(activeEpisode.slug);
+                      toggleWatched(activeEpisode.episodeNumber, true);
+                    }}
+                    className="group relative w-full h-full block text-left"
+                    aria-label={`Putar video ${activeEpisode.title}`}
+                  >
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={`https://i.ytimg.com/vi/${safeYtId}/hqdefault.jpg`}
+                      alt={activeEpisode.title}
+                      width={480}
+                      height={360}
+                      className="w-full h-full object-cover opacity-90 group-hover:opacity-100 transition-opacity"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/25 to-transparent flex flex-col items-center justify-center p-5 text-center">
+                      <span className="w-14 h-14 rounded-full bg-[#117560] text-white flex items-center justify-center shadow-lg">
+                        <svg className="w-6 h-6 ml-0.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                          <path d="M8 5v14l11-7z" />
+                        </svg>
+                      </span>
+                      <span className="mt-3 text-xs font-bold text-white/95">
+                        Klik untuk Memutar Video
+                      </span>
+                    </div>
+                  </button>
+                );
+              })()
             ) : (
               /* Honest Paper-Card Preview when Cloudflare R2 URL is not configured yet or object pending upload */
               <div className="w-full h-full bg-[#FCFBF6] dark:bg-[#131917] text-[#101A17] dark:text-[#F2F7F4] p-5 flex flex-col justify-between">

@@ -20,7 +20,7 @@ export default async function RuangBelajarRoomPage({ params }: RoomPageProps) {
     redirect(`/login?next=${encodeURIComponent(`/ruang-belajar/${code}`)}`);
   }
 
-  const state = await getStudyRoomStateForUser(code, user.id);
+  const state = await getStudyRoomStateForUser(code, user.id, user.role === "ADMIN");
 
   if (!state) {
     return (
