@@ -4,6 +4,23 @@ import React, { useState } from "react";
 import { IconAnimatedCheckAll, IconAnimatedSpeedometer, IconShield } from "./Icons";
 import { EditorialCta } from "./EditorialCta";
 
+export interface LandingHeroBknRow {
+  shortName: string;
+  kuota: number;
+  pelamar: number;
+  ratio: number;
+  kind: "ketat" | "longgar";
+}
+
+export interface LandingHeroBknRadar {
+  totalPelamar: number;
+  totalSubmit: number;
+  submitPct: number;
+  instansiCount: number;
+  shortAsOf: string;
+  highlights: LandingHeroBknRow[];
+}
+
 interface LandingHeroConsoleProps {
   questionCount: number;
   totalPackages: number;
@@ -12,6 +29,7 @@ interface LandingHeroConsoleProps {
   formasiCount: number;
   subtestTotals: Record<string, number>;
   ctaHref: string;
+  bknRadar?: LandingHeroBknRadar | null;
 }
 
 const SUBTEST_META: Array<{
@@ -33,8 +51,9 @@ export function LandingHeroConsole({
   formasiCount,
   subtestTotals,
   ctaHref,
+  bknRadar,
 }: LandingHeroConsoleProps) {
-  const [tab, setTab] = useState<"distribusi" | "proktor">("distribusi");
+  const [tab, setTab] = useState<"distribusi" | "radar" | "proktor">("distribusi");
   const [strictPreview, setStrictPreview] = useState(true);
 
   const safeTotal = Math.max(1, questionCount);
@@ -45,10 +64,15 @@ export function LandingHeroConsole({
     subtestTotals.TKP || 0,
     subtestTotals.SKB || 0
   );
+  const maxRadarRatio = Math.max(
+    1,
+    ...(bknRadar?.highlights.map((h) => h.ratio) ?? [1])
+  );
+  const belumSubmitPct = bknRadar ? Math.max(0, Math.round((100 - bknRadar.submitPct) * 10) / 10) : 0;
 
   return (
-    <div className="w-full max-w-[460px] 2xl:max-w-[580px] thinkui-console-glass rounded-2xl border border-[#253530] text-[#F2F7F4] overflow-hidden">
-      {/* Top Console Header (Adapted from Aether console header) */}
+    <div className="w-full max-w-[540px] lg:max-w-none thinkui-console-glass rounded-2xl border border-[#253530] text-[#F2F7F4] overflow-hidden">
+      {/* Console Header */}
       <div className="px-4 sm:px-5 h-12 border-b border-[#22302B] flex items-center justify-between gap-2">
         <div className="flex items-center gap-2 min-w-0">
           <IconAnimatedSpeedometer className="w-4 h-4 text-[#5EEAD4] shrink-0" />
@@ -56,7 +80,7 @@ export function LandingHeroConsole({
             CAT BKN Console
           </span>
           <span className="hidden sm:inline-block font-mono text-[11px] text-[#9FB2AA]">
-            v2.8 / prod-2026
+            v2.9 / prod-2026
           </span>
         </div>
         <div className="flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-[#172420] border border-[#28443C] shrink-0">
@@ -67,19 +91,19 @@ export function LandingHeroConsole({
         </div>
       </div>
 
-      {/* Mode Switcher */}
+      {/* 3-Tab Mode Switcher */}
       <div className="px-4 sm:px-5 pt-3.5">
         <div
           role="tablist"
-          aria-label="Mode tampilan konsol CAT"
-          className="grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-[#0A0F0E] border border-[#1F2C28]"
+          aria-label="Mode tampilan konsol CAT dan Radar BKN"
+          className={`grid ${bknRadar ? "grid-cols-3" : "grid-cols-2"} gap-1 p-1 rounded-xl bg-[#0A0F0E] border border-[#1F2C28]`}
         >
           <button
             type="button"
             role="tab"
             aria-selected={tab === "distribusi"}
             onClick={() => setTab("distribusi")}
-            className={`min-h-[36px] rounded-lg text-xs font-semibold transition-colors ${
+            className={`min-h-[44px] sm:min-h-[38px] px-2 rounded-lg text-[11.5px] sm:text-xs font-semibold transition-colors whitespace-nowrap ${
               tab === "distribusi"
                 ? "bg-[#172420] text-[#5EEAD4] border border-[#2B4940]"
                 : "text-[#9FB2AA] hover:text-[#F2F7F4]"
@@ -87,18 +111,33 @@ export function LandingHeroConsole({
           >
             Distribusi Soal
           </button>
+          {bknRadar && (
+            <button
+              type="button"
+              role="tab"
+              aria-selected={tab === "radar"}
+              onClick={() => setTab("radar")}
+              className={`min-h-[44px] sm:min-h-[38px] px-2 rounded-lg text-[11.5px] sm:text-xs font-semibold transition-colors whitespace-nowrap ${
+                tab === "radar"
+                  ? "bg-[#172420] text-[#5EEAD4] border border-[#2B4940]"
+                  : "text-[#9FB2AA] hover:text-[#F2F7F4]"
+              }`}
+            >
+              Radar BKN
+            </button>
+          )}
           <button
             type="button"
             role="tab"
             aria-selected={tab === "proktor"}
             onClick={() => setTab("proktor")}
-            className={`min-h-[36px] rounded-lg text-xs font-semibold transition-colors ${
+            className={`min-h-[44px] sm:min-h-[38px] px-2 rounded-lg text-[11.5px] sm:text-xs font-semibold transition-colors whitespace-nowrap ${
               tab === "proktor"
                 ? "bg-[#172420] text-[#5EEAD4] border border-[#2B4940]"
                 : "text-[#9FB2AA] hover:text-[#F2F7F4]"
             }`}
           >
-            Mode Ketat BKN
+            Mode Ketat
           </button>
         </div>
       </div>
@@ -120,7 +159,6 @@ export function LandingHeroConsole({
             </div>
           </div>
 
-          {/* Exposure-style real DB progress bars (Aether pattern) */}
           <div className="space-y-3 pt-1">
             {SUBTEST_META.map((item) => {
               const count = subtestTotals[item.code] || 0;
@@ -152,7 +190,6 @@ export function LandingHeroConsole({
             })}
           </div>
 
-          {/* Mini comparison bars */}
           <div className="pt-3 border-t border-[#1F2C28] flex items-center justify-between gap-3">
             <div className="text-xs text-[#9FB2AA] tabular-nums">
               <strong className="text-[#F2F7F4]">{skdAkbarCount} Tryout Akbar</strong> (110 soal) +{" "}
@@ -160,6 +197,87 @@ export function LandingHeroConsole({
             </div>
             <EditorialCta href="#pratinjau-cat" variant="frosted" size="sm">
               Tes Soal
+            </EditorialCta>
+          </div>
+        </div>
+      ) : tab === "radar" && bknRadar ? (
+        <div className="p-4 sm:p-5 space-y-4">
+          <div className="flex items-baseline justify-between gap-3">
+            <div>
+              <p className="font-mono text-[11px] uppercase tracking-wider text-[#9FB2AA]">
+                Pelamar CASN 2026 ({bknRadar.instansiCount} Instansi)
+              </p>
+              <p className="font-editorial text-3xl sm:text-[34px] font-bold tracking-tight text-[#F2F7F4] tabular-nums leading-tight mt-0.5">
+                {bknRadar.totalPelamar.toLocaleString("id-ID")}
+              </p>
+            </div>
+            <div className="text-right font-mono text-[11px] text-[#9FB2AA] tabular-nums">
+              <span className="block text-[#5EEAD4] font-bold">
+                {bknRadar.submitPct.toFixed(1).replace(".", ",")}% Submit
+              </span>
+              <span>{bknRadar.totalSubmit.toLocaleString("id-ID")} org</span>
+            </div>
+          </div>
+
+          <div className="space-y-3 pt-1">
+            {bknRadar.highlights.map((row) => {
+              const barPct =
+                row.kind === "ketat"
+                  ? Math.max(18, Math.round((row.ratio / maxRadarRatio) * 100))
+                  : Math.max(8, Math.min(26, Math.round(row.ratio * 8)));
+              const isKetat = row.kind === "ketat";
+              return (
+                <div key={row.shortName} className="space-y-1.5">
+                  <div className="flex items-baseline justify-between gap-2 text-xs">
+                    <div className="flex items-center gap-2 min-w-0">
+                      <span
+                        className={`font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 rounded shrink-0 ${
+                          isKetat
+                            ? "bg-[#3B1818] text-[#FCA5A5]"
+                            : "bg-[#132E27] text-[#5EEAD4]"
+                        }`}
+                      >
+                        {isKetat ? "KETAT" : "LONGGAR"}
+                      </span>
+                      <span className="text-[#F2F7F4] font-semibold truncate">{row.shortName}</span>
+                    </div>
+                    <div className="flex items-center gap-2 shrink-0 tabular-nums font-mono text-[11px]">
+                      <span className="text-[#9FB2AA] hidden sm:inline">
+                        {row.kuota.toLocaleString("id-ID")} kursi
+                      </span>
+                      <span
+                        className={`font-bold ${
+                          isKetat ? "text-[#FCA5A5]" : "text-[#5EEAD4]"
+                        }`}
+                      >
+                        {row.ratio.toFixed(1).replace(".", ",")}:1
+                      </span>
+                    </div>
+                  </div>
+                  <div className="h-1.5 rounded-full bg-[#1C2824] overflow-hidden">
+                    <div
+                      className={`h-full rounded-full transition-all duration-300 ${
+                        isKetat
+                          ? "bg-gradient-to-r from-[#B91C1C] to-[#FCA5A5]"
+                          : "bg-gradient-to-r from-[#117560] to-[#5EEAD4]"
+                      }`}
+                      style={{ width: `${barPct}%` }}
+                    />
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+
+          <div className="pt-3 border-t border-[#1F2C28] flex items-center justify-between gap-3">
+            <div className="text-xs text-[#9FB2AA] tabular-nums">
+              <strong className="text-[#F2F7F4]">
+                {belumSubmitPct.toFixed(1).replace(".", ",")}%
+              </strong>{" "}
+              pelamar belum submit
+            </div>
+            <EditorialCta href="/statistik-formasi" variant="frosted" size="sm">
+              Peta 23 Instansi
             </EditorialCta>
           </div>
         </div>
@@ -179,7 +297,6 @@ export function LandingHeroConsole({
             </span>
           </div>
 
-          {/* Interactive Switch Row (Aether kill-switch pattern adapted for Proctor Mode) */}
           <div className="rounded-xl bg-[#131C19] border border-[#24352F] p-3.5 flex items-center justify-between gap-3">
             <div className="min-w-0">
               <p className="text-xs font-bold text-[#F2F7F4]">
@@ -247,7 +364,7 @@ export function LandingHeroConsole({
 
       {/* Bottom Live Telemetry Strip */}
       <div className="min-h-9 py-2 px-4 sm:px-5 bg-[#0A0E0D] border-t border-[#1F2C28] flex flex-wrap items-center justify-between gap-x-3 gap-y-1 font-mono text-[10.5px] sm:text-[11px] text-[#9FB2AA]">
-        <span>KepmenPANRB 674/2026</span>
+        <span>{bknRadar ? `BKN ${bknRadar.shortAsOf}` : "KepmenPANRB 674/2026"}</span>
         <span className="text-[#5EEAD4]">Autosave • Attempt #1 Fair Rank</span>
       </div>
     </div>

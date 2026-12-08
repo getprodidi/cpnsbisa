@@ -4,16 +4,17 @@ import { prisma } from "@/lib/prisma";
 import { getSessionUser } from "@/lib/auth";
 import { LandingNavbar } from "@/components/LandingNavbar";
 import { LandingHeroShowcase } from "@/components/LandingHeroShowcase";
-import { LandingHeroConsole } from "@/components/LandingHeroConsole";
+import { LandingHeroConsole, type LandingHeroBknRadar } from "@/components/LandingHeroConsole";
 import { LandingFerruleWalkthrough } from "@/components/LandingFerruleWalkthrough";
 import { LandingPwaInstallSection } from "@/components/LandingPwaInstallSection";
 import { LandingVideoGuideSection } from "@/components/LandingVideoGuideSection";
-import { LandingCountdownStrip } from "@/components/LandingCountdownStrip";
+import { LandingCountdownStrip, type LandingBknTickerData } from "@/components/LandingCountdownStrip";
 import { LandingTestimonialsSection } from "@/components/LandingTestimonialsSection";
 import { LandingFaqSection } from "@/components/LandingFaqSection";
 import { buildLandingFaqItems } from "@/lib/landing-faq";
 import { CHANGELOG_RELEASES } from "@/lib/changelog-data";
 import { getCasnNasionalSchedule } from "@/lib/bkn-tahapan";
+import { getCasnFormasiStats } from "@/lib/casn-formasi";
 import {
   BKN_PELAMAR_2026_ROWS,
   BKN_PELAMAR_2026_SHORT_AS_OF,
@@ -39,6 +40,26 @@ import {
 
 export const dynamic = "force-dynamic";
 
+function shortenInstansiName(name: string): string {
+  const map: Record<string, string> = {
+    "Badan Siber dan Sandi Negara": "BSSN",
+    "Kementerian Pendidikan Tinggi, Sains, dan Teknologi": "Kemdiktisaintek",
+    "Kementerian Hak Asasi Manusia": "KemenHAM",
+    "Kementerian Hukum": "Kemenkum",
+    "Kementerian Kehutanan": "Kehutanan",
+    "Kementerian Kesehatan": "Kemenkes",
+    "Kementerian Imigrasi dan Pemasyarakatan": "Kemenimipas",
+    "Kementerian Pendidikan Dasar dan Menengah": "Kemendikdasmen",
+    "Badan Pemeriksa Keuangan": "BPK",
+    "Badan Pengawasan Keuangan dan Pembangunan": "BPKP",
+    "Badan Pusat Statistik": "BPS",
+    "Kejaksaan Republik Indonesia": "Kejaksaan RI",
+    "Kementerian Agama": "Kemenag",
+    "Kementerian Keuangan": "Kemenkeu",
+  };
+  return map[name] ?? name;
+}
+
 export default async function HomePage() {
   const [
     user,
@@ -53,6 +74,7 @@ export default async function HomePage() {
     latestAnnouncement,
     approvedReviews,
     reviewStats,
+    casnStats,
   ] = await Promise.all([
     getSessionUser(),
     prisma.examPackage.findMany({
@@ -115,6 +137,7 @@ export default async function HomePage() {
       _count: { id: true },
       _avg: { rating: true },
     }),
+    getCasnFormasiStats().catch(() => null),
   ]);
 
   const primaryCtaHref = user ? (user.role === "ADMIN" ? "/admin" : "/dashboard") : "/register";
@@ -139,6 +162,112 @@ export default async function HomePage() {
     .sort((a, b) => b._count.packages - a._count.packages || a.name.localeCompare(b.name))
     .slice(0, 6);
   const remainingSkbFormasi = Math.max(0, formasiList.length - featuredSkbFormasi.length);
+
+  // Build live Northline ticker & Aether Radar BKN console rows from verified BKN stats
+  const casnRowsWithQuota = (casnStats?.pelamarSnapshot?.rows ?? []).filter((r) => r.kebutuhan > 0);
+  const byRatioDesc = [...casnRowsWithQuota].sort((a, b) => b.pelamarPerKuota - a.pelamarPerKuota);
+  const tightestRow = byRatioDesc[0];
+  const secondTightestRow = byRatioDesc[1];
+  const loosestRow = byRatioDesc[byRatioDesc.length - 1];
+  const secondLoosestRow = byRatioDesc[byRatioDesc.length - 2];
+
+  const totalFormasiCasn = casnStats?.totalFormasi ?? 28683;
+  const totalKuotaCasn = casnStats?.totalKebutuhan ?? 142954;
+  const totalInstansiCasn = casnStats?.instansiCount ?? BKN_PELAMAR_2026_TOTALS.instansiCount;
+
+  const bknTicker: LandingBknTickerData | null =
+    tightestRow && loosestRow
+      ? {
+          totalPelamar:
+            casnStats?.pelamarSnapshot?.totalPelamar ?? BKN_PELAMAR_2026_TOTALS.totalPelamar,
+          totalSubmit:
+            casnStats?.pelamarSnapshot?.totalSubmit ?? BKN_PELAMAR_2026_TOTALS.totalSubmit,
+          submitPct:
+            casnStats?.pelamarSnapshot?.submitPct ?? BKN_PELAMAR_2026_TOTALS.submitPct,
+          totalKuota: totalKuotaCasn,
+          instansiCount: totalInstansiCasn,
+          shortAsOf: BKN_PELAMAR_2026_SHORT_AS_OF,
+          tightest: {
+            shortName: shortenInstansiName(tightestRow.name),
+            ratio: tightestRow.pelamarPerKuota,
+          },
+          loosest: {
+            shortName: shortenInstansiName(loosestRow.name),
+            ratio: loosestRow.pelamarPerKuota,
+          },
+        }
+      : null;
+
+  const bknRadar: LandingHeroBknRadar | null =
+    tightestRow && secondTightestRow && loosestRow && secondLoosestRow
+      ? {
+          totalPelamar:
+            casnStats?.pelamarSnapshot?.totalPelamar ?? BKN_PELAMAR_2026_TOTALS.totalPelamar,
+          totalSubmit:
+            casnStats?.pelamarSnapshot?.totalSubmit ?? BKN_PELAMAR_2026_TOTALS.totalSubmit,
+          submitPct:
+            casnStats?.pelamarSnapshot?.submitPct ?? BKN_PELAMAR_2026_TOTALS.submitPct,
+          instansiCount: totalInstansiCasn,
+          shortAsOf: BKN_PELAMAR_2026_SHORT_AS_OF,
+          highlights: [
+            {
+              shortName: shortenInstansiName(tightestRow.name),
+              kuota: tightestRow.kebutuhan,
+              pelamar: tightestRow.pelamar,
+              ratio: tightestRow.pelamarPerKuota,
+              kind: "ketat",
+            },
+            {
+              shortName: shortenInstansiName(secondTightestRow.name),
+              kuota: secondTightestRow.kebutuhan,
+              pelamar: secondTightestRow.pelamar,
+              ratio: secondTightestRow.pelamarPerKuota,
+              kind: "ketat",
+            },
+            {
+              shortName: shortenInstansiName(loosestRow.name),
+              kuota: loosestRow.kebutuhan,
+              pelamar: loosestRow.pelamar,
+              ratio: loosestRow.pelamarPerKuota,
+              kind: "longgar",
+            },
+            {
+              shortName: shortenInstansiName(secondLoosestRow.name),
+              kuota: secondLoosestRow.kebutuhan,
+              pelamar: secondLoosestRow.pelamar,
+              ratio: secondLoosestRow.pelamarPerKuota,
+              kind: "longgar",
+            },
+          ],
+        }
+      : null;
+
+  const heroWorkflowSteps = [
+    {
+      num: "01",
+      title: "Cek Formasi & Rasio",
+      desc: `${totalFormasiCasn.toLocaleString("id-ID")} formasi & keketatan ${totalInstansiCasn} instansi`,
+      href: "/formasi",
+    },
+    {
+      num: "02",
+      title: "Diagnostik 10 Menit",
+      desc: "Petakan skor awal TWK, TIU, TKP tanpa wajib login",
+      href: "/diagnostik",
+    },
+    {
+      num: "03",
+      title: "Tryout Mode Ketat",
+      desc: `${skdAkbarCount} paket 110 soal CAT BKN ber-timer server`,
+      href: "/tryout-akbar",
+    },
+    {
+      num: "04",
+      title: "PDF Pembahasan & QR",
+      desc: "Unduh buku pembahasan A4 + sertifikat verifikasi QR",
+      href: "/tryouts/skd",
+    },
+  ];
 
   const faqItems = buildLandingFaqItems({
     questionCount,
@@ -169,19 +298,19 @@ export default async function HomePage() {
         }}
       />
 
-      {/* Unified Tallyhand-style top header + Northline-style live CASN ticker */}
+      {/* Top header + Northline-style live BKN index strip */}
       <LandingNavbar isLoggedIn={Boolean(user)} isAdmin={user?.role === "ADMIN"} />
-      <LandingCountdownStrip schedule={nasionalSchedule} />
+      <LandingCountdownStrip schedule={nasionalSchedule} bknTicker={bknTicker} />
 
       <main id="main-content">
-        {/* Hero warm editorial paper band with subtle Uiverse dot matrix + Aether live console */}
+        {/* Hero warm editorial paper band with split Aether live console + 4-step workflow rail */}
         <section className="bg-[#FCFBF8] dark:bg-[#101514] bg-editorial-dots border-b border-[#E5E3DB] dark:border-[#25302C]">
-          <div className="max-w-[1440px] 2xl:max-w-[1800px] mx-auto px-4 sm:px-6 lg:px-8 2xl:px-14 pt-8 pb-10 sm:pt-12 sm:pb-12 2xl:pt-10 2xl:pb-12 2xl:min-h-[calc(100vh-116px)] 2xl:flex 2xl:flex-col 2xl:justify-center space-y-10 2xl:space-y-9">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 xl:gap-12 2xl:gap-16 items-center">
-              <div className="lg:col-span-7 space-y-5 sm:space-y-6 2xl:space-y-7">
+          <div className="max-w-[1440px] 2xl:max-w-[1800px] mx-auto px-4 sm:px-6 lg:px-8 2xl:px-14 pt-6 pb-8 sm:pt-9 sm:pb-10 lg:pt-10 lg:pb-10 space-y-8 lg:space-y-9">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 xl:gap-10 2xl:gap-14 items-center">
+              <div className="lg:col-span-6 space-y-4 sm:space-y-5 2xl:space-y-6">
                 <a
                   href="#pembaruan-terbaru"
-                  className="inline-flex items-center gap-2 max-w-full min-h-[40px] px-3 py-1 rounded-xl bg-white hover:bg-[#F3F2EC] dark:bg-[#1B2320] dark:hover:bg-[#222C28] border border-[#E5E3DB] dark:border-[#25302C] text-xs font-semibold text-[#101A17] dark:text-[#F2F7F4] transition-colors"
+                  className="inline-flex items-center gap-2 max-w-full min-h-[38px] px-3 py-1 rounded-xl bg-white hover:bg-[#F3F2EC] dark:bg-[#1B2320] dark:hover:bg-[#222C28] border border-[#E5E3DB] dark:border-[#25302C] text-xs font-semibold text-[#101A17] dark:text-[#F2F7F4] transition-colors"
                 >
                   <span className="px-2 py-0.5 rounded-md bg-[#EBF3EF] dark:bg-[#172420] text-[#0F6855] dark:text-[#7FD9C8] font-mono text-[11px] font-bold shrink-0">
                     {CHANGELOG_RELEASES[0].version}
@@ -189,58 +318,55 @@ export default async function HomePage() {
                   <span className="truncate">{CHANGELOG_RELEASES[0].shortTitle}</span>
                 </a>
 
-                <h1 className="font-editorial text-[clamp(2.35rem,4.5vw,4.15rem)] 2xl:text-[4.65rem] font-bold tracking-[-0.022em] leading-[1.05] text-[#101A17] dark:text-[#F2F7F4]">
+                <h1 className="font-editorial text-[clamp(2.35rem,4.3vw,4rem)] 2xl:text-[4.5rem] font-bold tracking-[-0.022em] leading-[1.04] text-[#101A17] dark:text-[#F2F7F4]">
                   Latihan terukur.
                   <span className="block italic text-[#117560] dark:text-[#6EE0CC]">
                     Lulus CPNS lebih siap.
                   </span>
                 </h1>
 
-                <p className="text-[15.5px] sm:text-[17px] 2xl:text-[18.5px] text-[#3B4A45] dark:text-[#B3C3BC] max-w-[54ch] 2xl:max-w-[58ch] leading-[1.72]">
-                  CPNSbisa! membantu peserta menguasai kisi-kisi resmi PermenPANRB lewat rangkuman
-                  materi, simulasi CAT ber-timer, pembahasan lengkap per nomor, dan bank soal
-                  terupdate rutin.
+                <p className="text-[15.5px] sm:text-[16.5px] 2xl:text-[18px] text-[#3B4A45] dark:text-[#B3C3BC] max-w-[52ch] leading-[1.68]">
+                  Bandingkan rasio pelamar vs kuota {totalInstansiCasn} instansi BKN 2026, lalu kuasai kisi-kisi resmi PermenPANRB lewat simulasi CAT ber-timer dan pembahasan lengkap per nomor.
                 </p>
 
-                {/* Primary & Secondary Actions (HyperUI Icon-Bubble CTA pattern adapted to Botanical) */}
                 <div className="grid grid-cols-1 sm:flex sm:flex-wrap items-center gap-2.5 sm:gap-3 pt-1">
                   <EditorialCta href={primaryCtaHref} variant="primary" size="lg" mobileFullWidth>
                     {user ? "Lanjut ke Dashboard" : "Mulai Latihan Gratis"}
                   </EditorialCta>
 
-                  <EditorialCta href="#pratinjau-cat" variant="secondary" size="lg" mobileFullWidth>
-                    Coba Soal CAT
+                  <EditorialCta href="/formasi" variant="secondary" size="lg" mobileFullWidth>
+                    Cek Formasi 2026
                   </EditorialCta>
                 </div>
 
-                {/* Real DB Proof Metrics Strip with Aether vertical rules */}
-                <dl className="grid grid-cols-2 sm:grid-cols-4 gap-4 2xl:gap-6 pt-5 2xl:pt-6 mt-2 border-t border-[#E5E3DB] dark:border-[#25302C]">
+                {/* Real DB & BKN Proof Metrics Strip with Aether vertical dividers */}
+                <dl className="grid grid-cols-2 sm:grid-cols-4 gap-4 2xl:gap-5 pt-5 mt-1 border-t border-[#E5E3DB] dark:border-[#25302C]">
                   <div>
-                    <dt className="text-xs 2xl:text-[13px] font-medium text-[#525E59] dark:text-[#9FB2AA]">
+                    <dt className="text-xs font-medium text-[#525E59] dark:text-[#9FB2AA]">
                       Soal terverifikasi
                     </dt>
                     <dd className="font-editorial text-lg sm:text-xl 2xl:text-2xl font-bold tracking-tight tabular-nums whitespace-nowrap text-[#101A17] dark:text-[#F2F7F4] mt-0.5">
                       {questionCount.toLocaleString("id-ID")}
                     </dd>
                   </div>
-                  <div className="sm:border-l sm:border-[#E5E3DB] sm:dark:border-[#25302C] sm:pl-4 2xl:pl-6">
-                    <dt className="text-xs 2xl:text-[13px] font-medium text-[#525E59] dark:text-[#9FB2AA]">
+                  <div className="sm:border-l sm:border-[#E5E3DB] sm:dark:border-[#25302C] sm:pl-4">
+                    <dt className="text-xs font-medium text-[#525E59] dark:text-[#9FB2AA]">
                       Paket CAT aktif
                     </dt>
                     <dd className="font-editorial text-lg sm:text-xl 2xl:text-2xl font-bold tracking-tight tabular-nums whitespace-nowrap text-[#101A17] dark:text-[#F2F7F4] mt-0.5">
                       {packages.length} paket
                     </dd>
                   </div>
-                  <div className="sm:border-l sm:border-[#E5E3DB] sm:dark:border-[#25302C] sm:pl-4 2xl:pl-6">
-                    <dt className="text-xs 2xl:text-[13px] font-medium text-[#525E59] dark:text-[#9FB2AA]">
-                      Rumpun SKB
+                  <div className="sm:border-l sm:border-[#E5E3DB] sm:dark:border-[#25302C] sm:pl-4">
+                    <dt className="text-xs font-medium text-[#525E59] dark:text-[#9FB2AA]">
+                      Kuota CASN 2026
                     </dt>
                     <dd className="font-editorial text-lg sm:text-xl 2xl:text-2xl font-bold tracking-tight tabular-nums whitespace-nowrap text-[#101A17] dark:text-[#F2F7F4] mt-0.5">
-                      {formasiList.length} formasi
+                      {totalKuotaCasn.toLocaleString("id-ID")}
                     </dd>
                   </div>
-                  <div className="sm:border-l sm:border-[#E5E3DB] sm:dark:border-[#25302C] sm:pl-4 2xl:pl-6">
-                    <dt className="text-xs 2xl:text-[13px] font-medium text-[#525E59] dark:text-[#9FB2AA]">
+                  <div className="sm:border-l sm:border-[#E5E3DB] sm:dark:border-[#25302C] sm:pl-4">
+                    <dt className="text-xs font-medium text-[#525E59] dark:text-[#9FB2AA]">
                       Akses belajar
                     </dt>
                     <dd className="font-editorial text-lg sm:text-xl 2xl:text-2xl font-bold tracking-tight tabular-nums whitespace-nowrap text-[#0F6855] dark:text-[#6EE0CC] mt-0.5">
@@ -250,8 +376,8 @@ export default async function HomePage() {
                 </dl>
               </div>
 
-              {/* Right Visual: Interactive Aether-Style CAT BKN Live Console (Liquid Glass Dose Cap: 1 Hero Surface) */}
-              <div className="lg:col-span-5 flex justify-center lg:justify-end">
+              {/* Right Visual: Interactive Aether-Style 3-Tab Live Console (Distribusi | Radar BKN | Mode Ketat) */}
+              <div className="lg:col-span-6 flex justify-center lg:justify-end">
                 <LandingHeroConsole
                   questionCount={questionCount}
                   totalPackages={packages.length}
@@ -260,9 +386,54 @@ export default async function HomePage() {
                   formasiCount={formasiList.length}
                   subtestTotals={subtestTotals}
                   ctaHref={primaryCtaHref}
+                  bknRadar={bknRadar}
                 />
               </div>
             </div>
+
+            {/* Aether-Style 4-Step Numbered Process Rail */}
+            <nav
+              aria-label="Alur persiapan CPNS di CPNSbisa"
+              className="pt-6 border-t border-[#E5E3DB] dark:border-[#25302C]"
+            >
+              <ol className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-0 lg:divide-x divide-[#E5E3DB] dark:divide-[#25302C]">
+                {heroWorkflowSteps.map((step, idx) => (
+                  <li
+                    key={step.num}
+                    className={
+                      idx === 0
+                        ? "lg:pr-5"
+                        : idx === heroWorkflowSteps.length - 1
+                          ? "lg:pl-5"
+                          : "lg:px-5"
+                    }
+                  >
+                    <Link
+                      href={step.href}
+                      className="group block py-1.5 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#117560]"
+                    >
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="font-mono text-[11px] font-bold tracking-wider text-[#0F6855] dark:text-[#6EE0CC]">
+                          {step.num}
+                        </span>
+                        <span
+                          aria-hidden="true"
+                          className="text-xs text-[#9AA6A1] dark:text-[#60726B] group-hover:text-[#0F6855] dark:group-hover:text-[#6EE0CC] group-hover:translate-x-0.5 transition-all"
+                        >
+                          &rarr;
+                        </span>
+                      </div>
+                      <p className="text-sm font-bold text-[#101A17] dark:text-[#F2F7F4] group-hover:text-[#0F6855] dark:group-hover:text-[#6EE0CC] transition-colors mt-1">
+                        {step.title}
+                      </p>
+                      <p className="text-xs text-[#525E59] dark:text-[#9FB2AA] leading-relaxed mt-0.5">
+                        {step.desc}
+                      </p>
+                    </Link>
+                  </li>
+                ))}
+              </ol>
+            </nav>
 
             {/* Asymmetric 12-Col Program Overview Strip with Live Data Previews */}
             <div id="program-skd" className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-4 2xl:gap-5 items-stretch">
@@ -412,7 +583,7 @@ export default async function HomePage() {
                     </div>
                     <div>
                       <h2 className="text-base font-extrabold leading-snug group-hover:text-[#0F6855] dark:group-hover:text-[#6EE0CC]">
-                        Cek 21.429 Formasi &amp; Pelamar BKN
+                        Cek {totalFormasiCasn.toLocaleString("id-ID")} Formasi &amp; Pelamar BKN
                       </h2>
                       <p className="text-xs text-[#3B4A45] dark:text-[#B3C3BC] mt-0.5 leading-relaxed">
                         Filter instansi, jurusan, estimasi gaji, dan rasio keketatan pelamar.
@@ -691,7 +862,11 @@ export default async function HomePage() {
           {/* High-Contrast Dark 3-Step Product Walkthrough Band (Ferrule pattern) */}
         </div>
 
-        <LandingFerruleWalkthrough formasiCount={formasiList.length} ctaHref={primaryCtaHref} />
+        <LandingFerruleWalkthrough
+          formasiCount={formasiList.length}
+          totalFormasiCasn={totalFormasiCasn}
+          ctaHref={primaryCtaHref}
+        />
 
         <div className="max-w-[1440px] 2xl:max-w-[1800px] mx-auto px-4 sm:px-6 lg:px-8 2xl:px-14 space-y-12 sm:space-y-16 2xl:space-y-20 py-10 sm:py-14 2xl:py-18">
           {/* Interactive CAT preview */}

@@ -5,11 +5,13 @@ import { EditorialCta } from "./EditorialCta";
 
 interface LandingFerruleWalkthroughProps {
   formasiCount: number;
+  totalFormasiCasn?: number;
   ctaHref: string;
 }
 
 export function LandingFerruleWalkthrough({
   formasiCount,
+  totalFormasiCasn = 28683,
   ctaHref,
 }: LandingFerruleWalkthroughProps) {
   return (
@@ -54,7 +56,9 @@ export function LandingFerruleWalkthrough({
             <div className="rounded-2xl bg-[#131917] border border-[#25302C] p-4 sm:p-5 flex flex-col justify-between min-h-[320px] space-y-4">
               <div className="flex items-center justify-between text-xs border-b border-[#222D29] pb-3">
                 <span className="font-semibold text-[#F2F7F4]">Radar Formasi BKN 2026</span>
-                <span className="font-mono text-[11px] text-[#5EEAD4]">21.429 Formasi</span>
+                <span className="font-mono text-[11px] text-[#5EEAD4] tabular-nums">
+                  {totalFormasiCasn.toLocaleString("id-ID")} Formasi
+                </span>
               </div>
 
               <div className="space-y-3">

@@ -4,6 +4,17 @@ import React, { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import type { CasnNasionalSchedule } from "@/lib/bkn-tahapan";
 
+export interface LandingBknTickerData {
+  totalPelamar: number;
+  totalSubmit: number;
+  submitPct: number;
+  totalKuota: number;
+  instansiCount: number;
+  shortAsOf: string;
+  tightest: { shortName: string; ratio: number };
+  loosest: { shortName: string; ratio: number };
+}
+
 function formatShortDate(iso: string): string {
   const d = new Date(iso);
   if (Number.isNaN(d.getTime())) return "-";
@@ -13,6 +24,10 @@ function formatShortDate(iso: string): string {
     year: "numeric",
     timeZone: "Asia/Jakarta",
   });
+}
+
+function formatIdRatio(val: number): string {
+  return `${val.toFixed(1).replace(".", ",")}:1`;
 }
 
 function splitDiff(ms: number) {
@@ -28,8 +43,10 @@ function splitDiff(ms: number) {
 
 export function LandingCountdownStrip({
   schedule,
+  bknTicker,
 }: {
   schedule: CasnNasionalSchedule | null;
+  bknTicker?: LandingBknTickerData | null;
 }) {
   const [nowMs, setNowMs] = useState<number>(schedule?.fetchedAt ?? 0);
 
@@ -80,96 +97,158 @@ export function LandingCountdownStrip({
     return { primary, skdDays, skdStartIso: skd?.tanggalMulaiIso ?? null };
   }, [schedule, nowMs]);
 
-  if (!schedule || !info || !info.primary) return null;
+  if (!bknTicker && (!schedule || !info || !info.primary)) return null;
 
-  const { days, hours, minutes, seconds } = info.primary.diff;
-  const compactTimer = `${days}h ${String(hours).padStart(2, "0")}:${String(minutes).padStart(
-    2,
-    "0"
-  )}:${String(seconds).padStart(2, "0")}`;
+  const compactTimer = info?.primary
+    ? `${info.primary.diff.days}h ${String(info.primary.diff.hours).padStart(2, "0")}:${String(
+        info.primary.diff.minutes
+      ).padStart(2, "0")}:${String(info.primary.diff.seconds).padStart(2, "0")}`
+    : null;
 
   return (
     <div
       role="region"
-      aria-label="Hitung mundur resmi CASN Nasional 2026"
-      className="w-full bg-[#F3F2EC] dark:bg-[#101514] border-b border-[#E5E3DB] dark:border-[#25302C]"
+      aria-label="Indeks live data BKN dan hitung mundur CASN Nasional 2026"
+      className="w-full bg-[#F4F3EC] dark:bg-[#0F1513] border-b border-[#E5E3DB] dark:border-[#222D29]"
     >
       <div className="max-w-[1440px] 2xl:max-w-[1800px] mx-auto px-4 sm:px-6 lg:px-8 2xl:px-14">
-        {/* Mobile & Small Tablet: Northline-style compact single-row ticker */}
-        <Link
-          href="/jadwal"
-          className="flex lg:hidden items-center justify-between gap-2 min-h-[46px] py-2"
-        >
-          <div className="min-w-0 flex items-center gap-2">
-            <span className="text-[11px] font-bold text-[#0F6855] dark:text-[#6EE0CC] shrink-0">
-              {info.skdDays !== null ? `H-${info.skdDays} SKD` : "BKN 2026"}
-            </span>
-            <span aria-hidden="true" className="text-[#C6C2B5] dark:text-[#3A4A44]">
-              •
-            </span>
-            <p className="text-xs font-medium text-[#24322D] dark:text-[#D8E2DD] truncate">
-              {info.primary.mode === "CLOSING"
-                ? `Sisa Waktu ${info.primary.nama}`
-                : `Menuju ${info.primary.nama}`}
-            </p>
-          </div>
-
-          <div className="flex items-center gap-2 shrink-0">
-            <span className="font-mono text-xs font-bold tabular-nums text-[#101A17] dark:text-[#F2F7F4]">
-              {compactTimer}
-            </span>
-            <span className="text-xs font-semibold text-[#0F6855] dark:text-[#6EE0CC]">
-              Jadwal
-            </span>
-          </div>
-        </Link>
-
-        {/* Desktop: Northline-inspired quiet tabular ticker */}
-        <div className="hidden lg:flex items-center justify-between gap-4 py-2 text-xs">
-          <div className="flex items-center gap-3 min-w-0">
-            <span className="px-2 py-0.5 rounded-md bg-white dark:bg-[#1B2320] border border-[#E5E3DB] dark:border-[#25302C] text-[#525E59] dark:text-[#9FB2AA] font-semibold shrink-0">
-              Live BKN • CASN 2026
-            </span>
-            <p className="font-semibold text-[#101A17] dark:text-[#F2F7F4] truncate">
-              {info.primary.mode === "CLOSING"
-                ? `Sisa Waktu ${info.primary.nama} Serentak`
-                : `Menuju ${info.primary.nama}`}
-              <span className="font-normal text-[#525E59] dark:text-[#9FB2AA] ml-1.5">
-                ({info.primary.dateLabel})
+        {/* Mobile & Tablet (< lg): compact two-sided ticker bar with zero horizontal overflow */}
+        <div className="flex lg:hidden items-center justify-between gap-2 min-h-[44px] py-1.5 text-xs">
+          {bknTicker ? (
+            <Link
+              href="/statistik-formasi"
+              className="min-w-0 flex items-center gap-1.5 text-[#101A17] dark:text-[#F2F7F4] truncate"
+            >
+              <span className="font-mono text-[10.5px] font-bold uppercase tracking-wider text-[#525E59] dark:text-[#9FB2AA] shrink-0">
+                BKN
               </span>
-            </p>
-            {info.skdDays !== null && (
-              <span className="px-2 py-0.5 rounded-md bg-[#EBF3EF] dark:bg-[#172420] border border-[#C6DED4] dark:border-[#2A423A] text-[#0F6855] dark:text-[#7FD9C8] font-semibold tabular-nums shrink-0">
-                H-{info.skdDays} SKD ({formatShortDate(info.skdStartIso || "")})
+              <span className="font-bold tabular-nums shrink-0">
+                {bknTicker.totalPelamar.toLocaleString("id-ID")}
               </span>
+              <span aria-hidden="true" className="text-[#C6C2B5] dark:text-[#3A4A44]">
+                •
+              </span>
+              <span className="font-mono text-[11px] font-bold text-[#B91C1C] dark:text-[#FCA5A5] truncate">
+                {bknTicker.tightest.shortName} {formatIdRatio(bknTicker.tightest.ratio)}
+              </span>
+            </Link>
+          ) : (
+            <Link
+              href="/jadwal"
+              className="min-w-0 font-semibold text-[#24322D] dark:text-[#D8E2DD] truncate"
+            >
+              CASN Nasional 2026
+            </Link>
+          )}
+
+          <Link
+            href="/jadwal"
+            className="flex items-center gap-1.5 shrink-0 font-mono text-[11px] tabular-nums"
+          >
+            {info?.skdDays !== null && info?.skdDays !== undefined && (
+              <span className="font-bold text-[#0F6855] dark:text-[#6EE0CC]">
+                H-{info.skdDays} SKD
+              </span>
+            )}
+            {compactTimer && (
+              <span className="font-bold text-[#101A17] dark:text-[#F2F7F4]">{compactTimer}</span>
+            )}
+          </Link>
+        </div>
+
+        {/* Desktop (lg+): quiet editorial tabular index strip */}
+        <div className="hidden lg:flex items-center justify-between gap-4 py-2 text-[11.5px] tabular-nums">
+          <div className="flex items-center min-w-0 divide-x divide-[#DDDAD0] dark:divide-[#25302C]">
+            {bknTicker && (
+              <>
+                <Link
+                  href="/statistik-formasi"
+                  className="pr-4 flex items-baseline gap-1.5 hover:opacity-80 transition-opacity whitespace-nowrap"
+                >
+                  <span className="font-mono text-[10.5px] font-semibold uppercase tracking-wider text-[#525E59] dark:text-[#9FB2AA]">
+                    PELAMAR BKN
+                  </span>
+                  <span className="font-bold text-[#101A17] dark:text-[#F2F7F4]">
+                    {bknTicker.totalPelamar.toLocaleString("id-ID")}
+                  </span>
+                  <span className="text-[11px] font-semibold text-[#0F6855] dark:text-[#6EE0CC]">
+                    {bknTicker.submitPct.toFixed(1).replace(".", ",")}% submit
+                  </span>
+                </Link>
+
+                <Link
+                  href="/statistik-formasi"
+                  className="px-4 flex items-baseline gap-1.5 hover:opacity-80 transition-opacity whitespace-nowrap"
+                >
+                  <span className="font-mono text-[10.5px] font-semibold uppercase tracking-wider text-[#525E59] dark:text-[#9FB2AA]">
+                    TERKETAT
+                  </span>
+                  <span className="font-bold text-[#101A17] dark:text-[#F2F7F4]">
+                    {bknTicker.tightest.shortName}
+                  </span>
+                  <span className="font-mono font-bold text-[#B91C1C] dark:text-[#FCA5A5]">
+                    {formatIdRatio(bknTicker.tightest.ratio)}
+                  </span>
+                </Link>
+
+                <Link
+                  href="/statistik-formasi"
+                  className="px-4 flex items-baseline gap-1.5 hover:opacity-80 transition-opacity whitespace-nowrap"
+                >
+                  <span className="font-mono text-[10.5px] font-semibold uppercase tracking-wider text-[#525E59] dark:text-[#9FB2AA]">
+                    TERLONGGAR
+                  </span>
+                  <span className="font-bold text-[#101A17] dark:text-[#F2F7F4]">
+                    {bknTicker.loosest.shortName}
+                  </span>
+                  <span className="font-mono font-bold text-[#0F6855] dark:text-[#6EE0CC]">
+                    {formatIdRatio(bknTicker.loosest.ratio)}
+                  </span>
+                </Link>
+
+                <Link
+                  href="/formasi"
+                  className="hidden xl:flex px-4 items-baseline gap-1.5 hover:opacity-80 transition-opacity whitespace-nowrap"
+                >
+                  <span className="font-mono text-[10.5px] font-semibold uppercase tracking-wider text-[#525E59] dark:text-[#9FB2AA]">
+                    KUOTA
+                  </span>
+                  <span className="font-bold text-[#101A17] dark:text-[#F2F7F4]">
+                    {bknTicker.totalKuota.toLocaleString("id-ID")}
+                  </span>
+                  <span className="text-[#525E59] dark:text-[#9FB2AA]">
+                    ({bknTicker.instansiCount} instansi)
+                  </span>
+                </Link>
+              </>
+            )}
+
+            {info?.primary && (
+              <Link
+                href="/jadwal"
+                className={`${bknTicker ? "pl-4" : ""} flex items-baseline gap-1.5 hover:opacity-80 transition-opacity whitespace-nowrap`}
+              >
+                <span className="font-mono text-[10.5px] font-semibold uppercase tracking-wider text-[#0F6855] dark:text-[#6EE0CC]">
+                  {info.skdDays !== null ? `H-${info.skdDays} SKD` : "CASN 2026"}
+                </span>
+                <span className="font-mono font-bold text-[#101A17] dark:text-[#F2F7F4]">
+                  {compactTimer}
+                </span>
+              </Link>
             )}
           </div>
 
           <div className="flex items-center gap-3 shrink-0">
-            <div className="flex items-center gap-2 tabular-nums divide-x divide-[#E5E3DB] dark:divide-[#25302C]">
-              {[
-                { val: days, lbl: "Hari" },
-                { val: hours, lbl: "Jam" },
-                { val: minutes, lbl: "Mnt" },
-                { val: seconds, lbl: "Dtk" },
-              ].map((b, idx) => (
-                <div
-                  key={b.lbl}
-                  className={idx === 0 ? "flex items-baseline gap-1" : "pl-2 flex items-baseline gap-1"}
-                >
-                  <span className="text-sm font-bold text-[#101A17] dark:text-[#F2F7F4]">
-                    {String(b.val).padStart(2, "0")}
-                  </span>
-                  <span className="text-[11px] text-[#525E59] dark:text-[#9FB2AA]">{b.lbl}</span>
-                </div>
-              ))}
-            </div>
-
+            {bknTicker && (
+              <span className="hidden 2xl:inline font-mono text-[10.5px] text-[#525E59] dark:text-[#9FB2AA]">
+                Data {bknTicker.shortAsOf}
+              </span>
+            )}
             <Link
-              href="/jadwal"
-              className="inline-flex items-center justify-center min-h-[34px] px-3 rounded-lg bg-white dark:bg-[#1B2320] hover:bg-[#FAF9F5] dark:hover:bg-[#24302C] border border-[#DDDAD0] dark:border-[#25302C] text-[#0F6855] dark:text-[#6EE0CC] font-semibold transition-colors whitespace-nowrap"
+              href="/statistik-formasi"
+              className="font-semibold text-[#0F6855] dark:text-[#6EE0CC] hover:underline whitespace-nowrap"
             >
-              Lihat jadwal
+              Peta 23 instansi &rarr;
             </Link>
           </div>
         </div>
