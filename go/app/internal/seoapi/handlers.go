@@ -74,6 +74,7 @@ Allow: /peluang-jurusan/
 Allow: /jadwal
 Allow: /checklist
 Allow: /alat-berkas
+Allow: /kartu-target
 Allow: /generator-surat
 Allow: /gaji-pns
 Allow: /tryout-akbar
@@ -153,6 +154,7 @@ var staticSitemapRoutes = []struct {
 	{"/jadwal", "daily", "0.92"},
 	{"/generator-surat", "weekly", "0.94"},
 	{"/alat-berkas", "weekly", "0.92"},
+	{"/kartu-target", "weekly", "0.92"},
 	{"/gaji-pns", "weekly", "0.92"},
 	{"/checklist", "weekly", "0.86"},
 	{"/tryout-akbar", "daily", "0.94"},

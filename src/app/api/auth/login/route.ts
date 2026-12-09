@@ -50,8 +50,11 @@ export async function POST(req: Request) {
     const email = String(body.email || "").trim().toLowerCase().slice(0, 120);
     const password = String(body.password || "");
 
-    if (!email || !password || password.length > 128) {
-      return NextResponse.json({ error: "Email dan kata sandi wajib diisi." }, { status: 400 });
+    if (!email || !password || Buffer.byteLength(password, "utf8") > 72) {
+      return NextResponse.json(
+        { error: "Email dan kata sandi wajib diisi (maksimal 72 karakter)." },
+        { status: 400 }
+      );
     }
 
     const ipFailKey = `login:fail-ip:${email}:${rlIp}`;

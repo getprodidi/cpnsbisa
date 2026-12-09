@@ -53,9 +53,9 @@ export async function POST(req: Request) {
     if (!EMAIL_REGEX.test(email)) {
       return NextResponse.json({ error: "Format email tidak valid." }, { status: 400 });
     }
-    if (password.length < 8 || password.length > 128) {
+    if (password.length < 8 || Buffer.byteLength(password, "utf8") > 72) {
       return NextResponse.json(
-        { error: "Kata sandi harus antara 8 hingga 128 karakter." },
+        { error: "Kata sandi harus antara 8 hingga 72 karakter." },
         { status: 400 }
       );
     }

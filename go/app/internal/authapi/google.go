@@ -535,7 +535,7 @@ func (h *Handler) handleGoogleCallback(w http.ResponseWriter, r *http.Request) {
 	}
 
 	email := sliceCap(strings.ToLower(strings.TrimSpace(info.Email)), 120)
-	if !info.EmailVerified || !emailRe.MatchString(email) {
+	if strings.TrimSpace(info.Sub) == "" || !info.EmailVerified || !emailRe.MatchString(email) {
 		h.redirectNoStore(w, r, buildAuthErrorRedirect(from, nextPath, "unverified"))
 		return
 	}
@@ -549,16 +549,42 @@ func (h *Handler) handleGoogleCallback(w http.ResponseWriter, r *http.Request) {
 		userEmail       string
 		userRole        string
 		passwordHash    string
+		registeredIP    sql.NullString
 		targetInstansi  sql.NullString
 		targetFormasiID sql.NullString
 		isNewUser       bool
 	)
 
-	err = h.db.QueryRow(`SELECT id, name, email, role, passwordHash, targetInstansi, targetFormasiId FROM User WHERE email = ?`, email).
-		Scan(&userID, &userName, &userEmail, &userRole, &passwordHash, &targetInstansi, &targetFormasiID)
+	err = h.db.QueryRow(`SELECT id, name, email, role, passwordHash, registeredIp, targetInstansi, targetFormasiId FROM User WHERE email = ?`, email).
+		Scan(&userID, &userName, &userEmail, &userRole, &passwordHash, &registeredIP, &targetInstansi, &targetFormasiID)
 
 	if err == nil {
-		_, _ = h.db.Exec(`UPDATE User SET lastLoginIp = ?, updatedAt = ? WHERE id = ?`, clientIP, nowMs, userID)
+		// Pre-ATO defense: if a standard USER row has an unverified password hash planted
+		// from a different IP with zero prior activity, neutralize the password hash and
+		// invalidate any pre-existing attacker JWT session (via PwdVer rotation).
+		rotatedPreATO := false
+		if userRole == "USER" && !strings.HasPrefix(passwordHash, "!oauth:") &&
+			strings.TrimSpace(registeredIP.String) != "" &&
+			strings.TrimSpace(registeredIP.String) != clientIP {
+			var activityCount int
+			if qErr := h.db.QueryRow(`
+				SELECT
+					(SELECT COUNT(*) FROM ExamAttempt WHERE userId = ?) +
+					(SELECT COUNT(*) FROM DailyQuizAttempt WHERE userId = ?) +
+					(SELECT COUNT(*) FROM CommunityChatMessage WHERE userId = ?)
+			`, userID, userID, userID).Scan(&activityCount); qErr == nil && activityCount == 0 {
+				if randHex, genErr := randomHexBytes(32); genErr == nil {
+					newHash := "!oauth:google:" + randHex
+					if _, uErr := h.db.Exec(`UPDATE User SET passwordHash = ?, lastLoginIp = ?, updatedAt = ? WHERE id = ?`, newHash, clientIP, nowMs, userID); uErr == nil {
+						passwordHash = newHash
+						rotatedPreATO = true
+					}
+				}
+			}
+		}
+		if !rotatedPreATO {
+			_, _ = h.db.Exec(`UPDATE User SET lastLoginIp = ?, updatedAt = ? WHERE id = ?`, clientIP, nowMs, userID)
+		}
 	} else if errors.Is(err, sql.ErrNoRows) {
 		randHex, genErr := randomHexBytes(32)
 		if genErr != nil {

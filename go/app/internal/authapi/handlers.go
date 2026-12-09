@@ -113,8 +113,8 @@ func (h *Handler) handleLogin(w http.ResponseWriter, r *http.Request) {
 
 	email := sliceCap(strings.ToLower(strings.TrimSpace(anyString(body, "email"))), 120)
 	password := anyString(body, "password")
-	if email == "" || password == "" || len(password) > 128 {
-		httpx.WriteError(w, h.sec, http.StatusBadRequest, "Email dan kata sandi wajib diisi.")
+	if email == "" || password == "" || len([]byte(password)) > 72 {
+		httpx.WriteError(w, h.sec, http.StatusBadRequest, "Email dan kata sandi wajib diisi (maksimal 72 karakter).")
 		return
 	}
 
@@ -207,7 +207,7 @@ func (h *Handler) handleRegister(w http.ResponseWriter, r *http.Request) {
 
 	var targetInstansi *string
 	if rawInst := strings.TrimSpace(moderation.StripUnsafeControlChars(anyString(body, "targetInstansi"))); rawInst != "" {
-		v := sliceCap(rawInst, 120)
+		v := sliceCap(normalizeTargetInstansi(rawInst), 120)
 		targetInstansi = &v
 	}
 	rawFormasiID := strings.TrimSpace(anyString(body, "targetFormasiId"))
@@ -232,8 +232,8 @@ func (h *Handler) handleRegister(w http.ResponseWriter, r *http.Request) {
 		httpx.WriteError(w, h.sec, http.StatusBadRequest, "Format email tidak valid.")
 		return
 	}
-	if len(password) < 8 || len(password) > 128 {
-		httpx.WriteError(w, h.sec, http.StatusBadRequest, "Kata sandi harus antara 8 hingga 128 karakter.")
+	if len(password) < 8 || len([]byte(password)) > 72 {
+		httpx.WriteError(w, h.sec, http.StatusBadRequest, "Kata sandi harus antara 8 hingga 72 karakter.")
 		return
 	}
 
@@ -341,7 +341,7 @@ func (h *Handler) handleProfile(w http.ResponseWriter, r *http.Request) {
 
 	var targetInstansi *string
 	if rawInst := strings.TrimSpace(moderation.StripUnsafeControlChars(anyString(body, "targetInstansi"))); rawInst != "" {
-		v := sliceCap(rawInst, 120)
+		v := sliceCap(normalizeTargetInstansi(rawInst), 120)
 		targetInstansi = &v
 	}
 	rawFormasiID := strings.TrimSpace(anyString(body, "targetFormasiId"))

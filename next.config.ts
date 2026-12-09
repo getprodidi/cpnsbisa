@@ -29,7 +29,7 @@ const CONTENT_SECURITY_POLICY = [
   "font-src 'self' data:",
   "connect-src 'self'",
   `media-src 'self' blob: ${R2_MEDIA_ORIGINS}`,
-  "frame-src 'self' https://www.youtube-nocookie.com",
+  "frame-src 'self' blob: https://www.youtube-nocookie.com",
   "worker-src 'self'",
   "manifest-src 'self'",
 ].join("; ");

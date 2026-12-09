@@ -434,20 +434,11 @@ export function EMeteraiOverlayTool() {
               />
             ) : docPdfUrl ? (
               <div className="absolute inset-0 bg-white">
-                <object
-                  data={`${docPdfUrl}#toolbar=0&navpanes=0&view=Fit`}
-                  type="application/pdf"
-                  aria-label="Pratinjau PDF surat lamaran"
-                  className="w-full h-full pointer-events-none"
-                >
-                  <div className="p-6 text-center text-xs text-slate-600 space-y-2 mt-12">
-                    <p className="font-bold">PDF lokal dimuat: {docFileName}</p>
-                    <p>
-                      Browser HP tidak menampilkan embed PDF secara langsung. Kamu tetap bisa
-                      menguji tata letak proporsional A4 di kotak panduan ini.
-                    </p>
-                  </div>
-                </object>
+                <iframe
+                  src={`${docPdfUrl}#toolbar=0&navpanes=0&view=Fit`}
+                  title="Pratinjau PDF surat lamaran"
+                  className="w-full h-full border-0 pointer-events-none"
+                />
               </div>
             ) : (
               /* Crisp Simulated A4 Surat Lamaran CPNS 2026 */

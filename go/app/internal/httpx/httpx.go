@@ -51,7 +51,7 @@ func BuildSecurityHeaders(cfg *config.Config) SecurityHeaders {
 		"font-src 'self' data:",
 		"connect-src 'self'",
 		"media-src 'self' blob: " + r2Joined,
-		"frame-src 'self' https://www.youtube-nocookie.com",
+		"frame-src 'self' blob: https://www.youtube-nocookie.com",
 		"worker-src 'self'",
 		"manifest-src 'self'",
 	}
