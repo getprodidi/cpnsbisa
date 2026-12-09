@@ -1,0 +1,574 @@
+package authapi
+
+import (
+	"context"
+	"crypto/hmac"
+	"crypto/rand"
+	"crypto/sha256"
+	"crypto/subtle"
+	"database/sql"
+	"encoding/base64"
+	"encoding/hex"
+	"encoding/json"
+	"errors"
+	"fmt"
+	"io"
+	"net/http"
+	"net/url"
+	"strings"
+	"time"
+	"unicode"
+
+	"next/internal/auth"
+	"next/internal/db"
+	"next/internal/httpx"
+	"next/internal/moderation"
+	"next/internal/ratelimit"
+)
+
+const (
+	googleOAuthCookieName     = "cpnsbisa_google_oauth"
+	googleOAuthCookiePath     = "/api/auth/google/callback"
+	googleOAuthCookieMaxAge   = 600 // 10 minutes
+	googleOAuthSignDomain     = "cpnsbisa-google-oauth-v1:"
+	googleOAuthMaxResponseLen = 1 << 20 // 1 MiB
+	googleOAuthRateWindowMs   = 15 * 60 * 1000
+	googleOAuthRateLimitPerIP = 30
+)
+
+var (
+	googleAuthBaseURL = "https://accounts.google.com/o/oauth2/v2/auth"
+	googleTokenURL    = "https://oauth2.googleapis.com/token"
+	googleUserInfoURL = "https://openidconnect.googleapis.com/v1/userinfo"
+	googleHTTPClient  = &http.Client{
+		Timeout: 10 * time.Second,
+		CheckRedirect: func(*http.Request, []*http.Request) error {
+			return http.ErrUseLastResponse
+		},
+	}
+)
+
+// SetGoogleOAuthEndpointsForTest swaps Google OAuth endpoints and HTTP client for tests
+// and returns a restore callback.
+func SetGoogleOAuthEndpointsForTest(authURL, tokenURL, userInfoURL string, client *http.Client) func() {
+	prevAuth := googleAuthBaseURL
+	prevToken := googleTokenURL
+	prevUserInfo := googleUserInfoURL
+	prevClient := googleHTTPClient
+
+	if authURL != "" {
+		googleAuthBaseURL = authURL
+	}
+	if tokenURL != "" {
+		googleTokenURL = tokenURL
+	}
+	if userInfoURL != "" {
+		googleUserInfoURL = userInfoURL
+	}
+	if client != nil {
+		googleHTTPClient = client
+	}
+	return func() {
+		googleAuthBaseURL = prevAuth
+		googleTokenURL = prevToken
+		googleUserInfoURL = prevUserInfo
+		googleHTTPClient = prevClient
+	}
+}
+
+type googleOAuthCookiePayload struct {
+	State        string `json:"s"`
+	CodeVerifier string `json:"v"`
+	Next         string `json:"n"`
+	From         string `json:"f"`
+	Exp          int64  `json:"e"`
+}
+
+type googleTokenResponse struct {
+	AccessToken string `json:"access_token"`
+	TokenType   string `json:"token_type"`
+	Scope       string `json:"scope"`
+	Error       string `json:"error"`
+}
+
+type googleUserInfo struct {
+	Sub           string `json:"sub"`
+	Email         string `json:"email"`
+	EmailVerified bool   `json:"email_verified"`
+	Name          string `json:"name"`
+	GivenName     string `json:"given_name"`
+}
+
+func randomBase64URL(numBytes int) (string, error) {
+	buf := make([]byte, numBytes)
+	if _, err := rand.Read(buf); err != nil {
+		return "", err
+	}
+	return base64.RawURLEncoding.EncodeToString(buf), nil
+}
+
+func randomHexBytes(numBytes int) (string, error) {
+	buf := make([]byte, numBytes)
+	if _, err := rand.Read(buf); err != nil {
+		return "", err
+	}
+	return hex.EncodeToString(buf), nil
+}
+
+func computePKCEChallengeS256(verifier string) string {
+	sum := sha256.Sum256([]byte(verifier))
+	return base64.RawURLEncoding.EncodeToString(sum[:])
+}
+
+func sanitizeAuthFrom(raw string) string {
+	if strings.EqualFold(strings.TrimSpace(raw), "register") {
+		return "register"
+	}
+	return "login"
+}
+
+// sanitizeInternalNextPath keeps post-login redirects strictly on the same origin.
+func sanitizeInternalNextPath(raw string) string {
+	const fallback = "/dashboard"
+	trimmed := strings.TrimSpace(raw)
+	if trimmed == "" || len(trimmed) > 300 {
+		return fallback
+	}
+	if !strings.HasPrefix(trimmed, "/") || strings.HasPrefix(trimmed, "//") || strings.ContainsRune(trimmed, '\\') {
+		return fallback
+	}
+	for _, r := range trimmed {
+		if r <= 0x1F || r == 0x7F {
+			return fallback
+		}
+	}
+	parsed, err := url.Parse(trimmed)
+	if err != nil || parsed.Scheme != "" || parsed.Host != "" || parsed.User != nil {
+		return fallback
+	}
+	if !strings.HasPrefix(parsed.Path, "/") || strings.HasPrefix(parsed.Path, "//") {
+		return fallback
+	}
+	// Prevent redirect loops back into auth endpoints.
+	if strings.HasPrefix(parsed.Path, "/api/auth/") {
+		return fallback
+	}
+	out := parsed.Path
+	if parsed.RawQuery != "" {
+		out += "?" + parsed.RawQuery
+	}
+	if parsed.Fragment != "" {
+		out += "#" + parsed.Fragment
+	}
+	return out
+}
+
+func buildAuthErrorRedirect(from, nextPath, errCode string) string {
+	base := "/login"
+	if from == "register" {
+		base = "/register"
+	}
+	q := url.Values{}
+	q.Set("oauthError", errCode)
+	if nextPath != "" && nextPath != "/dashboard" {
+		q.Set("next", nextPath)
+	}
+	return base + "?" + q.Encode()
+}
+
+func (h *Handler) googleConfigured() bool {
+	return h.cfg != nil &&
+		strings.TrimSpace(h.cfg.GoogleClientID) != "" &&
+		strings.TrimSpace(h.cfg.GoogleClientSecret) != ""
+}
+
+func (h *Handler) resolveGoogleRedirectURI(r *http.Request) string {
+	if h.cfg != nil && strings.TrimSpace(h.cfg.GoogleRedirectURI) != "" {
+		return strings.TrimSpace(h.cfg.GoogleRedirectURI)
+	}
+	host := strings.TrimSpace(strings.Split(r.Host, ",")[0])
+	if host == "" {
+		host = "cpnsbisa.com"
+	}
+	if strings.EqualFold(host, "www.cpnsbisa.com") {
+		host = "cpnsbisa.com"
+	}
+	scheme := "http"
+	if h.auth != nil && h.auth.IsHTTPSCookie(r) {
+		scheme = "https"
+	} else if h.cfg != nil && h.cfg.NodeEnv == "production" &&
+		!strings.HasPrefix(host, "localhost") && !strings.HasPrefix(host, "127.0.0.1") {
+		scheme = "https"
+	}
+	return fmt.Sprintf("%s://%s%s", scheme, host, googleOAuthCookiePath)
+}
+
+func signGoogleOAuthCookie(secret []byte, payload googleOAuthCookiePayload) (string, error) {
+	raw, err := json.Marshal(payload)
+	if err != nil {
+		return "", err
+	}
+	encoded := base64.RawURLEncoding.EncodeToString(raw)
+	mac := hmac.New(sha256.New, secret)
+	_, _ = mac.Write([]byte(googleOAuthSignDomain))
+	_, _ = mac.Write([]byte(encoded))
+	sig := base64.RawURLEncoding.EncodeToString(mac.Sum(nil))
+	return encoded + "." + sig, nil
+}
+
+func verifyGoogleOAuthCookie(secret []byte, value string) (*googleOAuthCookiePayload, error) {
+	dot := strings.IndexByte(value, '.')
+	if dot <= 0 || dot >= len(value)-1 {
+		return nil, errors.New("malformed oauth state cookie")
+	}
+	encoded := value[:dot]
+	sigPart := value[dot+1:]
+	if strings.ContainsRune(sigPart, '.') {
+		return nil, errors.New("malformed oauth state cookie")
+	}
+
+	mac := hmac.New(sha256.New, secret)
+	_, _ = mac.Write([]byte(googleOAuthSignDomain))
+	_, _ = mac.Write([]byte(encoded))
+	expectedSig := base64.RawURLEncoding.EncodeToString(mac.Sum(nil))
+	if len(expectedSig) != len(sigPart) || subtle.ConstantTimeCompare([]byte(expectedSig), []byte(sigPart)) != 1 {
+		return nil, errors.New("invalid oauth state signature")
+	}
+
+	raw, err := base64.RawURLEncoding.DecodeString(encoded)
+	if err != nil {
+		return nil, err
+	}
+	var payload googleOAuthCookiePayload
+	if err := json.Unmarshal(raw, &payload); err != nil {
+		return nil, err
+	}
+	return &payload, nil
+}
+
+func formatGoogleOAuthCookieHeader(value string, maxAge int, secure bool) string {
+	base := fmt.Sprintf("%s=%s; Path=%s; Max-Age=%d; HttpOnly; SameSite=Lax",
+		googleOAuthCookieName, value, googleOAuthCookiePath, maxAge)
+	if secure {
+		base += "; Secure"
+	}
+	return base
+}
+
+func (h *Handler) redirectNoStore(w http.ResponseWriter, r *http.Request, target string) {
+	h.sec.Apply(w, "")
+	w.Header().Set("Cache-Control", "no-store")
+	w.Header().Set("Pragma", "no-cache")
+	http.Redirect(w, r, target, http.StatusFound)
+}
+
+func deriveGoogleDisplayName(info googleUserInfo, email string) string {
+	candidates := []string{info.Name, info.GivenName}
+	if at := strings.IndexByte(email, '@'); at > 0 {
+		local := email[:at]
+		var cleaned strings.Builder
+		for _, r := range local {
+			if unicode.IsLetter(r) || unicode.IsDigit(r) {
+				cleaned.WriteRune(r)
+			} else {
+				cleaned.WriteRune(' ')
+			}
+		}
+		candidates = append(candidates, strings.Join(strings.Fields(cleaned.String()), " "))
+	}
+
+	for _, raw := range candidates {
+		clean := sliceCap(strings.TrimSpace(moderation.StripUnsafeControlChars(raw)), 80)
+		if len([]rune(clean)) >= 2 && !moderation.IsReservedDisplayName(clean) {
+			return clean
+		}
+	}
+	return "Peserta CPNS"
+}
+
+func (h *Handler) handleGoogleStart(w http.ResponseWriter, r *http.Request) {
+	if r.Method != http.MethodGet {
+		httpx.WriteMethodNotAllowed(w, h.sec)
+		return
+	}
+
+	from := sanitizeAuthFrom(r.URL.Query().Get("from"))
+	nextPath := sanitizeInternalNextPath(r.URL.Query().Get("next"))
+
+	rl := ratelimit.Check("oauth:google:start:"+ratelimit.GetRateLimitIP(r), googleOAuthRateLimitPerIP, googleOAuthRateWindowMs)
+	if !rl.Allowed {
+		h.redirectNoStore(w, r, buildAuthErrorRedirect(from, nextPath, "ratelimit"))
+		return
+	}
+
+	if !h.googleConfigured() {
+		h.redirectNoStore(w, r, buildAuthErrorRedirect(from, nextPath, "not_configured"))
+		return
+	}
+
+	secret, err := h.auth.SigningSecret()
+	if err != nil {
+		h.redirectNoStore(w, r, buildAuthErrorRedirect(from, nextPath, "failed"))
+		return
+	}
+
+	state, err := randomBase64URL(32)
+	if err != nil {
+		h.redirectNoStore(w, r, buildAuthErrorRedirect(from, nextPath, "failed"))
+		return
+	}
+	codeVerifier, err := randomBase64URL(32)
+	if err != nil {
+		h.redirectNoStore(w, r, buildAuthErrorRedirect(from, nextPath, "failed"))
+		return
+	}
+
+	signedCookie, err := signGoogleOAuthCookie(secret, googleOAuthCookiePayload{
+		State:        state,
+		CodeVerifier: codeVerifier,
+		Next:         nextPath,
+		From:         from,
+		Exp:          time.Now().Add(googleOAuthCookieMaxAge * time.Second).Unix(),
+	})
+	if err != nil {
+		h.redirectNoStore(w, r, buildAuthErrorRedirect(from, nextPath, "failed"))
+		return
+	}
+
+	isHTTPS := h.auth.IsHTTPSCookie(r)
+	w.Header().Add("Set-Cookie", formatGoogleOAuthCookieHeader(signedCookie, googleOAuthCookieMaxAge, isHTTPS))
+
+	redirectURI := h.resolveGoogleRedirectURI(r)
+	params := url.Values{}
+	params.Set("client_id", strings.TrimSpace(h.cfg.GoogleClientID))
+	params.Set("redirect_uri", redirectURI)
+	params.Set("response_type", "code")
+	params.Set("scope", "openid email profile")
+	params.Set("state", state)
+	params.Set("code_challenge", computePKCEChallengeS256(codeVerifier))
+	params.Set("code_challenge_method", "S256")
+	params.Set("prompt", "select_account")
+
+	h.redirectNoStore(w, r, googleAuthBaseURL+"?"+params.Encode())
+}
+
+func (h *Handler) exchangeGoogleCode(ctx context.Context, code, codeVerifier, redirectURI string) (string, error) {
+	form := url.Values{}
+	form.Set("code", code)
+	form.Set("client_id", strings.TrimSpace(h.cfg.GoogleClientID))
+	form.Set("client_secret", strings.TrimSpace(h.cfg.GoogleClientSecret))
+	form.Set("redirect_uri", redirectURI)
+	form.Set("grant_type", "authorization_code")
+	form.Set("code_verifier", codeVerifier)
+
+	req, err := http.NewRequestWithContext(ctx, http.MethodPost, googleTokenURL, strings.NewReader(form.Encode()))
+	if err != nil {
+		return "", err
+	}
+	req.Header.Set("Content-Type", "application/x-www-form-urlencoded")
+	req.Header.Set("Accept", "application/json")
+
+	resp, err := googleHTTPClient.Do(req)
+	if err != nil {
+		return "", err
+	}
+	defer resp.Body.Close()
+
+	body, err := io.ReadAll(io.LimitReader(resp.Body, googleOAuthMaxResponseLen))
+	if err != nil {
+		return "", err
+	}
+	if resp.StatusCode != http.StatusOK {
+		return "", fmt.Errorf("google token exchange HTTP %d", resp.StatusCode)
+	}
+
+	var tok googleTokenResponse
+	if err := json.Unmarshal(body, &tok); err != nil {
+		return "", err
+	}
+	if tok.AccessToken == "" {
+		return "", errors.New("missing google access_token")
+	}
+	return tok.AccessToken, nil
+}
+
+func (h *Handler) fetchGoogleUserInfo(ctx context.Context, accessToken string) (*googleUserInfo, error) {
+	req, err := http.NewRequestWithContext(ctx, http.MethodGet, googleUserInfoURL, nil)
+	if err != nil {
+		return nil, err
+	}
+	req.Header.Set("Authorization", "Bearer "+accessToken)
+	req.Header.Set("Accept", "application/json")
+
+	resp, err := googleHTTPClient.Do(req)
+	if err != nil {
+		return nil, err
+	}
+	defer resp.Body.Close()
+
+	body, err := io.ReadAll(io.LimitReader(resp.Body, googleOAuthMaxResponseLen))
+	if err != nil {
+		return nil, err
+	}
+	if resp.StatusCode != http.StatusOK {
+		return nil, fmt.Errorf("google userinfo HTTP %d", resp.StatusCode)
+	}
+
+	var info googleUserInfo
+	if err := json.Unmarshal(body, &info); err != nil {
+		return nil, err
+	}
+	return &info, nil
+}
+
+func (h *Handler) handleGoogleCallback(w http.ResponseWriter, r *http.Request) {
+	if r.Method != http.MethodGet {
+		httpx.WriteMethodNotAllowed(w, h.sec)
+		return
+	}
+
+	isHTTPS := h.auth.IsHTTPSCookie(r)
+	// Always clear the single-use OAuth state cookie immediately.
+	w.Header().Add("Set-Cookie", formatGoogleOAuthCookieHeader("", 0, isHTTPS))
+
+	from := "login"
+	nextPath := "/dashboard"
+
+	secret, secretErr := h.auth.SigningSecret()
+	var cookiePayload *googleOAuthCookiePayload
+	if secretErr == nil {
+		if c, err := r.Cookie(googleOAuthCookieName); err == nil && c.Value != "" {
+			if parsed, err := verifyGoogleOAuthCookie(secret, c.Value); err == nil && parsed != nil {
+				cookiePayload = parsed
+				from = sanitizeAuthFrom(parsed.From)
+				nextPath = sanitizeInternalNextPath(parsed.Next)
+			}
+		}
+	}
+
+	rl := ratelimit.Check("oauth:google:cb:"+ratelimit.GetRateLimitIP(r), googleOAuthRateLimitPerIP, googleOAuthRateWindowMs)
+	if !rl.Allowed {
+		h.redirectNoStore(w, r, buildAuthErrorRedirect(from, nextPath, "ratelimit"))
+		return
+	}
+
+	if !h.googleConfigured() {
+		h.redirectNoStore(w, r, buildAuthErrorRedirect(from, nextPath, "not_configured"))
+		return
+	}
+	if secretErr != nil || h.db == nil {
+		h.redirectNoStore(w, r, buildAuthErrorRedirect(from, nextPath, "failed"))
+		return
+	}
+
+	q := r.URL.Query()
+	if oauthErr := strings.TrimSpace(q.Get("error")); oauthErr != "" {
+		if oauthErr == "access_denied" {
+			h.redirectNoStore(w, r, buildAuthErrorRedirect(from, nextPath, "cancelled"))
+			return
+		}
+		h.redirectNoStore(w, r, buildAuthErrorRedirect(from, nextPath, "failed"))
+		return
+	}
+
+	code := strings.TrimSpace(q.Get("code"))
+	qState := strings.TrimSpace(q.Get("state"))
+	if cookiePayload == nil ||
+		cookiePayload.State == "" ||
+		cookiePayload.CodeVerifier == "" ||
+		cookiePayload.Exp <= time.Now().Unix() ||
+		code == "" ||
+		qState == "" ||
+		len(cookiePayload.State) != len(qState) ||
+		subtle.ConstantTimeCompare([]byte(cookiePayload.State), []byte(qState)) != 1 {
+		h.redirectNoStore(w, r, buildAuthErrorRedirect(from, nextPath, "state"))
+		return
+	}
+
+	redirectURI := h.resolveGoogleRedirectURI(r)
+	accessToken, err := h.exchangeGoogleCode(r.Context(), code, cookiePayload.CodeVerifier, redirectURI)
+	if err != nil {
+		h.redirectNoStore(w, r, buildAuthErrorRedirect(from, nextPath, "failed"))
+		return
+	}
+
+	info, err := h.fetchGoogleUserInfo(r.Context(), accessToken)
+	if err != nil || info == nil {
+		h.redirectNoStore(w, r, buildAuthErrorRedirect(from, nextPath, "failed"))
+		return
+	}
+
+	email := sliceCap(strings.ToLower(strings.TrimSpace(info.Email)), 120)
+	if !info.EmailVerified || !emailRe.MatchString(email) {
+		h.redirectNoStore(w, r, buildAuthErrorRedirect(from, nextPath, "unverified"))
+		return
+	}
+
+	clientIP := ratelimit.GetClientIP(r)
+	nowMs := db.NowMillis()
+
+	var (
+		userID       string
+		userName     string
+		userEmail    string
+		userRole     string
+		passwordHash string
+	)
+
+	err = h.db.QueryRow(`SELECT id, name, email, role, passwordHash FROM User WHERE email = ?`, email).
+		Scan(&userID, &userName, &userEmail, &userRole, &passwordHash)
+
+	if err == nil {
+		_, _ = h.db.Exec(`UPDATE User SET lastLoginIp = ?, updatedAt = ? WHERE id = ?`, clientIP, nowMs, userID)
+	} else if errors.Is(err, sql.ErrNoRows) {
+		randHex, genErr := randomHexBytes(32)
+		if genErr != nil {
+			h.redirectNoStore(w, r, buildAuthErrorRedirect(from, nextPath, "failed"))
+			return
+		}
+		userID = db.NewID()
+		userName = deriveGoogleDisplayName(*info, email)
+		userEmail = email
+		userRole = "USER"
+		// Unusable bcrypt placeholder; still yields a unique SHA-256 pwdVer for session binding.
+		passwordHash = "!oauth:google:" + randHex
+
+		_, insErr := h.db.Exec(`
+			INSERT INTO User (id, name, email, passwordHash, role, targetInstansi, targetFormasiId, dailyTargetQuestions, registeredIp, lastLoginIp, createdAt, updatedAt)
+			VALUES (?, ?, ?, ?, 'USER', NULL, NULL, 20, ?, ?, ?, ?)
+		`, userID, userName, userEmail, passwordHash, clientIP, clientIP, nowMs, nowMs)
+		if insErr != nil {
+			if strings.Contains(strings.ToLower(insErr.Error()), "unique") {
+				if qErr := h.db.QueryRow(`SELECT id, name, email, role, passwordHash FROM User WHERE email = ?`, email).
+					Scan(&userID, &userName, &userEmail, &userRole, &passwordHash); qErr != nil {
+					h.redirectNoStore(w, r, buildAuthErrorRedirect(from, nextPath, "failed"))
+					return
+				}
+				_, _ = h.db.Exec(`UPDATE User SET lastLoginIp = ?, updatedAt = ? WHERE id = ?`, clientIP, nowMs, userID)
+			} else {
+				h.redirectNoStore(w, r, buildAuthErrorRedirect(from, nextPath, "failed"))
+				return
+			}
+		}
+	} else {
+		h.redirectNoStore(w, r, buildAuthErrorRedirect(from, nextPath, "failed"))
+		return
+	}
+
+	if err := h.auth.SetSessionCookie(w, r, auth.SessionPayload{
+		UserID: userID,
+		Email:  userEmail,
+		Role:   userRole,
+		Name:   userName,
+		PwdVer: auth.DerivePwdVersion(passwordHash),
+	}); err != nil {
+		h.redirectNoStore(w, r, buildAuthErrorRedirect(from, nextPath, "failed"))
+		return
+	}
+
+	dest := nextPath
+	if dest == "/dashboard" && userRole == "ADMIN" {
+		dest = "/admin"
+	}
+	h.redirectNoStore(w, r, dest)
+}

@@ -9,6 +9,7 @@ import (
 	"strings"
 
 	"next/internal/auth"
+	"next/internal/config"
 	"next/internal/db"
 	"next/internal/httpx"
 	"next/internal/moderation"
@@ -25,19 +26,22 @@ const (
 var emailRe = regexp.MustCompile(`^[^\s@]+@[^\s@]+\.[^\s@]{2,}$`)
 
 type Handler struct {
+	cfg  *config.Config
 	db   *sql.DB
 	auth *auth.Service
 	sec  httpx.SecurityHeaders
 }
 
-func NewHandler(database *sql.DB, authSvc *auth.Service, sec httpx.SecurityHeaders) *Handler {
-	return &Handler{db: database, auth: authSvc, sec: sec}
+func NewHandler(cfg *config.Config, database *sql.DB, authSvc *auth.Service, sec httpx.SecurityHeaders) *Handler {
+	return &Handler{cfg: cfg, db: database, auth: authSvc, sec: sec}
 }
 
 func (h *Handler) Register(mux *http.ServeMux) {
 	mux.HandleFunc("/api/auth/login", h.handleLogin)
 	mux.HandleFunc("/api/auth/register", h.handleRegister)
 	mux.HandleFunc("/api/auth/logout", h.handleLogout)
+	mux.HandleFunc("/api/auth/google", h.handleGoogleStart)
+	mux.HandleFunc("/api/auth/google/callback", h.handleGoogleCallback)
 	mux.HandleFunc("/api/profile", h.handleProfile)
 }
 

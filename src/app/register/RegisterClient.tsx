@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { CpnsLogoMark } from "@/components/Icons";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { PasswordStrengthField } from "@/components/UiMoments";
+import { GoogleAuthSection, getGoogleOAuthErrorMessage } from "@/components/GoogleAuthButton";
 
 interface FormasiOption {
   id: string;
@@ -14,9 +15,10 @@ interface FormasiOption {
 
 interface RegisterClientProps {
   nextPath: string;
+  initialOAuthError?: string;
 }
 
-export function RegisterClient({ nextPath }: RegisterClientProps) {
+export function RegisterClient({ nextPath, initialOAuthError }: RegisterClientProps) {
   const router = useRouter();
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -25,7 +27,7 @@ export function RegisterClient({ nextPath }: RegisterClientProps) {
   const [targetFormasiId, setTargetFormasiId] = useState("");
   const [dailyTargetQuestions, setDailyTargetQuestions] = useState(20);
   const [formasiList, setFormasiList] = useState<FormasiOption[]>([]);
-  const [error, setError] = useState("");
+  const [error, setError] = useState(() => getGoogleOAuthErrorMessage(initialOAuthError));
   const [loading, setLoading] = useState(false);
 
   const hasCustomNext = nextPath !== "/dashboard";
@@ -111,6 +113,8 @@ export function RegisterClient({ nextPath }: RegisterClientProps) {
               {error}
             </div>
           )}
+
+          <GoogleAuthSection from="register" nextPath={nextPath} dividerLabel="atau daftar dengan email" />
 
           <form onSubmit={handleSubmit} className="space-y-4">
             <div className="space-y-1.5">

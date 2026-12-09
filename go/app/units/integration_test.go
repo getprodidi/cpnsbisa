@@ -2,11 +2,14 @@ package units_test
 
 import (
 	"bytes"
+	"crypto/sha256"
 	"database/sql"
+	"encoding/base64"
 	"encoding/json"
 	"io"
 	"net/http"
 	"net/http/httptest"
+	"net/url"
 	"os"
 	"path/filepath"
 	"strings"
@@ -71,7 +74,7 @@ func newTestEnv(t *testing.T) *testEnv {
 
 	mux := http.NewServeMux()
 	casn.NewHandler(sec).Register(mux)
-	authapi.NewHandler(conn, authSvc, sec).Register(mux)
+	authapi.NewHandler(cfg, conn, authSvc, sec).Register(mux)
 	publicapi.NewHandler(conn, authSvc, sec).Register(mux)
 	examapi.NewHandler(cfg, conn, authSvc, sec).Register(mux)
 	socialapi.NewHandler(conn, authSvc, sec).Register(mux)
@@ -801,5 +804,210 @@ func TestSecurityHardening_AuditRegressions(t *testing.T) {
 	}, nil, map[string]string{"X-Real-Ip": "198.51.100.42"})
 	if wDistBlocked.Code != 429 {
 		t.Fatalf("expected 429 from global per-account circuit breaker on fresh IP, got %d", wDistBlocked.Code)
+	}
+}
+
+func TestGoogleOAuthFlow(t *testing.T) {
+	env := newTestEnv(t)
+
+	// 1. Unconfigured Google OAuth fails gracefully back to /login?oauthError=not_configured.
+	wUnconf := env.req("GET", "/api/auth/google?from=login&next=%2Ftryout", nil, nil, nil)
+	if wUnconf.Code != http.StatusFound {
+		t.Fatalf("unconfigured start expected 302, got %d", wUnconf.Code)
+	}
+	if loc := wUnconf.Header().Get("Location"); !strings.Contains(loc, "/login?") || !strings.Contains(loc, "oauthError=not_configured") {
+		t.Fatalf("unexpected unconfigured redirect: %q", loc)
+	}
+
+	// Build a configured auth handler with mocked Google token & userinfo endpoints.
+	var (
+		expectedChallenge string
+		mockUserEmail     = "google.peserta.2026@gmail.com"
+		mockUserName      = "Siti Rahmawati"
+		mockEmailVerified = true
+	)
+
+	mockGoogle := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		switch r.URL.Path {
+		case "/token":
+			if err := r.ParseForm(); err != nil {
+				http.Error(w, "bad form", http.StatusBadRequest)
+				return
+			}
+			if r.Form.Get("client_id") != "test-google-client-id" ||
+				r.Form.Get("client_secret") != "test-google-client-secret" ||
+				r.Form.Get("code") != "mock-auth-code-123" ||
+				r.Form.Get("grant_type") != "authorization_code" {
+				http.Error(w, "invalid token params", http.StatusBadRequest)
+				return
+			}
+			verifier := r.Form.Get("code_verifier")
+			sum := sha256.Sum256([]byte(verifier))
+			gotChallenge := base64.RawURLEncoding.EncodeToString(sum[:])
+			if gotChallenge != expectedChallenge {
+				http.Error(w, "pkce mismatch", http.StatusBadRequest)
+				return
+			}
+			w.Header().Set("Content-Type", "application/json")
+			_ = json.NewEncoder(w).Encode(map[string]any{
+				"access_token": "mock-google-access-token",
+				"token_type":   "Bearer",
+			})
+		case "/userinfo":
+			if r.Header.Get("Authorization") != "Bearer mock-google-access-token" {
+				http.Error(w, "unauthorized", http.StatusUnauthorized)
+				return
+			}
+			w.Header().Set("Content-Type", "application/json")
+			_ = json.NewEncoder(w).Encode(map[string]any{
+				"sub":            "google-sub-999111",
+				"email":          mockUserEmail,
+				"email_verified": mockEmailVerified,
+				"name":           mockUserName,
+			})
+		default:
+			http.NotFound(w, r)
+		}
+	}))
+	defer mockGoogle.Close()
+
+	restore := authapi.SetGoogleOAuthEndpointsForTest(
+		"https://accounts.google.com/o/oauth2/v2/auth",
+		mockGoogle.URL+"/token",
+		mockGoogle.URL+"/userinfo",
+		mockGoogle.Client(),
+	)
+	defer restore()
+
+	cfg := &config.Config{
+		RootDir:            filepath.Join("..", "..", ".."),
+		JWTSecret:          "cpnsbisa-local-dev-secret-change-in-production-2026",
+		NodeEnv:            "test",
+		GoogleClientID:     "test-google-client-id",
+		GoogleClientSecret: "test-google-client-secret",
+		GoogleRedirectURI:  "https://cpnsbisa.com/api/auth/google/callback",
+	}
+	sec := httpx.BuildSecurityHeaders(cfg)
+	authSvc := auth.NewService(cfg, env.db)
+	mux := http.NewServeMux()
+	authapi.NewHandler(cfg, env.db, authSvc, sec).Register(mux)
+	handler := security.Middleware(sec, mux)
+
+	doReq := func(target string, cookies ...*http.Cookie) *httptest.ResponseRecorder {
+		r := httptest.NewRequest(http.MethodGet, "https://cpnsbisa.com"+target, nil)
+		r.Host = "cpnsbisa.com"
+		r.Header.Set("X-Forwarded-Proto", "https")
+		for _, c := range cookies {
+			if c != nil {
+				r.AddCookie(c)
+			}
+		}
+		w := httptest.NewRecorder()
+		handler.ServeHTTP(w, r)
+		return w
+	}
+
+	findCookie := func(w *httptest.ResponseRecorder, name string) *http.Cookie {
+		for _, c := range w.Result().Cookies() {
+			if c.Name == name {
+				return c
+			}
+		}
+		return nil
+	}
+
+	// 2. Start flow from /register with custom ?next=/tryout.
+	wStart := doReq("/api/auth/google?from=register&next=%2Ftryout")
+	if wStart.Code != http.StatusFound {
+		t.Fatalf("google start expected 302, got %d", wStart.Code)
+	}
+	authLoc, err := url.Parse(wStart.Header().Get("Location"))
+	if err != nil {
+		t.Fatalf("parse redirect URL: %v", err)
+	}
+	if authLoc.Host != "accounts.google.com" {
+		t.Fatalf("expected accounts.google.com host, got %q", authLoc.Host)
+	}
+	q := authLoc.Query()
+	if q.Get("client_id") != "test-google-client-id" ||
+		q.Get("redirect_uri") != "https://cpnsbisa.com/api/auth/google/callback" ||
+		q.Get("code_challenge_method") != "S256" ||
+		q.Get("state") == "" ||
+		q.Get("code_challenge") == "" {
+		t.Fatalf("missing required Google OAuth params: %v", q)
+	}
+	expectedChallenge = q.Get("code_challenge")
+	oauthCookie := findCookie(wStart, "cpnsbisa_google_oauth")
+	if oauthCookie == nil || oauthCookie.Value == "" || !oauthCookie.HttpOnly || !oauthCookie.Secure || oauthCookie.SameSite != http.SameSiteLaxMode {
+		t.Fatalf("invalid oauth state cookie: %+v", oauthCookie)
+	}
+
+	// 3. Open-redirect ?next=//evil.com must be downgraded to /dashboard.
+	wEvil := doReq("/api/auth/google?next=//evil.com/phish")
+	evilCookie := findCookie(wEvil, "cpnsbisa_google_oauth")
+	if evilCookie == nil {
+		t.Fatal("expected oauth state cookie on evil next test")
+	}
+	evilLoc, _ := url.Parse(wEvil.Header().Get("Location"))
+	expectedChallenge = evilLoc.Query().Get("code_challenge")
+
+	// 4. Mismatched state is rejected and clears oauth cookie.
+	wBadState := doReq("/api/auth/google/callback?code=mock-auth-code-123&state=wrong-state", oauthCookie)
+	if wBadState.Code != http.StatusFound || !strings.Contains(wBadState.Header().Get("Location"), "/register?") || !strings.Contains(wBadState.Header().Get("Location"), "oauthError=state") {
+		t.Fatalf("mismatched state unexpected response: status=%d loc=%q", wBadState.Code, wBadState.Header().Get("Location"))
+	}
+	if cleared := findCookie(wBadState, "cpnsbisa_google_oauth"); cleared == nil || cleared.MaxAge >= 0 && cleared.Value != "" {
+		t.Fatalf("expected cleared oauth cookie, got %+v", cleared)
+	}
+
+	// 5. Cancelled consent redirects cleanly back to /register?oauthError=cancelled.
+	wCancel := doReq("/api/auth/google/callback?error=access_denied", oauthCookie)
+	if wCancel.Code != http.StatusFound || !strings.Contains(wCancel.Header().Get("Location"), "oauthError=cancelled") {
+		t.Fatalf("cancelled oauth unexpected response: status=%d loc=%q", wCancel.Code, wCancel.Header().Get("Location"))
+	}
+
+	// 6. Unverified email is rejected.
+	mockEmailVerified = false
+	expectedChallenge = q.Get("code_challenge")
+	wUnver := doReq("/api/auth/google/callback?code=mock-auth-code-123&state="+url.QueryEscape(q.Get("state")), oauthCookie)
+	if wUnver.Code != http.StatusFound || !strings.Contains(wUnver.Header().Get("Location"), "oauthError=unverified") {
+		t.Fatalf("unverified email unexpected response: status=%d loc=%q", wUnver.Code, wUnver.Header().Get("Location"))
+	}
+
+	// 7. Happy path: brand-new Google user is created and receives a valid cpnsbisa_session cookie.
+	mockEmailVerified = true
+	wOK := doReq("/api/auth/google/callback?code=mock-auth-code-123&state="+url.QueryEscape(q.Get("state")), oauthCookie)
+	if wOK.Code != http.StatusFound || wOK.Header().Get("Location") != "/tryout" {
+		t.Fatalf("happy path expected 302 -> /tryout, got %d -> %q", wOK.Code, wOK.Header().Get("Location"))
+	}
+	sessCookie := extractSessionCookie(wOK)
+	if sessCookie == nil {
+		t.Fatal("expected cpnsbisa_session cookie on successful Google OAuth")
+	}
+	checkReq := httptest.NewRequest(http.MethodGet, "https://cpnsbisa.com/dashboard", nil)
+	checkReq.AddCookie(sessCookie)
+	sessUser := authSvc.GetSessionUser(checkReq)
+	if sessUser == nil || sessUser.Email != mockUserEmail || sessUser.Name != mockUserName || sessUser.Role != "USER" {
+		t.Fatalf("unexpected session user: %+v", sessUser)
+	}
+
+	// Password login must fail for Google-only account (unusable passwordHash).
+	wPwdFail := env.req("POST", "/api/auth/login", map[string]any{
+		"email":    mockUserEmail,
+		"password": "AnyRandomPassword123!",
+	}, nil, nil)
+	if wPwdFail.Code != http.StatusUnauthorized {
+		t.Fatalf("expected 401 for password login on Google-only account, got %d", wPwdFail.Code)
+	}
+
+	// 8. Re-login with same Google email links to existing user (no duplicate row) and strips evil ?next=.
+	expectedChallenge = evilLoc.Query().Get("code_challenge")
+	wRelogin := doReq("/api/auth/google/callback?code=mock-auth-code-123&state="+url.QueryEscape(evilLoc.Query().Get("state")), evilCookie)
+	if wRelogin.Code != http.StatusFound || wRelogin.Header().Get("Location") != "/dashboard" {
+		t.Fatalf("relogin expected 302 -> /dashboard (evil next stripped), got %d -> %q", wRelogin.Code, wRelogin.Header().Get("Location"))
+	}
+	var userCount int
+	if err := env.db.QueryRow(`SELECT COUNT(*) FROM User WHERE email = ?`, mockUserEmail).Scan(&userCount); err != nil || userCount != 1 {
+		t.Fatalf("expected exactly 1 User row for %s, got %d (err=%v)", mockUserEmail, userCount, err)
 	}
 }

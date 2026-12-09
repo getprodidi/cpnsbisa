@@ -73,7 +73,7 @@ func NewRouter(fallback http.Handler) http.Handler {
 		casn.NewHandler(sec).Register(mux)
 	}
 	if os.Getenv("GO_ANYTHING_UNIT_WAVE2") != "original" {
-		authapi.NewHandler(sqlDB, authSvc, sec).Register(mux)
+		authapi.NewHandler(cfg, sqlDB, authSvc, sec).Register(mux)
 		publicapi.NewHandler(sqlDB, authSvc, sec).Register(mux)
 	}
 	if os.Getenv("GO_ANYTHING_UNIT_WAVE3") != "original" {

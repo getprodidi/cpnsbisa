@@ -5,16 +5,18 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { CpnsLogoMark } from "@/components/Icons";
 import { ThemeToggle } from "@/components/ThemeToggle";
+import { GoogleAuthSection, getGoogleOAuthErrorMessage } from "@/components/GoogleAuthButton";
 
 interface LoginClientProps {
   nextPath: string;
+  initialOAuthError?: string;
 }
 
-export function LoginClient({ nextPath }: LoginClientProps) {
+export function LoginClient({ nextPath, initialOAuthError }: LoginClientProps) {
   const router = useRouter();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [error, setError] = useState("");
+  const [error, setError] = useState(() => getGoogleOAuthErrorMessage(initialOAuthError));
   const [loading, setLoading] = useState(false);
 
   const hasCustomNext = nextPath !== "/dashboard";
@@ -90,6 +92,8 @@ export function LoginClient({ nextPath }: LoginClientProps) {
               {error}
             </div>
           )}
+
+          <GoogleAuthSection from="login" nextPath={nextPath} dividerLabel="atau masuk dengan email" />
 
           <form onSubmit={handleSubmit} className="space-y-4">
             <div className="space-y-1.5">

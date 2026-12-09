@@ -143,6 +143,16 @@ func (s *Service) VerifySessionToken(tokenStr string) (*SessionPayload, error) {
 	}, nil
 }
 
+// SigningSecret returns the server signing key, failing closed in production when unset or weak.
+func (s *Service) SigningSecret() ([]byte, error) {
+	return s.secretKey()
+}
+
+// IsHTTPSCookie reports whether cookies for this request should carry the Secure attribute.
+func (s *Service) IsHTTPSCookie(r *http.Request) bool {
+	return s.resolveIsHTTPSCookie(r)
+}
+
 func (s *Service) resolveIsHTTPSCookie(r *http.Request) bool {
 	proto := strings.ToLower(strings.TrimSpace(strings.Split(r.Header.Get("X-Forwarded-Proto"), ",")[0]))
 	return s.cfg.CookieSecure == "true" || (s.cfg.CookieSecure != "false" && proto == "https")

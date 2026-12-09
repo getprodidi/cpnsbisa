@@ -20,8 +20,11 @@ type Config struct {
 	AIBackupBaseURL   string
 	AIBackupAPIKey    string
 	AIBackupModel     string
-	ElevenLabsAPIKey  string
-	ElevenLabsVoiceID string
+	ElevenLabsAPIKey   string
+	ElevenLabsVoiceID  string
+	GoogleClientID     string
+	GoogleClientSecret string
+	GoogleRedirectURI  string
 }
 
 var (
@@ -66,8 +69,11 @@ func loadFresh(rootDir string) *Config {
 		AIBackupBaseURL:   strings.TrimSpace(os.Getenv("AI_BACKUP_BASE_URL")),
 		AIBackupAPIKey:    strings.TrimSpace(os.Getenv("AI_BACKUP_API_KEY")),
 		AIBackupModel:     strings.TrimSpace(os.Getenv("AI_BACKUP_MODEL")),
-		ElevenLabsAPIKey:  strings.TrimSpace(os.Getenv("ELEVENLABS_API_KEY")),
-		ElevenLabsVoiceID: strings.TrimSpace(os.Getenv("ELEVENLABS_VOICE_ID")),
+		ElevenLabsAPIKey:   strings.TrimSpace(os.Getenv("ELEVENLABS_API_KEY")),
+		ElevenLabsVoiceID:  strings.TrimSpace(os.Getenv("ELEVENLABS_VOICE_ID")),
+		GoogleClientID:     strings.TrimSpace(os.Getenv("GOOGLE_CLIENT_ID")),
+		GoogleClientSecret: strings.TrimSpace(os.Getenv("GOOGLE_CLIENT_SECRET")),
+		GoogleRedirectURI:  strings.TrimSpace(os.Getenv("GOOGLE_REDIRECT_URI")),
 	}
 }
 
