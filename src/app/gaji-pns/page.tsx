@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { getSessionUser } from "@/lib/auth";
 import { AppShell } from "@/components/AppShell";
 import { LandingNavbar } from "@/components/LandingNavbar";
+import { JsonLd, buildBreadcrumbJsonLd, buildFaqJsonLd, buildWebAppJsonLd } from "@/components/JsonLd";
 import { GajiPnsClient } from "./GajiPnsClient";
 
 export const dynamic = "force-dynamic";
@@ -41,6 +42,33 @@ export default async function GajiPnsPage() {
 
   return (
     <div className="min-h-screen bg-[#FAF9F5] dark:bg-[#0C100F] text-[#101A17] dark:text-[#F2F7F4]">
+      <JsonLd
+        data={[
+          buildWebAppJsonLd({
+            name: "Kalkulator Gaji & Tukin PNS 2026 (PP No. 5 Tahun 2024)",
+            description:
+              "Simulasi take-home pay CPNS (80%) dan PNS (100%) berdasarkan gaji pokok PP No. 5 Tahun 2024, tunjangan keluarga, beras, Tukin/TPP, serta potongan IWP dan BPJS.",
+            path: "/gaji-pns",
+            category: "FinanceApplication",
+          }),
+          buildBreadcrumbJsonLd([
+            { name: "Beranda", path: "/" },
+            { name: "Kalkulator Gaji PNS 2026", path: "/gaji-pns" },
+          ]),
+          buildFaqJsonLd([
+            {
+              question: "Berapa persen gaji yang diterima saat masih berstatus CPNS?",
+              answer:
+                "Selama masa percobaan sebagai CPNS, gaji pokok yang dibayarkan adalah 80% dari tabel gaji pokok PNS PP No. 5 Tahun 2024, dan menjadi 100% setelah diangkat menjadi PNS penuh.",
+            },
+            {
+              question: "Apa saja komponen penghasilan bersih (take-home pay) PNS 2026?",
+              answer:
+                "Penghasilan PNS terdiri dari gaji pokok, tunjangan pasangan (10%), tunjangan anak (2% per anak maks. 2 anak), tunjangan beras, tunjangan jabatan/umum, serta Tunjangan Kinerja (Tukin) atau TPP daerah, dikurangi IWP dan BPJS.",
+            },
+          ]),
+        ]}
+      />
       <LandingNavbar isLoggedIn={false} isAdmin={false} />
       <section className="bg-[#FCFBF8] dark:bg-[#101514] border-b border-[#E5E3DB] dark:border-[#25302C]">
         <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-7 sm:py-10">

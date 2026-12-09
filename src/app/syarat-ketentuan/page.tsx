@@ -5,7 +5,7 @@ import { CpnsLogoMark } from "@/components/Icons";
 import { ThemeToggle } from "@/components/ThemeToggle";
 
 export const metadata: Metadata = {
-  title: "Syarat & Ketentuan | CPNSbisa!",
+  title: "Syarat & Ketentuan",
   description:
     "Syarat dan Ketentuan penggunaan platform simulasi CAT SKD & SKB CPNS gratis CPNSbisa!.",
   alternates: { canonical: "/syarat-ketentuan" },

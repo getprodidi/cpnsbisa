@@ -4,6 +4,7 @@ import { getSessionUser } from "@/lib/auth";
 import { AppShell } from "@/components/AppShell";
 import { LandingNavbar } from "@/components/LandingNavbar";
 import { BKN_PELAMAR_2026_ROWS } from "@/lib/bkn-pelamar-2026";
+import { JsonLd, buildBreadcrumbJsonLd, buildFaqJsonLd, buildWebAppJsonLd } from "@/components/JsonLd";
 import { GeneratorSuratClient } from "./GeneratorSuratClient";
 
 export const dynamic = "force-dynamic";
@@ -60,6 +61,33 @@ export default async function GeneratorSuratPage({ searchParams }: PageProps) {
 
   return (
     <div className="min-h-screen bg-[#FAF9F5] dark:bg-[#0C100F] text-[#101A17] dark:text-[#F2F7F4]">
+      <JsonLd
+        data={[
+          buildWebAppJsonLd({
+            name: "Generator Surat Resmi & Pernyataan CPNS 2026",
+            description:
+              "Buat PDF A4 dan Word (.doc) Surat Lamaran resmi per instansi (BPK RI, Kejaksaan RI, Kemendikdasmen) serta Surat Pernyataan 5 Poin BKN 100% lokal di browser.",
+            path: "/generator-surat",
+            category: "UtilitiesApplication",
+          }),
+          buildBreadcrumbJsonLd([
+            { name: "Beranda", path: "/" },
+            { name: "Generator Surat CPNS 2026", path: "/generator-surat" },
+          ]),
+          buildFaqJsonLd([
+            {
+              question: "Apakah data pribadi di Generator Surat CPNSbisa! aman dan tidak disimpan di server?",
+              answer:
+                "Ya, seluruh isian nama, NIK, alamat, dan file PDF/Word diproses 100% secara lokal di browser perangkat kamu tanpa pernah diunggah ke server CPNSbisa!.",
+            },
+            {
+              question: "Apakah PDF hasil Generator Surat siap dibubuhi e-Meterai Rp10.000?",
+              answer:
+                "Ya, layout PDF menggunakan ukuran A4 standar dengan ruang tanda tangan dan area e-Meterai bersih tanpa kotak tercetak sesuai ketentuan SSCASN BKN 2026.",
+            },
+          ]),
+        ]}
+      />
       <LandingNavbar isLoggedIn={false} isAdmin={false} />
       <main id="main-content">
         <section className="bg-[#FCFBF8] dark:bg-[#101514] border-b border-[#E5E3DB] dark:border-[#25302C]">

@@ -4,6 +4,7 @@ import { getSessionUser } from "@/lib/auth";
 import { AppShell } from "@/components/AppShell";
 import { LandingNavbar } from "@/components/LandingNavbar";
 import { getCasnLowCompetitionOpportunities } from "@/lib/casn-formasi";
+import { JsonLd, buildBreadcrumbJsonLd, buildFaqJsonLd, buildWebAppJsonLd } from "@/components/JsonLd";
 import { FormasiSepiClient } from "./FormasiSepiClient";
 
 export const dynamic = "force-dynamic";
@@ -38,7 +39,7 @@ export default async function FormasiSepiPage({ searchParams }: PageProps) {
         <div className="max-w-5xl space-y-6">
           <section className="rounded-2xl bg-[#EBF3EF] dark:bg-[#172420] border border-[#CADED5] dark:border-[#28443C] p-5 sm:p-6 space-y-1.5">
             <p className="text-xs font-semibold text-[#0F6855] dark:text-[#6EE0CC]">
-              Auto-Ranking Peluang • 21.429 Formasi + Snapshot Pelamar Resmi BKN
+              Auto-Ranking Peluang • 28.683 Formasi + Snapshot Pelamar Resmi BKN
             </p>
             <h1 className="font-editorial text-2xl sm:text-3xl font-bold tracking-[-0.015em] text-[#101A17] dark:text-[#F2F7F4]">
               Radar Formasi Paling Sepi &amp; Peluang Tertinggi
@@ -56,6 +57,27 @@ export default async function FormasiSepiPage({ searchParams }: PageProps) {
 
   return (
     <div className="min-h-screen bg-[#FAF9F5] dark:bg-[#0C100F] text-[#101A17] dark:text-[#F2F7F4]">
+      <JsonLd
+        data={[
+          buildWebAppJsonLd({
+            name: "Radar Formasi CPNS 2026 Paling Sepi Peminat",
+            description:
+              "Peringkat otomatis formasi CPNS 2026 dengan rasio pelamar paling longgar berdasarkan data resmi formasi dan jumlah pelamar BKN 2026.",
+            path: "/formasi-sepi",
+          }),
+          buildBreadcrumbJsonLd([
+            { name: "Beranda", path: "/" },
+            { name: "Radar Formasi Sepi 2026", path: "/formasi-sepi" },
+          ]),
+          buildFaqJsonLd([
+            {
+              question: "Instansi CPNS 2026 mana yang paling sepi peminat?",
+              answer:
+                "Berdasarkan data resmi BKN per 8 Desember 2026, instansi dengan jumlah pelamar paling sedikit antara lain Kementerian Luar Negeri, Badan Intelijen Negara, Kejaksaan RI, dan Kemdiktisaintek.",
+            },
+          ]),
+        ]}
+      />
       <LandingNavbar isLoggedIn={false} isAdmin={false} />
       <main id="main-content">
         <section className="bg-[#FCFBF8] dark:bg-[#101514] border-b border-[#E5E3DB] dark:border-[#25302C]">

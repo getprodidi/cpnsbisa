@@ -49,6 +49,8 @@ const SECURITY_HEADERS = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  // Emit <title>, <meta description>, <link rel="canonical">, and OpenGraph synchronously inside <head>.
+  htmlLimitedBots: /.*/,
   async headers() {
     return [
       {

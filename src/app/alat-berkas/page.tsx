@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { getSessionUser } from "@/lib/auth";
 import { LandingNavbar } from "@/components/LandingNavbar";
 import { AppShell } from "@/components/AppShell";
+import { JsonLd, buildBreadcrumbJsonLd, buildFaqJsonLd, buildWebAppJsonLd } from "@/components/JsonLd";
 import { AlatBerkasClient } from "./AlatBerkasClient";
 
 export const dynamic = "force-dynamic";
@@ -42,6 +43,28 @@ export default async function AlatBerkasPage() {
 
   return (
     <div className="min-h-screen bg-[#FAF9F5] dark:bg-[#0C100F] text-[#101A17] dark:text-[#F2F7F4]">
+      <JsonLd
+        data={[
+          buildWebAppJsonLd({
+            name: "Alat Cek & Kompres Berkas SSCASN CPNS 2026",
+            description:
+              "Kompres pasfoto 3x4 dan 4x6 ke bawah 200 KB, ganti latar merah/biru/putih, dan cek validitas PDF dokumen pendaftaran SSCASN CPNS 2026 100% lokal di browser.",
+            path: "/alat-berkas",
+            category: "UtilitiesApplication",
+          }),
+          buildBreadcrumbJsonLd([
+            { name: "Beranda", path: "/" },
+            { name: "Alat Berkas SSCASN", path: "/alat-berkas" },
+          ]),
+          buildFaqJsonLd([
+            {
+              question: "Berapa ukuran maksimal pasfoto untuk pendaftaran SSCASN CPNS 2026?",
+              answer:
+                "Umumnya pasfoto SSCASN berformat JPG/JPEG dengan ukuran maksimal 200 KB hingga 500 KB dan latar belakang merah sesuai pengumuman instansi.",
+            },
+          ]),
+        ]}
+      />
       <LandingNavbar isLoggedIn={false} isAdmin={false} />
       <section className="bg-[#FCFBF8] dark:bg-[#101514] border-b border-[#E5E3DB] dark:border-[#25302C]">
         <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-7 sm:py-10">

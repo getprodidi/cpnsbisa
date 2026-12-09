@@ -9,6 +9,8 @@ import {
 } from "@/lib/casn-formasi";
 import { LandingNavbar } from "@/components/LandingNavbar";
 import { AppShell } from "@/components/AppShell";
+import { JsonLd, buildBreadcrumbJsonLd, buildWebAppJsonLd } from "@/components/JsonLd";
+import { INSTANSI_SEO_LIST } from "@/lib/seo-catalog";
 import { FormasiExplorer } from "./FormasiExplorer";
 
 export const dynamic = "force-dynamic";
@@ -137,6 +139,20 @@ export default async function PublicFormasiPage({
 
   return (
     <div className="min-h-screen bg-[#FAF9F5] dark:bg-[#0C100F] text-[#101A17] dark:text-[#F2F7F4]">
+      <JsonLd
+        data={[
+          buildWebAppJsonLd({
+            name: "Pencarian Formasi CPNS & CASN 2026 (Live BKN)",
+            description:
+              "Cari 28.683+ formasi CPNS 2026 dari 23 kementerian/lembaga lengkap dengan kuota, rentang gaji, persyaratan administrasi, dan jumlah pelamar resmi BKN.",
+            path: "/formasi",
+          }),
+          buildBreadcrumbJsonLd([
+            { name: "Beranda", path: "/" },
+            { name: "Formasi CPNS 2026", path: "/formasi" },
+          ]),
+        ]}
+      />
       <LandingNavbar isLoggedIn={false} isAdmin={false} />
       <section className="bg-[#FCFBF8] dark:bg-[#101514] border-b border-[#E5E3DB] dark:border-[#25302C]">
         <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-7 sm:py-10">
@@ -178,8 +194,37 @@ export default async function PublicFormasiPage({
         </div>
       </section>
 
-      <main id="main-content" className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-6 pb-14">
+      <main id="main-content" className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-6 pb-14 space-y-10">
         {explorer}
+
+        <section
+          aria-labelledby="dir-instansi-heading"
+          className="rounded-2xl bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] p-5 sm:p-7 space-y-4"
+        >
+          <div className="space-y-1">
+            <p className="text-xs font-semibold text-[#0F6855] dark:text-[#6EE0CC]">
+              Direktori Resmi CASN Nasional 2026
+            </p>
+            <h2 id="dir-instansi-heading" className="font-editorial text-xl sm:text-2xl font-bold">
+              Jelajahi Formasi CPNS 2026 per Instansi (23 Kementerian &amp; Lembaga)
+            </h2>
+            <p className="text-sm text-[#525E59] dark:text-[#9FB2AA]">
+              Buka ringkasan lengkap kuota, gaji tertinggi, jumlah pelamar, jadwal, dan jabatan paling banyak dibuka pada setiap instansi.
+            </p>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+            {INSTANSI_SEO_LIST.map((inst) => (
+              <Link
+                key={inst.slug}
+                href={`/formasi/${inst.slug}`}
+                className="flex items-center justify-between gap-2 min-h-[44px] px-3.5 py-2.5 rounded-xl bg-[#FAF9F5] dark:bg-[#192220] border border-[#E5E3DB] dark:border-[#25302C] hover:border-[#117560] dark:hover:border-[#5EEAD4] text-sm font-semibold text-[#101A17] dark:text-[#F2F7F4] transition-colors"
+              >
+                <span className="truncate">{inst.canonicalName}</span>
+                <span className="text-xs text-[#0F6855] dark:text-[#6EE0CC] shrink-0">→</span>
+              </Link>
+            ))}
+          </div>
+        </section>
       </main>
     </div>
   );

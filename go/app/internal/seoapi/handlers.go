@@ -65,25 +65,43 @@ func (h *Handler) handleHealth(w http.ResponseWriter, _ *http.Request) {
 const robotsTxtBody = `User-Agent: *
 Allow: /
 Allow: /formasi
+Allow: /formasi/
 Allow: /statistik-formasi
+Allow: /banding-formasi
+Allow: /formasi-sepi
 Allow: /peluang-jurusan
+Allow: /peluang-jurusan/
 Allow: /jadwal
 Allow: /checklist
 Allow: /alat-berkas
+Allow: /generator-surat
+Allow: /gaji-pns
 Allow: /tryout-akbar
+Allow: /diagnostik
+Allow: /rencana-belajar
+Allow: /sprint-tiu
+Allow: /ruang-belajar
 Allow: /calculator
+Allow: /simulasi-ranking
 Allow: /duel
 Allow: /changelog
 Allow: /kisi-kisi
 Allow: /kisi-kisi/
+Allow: /trik-tiu
+Allow: /bedah-tiu
+Allow: /latihan-matriks
 Allow: /leaderboard
+Allow: /kebijakan-privasi
+Allow: /syarat-ketentuan
 Allow: /login
 Allow: /register
 Disallow: /admin
 Disallow: /admin/
 Disallow: /api/
 Disallow: /dashboard
+Disallow: /onboarding
 Disallow: /duel/
+Disallow: /ruang-belajar/
 Disallow: /exam/
 Disallow: /history/
 Disallow: /sertifikat/
@@ -127,26 +145,82 @@ var staticSitemapRoutes = []struct {
 	priority   string
 }{
 	{"/", "daily", "1"},
-	{"/formasi", "daily", "0.95"},
-	{"/statistik-formasi", "daily", "0.9"},
-	{"/peluang-jurusan", "daily", "0.92"},
-	{"/jadwal", "daily", "0.9"},
-	{"/checklist", "weekly", "0.85"},
+	{"/formasi", "daily", "0.96"},
+	{"/formasi-sepi", "daily", "0.95"},
+	{"/peluang-jurusan", "daily", "0.94"},
+	{"/statistik-formasi", "daily", "0.92"},
+	{"/banding-formasi", "daily", "0.88"},
+	{"/jadwal", "daily", "0.92"},
+	{"/generator-surat", "weekly", "0.94"},
 	{"/alat-berkas", "weekly", "0.92"},
-	{"/tryout-akbar", "daily", "0.9"},
-	{"/duel", "daily", "0.9"},
-	{"/calculator", "weekly", "0.85"},
-	{"/changelog", "weekly", "0.75"},
+	{"/gaji-pns", "weekly", "0.92"},
+	{"/checklist", "weekly", "0.86"},
+	{"/tryout-akbar", "daily", "0.94"},
+	{"/diagnostik", "weekly", "0.9"},
+	{"/rencana-belajar", "weekly", "0.86"},
+	{"/sprint-tiu", "weekly", "0.88"},
+	{"/ruang-belajar", "daily", "0.82"},
+	{"/duel", "daily", "0.88"},
+	{"/calculator", "weekly", "0.86"},
+	{"/simulasi-ranking", "weekly", "0.92"},
 	{"/kisi-kisi", "daily", "0.95"},
 	{"/trik-tiu", "daily", "0.95"},
 	{"/bedah-tiu", "weekly", "0.94"},
 	{"/latihan-matriks", "weekly", "0.95"},
-	{"/simulasi-ranking", "weekly", "0.92"},
-	{"/generator-surat", "weekly", "0.94"},
-	{"/formasi-sepi", "daily", "0.95"},
 	{"/leaderboard", "hourly", "0.8"},
+	{"/changelog", "weekly", "0.72"},
 	{"/kebijakan-privasi", "monthly", "0.4"},
 	{"/syarat-ketentuan", "monthly", "0.4"},
+	// 23 Programmatic SEO Instansi CPNS 2026 pages
+	{"/formasi/kementerian-kehutanan", "daily", "0.9"},
+	{"/formasi/kementerian-imigrasi-dan-pemasyarakatan", "daily", "0.9"},
+	{"/formasi/kementerian-hukum", "daily", "0.9"},
+	{"/formasi/kementerian-hak-asasi-manusia", "daily", "0.9"},
+	{"/formasi/kementerian-kesehatan", "daily", "0.9"},
+	{"/formasi/kemdiktisaintek", "daily", "0.9"},
+	{"/formasi/kementerian-agama", "daily", "0.9"},
+	{"/formasi/kemendikdasmen", "daily", "0.9"},
+	{"/formasi/kementerian-pertanian", "daily", "0.9"},
+	{"/formasi/kementerian-kelautan-dan-perikanan", "daily", "0.9"},
+	{"/formasi/kementerian-keuangan", "daily", "0.9"},
+	{"/formasi/kementerian-koperasi", "daily", "0.9"},
+	{"/formasi/kementerian-luar-negeri", "daily", "0.9"},
+	{"/formasi/bkkbn", "daily", "0.9"},
+	{"/formasi/badan-gizi-nasional", "daily", "0.9"},
+	{"/formasi/badan-pusat-statistik", "daily", "0.9"},
+	{"/formasi/badan-pemeriksa-keuangan", "daily", "0.9"},
+	{"/formasi/bpkp", "daily", "0.9"},
+	{"/formasi/badan-intelijen-negara", "daily", "0.9"},
+	{"/formasi/bssn", "daily", "0.9"},
+	{"/formasi/kejaksaan-ri", "daily", "0.9"},
+	{"/formasi/mahkamah-agung", "daily", "0.9"},
+	{"/formasi/polri", "daily", "0.9"},
+	// 25 Programmatic SEO Jurusan CPNS 2026 pages
+	{"/peluang-jurusan/sma-sederajat", "daily", "0.88"},
+	{"/peluang-jurusan/smk-sederajat", "daily", "0.88"},
+	{"/peluang-jurusan/s1-manajemen", "daily", "0.88"},
+	{"/peluang-jurusan/s1-hukum", "daily", "0.88"},
+	{"/peluang-jurusan/s1-ekonomi", "daily", "0.88"},
+	{"/peluang-jurusan/s1-akuntansi", "daily", "0.88"},
+	{"/peluang-jurusan/s1-sistem-informasi", "daily", "0.88"},
+	{"/peluang-jurusan/s1-teknik-informatika", "daily", "0.88"},
+	{"/peluang-jurusan/s1-ilmu-komunikasi", "daily", "0.88"},
+	{"/peluang-jurusan/s1-administrasi-publik", "daily", "0.88"},
+	{"/peluang-jurusan/s1-ilmu-pemerintahan", "daily", "0.88"},
+	{"/peluang-jurusan/s1-statistika", "daily", "0.88"},
+	{"/peluang-jurusan/s1-psikologi", "daily", "0.88"},
+	{"/peluang-jurusan/s1-hubungan-internasional", "daily", "0.88"},
+	{"/peluang-jurusan/s1-teknik-sipil", "daily", "0.88"},
+	{"/peluang-jurusan/s1-pertanian", "daily", "0.88"},
+	{"/peluang-jurusan/s1-kehutanan", "daily", "0.88"},
+	{"/peluang-jurusan/s1-biologi", "daily", "0.88"},
+	{"/peluang-jurusan/s1-peternakan", "daily", "0.88"},
+	{"/peluang-jurusan/s1-perikanan", "daily", "0.88"},
+	{"/peluang-jurusan/profesi-dokter", "daily", "0.88"},
+	{"/peluang-jurusan/profesi-dokter-gigi", "daily", "0.88"},
+	{"/peluang-jurusan/profesi-ners", "daily", "0.88"},
+	{"/peluang-jurusan/d3-keperawatan", "daily", "0.88"},
+	{"/peluang-jurusan/d3-akuntansi", "daily", "0.88"},
 }
 
 func (h *Handler) handleSitemap(w http.ResponseWriter, _ *http.Request) {

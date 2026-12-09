@@ -1,9 +1,12 @@
 import React from "react";
+import Link from "next/link";
 import type { Metadata } from "next";
 import { getSessionUser } from "@/lib/auth";
 import { getCasnFormasiStats, getCasnMajorOpportunity } from "@/lib/casn-formasi";
 import { LandingNavbar } from "@/components/LandingNavbar";
 import { AppShell } from "@/components/AppShell";
+import { JsonLd, buildBreadcrumbJsonLd, buildWebAppJsonLd } from "@/components/JsonLd";
+import { JURUSAN_SEO_LIST } from "@/lib/seo-catalog";
 import { PeluangJurusanClient } from "./PeluangJurusanClient";
 
 export const dynamic = "force-dynamic";
@@ -54,6 +57,20 @@ export default async function PeluangJurusanPage({
 
   return (
     <div className="min-h-screen bg-[#FAF9F5] dark:bg-[#0C100F] text-[#101A17] dark:text-[#F2F7F4]">
+      <JsonLd
+        data={[
+          buildWebAppJsonLd({
+            name: "Cek Peluang Jurusan CPNS & CASN 2026",
+            description:
+              "Cek jumlah formasi terbuka, kuota kursi, estimasi gaji tertinggi, dan daftar instansi CPNS 2026 sesuai jurusan pendidikanmu secara live dari data BKN.",
+            path: "/peluang-jurusan",
+          }),
+          buildBreadcrumbJsonLd([
+            { name: "Beranda", path: "/" },
+            { name: "Peluang Jurusan CPNS 2026", path: "/peluang-jurusan" },
+          ]),
+        ]}
+      />
       <LandingNavbar isLoggedIn={false} isAdmin={false} />
       <section className="bg-[#FCFBF8] dark:bg-[#101514] border-b border-[#E5E3DB] dark:border-[#25302C]">
         <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
@@ -72,11 +89,40 @@ export default async function PeluangJurusanPage({
         </div>
       </section>
 
-      <main id="main-content" className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-6 pb-16">
+      <main id="main-content" className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-6 pb-16 space-y-10">
         <PeluangJurusanClient
           popularMajors={popularMajors}
           initialData={initialData}
         />
+
+        <section
+          aria-labelledby="dir-jurusan-heading"
+          className="rounded-2xl bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] p-5 sm:p-7 space-y-4"
+        >
+          <div className="space-y-1">
+            <p className="text-xs font-semibold text-[#0F6855] dark:text-[#6EE0CC]">
+              Panduan Peluang per Kualifikasi Pendidikan 2026
+            </p>
+            <h2 id="dir-jurusan-heading" className="font-editorial text-xl sm:text-2xl font-bold">
+              Daftar Peluang Formasi CPNS 2026 untuk 25 Jurusan Populer
+            </h2>
+            <p className="text-sm text-[#525E59] dark:text-[#9FB2AA]">
+              Klik jurusan pendidikanmu untuk melihat analisis kuota, rentang gaji, instansi pembuka terbanyak, dan jabatan terpopuler.
+            </p>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+            {JURUSAN_SEO_LIST.map((jur) => (
+              <Link
+                key={jur.slug}
+                href={`/peluang-jurusan/${jur.slug}`}
+                className="flex items-center justify-between gap-2 min-h-[44px] px-3.5 py-2.5 rounded-xl bg-[#FAF9F5] dark:bg-[#192220] border border-[#E5E3DB] dark:border-[#25302C] hover:border-[#117560] dark:hover:border-[#5EEAD4] text-sm font-semibold text-[#101A17] dark:text-[#F2F7F4] transition-colors"
+              >
+                <span className="truncate">Formasi CPNS {jur.displayName} 2026</span>
+                <span className="text-xs text-[#0F6855] dark:text-[#6EE0CC] shrink-0">→</span>
+              </Link>
+            ))}
+          </div>
+        </section>
       </main>
     </div>
   );

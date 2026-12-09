@@ -5,7 +5,7 @@ import { CpnsLogoMark } from "@/components/Icons";
 import { ThemeToggle } from "@/components/ThemeToggle";
 
 export const metadata: Metadata = {
-  title: "Kebijakan Privasi | CPNSbisa!",
+  title: "Kebijakan Privasi",
   description:
     "Kebijakan Privasi CPNSbisa! mengenai pengumpulan, penggunaan, keamanan, dan penghapusan data peserta termasuk layanan Masuk dengan Google (Google OAuth).",
   alternates: { canonical: "/kebijakan-privasi" },

@@ -6,6 +6,7 @@ import { getSessionUser } from "@/lib/auth";
 import { LandingNavbar } from "@/components/LandingNavbar";
 import { KisiKisiExplorer, PublicMaterialCard } from "./KisiKisiExplorer";
 import { KisiKisiDiffTable2026 } from "./KisiKisiDiffTable2026";
+import { JsonLd, buildBreadcrumbJsonLd, buildFaqJsonLd } from "@/components/JsonLd";
 import { TIU_TRICKS } from "@/lib/tiu-tricks";
 
 export const dynamic = "force-dynamic";
@@ -41,6 +42,26 @@ export default async function PublicKisiKisiPage() {
 
   return (
     <div className="min-h-screen bg-[#FAF9F5] dark:bg-[#0C100F] text-[#101A17] dark:text-[#F2F7F4]">
+      <JsonLd
+        data={[
+          buildBreadcrumbJsonLd([
+            { name: "Beranda", path: "/" },
+            { name: "Kisi-kisi SKD & SKB CPNS 2026", path: "/kisi-kisi" },
+          ]),
+          buildFaqJsonLd([
+            {
+              question: "Apa perbedaan kisi-kisi SKD CPNS 2026 (KepmenPANRB 674/2026) dengan tahun 2024?",
+              answer:
+                "Pada SKD 2026 sesuai KepmenPANRB 674/2026, TIU menambahkan penalaran induktif, perbandingan kuantitatif 2-3 data, kecukupan data, serta figural penalaran matriks 3x3; TWK menekankan Empat Konsensus Kebangsaan dan Bahasa Indonesia; sementara TKP memperkuat topik Adaptasi Perkembangan TIK modern.",
+            },
+            {
+              question: "Berapa nilai ambang batas (passing grade) SKD CPNS 2026 jalur umum?",
+              answer:
+                "Ambang batas SKD jalur umum adalah TWK minimal 65, TIU minimal 80, dan TKP minimal 166 dari total 110 soal dalam waktu 100 menit.",
+            },
+          ]),
+        ]}
+      />
       <LandingNavbar isLoggedIn={Boolean(user)} isAdmin={user?.role === "ADMIN"} />
       <section className="bg-[#FCFBF8] dark:bg-[#101514] border-b border-[#E5E3DB] dark:border-[#25302C]">
         <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-11">
