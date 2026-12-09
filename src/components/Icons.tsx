@@ -53,26 +53,26 @@ export function CpnsLogoMark({
 }: LogoMarkProps) {
   const shieldContent = (
     <>
-      <path d="M11.6 13.8V22.2" stroke="#14B8A6" strokeWidth="2.1" strokeLinecap="round" />
-      <path d="M11.6 21L9.4 29.2H13.8L11.6 21Z" fill="#14B8A6" />
-      <path d="M32 4.5L6.5 14.8L15 18.2V25L32 20V4.5Z" fill="#0B4A3E" />
-      <path d="M32 4.5L57.5 14.8L49 18.2V25L32 20V4.5Z" fill="#117560" />
-      <path d="M15 28.5L32 23.5V60C22.8 56.8 15 51 15 41.5V28.5Z" fill="#0B4A3E" />
-      <path d="M32 23.5L49 28.5V41.5C49 51 41.2 56.8 32 60V23.5Z" fill="#117560" />
-      <path d="M32 23.5L49 28.5L32 42.5V23.5Z" fill="#2DD4BF" />
+      <path d="M11.6 14.8V22.4" stroke="#2DD4BF" strokeWidth="2.1" strokeLinecap="round" />
+      <circle cx="11.6" cy="22.8" r="2.2" fill="#2DD4BF" />
+      <path d="M10.4 24.4H12.8L14.3 31.8H8.9L10.4 24.4Z" fill="#2DD4BF" />
+      <path d="M32 5.5L6.5 15.8L15.5 19.4V25.8L32 20.6V5.5Z" fill="#0B4F40" />
+      <path d="M32 5.5L57.5 15.8L48.5 19.4V25.8L32 20.6V5.5Z" fill="#117560" />
+      <path d="M15.5 29L32 23.8V59.5C22.8 56.2 15.5 50.2 15.5 40.8V29Z" fill="#0B4F40" />
+      <path d="M32 23.8L48.5 29V40.8C48.5 50.2 41.2 56.2 32 59.5V23.8Z" fill="#117560" />
+      <path d="M32 23.8L48.5 29L32 45.2V23.8Z" fill="#2DD4BF" />
       <path
-        d="M21 38.6L24.4 35.2L30.8 41.6L47.5 28.06L49 28.5V31.6L31 49.4L21 38.6Z"
+        d="M21 41.2L24.5 37.7L31.2 44.4L47.4 28.65L48.5 29V34L31.2 51.2L21 41.2Z"
         fill="#FFFFFF"
       />
-      <path d="M48.8 30.2L54.2 21.8L48.8 35.6V30.2Z" fill="#117560" />
     </>
   );
 
   if (variant === "badge") {
     return (
       <svg className={className} viewBox="0 0 64 64" fill="none" aria-hidden="true">
-        <rect width="64" height="64" rx="14" fill="#FFFFFF" />
-        <g transform="translate(4.5, 4.5) scale(0.86)">{shieldContent}</g>
+        <rect width="64" height="64" rx="14" fill="#FAF9F5" />
+        <g transform="translate(4.5, 4.2) scale(0.86)">{shieldContent}</g>
       </svg>
     );
   }

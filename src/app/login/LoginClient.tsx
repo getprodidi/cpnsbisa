@@ -55,8 +55,8 @@ export function LoginClient({ nextPath }: LoginClientProps) {
       <header className="w-full bg-white dark:bg-[#131917] border-b border-[#E5E3DB] dark:border-[#25302C]">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
           <Link href="/" className="flex items-center gap-2.5 min-h-[44px] text-[#101A17] dark:text-[#F2F7F4]">
-            <span className="w-8 h-8 rounded-lg bg-[#117560] text-white inline-flex items-center justify-center">
-              <CpnsLogoMark className="w-5 h-5" />
+            <span className="w-8 h-8 rounded-lg bg-[#FAF9F5] dark:bg-[#0E1715] border border-[#E5E3DB] dark:border-[#25302C] inline-flex items-center justify-center shrink-0">
+              <CpnsLogoMark className="w-6 h-6" />
             </span>
             <span className="font-extrabold text-lg">
               CPNS<span className="text-[#0F6855] dark:text-[#6EE0CC]">bisa!</span>

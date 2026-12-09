@@ -3,19 +3,21 @@ package seoapi
 import (
 	"bytes"
 	"database/sql"
+	_ "embed"
 	"encoding/xml"
-	"image"
-	"image/color"
-	"image/png"
-	"math"
 	"net/http"
 	"strings"
-	"sync"
 	"time"
 
 	"next/internal/db"
 	"next/internal/httpx"
 )
+
+//go:embed pwa_icon_192.png
+var pwaIcon192PNG []byte
+
+//go:embed pwa_icon_512.png
+var pwaIcon512PNG []byte
 
 const siteBaseURL = "https://cpnsbisa.com"
 
@@ -23,8 +25,6 @@ type Handler struct {
 	db        *sql.DB
 	sec       httpx.SecurityHeaders
 	startedAt time.Time
-	iconMu    sync.Mutex
-	iconCache map[int][]byte
 }
 
 func NewHandler(database *sql.DB, sec httpx.SecurityHeaders) *Handler {
@@ -32,7 +32,6 @@ func NewHandler(database *sql.DB, sec httpx.SecurityHeaders) *Handler {
 		db:        database,
 		sec:       sec,
 		startedAt: time.Now(),
-		iconCache: make(map[int][]byte),
 	}
 }
 
@@ -225,103 +224,14 @@ func (h *Handler) handleManifest(w http.ResponseWriter, _ *http.Request) {
 }
 
 func (h *Handler) handlePWAIcon(w http.ResponseWriter, r *http.Request) {
-	px := 192
+	body := pwaIcon192PNG
 	if r.PathValue("size") == "512" {
-		px = 512
-	}
-
-	h.iconMu.Lock()
-	cached, ok := h.iconCache[px]
-	h.iconMu.Unlock()
-	if !ok {
-		cached = renderPWAIconPNG(px)
-		h.iconMu.Lock()
-		h.iconCache[px] = cached
-		h.iconMu.Unlock()
+		body = pwaIcon512PNG
 	}
 
 	h.sec.Apply(w, "")
 	w.Header().Set("Content-Type", "image/png")
-	w.Header().Set("Cache-Control", "public, max-age=31536000, immutable")
+	w.Header().Set("Cache-Control", "public, max-age=86400, stale-while-revalidate=604800")
 	w.WriteHeader(http.StatusOK)
-	_, _ = w.Write(cached)
-}
-
-func renderPWAIconPNG(px int) []byte {
-	img := image.NewNRGBA(image.Rect(0, 0, px, px))
-	bg := color.NRGBA{R: 10, G: 31, B: 27, A: 255}
-	fg := color.NRGBA{R: 94, G: 234, B: 212, A: 255}
-	accent := color.NRGBA{R: 17, G: 117, B: 96, A: 255}
-
-	radius := float64(px) * 0.22
-	fpx := float64(px)
-
-	for y := 0; y < px; y++ {
-		for x := 0; x < px; x++ {
-			fx, fy := float64(x)+0.5, float64(y)+0.5
-			if insideRoundedRect(fx, fy, fpx, fpx, radius) {
-				if !insideRoundedRect(fx-fpx*0.03, fy-fpx*0.03, fpx*0.94, fpx*0.94, radius*0.86) {
-					img.SetNRGBA(x, y, accent)
-				} else {
-					img.SetNRGBA(x, y, bg)
-				}
-			}
-		}
-	}
-
-	cxC, cyC := fpx*0.41, fpx*0.50
-	outerR, innerR := fpx*0.24, fpx*0.135
-	for y := 0; y < px; y++ {
-		for x := 0; x < px; x++ {
-			dx := float64(x) + 0.5 - cxC
-			dy := float64(y) + 0.5 - cyC
-			dist := math.Hypot(dx, dy)
-			if dist >= innerR && dist <= outerR {
-				ang := math.Atan2(dy, dx)
-				// Leave right opening (-38 deg to +38 deg) for letter "C".
-				if math.Abs(ang) > 0.66 {
-					img.SetNRGBA(x, y, fg)
-				}
-			}
-		}
-	}
-
-	ex1, ex2 := int(fpx*0.67), int(fpx*0.77)
-	ey1, ey2 := int(fpx*0.27), int(fpx*0.58)
-	for y := ey1; y <= ey2; y++ {
-		for x := ex1; x <= ex2; x++ {
-			img.SetNRGBA(x, y, fg)
-		}
-	}
-	dotCX, dotCY, dotR := fpx*0.72, fpx*0.685, fpx*0.056
-	for y := int(dotCY - dotR - 1); y <= int(dotCY+dotR+1); y++ {
-		for x := int(dotCX - dotR - 1); x <= int(dotCX+dotR+1); x++ {
-			if math.Hypot(float64(x)+0.5-dotCX, float64(y)+0.5-dotCY) <= dotR {
-				img.SetNRGBA(x, y, fg)
-			}
-		}
-	}
-
-	var buf bytes.Buffer
-	_ = png.Encode(&buf, img)
-	return buf.Bytes()
-}
-
-func insideRoundedRect(x, y, w, h, r float64) bool {
-	if x < 0 || y < 0 || x > w || y > h {
-		return false
-	}
-	if x < r && y < r {
-		return math.Hypot(x-r, y-r) <= r
-	}
-	if x > w-r && y < r {
-		return math.Hypot(x-(w-r), y-r) <= r
-	}
-	if x < r && y > h-r {
-		return math.Hypot(x-r, y-(h-r)) <= r
-	}
-	if x > w-r && y > h-r {
-		return math.Hypot(x-(w-r), y-(h-r)) <= r
-	}
-	return true
+	_, _ = w.Write(body)
 }

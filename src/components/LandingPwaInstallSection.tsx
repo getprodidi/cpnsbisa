@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { CpnsLogoMark, IconCheckCircle, IconDownload } from "./Icons";
+import { IconCheckCircle, IconDownload } from "./Icons";
 import { EditorialCta } from "./EditorialCta";
 
 interface BeforeInstallPromptEvent extends Event {
@@ -110,8 +110,15 @@ export function LandingPwaInstallSection() {
         {/* Left: Brand App Showcase & 1-Click Install CTA */}
         <div className="lg:col-span-6 space-y-5">
           <div className="flex items-center gap-3.5">
-            <div className="w-12 h-12 rounded-xl bg-[#117560] text-white flex items-center justify-center shrink-0">
-              <CpnsLogoMark className="w-7 h-7" />
+            <div className="w-12 h-12 rounded-xl overflow-hidden border border-[#E5E3DB] dark:border-[#25302C] shadow-xs shrink-0 bg-[#0C1412]">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/logos/cpnsbisa-app-icon-192.png"
+                alt="Ikon Aplikasi CPNSbisa!"
+                width={48}
+                height={48}
+                className="w-full h-full object-cover"
+              />
             </div>
             <div>
               <p className="text-xs font-semibold text-[#0F6855] dark:text-[#6EE0CC]">

@@ -277,8 +277,8 @@ export function AppShell({ user, mode, title, activeAdminTab, children }: AppShe
           href="/"
           className="flex items-center gap-2.5 min-w-0 rounded-lg py-1 focus-visible:outline-[#117560]"
         >
-          <span className="w-9 h-9 rounded-xl bg-[#117560] text-white inline-flex items-center justify-center shrink-0">
-            <CpnsLogoMark className="w-5 h-5" />
+          <span className="w-9 h-9 rounded-xl bg-[#FAF9F5] dark:bg-[#0E1715] border border-[#E5E3DB] dark:border-[#25302C] inline-flex items-center justify-center shrink-0">
+            <CpnsLogoMark className="w-6 h-6" />
           </span>
           {(!collapsed || isDrawer) && (
             <div className="min-w-0 text-left">
