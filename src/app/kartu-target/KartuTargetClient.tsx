@@ -43,12 +43,13 @@ function drawRoundedRect(
   h: number,
   r: number
 ) {
+  const rad = Math.max(0, Math.min(r, w / 2, h / 2));
   ctx.beginPath();
-  ctx.moveTo(x + r, y);
-  ctx.arcTo(x + w, y, x + w, y + h, r);
-  ctx.arcTo(x + w, y + h, x, y + h, r);
-  ctx.arcTo(x, y + h, x, y, r);
-  ctx.arcTo(x, y, x + w, y, r);
+  ctx.moveTo(x + rad, y);
+  ctx.arcTo(x + w, y, x + w, y + h, rad);
+  ctx.arcTo(x + w, y + h, x, y + h, rad);
+  ctx.arcTo(x, y + h, x, y, rad);
+  ctx.arcTo(x, y, x + w, y, rad);
   ctx.closePath();
 }
 
@@ -942,7 +943,6 @@ export function KartuTargetClient({
     asOfLabel,
     brandImg,
     displayName,
-    fontsLoaded,
     format,
     instansiImg,
     jurusan,
@@ -955,7 +955,7 @@ export function KartuTargetClient({
 
   useEffect(() => {
     redraw();
-  }, [redraw]);
+  }, [redraw, fontsLoaded]);
 
   const totalScore = twk + tiu + tkp;
   const ratio =
