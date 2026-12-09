@@ -23,6 +23,9 @@ import { computeStreak, formatTodayIso, SubtestScoreMap } from "@/lib/scoring";
 import { getTodayWibIso } from "@/lib/daily-quiz";
 import { sanitizeSafeHref } from "@/lib/safe-redirect";
 import { getCasnNasionalSchedule } from "@/lib/bkn-tahapan";
+import { findBknPelamarByInstansi, BKN_PELAMAR_2026_SHORT_AS_OF } from "@/lib/bkn-pelamar-2026";
+import { INSTANSI_SEO_LIST } from "@/lib/seo-catalog";
+import { getInstansiLogoPath } from "@/lib/instansi-logos";
 
 export const dynamic = "force-dynamic";
 
@@ -176,6 +179,23 @@ export default async function MemberDashboardPage() {
   const latestAnnouncement = activeAnnouncements[0] ?? null;
   const nextUnreadMaterial = unreadMaterials[0] ?? null;
 
+  const targetInstansiNorm = (user.targetInstansi || "").trim().toLowerCase();
+  const matchedInstansiSeo = targetInstansiNorm
+    ? INSTANSI_SEO_LIST.find(
+        (i) =>
+          i.canonicalName.toLowerCase() === targetInstansiNorm ||
+          i.shortName.toLowerCase() === targetInstansiNorm ||
+          targetInstansiNorm.includes(i.shortName.toLowerCase()) ||
+          i.canonicalName.toLowerCase().includes(targetInstansiNorm)
+      ) ?? null
+    : null;
+  const matchedInstansiPelamar = matchedInstansiSeo
+    ? findBknPelamarByInstansi(matchedInstansiSeo.canonicalName)
+    : null;
+  const matchedInstansiLogo = matchedInstansiSeo
+    ? getInstansiLogoPath(matchedInstansiSeo.canonicalName)
+    : null;
+
   return (
     <AppShell user={user} mode="member" title="Dashboard Peserta">
       <div className="space-y-4 sm:space-y-5">
@@ -243,7 +263,16 @@ export default async function MemberDashboardPage() {
             <p className="text-xs sm:text-sm text-[#525E59] dark:text-[#9FB2AA] leading-relaxed">
               {user.targetFormasi
                 ? `Target SKB: ${user.targetFormasi.name}${user.targetInstansi ? ` (${user.targetInstansi})` : ""}`
-                : "Atur target instansi & formasi SKB di menu Profil agar rekomendasi makin tepat."}
+                : user.targetInstansi
+                  ? `Target Instansi: ${user.targetInstansi}`
+                  : (
+                    <>
+                      Belum atur target instansi &amp; formasi?{" "}
+                      <Link href="/onboarding" className="font-semibold text-[#0F6855] dark:text-[#6EE0CC] hover:underline">
+                        Atur sekarang (opsional) →
+                      </Link>
+                    </>
+                  )}
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-2 shrink-0">
@@ -264,6 +293,53 @@ export default async function MemberDashboardPage() {
             </Link>
           </div>
         </header>
+
+        {matchedInstansiSeo && (
+          <section
+            aria-label="Ringkasan instansi incaran"
+            className="rounded-2xl bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] px-4 sm:px-5 py-3.5 flex flex-col md:flex-row md:items-center justify-between gap-3"
+          >
+            <div className="flex items-center gap-3 min-w-0">
+              {matchedInstansiLogo && (
+                <div className="w-10 h-10 rounded-xl bg-[#FAF9F5] dark:bg-[#192220] border border-[#E5E3DB] dark:border-[#25302C] p-1.5 flex items-center justify-center shrink-0">
+                  <img
+                    src={matchedInstansiLogo}
+                    alt={`Logo ${matchedInstansiSeo.shortName}`}
+                    className="w-full h-full object-contain"
+                  />
+                </div>
+              )}
+              <div className="min-w-0">
+                <p className="text-[11px] font-bold text-[#0F6855] dark:text-[#6EE0CC]">
+                  Instansi Incaranmu • CASN 2026
+                </p>
+                <p className="text-sm font-bold text-[#101A17] dark:text-[#F2F7F4] truncate">
+                  {matchedInstansiSeo.canonicalName}
+                </p>
+                {matchedInstansiPelamar && (
+                  <p className="text-xs text-[#525E59] dark:text-[#9FB2AA]">
+                    {new Intl.NumberFormat("id-ID").format(matchedInstansiPelamar.pelamar)} pelamar (
+                    {new Intl.NumberFormat("id-ID").format(matchedInstansiPelamar.submit)} submit) • Rank #{matchedInstansiPelamar.rank}/23 ({BKN_PELAMAR_2026_SHORT_AS_OF})
+                  </p>
+                )}
+              </div>
+            </div>
+            <div className="flex flex-wrap items-center gap-2 shrink-0">
+              <Link
+                href={`/formasi/${matchedInstansiSeo.slug}`}
+                className="inline-flex items-center justify-center min-h-[38px] px-3.5 rounded-xl bg-[#EBF3EF] dark:bg-[#172420] border border-[#C6DED4] dark:border-[#2A423A] hover:border-[#117560] text-xs font-semibold text-[#0F6855] dark:text-[#7FD9C8] transition-colors"
+              >
+                Detail Formasi &amp; Gaji
+              </Link>
+              <Link
+                href={`/generator-surat?instansi=${encodeURIComponent(matchedInstansiSeo.canonicalName)}`}
+                className="inline-flex items-center justify-center min-h-[38px] px-3.5 rounded-xl bg-[#FAF9F5] dark:bg-[#192220] border border-[#DDDAD0] dark:border-[#2C3A34] hover:border-[#117560] text-xs font-semibold text-[#101A17] dark:text-[#F2F7F4] transition-colors"
+              >
+                Buat Surat Lamaran
+              </Link>
+            </div>
+          </section>
+        )}
 
         <section className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5">
           <div className="lg:col-span-7 rounded-2xl bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] p-5 sm:p-6 flex flex-col justify-between gap-5">

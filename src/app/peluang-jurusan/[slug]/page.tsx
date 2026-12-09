@@ -12,6 +12,7 @@ import {
 } from "@/lib/seo-catalog";
 import { LandingNavbar } from "@/components/LandingNavbar";
 import { JsonLd, buildBreadcrumbJsonLd, buildFaqJsonLd } from "@/components/JsonLd";
+import { ShareLinkBar } from "@/components/ShareLinkBar";
 
 export const dynamic = "force-dynamic";
 
@@ -194,6 +195,11 @@ export default async function JurusanPeluangSeoPage({
               Tryout CAT SKD Gratis
             </Link>
           </div>
+
+          <ShareLinkBar
+            path={`/peluang-jurusan/${entry.slug}`}
+            shareText={`Peluang CPNS 2026 jurusan ${entry.displayName}: ${formatNumber(totalKebutuhan)} kuota di ${instansiCount} instansi! Cek rinciannya di CPNSbisa!`}
+          />
         </div>
       </section>
 

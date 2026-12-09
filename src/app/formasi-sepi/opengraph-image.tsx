@@ -14,7 +14,7 @@ export default function OpenGraphImage() {
     pills: ["Filter Jurusan", "Umum & Cum Laude", "1 Klik Buat Surat"],
     routeLabel: "cpnsbisa.com/formasi-sepi",
     highlightLabel: "Basis Data BKN",
-    highlightValue: "21.429",
+    highlightValue: "28.683",
     highlightSub: "Formasi resmi terpantau rasio pelamar & estimasi gaji.",
   });
 }

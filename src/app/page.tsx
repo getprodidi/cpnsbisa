@@ -60,9 +60,10 @@ function shortenInstansiName(name: string): string {
   return map[name] ?? name;
 }
 
-export default async function HomePage() {
+const HOME_PUBLIC_CACHE_TTL_MS = 60_000;
+
+async function loadHomePublicData() {
   const [
-    user,
     packages,
     formasiList,
     questionCount,
@@ -76,7 +77,6 @@ export default async function HomePage() {
     reviewStats,
     casnStats,
   ] = await Promise.all([
-    getSessionUser(),
     prisma.examPackage.findMany({
       where: { isPublished: true },
       include: {
@@ -139,6 +139,66 @@ export default async function HomePage() {
     }),
     getCasnFormasiStats().catch(() => null),
   ]);
+
+  return {
+    packages,
+    formasiList,
+    questionCount,
+    materialCount,
+    sampleQuestion,
+    subtestCountsRaw,
+    tutorialVideos,
+    nasionalSchedule,
+    latestAnnouncement,
+    approvedReviews,
+    reviewStats,
+    casnStats,
+  };
+}
+
+type HomePublicData = Awaited<ReturnType<typeof loadHomePublicData>>;
+
+let homePublicCache: { expiresAt: number; data: HomePublicData } | null = null;
+let homePublicInFlight: Promise<HomePublicData> | null = null;
+
+function getCachedHomePublicData(): Promise<HomePublicData> {
+  const now = Date.now();
+  if (homePublicCache && homePublicCache.expiresAt > now) {
+    return Promise.resolve(homePublicCache.data);
+  }
+  if (homePublicInFlight) {
+    return homePublicInFlight;
+  }
+  homePublicInFlight = loadHomePublicData()
+    .then((data) => {
+      homePublicCache = { expiresAt: Date.now() + HOME_PUBLIC_CACHE_TTL_MS, data };
+      return data;
+    })
+    .finally(() => {
+      homePublicInFlight = null;
+    });
+  return homePublicInFlight;
+}
+
+export default async function HomePage() {
+  const [user, publicData] = await Promise.all([
+    getSessionUser(),
+    getCachedHomePublicData(),
+  ]);
+  const {
+    packages,
+    formasiList,
+    questionCount,
+    materialCount,
+    sampleQuestion,
+    subtestCountsRaw,
+    tutorialVideos,
+    nasionalSchedule,
+    latestAnnouncement,
+    approvedReviews,
+    reviewStats,
+    casnStats,
+  } = publicData;
 
   const primaryCtaHref = user ? (user.role === "ADMIN" ? "/admin" : "/dashboard") : "/register";
 

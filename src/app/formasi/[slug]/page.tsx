@@ -19,6 +19,7 @@ import {
 } from "@/lib/seo-catalog";
 import { LandingNavbar } from "@/components/LandingNavbar";
 import { JsonLd, buildBreadcrumbJsonLd, buildFaqJsonLd } from "@/components/JsonLd";
+import { ShareLinkBar } from "@/components/ShareLinkBar";
 
 export const dynamic = "force-dynamic";
 
@@ -298,6 +299,11 @@ export default async function InstansiFormasiSeoPage({
               </a>
             )}
           </div>
+
+          <ShareLinkBar
+            path={`/formasi/${entry.slug}`}
+            shareText={`Cek kuota (${formatNumber(totalKebutuhan)} kursi), gaji tertinggi, & jumlah pelamar CPNS ${entry.shortName} 2026 di CPNSbisa!`}
+          />
         </div>
       </section>
 
