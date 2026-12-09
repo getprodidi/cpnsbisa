@@ -243,6 +243,8 @@ export default async function InstansiFormasiSeoPage({
                 <img
                   src={logoPath}
                   alt={`Logo ${entry.canonicalName}`}
+                  width={80}
+                  height={80}
                   className="w-full h-full object-contain"
                 />
               </div>

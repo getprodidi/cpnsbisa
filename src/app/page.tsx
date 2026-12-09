@@ -368,12 +368,14 @@ export default async function HomePage() {
               <div className="lg:col-span-6 space-y-4 sm:space-y-5 2xl:space-y-6">
                 <a
                   href="#pembaruan-terbaru"
-                  className="inline-flex items-center gap-2 max-w-full min-h-[38px] px-3 py-1 rounded-xl bg-white hover:bg-[#F3F2EC] dark:bg-[#1B2320] dark:hover:bg-[#222C28] border border-[#E5E3DB] dark:border-[#25302C] text-xs font-semibold text-[#101A17] dark:text-[#F2F7F4] transition-colors"
+                  className="group inline-flex items-center gap-2.5 max-w-full min-h-[44px] py-1 text-xs font-semibold text-[#3B4A45] dark:text-[#B3C3BC] hover:text-[#0F6855] dark:hover:text-[#6EE0CC] transition-colors"
                 >
                   <span className="px-2 py-0.5 rounded-md bg-[#EBF3EF] dark:bg-[#172420] text-[#0F6855] dark:text-[#7FD9C8] font-mono text-[11px] font-bold shrink-0">
                     {CHANGELOG_RELEASES[0].version}
                   </span>
-                  <span className="truncate">{CHANGELOG_RELEASES[0].shortTitle}</span>
+                  <span className="truncate underline decoration-[#C6DED4] dark:decoration-[#2A423A] underline-offset-4 group-hover:decoration-[#117560] dark:group-hover:decoration-[#6EE0CC]">
+                    {CHANGELOG_RELEASES[0].shortTitle}
+                  </span>
                 </a>
 
                 <h1 className="font-editorial text-[clamp(2.35rem,4.3vw,4rem)] 2xl:text-[4.5rem] font-bold tracking-[-0.022em] leading-[1.04] text-[#101A17] dark:text-[#F2F7F4]">
@@ -614,9 +616,8 @@ export default async function HomePage() {
                   <span className="text-[#3B4A45] dark:text-[#B3C3BC]">
                     Peringkat adil Attempt #1 &amp; Mode Ketat
                   </span>
-                  <span className="inline-flex items-center gap-1 font-bold text-[#0F6855] dark:text-[#6EE0CC] group-hover:underline shrink-0">
-                    <span>Ikuti Tryout Akbar</span>
-                    <IconArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
+                  <span className="font-bold text-[#0F6855] dark:text-[#6EE0CC] group-hover:underline shrink-0">
+                    Ikuti Tryout Akbar
                   </span>
                 </div>
               </Link>
@@ -673,9 +674,8 @@ export default async function HomePage() {
                     <span className="text-[#3B4A45] dark:text-[#B3C3BC] font-medium tabular-nums">
                       {BKN_PELAMAR_2026_TOTALS.instansiCount} instansi terpantau
                     </span>
-                    <span className="inline-flex items-center gap-1 font-bold text-[#0F6855] dark:text-[#6EE0CC] group-hover:underline">
-                      <span>Cari Formasi</span>
-                      <IconArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
+                    <span className="font-bold text-[#0F6855] dark:text-[#6EE0CC] group-hover:underline">
+                      Cari Formasi
                     </span>
                   </div>
                 </Link>
@@ -731,9 +731,8 @@ export default async function HomePage() {
                     <span className="text-[#525E59] dark:text-[#9FB2AA] tabular-nums">
                       {skdDrillQuestions.toLocaleString("id-ID")} soal drill per subtes
                     </span>
-                    <span className="inline-flex items-center gap-1 font-bold text-[#0F6855] dark:text-[#6EE0CC] group-hover:underline shrink-0">
-                      <span>Mulai Drill</span>
-                      <IconArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
+                    <span className="font-bold text-[#0F6855] dark:text-[#6EE0CC] group-hover:underline shrink-0">
+                      Mulai Drill
                     </span>
                   </div>
                 </Link>
@@ -794,9 +793,8 @@ export default async function HomePage() {
                     <span className="text-[#525E59] dark:text-[#9FB2AA]">
                       6 Kategori • 130m Netra
                     </span>
-                    <span className="inline-flex items-center gap-1 font-bold text-[#0F6855] dark:text-[#6EE0CC] group-hover:underline shrink-0">
-                      <span>{user ? "Kalkulator" : "Kisi-Kisi"}</span>
-                      <IconArrowRight className="w-3 h-3 transition-transform group-hover:translate-x-0.5" />
+                    <span className="font-bold text-[#0F6855] dark:text-[#6EE0CC] group-hover:underline shrink-0">
+                      {user ? "Kalkulator" : "Kisi-Kisi"}
                     </span>
                   </div>
                 </Link>
@@ -840,9 +838,8 @@ export default async function HomePage() {
                     <span className="text-[#525E59] dark:text-[#9FB2AA] tabular-nums">
                       {subtestTotals.SKB.toLocaleString("id-ID")} soal bidang
                     </span>
-                    <span className="inline-flex items-center gap-1 font-bold text-[#0F6855] dark:text-[#6EE0CC] group-hover:underline shrink-0">
-                      <span>Latihan SKB</span>
-                      <IconArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
+                    <span className="font-bold text-[#0F6855] dark:text-[#6EE0CC] group-hover:underline shrink-0">
+                      Latihan SKB
                     </span>
                   </div>
                 </Link>
@@ -1024,9 +1021,8 @@ export default async function HomePage() {
                   <span className="text-[#525E59] dark:text-[#9FB2AA]">
                     Format artikel editorial Source Serif 4
                   </span>
-                  <span className="inline-flex items-center gap-1 font-bold text-[#0F6855] dark:text-[#6EE0CC] group-hover:underline">
-                    <span>Baca rangkuman gratis</span>
-                    <IconArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
+                  <span className="font-bold text-[#0F6855] dark:text-[#6EE0CC] group-hover:underline">
+                    Baca rangkuman gratis
                   </span>
                 </div>
               </Link>
@@ -1071,9 +1067,8 @@ export default async function HomePage() {
                   </div>
                 </div>
 
-                <p className="inline-flex items-center gap-1 text-xs font-bold text-[#0F6855] dark:text-[#6EE0CC] group-hover:underline">
-                  <span>Cek peluang jurusanmu</span>
-                  <IconArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
+                <p className="text-xs font-bold text-[#0F6855] dark:text-[#6EE0CC] group-hover:underline">
+                  Cek peluang jurusanmu
                 </p>
               </Link>
 
@@ -1117,9 +1112,8 @@ export default async function HomePage() {
                   </div>
                 </div>
 
-                <p className="inline-flex items-center gap-1 text-xs font-bold text-[#0F6855] dark:text-[#6EE0CC] group-hover:underline">
-                  <span>Simulasikan target nilai SKB</span>
-                  <IconArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
+                <p className="text-xs font-bold text-[#0F6855] dark:text-[#6EE0CC] group-hover:underline">
+                  Simulasikan target nilai SKB
                 </p>
               </Link>
 
@@ -1188,9 +1182,8 @@ export default async function HomePage() {
                       </span>
                     ))}
                   </div>
-                  <span className="inline-flex items-center gap-1 text-xs font-bold text-[#0F6855] dark:text-[#6EE0CC] group-hover:underline">
-                    <span>Mulai Kuis Harian</span>
-                    <IconArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
+                  <span className="text-xs font-bold text-[#0F6855] dark:text-[#6EE0CC] group-hover:underline">
+                    Mulai Kuis Harian
                   </span>
                 </div>
               </Link>
@@ -1214,85 +1207,142 @@ export default async function HomePage() {
               </div>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 2xl:gap-6">
+            {/* Tier 1: 3 Flagship Preparation Tools (Featured Editorial Cards) */}
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 2xl:gap-6">
               {[
                 {
-                  href: "/sprint-tiu",
-                  tag: "Tanpa login",
-                  title: "Sprint TIU 60 Detik",
-                  desc: "Latihan refleks pecahan kilat, E-J-O-T-Y, tanda perbandingan, dan silogisme plus unduh kartu skor PNG.",
-                },
-                {
-                  href: "/simulasi-ranking",
-                  tag: "Kepmen 674/2026",
-                  title: "Simulasi Ranking SKD + SKB",
-                  desc: "Hitung skor SKB minimal untuk menyalip pesaing (40% SKD + 60% SKB, bonus +10% KDKMP) dan batas ranking 3x kuota.",
-                },
-                {
+                  num: "01",
                   href: "/formasi-sepi",
                   tag: "Data BKN 2026",
                   title: "Radar Formasi Paling Sepi",
                   desc: "Urutkan otomatis Top 20 formasi berpeluang tertinggi per jurusan berdasarkan rasio pelamar BKN dan kuota kursi.",
+                  cta: "Urutkan formasi sepi",
+                  featured: true,
                 },
                 {
+                  num: "02",
                   href: "/generator-surat",
                   tag: "100% di browser",
                   title: "Generator Surat Lamaran & 5 Poin",
                   desc: "Buat Surat Lamaran CPNS 2026, Pernyataan 5 Poin BKN, dan Tidak Pindah 10 Tahun rapi siap e-Meterai (PDF & Word).",
+                  cta: "Buat draf surat resmi",
+                  featured: false,
                 },
                 {
-                  href: "/diagnostik",
-                  tag: "Tanpa login",
-                  title: "Tes Diagnostik SKD 10 Menit",
-                  desc: "15 soal riil bank SKD (5 TWK, 5 TIU, 5 TKP) dengan proyeksi passing grade BKN dan peta topik terlemah.",
-                },
-                {
-                  href: "/banding-formasi",
-                  tag: "Data BKN",
-                  title: "Banding Formasi Head-to-Head",
-                  desc: "Bandingkan hingga 3 formasi SSCASN berdampingan: kuota, penghasilan, batas usia, dan rasio pelamar.",
-                },
-                {
+                  num: "03",
                   href: "/alat-berkas?tab=emeterai",
                   tag: "Anti-TMS 2026",
                   title: "Cek Posisi e-Meterai, Pasfoto & PDF",
                   desc: "Simulasi kotak e-Meterai vs TTD biar tidak menimpa QR, cek PDF terenkripsi/korup, ganti latar pasfoto, dan kompres ke batas SSCASN.",
-                },
-                {
-                  href: "/kartu-target",
-                  tag: "PNG Story & X",
-                  title: "Kartu Target & Peluang CPNS 2026",
-                  desc: "Buat kartu target 9:16 & 4:5 siap share lengkap dengan data resmi pelamar BKN, rasio persaingan instansi, dan target skor SKD.",
-                },
-                {
-                  href: "/gaji-pns",
-                  tag: "PP No. 5/2024",
-                  title: "Kalkulator Gaji & Tukin PNS",
-                  desc: "Simulasi take-home pay CPNS (80%) vs PNS (100%) lengkap dengan tunjangan melekat, Tukin/TPP, dan IWP/BPJS.",
+                  cta: "Cek posisi e-Meterai",
+                  featured: false,
                 },
               ].map((tool) => (
                 <Link
                   key={tool.href}
                   href={tool.href}
-                  className="group rounded-2xl bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] hover:border-[#117560] dark:hover:border-[#5EEAD4] p-5 2xl:p-7 flex flex-col justify-between gap-4 2xl:gap-5 transition-colors"
+                  className={`group rounded-2xl border p-5 sm:p-6 2xl:p-7 flex flex-col justify-between gap-5 transition-colors ${
+                    tool.featured
+                      ? "bg-[#EBF3EF]/75 dark:bg-[#15221E] border-[#C6DED4] dark:border-[#28443C] hover:border-[#117560] dark:hover:border-[#5EEAD4]"
+                      : "bg-white dark:bg-[#131917] border-[#E5E3DB] dark:border-[#25302C] hover:border-[#117560] dark:hover:border-[#5EEAD4]"
+                  }`}
                 >
-                  <div className="space-y-2">
-                    <span className="inline-block px-2.5 py-0.5 rounded-md bg-[#EBF3EF] dark:bg-[#172420] text-[#0F6855] dark:text-[#6EE0CC] text-[11px] font-bold">
-                      {tool.tag}
-                    </span>
+                  <div className="space-y-3">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="font-mono text-xs font-bold text-[#0F6855] dark:text-[#6EE0CC] tabular-nums">
+                        {tool.num}
+                      </span>
+                      <span className="inline-block px-2.5 py-0.5 rounded-md bg-white/90 dark:bg-[#172420] border border-[#DCE7E1] dark:border-[#28443C] text-[#0F6855] dark:text-[#7FD9C8] text-[11px] font-bold">
+                        {tool.tag}
+                      </span>
+                    </div>
                     <h3 className="font-editorial text-xl 2xl:text-2xl font-bold text-[#101A17] dark:text-[#F2F7F4] group-hover:text-[#0F6855] dark:group-hover:text-[#6EE0CC] transition-colors">
                       {tool.title}
                     </h3>
-                    <p className="text-xs 2xl:text-sm text-[#3B4A45] dark:text-[#B3C3BC] leading-relaxed">
+                    <p className="text-xs sm:text-[13px] 2xl:text-sm text-[#3B4A45] dark:text-[#B3C3BC] leading-relaxed">
                       {tool.desc}
                     </p>
                   </div>
-                  <span className="inline-flex items-center gap-1 text-xs 2xl:text-[13px] font-bold text-[#0F6855] dark:text-[#6EE0CC] group-hover:underline">
-                    Buka sekarang
-                    <IconArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
+                  <span className="inline-flex items-center min-h-[44px] text-xs 2xl:text-[13px] font-bold text-[#0F6855] dark:text-[#6EE0CC] group-hover:underline">
+                    {tool.cta}
                   </span>
                 </Link>
               ))}
+            </div>
+
+            {/* Tier 2: 6 Utility Tools as a Compact Structured Editorial Index */}
+            <div className="rounded-2xl bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] overflow-hidden">
+              <div className="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 divide-[#E5E3DB] dark:divide-[#25302C]">
+                {[
+                  {
+                    href: "/kartu-target",
+                    tag: "PNG Story & X",
+                    title: "Kartu Target & Peluang CPNS 2026",
+                    desc: "Kartu 9:16 & 4:5 siap share lengkap dengan data pelamar BKN dan target skor SKD.",
+                    cta: "Buat kartu PNG",
+                  },
+                  {
+                    href: "/simulasi-ranking",
+                    tag: "Kepmen 674/2026",
+                    title: "Simulasi Ranking SKD + SKB",
+                    desc: "Hitung skor SKB minimal untuk menyalip pesaing (40% SKD + 60% SKB) dan batas 3x kuota.",
+                    cta: "Hitung skor SKB",
+                  },
+                  {
+                    href: "/diagnostik",
+                    tag: "Tanpa login",
+                    title: "Tes Diagnostik SKD 10 Menit",
+                    desc: "15 soal riil bank SKD (5 TWK, 5 TIU, 5 TKP) dengan proyeksi passing grade dan topik terlemah.",
+                    cta: "Mulai tes 10 menit",
+                  },
+                  {
+                    href: "/sprint-tiu",
+                    tag: "Tanpa login",
+                    title: "Sprint TIU 60 Detik",
+                    desc: "Latihan refleks pecahan kilat, E-J-O-T-Y, perbandingan, dan silogisme plus kartu skor PNG.",
+                    cta: "Mulai sprint TIU",
+                  },
+                  {
+                    href: "/banding-formasi",
+                    tag: "Data BKN",
+                    title: "Banding Formasi Head-to-Head",
+                    desc: "Bandingkan hingga 3 formasi SSCASN berdampingan: kuota, penghasilan, usia, dan rasio pelamar.",
+                    cta: "Bandingkan formasi",
+                  },
+                  {
+                    href: "/gaji-pns",
+                    tag: "PP No. 5/2024",
+                    title: "Kalkulator Gaji & Tukin PNS",
+                    desc: "Simulasi take-home pay CPNS (80%) vs PNS (100%) lengkap dengan tunjangan dan potongan IWP.",
+                    cta: "Simulasi THP PNS",
+                  },
+                ].map((tool, idx) => (
+                  <Link
+                    key={tool.href}
+                    href={tool.href}
+                    className={`group p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-[#FAF9F5] dark:hover:bg-[#192220] transition-colors ${
+                      idx >= 2 ? "md:border-t md:border-[#E5E3DB] md:dark:border-[#25302C]" : ""
+                    } ${idx % 2 === 1 ? "md:border-l md:border-[#E5E3DB] md:dark:border-[#25302C]" : ""}`}
+                  >
+                    <div className="space-y-1 min-w-0">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <h3 className="text-sm sm:text-[15px] font-bold text-[#101A17] dark:text-[#F2F7F4] group-hover:text-[#0F6855] dark:group-hover:text-[#6EE0CC] transition-colors">
+                          {tool.title}
+                        </h3>
+                        <span className="px-2 py-0.5 rounded-md bg-[#F3F2EC] dark:bg-[#1B2320] text-[#525E59] dark:text-[#9FB2AA] text-[10.5px] font-semibold">
+                          {tool.tag}
+                        </span>
+                      </div>
+                      <p className="text-xs text-[#3B4A45] dark:text-[#B3C3BC] leading-relaxed">
+                        {tool.desc}
+                      </p>
+                    </div>
+                    <span className="inline-flex items-center min-h-[44px] sm:min-h-0 text-xs font-bold text-[#0F6855] dark:text-[#6EE0CC] group-hover:underline shrink-0">
+                      {tool.cta}
+                    </span>
+                  </Link>
+                ))}
+              </div>
             </div>
 
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 2xl:gap-6">
@@ -1375,7 +1425,7 @@ export default async function HomePage() {
               </div>
               <Link
                 href="/changelog"
-                className="inline-flex items-center justify-center min-h-[42px] px-4 rounded-xl bg-white hover:bg-[#F3F2EC] dark:bg-[#131917] dark:hover:bg-[#1B2320] border border-[#DDDAD0] dark:border-[#25302C] text-[#101A17] dark:text-[#F2F7F4] text-xs sm:text-sm font-semibold transition-colors shrink-0"
+                className="inline-flex items-center justify-center min-h-[44px] px-4 rounded-xl bg-white hover:bg-[#F3F2EC] dark:bg-[#131917] dark:hover:bg-[#1B2320] border border-[#DDDAD0] dark:border-[#25302C] text-[#101A17] dark:text-[#F2F7F4] text-xs sm:text-sm font-semibold transition-colors shrink-0"
               >
                 Lihat semua pembaruan ({CHANGELOG_RELEASES.length} rilis)
               </Link>
@@ -1420,7 +1470,7 @@ export default async function HomePage() {
                     {rel.links?.[0] ? (
                       <Link
                         href={rel.links[0].href}
-                        className="inline-flex items-center min-h-[40px] text-xs font-bold text-[#0F6855] dark:text-[#6EE0CC] hover:underline"
+                        className="inline-flex items-center min-h-[44px] text-xs font-bold text-[#0F6855] dark:text-[#6EE0CC] hover:underline"
                       >
                         {rel.links[0].label}
                       </Link>
@@ -1429,7 +1479,7 @@ export default async function HomePage() {
                     )}
                     <Link
                       href="/changelog"
-                      className="inline-flex items-center justify-end min-h-[40px] px-2 text-xs font-medium text-[#525E59] dark:text-[#9FB2AA] hover:underline"
+                      className="inline-flex items-center justify-end min-h-[44px] px-2 text-xs font-medium text-[#525E59] dark:text-[#9FB2AA] hover:underline"
                     >
                       Detail
                     </Link>
@@ -1577,7 +1627,7 @@ export default async function HomePage() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="TikTok CPNSbisa!"
-                className="inline-flex items-center justify-center gap-1.5 sm:gap-2 min-h-[42px] px-2.5 sm:px-3.5 rounded-xl text-xs font-semibold bg-[#FAF9F5] dark:bg-[#1B2320] border border-[#E5E3DB] dark:border-[#25302C] text-[#101A17] dark:text-[#F2F7F4] hover:border-[#117560] dark:hover:border-[#6EE0CC]/60 transition-colors whitespace-nowrap"
+                className="inline-flex items-center justify-center gap-1.5 sm:gap-2 min-h-[44px] px-2.5 sm:px-3.5 rounded-xl text-xs font-semibold bg-[#FAF9F5] dark:bg-[#1B2320] border border-[#E5E3DB] dark:border-[#25302C] text-[#101A17] dark:text-[#F2F7F4] hover:border-[#117560] dark:hover:border-[#6EE0CC]/60 transition-colors whitespace-nowrap"
               >
                 <svg
                   aria-hidden="true"
@@ -1594,7 +1644,7 @@ export default async function HomePage() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Threads CPNSbisa!"
-                className="inline-flex items-center justify-center gap-1.5 sm:gap-2 min-h-[42px] px-2.5 sm:px-3.5 rounded-xl text-xs font-semibold bg-[#FAF9F5] dark:bg-[#1B2320] border border-[#E5E3DB] dark:border-[#25302C] text-[#101A17] dark:text-[#F2F7F4] hover:border-[#117560] dark:hover:border-[#6EE0CC]/60 transition-colors whitespace-nowrap"
+                className="inline-flex items-center justify-center gap-1.5 sm:gap-2 min-h-[44px] px-2.5 sm:px-3.5 rounded-xl text-xs font-semibold bg-[#FAF9F5] dark:bg-[#1B2320] border border-[#E5E3DB] dark:border-[#25302C] text-[#101A17] dark:text-[#F2F7F4] hover:border-[#117560] dark:hover:border-[#6EE0CC]/60 transition-colors whitespace-nowrap"
               >
                 <svg
                   aria-hidden="true"

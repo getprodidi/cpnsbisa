@@ -230,10 +230,14 @@ export default async function PublicFormasiPage({
               <Link
                 key={inst.slug}
                 href={`/formasi/${inst.slug}`}
-                className="flex items-center justify-between gap-2 min-h-[44px] px-3.5 py-2.5 rounded-xl bg-[#FAF9F5] dark:bg-[#192220] border border-[#E5E3DB] dark:border-[#25302C] hover:border-[#117560] dark:hover:border-[#5EEAD4] text-sm font-semibold text-[#101A17] dark:text-[#F2F7F4] transition-colors"
+                className="group flex items-center justify-between gap-2 min-h-[44px] px-3.5 py-2.5 rounded-xl bg-[#FAF9F5] dark:bg-[#192220] border border-[#E5E3DB] dark:border-[#25302C] hover:border-[#117560] dark:hover:border-[#5EEAD4] text-sm font-semibold text-[#101A17] dark:text-[#F2F7F4] transition-colors"
               >
-                <span className="truncate">{inst.canonicalName}</span>
-                <span className="text-xs text-[#0F6855] dark:text-[#6EE0CC] shrink-0">→</span>
+                <span className="truncate group-hover:text-[#0F6855] dark:group-hover:text-[#6EE0CC] transition-colors">
+                  {inst.canonicalName}
+                </span>
+                <span className="text-[11px] font-medium text-[#525E59] dark:text-[#9FB2AA] shrink-0">
+                  {inst.category}
+                </span>
               </Link>
             ))}
           </div>

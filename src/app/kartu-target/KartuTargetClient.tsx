@@ -738,7 +738,7 @@ function drawTargetCard({
 
   y = tearY + (isStory ? 44 : 28);
 
-  // 7. REAL BKN 2026 COMPETITION TICKER (3 Clean Editorial Columns — No Spreadsheet Boxes!)
+  // 7. REAL BKN 2026 COMPETITION TICKER (3 Clean Editorial Columns, No Spreadsheet Boxes)
   const ratioColor =
     ratio >= 40
       ? isMidnight
@@ -1168,7 +1168,7 @@ export function KartuTargetClient({
                 key={idx}
                 type="button"
                 onClick={() => setMotto(preset)}
-                className="min-h-[36px] px-2.5 py-1 rounded-lg bg-[#FAF9F5] dark:bg-[#192220] border border-[#E5E3DB] dark:border-[#25302C] hover:border-[#117560] text-[11px] font-semibold text-[#3B4A45] dark:text-[#C5D3CD]"
+                className="min-h-[44px] px-3 py-1.5 rounded-lg bg-[#FAF9F5] dark:bg-[#192220] border border-[#E5E3DB] dark:border-[#25302C] hover:border-[#117560] text-xs font-semibold text-[#3B4A45] dark:text-[#C5D3CD]"
               >
                 Preset {idx + 1}
               </button>

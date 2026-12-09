@@ -205,7 +205,7 @@ export const JURUSAN_SEO_LIST: readonly JurusanSeoEntry[] = [
     query: "S-1 MANAJEMEN",
     displayName: "S-1 Manajemen",
     category: "Ekonomi & Bisnis",
-    tip: "Salah satu jurusan paling fleksibel di CPNS 2026 — bandingkan rasio pelamar antar instansi agar tidak menumpuk di satu kementerian.",
+    tip: "Salah satu jurusan paling fleksibel di CPNS 2026: bandingkan rasio pelamar antar instansi agar tidak menumpuk di satu kementerian.",
   },
   {
     slug: "s1-hukum",
@@ -331,7 +331,7 @@ export const JURUSAN_SEO_LIST: readonly JurusanSeoEntry[] = [
     query: "PROFESI DOKTER",
     displayName: "Profesi Dokter",
     category: "Kesehatan",
-    tip: "Salah satu formasi terbanyak di Kemenkes, Polri, dan Kemdiktisaintek — pastikan STR seumur hidup/aktif sesuai syarat jabatan.",
+    tip: "Salah satu formasi terbanyak di Kemenkes, Polri, dan Kemdiktisaintek; pastikan STR seumur hidup/aktif sesuai syarat jabatan.",
   },
   {
     slug: "profesi-dokter-gigi",

@@ -39,7 +39,7 @@ export function ShareLinkBar({ path, shareText }: ShareLinkBarProps) {
       <button
         type="button"
         onClick={handleCopy}
-        className="inline-flex items-center justify-center min-h-[38px] px-3.5 rounded-xl bg-white dark:bg-[#192220] border border-[#DDDAD0] dark:border-[#2C3A34] hover:border-[#117560] dark:hover:border-[#5EEAD4] text-xs font-semibold text-[#101A17] dark:text-[#F2F7F4] transition-colors"
+        className="inline-flex items-center justify-center min-h-[44px] px-3.5 rounded-xl bg-white dark:bg-[#192220] border border-[#DDDAD0] dark:border-[#2C3A34] hover:border-[#117560] dark:hover:border-[#5EEAD4] text-xs font-semibold text-[#101A17] dark:text-[#F2F7F4] transition-colors"
       >
         {copied ? "✓ Link Tersalin" : "Salin Link"}
       </button>
@@ -47,7 +47,7 @@ export function ShareLinkBar({ path, shareText }: ShareLinkBarProps) {
         href={waHref}
         target="_blank"
         rel="noopener noreferrer"
-        className="inline-flex items-center justify-center min-h-[38px] px-3.5 rounded-xl bg-[#EBF3EF] dark:bg-[#172420] border border-[#C6DED4] dark:border-[#2A423A] hover:border-[#117560] dark:hover:border-[#5EEAD4] text-xs font-semibold text-[#0F6855] dark:text-[#7FD9C8] transition-colors"
+        className="inline-flex items-center justify-center min-h-[44px] px-3.5 rounded-xl bg-[#EBF3EF] dark:bg-[#172420] border border-[#C6DED4] dark:border-[#2A423A] hover:border-[#117560] dark:hover:border-[#5EEAD4] text-xs font-semibold text-[#0F6855] dark:text-[#7FD9C8] transition-colors"
       >
         Share WhatsApp
       </a>
@@ -55,7 +55,7 @@ export function ShareLinkBar({ path, shareText }: ShareLinkBarProps) {
         href={xHref}
         target="_blank"
         rel="noopener noreferrer"
-        className="inline-flex items-center justify-center min-h-[38px] px-3.5 rounded-xl bg-white dark:bg-[#192220] border border-[#DDDAD0] dark:border-[#2C3A34] hover:border-[#117560] dark:hover:border-[#5EEAD4] text-xs font-semibold text-[#101A17] dark:text-[#F2F7F4] transition-colors"
+        className="inline-flex items-center justify-center min-h-[44px] px-3.5 rounded-xl bg-white dark:bg-[#192220] border border-[#DDDAD0] dark:border-[#2C3A34] hover:border-[#117560] dark:hover:border-[#5EEAD4] text-xs font-semibold text-[#101A17] dark:text-[#F2F7F4] transition-colors"
       >
         Share ke X
       </a>

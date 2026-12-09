@@ -270,7 +270,7 @@ export default async function MemberDashboardPage() {
                     <>
                       Belum atur target instansi &amp; formasi?{" "}
                       <Link href="/onboarding" className="font-semibold text-[#0F6855] dark:text-[#6EE0CC] hover:underline">
-                        Atur sekarang (opsional) →
+                        Atur sekarang (opsional)
                       </Link>
                     </>
                   )}
@@ -279,7 +279,7 @@ export default async function MemberDashboardPage() {
           <div className="flex flex-wrap items-center gap-2 shrink-0">
             <Link
               href="/jadwal"
-              className="inline-flex items-center gap-2 min-h-[38px] px-3.5 rounded-full bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] hover:border-[#117560] text-xs font-semibold text-[#24322D] dark:text-[#D8E2DD] transition-colors"
+              className="inline-flex items-center gap-2 min-h-[44px] px-3.5 rounded-xl bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] hover:border-[#117560] text-xs font-semibold text-[#24322D] dark:text-[#D8E2DD] transition-colors"
             >
               <IconCalendar className="w-3.5 h-3.5 text-[#117560] dark:text-[#5EEAD4]" />
               <span>{todayLabelWib}</span>
@@ -306,6 +306,8 @@ export default async function MemberDashboardPage() {
                   <img
                     src={matchedInstansiLogo}
                     alt={`Logo ${matchedInstansiSeo.shortName}`}
+                    width={40}
+                    height={40}
                     className="w-full h-full object-contain"
                   />
                 </div>
@@ -328,19 +330,19 @@ export default async function MemberDashboardPage() {
             <div className="flex flex-wrap items-center gap-2 shrink-0">
               <Link
                 href={`/kartu-target?instansi=${encodeURIComponent(matchedInstansiSeo.canonicalName)}`}
-                className="inline-flex items-center justify-center min-h-[40px] px-3.5 rounded-xl bg-[#117560] hover:bg-[#0D5D4C] dark:bg-[#5EEAD4] dark:hover:bg-[#34D8C1] text-white dark:text-[#0C100F] text-xs font-bold transition-colors"
+                className="inline-flex items-center justify-center min-h-[44px] px-3.5 rounded-xl bg-[#117560] hover:bg-[#0D5D4C] dark:bg-[#5EEAD4] dark:hover:bg-[#34D8C1] text-white dark:text-[#0C100F] text-xs font-bold transition-colors"
               >
                 Unduh Kartu Target PNG
               </Link>
               <Link
                 href={`/formasi/${matchedInstansiSeo.slug}`}
-                className="inline-flex items-center justify-center min-h-[40px] px-3.5 rounded-xl bg-[#EBF3EF] dark:bg-[#172420] border border-[#C6DED4] dark:border-[#2A423A] hover:border-[#117560] text-xs font-semibold text-[#0F6855] dark:text-[#7FD9C8] transition-colors"
+                className="inline-flex items-center justify-center min-h-[44px] px-3.5 rounded-xl bg-[#EBF3EF] dark:bg-[#172420] border border-[#C6DED4] dark:border-[#2A423A] hover:border-[#117560] text-xs font-semibold text-[#0F6855] dark:text-[#7FD9C8] transition-colors"
               >
                 Detail Formasi &amp; Gaji
               </Link>
               <Link
                 href={`/generator-surat?instansi=${encodeURIComponent(matchedInstansiSeo.canonicalName)}`}
-                className="inline-flex items-center justify-center min-h-[40px] px-3.5 rounded-xl bg-[#FAF9F5] dark:bg-[#192220] border border-[#DDDAD0] dark:border-[#2C3A34] hover:border-[#117560] text-xs font-semibold text-[#101A17] dark:text-[#F2F7F4] transition-colors"
+                className="inline-flex items-center justify-center min-h-[44px] px-3.5 rounded-xl bg-[#FAF9F5] dark:bg-[#192220] border border-[#DDDAD0] dark:border-[#2C3A34] hover:border-[#117560] text-xs font-semibold text-[#101A17] dark:text-[#F2F7F4] transition-colors"
               >
                 Buat Surat Lamaran
               </Link>
@@ -825,14 +827,14 @@ export default async function MemberDashboardPage() {
                               ) : att.status === "IN_PROGRESS" ? (
                                 <Link
                                   href={`/exam/${att.id}`}
-                                  className="inline-flex items-center min-h-[40px] px-2 text-xs font-bold text-[#B45309] dark:text-[#FACC15] hover:underline"
+                                  className="inline-flex items-center min-h-[44px] px-2 text-xs font-bold text-[#B45309] dark:text-[#FACC15] hover:underline"
                                 >
                                   Lanjutkan
                                 </Link>
                               ) : (
                                 <Link
                                   href={`/history/${att.id}/review`}
-                                  className="inline-flex items-center min-h-[40px] px-2 text-xs font-bold text-[#117560] dark:text-[#5EEAD4] hover:underline"
+                                  className="inline-flex items-center min-h-[44px] px-2 text-xs font-bold text-[#117560] dark:text-[#5EEAD4] hover:underline"
                                 >
                                   Pembahasan
                                 </Link>

@@ -143,7 +143,7 @@ export function StartExamButton({
       </div>
 
       {allowNetraDuration && (
-        <label className="inline-flex items-center gap-2 min-h-[32px] text-xs text-[#3B4A45] dark:text-[#9FB2AA] cursor-pointer select-none">
+        <label className="inline-flex items-center gap-2 min-h-[44px] text-xs text-[#3B4A45] dark:text-[#9FB2AA] cursor-pointer select-none">
           <input
             type="checkbox"
             checked={netraDuration}

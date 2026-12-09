@@ -132,7 +132,7 @@ export function LandingVideoGuideSection({
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#0C100F]/80 via-[#0C100F]/20 to-transparent flex items-center justify-center">
                     <span className="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-white group-hover:scale-105 text-[#101A17] inline-flex items-center justify-center shadow-xl transition-transform">
-                      <svg viewBox="0 0 24 24" className="w-8 h-8 ml-1" fill="currentColor">
+                      <svg aria-hidden="true" viewBox="0 0 24 24" className="w-8 h-8 ml-1" fill="currentColor">
                         <path d="M8 5v14l11-7z" />
                       </svg>
                     </span>

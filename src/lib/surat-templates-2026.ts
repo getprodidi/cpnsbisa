@@ -936,7 +936,7 @@ export function buildSuratDocument(
     };
   }
 
-  // Default: "lamaran" (Draf Surat Lamaran CPNS 2026 — baku "Yth.", no duplicate date!)
+  // Default: "lamaran" (Draf Surat Lamaran CPNS 2026: baku "Yth.", no duplicate date)
   const addresseeLines = guide
     ? ["Yth.", ...guide.ppkAddressee, guide.ppkCity]
     : ["Yth.", `Pejabat Pembina Kepegawaian ${instansi}`, "di Tempat"];

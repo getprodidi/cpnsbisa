@@ -22,7 +22,7 @@ export function ContactUsWidget() {
   const [error, setError] = useState<string | null>(null);
   const [sent, setSent] = useState(false);
 
-  // Hide during active exams/timed drills, admin pages, and printable certificate pages
+  // Hide completely during active exams/timed drills, admin pages, and printable certificates
   const isHidden =
     pathname.startsWith("/exam") ||
     pathname.startsWith("/admin") ||
@@ -31,6 +31,12 @@ export function ContactUsWidget() {
     pathname.startsWith("/ruang-belajar/") ||
     pathname === "/diagnostik" ||
     pathname === "/sprint-tiu";
+
+  // On dense interactive mobile workbench pages, hide floating trigger on narrow screens so it never obscures sliders or canvas tools
+  const hideOnMobileWorkbench =
+    pathname.startsWith("/alat-berkas") ||
+    pathname.startsWith("/kartu-target") ||
+    pathname.startsWith("/generator-surat");
 
   useEffect(() => {
     if (!open) return;
@@ -321,7 +327,9 @@ export function ContactUsWidget() {
         onClick={() => setOpen((prev) => !prev)}
         aria-expanded={open}
         aria-label={open ? "Tutup Contact Us" : "Buka Contact Us"}
-        className="fixed bottom-[var(--fab-bottom)] right-3 md:bottom-5 md:right-5 z-40 inline-flex items-center justify-center md:justify-start gap-2 w-11 h-11 md:w-auto md:min-h-[44px] md:pl-3 md:pr-4 rounded-full bg-white hover:bg-[#F3F2EC] dark:bg-[#1B2320] dark:hover:bg-[#1B2320] text-[#101A17] dark:text-[#F2F7F4] text-xs md:text-sm font-bold shadow-md border border-[#E5E3DB] dark:border-[#25302C] transition-colors"
+        className={`fixed bottom-[var(--fab-bottom)] right-3 md:bottom-5 md:right-5 z-40 ${
+          hideOnMobileWorkbench ? "hidden md:inline-flex" : "inline-flex"
+        } items-center justify-center md:justify-start gap-2 w-11 h-11 md:w-auto md:min-h-[44px] md:pl-3 md:pr-4 rounded-full bg-white hover:bg-[#F3F2EC] dark:bg-[#1B2320] dark:hover:bg-[#1B2320] text-[#101A17] dark:text-[#F2F7F4] text-xs md:text-sm font-bold shadow-md border border-[#E5E3DB] dark:border-[#25302C] transition-colors`}
       >
         <span
           aria-hidden="true"

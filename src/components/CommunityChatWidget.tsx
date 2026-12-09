@@ -923,7 +923,13 @@ export function CommunityChatWidget() {
             pathname.startsWith("/admin")
               ? "right-3 md:bottom-5 md:right-5"
               : "right-[64px] md:bottom-[74px] md:right-5"
-          } z-40 inline-flex items-center justify-center gap-2 w-11 h-11 md:w-auto md:min-h-[44px] md:px-4 rounded-full bg-white hover:bg-[#F3F2EC] dark:bg-[#1B2320] dark:hover:bg-[#1B2320] text-[#101A17] dark:text-[#F2F7F4] text-xs md:text-sm font-bold shadow-md border border-[#E5E3DB] dark:border-[#25302C] transition-colors`}
+          } z-40 ${
+            pathname.startsWith("/alat-berkas") ||
+            pathname.startsWith("/kartu-target") ||
+            pathname.startsWith("/generator-surat")
+              ? "hidden md:inline-flex"
+              : "inline-flex"
+          } items-center justify-center gap-2 w-11 h-11 md:w-auto md:min-h-[44px] md:px-4 rounded-full bg-white hover:bg-[#F3F2EC] dark:bg-[#1B2320] dark:hover:bg-[#1B2320] text-[#101A17] dark:text-[#F2F7F4] text-xs md:text-sm font-bold shadow-md border border-[#E5E3DB] dark:border-[#25302C] transition-colors`}
         >
           <svg
             aria-hidden="true"

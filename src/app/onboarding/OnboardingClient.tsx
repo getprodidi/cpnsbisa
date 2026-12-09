@@ -203,7 +203,7 @@ export function OnboardingClient({
             <button
               type="button"
               onClick={handleSkip}
-              className="min-h-[40px] px-3.5 rounded-xl text-xs sm:text-sm font-semibold text-[#525E59] dark:text-[#9FB2AA] hover:text-[#101A17] dark:hover:text-[#F2F7F4] hover:bg-[#F3F2EC] dark:hover:bg-[#1B2320] transition-colors"
+              className="min-h-[44px] px-3.5 rounded-xl text-xs sm:text-sm font-semibold text-[#525E59] dark:text-[#9FB2AA] hover:text-[#101A17] dark:hover:text-[#F2F7F4] hover:bg-[#F3F2EC] dark:hover:bg-[#1B2320] transition-colors"
             >
               Lewati dulu
             </button>
@@ -329,7 +329,7 @@ export function OnboardingClient({
                       setTargetInstansi(selected ? "" : inst);
                       setShowSuggestions(false);
                     }}
-                    className={`min-h-[36px] px-3 py-1.5 rounded-lg text-xs font-semibold border transition-colors ${
+                    className={`min-h-[44px] px-3.5 py-2 rounded-xl text-xs font-semibold border transition-colors ${
                       selected
                         ? "bg-[#EBF3EF] dark:bg-[#172420] border-[#117560] dark:border-[#5EEAD4] text-[#0F6855] dark:text-[#7FD9C8]"
                         : "bg-[#FAF9F5] dark:bg-[#192220] border-[#E5E3DB] dark:border-[#2C3A34] text-[#3B4A45] dark:text-[#C4D3CC] hover:border-[#117560] dark:hover:border-[#5EEAD4]/60"
@@ -377,7 +377,7 @@ export function OnboardingClient({
               value={formasiQuery}
               onChange={(e) => setFormasiQuery(e.target.value)}
               placeholder="Filter 22 formasi SKB (misal: Pranata Komputer, Analis, Perawat...)"
-              className="w-full min-h-[42px] px-3.5 rounded-xl text-sm bg-white dark:bg-[#131917] border border-[#C7D1CA] dark:border-[#34433E] text-[#101A17] dark:text-[#F2F7F4] placeholder:text-[#525E59] dark:placeholder:text-[#9FB2AA] focus:outline-none focus:ring-2 focus:ring-[#117560] dark:focus:ring-[#5EEAD4]"
+              className="w-full min-h-[44px] px-3.5 rounded-xl text-sm bg-white dark:bg-[#131917] border border-[#C7D1CA] dark:border-[#34433E] text-[#101A17] dark:text-[#F2F7F4] placeholder:text-[#525E59] dark:placeholder:text-[#9FB2AA] focus:outline-none focus:ring-2 focus:ring-[#117560] dark:focus:ring-[#5EEAD4]"
             />
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-52 overflow-y-auto pr-1">

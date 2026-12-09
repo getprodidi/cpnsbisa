@@ -341,7 +341,7 @@ export function SuratCpnsGenerator() {
               value={form.nama}
               onChange={(e) => updateField("nama", e.target.value)}
               placeholder="Contoh: Rina Kartika Putri, S.E."
-              className="w-full min-h-[42px] px-3 rounded-xl border border-[#7B8C84] dark:border-[#62786F] bg-[#FAF9F5] dark:bg-[#0C100F] text-sm"
+              className="w-full min-h-[44px] px-3 rounded-xl border border-[#7B8C84] dark:border-[#62786F] bg-[#FAF9F5] dark:bg-[#0C100F] text-sm"
             />
           </div>
 
@@ -356,7 +356,7 @@ export function SuratCpnsGenerator() {
                 value={form.tempatLahir}
                 onChange={(e) => updateField("tempatLahir", e.target.value)}
                 placeholder="Bandung"
-                className="w-full min-h-[42px] px-3 rounded-xl border border-[#7B8C84] dark:border-[#62786F] bg-[#FAF9F5] dark:bg-[#0C100F] text-sm"
+                className="w-full min-h-[44px] px-3 rounded-xl border border-[#7B8C84] dark:border-[#62786F] bg-[#FAF9F5] dark:bg-[#0C100F] text-sm"
               />
             </div>
             <div>
@@ -369,7 +369,7 @@ export function SuratCpnsGenerator() {
                 value={form.tanggalLahir}
                 onChange={(e) => updateField("tanggalLahir", e.target.value)}
                 placeholder="14 Mei 1999"
-                className="w-full min-h-[42px] px-3 rounded-xl border border-[#7B8C84] dark:border-[#62786F] bg-[#FAF9F5] dark:bg-[#0C100F] text-sm"
+                className="w-full min-h-[44px] px-3 rounded-xl border border-[#7B8C84] dark:border-[#62786F] bg-[#FAF9F5] dark:bg-[#0C100F] text-sm"
               />
             </div>
           </div>
@@ -383,7 +383,7 @@ export function SuratCpnsGenerator() {
                 id="surat-jk"
                 value={form.jenisKelamin}
                 onChange={(e) => updateField("jenisKelamin", e.target.value)}
-                className="w-full min-h-[42px] px-3 rounded-xl border border-[#7B8C84] dark:border-[#62786F] bg-[#FAF9F5] dark:bg-[#0C100F] text-sm"
+                className="w-full min-h-[44px] px-3 rounded-xl border border-[#7B8C84] dark:border-[#62786F] bg-[#FAF9F5] dark:bg-[#0C100F] text-sm"
               >
                 <option value="Laki-laki">Laki-laki</option>
                 <option value="Perempuan">Perempuan</option>
@@ -397,7 +397,7 @@ export function SuratCpnsGenerator() {
                 id="surat-agama"
                 value={form.agama}
                 onChange={(e) => updateField("agama", e.target.value)}
-                className="w-full min-h-[42px] px-3 rounded-xl border border-[#7B8C84] dark:border-[#62786F] bg-[#FAF9F5] dark:bg-[#0C100F] text-sm"
+                className="w-full min-h-[44px] px-3 rounded-xl border border-[#7B8C84] dark:border-[#62786F] bg-[#FAF9F5] dark:bg-[#0C100F] text-sm"
               >
                 <option value="Islam">Islam</option>
                 <option value="Kristen Protestan">Kristen Protestan</option>
@@ -419,7 +419,7 @@ export function SuratCpnsGenerator() {
               value={form.pendidikan}
               onChange={(e) => updateField("pendidikan", e.target.value)}
               placeholder="S-1 Akuntansi"
-              className="w-full min-h-[42px] px-3 rounded-xl border border-[#7B8C84] dark:border-[#62786F] bg-[#FAF9F5] dark:bg-[#0C100F] text-sm"
+              className="w-full min-h-[44px] px-3 rounded-xl border border-[#7B8C84] dark:border-[#62786F] bg-[#FAF9F5] dark:bg-[#0C100F] text-sm"
             />
           </div>
 
@@ -433,7 +433,7 @@ export function SuratCpnsGenerator() {
               value={form.jabatan}
               onChange={(e) => updateField("jabatan", e.target.value)}
               placeholder="Analis Anggaran Ahli Pertama"
-              className="w-full min-h-[42px] px-3 rounded-xl border border-[#7B8C84] dark:border-[#62786F] bg-[#FAF9F5] dark:bg-[#0C100F] text-sm"
+              className="w-full min-h-[44px] px-3 rounded-xl border border-[#7B8C84] dark:border-[#62786F] bg-[#FAF9F5] dark:bg-[#0C100F] text-sm"
             />
           </div>
 
@@ -447,7 +447,7 @@ export function SuratCpnsGenerator() {
               value={form.instansi}
               onChange={(e) => updateField("instansi", e.target.value)}
               placeholder="Kementerian Keuangan Republik Indonesia"
-              className="w-full min-h-[42px] px-3 rounded-xl border border-[#7B8C84] dark:border-[#62786F] bg-[#FAF9F5] dark:bg-[#0C100F] text-sm"
+              className="w-full min-h-[44px] px-3 rounded-xl border border-[#7B8C84] dark:border-[#62786F] bg-[#FAF9F5] dark:bg-[#0C100F] text-sm"
             />
           </div>
 
@@ -475,7 +475,7 @@ export function SuratCpnsGenerator() {
               value={form.kontak}
               onChange={(e) => updateField("kontak", e.target.value)}
               placeholder="0812-3456-7890"
-              className="w-full min-h-[42px] px-3 rounded-xl border border-[#7B8C84] dark:border-[#62786F] bg-[#FAF9F5] dark:bg-[#0C100F] text-sm"
+              className="w-full min-h-[44px] px-3 rounded-xl border border-[#7B8C84] dark:border-[#62786F] bg-[#FAF9F5] dark:bg-[#0C100F] text-sm"
             />
           </div>
 
@@ -489,7 +489,7 @@ export function SuratCpnsGenerator() {
                 type="text"
                 value={form.kotaSurat}
                 onChange={(e) => updateField("kotaSurat", e.target.value)}
-                className="w-full min-h-[42px] px-3 rounded-xl border border-[#7B8C84] dark:border-[#62786F] bg-[#FAF9F5] dark:bg-[#0C100F] text-sm"
+                className="w-full min-h-[44px] px-3 rounded-xl border border-[#7B8C84] dark:border-[#62786F] bg-[#FAF9F5] dark:bg-[#0C100F] text-sm"
               />
             </div>
             <div>
@@ -501,7 +501,7 @@ export function SuratCpnsGenerator() {
                 type="text"
                 value={form.tanggalSurat}
                 onChange={(e) => updateField("tanggalSurat", e.target.value)}
-                className="w-full min-h-[42px] px-3 rounded-xl border border-[#7B8C84] dark:border-[#62786F] bg-[#FAF9F5] dark:bg-[#0C100F] text-sm"
+                className="w-full min-h-[44px] px-3 rounded-xl border border-[#7B8C84] dark:border-[#62786F] bg-[#FAF9F5] dark:bg-[#0C100F] text-sm"
               />
             </div>
           </div>

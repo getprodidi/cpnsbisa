@@ -148,7 +148,7 @@ export function JadwalLiveClient({ schedule }: { schedule: CasnNasionalSchedule 
     <div className="space-y-6">
       {/* Live National Countdown Banner */}
       {primaryCountdown ? (
-        <section className="rounded-2xl bg-[#EBF3EF] dark:bg-[#172420] bg-editorial-dots text-[#101A17] dark:text-[#F2F7F4] p-6 sm:p-8 border border-[#C6DED4] dark:border-[#2A423A] space-y-5">
+        <section className="rounded-2xl bg-[#EBF3EF] dark:bg-[#172420] text-[#101A17] dark:text-[#F2F7F4] p-6 sm:p-8 border border-[#C6DED4] dark:border-[#2A423A] space-y-5">
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
             <div className="space-y-1.5">
               <div className="flex items-center gap-2.5">
