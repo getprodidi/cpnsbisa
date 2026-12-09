@@ -1253,22 +1253,22 @@ export default async function HomePage() {
                   desc: "Bandingkan hingga 3 formasi SSCASN berdampingan: kuota, penghasilan, batas usia, dan rasio pelamar.",
                 },
                 {
-                  href: "/alat-berkas",
-                  tag: "100% di browser",
-                  title: "Pasfoto Background & Kompres PDF",
-                  desc: "Ganti background pasfoto merah/biru/putih otomatis, gabung & kompres PDF sesuai batas ukuran SSCASN.",
+                  href: "/alat-berkas?tab=emeterai",
+                  tag: "Anti-TMS 2026",
+                  title: "Cek Posisi e-Meterai, Pasfoto & PDF",
+                  desc: "Simulasi kotak e-Meterai vs TTD biar tidak menimpa QR, cek PDF terenkripsi/korup, ganti latar pasfoto, dan kompres ke batas SSCASN.",
+                },
+                {
+                  href: "/kartu-target",
+                  tag: "PNG Story & X",
+                  title: "Kartu Target & Peluang CPNS 2026",
+                  desc: "Buat kartu target 9:16 & 4:5 siap share lengkap dengan data resmi pelamar BKN, rasio persaingan instansi, dan target skor SKD.",
                 },
                 {
                   href: "/gaji-pns",
                   tag: "PP No. 5/2024",
                   title: "Kalkulator Gaji & Tukin PNS",
                   desc: "Simulasi take-home pay CPNS (80%) vs PNS (100%) lengkap dengan tunjangan melekat, Tukin/TPP, dan IWP/BPJS.",
-                },
-                {
-                  href: "/rencana-belajar",
-                  tag: "30 / 45 / 60 hari",
-                  title: "Rencana Belajar Otomatis",
-                  desc: "Jadwal harian terstruktur sesuai waktu luang dan topik rawanmu yang langsung terhubung ke latihan CAT.",
                 },
               ].map((tool) => (
                 <Link

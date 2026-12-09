@@ -1,8 +1,10 @@
 import React from "react";
+import Link from "next/link";
 import type { Metadata } from "next";
 import { getSessionUser } from "@/lib/auth";
 import { AppShell } from "@/components/AppShell";
 import { LandingNavbar } from "@/components/LandingNavbar";
+import { GoogleOneClickBanner } from "@/components/GoogleOneClickBanner";
 import { BKN_PELAMAR_2026_ROWS } from "@/lib/bkn-pelamar-2026";
 import { JsonLd, buildBreadcrumbJsonLd, buildFaqJsonLd, buildWebAppJsonLd } from "@/components/JsonLd";
 import { GeneratorSuratClient } from "./GeneratorSuratClient";
@@ -108,8 +110,25 @@ export default async function GeneratorSuratPage({ searchParams }: PageProps) {
           </div>
         </section>
 
-        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-7 sm:py-9">
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-7 sm:py-9 space-y-8">
+          <div className="rounded-2xl bg-[#EBF3EF] dark:bg-[#172420] border border-[#C6DED4] dark:border-[#2A423A] px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+            <p className="text-xs sm:text-sm font-semibold text-[#101A17] dark:text-[#E5ECE9]">
+              Sudah cetak &amp; scan surat lamaran? Uji posisi kotak e-Meterai vs tanda tangan agar
+              tidak menimpa QR Code sebelum submit SSCASN.
+            </p>
+            <Link
+              href="/alat-berkas?tab=emeterai"
+              className="inline-flex items-center justify-center min-h-[44px] px-4 rounded-xl bg-[#117560] hover:bg-[#0D5D4C] dark:bg-[#5EEAD4] dark:hover:bg-[#34D8C1] text-white dark:text-[#0C100F] text-xs font-bold shrink-0 transition-colors"
+            >
+              Cek Posisi e-Meterai &amp; TTD
+            </Link>
+          </div>
           {clientNode}
+          <GoogleOneClickBanner
+            nextPath="/generator-surat"
+            title="Berkas sudah beres? Lanjut latihan Tryout CAT SKD 2026 gratis"
+            description="Masuk 1 klik pakai akun Google untuk simpan instansi incaran, kerjakan 3.070+ soal SKD & SKB sesuai KepmenPANRB 674/2026, dan unduh sertifikat skor."
+          />
         </div>
       </main>
     </div>

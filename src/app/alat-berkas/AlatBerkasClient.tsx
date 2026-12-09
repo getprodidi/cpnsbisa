@@ -5,6 +5,9 @@ import Link from "next/link";
 import { IconBook, IconShield, IconUpload } from "@/components/Icons";
 import { PasfotoBgTool } from "./PasfotoBgTool";
 import { SuratCpnsGenerator } from "./SuratCpnsGenerator";
+import { EMeteraiOverlayTool } from "./EMeteraiOverlayTool";
+
+export type AlatBerkasTabId = "image" | "pdf" | "bg-foto" | "surat-pdf" | "emeterai";
 
 type ImagePresetId = "pasfoto-3x4" | "pasfoto-4x6" | "ktp-swafoto" | "scan-jpg";
 
@@ -96,6 +99,10 @@ interface PdfCheckResult {
   sizeBytes: number;
   sizeKb: number;
   isValidPdfHeader: boolean;
+  pdfVersion: string | null;
+  isEncrypted: boolean;
+  hasDigitalSignature: boolean;
+  estimatedPages: number | null;
   isPassSize: boolean;
   maxKb: number;
   ruleLabel: string;
@@ -156,8 +163,12 @@ async function compressCanvasToJpeg(
   return { blob: bestBlob, quality: bestQ };
 }
 
-export function AlatBerkasClient() {
-  const [activeTab, setActiveTab] = useState<"image" | "pdf" | "bg-foto" | "surat-pdf">("image");
+export function AlatBerkasClient({
+  initialTab = "image",
+}: {
+  initialTab?: AlatBerkasTabId;
+}) {
+  const [activeTab, setActiveTab] = useState<AlatBerkasTabId>(initialTab);
 
   // Image Compressor State
   const [presetId, setPresetId] = useState<ImagePresetId>("pasfoto-3x4");
@@ -328,19 +339,41 @@ export function AlatBerkasClient() {
 
     for (const file of Array.from(files).slice(0, 10)) {
       let isValidPdfHeader = false;
+      let pdfVersion: string | null = null;
+      let isEncrypted = false;
+      let hasDigitalSignature = false;
+      let estimatedPages: number | null = null;
+
       try {
-        const headBuf = await file.slice(0, 5).arrayBuffer();
-        const headStr = new TextDecoder().decode(headBuf);
-        isValidPdfHeader = headStr === "%PDF-";
+        const inspectBytes = Math.min(file.size, 8 * 1024 * 1024);
+        const buf = await file.slice(0, inspectBytes).arrayBuffer();
+        const text = new TextDecoder("latin1").decode(buf);
+        const headMatch = text.slice(0, 16).match(/^%PDF-(\d+\.\d+)/);
+        isValidPdfHeader = Boolean(headMatch);
+        pdfVersion = headMatch ? headMatch[1] : null;
+
+        if (isValidPdfHeader) {
+          isEncrypted = /\/Encrypt\b/.test(text);
+          hasDigitalSignature =
+            /\/Type\s*\/Sig\b/.test(text) ||
+            (/\/ByteRange\s*\[/.test(text) && /\/Contents\s*</.test(text));
+          const pageMatches = text.match(/\/Type\s*\/Page\b(?!s)/g);
+          estimatedPages = pageMatches && pageMatches.length > 0 ? pageMatches.length : null;
+        }
       } catch {
         isValidPdfHeader = false;
       }
+
       const sizeKb = Math.ceil(file.size / 1024);
       checks.push({
         name: file.name,
         sizeBytes: file.size,
         sizeKb,
         isValidPdfHeader,
+        pdfVersion,
+        isEncrypted,
+        hasDigitalSignature,
+        estimatedPages,
         isPassSize: sizeKb <= rule.maxKb,
         maxKb: rule.maxKb,
         ruleLabel: rule.label,
@@ -425,6 +458,19 @@ export function AlatBerkasClient() {
           }`}
         >
           4. Generator Surat CPNS (PDF)
+        </button>
+        <button
+          type="button"
+          role="tab"
+          aria-selected={activeTab === "emeterai"}
+          onClick={() => setActiveTab("emeterai")}
+          className={`w-full sm:w-auto min-h-[44px] px-4 rounded-xl text-xs sm:text-sm font-semibold transition-colors text-left sm:text-center border ${
+            activeTab === "emeterai"
+              ? "bg-[#117560] dark:bg-[#5EEAD4] text-white dark:text-[#0C100F] border-[#117560] dark:border-[#5EEAD4]"
+              : "bg-white dark:bg-[#131917] border-[#E5E3DB] dark:border-[#25302C] text-[#3B4A45] dark:text-[#D8E2DD] hover:border-[#117560]"
+          }`}
+        >
+          5. Cek Posisi e-Meterai &amp; TTD
         </button>
       </div>
 
@@ -714,11 +760,11 @@ export function AlatBerkasClient() {
             ) : (
               <div className="space-y-3">
                 {pdfResults.map((res, idx) => {
-                  const ok = res.isValidPdfHeader && res.isPassSize;
+                  const ok = res.isValidPdfHeader && res.isPassSize && !res.isEncrypted;
                   return (
                     <div
                       key={`${res.name}-${idx}`}
-                      className={`rounded-xl p-4 border space-y-1.5 ${
+                      className={`rounded-xl p-4 border space-y-2 ${
                         ok
                           ? "bg-[#DCFCE7]/50 dark:bg-emerald-950/30 border-emerald-300 dark:border-emerald-800"
                           : "bg-[#FEE2E2]/60 dark:bg-rose-950/30 border-rose-300 dark:border-rose-800"
@@ -734,7 +780,7 @@ export function AlatBerkasClient() {
                           {ok ? "✓ SIAP UPLOAD" : "✕ PERLU PERBAIKAN"}
                         </span>
                       </div>
-                      <div className="flex flex-wrap items-center gap-3 text-xs font-semibold text-[#3B4A45] dark:text-slate-300">
+                      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-semibold text-[#3B4A45] dark:text-slate-300">
                         <span>Kategori: {res.ruleLabel}</span>
                         <span className="tabular-nums">
                           Ukuran: <strong>{formatKb(res.sizeBytes)}</strong> (Maks {res.maxKb} KB)
@@ -742,15 +788,39 @@ export function AlatBerkasClient() {
                         <span>
                           Header PDF:{" "}
                           <strong className={res.isValidPdfHeader ? "text-emerald-700 dark:text-emerald-400" : "text-rose-600"}>
-                            {res.isValidPdfHeader ? "Valid (%PDF)" : "Tidak Valid / Bukan PDF Asli"}
+                            {res.isValidPdfHeader ? `Valid (%PDF-${res.pdfVersion ?? "?"})` : "Tidak Valid / Bukan PDF Asli"}
+                          </strong>
+                        </span>
+                        {res.estimatedPages !== null && (
+                          <span className="tabular-nums">
+                            Estimasi Halaman: <strong>{res.estimatedPages} hal.</strong>
+                          </span>
+                        )}
+                        <span>
+                          Enkripsi / Password:{" "}
+                          <strong className={res.isEncrypted ? "text-rose-600 dark:text-rose-400" : "text-emerald-700 dark:text-emerald-400"}>
+                            {res.isEncrypted ? "Terkunci Password" : "Bebas Password"}
                           </strong>
                         </span>
                       </div>
+                      {res.hasDigitalSignature && (
+                        <div className="rounded-lg bg-purple-100/80 dark:bg-purple-950/50 border border-purple-300 dark:border-purple-800 px-3 py-2 text-xs font-bold text-purple-900 dark:text-purple-200">
+                          Terdeteksi Sertifikat Digital / e-Meterai di dalam PDF. Jangan edit atau
+                          kompres ulang file ini agar sertifikat elektroniknya tidak menjadi invalid.
+                        </div>
+                      )}
+                      {res.isEncrypted && (
+                        <p className="text-xs font-bold text-rose-700 dark:text-rose-300 pt-1">
+                          Tips: PDF terenkripsi / terkunci password sering ditolak portal SSCASN dan
+                          gagal dibubuhi e-Meterai. Buka file lalu cetak ulang via Print to PDF
+                          tanpa password.
+                        </p>
+                      )}
                       {!res.isPassSize && (
                         <p className="text-xs font-bold text-rose-700 dark:text-rose-300 pt-1">
                           Tips: File kelebihan {res.sizeKb - res.maxKb} KB. Scan ulang di resolusi
                           150 DPI warna/grayscale atau gunakan tab Kompres JPG sebelum digabung ke
-                          PDF.
+                          PDF (lakukan sebelum menempel e-Meterai).
                         </p>
                       )}
                       {!res.isValidPdfHeader && (
@@ -773,6 +843,9 @@ export function AlatBerkasClient() {
 
       {/* TAB 4: GENERATOR SURAT LAMARAN & PERNYATAAN 5 POIN CPNS (PDF A4) */}
       {activeTab === "surat-pdf" && <SuratCpnsGenerator />}
+
+      {/* TAB 5: SIMULASI & CEK POSISI e-METERAI & TTD ANTI-TMS */}
+      {activeTab === "emeterai" && <EMeteraiOverlayTool />}
     </div>
   );
 }

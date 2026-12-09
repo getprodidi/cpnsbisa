@@ -11,8 +11,32 @@ export interface ReleaseItem {
 
 export const CHANGELOG_RELEASES: ReleaseItem[] = [
   {
+    version: "v3.0",
+    date: "Pembaruan Terbaru (9 Des 2026)",
+    title:
+      "Rilis Besar v3.0: Simulasi Posisi e-Meterai & Cek PDF Mendalam, Kartu Target CPNS 2026 (PNG 9:16), Login Google 1-Klik + Onboarding Instansi, Template Surat Resmi Instansi & 48 Halaman Panduan SEO",
+    shortTitle:
+      "Simulasi e-Meterai Anti-TMS, Kartu Target PNG 9:16, Login Google 1-Klik & 48 Halaman Instansi/Jurusan",
+    badge: "Fitur Baru",
+    summary:
+      "Rilis besar v3.0 memperkuat seluruh alur persiapan pendaftaran dan CAT CPNS 2026: simulasi interaktif posisi e-Meterai vs meterai tempel & inspeksi PDF mendalam (enkripsi, jumlah halaman, sertifikat digital) di /alat-berkas, generator Kartu Target & Peluang CPNS 2026 siap unduh PNG 9:16 dan 4:5 (/kartu-target), masuk/daftar 1-klik pakai akun Google OAuth 2.0 + onboarding target instansi opsional, upgrade template resmi instansi di /generator-surat (23/23 logo instansi), 48 halaman panduan Instansi & Jurusan dengan kartu OpenGraph dinamis, serta pembaruan identitas logo CPNSbisa! dan optimasi kecepatan server.",
+    highlights: [
+      "Simulasi Posisi e-Meterai & TTD Anti-TMS + Inspeksi PDF Mendalam (/alat-berkas?tab=emeterai): uji tata letak kotak e-Meterai (dilarang menyentuh QR Code) vs Meterai Tempel Fisik (wajib mengenai sebagian meterai & kertas) langsung di kertas A4 atau scan surat lokal, lengkap dengan deteksi jarak milimeter, cek PDF terkunci password (/Encrypt), estimasi halaman, dan deteksi sertifikat digital (/Sig) agar tidak dikompres ulang.",
+      "Kartu Target & Peluang CPNS 2026 Siap Share PNG (/kartu-target): buat kartu beresolusi tinggi ukuran Story 9:16 (1080x1920) dan Feed/X 4:5 (1080x1350) dengan 2 tema (Editorial Cream & Emerald Gelap) berisi angka pelamar resmi BKN, rasio persaingan riil per kuota, dan target skor SKD sesuai KepmenPANRB 674/2026.",
+      "Masuk & Daftar 1-Klik dengan Google OAuth 2.0 + Onboarding Instansi Incaran (/onboarding): pendaftaran dan login lebih cepat serta aman memakai akun Google (PKCE), dilengkapi alur opsional pemilihan instansi & formasi incaran dengan autocomplete BKN, normalisasi otomatis nama instansi, dan kartu Instansi Incaranmu di Dashboard.",
+      "Template Surat Resmi Instansi 2026 & 23/23 Logo Instansi (/generator-surat): dukungan redaksi resmi BPK RI (9 poin), Kejaksaan RI Jaksa (7 poin), dan Kemendikdasmen (Lampiran III), PDF A4 bersih tanpa kotak meterai tercetak, direktori portal 23 instansi, serta kelengkapan 23/23 logo resmi termasuk Kemdiktisaintek.",
+      "48 Halaman Panduan Instansi & Jurusan CPNS 2026 + Rebranding & Performa Server: 23 halaman khusus /formasi/[slug] dan 25 halaman /peluang-jurusan/[slug] lengkap dengan kartu OpenGraph dinamis & rich snippets, identitas logo & ikon PWA CPNSbisa! terbaru, halaman Kebijakan Privasi & Syarat Ketentuan, penguatan keamanan API/rate-limit, serta percepatan muat halaman lewat Nginx HTTP/2 dan cache SSR.",
+    ],
+    links: [
+      { label: "Coba Simulasi e-Meterai & Cek PDF", href: "/alat-berkas?tab=emeterai" },
+      { label: "Buat Kartu Target PNG 9:16", href: "/kartu-target" },
+      { label: "Buka Generator Surat Resmi 2026", href: "/generator-surat" },
+      { label: "Jelajahi 23 Instansi CPNS 2026", href: "/formasi" },
+    ],
+  },
+  {
     version: "v2.9",
-    date: "Pembaruan Terbaru",
+    date: "Rilis Sebelumnya",
     title: "Rilis v2.9: Seri Video Bedah TIU 12 Episode (Cloudflare R2), Simulator Matriks 3x3 Tanpa Batas, Radar Formasi Sepi, Generator Surat SSCASN, Simulasi Ranking 40/60 & Heatmap Waktu CAT",
     shortTitle: "Seri Video Bedah TIU 12 Eps, Matriks 3x3, Radar Formasi Sepi & Generator Surat",
     badge: "Fitur Baru",

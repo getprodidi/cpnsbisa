@@ -203,6 +203,16 @@ export function PeluangJurusanClient({
             >
               Lihat Semua di /formasi
             </Link>
+            <Link
+              href={`/kartu-target?jurusan=${encodeURIComponent(data.jurusan)}${
+                data.topInstansi[0]?.name
+                  ? `&instansi=${encodeURIComponent(data.topInstansi[0].name)}`
+                  : ""
+              }`}
+              className="w-full sm:w-auto inline-flex items-center justify-center min-h-[44px] px-4 rounded-xl bg-white hover:bg-[#F3F2EC] dark:bg-[#131917] dark:hover:bg-[#1B2320] border border-[#C6DED4] dark:border-[#2A423A] text-[#0F6855] dark:text-[#5EEAD4] text-xs sm:text-sm font-bold transition-colors"
+            >
+              Buat Kartu Target PNG
+            </Link>
             <ShareChallengeButton
               fullWidthMobile
               title={`Peluang Jurusan ${data.jurusan} di CASN 2026`}

@@ -5,6 +5,7 @@ import { getSessionUser } from "@/lib/auth";
 import { getCasnFormasiStats, getCasnMajorOpportunity } from "@/lib/casn-formasi";
 import { LandingNavbar } from "@/components/LandingNavbar";
 import { AppShell } from "@/components/AppShell";
+import { GoogleOneClickBanner } from "@/components/GoogleOneClickBanner";
 import { JsonLd, buildBreadcrumbJsonLd, buildWebAppJsonLd } from "@/components/JsonLd";
 import { JURUSAN_SEO_LIST } from "@/lib/seo-catalog";
 import { PeluangJurusanClient } from "./PeluangJurusanClient";
@@ -93,6 +94,12 @@ export default async function PeluangJurusanPage({
         <PeluangJurusanClient
           popularMajors={popularMajors}
           initialData={initialData}
+        />
+
+        <GoogleOneClickBanner
+          nextPath={`/peluang-jurusan?jurusan=${encodeURIComponent(initialJurusan)}`}
+          title="Kunci target jurusanmu & mulai latihan SKD CAT gratis"
+          description="Daftar 1 klik dengan Google untuk memilih instansi incaran di profil, simpan soal sulit, dan coba Tryout Akbar SKD 2026 tanpa batas."
         />
 
         <section

@@ -9,6 +9,7 @@ import {
 } from "@/lib/casn-formasi";
 import { LandingNavbar } from "@/components/LandingNavbar";
 import { AppShell } from "@/components/AppShell";
+import { GoogleOneClickBanner } from "@/components/GoogleOneClickBanner";
 import { JsonLd, buildBreadcrumbJsonLd, buildWebAppJsonLd } from "@/components/JsonLd";
 import { INSTANSI_SEO_LIST } from "@/lib/seo-catalog";
 import { FormasiExplorer } from "./FormasiExplorer";
@@ -189,6 +190,12 @@ export default async function PublicFormasiPage({
               >
                 Checklist Berkas
               </Link>
+              <Link
+                href={initialInstansi ? `/kartu-target?instansi=${encodeURIComponent(initialInstansi)}` : "/kartu-target"}
+                className="inline-flex items-center justify-center min-h-[44px] px-4 rounded-xl bg-white hover:bg-[#F3F2EC] dark:bg-[#131917] dark:hover:bg-[#1B2320] text-[#0F6855] dark:text-[#5EEAD4] text-xs sm:text-sm font-bold border border-[#C6DED4] dark:border-[#2A423A] transition-colors"
+              >
+                Buat Kartu Target PNG
+              </Link>
             </div>
           </div>
         </div>
@@ -196,6 +203,12 @@ export default async function PublicFormasiPage({
 
       <main id="main-content" className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-6 pb-14 space-y-10">
         {explorer}
+
+        <GoogleOneClickBanner
+          nextPath={initialInstansi ? `/formasi?instansi=${encodeURIComponent(initialInstansi)}` : "/formasi"}
+          title="Simpan formasi incaran & pantau progres tryout CAT gratis"
+          description="Masuk 1 klik lewat Google untuk menyimpan instansi target ke dashboard, akses 3.070+ soal CAT BKN, dan cek skor SKD sesuai KepmenPANRB 674/2026."
+        />
 
         <section
           aria-labelledby="dir-instansi-heading"

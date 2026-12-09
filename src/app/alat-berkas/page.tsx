@@ -3,20 +3,29 @@ import type { Metadata } from "next";
 import { getSessionUser } from "@/lib/auth";
 import { LandingNavbar } from "@/components/LandingNavbar";
 import { AppShell } from "@/components/AppShell";
+import { GoogleOneClickBanner } from "@/components/GoogleOneClickBanner";
 import { JsonLd, buildBreadcrumbJsonLd, buildFaqJsonLd, buildWebAppJsonLd } from "@/components/JsonLd";
-import { AlatBerkasClient } from "./AlatBerkasClient";
+import { AlatBerkasClient, type AlatBerkasTabId } from "./AlatBerkasClient";
 
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Alat Berkas SSCASN CPNS 2026: Kompres Pasfoto, Ganti Background, Cek & Generator Surat PDF | CPNSbisa!",
+  title: "Alat Berkas SSCASN CPNS 2026: Kompres Pasfoto, Cek PDF, Simulasi e-Meterai & Generator Surat | CPNSbisa!",
   description:
-    "Kompres pasfoto 3x4 dan 4x6 ke bawah 200 KB, ganti background merah/biru/putih, cek validitas PDF Ijazah/Transkrip, dan buat PDF Surat Lamaran serta Surat Pernyataan 5 Poin BKN 100% lokal di browser.",
+    "Kompres pasfoto 3x4 dan 4x6 ke bawah 200 KB, ganti background merah/biru/putih, cek validitas & enkripsi PDF, simulasi posisi e-Meterai & TTD anti-TMS, dan buat PDF Surat Lamaran 100% lokal di browser.",
   alternates: { canonical: "/alat-berkas" },
 };
 
-export default async function AlatBerkasPage() {
-  const user = await getSessionUser();
+const VALID_TABS: readonly AlatBerkasTabId[] = ["image", "pdf", "bg-foto", "surat-pdf", "emeterai"];
+
+export default async function AlatBerkasPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ tab?: string }>;
+}) {
+  const [user, sp] = await Promise.all([getSessionUser(), searchParams]);
+  const rawTab = (sp.tab || "").trim().toLowerCase() as AlatBerkasTabId;
+  const initialTab: AlatBerkasTabId = VALID_TABS.includes(rawTab) ? rawTab : "image";
 
   if (user) {
     return (
@@ -35,7 +44,7 @@ export default async function AlatBerkasPage() {
               langsung di browser.
             </p>
           </section>
-          <AlatBerkasClient />
+          <AlatBerkasClient initialTab={initialTab} />
         </div>
       </AppShell>
     );
@@ -84,8 +93,13 @@ export default async function AlatBerkasPage() {
         </div>
       </section>
 
-      <main id="main-content" className="max-w-[1180px] mx-auto px-4 sm:px-6 lg:px-8 py-6 pb-14">
-        <AlatBerkasClient />
+      <main id="main-content" className="max-w-[1180px] mx-auto px-4 sm:px-6 lg:px-8 py-6 pb-14 space-y-8">
+        <AlatBerkasClient initialTab={initialTab} />
+        <GoogleOneClickBanner
+          nextPath="/alat-berkas"
+          title="Selesai rapikan berkas? Gas persiapan CAT SKD 2026 gratis"
+          description="Masuk 1 klik lewat Google untuk simpan target instansi, coba Tryout Akbar HOTS 110 soal, dan pantau skor passing grade setiap minggu."
+        />
       </main>
     </div>
   );

@@ -24,6 +24,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${baseUrl}/jadwal`, lastModified: now, changeFrequency: "daily", priority: 0.92 },
     { url: `${baseUrl}/generator-surat`, lastModified: now, changeFrequency: "weekly", priority: 0.94 },
     { url: `${baseUrl}/alat-berkas`, lastModified: now, changeFrequency: "weekly", priority: 0.92 },
+    { url: `${baseUrl}/kartu-target`, lastModified: now, changeFrequency: "weekly", priority: 0.92 },
     { url: `${baseUrl}/gaji-pns`, lastModified: now, changeFrequency: "weekly", priority: 0.92 },
     { url: `${baseUrl}/checklist`, lastModified: now, changeFrequency: "weekly", priority: 0.86 },
     { url: `${baseUrl}/tryout-akbar`, lastModified: now, changeFrequency: "daily", priority: 0.94 },

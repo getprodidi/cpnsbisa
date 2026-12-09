@@ -5,6 +5,7 @@ import { prisma } from "@/lib/prisma";
 import { setSessionCookie } from "@/lib/auth";
 import { checkRateLimit, getRateLimitIp } from "@/lib/rate-limit";
 import { isReservedDisplayName, stripUnsafeControlChars } from "@/lib/chat-moderation";
+import { normalizeTargetInstansi } from "@/lib/normalize-instansi";
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
@@ -30,9 +31,10 @@ export async function POST(req: Request) {
     const name = stripUnsafeControlChars(String(body.name || "")).trim().slice(0, 80);
     const email = String(body.email || "").trim().toLowerCase().slice(0, 120);
     const password = String(body.password || "");
-    const targetInstansi = body.targetInstansi
+    const rawInstansi = body.targetInstansi
       ? stripUnsafeControlChars(String(body.targetInstansi)).trim().slice(0, 120)
       : null;
+    const targetInstansi = normalizeTargetInstansi(rawInstansi);
     const rawFormasiId = body.targetFormasiId ? String(body.targetFormasiId).trim() : null;
     const dailyTargetQuestions = Math.min(
       110,

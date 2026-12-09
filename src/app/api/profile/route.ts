@@ -3,6 +3,7 @@ import { prisma } from "@/lib/prisma";
 import { getSessionUser } from "@/lib/auth";
 import { checkRateLimit } from "@/lib/rate-limit";
 import { isReservedDisplayName, stripUnsafeControlChars } from "@/lib/chat-moderation";
+import { normalizeTargetInstansi } from "@/lib/normalize-instansi";
 
 export async function PATCH(req: Request) {
   const user = await getSessionUser();
@@ -25,9 +26,10 @@ export async function PATCH(req: Request) {
   try {
     const body = await req.json();
     const name = stripUnsafeControlChars(String(body.name || user.name)).trim().slice(0, 80);
-    const targetInstansi = body.targetInstansi
+    const rawInstansi = body.targetInstansi
       ? stripUnsafeControlChars(String(body.targetInstansi)).trim().slice(0, 120)
       : null;
+    const targetInstansi = normalizeTargetInstansi(rawInstansi);
     const rawFormasiId = body.targetFormasiId ? String(body.targetFormasiId).trim() : null;
     const dailyTargetQuestions = Math.min(
       110,
