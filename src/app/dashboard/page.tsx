@@ -16,6 +16,7 @@ import {
   IconDuel,
   IconExam,
   IconSearch,
+  IconTarget,
   IconTrophy,
   IconUpload,
 } from "@/components/Icons";
@@ -326,14 +327,20 @@ export default async function MemberDashboardPage() {
             </div>
             <div className="flex flex-wrap items-center gap-2 shrink-0">
               <Link
+                href={`/kartu-target?instansi=${encodeURIComponent(matchedInstansiSeo.canonicalName)}`}
+                className="inline-flex items-center justify-center min-h-[40px] px-3.5 rounded-xl bg-[#117560] hover:bg-[#0D5D4C] dark:bg-[#5EEAD4] dark:hover:bg-[#34D8C1] text-white dark:text-[#0C100F] text-xs font-bold transition-colors"
+              >
+                Unduh Kartu Target PNG
+              </Link>
+              <Link
                 href={`/formasi/${matchedInstansiSeo.slug}`}
-                className="inline-flex items-center justify-center min-h-[38px] px-3.5 rounded-xl bg-[#EBF3EF] dark:bg-[#172420] border border-[#C6DED4] dark:border-[#2A423A] hover:border-[#117560] text-xs font-semibold text-[#0F6855] dark:text-[#7FD9C8] transition-colors"
+                className="inline-flex items-center justify-center min-h-[40px] px-3.5 rounded-xl bg-[#EBF3EF] dark:bg-[#172420] border border-[#C6DED4] dark:border-[#2A423A] hover:border-[#117560] text-xs font-semibold text-[#0F6855] dark:text-[#7FD9C8] transition-colors"
               >
                 Detail Formasi &amp; Gaji
               </Link>
               <Link
                 href={`/generator-surat?instansi=${encodeURIComponent(matchedInstansiSeo.canonicalName)}`}
-                className="inline-flex items-center justify-center min-h-[38px] px-3.5 rounded-xl bg-[#FAF9F5] dark:bg-[#192220] border border-[#DDDAD0] dark:border-[#2C3A34] hover:border-[#117560] text-xs font-semibold text-[#101A17] dark:text-[#F2F7F4] transition-colors"
+                className="inline-flex items-center justify-center min-h-[40px] px-3.5 rounded-xl bg-[#FAF9F5] dark:bg-[#192220] border border-[#DDDAD0] dark:border-[#2C3A34] hover:border-[#117560] text-xs font-semibold text-[#101A17] dark:text-[#F2F7F4] transition-colors"
               >
                 Buat Surat Lamaran
               </Link>
@@ -847,15 +854,17 @@ export default async function MemberDashboardPage() {
                   Akses Cepat 2026
                 </h3>
                 <span className="font-mono text-[11px] text-[#525E59] dark:text-[#8CA098]">
-                  6 alat populer
+                  8 alat populer
                 </span>
               </div>
-              <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
                 {[
                   { href: "/tryout-akbar", label: "Tryout Akbar", icon: <IconTrophy className="w-5 h-5" /> },
                   { href: "/formasi", label: "Cari Formasi", icon: <IconSearch className="w-5 h-5" /> },
+                  { href: "/kartu-target", label: "Kartu Target", icon: <IconTarget className="w-5 h-5" /> },
+                  { href: "/alat-berkas?tab=emeterai", label: "Cek e-Meterai", icon: <IconUpload className="w-5 h-5" /> },
+                  { href: "/generator-surat", label: "Surat CPNS", icon: <IconBook className="w-5 h-5" /> },
                   { href: "/checklist", label: "Anti-TMS", icon: <IconBookmark className="w-5 h-5" /> },
-                  { href: "/alat-berkas", label: "Alat Berkas", icon: <IconUpload className="w-5 h-5" /> },
                   { href: "/calculator", label: "Simulasi 3x", icon: <IconCalculator className="w-5 h-5" /> },
                   { href: "/ai-tutor", label: "AI Tutor", icon: <IconChat className="w-5 h-5" /> },
                 ].map((tile) => (
