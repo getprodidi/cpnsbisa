@@ -1214,6 +1214,13 @@ func SuggestCasnField(eventID, field, query string) ([]string, error) {
 	}
 	var source []string
 	switch field {
+	case "instansi":
+		source = make([]string, 0, len(dataset.facets.Instansi))
+		for _, inst := range dataset.facets.Instansi {
+			if strings.TrimSpace(inst.Name) != "" {
+				source = append(source, inst.Name)
+			}
+		}
 	case "jabatan":
 		source = dataset.jabatanList
 	case "lokasi":

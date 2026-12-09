@@ -34,6 +34,7 @@ const (
 	googleOAuthMaxResponseLen = 1 << 20 // 1 MiB
 	googleOAuthRateWindowMs   = 15 * 60 * 1000
 	googleOAuthRateLimitPerIP = 30
+	onboardingSeenCookieName  = "cpnsbisa_onboarding_seen"
 )
 
 var (
@@ -174,6 +175,41 @@ func buildAuthErrorRedirect(from, nextPath, errCode string) string {
 		q.Set("next", nextPath)
 	}
 	return base + "?" + q.Encode()
+}
+
+func buildOnboardingRedirect(nextPath string) string {
+	if nextPath != "" && nextPath != "/dashboard" && !strings.HasPrefix(nextPath, "/onboarding") {
+		return "/onboarding?next=" + url.QueryEscape(nextPath)
+	}
+	return "/onboarding"
+}
+
+func (h *Handler) shouldPromptOnboarding(
+	r *http.Request,
+	userID, role string,
+	targetInstansi, targetFormasiID sql.NullString,
+	isNewUser bool,
+) bool {
+	if role != "USER" {
+		return false
+	}
+	if isNewUser {
+		return true
+	}
+	if strings.TrimSpace(targetInstansi.String) != "" || strings.TrimSpace(targetFormasiID.String) != "" {
+		return false
+	}
+	if c, err := r.Cookie(onboardingSeenCookieName); err == nil && strings.TrimSpace(c.Value) != "" {
+		return false
+	}
+	if h.db == nil {
+		return false
+	}
+	var attemptCount int
+	if err := h.db.QueryRow(`SELECT COUNT(*) FROM ExamAttempt WHERE userId = ?`, userID).Scan(&attemptCount); err != nil {
+		return false
+	}
+	return attemptCount == 0
 }
 
 func (h *Handler) googleConfigured() bool {
@@ -508,15 +544,18 @@ func (h *Handler) handleGoogleCallback(w http.ResponseWriter, r *http.Request) {
 	nowMs := db.NowMillis()
 
 	var (
-		userID       string
-		userName     string
-		userEmail    string
-		userRole     string
-		passwordHash string
+		userID          string
+		userName        string
+		userEmail       string
+		userRole        string
+		passwordHash    string
+		targetInstansi  sql.NullString
+		targetFormasiID sql.NullString
+		isNewUser       bool
 	)
 
-	err = h.db.QueryRow(`SELECT id, name, email, role, passwordHash FROM User WHERE email = ?`, email).
-		Scan(&userID, &userName, &userEmail, &userRole, &passwordHash)
+	err = h.db.QueryRow(`SELECT id, name, email, role, passwordHash, targetInstansi, targetFormasiId FROM User WHERE email = ?`, email).
+		Scan(&userID, &userName, &userEmail, &userRole, &passwordHash, &targetInstansi, &targetFormasiID)
 
 	if err == nil {
 		_, _ = h.db.Exec(`UPDATE User SET lastLoginIp = ?, updatedAt = ? WHERE id = ?`, clientIP, nowMs, userID)
@@ -539,8 +578,8 @@ func (h *Handler) handleGoogleCallback(w http.ResponseWriter, r *http.Request) {
 		`, userID, userName, userEmail, passwordHash, clientIP, clientIP, nowMs, nowMs)
 		if insErr != nil {
 			if strings.Contains(strings.ToLower(insErr.Error()), "unique") {
-				if qErr := h.db.QueryRow(`SELECT id, name, email, role, passwordHash FROM User WHERE email = ?`, email).
-					Scan(&userID, &userName, &userEmail, &userRole, &passwordHash); qErr != nil {
+				if qErr := h.db.QueryRow(`SELECT id, name, email, role, passwordHash, targetInstansi, targetFormasiId FROM User WHERE email = ?`, email).
+					Scan(&userID, &userName, &userEmail, &userRole, &passwordHash, &targetInstansi, &targetFormasiID); qErr != nil {
 					h.redirectNoStore(w, r, buildAuthErrorRedirect(from, nextPath, "failed"))
 					return
 				}
@@ -549,6 +588,8 @@ func (h *Handler) handleGoogleCallback(w http.ResponseWriter, r *http.Request) {
 				h.redirectNoStore(w, r, buildAuthErrorRedirect(from, nextPath, "failed"))
 				return
 			}
+		} else {
+			isNewUser = true
 		}
 	} else {
 		h.redirectNoStore(w, r, buildAuthErrorRedirect(from, nextPath, "failed"))
@@ -567,7 +608,9 @@ func (h *Handler) handleGoogleCallback(w http.ResponseWriter, r *http.Request) {
 	}
 
 	dest := nextPath
-	if dest == "/dashboard" && userRole == "ADMIN" {
+	if h.shouldPromptOnboarding(r, userID, userRole, targetInstansi, targetFormasiID, isNewUser) {
+		dest = buildOnboardingRedirect(nextPath)
+	} else if dest == "/dashboard" && userRole == "ADMIN" {
 		dest = "/admin"
 	}
 	h.redirectNoStore(w, r, dest)

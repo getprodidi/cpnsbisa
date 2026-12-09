@@ -37,7 +37,12 @@ export function LoginClient({ nextPath, initialOAuthError }: LoginClientProps) {
         setError(data.error || "Gagal masuk. Periksa kembali email dan kata sandi.");
         return;
       }
-      if (hasCustomNext) {
+      if (data.needsOnboarding) {
+        const onboardingHref = hasCustomNext
+          ? `/onboarding?next=${encodeURIComponent(nextPath)}`
+          : "/onboarding";
+        router.push(onboardingHref);
+      } else if (hasCustomNext) {
         router.push(nextPath);
       } else if (data.user?.role === "ADMIN") {
         router.push("/admin");

@@ -206,7 +206,7 @@ func (h *Handler) HandleSuggest(w http.ResponseWriter, r *http.Request) {
 	}
 	query := sliceCap(q.Get("q"), 120)
 
-	if field != "jabatan" && field != "lokasi" && field != "pendidikan" {
+	if field != "jabatan" && field != "lokasi" && field != "pendidikan" && field != "instansi" {
 		httpx.WriteError(w, h.sec, http.StatusBadRequest, "Field tidak didukung.")
 		return
 	}

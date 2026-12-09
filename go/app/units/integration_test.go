@@ -974,11 +974,12 @@ func TestGoogleOAuthFlow(t *testing.T) {
 		t.Fatalf("unverified email unexpected response: status=%d loc=%q", wUnver.Code, wUnver.Header().Get("Location"))
 	}
 
-	// 7. Happy path: brand-new Google user is created and receives a valid cpnsbisa_session cookie.
+	// 7. Happy path: brand-new Google user is created, receives a valid cpnsbisa_session cookie,
+	// and is routed to optional /onboarding preserving custom ?next=/tryout.
 	mockEmailVerified = true
 	wOK := doReq("/api/auth/google/callback?code=mock-auth-code-123&state="+url.QueryEscape(q.Get("state")), oauthCookie)
-	if wOK.Code != http.StatusFound || wOK.Header().Get("Location") != "/tryout" {
-		t.Fatalf("happy path expected 302 -> /tryout, got %d -> %q", wOK.Code, wOK.Header().Get("Location"))
+	if wOK.Code != http.StatusFound || wOK.Header().Get("Location") != "/onboarding?next=%2Ftryout" {
+		t.Fatalf("happy path expected 302 -> /onboarding?next=%%2Ftryout, got %d -> %q", wOK.Code, wOK.Header().Get("Location"))
 	}
 	sessCookie := extractSessionCookie(wOK)
 	if sessCookie == nil {
@@ -1000,14 +1001,26 @@ func TestGoogleOAuthFlow(t *testing.T) {
 		t.Fatalf("expected 401 for password login on Google-only account, got %d", wPwdFail.Code)
 	}
 
-	// 8. Re-login with same Google email links to existing user (no duplicate row) and strips evil ?next=.
+	// 8. Re-login with same Google email AFTER skipping onboarding (cpnsbisa_onboarding_seen=1)
+	// links to existing user (no duplicate row), skips onboarding, and strips evil ?next=.
 	expectedChallenge = evilLoc.Query().Get("code_challenge")
-	wRelogin := doReq("/api/auth/google/callback?code=mock-auth-code-123&state="+url.QueryEscape(evilLoc.Query().Get("state")), evilCookie)
+	seenCookie := &http.Cookie{Name: "cpnsbisa_onboarding_seen", Value: "1"}
+	wRelogin := doReq("/api/auth/google/callback?code=mock-auth-code-123&state="+url.QueryEscape(evilLoc.Query().Get("state")), evilCookie, seenCookie)
 	if wRelogin.Code != http.StatusFound || wRelogin.Header().Get("Location") != "/dashboard" {
-		t.Fatalf("relogin expected 302 -> /dashboard (evil next stripped), got %d -> %q", wRelogin.Code, wRelogin.Header().Get("Location"))
+		t.Fatalf("relogin expected 302 -> /dashboard (evil next stripped, onboarding skipped), got %d -> %q", wRelogin.Code, wRelogin.Header().Get("Location"))
 	}
 	var userCount int
 	if err := env.db.QueryRow(`SELECT COUNT(*) FROM User WHERE email = ?`, mockUserEmail).Scan(&userCount); err != nil || userCount != 1 {
 		t.Fatalf("expected exactly 1 User row for %s, got %d (err=%v)", mockUserEmail, userCount, err)
+	}
+
+	// 9. Instansi suggest endpoint returns BKN instansi matches for /onboarding autocomplete.
+	wSug := env.req("GET", "/api/casn/suggest?field=instansi&q=keuangan", nil, nil, nil)
+	if wSug.Code != http.StatusOK {
+		t.Fatalf("instansi suggest expected 200, got %d body=%s", wSug.Code, wSug.Body.String())
+	}
+	sugMap := decodeMap(t, wSug)
+	if sugs, ok := sugMap["suggestions"].([]any); !ok || len(sugs) == 0 {
+		t.Fatalf("expected non-empty instansi suggestions for 'keuangan', got %v", sugMap["suggestions"])
 	}
 }

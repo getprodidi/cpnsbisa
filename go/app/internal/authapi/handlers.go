@@ -137,8 +137,9 @@ func (h *Handler) handleLogin(w http.ResponseWriter, r *http.Request) {
 	}
 
 	var id, name, userEmail, role, passwordHash string
-	err := h.db.QueryRow(`SELECT id, name, email, role, passwordHash FROM User WHERE email = ?`, email).
-		Scan(&id, &name, &userEmail, &role, &passwordHash)
+	var targetInstansi, targetFormasiID sql.NullString
+	err := h.db.QueryRow(`SELECT id, name, email, role, passwordHash, targetInstansi, targetFormasiId FROM User WHERE email = ?`, email).
+		Scan(&id, &name, &userEmail, &role, &passwordHash, &targetInstansi, &targetFormasiID)
 
 	ok := false
 	if err == nil {
@@ -166,6 +167,8 @@ func (h *Handler) handleLogin(w http.ResponseWriter, r *http.Request) {
 		PwdVer: auth.DerivePwdVersion(passwordHash),
 	})
 
+	needsOnboarding := h.shouldPromptOnboarding(r, id, role, targetInstansi, targetFormasiID, false)
+
 	httpx.WriteJSON(w, h.sec, http.StatusOK, map[string]any{
 		"user": map[string]any{
 			"id":    id,
@@ -173,6 +176,7 @@ func (h *Handler) handleLogin(w http.ResponseWriter, r *http.Request) {
 			"email": userEmail,
 			"role":  role,
 		},
+		"needsOnboarding": needsOnboarding,
 	}, nil)
 }
 
@@ -276,6 +280,8 @@ func (h *Handler) handleRegister(w http.ResponseWriter, r *http.Request) {
 		PwdVer: auth.DerivePwdVersion(passwordHash),
 	})
 
+	needsOnboarding := targetInstansi == nil && validFormasiID == nil
+
 	httpx.WriteJSON(w, h.sec, http.StatusOK, map[string]any{
 		"user": map[string]any{
 			"id":    newID,
@@ -283,6 +289,7 @@ func (h *Handler) handleRegister(w http.ResponseWriter, r *http.Request) {
 			"email": email,
 			"role":  "USER",
 		},
+		"needsOnboarding": needsOnboarding,
 	}, nil)
 }
 
