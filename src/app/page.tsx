@@ -1456,15 +1456,35 @@ export default async function HomePage() {
 
           <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-2.5 w-full sm:w-auto">
             <span className="text-xs font-semibold text-[#525E59] dark:text-[#9FB2AA] sm:mr-0.5">
-              Ikuti kami
+              Hubungi &amp; ikuti kami
             </span>
-            <div className="grid grid-cols-3 sm:flex sm:items-center gap-2 sm:gap-2.5 w-full sm:w-auto">
+            <div className="grid grid-cols-3 sm:flex sm:flex-wrap sm:items-center gap-2 sm:gap-2.5 w-full sm:w-auto">
+              <a
+                href="mailto:raave@cpnsbisa.com"
+                aria-label="Email resmi CPNSbisa! raave@cpnsbisa.com"
+                className="col-span-3 sm:col-span-1 inline-flex items-center justify-center gap-1.5 sm:gap-2 min-h-[44px] px-3 sm:px-3.5 rounded-xl text-xs font-semibold bg-[#EBF3EF] dark:bg-[#172420] border border-[#C6DED4] dark:border-[#2A423A] text-[#0F6855] dark:text-[#7FD9C8] hover:border-[#117560] dark:hover:border-[#6EE0CC] transition-colors whitespace-nowrap"
+              >
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  className="w-4 h-4 shrink-0"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  <rect width="20" height="16" x="2" y="4" rx="2" />
+                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                </svg>
+                <span>raave@cpnsbisa.com</span>
+              </a>
               <a
                 href="https://discord.gg/eQbHjGKwhn"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Discord Komunitas CPNSbisa!"
-                className="inline-flex items-center justify-center gap-1.5 sm:gap-2 min-h-[42px] px-2.5 sm:px-3.5 rounded-xl text-xs font-semibold bg-[#FAF9F5] dark:bg-[#1B2320] border border-[#E5E3DB] dark:border-[#25302C] text-[#101A17] dark:text-[#F2F7F4] hover:border-[#117560] dark:hover:border-[#6EE0CC]/60 transition-colors whitespace-nowrap"
+                className="inline-flex items-center justify-center gap-1.5 sm:gap-2 min-h-[44px] px-2.5 sm:px-3.5 rounded-xl text-xs font-semibold bg-[#FAF9F5] dark:bg-[#1B2320] border border-[#E5E3DB] dark:border-[#25302C] text-[#101A17] dark:text-[#F2F7F4] hover:border-[#117560] dark:hover:border-[#6EE0CC]/60 transition-colors whitespace-nowrap"
               >
                 <svg
                   aria-hidden="true"
