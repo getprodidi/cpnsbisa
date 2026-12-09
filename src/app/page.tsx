@@ -1444,13 +1444,29 @@ export default async function HomePage() {
       {/* Site footer */}
       <footer className="border-t border-[#E5E3DB] dark:border-[#25302C] bg-white dark:bg-[#131917]">
         <div className="max-w-[1440px] 2xl:max-w-[1800px] mx-auto px-4 sm:px-6 lg:px-8 2xl:px-14 pt-7 pb-20 sm:pb-24 flex flex-col sm:flex-row sm:items-center justify-between gap-5 sm:gap-4">
-          <div className="flex items-center gap-2.5">
-            <CpnsLogoMark className="w-7 h-7 sm:w-6 sm:h-6 text-[#117560] dark:text-[#6EE0CC] shrink-0" />
-            <div className="min-w-0">
-              <span className="text-sm font-extrabold block leading-tight">CPNSbisa!</span>
-              <span className="text-xs text-[#525E59] dark:text-[#9FB2AA] block leading-snug mt-0.5">
-                Latihan CAT SKD &amp; SKB CPNS Gratis
-              </span>
+          <div className="flex flex-col gap-2">
+            <div className="flex items-center gap-2.5">
+              <CpnsLogoMark className="w-7 h-7 sm:w-6 sm:h-6 text-[#117560] dark:text-[#6EE0CC] shrink-0" />
+              <div className="min-w-0">
+                <span className="text-sm font-extrabold block leading-tight">CPNSbisa!</span>
+                <span className="text-xs text-[#525E59] dark:text-[#9FB2AA] block leading-snug mt-0.5">
+                  Latihan CAT SKD &amp; SKB CPNS Gratis
+                </span>
+              </div>
+            </div>
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[#525E59] dark:text-[#9FB2AA]">
+              <Link
+                href="/kebijakan-privasi"
+                className="hover:text-[#0F6855] dark:hover:text-[#6EE0CC] hover:underline transition-colors"
+              >
+                Kebijakan Privasi
+              </Link>
+              <Link
+                href="/syarat-ketentuan"
+                className="hover:text-[#0F6855] dark:hover:text-[#6EE0CC] hover:underline transition-colors"
+              >
+                Syarat &amp; Ketentuan
+              </Link>
             </div>
           </div>
 

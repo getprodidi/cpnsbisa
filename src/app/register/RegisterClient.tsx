@@ -236,6 +236,18 @@ export function RegisterClient({ nextPath, initialOAuthError }: RegisterClientPr
               Masuk di sini
             </Link>
           </p>
+
+          <p className="text-[11.5px] text-center text-[#525E59] dark:text-[#9FB2AA] leading-relaxed">
+            Dengan mendaftar, kamu menyetujui{" "}
+            <Link href="/syarat-ketentuan" className="underline hover:text-[#0F6855] dark:hover:text-[#6EE0CC]">
+              Syarat &amp; Ketentuan
+            </Link>{" "}
+            serta{" "}
+            <Link href="/kebijakan-privasi" className="underline hover:text-[#0F6855] dark:hover:text-[#6EE0CC]">
+              Kebijakan Privasi
+            </Link>{" "}
+            CPNSbisa!.
+          </p>
         </div>
       </main>
     </div>

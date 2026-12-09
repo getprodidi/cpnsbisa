@@ -145,6 +145,8 @@ var staticSitemapRoutes = []struct {
 	{"/generator-surat", "weekly", "0.94"},
 	{"/formasi-sepi", "daily", "0.95"},
 	{"/leaderboard", "hourly", "0.8"},
+	{"/kebijakan-privasi", "monthly", "0.4"},
+	{"/syarat-ketentuan", "monthly", "0.4"},
 }
 
 func (h *Handler) handleSitemap(w http.ResponseWriter, _ *http.Request) {
