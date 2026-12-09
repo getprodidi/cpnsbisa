@@ -26,23 +26,23 @@ const BOX_DIMS = {
 
 const IDEAL_POSITIONS: Record<MeteraiMode, { meterai: BoxPos; ttd: BoxPos }> = {
   emeterai: {
-    meterai: { x: 46, y: 74 },
-    ttd: { x: 66, y: 75 },
+    meterai: { x: 46, y: 75.5 },
+    ttd: { x: 66, y: 76.5 },
   },
   tempel: {
-    meterai: { x: 52, y: 75 },
-    ttd: { x: 61, y: 74.5 },
+    meterai: { x: 52, y: 77 },
+    ttd: { x: 61, y: 76.5 },
   },
 };
 
 const WRONG_POSITIONS: Record<MeteraiMode, { meterai: BoxPos; ttd: BoxPos }> = {
   emeterai: {
-    meterai: { x: 52, y: 74 },
-    ttd: { x: 56, y: 75 },
+    meterai: { x: 52, y: 75.5 },
+    ttd: { x: 56, y: 76.5 },
   },
   tempel: {
-    meterai: { x: 42, y: 75 },
-    ttd: { x: 66, y: 74.5 },
+    meterai: { x: 42, y: 77 },
+    ttd: { x: 66, y: 76.5 },
   },
 };
 
@@ -451,7 +451,7 @@ export function EMeteraiOverlayTool() {
               </div>
             ) : (
               /* Crisp Simulated A4 Surat Lamaran CPNS 2026 */
-              <div className="absolute inset-0 p-[7%] flex flex-col justify-between text-[9px] sm:text-[10.5px] leading-[1.45] text-[#1F2937] pointer-events-none">
+              <div className="absolute inset-0 p-[7%] text-[9px] sm:text-[10.5px] leading-[1.45] text-[#1F2937] pointer-events-none">
                 <div className="space-y-2.5">
                   <div className="text-right font-medium text-[#4B5563]">
                     Jakarta, 9 Desember 2026
@@ -481,15 +481,19 @@ export function EMeteraiOverlayTool() {
                   </p>
                 </div>
 
-                {/* Bottom Right Signature Block Area */}
-                <div className="pb-[8%] flex justify-end">
-                  <div className="w-[54%] text-center space-y-12">
-                    <p className="font-semibold">Hormat saya,</p>
-                    <div className="space-y-0.5">
-                      <p className="font-bold underline">[Nama Lengkap Pelamar]</p>
-                    </div>
-                  </div>
-                </div>
+                {/* Percentage-locked Signature Block Area (zero overlap across mobile & desktop) */}
+                <p
+                  style={{ top: "68.5%", left: "44%", width: "50%" }}
+                  className="absolute text-center font-semibold"
+                >
+                  Hormat saya,
+                </p>
+                <p
+                  style={{ top: "89.5%", left: "44%", width: "50%" }}
+                  className="absolute text-center font-bold underline"
+                >
+                  [Nama Lengkap Pelamar]
+                </p>
               </div>
             )}
 
