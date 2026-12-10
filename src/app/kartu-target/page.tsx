@@ -11,6 +11,7 @@ import { normalizeTargetInstansi } from "@/lib/normalize-instansi";
 import { LandingNavbar } from "@/components/LandingNavbar";
 import { AppShell } from "@/components/AppShell";
 import { GoogleOneClickBanner } from "@/components/GoogleOneClickBanner";
+import { SiteFooter } from "@/components/SiteFooter";
 import { JsonLd, buildBreadcrumbJsonLd, buildWebAppJsonLd } from "@/components/JsonLd";
 import { KartuTargetClient, type TargetInstansiMetric } from "./KartuTargetClient";
 
@@ -158,6 +159,7 @@ export default async function KartuTargetPage({
           description="Masuk 1 klik dengan akun Google untuk menyimpan target instansi di dashboard, pantau progres skor mingguan, dan akses 3.070+ soal SKD & SKB."
         />
       </main>
+      <SiteFooter />
     </div>
   );
 }

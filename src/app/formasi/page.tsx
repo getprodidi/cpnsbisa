@@ -10,6 +10,7 @@ import {
 import { LandingNavbar } from "@/components/LandingNavbar";
 import { AppShell } from "@/components/AppShell";
 import { GoogleOneClickBanner } from "@/components/GoogleOneClickBanner";
+import { SiteFooter } from "@/components/SiteFooter";
 import { JsonLd, buildBreadcrumbJsonLd, buildWebAppJsonLd } from "@/components/JsonLd";
 import { INSTANSI_SEO_LIST } from "@/lib/seo-catalog";
 import { FormasiExplorer } from "./FormasiExplorer";
@@ -243,6 +244,7 @@ export default async function PublicFormasiPage({
           </div>
         </section>
       </main>
+      <SiteFooter />
     </div>
   );
 }

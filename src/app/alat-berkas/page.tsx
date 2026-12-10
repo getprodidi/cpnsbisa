@@ -4,6 +4,7 @@ import { getSessionUser } from "@/lib/auth";
 import { LandingNavbar } from "@/components/LandingNavbar";
 import { AppShell } from "@/components/AppShell";
 import { GoogleOneClickBanner } from "@/components/GoogleOneClickBanner";
+import { SiteFooter } from "@/components/SiteFooter";
 import { JsonLd, buildBreadcrumbJsonLd, buildFaqJsonLd, buildWebAppJsonLd } from "@/components/JsonLd";
 import { AlatBerkasClient, type AlatBerkasTabId } from "./AlatBerkasClient";
 
@@ -101,6 +102,7 @@ export default async function AlatBerkasPage({
           description="Masuk 1 klik lewat Google untuk simpan target instansi, coba Tryout Akbar HOTS 110 soal, dan pantau skor passing grade setiap minggu."
         />
       </main>
+      <SiteFooter />
     </div>
   );
 }

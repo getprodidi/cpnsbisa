@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { getSessionUser } from "@/lib/auth";
 import { getCasnNasionalSchedule } from "@/lib/bkn-tahapan";
 import { LandingNavbar } from "@/components/LandingNavbar";
+import { SiteFooter } from "@/components/SiteFooter";
 import { AppShell } from "@/components/AppShell";
 import { JsonLd, buildBreadcrumbJsonLd, buildFaqJsonLd } from "@/components/JsonLd";
 import { JadwalLiveClient } from "./JadwalLiveClient";
@@ -87,6 +88,7 @@ export default async function JadwalPage() {
       <main id="main-content" className="max-w-[1040px] mx-auto px-4 sm:px-6 lg:px-8 py-6 pb-16">
         <JadwalLiveClient schedule={schedule} />
       </main>
+      <SiteFooter />
     </div>
   );
 }

@@ -5,6 +5,7 @@ import { getSessionUser } from "@/lib/auth";
 import { AppShell } from "@/components/AppShell";
 import { LandingNavbar } from "@/components/LandingNavbar";
 import { GoogleOneClickBanner } from "@/components/GoogleOneClickBanner";
+import { SiteFooter } from "@/components/SiteFooter";
 import { BKN_PELAMAR_2026_ROWS } from "@/lib/bkn-pelamar-2026";
 import { JsonLd, buildBreadcrumbJsonLd, buildFaqJsonLd, buildWebAppJsonLd } from "@/components/JsonLd";
 import { GeneratorSuratClient } from "./GeneratorSuratClient";
@@ -131,6 +132,7 @@ export default async function GeneratorSuratPage({ searchParams }: PageProps) {
           />
         </div>
       </main>
+      <SiteFooter />
     </div>
   );
 }

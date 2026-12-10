@@ -3,6 +3,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { getSessionUser } from "@/lib/auth";
 import { LandingNavbar } from "@/components/LandingNavbar";
+import { SiteFooter } from "@/components/SiteFooter";
 import { CHANGELOG_RELEASES, type ReleaseItem } from "@/lib/changelog-data";
 
 export const dynamic = "force-dynamic";
@@ -91,7 +92,7 @@ export default async function ChangelogPage() {
                         href={lnk.href}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center min-h-[42px] px-4 rounded-xl bg-[#117560] hover:bg-[#0D5D4C] dark:bg-[#5EEAD4] dark:hover:bg-[#34D8C1] text-xs font-semibold text-white dark:text-[#0C100F] transition-colors"
+                        className="inline-flex items-center min-h-[44px] px-4 rounded-xl bg-[#117560] hover:bg-[#0D5D4C] dark:bg-[#5EEAD4] dark:hover:bg-[#34D8C1] text-xs font-semibold text-white dark:text-[#0C100F] transition-colors"
                       >
                         {lnk.label}
                       </a>
@@ -99,7 +100,7 @@ export default async function ChangelogPage() {
                       <Link
                         key={lnk.href}
                         href={lnk.href}
-                        className="inline-flex items-center min-h-[42px] px-4 rounded-xl bg-[#F3F2EC] dark:bg-[#1B2320] border border-[#E5E3DB] dark:border-[#25302C] hover:border-[#117560] text-xs font-semibold text-[#101A17] dark:text-[#F2F7F4] transition-colors"
+                        className="inline-flex items-center min-h-[44px] px-4 rounded-xl bg-[#F3F2EC] dark:bg-[#1B2320] border border-[#E5E3DB] dark:border-[#25302C] hover:border-[#117560] text-xs font-semibold text-[#101A17] dark:text-[#F2F7F4] transition-colors"
                       >
                         {lnk.label}
                       </Link>
@@ -110,6 +111,7 @@ export default async function ChangelogPage() {
             </article>
           ))}
       </main>
+      <SiteFooter />
     </div>
   );
 }

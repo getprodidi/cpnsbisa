@@ -5,6 +5,7 @@ import { getSessionUser } from "@/lib/auth";
 import { LandingNavbar } from "@/components/LandingNavbar";
 import { AppShell } from "@/components/AppShell";
 import { GoogleOneClickBanner } from "@/components/GoogleOneClickBanner";
+import { SiteFooter } from "@/components/SiteFooter";
 import { ChecklistClient } from "./ChecklistClient";
 
 export const dynamic = "force-dynamic";
@@ -102,6 +103,7 @@ export default async function ChecklistPage({
           description="Masuk 1 klik dengan Google untuk kunci target instansi CPNS 2026, akses 1.300+ soal CAT ber-timer, dan pantau skor passing grade setiap hari."
         />
       </main>
+      <SiteFooter />
     </div>
   );
 }

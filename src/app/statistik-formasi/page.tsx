@@ -8,6 +8,7 @@ import { AppShell } from "@/components/AppShell";
 import { InstansiLogo } from "@/components/InstansiLogo";
 import { BknPelamarBoard } from "@/components/BknPelamarBoard";
 import { GoogleOneClickBanner } from "@/components/GoogleOneClickBanner";
+import { SiteFooter } from "@/components/SiteFooter";
 
 export const dynamic = "force-dynamic";
 
@@ -392,6 +393,7 @@ export default async function StatistikFormasiPage({
       <main id="main-content" className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-6 pb-14">
         {statsBody}
       </main>
+      <SiteFooter />
     </div>
   );
 }

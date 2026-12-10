@@ -20,6 +20,7 @@ import {
 import { LandingNavbar } from "@/components/LandingNavbar";
 import { JsonLd, buildBreadcrumbJsonLd, buildFaqJsonLd } from "@/components/JsonLd";
 import { ShareLinkBar } from "@/components/ShareLinkBar";
+import { SiteFooter } from "@/components/SiteFooter";
 
 export const dynamic = "force-dynamic";
 
@@ -582,6 +583,7 @@ export default async function InstansiFormasiSeoPage({
           </div>
         </section>
       </main>
+      <SiteFooter />
     </div>
   );
 }
