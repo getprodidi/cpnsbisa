@@ -13,7 +13,7 @@ import { SiteFooter } from "@/components/SiteFooter";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Statistik Formasi & Top Gaji CPNS CASN 2026 | CPNSbisa!",
+  title: "Statistik Formasi & Top Gaji CPNS CASN 2026",
   description:
     "Lihat Top 15 formasi CPNS 2026 dengan estimasi gaji tertinggi, ranking instansi kuota terbanyak, dan 15 jurusan kuliah paling banyak dicari di CASN 2026.",
   alternates: { canonical: "/statistik-formasi" },

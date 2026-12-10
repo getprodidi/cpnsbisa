@@ -166,7 +166,7 @@ export function FormasiSepiClient({ initialData }: FormasiSepiClientProps) {
                 setJurusan(m);
                 runQuery(m, jenis, sort);
               }}
-              className={`min-h-[34px] px-2.5 rounded-lg text-xs font-medium border transition-colors ${
+              className={`min-h-[44px] px-3 rounded-lg text-xs font-medium border transition-colors ${
                 jurusan.toLowerCase() === m.toLowerCase()
                   ? "bg-[#EBF3EF] dark:bg-[#172420] border-[#117560] dark:border-[#5EEAD4] text-[#0F6855] dark:text-[#7FD9C8] font-bold"
                   : "bg-[#FAF9F5] dark:bg-[#1B2320] border-[#E5E3DB] dark:border-[#25302C] text-[#3B4A45] dark:text-[#B3C3BC] hover:border-[#117560]"
@@ -182,7 +182,7 @@ export function FormasiSepiClient({ initialData }: FormasiSepiClientProps) {
                 setJurusan("");
                 runQuery("", jenis, sort);
               }}
-              className="min-h-[34px] px-2.5 rounded-lg text-xs font-semibold text-rose-700 dark:text-rose-300 hover:underline"
+              className="min-h-[44px] px-3 rounded-lg text-xs font-semibold text-rose-700 dark:text-rose-300 hover:underline"
             >
               Reset
             </button>
@@ -245,7 +245,7 @@ export function FormasiSepiClient({ initialData }: FormasiSepiClientProps) {
           <button
             type="button"
             onClick={() => runQuery(jurusan, jenis, sort)}
-            className="min-h-[40px] px-4 rounded-xl bg-rose-700 text-white text-xs font-bold shrink-0"
+            className="min-h-[44px] px-4 rounded-xl bg-rose-700 text-white text-xs font-bold shrink-0"
           >
             Coba Lagi
           </button>
@@ -275,7 +275,7 @@ export function FormasiSepiClient({ initialData }: FormasiSepiClientProps) {
               setJenis("semua");
               runQuery("", "semua", sort);
             }}
-            className="min-h-[42px] px-4 rounded-xl bg-[#117560] dark:bg-[#5EEAD4] text-white dark:text-[#0C100F] text-xs font-bold"
+            className="min-h-[44px] px-4 rounded-xl bg-[#117560] dark:bg-[#5EEAD4] text-white dark:text-[#0C100F] text-xs font-bold"
           >
             Tampilkan Semua Formasi Paling Longgar
           </button>
@@ -348,13 +348,13 @@ export function FormasiSepiClient({ initialData }: FormasiSepiClientProps) {
                   <div className="flex flex-wrap sm:flex-nowrap items-center gap-2">
                     <Link
                       href={`/banding-formasi?ids=${encodeURIComponent(item.id)}`}
-                      className="inline-flex items-center justify-center min-h-[42px] px-3 rounded-xl bg-white dark:bg-[#1B2320] hover:bg-[#F3F2EC] dark:hover:bg-[#222C28] border border-[#DDDAD0] dark:border-[#2C3A35] text-xs font-bold text-[#101A17] dark:text-[#F2F7F4] whitespace-nowrap"
+                      className="inline-flex items-center justify-center min-h-[44px] px-3 rounded-xl bg-white dark:bg-[#1B2320] hover:bg-[#F3F2EC] dark:hover:bg-[#222C28] border border-[#DDDAD0] dark:border-[#2C3A35] text-xs font-bold text-[#101A17] dark:text-[#F2F7F4] whitespace-nowrap"
                     >
                       Bandingkan
                     </Link>
                     <Link
                       href={suratHref}
-                      className="inline-flex items-center justify-center gap-1 min-h-[42px] px-3.5 rounded-xl bg-[#117560] hover:bg-[#0D5D4C] dark:bg-[#5EEAD4] dark:hover:bg-[#34D8C1] text-white dark:text-[#0C100F] text-xs font-bold whitespace-nowrap"
+                      className="inline-flex items-center justify-center gap-1 min-h-[44px] px-3.5 rounded-xl bg-[#117560] hover:bg-[#0D5D4C] dark:bg-[#5EEAD4] dark:hover:bg-[#34D8C1] text-white dark:text-[#0C100F] text-xs font-bold whitespace-nowrap"
                     >
                       <span>Buat Surat</span>
                       <IconArrowRight className="w-3.5 h-3.5" />

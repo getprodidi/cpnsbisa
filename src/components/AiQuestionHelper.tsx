@@ -161,7 +161,7 @@ export function AiQuestionHelper({
                       "Beri saya Hint 1: konsep atau rumus kunci untuk mengerjakan soal ini tanpa membocorkan jawaban.",
                   })
                 }
-                className="min-h-[36px] px-3 rounded-lg bg-[#EBF3EF] dark:bg-[#172420] hover:bg-[#D8E7FC] text-[#0F6855] dark:text-[#5EEAD4] text-xs font-bold disabled:opacity-50 transition-colors"
+                className="min-h-[44px] px-3 rounded-lg bg-[#EBF3EF] dark:bg-[#172420] hover:bg-[#D8E7FC] text-[#0F6855] dark:text-[#5EEAD4] text-xs font-bold disabled:opacity-50 transition-colors"
               >
                 1. Konsep / Rumus
               </button>
@@ -176,7 +176,7 @@ export function AiQuestionHelper({
                       "Beri saya Hint 2: langkah pertama pengerjaan dan cara menyingkirkan opsi pengecoh tanpa langsung menyebut kunci akhir.",
                   })
                 }
-                className="min-h-[36px] px-3 rounded-lg bg-[#FEF3C7] dark:bg-amber-950/60 hover:bg-amber-200/80 text-[#92400E] dark:text-[#FDE68A] text-xs font-bold disabled:opacity-50 transition-colors"
+                className="min-h-[44px] px-3 rounded-lg bg-[#FEF3C7] dark:bg-amber-950/60 hover:bg-amber-200/80 text-[#92400E] dark:text-[#FDE68A] text-xs font-bold disabled:opacity-50 transition-colors"
               >
                 2. Langkah Awal
               </button>
@@ -191,7 +191,7 @@ export function AiQuestionHelper({
                       "Saya masih bingung, jelaskan langkah lengkap pengerjaan soal ini dan tips cepatnya.",
                   })
                 }
-                className="min-h-[36px] px-3 rounded-lg bg-[#DCFCE7] dark:bg-emerald-950/60 hover:bg-emerald-200/80 text-[#15803D] dark:text-[#6EE7B7] text-xs font-bold disabled:opacity-50 transition-colors"
+                className="min-h-[44px] px-3 rounded-lg bg-[#DCFCE7] dark:bg-emerald-950/60 hover:bg-emerald-200/80 text-[#15803D] dark:text-[#6EE7B7] text-xs font-bold disabled:opacity-50 transition-colors"
               >
                 3. Cara Lengkap
               </button>

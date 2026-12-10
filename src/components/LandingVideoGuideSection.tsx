@@ -87,7 +87,7 @@ export function LandingVideoGuideSection({
         </div>
         <Link
           href="/bedah-tiu"
-          className="inline-flex items-center justify-center min-h-[42px] px-4 rounded-xl bg-white dark:bg-[#131917] border border-[#DDDAD0] dark:border-[#25302C] hover:border-[#117560] dark:hover:border-[#5EEAD4] text-xs sm:text-sm font-bold text-[#0F6855] dark:text-[#6EE0CC] transition-colors shrink-0"
+          className="inline-flex items-center justify-center min-h-[44px] px-4 rounded-xl bg-white dark:bg-[#131917] border border-[#DDDAD0] dark:border-[#25302C] hover:border-[#117560] dark:hover:border-[#5EEAD4] text-xs sm:text-sm font-bold text-[#0F6855] dark:text-[#6EE0CC] transition-colors shrink-0"
         >
           Tonton Seri Video Bedah TIU (12 Eps) -&gt;
         </Link>

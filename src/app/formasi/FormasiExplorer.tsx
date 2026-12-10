@@ -189,7 +189,7 @@ function AsyncCombobox({
         ) : (
           <span
             aria-hidden="true"
-            className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs"
+            className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-[#525E59] dark:text-[#9FB2AA] text-xs"
           >
             ▾
           </span>
@@ -300,6 +300,18 @@ export function FormasiExplorer({
   const router = useRouter();
   const carouselRef = useRef<HTMLDivElement>(null);
   const resultsRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!mobileDetailOpen && !compareOpen) return;
+    function onKeyDown(e: KeyboardEvent) {
+      if (e.key === "Escape") {
+        if (compareOpen) setCompareOpen(false);
+        else if (mobileDetailOpen) setMobileDetailOpen(false);
+      }
+    }
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [mobileDetailOpen, compareOpen]);
 
   const instansiFacetMap = useMemo(() => {
     const map = new Map<string, InstansiFacet>();
@@ -1124,7 +1136,7 @@ export function FormasiExplorer({
               detail.lokasiParts.map((part, idx) => (
                 <React.Fragment key={`${part}-${idx}`}>
                   {idx > 0 && (
-                    <span aria-hidden="true" className="text-slate-400 font-bold">
+                    <span aria-hidden="true" className="text-[#525E59] dark:text-[#9FB2AA] font-bold">
                       /
                     </span>
                   )}

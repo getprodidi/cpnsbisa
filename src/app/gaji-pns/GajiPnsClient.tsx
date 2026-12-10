@@ -112,7 +112,7 @@ export function GajiPnsClient() {
                 <button
                   type="button"
                   onClick={() => setMenikah(false)}
-                  className={`min-h-[42px] rounded-xl border text-xs font-bold transition-colors ${
+                  className={`min-h-[44px] rounded-xl border text-xs font-bold transition-colors ${
                     !menikah
                       ? "bg-[#117560] dark:bg-[#5EEAD4] text-white dark:text-[#0C100F] border-[#117560] dark:border-[#5EEAD4]"
                       : "bg-[#FAF9F5] dark:bg-[#0C100F] border-[#E5E3DB] dark:border-[#25302C]"
@@ -123,7 +123,7 @@ export function GajiPnsClient() {
                 <button
                   type="button"
                   onClick={() => setMenikah(true)}
-                  className={`min-h-[42px] rounded-xl border text-xs font-bold transition-colors ${
+                  className={`min-h-[44px] rounded-xl border text-xs font-bold transition-colors ${
                     menikah
                       ? "bg-[#117560] dark:bg-[#5EEAD4] text-white dark:text-[#0C100F] border-[#117560] dark:border-[#5EEAD4]"
                       : "bg-[#FAF9F5] dark:bg-[#0C100F] border-[#E5E3DB] dark:border-[#25302C]"
@@ -142,7 +142,7 @@ export function GajiPnsClient() {
                     key={cnt}
                     type="button"
                     onClick={() => setJumlahAnak(cnt)}
-                    className={`min-h-[42px] rounded-xl border text-xs font-bold tabular-nums transition-colors ${
+                    className={`min-h-[44px] rounded-xl border text-xs font-bold tabular-nums transition-colors ${
                       jumlahAnak === cnt
                         ? "bg-[#117560] dark:bg-[#5EEAD4] text-white dark:text-[#0C100F] border-[#117560] dark:border-[#5EEAD4]"
                         : "bg-[#FAF9F5] dark:bg-[#0C100F] border-[#E5E3DB] dark:border-[#25302C]"
@@ -161,7 +161,7 @@ export function GajiPnsClient() {
               <button
                 type="button"
                 onClick={() => setUseCustomJabatan((v) => !v)}
-                className="text-xs font-bold text-[#0F6855] dark:text-[#6EE0CC] underline"
+                className="inline-flex items-center min-h-[44px] px-2 text-xs font-bold text-[#0F6855] dark:text-[#6EE0CC] underline"
               >
                 {useCustomJabatan ? "Pakai Tunj. Umum" : "Isi Tunj. JF Custom"}
               </button>
@@ -178,7 +178,7 @@ export function GajiPnsClient() {
                   step={50000}
                   value={customJabatanStr}
                   onChange={(e) => setCustomJabatanStr(e.target.value)}
-                  className="w-full min-h-[42px] px-3 rounded-xl border border-[#7B8C84] dark:border-[#62786F] bg-[#FAF9F5] dark:bg-[#0C100F] text-sm font-semibold tabular-nums"
+                  className="w-full min-h-[44px] px-3 rounded-xl border border-[#7B8C84] dark:border-[#62786F] bg-[#FAF9F5] dark:bg-[#0C100F] text-sm font-semibold tabular-nums"
                 />
                 <p className="text-[11px] text-[#525E59] dark:text-[#869B93] mt-1">
                   Contoh: Jabatan Fungsional Ahli Pertama umumnya mulai Rp540.000 per bulan.
@@ -223,7 +223,7 @@ export function GajiPnsClient() {
                     key={preset.id}
                     type="button"
                     onClick={() => setTukinAmount(preset.amount)}
-                    className={`min-h-[34px] px-2.5 rounded-lg border text-[11px] font-bold transition-colors ${
+                    className={`min-h-[44px] px-3 rounded-lg border text-xs font-bold transition-colors ${
                       tukinAmount === preset.amount
                         ? "bg-[#EBF3EF] dark:bg-[#172420] border-[#117560] dark:border-[#5EEAD4] text-[#0F6855] dark:text-[#6EE0CC]"
                         : "bg-[#FAF9F5] dark:bg-[#0C100F] border-[#E5E3DB] dark:border-[#25302C] text-[#3B4A45] dark:text-[#D8E2DD]"
@@ -245,7 +245,7 @@ export function GajiPnsClient() {
                     key={pct}
                     type="button"
                     onClick={() => setTukinCpnsPct(pct)}
-                    className={`min-h-[34px] px-3 rounded-lg border text-xs font-bold tabular-nums ${
+                    className={`min-h-[44px] px-3.5 rounded-lg border text-xs font-bold tabular-nums ${
                       tukinCpnsPct === pct
                         ? "bg-[#117560] dark:bg-[#5EEAD4] text-white dark:text-[#0C100F] border-[#117560] dark:border-[#5EEAD4]"
                         : "bg-[#FAF9F5] dark:bg-[#0C100F] border-[#E5E3DB] dark:border-[#25302C]"

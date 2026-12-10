@@ -12,7 +12,7 @@ import { IconArrowRight, IconClock, IconTrophy, IconUser } from "@/components/Ic
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Ruang Mabar Grup CPNS 3-20 Orang | CPNSbisa!",
+  title: "Ruang Mabar Grup CPNS 3-20 Orang",
   description:
     "Buat ruang belajar bersama hingga 20 peserta CPNS dalam 1 kode room: soal serentak, timer sinkron, papan peringkat langsung, dan pembahasan lengkap.",
   alternates: { canonical: "/ruang-belajar" },

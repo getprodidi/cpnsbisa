@@ -16,7 +16,7 @@ import { SanggahClient } from "./SanggahClient";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Cek Kelayakan & Generator Kalimat Sanggah Administrasi TMS CPNS 2026 | CPNSbisa!",
+  title: "Cek Kelayakan & Generator Kalimat Sanggah Administrasi TMS CPNS 2026",
   description:
     "Cek apakah alasan TMS CPNS 2026 dari verifikator layak disanggah dan buat kalimat sanggah administrasi SSCASN yang baku, sopan, dan tepat sasaran untuk Masa Sanggah 9-11 Januari 2027.",
   alternates: { canonical: "/sanggah-administrasi" },

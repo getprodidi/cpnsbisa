@@ -372,7 +372,7 @@ export function CustomDrillClient({
             <button
               type="button"
               onClick={finishDrill}
-              className="min-h-[40px] px-5 rounded-xl bg-[#117560] hover:bg-[#0D5D4C] dark:bg-[#5EEAD4] dark:hover:bg-[#34D8C1] text-white dark:text-[#0C100F] text-xs sm:text-sm font-semibold transition-colors"
+              className="min-h-[44px] px-5 rounded-xl bg-[#117560] hover:bg-[#0D5D4C] dark:bg-[#5EEAD4] dark:hover:bg-[#34D8C1] text-white dark:text-[#0C100F] text-xs sm:text-sm font-semibold transition-colors"
             >
               Selesai &amp; Lihat Pembahasan
             </button>
@@ -384,7 +384,7 @@ export function CustomDrillClient({
                 setSubmitted(false);
                 setAnswers({});
               }}
-              className="min-h-[40px] px-4 rounded-xl bg-[#F3F2EC] dark:bg-[#1B2320] hover:bg-[#E5E3DB] dark:hover:bg-[#25302C] border border-[#E5E3DB] dark:border-[#25302C] text-[#24322D] dark:text-[#D8E2DD] text-xs sm:text-sm font-semibold transition-colors"
+              className="min-h-[44px] px-4 rounded-xl bg-[#F3F2EC] dark:bg-[#1B2320] hover:bg-[#E5E3DB] dark:hover:bg-[#25302C] border border-[#E5E3DB] dark:border-[#25302C] text-[#24322D] dark:text-[#D8E2DD] text-xs sm:text-sm font-semibold transition-colors"
             >
               Buat Sesi Baru
             </button>

@@ -311,7 +311,7 @@ export default function BandingFormasiClient({
                 setSelected([]);
                 setSlotError(null);
               }}
-              className="min-h-[36px] px-3 rounded-lg text-xs font-bold text-[#3B4A45] dark:text-[#9FB2AA] hover:text-[#101A17] dark:hover:text-[#F2F7F4] underline"
+              className="min-h-[44px] px-3 rounded-lg text-xs font-bold text-[#3B4A45] dark:text-[#9FB2AA] hover:text-[#101A17] dark:hover:text-[#F2F7F4] underline"
             >
               Kosongkan semua slot
             </button>
@@ -644,21 +644,21 @@ export default function BandingFormasiClient({
                         {item.recommendedSkbSlug ? (
                           <Link
                             href={`/tryouts/skb`}
-                            className="inline-flex items-center gap-1 min-h-[40px] px-3 rounded-lg bg-[#117560] dark:bg-[#5EEAD4] text-white dark:text-[#0C100F] text-xs font-bold hover:bg-[#0D5D4C] transition-colors"
+                            className="inline-flex items-center gap-1 min-h-[44px] px-3 rounded-lg bg-[#117560] dark:bg-[#5EEAD4] text-white dark:text-[#0C100F] text-xs font-bold hover:bg-[#0D5D4C] transition-colors"
                           >
                             Latihan SKB ({item.recommendedSkbLabel || "Terkait"})
                           </Link>
                         ) : (
                           <Link
                             href="/diagnostik"
-                            className="inline-flex items-center gap-1 min-h-[40px] px-3 rounded-lg bg-[#117560] dark:bg-[#5EEAD4] text-white dark:text-[#0C100F] text-xs font-bold hover:bg-[#0D5D4C] transition-colors"
+                            className="inline-flex items-center gap-1 min-h-[44px] px-3 rounded-lg bg-[#117560] dark:bg-[#5EEAD4] text-white dark:text-[#0C100F] text-xs font-bold hover:bg-[#0D5D4C] transition-colors"
                           >
                             Cek Kesiapan SKD
                           </Link>
                         )}
                         <Link
                           href="/gaji-pns"
-                          className="inline-flex items-center min-h-[40px] px-3 rounded-lg border border-[#E5E3DB] dark:border-[#25302C] text-xs font-bold text-[#24322D] dark:text-[#D8E2DD] hover:border-[#117560] transition-colors"
+                          className="inline-flex items-center min-h-[44px] px-3 rounded-lg border border-[#E5E3DB] dark:border-[#25302C] text-xs font-bold text-[#24322D] dark:text-[#D8E2DD] hover:border-[#117560] transition-colors"
                         >
                           Simulasi Gaji PNS
                         </Link>
@@ -812,7 +812,7 @@ export default function BandingFormasiClient({
               key={kw}
               type="button"
               onClick={() => setQuery(kw)}
-              className={`min-h-[34px] px-3 rounded-lg text-xs font-bold border transition-colors ${
+              className={`min-h-[44px] px-3 rounded-lg text-xs font-bold border transition-colors ${
                 query.toLowerCase() === kw.toLowerCase()
                   ? "bg-[#117560] dark:bg-[#5EEAD4] text-white dark:text-[#0C100F] border-[#117560] dark:border-[#5EEAD4]"
                   : "bg-[#FAF9F5] dark:bg-[#0C100F] border-[#E5E3DB] dark:border-[#25302C] text-[#24322D] dark:text-[#D8E2DD] hover:border-[#117560]"
@@ -828,7 +828,7 @@ export default function BandingFormasiClient({
             {Array.from({ length: 6 }).map((_, i) => (
               <div
                 key={`skel-${i}`}
-                className="h-32 rounded-xl bg-[#F3F2EC] dark:bg-[#1B2320] animate-pulse"
+                className="h-32 rounded-xl bg-[#F3F2EC] dark:bg-[#1B2320] motion-safe:animate-pulse"
               />
             ))}
           </div>
@@ -838,7 +838,7 @@ export default function BandingFormasiClient({
             <button
               type="button"
               onClick={() => void fetchSearch(query)}
-              className="min-h-[40px] px-4 rounded-lg bg-rose-700 text-white text-xs font-bold shrink-0"
+              className="min-h-[44px] px-4 rounded-lg bg-rose-700 text-white text-xs font-bold shrink-0"
             >
               Muat Ulang Data BKN
             </button>
@@ -891,7 +891,7 @@ export default function BandingFormasiClient({
                     type="button"
                     disabled={alreadyAdded || isBusy || isFull}
                     onClick={() => void addFormasi(item)}
-                    className={`w-full min-h-[40px] px-3 rounded-lg text-xs font-bold transition-colors ${
+                    className={`w-full min-h-[44px] px-3 rounded-lg text-xs font-bold transition-colors ${
                       alreadyAdded
                         ? "bg-[#EBF3EF] dark:bg-[#172420] text-[#0F6855] dark:text-[#6EE0CC] border border-[#CADED5] dark:border-[#28443C]"
                         : isFull

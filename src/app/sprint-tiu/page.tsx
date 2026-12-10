@@ -10,7 +10,7 @@ import { SprintTiuClient } from "./SprintTiuClient";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Sprint TIU 60 Detik Tanpa Login (Pecahan Kilat, E-J-O-T-Y, Silogisme) | CPNSbisa!",
+  title: "Sprint TIU 60 Detik Tanpa Login (Pecahan Kilat, E-J-O-T-Y, Silogisme)",
   description:
     "Uji refleks 3 detik per soal TIU CPNS 2026: konversi persen ke pecahan, patokan huruf E-J-O-T-Y, perbandingan X vs Y, dan silogisme kilat gratis tanpa login.",
   alternates: { canonical: "/sprint-tiu" },

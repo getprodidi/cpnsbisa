@@ -715,12 +715,12 @@ export function ReviewClient({
                           value={replyText}
                           onChange={(e) => setReplyText(e.target.value)}
                           placeholder={`Balas ${c.user.name}...`}
-                          className="flex-1 min-h-[40px] px-3 rounded-lg text-sm bg-white dark:bg-[#131917] border border-[#7B8C84] dark:border-[#62786F]"
+                          className="flex-1 min-h-[44px] px-3 rounded-lg text-sm bg-white dark:bg-[#131917] border border-[#7B8C84] dark:border-[#62786F]"
                         />
                         <button
                           type="button"
                           onClick={() => handleAddReply(c.id)}
-                          className="min-h-[40px] px-4 rounded-lg bg-[#117560] text-white text-xs font-semibold"
+                          className="min-h-[44px] px-4 rounded-lg bg-[#117560] text-white text-xs font-semibold"
                         >
                           Kirim Balasan
                         </button>

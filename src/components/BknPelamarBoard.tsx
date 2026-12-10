@@ -190,7 +190,7 @@ export function BknPelamarBoard({
                     type="button"
                     onClick={() => setSortBy(opt.id)}
                     aria-pressed={active}
-                    className={`shrink-0 min-h-[40px] px-3.5 rounded-xl text-xs font-semibold border transition-colors whitespace-nowrap ${
+                    className={`shrink-0 min-h-[44px] px-3.5 rounded-xl text-xs font-semibold border transition-colors whitespace-nowrap ${
                       active
                         ? "bg-[#117560] dark:bg-[#5EEAD4] text-white dark:text-[#0C100F] border-transparent"
                         : "bg-[#F3F2EC] dark:bg-[#1B2320] text-[#3B4A45] dark:text-[#D8E2DD] border-[#E5E3DB] dark:border-[#25302C] hover:border-[#117560]/50"
@@ -379,7 +379,7 @@ export function BknPelamarBoard({
                           <button
                             type="button"
                             onClick={() => onSelectInstansi(row.name)}
-                            className={`inline-flex items-center justify-center min-h-[38px] px-3.5 rounded-lg text-xs font-semibold transition-colors ${
+                            className={`inline-flex items-center justify-center min-h-[44px] px-3.5 rounded-lg text-xs font-semibold transition-colors ${
                               isSelected
                                 ? "bg-[#117560] text-white"
                                 : "bg-[#F3F2EC] dark:bg-[#1B2320] hover:bg-[#117560] text-[#24322D] dark:text-[#D8E2DD] hover:text-white border border-[#E5E3DB] dark:border-[#25302C]"
@@ -390,7 +390,7 @@ export function BknPelamarBoard({
                         ) : (
                           <Link
                             href={`/formasi?instansi=${encodeURIComponent(row.name)}`}
-                            className="inline-flex items-center justify-center min-h-[38px] px-3.5 rounded-lg bg-[#F3F2EC] dark:bg-[#1B2320] hover:bg-[#117560] text-[#24322D] dark:text-[#D8E2DD] hover:text-white border border-[#E5E3DB] dark:border-[#25302C] text-xs font-semibold transition-colors"
+                            className="inline-flex items-center justify-center min-h-[44px] px-3.5 rounded-lg bg-[#F3F2EC] dark:bg-[#1B2320] hover:bg-[#117560] text-[#24322D] dark:text-[#D8E2DD] hover:text-white border border-[#E5E3DB] dark:border-[#25302C] text-xs font-semibold transition-colors"
                           >
                             Lihat Formasi
                           </Link>

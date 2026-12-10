@@ -204,13 +204,13 @@ export function RencanaBelajarClient({
           <div className="flex flex-wrap gap-2 shrink-0">
             <Link
               href="/diagnostik"
-              className="inline-flex items-center min-h-[40px] px-3.5 rounded-xl border border-[#117560] dark:border-[#5EEAD4] text-xs font-bold text-[#0F6855] dark:text-[#6EE0CC]"
+              className="inline-flex items-center min-h-[44px] px-3.5 rounded-xl border border-[#117560] dark:border-[#5EEAD4] text-xs font-bold text-[#0F6855] dark:text-[#6EE0CC]"
             >
               Cek Diagnostik Dulu
             </Link>
             <Link
               href="/login"
-              className="inline-flex items-center min-h-[40px] px-3.5 rounded-xl bg-[#117560] dark:bg-[#5EEAD4] text-white dark:text-[#0C100F] text-xs font-bold"
+              className="inline-flex items-center min-h-[44px] px-3.5 rounded-xl bg-[#117560] dark:bg-[#5EEAD4] text-white dark:text-[#0C100F] text-xs font-bold"
             >
               Masuk Akun
             </Link>
@@ -230,7 +230,7 @@ export function RencanaBelajarClient({
                   key={d}
                   type="button"
                   onClick={() => setDurationDays(d)}
-                  className={`min-h-[42px] rounded-xl border text-xs font-bold tabular-nums transition-colors ${
+                  className={`min-h-[44px] rounded-xl border text-xs font-bold tabular-nums transition-colors ${
                     durationDays === d
                       ? "bg-[#117560] dark:bg-[#5EEAD4] text-white dark:text-[#0C100F] border-[#117560] dark:border-[#5EEAD4]"
                       : "bg-[#FAF9F5] dark:bg-[#0C100F] border-[#E5E3DB] dark:border-[#25302C]"
@@ -252,7 +252,7 @@ export function RencanaBelajarClient({
                   key={m}
                   type="button"
                   onClick={() => setMinutesPerDay(m)}
-                  className={`min-h-[42px] rounded-xl border text-xs font-bold tabular-nums transition-colors ${
+                  className={`min-h-[44px] rounded-xl border text-xs font-bold tabular-nums transition-colors ${
                     minutesPerDay === m
                       ? "bg-[#117560] dark:bg-[#5EEAD4] text-white dark:text-[#0C100F] border-[#117560] dark:border-[#5EEAD4]"
                       : "bg-[#FAF9F5] dark:bg-[#0C100F] border-[#E5E3DB] dark:border-[#25302C]"
@@ -274,7 +274,7 @@ export function RencanaBelajarClient({
                   key={f}
                   type="button"
                   onClick={() => setFocusSubtest(f)}
-                  className={`min-h-[42px] rounded-xl border text-xs font-bold transition-colors ${
+                  className={`min-h-[44px] rounded-xl border text-xs font-bold transition-colors ${
                     focusSubtest === f
                       ? "bg-[#117560] dark:bg-[#5EEAD4] text-white dark:text-[#0C100F] border-[#117560] dark:border-[#5EEAD4]"
                       : "bg-[#FAF9F5] dark:bg-[#0C100F] border-[#E5E3DB] dark:border-[#25302C]"

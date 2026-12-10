@@ -6,7 +6,7 @@ import { VerifyEmailClient } from "./VerifyEmailClient";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Verifikasi Email | CPNSbisa!",
+  title: "Verifikasi Email",
   robots: { index: false, follow: false },
 };
 

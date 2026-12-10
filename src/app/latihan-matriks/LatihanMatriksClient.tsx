@@ -426,7 +426,7 @@ export function LatihanMatriksClient({ isLoggedIn }: LatihanMatriksClientProps) 
             <button
               type="button"
               onClick={() => nextPuzzle("all")}
-              className={`min-h-[40px] px-3.5 rounded-xl text-xs font-bold transition-colors ${
+              className={`min-h-[44px] px-3.5 rounded-xl text-xs font-bold transition-colors ${
                 filterRule === "all"
                   ? "bg-[#117560] dark:bg-[#5EEAD4] text-white dark:text-[#0C100F]"
                   : "bg-[#F3F2EC] dark:bg-[#1B2320] text-[#354540] dark:text-[#C5D3CD] border border-[#E5E3DB] dark:border-[#25302C] hover:border-[#117560]"
@@ -439,7 +439,7 @@ export function LatihanMatriksClient({ isLoggedIn }: LatihanMatriksClientProps) 
                 key={rule.id}
                 type="button"
                 onClick={() => nextPuzzle(rule.id)}
-                className={`min-h-[40px] px-3 rounded-xl text-xs font-semibold transition-colors ${
+                className={`min-h-[44px] px-3 rounded-xl text-xs font-semibold transition-colors ${
                   filterRule === rule.id
                     ? "bg-[#117560] dark:bg-[#5EEAD4] text-white dark:text-[#0C100F]"
                     : "bg-[#F3F2EC] dark:bg-[#1B2320] text-[#354540] dark:text-[#C5D3CD] border border-[#E5E3DB] dark:border-[#25302C] hover:border-[#117560]"
@@ -458,7 +458,7 @@ export function LatihanMatriksClient({ isLoggedIn }: LatihanMatriksClientProps) 
                 setSecondsLeft(45);
               }}
               aria-pressed={sprintMode}
-              className={`inline-flex items-center gap-1.5 min-h-[40px] px-3.5 rounded-xl text-xs font-bold border transition-colors ${
+              className={`inline-flex items-center gap-1.5 min-h-[44px] px-3.5 rounded-xl text-xs font-bold border transition-colors ${
                 sprintMode
                   ? "bg-amber-50 dark:bg-amber-950/40 text-amber-800 dark:text-amber-300 border-amber-300 dark:border-amber-700"
                   : "bg-white dark:bg-[#1B2320] text-[#24322D] dark:text-[#D8E2DD] border-[#DDDAD0] dark:border-[#2C3A35] hover:bg-[#F3F2EC] dark:hover:bg-[#222C28]"
@@ -471,7 +471,7 @@ export function LatihanMatriksClient({ isLoggedIn }: LatihanMatriksClientProps) 
             <button
               type="button"
               onClick={() => nextPuzzle()}
-              className="inline-flex items-center gap-1.5 min-h-[40px] px-3.5 rounded-xl text-xs font-bold bg-[#FAF9F5] dark:bg-[#1B2320] border border-[#DDDAD0] dark:border-[#2C3A35] text-[#101A17] dark:text-[#F2F7F4] hover:border-[#117560]"
+              className="inline-flex items-center gap-1.5 min-h-[44px] px-3.5 rounded-xl text-xs font-bold bg-[#FAF9F5] dark:bg-[#1B2320] border border-[#DDDAD0] dark:border-[#2C3A35] text-[#101A17] dark:text-[#F2F7F4] hover:border-[#117560]"
             >
               <IconCompass className="w-4 h-4 shrink-0" />
               <span>Acak Soal Baru</span>

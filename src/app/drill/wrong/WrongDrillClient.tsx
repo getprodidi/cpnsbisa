@@ -107,7 +107,7 @@ export function WrongDrillClient({ questions }: { questions: WrongDrillQuestion[
                 setFilterSubtest(code);
                 setIdx(0);
               }}
-              className={`min-h-[36px] px-3 rounded-lg text-xs font-bold transition-colors ${
+              className={`min-h-[44px] px-3 rounded-lg text-xs font-bold transition-colors ${
                 filterSubtest === code
                   ? "bg-[#117560] text-white"
                   : "bg-[#F3F2EC] dark:bg-[#1B2320] text-[#3B4A45] dark:text-[#9FB2AA]"

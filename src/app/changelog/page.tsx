@@ -9,7 +9,7 @@ import { CHANGELOG_RELEASES, type ReleaseItem } from "@/lib/changelog-data";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Changelog & Pembaruan Fitur | CPNSbisa!",
+  title: "Changelog & Pembaruan Fitur",
   description:
     "Catatan riwayat pembaruan fitur, peningkatan performa, dan penguatan keamanan platform latihan CAT CPNS gratis CPNSbisa!.",
   alternates: { canonical: "/changelog" },

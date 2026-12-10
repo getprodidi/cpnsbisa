@@ -1779,7 +1779,7 @@ export const FiguralDiagramSvg: React.FC<{ spec: DiagramSpec }> = ({ spec }) => 
                   {isQ ? "?" : item}
                 </div>
                 {idx < spec.items.length - 1 && (
-                  <span className="text-xs font-bold text-slate-400 select-none">→</span>
+                  <span aria-hidden="true" className="text-xs font-bold text-[#525E59] dark:text-[#9FB2AA] select-none">→</span>
                 )}
               </React.Fragment>
             );

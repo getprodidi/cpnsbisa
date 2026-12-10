@@ -323,7 +323,7 @@ export function AppShell({ user, mode, title, activeAdminTab, children }: AppShe
                     type="button"
                     onClick={() => toggleGroup(group.label)}
                     aria-expanded={isExpanded}
-                    className="w-full flex items-center justify-between gap-2 px-3 min-h-[38px] mb-1 rounded-lg hover:bg-[#F3F2EC] dark:hover:bg-[#1B2320] text-[#3B4A45] dark:text-[#9FB2AA] transition-colors"
+                    className="w-full flex items-center justify-between gap-2 px-3 min-h-[44px] mb-1 rounded-lg hover:bg-[#F3F2EC] dark:hover:bg-[#1B2320] text-[#3B4A45] dark:text-[#9FB2AA] transition-colors"
                   >
                     <span className="font-mono text-[11px] font-bold uppercase tracking-wider truncate">
                       {group.label}
@@ -369,7 +369,7 @@ export function AppShell({ user, mode, title, activeAdminTab, children }: AppShe
                           aria-label={isIconOnly ? item.label : undefined}
                           title={isIconOnly ? item.label : undefined}
                           aria-current={active ? "page" : undefined}
-                          className={`flex items-center gap-3 min-h-[42px] px-3 rounded-xl text-sm transition-colors ${
+                          className={`flex items-center gap-3 min-h-[44px] px-3 rounded-xl text-sm transition-colors ${
                             active
                               ? "bg-[#EBF3EF] dark:bg-[#172420] text-[#0F6855] dark:text-[#7FD9C8] shadow-[inset_3px_0_0_0_#117560] dark:shadow-[inset_3px_0_0_0_#5EEAD4] font-semibold"
                               : "font-medium text-[#3B4A45] dark:text-[#B3C3BC] hover:bg-[#F3F2EC] dark:hover:bg-[#1B2320] hover:text-[#101A17] dark:hover:text-[#F2F7F4]"

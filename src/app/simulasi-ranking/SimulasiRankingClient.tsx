@@ -244,7 +244,7 @@ export function SimulasiRankingClient({ isLoggedIn }: SimulasiRankingClientProps
                     max={item.max}
                     value={item.val}
                     onChange={(e) => item.set(clampInt(Number(e.target.value), 0, item.max))}
-                    className="w-full min-h-[42px] px-3 rounded-lg bg-white dark:bg-[#131917] border border-[#7B8C84] dark:border-[#62786F] font-mono text-base font-bold tabular-nums text-[#101A17] dark:text-[#F2F7F4]"
+                    className="w-full min-h-[44px] px-3 rounded-lg bg-white dark:bg-[#131917] border border-[#7B8C84] dark:border-[#62786F] font-mono text-base font-bold tabular-nums text-[#101A17] dark:text-[#F2F7F4]"
                   />
                 </div>
               ))}

@@ -11,7 +11,7 @@ import { JadwalLiveClient } from "./JadwalLiveClient";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Jadwal & Countdown Resmi CASN Nasional 2026 (Live BKN) | CPNSbisa!",
+  title: "Jadwal & Countdown Resmi CASN Nasional 2026 (Live BKN)",
   description:
     "Jadwal serentak dan hitung mundur resmi pendaftaran, seleksi administrasi, SKD CAT, SKB, hingga DRH Seleksi CASN Nasional 2026 langsung dari API BKN.",
   alternates: { canonical: "/jadwal" },

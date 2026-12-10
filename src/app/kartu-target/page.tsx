@@ -18,7 +18,7 @@ import { KartuTargetClient, type TargetInstansiMetric } from "./KartuTargetClien
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Buat Kartu Target & Peluang CPNS 2026 (PNG 9:16 Story & 4:5 X) | CPNSbisa!",
+  title: "Buat Kartu Target & Peluang CPNS 2026 (PNG 9:16 Story & 4:5 X)",
   description:
     "Buat Kartu Target CPNS 2026 siap unduh PNG 9:16 (IG Story / TikTok) dan 4:5 (X / Feed) lengkap dengan data resmi pelamar BKN, rasio persaingan instansi, dan target skor SKD KepmenPANRB 674/2026.",
   alternates: { canonical: "/kartu-target" },
@@ -156,7 +156,7 @@ export default async function KartuTargetPage({
         <GoogleOneClickBanner
           nextPath="/kartu-target"
           title="Simpan instansi incaran & uji target SKD-mu di CAT BKN gratis"
-          description="Masuk 1 klik dengan akun Google untuk menyimpan target instansi di dashboard, pantau progres skor mingguan, dan akses 3.070+ soal SKD & SKB."
+          description="Masuk 1 klik dengan akun Google untuk menyimpan target instansi di dashboard, pantau progres skor mingguan, dan akses 3.625+ soal SKD & SKB."
         />
       </main>
       <SiteFooter />

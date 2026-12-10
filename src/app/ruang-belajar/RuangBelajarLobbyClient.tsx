@@ -131,12 +131,12 @@ export function RuangBelajarLobbyClient({ history }: RuangBelajarLobbyClientProp
         <div className="flex flex-wrap items-center gap-2">
           <Link
             href="/duel"
-            className="inline-flex items-center gap-1.5 min-h-[42px] px-4 rounded-xl border border-[#E5E3DB] dark:border-[#25302C] text-xs font-bold text-[#3B4A45] dark:text-[#D8E2DD] hover:border-[#117560]"
+            className="inline-flex items-center gap-1.5 min-h-[44px] px-4 rounded-xl border border-[#E5E3DB] dark:border-[#25302C] text-xs font-bold text-[#3B4A45] dark:text-[#D8E2DD] hover:border-[#117560]"
           >
             <IconDuel className="w-4 h-4" />
             Duel 1v1
           </Link>
-          <span className="inline-flex items-center gap-1.5 min-h-[42px] px-4 rounded-xl bg-[#117560] dark:bg-[#5EEAD4] text-white dark:text-[#0C100F] text-xs font-bold">
+          <span className="inline-flex items-center gap-1.5 min-h-[44px] px-4 rounded-xl bg-[#117560] dark:bg-[#5EEAD4] text-white dark:text-[#0C100F] text-xs font-bold">
             <IconUser className="w-4 h-4" />
             Ruang Mabar Grup (3 sampai 20 Orang)
           </span>
@@ -210,7 +210,7 @@ export function RuangBelajarLobbyClient({ history }: RuangBelajarLobbyClientProp
                     key={cnt}
                     type="button"
                     onClick={() => setQuestionCount(cnt)}
-                    className={`min-h-[40px] rounded-xl border text-xs font-bold tabular-nums ${
+                    className={`min-h-[44px] rounded-xl border text-xs font-bold tabular-nums ${
                       questionCount === cnt
                         ? "bg-[#117560] dark:bg-[#5EEAD4] text-white dark:text-[#0C100F] border-[#117560] dark:border-[#5EEAD4]"
                         : "bg-[#FAF9F5] dark:bg-[#0C100F] border-[#E5E3DB] dark:border-[#25302C]"
@@ -230,7 +230,7 @@ export function RuangBelajarLobbyClient({ history }: RuangBelajarLobbyClientProp
                     key={d.sec}
                     type="button"
                     onClick={() => setDurationSec(d.sec)}
-                    className={`min-h-[40px] rounded-xl border text-xs font-bold tabular-nums ${
+                    className={`min-h-[44px] rounded-xl border text-xs font-bold tabular-nums ${
                       durationSec === d.sec
                         ? "bg-[#117560] dark:bg-[#5EEAD4] text-white dark:text-[#0C100F] border-[#117560] dark:border-[#5EEAD4]"
                         : "bg-[#FAF9F5] dark:bg-[#0C100F] border-[#E5E3DB] dark:border-[#25302C]"
@@ -250,7 +250,7 @@ export function RuangBelajarLobbyClient({ history }: RuangBelajarLobbyClientProp
                     key={cap}
                     type="button"
                     onClick={() => setMaxParticipants(cap)}
-                    className={`min-h-[40px] rounded-xl border text-xs font-bold tabular-nums ${
+                    className={`min-h-[44px] rounded-xl border text-xs font-bold tabular-nums ${
                       maxParticipants === cap
                         ? "bg-[#117560] dark:bg-[#5EEAD4] text-white dark:text-[#0C100F] border-[#117560] dark:border-[#5EEAD4]"
                         : "bg-[#FAF9F5] dark:bg-[#0C100F] border-[#E5E3DB] dark:border-[#25302C]"

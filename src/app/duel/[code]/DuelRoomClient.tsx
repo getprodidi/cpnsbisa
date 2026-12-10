@@ -546,7 +546,7 @@ export function DuelRoomClient({ initialState, currentUserId }: DuelRoomClientPr
                 key={q.id}
                 type="button"
                 onClick={() => setActiveIndex(idx)}
-                className={`min-w-[40px] min-h-[40px] px-2.5 rounded-xl text-xs font-extrabold tabular-nums border transition-colors ${
+                className={`min-w-[44px] min-h-[44px] px-2.5 rounded-xl text-xs font-extrabold tabular-nums border transition-colors ${
                   isCurrent
                     ? "border-[#117560] bg-[#117560] text-white"
                     : isDone

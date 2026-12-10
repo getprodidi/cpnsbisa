@@ -24,13 +24,13 @@ interface EditorialCtaProps {
 }
 
 const SIZE_CLASSES: Record<EditorialCtaSize, string> = {
-  sm: "min-h-[40px] pl-3.5 pr-2 py-1.5 gap-2.5 text-xs sm:text-sm rounded-xl",
+  sm: "min-h-[44px] pl-3.5 pr-2 py-1.5 gap-2.5 text-xs sm:text-sm rounded-xl",
   md: "min-h-[44px] pl-4 pr-2.5 py-2 gap-3 text-xs sm:text-sm rounded-xl",
   lg: "min-h-[48px] pl-5 pr-2.5 py-2 gap-3.5 text-sm sm:text-base rounded-xl",
 };
 
 const COMPACT_NO_BUBBLE_PADDING: Record<EditorialCtaSize, string> = {
-  sm: "min-h-[40px] px-3.5 gap-2 text-xs sm:text-sm rounded-xl",
+  sm: "min-h-[44px] px-3.5 gap-2 text-xs sm:text-sm rounded-xl",
   md: "min-h-[44px] px-4 gap-2 text-xs sm:text-sm rounded-xl",
   lg: "min-h-[48px] px-6 gap-2.5 text-sm sm:text-base rounded-xl",
 };

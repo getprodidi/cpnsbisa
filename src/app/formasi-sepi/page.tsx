@@ -11,7 +11,7 @@ import { FormasiSepiClient } from "./FormasiSepiClient";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Radar Formasi CPNS 2026 Paling Sepi & Peluang Tertinggi per Jurusan | CPNSbisa!",
+  title: "Radar Formasi CPNS 2026 Paling Sepi & Peluang Tertinggi per Jurusan",
   description:
     "Temukan otomatis Top 20 formasi CPNS 2026 paling longgar berdasarkan jurusan, kuota BKN, rasio pelamar resmi BKN, jenis kebutuhan, dan estimasi gaji tertinggi.",
   alternates: { canonical: "/formasi-sepi" },

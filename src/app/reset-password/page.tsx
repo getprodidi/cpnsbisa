@@ -5,7 +5,7 @@ import { ResetPasswordClient } from "./ResetPasswordClient";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Reset Kata Sandi | CPNSbisa!",
+  title: "Reset Kata Sandi",
   robots: { index: false, follow: false },
 };
 

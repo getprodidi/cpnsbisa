@@ -656,9 +656,9 @@ export function CommunityChatWidget() {
             className="flex-1 overflow-y-auto px-3.5 py-3 space-y-3 bg-[#FAF9F5] dark:bg-[#0C100F]"
           >
             {loading && messages.length === 0 ? (
-              <p className="text-center text-xs text-slate-400 py-8">Memuat obrolan...</p>
+              <p className="text-center text-xs text-[#525E59] dark:text-[#9FB2AA] py-8">Memuat obrolan...</p>
             ) : messages.length === 0 ? (
-              <p className="text-center text-xs text-slate-400 py-8">
+              <p className="text-center text-xs text-[#525E59] dark:text-[#9FB2AA] py-8">
                 Belum ada pesan di {activeMeta.label}. Mulai obrolan pertama yuk!
               </p>
             ) : (
@@ -698,7 +698,7 @@ export function CommunityChatWidget() {
                           {m.user.targetInstansi}
                         </span>
                       )}
-                      <span className="text-[10px] text-slate-400 tabular-nums">
+                      <span className="text-[10px] text-[#525E59] dark:text-[#9FB2AA] tabular-nums">
                         {formatChatTime(m.createdAt)}
                       </span>
                     </div>
@@ -728,7 +728,7 @@ export function CommunityChatWidget() {
                     {/* Action row */}
                     {me && (
                       <div
-                        className={`mt-1 px-1 flex items-center gap-2.5 text-[10px] font-semibold text-slate-400 ${
+                        className={`mt-1 px-1 flex items-center gap-2.5 text-[11px] font-semibold text-[#525E59] dark:text-[#9FB2AA] ${
                           isMine ? "flex-row-reverse" : "flex-row"
                         }`}
                       >
@@ -848,7 +848,7 @@ export function CommunityChatWidget() {
                     {sending ? "..." : "Kirim"}
                   </button>
                 </div>
-                <div className="flex items-center justify-between text-[10px] text-slate-400 px-1">
+                <div className="flex items-center justify-between text-[11px] text-[#525E59] dark:text-[#9FB2AA] px-1">
                   <span>Enter kirim • Tanpa link spam/joki</span>
                   <span className="tabular-nums">{body.length}/320</span>
                 </div>
@@ -927,7 +927,14 @@ export function CommunityChatWidget() {
             pathname.startsWith("/alat-berkas") ||
             pathname.startsWith("/kartu-target") ||
             pathname.startsWith("/generator-surat") ||
-            pathname.startsWith("/sanggah-administrasi")
+            pathname.startsWith("/sanggah-administrasi") ||
+            pathname.startsWith("/gaji-pns") ||
+            pathname.startsWith("/banding-formasi") ||
+            pathname.startsWith("/simulasi-ranking") ||
+            pathname.startsWith("/calculator") ||
+            pathname.startsWith("/formasi-sepi") ||
+            pathname.startsWith("/peluang-jurusan") ||
+            pathname.startsWith("/leaderboard")
               ? "hidden md:inline-flex"
               : "inline-flex"
           } items-center justify-center gap-2 w-11 h-11 md:w-auto md:min-h-[44px] md:px-4 rounded-full bg-white hover:bg-[#F3F2EC] dark:bg-[#1B2320] dark:hover:bg-[#1B2320] text-[#101A17] dark:text-[#F2F7F4] text-xs md:text-sm font-bold shadow-md border border-[#E5E3DB] dark:border-[#25302C] transition-colors`}

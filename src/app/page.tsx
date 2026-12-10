@@ -623,10 +623,10 @@ export default async function HomePage() {
               </Link>
 
               {/* Middle Stacked Column (col-span-4): Cek Formasi 2026 + Drill Subtes */}
-              <div className="lg:col-span-4 grid grid-rows-2 gap-4">
+              <div className="min-w-0 lg:col-span-4 grid grid-rows-2 gap-4">
                 <Link
                   href="/formasi"
-                  className="group rounded-2xl bg-[#EBF3EF] dark:bg-[#172420] border border-[#C6DED4] dark:border-[#2A423A] hover:border-[#117560] dark:hover:border-[#6EE0CC]/60 text-[#101A17] dark:text-[#F2F7F4] p-5 flex flex-col justify-between gap-3.5 transition-colors"
+                  className="group min-w-0 rounded-2xl bg-[#EBF3EF] dark:bg-[#172420] border border-[#C6DED4] dark:border-[#2A423A] hover:border-[#117560] dark:hover:border-[#6EE0CC]/60 text-[#101A17] dark:text-[#F2F7F4] p-5 flex flex-col justify-between gap-3.5 transition-colors"
                 >
                   <div className="space-y-2">
                     <div className="flex items-center justify-between gap-2">
@@ -651,15 +651,15 @@ export default async function HomePage() {
                   </div>
 
                   {/* Real BKN 2026 Top Applicant Snapshot */}
-                  <div className="rounded-xl bg-white/90 dark:bg-[#131917] border border-[#C6DED4] dark:border-[#2A423A] p-3 space-y-2">
-                    <div className="flex items-center justify-between text-[10px] font-mono font-bold uppercase tracking-wider text-[#525E59] dark:text-[#9FB2AA]">
-                      <span>Top Pelamar BKN</span>
-                      <span className="tabular-nums">{BKN_PELAMAR_2026_SHORT_AS_OF}</span>
+                  <div className="min-w-0 rounded-xl bg-white/90 dark:bg-[#131917] border border-[#C6DED4] dark:border-[#2A423A] p-3 space-y-2">
+                    <div className="flex items-center justify-between gap-2 text-[10px] font-mono font-bold uppercase tracking-wider text-[#525E59] dark:text-[#9FB2AA]">
+                      <span className="truncate">Top Pelamar BKN</span>
+                      <span className="tabular-nums shrink-0">{BKN_PELAMAR_2026_SHORT_AS_OF}</span>
                     </div>
-                    <ul className="space-y-1.5">
+                    <ul className="space-y-1.5 min-w-0">
                       {topBknInstansi.map((row) => (
-                        <li key={row.rank} className="flex items-center justify-between gap-2 text-xs">
-                          <span className="truncate font-medium text-[#24322D] dark:text-[#D8E2DD]">
+                        <li key={row.rank} className="flex items-center justify-between gap-2 text-xs min-w-0">
+                          <span className="min-w-0 flex-1 truncate font-medium text-[#24322D] dark:text-[#D8E2DD]">
                             #{row.rank} {row.bknLabel}
                           </span>
                           <span className="font-mono font-bold text-[#0F6855] dark:text-[#7FD9C8] shrink-0 tabular-nums">
@@ -682,7 +682,7 @@ export default async function HomePage() {
 
                 <Link
                   href={user ? "/tryouts/skd" : "/register"}
-                  className="group rounded-2xl bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] hover:border-[#117560] dark:hover:border-[#6EE0CC]/50 p-5 flex flex-col justify-between gap-3.5 transition-colors"
+                  className="group min-w-0 rounded-2xl bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] hover:border-[#117560] dark:hover:border-[#6EE0CC]/50 p-5 flex flex-col justify-between gap-3.5 transition-colors"
                 >
                   <div className="space-y-1.5">
                     <div className="flex items-center justify-between gap-2">
@@ -704,7 +704,7 @@ export default async function HomePage() {
                   </div>
 
                   {/* Real DB 3-Column Subtest Breakdown */}
-                  <div className="grid grid-cols-3 gap-2">
+                  <div className="grid grid-cols-3 gap-2 min-w-0">
                     {[
                       { code: "TWK", count: subtestTotals.TWK, tag: "4 Konsensus" },
                       { code: "TIU", count: subtestTotals.TIU, tag: "Matriks 3x3" },
@@ -712,7 +712,7 @@ export default async function HomePage() {
                     ].map((sub) => (
                       <div
                         key={sub.code}
-                        className="rounded-xl bg-[#FAF9F5] dark:bg-[#1B2320] border border-[#E5E3DB] dark:border-[#25302C] px-2.5 py-2"
+                        className="min-w-0 rounded-xl bg-[#FAF9F5] dark:bg-[#1B2320] border border-[#E5E3DB] dark:border-[#25302C] px-2.5 py-2"
                       >
                         <span className="block font-mono text-[10px] font-bold text-[#0F6855] dark:text-[#7FD9C8]">
                           {sub.code}
@@ -739,10 +739,10 @@ export default async function HomePage() {
               </div>
 
               {/* Right Stacked Column (col-span-3): Ambang Batas 311+ + 22 Formasi SKB */}
-              <div className="lg:col-span-3 grid grid-rows-2 gap-4">
+              <div className="min-w-0 lg:col-span-3 grid grid-rows-2 gap-4">
                 <Link
                   href={user ? "/calculator" : "/kisi-kisi"}
-                  className="group rounded-2xl bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] hover:border-[#117560] dark:hover:border-[#6EE0CC]/50 p-5 flex flex-col justify-between gap-3 transition-colors"
+                  className="group min-w-0 rounded-2xl bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] hover:border-[#117560] dark:hover:border-[#6EE0CC]/50 p-5 flex flex-col justify-between gap-3 transition-colors"
                 >
                   <div className="flex items-start justify-between gap-2">
                     <div className="flex items-center gap-2.5">

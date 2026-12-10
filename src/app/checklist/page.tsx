@@ -11,7 +11,7 @@ import { ChecklistClient } from "./ChecklistClient";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Checklist Berkas Administrasi CPNS 2026 Anti-TMS | CPNSbisa!",
+  title: "Checklist Berkas Administrasi CPNS 2026 Anti-TMS",
   description:
     "Pantau kelengkapan berkas pendaftaran SSCASN CPNS 2026 sesuai kebijakan penyederhanaan BKN: Transkrip, Ijazah, Surat Lamaran, e-Meterai/Meterai Tempel, hingga syarat khusus instansi.",
   alternates: { canonical: "/checklist" },

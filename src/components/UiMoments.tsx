@@ -2,9 +2,7 @@
 
 import React, { useCallback, useEffect, useRef, useState } from "react";
 
-/* ============================================================================
- * 1. Animated Circle Check & Download Ring Icon (for PNG / PDF / Copy buttons)
- * ============================================================================ */
+// Animated circle check and download ring icon for export and copy buttons.
 export function AnimatedCheckIcon({
   checked = true,
   className = "w-4 h-4",
@@ -64,7 +62,7 @@ export function DownloadRingIcon({
         aria-hidden="true"
         viewBox="0 0 20 20"
         fill="none"
-        className={`${className} animate-spin`}
+        className={`${className} motion-safe:animate-spin`}
       >
         <circle
           cx="10"
@@ -102,9 +100,7 @@ export function DownloadRingIcon({
   );
 }
 
-/* ============================================================================
- * 2. CopyMorphIcon (Copy sheets morphing into AnimatedCheckIcon)
- * ============================================================================ */
+// Copy sheets icon morphing into the check state on completion.
 export function CopyMorphIcon({
   copied,
   className = "w-4 h-4",
@@ -149,9 +145,7 @@ export function CopyMorphIcon({
   );
 }
 
-/* ============================================================================
- * 3. AnimatedBellIcon (Ringing swing on ON + diagonal mute slash on OFF)
- * ============================================================================ */
+// Notification bell icon with ringing state on and diagonal mute slash off.
 export function AnimatedBellIcon({
   enabled,
   ringKey,
@@ -212,9 +206,7 @@ export function AnimatedBellIcon({
   );
 }
 
-/* ============================================================================
- * 4. StrokeCheckboxVisual (Native sr-only checkbox paired with SVG draw-in)
- * ============================================================================ */
+// Visual checkbox synced to an adjacent sr-only native checkbox input.
 export function StrokeCheckboxVisual({ checked }: { checked: boolean }) {
   return (
     <span
@@ -243,9 +235,7 @@ export function StrokeCheckboxVisual({ checked }: { checked: boolean }) {
   );
 }
 
-/* ============================================================================
- * 5. RoomCodeShakeInput (6-slot code input with paste extract & error shake)
- * ============================================================================ */
+// 6-slot room code input supporting paste extraction and error shake feedback.
 function extractRoomCode(raw: string, maxLen: number): string {
   const trimmed = raw.trim();
   const match = trimmed.match(/\/duel\/([A-Za-z0-9]{4,10})/i);
@@ -370,9 +360,7 @@ export function RoomCodeShakeInput({
   );
 }
 
-/* ============================================================================
- * 6. HoldToConfirmButton (Press & hold 1s on touch/mouse, 2-step on keyboard)
- * ============================================================================ */
+// Hold-to-confirm button (1s hold on pointer, 2-step confirmation on keyboard).
 export function HoldToConfirmButton({
   onConfirm,
   disabled = false,
@@ -525,9 +513,7 @@ export function HoldToConfirmButton({
   );
 }
 
-/* ============================================================================
- * 7. ChatReasoningIndicator (Structured calm thinking status for AI Tutor)
- * ============================================================================ */
+// Structured status indicator while AI Tutor prepares a response.
 const REASONING_STEPS = [
   "Menganalisis pertanyaanmu...",
   "Menyusun konsep dan langkah cepat...",
@@ -582,9 +568,7 @@ export function ChatReasoningIndicator({
   );
 }
 
-/* ============================================================================
- * 8. StrictStepTrack (3-step animated verification track for Mode Ketat BKN)
- * ============================================================================ */
+// 3-step verification progress track for Mode Ketat BKN.
 export function StrictStepTrack({
   steps,
 }: {
@@ -637,9 +621,7 @@ export function StrictStepTrack({
   );
 }
 
-/* ============================================================================
- * 9. OdometerStepper (Rolling digits + hold-to-accelerate + soft limit bump)
- * ============================================================================ */
+// Numeric stepper with hold-to-accelerate and min/max bounds.
 export function OdometerStepper({
   id,
   label,
@@ -731,9 +713,10 @@ export function OdometerStepper({
             applyDelta(-step);
           }
         }}
+        disabled={value <= min}
         className={`w-11 h-11 rounded-lg border text-lg font-extrabold inline-flex items-center justify-center transition-colors select-none ${
           value <= min
-            ? "border-transparent text-slate-400 dark:text-slate-600"
+            ? "border-transparent text-[#525E59]/50 dark:text-[#9FB2AA]/50"
             : "border-[#E5E3DB] dark:border-[#25302C] bg-white dark:bg-[#1B2320] text-[#101A17] dark:text-white hover:border-[#117560] active:scale-95"
         }`}
       >
@@ -776,9 +759,10 @@ export function OdometerStepper({
             applyDelta(step);
           }
         }}
+        disabled={value >= max}
         className={`w-11 h-11 rounded-lg border text-lg font-extrabold inline-flex items-center justify-center transition-colors select-none ${
           value >= max
-            ? "border-transparent text-slate-400 dark:text-slate-600"
+            ? "border-transparent text-[#525E59]/50 dark:text-[#9FB2AA]/50"
             : "border-[#E5E3DB] dark:border-[#25302C] bg-white dark:bg-[#1B2320] text-[#101A17] dark:text-white hover:border-[#117560] active:scale-95"
         }`}
       >
@@ -788,9 +772,7 @@ export function OdometerStepper({
   );
 }
 
-/* ============================================================================
- * 10. PasswordStrengthField (Show/hide toggle + 4-segment live strength meter)
- * ============================================================================ */
+// Password input with visibility toggle and live 4-segment strength meter.
 function evaluatePasswordStrength(pw: string): {
   score: 0 | 1 | 2 | 3 | 4;
   label: string;
@@ -935,9 +917,7 @@ export function PasswordStrengthField({
   );
 }
 
-/* ============================================================================
- * 11. SlidingSegmentedControl (Smooth gliding active pill for 2-4 options)
- * ============================================================================ */
+// Segmented toggle with gliding active indicator for 2-4 options.
 export function SlidingSegmentedControl<T extends string>({
   options,
   value,
@@ -1000,9 +980,7 @@ export function SlidingSegmentedControl<T extends string>({
   );
 }
 
-/* ============================================================================
- * 12. VoteBurstIcon + RollingCount (For SKB Request & Comment Upvote buttons)
- * ============================================================================ */
+// Vote burst indicator and rolling counter for SKB requests and comments.
 export function VoteBurstIndicator({
   voted,
   burstKey,
@@ -1048,9 +1026,7 @@ export function VoteBurstIndicator({
   );
 }
 
-/* ============================================================================
- * 13. TideProgressBadge (Smooth rising liquid meter for Checklist readiness)
- * ============================================================================ */
+// Rising liquid readiness badge for checklist completion progress.
 export function TideProgressBadge({ pct }: { pct: number }) {
   const clamped = Math.max(0, Math.min(100, Math.round(pct)));
   const isFull = clamped >= 100;
@@ -1092,9 +1068,7 @@ export function TideProgressBadge({ pct }: { pct: number }) {
   );
 }
 
-/* ============================================================================
- * 14. BreathCalmWidget (Optional 4s inhale/exhale orb with explicit Pause)
- * ============================================================================ */
+// Optional 4-second breathing calm widget with explicit pause toggle.
 export function BreathCalmWidget() {
   const [open, setOpen] = useState(false);
   const [paused, setPaused] = useState(false);

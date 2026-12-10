@@ -27,7 +27,7 @@ export default function SyaratKetentuanPage() {
           <div className="flex items-center gap-2.5">
             <Link
               href="/"
-              className="inline-flex items-center min-h-[40px] px-3.5 rounded-xl text-xs font-semibold bg-[#FAF9F5] dark:bg-[#1B2320] border border-[#E5E3DB] dark:border-[#25302C] hover:border-[#117560] dark:hover:border-[#6EE0CC]/60 transition-colors"
+              className="inline-flex items-center min-h-[44px] px-3.5 rounded-xl text-xs font-semibold bg-[#FAF9F5] dark:bg-[#1B2320] border border-[#E5E3DB] dark:border-[#25302C] hover:border-[#117560] dark:hover:border-[#6EE0CC]/60 transition-colors"
             >
               Beranda
             </Link>

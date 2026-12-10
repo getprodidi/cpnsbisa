@@ -160,7 +160,7 @@ export function ExamTimeHeatmapCard({
           <button
             type="button"
             onClick={() => setSubtestFilter("ALL")}
-            className={`min-h-[34px] px-2.5 rounded-lg text-xs font-bold transition-colors ${
+            className={`min-h-[44px] px-3 rounded-lg text-xs font-bold transition-colors ${
               subtestFilter === "ALL"
                 ? "bg-[#117560] dark:bg-[#5EEAD4] text-white dark:text-[#0C100F]"
                 : "bg-[#F3F2EC] dark:bg-[#1B2320] text-[#354540] dark:text-[#C5D3CD]"
@@ -173,7 +173,7 @@ export function ExamTimeHeatmapCard({
               key={s.code}
               type="button"
               onClick={() => setSubtestFilter(s.code)}
-              className={`min-h-[34px] px-2.5 rounded-lg text-xs font-bold transition-colors ${
+              className={`min-h-[44px] px-3 rounded-lg text-xs font-bold transition-colors ${
                 subtestFilter === s.code
                   ? "bg-[#117560] dark:bg-[#5EEAD4] text-white dark:text-[#0C100F]"
                   : "bg-[#F3F2EC] dark:bg-[#1B2320] text-[#354540] dark:text-[#C5D3CD]"

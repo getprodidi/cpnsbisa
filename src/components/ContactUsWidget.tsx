@@ -37,7 +37,14 @@ export function ContactUsWidget() {
     pathname.startsWith("/alat-berkas") ||
     pathname.startsWith("/kartu-target") ||
     pathname.startsWith("/generator-surat") ||
-    pathname.startsWith("/sanggah-administrasi");
+    pathname.startsWith("/sanggah-administrasi") ||
+    pathname.startsWith("/gaji-pns") ||
+    pathname.startsWith("/banding-formasi") ||
+    pathname.startsWith("/simulasi-ranking") ||
+    pathname.startsWith("/calculator") ||
+    pathname.startsWith("/formasi-sepi") ||
+    pathname.startsWith("/peluang-jurusan") ||
+    pathname.startsWith("/leaderboard");
 
   useEffect(() => {
     if (!open) return;

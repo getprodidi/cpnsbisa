@@ -15,7 +15,7 @@ import {
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Banding Formasi Head-to-Head CPNS 2026 | CPNSbisa!",
+  title: "Banding Formasi Head-to-Head CPNS 2026",
   description:
     "Bandingkan hingga 3 formasi riil SSCASN BKN berdampingan: kuota, penghasilan, batas usia, keketatan pelamar, dan kualifikasi pendidikan.",
 };

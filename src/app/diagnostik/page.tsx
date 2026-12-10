@@ -10,7 +10,7 @@ import { DiagnostikClient } from "./DiagnostikClient";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Tes Diagnostik SKD CPNS 2026 (10 Menit Tanpa Login) | CPNSbisa!",
+  title: "Tes Diagnostik SKD CPNS 2026 (10 Menit Tanpa Login)",
   description:
     "Ukur kesiapan SKD CPNS 2026 lewat 15 soal acak (5 TWK, 5 TIU, 5 TKP) dalam 10 menit tanpa login. Dapatkan proyeksi passing grade BKN dan daftar topik terlemah otomatis.",
   alternates: { canonical: "/diagnostik" },

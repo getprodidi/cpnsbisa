@@ -8,7 +8,7 @@ import { OnboardingClient } from "./OnboardingClient";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Atur Target Persiapan CPNS | CPNSbisa!",
+  title: "Atur Target Persiapan CPNS",
   description:
     "Pilih target instansi dan formasi SKB CPNS secara opsional agar rekomendasi latihan dan analisis skor SKD di CPNSbisa! lebih relevan.",
 };

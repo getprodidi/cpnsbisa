@@ -11,7 +11,7 @@ import type { WeakTopicSignal } from "@/lib/study-plan";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Rencana Belajar CPNS 30/45/60 Hari Otomatis | CPNSbisa!",
+  title: "Rencana Belajar CPNS 30/45/60 Hari Otomatis",
   description:
     "Susun jadwal belajar harian SKD CPNS 2026 selama 30, 45, atau 60 hari sesuai waktu luang dan topik terlemahmu, lengkap dengan tautan langsung ke materi, Sprint TIU, dan Tryout CAT.",
   alternates: { canonical: "/rencana-belajar" },

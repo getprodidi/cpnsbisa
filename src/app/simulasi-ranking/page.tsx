@@ -9,7 +9,7 @@ import { SimulasiRankingClient } from "./SimulasiRankingClient";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Simulasi Integrasi SKD 40% + SKB 60% & Target Ranking 3x Formasi | CPNSbisa!",
+  title: "Simulasi Integrasi SKD 40% + SKB 60% & Target Ranking 3x Formasi",
   description:
     "Hitung skor SKB minimal untuk menyalip pesaing berdasarkan rumus resmi KepmenPANRB 674/2026 (40% SKD + 60% SKB, bonus +10% KDKMP/KNMP, afirmasi Serdik) dan batas ranking 3x kuota formasi.",
   alternates: { canonical: "/simulasi-ranking" },

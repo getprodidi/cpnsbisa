@@ -515,7 +515,7 @@ export function GeneratorSuratClient({
                 href={activeTemplateMeta.sourceUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 text-xs font-bold text-[#0F6855] dark:text-[#6EE0CC] hover:underline min-h-[36px]"
+                className="inline-flex items-center gap-1 text-xs font-bold text-[#0F6855] dark:text-[#6EE0CC] hover:underline min-h-[44px]"
               >
                 <span>Berkas Asli (.go.id)</span>
                 <IconArrowUpRight className="w-3.5 h-3.5" />
@@ -585,7 +585,7 @@ export function GeneratorSuratClient({
                         onClick={() =>
                           handleSelectTemplate(activeInstansiGuide.recommendedTemplateId!)
                         }
-                        className="min-h-[36px] px-3 rounded-lg bg-[#117560] hover:bg-[#0D5D4C] dark:bg-[#5EEAD4] dark:hover:bg-[#34D8C1] text-white dark:text-[#0C100F] text-xs font-bold inline-flex items-center gap-1.5 transition-colors"
+                        className="min-h-[44px] px-3.5 rounded-lg bg-[#117560] hover:bg-[#0D5D4C] dark:bg-[#5EEAD4] dark:hover:bg-[#34D8C1] text-white dark:text-[#0C100F] text-xs font-bold inline-flex items-center gap-1.5 transition-colors"
                       >
                         <span>Pakai Template Resmi {activeInstansiGuide.shortName}</span>
                         <IconArrowRight className="w-3.5 h-3.5" />
@@ -596,7 +596,7 @@ export function GeneratorSuratClient({
                     href={activeInstansiGuide.portalUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="min-h-[36px] px-3 rounded-lg bg-white dark:bg-[#1B2320] border border-[#CADED5] dark:border-[#2E4C43] text-[#0F6855] dark:text-[#6EE0CC] text-xs font-bold inline-flex items-center gap-1 hover:underline"
+                    className="min-h-[44px] px-3.5 rounded-lg bg-white dark:bg-[#1B2320] border border-[#CADED5] dark:border-[#2E4C43] text-[#0F6855] dark:text-[#6EE0CC] text-xs font-bold inline-flex items-center gap-1 hover:underline"
                   >
                     <span>Portal Resmi (.go.id)</span>
                     <IconArrowUpRight className="w-3.5 h-3.5" />
@@ -608,7 +608,7 @@ export function GeneratorSuratClient({
                       href={od.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="min-h-[36px] px-3 rounded-lg bg-white dark:bg-[#1B2320] border border-[#E5E3DB] dark:border-[#2A3733] text-[#24322D] dark:text-[#D8E2DD] text-xs font-semibold inline-flex items-center gap-1 hover:border-[#117560]"
+                      className="min-h-[44px] px-3.5 rounded-lg bg-white dark:bg-[#1B2320] border border-[#E5E3DB] dark:border-[#2A3733] text-[#24322D] dark:text-[#D8E2DD] text-xs font-semibold inline-flex items-center gap-1 hover:border-[#117560]"
                     >
                       <span>{od.label}</span>
                       <IconArrowUpRight className="w-3 h-3 shrink-0" />
@@ -1246,7 +1246,7 @@ export function GeneratorSuratClient({
                 <button
                   type="button"
                   onClick={() => handleSelectInstansiFromDirectory(guide)}
-                  className="min-h-[38px] px-3 rounded-lg bg-[#117560] hover:bg-[#0D5D4C] dark:bg-[#5EEAD4] dark:hover:bg-[#34D8C1] text-white dark:text-[#0C100F] text-xs font-bold transition-colors"
+                  className="min-h-[44px] px-3.5 rounded-lg bg-[#117560] hover:bg-[#0D5D4C] dark:bg-[#5EEAD4] dark:hover:bg-[#34D8C1] text-white dark:text-[#0C100F] text-xs font-bold transition-colors"
                 >
                   {guide.recommendedTemplateId ? "Pakai Template Resmi" : "Pilih Instansi"}
                 </button>
@@ -1254,7 +1254,7 @@ export function GeneratorSuratClient({
                   href={guide.portalUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="min-h-[38px] px-3 rounded-lg bg-white dark:bg-[#131917] border border-[#CADED5] dark:border-[#2E4C43] text-[#0F6855] dark:text-[#6EE0CC] text-xs font-bold inline-flex items-center gap-1 hover:underline"
+                  className="min-h-[44px] px-3.5 rounded-lg bg-white dark:bg-[#131917] border border-[#CADED5] dark:border-[#2E4C43] text-[#0F6855] dark:text-[#6EE0CC] text-xs font-bold inline-flex items-center gap-1 hover:underline"
                 >
                   <span>Portal .go.id</span>
                   <IconArrowUpRight className="w-3.5 h-3.5" />
@@ -1264,7 +1264,7 @@ export function GeneratorSuratClient({
                     href={guide.officialDocs[0].url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="min-h-[38px] px-2.5 rounded-lg bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#2A3733] text-[#3B4A45] dark:text-[#C5D4CD] text-[11px] font-semibold inline-flex items-center gap-1 hover:border-[#117560]"
+                    className="min-h-[44px] px-3 rounded-lg bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#2A3733] text-[#3B4A45] dark:text-[#C5D4CD] text-xs font-semibold inline-flex items-center gap-1 hover:border-[#117560]"
                   >
                     <span>Pengumuman PDF</span>
                     <IconArrowUpRight className="w-3 h-3" />

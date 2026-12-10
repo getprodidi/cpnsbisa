@@ -9,7 +9,7 @@ export default function MaterialsLoading() {
     >
       <div className="bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] rounded-2xl px-6 py-5 text-center space-y-2 shadow-sm">
         <div
-          className="w-8 h-8 mx-auto rounded-full border-2 border-[#E5E3DB] dark:border-[#25302C] border-t-[#117560] animate-spin"
+          className="w-8 h-8 mx-auto rounded-full border-2 border-[#E5E3DB] dark:border-[#25302C] border-t-[#117560] motion-safe:animate-spin"
           aria-hidden="true"
         />
         <p className="text-sm font-bold">Memuat rangkuman materi...</p>

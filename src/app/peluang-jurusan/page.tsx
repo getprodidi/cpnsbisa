@@ -15,7 +15,7 @@ import { PeluangJurusanClient } from "./PeluangJurusanClient";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Cek Peluang Jurusan CPNS & CASN 2026 | CPNSbisa!",
+  title: "Cek Peluang Jurusan CPNS & CASN 2026",
   description:
     "Pilih jurusan kuliah atau pendidikanmu untuk melihat jumlah formasi CASN 2026 yang terbuka, estimasi gaji tertinggi, dan instansi dengan kuota terbanyak secara real-time.",
   alternates: { canonical: "/peluang-jurusan" },

@@ -111,13 +111,13 @@ export function DuelLobbyClient({ countsByCode, stats, history }: DuelLobbyClien
       {/* Mode Switcher: Duel 1v1 vs Ruang Mabar Grup 3-20 Orang */}
       <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#E5E3DB] dark:border-[#25302C] bg-white dark:bg-[#131917] p-3.5">
         <div className="flex flex-wrap items-center gap-2">
-          <span className="inline-flex items-center gap-1.5 min-h-[42px] px-4 rounded-xl bg-[#117560] dark:bg-[#5EEAD4] text-white dark:text-[#0C100F] text-xs font-bold">
+          <span className="inline-flex items-center gap-1.5 min-h-[44px] px-4 rounded-xl bg-[#117560] dark:bg-[#5EEAD4] text-white dark:text-[#0C100F] text-xs font-bold">
             <IconDuel className="w-4 h-4" />
             Duel 1v1
           </span>
           <Link
             href="/ruang-belajar"
-            className="inline-flex items-center gap-1.5 min-h-[42px] px-4 rounded-xl border border-[#E5E3DB] dark:border-[#25302C] text-xs font-bold text-[#3B4A45] dark:text-[#D8E2DD] hover:border-[#117560] dark:hover:border-[#5EEAD4] transition-colors"
+            className="inline-flex items-center gap-1.5 min-h-[44px] px-4 rounded-xl border border-[#E5E3DB] dark:border-[#25302C] text-xs font-bold text-[#3B4A45] dark:text-[#D8E2DD] hover:border-[#117560] dark:hover:border-[#5EEAD4] transition-colors"
           >
             <IconUser className="w-4 h-4" />
             Ruang Mabar Grup (3 sampai 20 Orang)

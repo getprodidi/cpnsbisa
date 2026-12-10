@@ -184,7 +184,7 @@ export function BedahTiuClient({
                   key={cat}
                   type="button"
                   onClick={() => setCategoryFilter(cat)}
-                  className={`min-h-[40px] px-3.5 rounded-xl text-xs font-bold transition-colors ${
+                  className={`min-h-[44px] px-3.5 rounded-xl text-xs font-bold transition-colors ${
                     active
                       ? "bg-[#117560] dark:bg-[#5EEAD4] text-white dark:text-[#0C100F]"
                       : "bg-[#F3F2EC] dark:bg-[#1B2320] text-[#354540] dark:text-[#C5D3CD] border border-[#E5E3DB] dark:border-[#25302C] hover:border-[#117560]"
@@ -348,7 +348,7 @@ export function BedahTiuClient({
                       key={rate}
                       type="button"
                       onClick={() => setPlaybackRate(rate)}
-                      className={`min-h-[34px] px-2.5 rounded-lg font-mono text-xs font-bold transition-colors ${
+                      className={`min-h-[44px] px-3 rounded-lg font-mono text-xs font-bold transition-colors ${
                         playbackRate === rate
                           ? "bg-[#117560] dark:bg-[#5EEAD4] text-white dark:text-[#0C100F]"
                           : "bg-[#F3F2EC] dark:bg-[#1B2320] text-[#354540] dark:text-[#C5D3CD]"
@@ -366,7 +366,7 @@ export function BedahTiuClient({
                 type="button"
                 disabled={!prevEp}
                 onClick={() => prevEp && selectEpisode(prevEp.episodeNumber)}
-                className="min-h-[42px] px-3 rounded-xl bg-white dark:bg-[#1B2320] hover:bg-[#F3F2EC] dark:hover:bg-[#222C28] border border-[#DDDAD0] dark:border-[#2C3A35] text-xs font-bold text-[#101A17] dark:text-[#F2F7F4] inline-flex items-center justify-center gap-1.5 disabled:opacity-40"
+                className="min-h-[44px] px-3 rounded-xl bg-white dark:bg-[#1B2320] hover:bg-[#F3F2EC] dark:hover:bg-[#222C28] border border-[#DDDAD0] dark:border-[#2C3A35] text-xs font-bold text-[#101A17] dark:text-[#F2F7F4] inline-flex items-center justify-center gap-1.5 disabled:opacity-40"
               >
                 <IconArrowLeft className="w-3.5 h-3.5" />
                 <span>Eps Sebelumnya</span>
@@ -375,7 +375,7 @@ export function BedahTiuClient({
                 type="button"
                 disabled={!nextEp}
                 onClick={() => nextEp && selectEpisode(nextEp.episodeNumber)}
-                className="min-h-[42px] px-3 rounded-xl bg-[#117560] hover:bg-[#0D5D4C] dark:bg-[#5EEAD4] dark:hover:bg-[#34D8C1] text-xs font-bold text-white dark:text-[#0C100F] inline-flex items-center justify-center gap-1.5 disabled:opacity-40"
+                className="min-h-[44px] px-3 rounded-xl bg-[#117560] hover:bg-[#0D5D4C] dark:bg-[#5EEAD4] dark:hover:bg-[#34D8C1] text-xs font-bold text-white dark:text-[#0C100F] inline-flex items-center justify-center gap-1.5 disabled:opacity-40"
               >
                 <span>Eps Berikutnya</span>
                 <IconArrowRight className="w-3.5 h-3.5" />
@@ -386,7 +386,7 @@ export function BedahTiuClient({
               <button
                 type="button"
                 onClick={() => toggleWatched(activeEpisode.episodeNumber)}
-                className={`min-h-[38px] px-3 rounded-xl text-xs font-bold border inline-flex items-center gap-1.5 transition-colors ${
+                className={`min-h-[44px] px-3 rounded-xl text-xs font-bold border inline-flex items-center gap-1.5 transition-colors ${
                   isActiveWatched
                     ? "bg-[#ECF7F4] dark:bg-[#112A24] text-[#0F6855] dark:text-[#7FD9C8] border-[#9AD2C3] dark:border-[#285A4D]"
                     : "bg-white dark:bg-[#1B2320] hover:bg-[#F3F2EC] dark:hover:bg-[#222C28] text-[#354540] dark:text-[#C5D3CD] border-[#DDDAD0] dark:border-[#2C3A35]"
@@ -399,7 +399,7 @@ export function BedahTiuClient({
               <button
                 type="button"
                 onClick={handleCopyEpisodeLink}
-                className="min-h-[38px] px-3 rounded-xl bg-white dark:bg-[#1B2320] hover:bg-[#F3F2EC] dark:hover:bg-[#222C28] border border-[#DDDAD0] dark:border-[#2C3A35] text-xs font-bold text-[#354540] dark:text-[#C5D3CD] inline-flex items-center gap-1.5"
+                className="min-h-[44px] px-3 rounded-xl bg-white dark:bg-[#1B2320] hover:bg-[#F3F2EC] dark:hover:bg-[#222C28] border border-[#DDDAD0] dark:border-[#2C3A35] text-xs font-bold text-[#354540] dark:text-[#C5D3CD] inline-flex items-center gap-1.5"
               >
                 <IconLink className="w-3.5 h-3.5" />
                 <span>{copiedSlug === activeEpisode.slug ? "Link Tersalin" : "Salin Link"}</span>

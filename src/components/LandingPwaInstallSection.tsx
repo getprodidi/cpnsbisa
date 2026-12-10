@@ -194,7 +194,7 @@ export function LandingPwaInstallSection() {
                       setActiveTab(tabKey);
                       setGuideHint(false);
                     }}
-                    className={`min-h-[40px] px-3.5 rounded-xl text-xs font-semibold transition-colors ${
+                    className={`min-h-[44px] px-3.5 rounded-xl text-xs font-semibold transition-colors ${
                       selected
                         ? "bg-[#117560] dark:bg-[#5EEAD4] text-white dark:text-[#0C100F]"
                         : "bg-white dark:bg-[#131917] text-[#3B4A45] dark:text-[#D8E2DD] border border-[#E5E3DB] dark:border-[#25302C] hover:border-[#117560]/50"

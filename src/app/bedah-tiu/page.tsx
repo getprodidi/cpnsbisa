@@ -17,7 +17,7 @@ import { BedahTiuClient } from "./BedahTiuClient";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Seri Video Bedah TIU Bareng Mimin (12 Episode) | CPNSbisa!",
+  title: "Seri Video Bedah TIU Bareng Mimin (12 Episode)",
   description:
     "Tonton 12 episode seri Bedah TIU CPNS 2026: trik cepat 3-5 detik aljabar, Hukum De Morgan, pecahan 1/8, deret 2 larik, analitis 5 kotak, kubus 3D, analogi kalimat, dan E-J-O-T-Y lengkap dengan mini kuis interaktif.",
   alternates: { canonical: "/bedah-tiu" },

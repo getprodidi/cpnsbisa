@@ -184,7 +184,7 @@ export function RuangBelajarRoomClient({ initialState }: RuangBelajarRoomClientP
         <div className="flex flex-wrap items-center gap-2 shrink-0">
           {room.status === "IN_PROGRESS" && (
             <div
-              className={`inline-flex items-center gap-1.5 min-h-[42px] px-3.5 rounded-xl font-extrabold text-sm tabular-nums border ${
+              className={`inline-flex items-center gap-1.5 min-h-[44px] px-3.5 rounded-xl font-extrabold text-sm tabular-nums border ${
                 remainingSec <= 60
                   ? "bg-rose-50 dark:bg-rose-950/50 border-rose-300 dark:border-rose-800 text-rose-700 dark:text-rose-300"
                   : "bg-white dark:bg-[#131917] border-[#E5E3DB] dark:border-[#25302C]"
@@ -197,7 +197,7 @@ export function RuangBelajarRoomClient({ initialState }: RuangBelajarRoomClientP
           <button
             type="button"
             onClick={() => void handleCopyInvite()}
-            className="inline-flex items-center gap-1.5 min-h-[42px] px-3.5 rounded-xl bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] text-xs font-bold hover:border-[#117560]"
+            className="inline-flex items-center gap-1.5 min-h-[44px] px-3.5 rounded-xl bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] text-xs font-bold hover:border-[#117560]"
           >
             {copied ? <IconCheckCircle className="w-4 h-4 text-[#0F6855]" /> : <IconLink className="w-4 h-4" />}
             {copied ? "Link Undangan Disalin" : "Salin Link Undangan"}
@@ -423,7 +423,7 @@ export function RuangBelajarRoomClient({ initialState }: RuangBelajarRoomClientP
                 type="button"
                 disabled={busyAction === "submit"}
                 onClick={() => void handleSubmit()}
-                className="w-full min-h-[42px] rounded-xl border border-[#117560] dark:border-[#5EEAD4] text-[#0F6855] dark:text-[#6EE0CC] text-xs font-extrabold hover:bg-[#EBF3EF] dark:hover:bg-[#172420]"
+                className="w-full min-h-[44px] rounded-xl border border-[#117560] dark:border-[#5EEAD4] text-[#0F6855] dark:text-[#6EE0CC] text-xs font-extrabold hover:bg-[#EBF3EF] dark:hover:bg-[#172420]"
               >
                 {busyAction === "submit" ? "Menghitung Skor..." : "Selesai & Kumpulkan Sekarang"}
               </button>
@@ -479,7 +479,7 @@ export function RuangBelajarRoomClient({ initialState }: RuangBelajarRoomClientP
               </div>
               <Link
                 href="/ruang-belajar"
-                className="inline-flex items-center min-h-[40px] px-4 rounded-xl bg-[#117560] dark:bg-[#5EEAD4] text-white dark:text-[#0C100F] text-xs font-bold"
+                className="inline-flex items-center min-h-[44px] px-4 rounded-xl bg-[#117560] dark:bg-[#5EEAD4] text-white dark:text-[#0C100F] text-xs font-bold"
               >
                 Buat Ruang Mabar Baru
               </Link>

@@ -609,7 +609,7 @@ export function DiagnostikClient({
                       role="tab"
                       aria-selected={reviewFilter === tab.id}
                       onClick={() => setReviewFilter(tab.id)}
-                      className={`min-h-[40px] px-3 rounded-xl text-xs font-semibold transition-colors ${
+                      className={`min-h-[44px] px-3 rounded-xl text-xs font-semibold transition-colors ${
                         reviewFilter === tab.id
                           ? "bg-[#117560] text-white dark:bg-[#5EEAD4] dark:text-[#0C100F]"
                           : "bg-[#F3F2EC] dark:bg-[#1B2320] text-[#354540] dark:text-[#C5D3CD]"

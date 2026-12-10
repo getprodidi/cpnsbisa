@@ -9,7 +9,7 @@ import { buildCertificatePayload } from "@/lib/certificate";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Verifikasi Sertifikat Tryout | CPNSbisa!",
+  title: "Verifikasi Sertifikat Tryout",
   description: "Verifikasi keaslian sertifikat kelulusan simulasi CAT CPNSbisa!.",
   robots: { index: false, follow: false },
 };

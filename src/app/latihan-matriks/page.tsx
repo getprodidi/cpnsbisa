@@ -9,7 +9,7 @@ import { LatihanMatriksClient } from "./LatihanMatriksClient";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Latihan Matriks Figural 3x3 Tanpa Batas (TIU CPNS 2026) | CPNSbisa!",
+  title: "Latihan Matriks Figural 3x3 Tanpa Batas (TIU CPNS 2026)",
   description:
     "Simulator generator soal Penalaran Matriks 3x3 sesuai kisi-kisi baru KepmenPANRB 674/2026: rotasi, distribusi Latin, aritmetika elemen, XOR garis, pergeseran grid, dan HOTS 2 aturan gratis tanpa login.",
   alternates: { canonical: "/latihan-matriks" },

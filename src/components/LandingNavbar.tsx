@@ -97,7 +97,7 @@ export function LandingNavbar({ isLoggedIn, isAdmin }: LandingNavbarProps) {
             {!isLoggedIn && (
               <Link
                 href="/login"
-                className="inline-flex items-center justify-center min-h-[40px] px-3.5 rounded-xl text-sm font-semibold text-[#3B4A45] dark:text-[#D8E2DD] hover:bg-[#F3F2EC] dark:hover:bg-[#1B2320] transition-colors whitespace-nowrap"
+                className="inline-flex items-center justify-center min-h-[44px] px-3.5 rounded-xl text-sm font-semibold text-[#3B4A45] dark:text-[#D8E2DD] hover:bg-[#F3F2EC] dark:hover:bg-[#1B2320] transition-colors whitespace-nowrap"
               >
                 Masuk
               </Link>

@@ -11,7 +11,7 @@ import { AlatBerkasClient, type AlatBerkasTabId } from "./AlatBerkasClient";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Alat Berkas SSCASN CPNS 2026: Kompres Pasfoto, Cek PDF, Simulasi e-Meterai & Generator Surat | CPNSbisa!",
+  title: "Alat Berkas SSCASN CPNS 2026: Kompres Pasfoto, Cek PDF, Simulasi e-Meterai & Generator Surat",
   description:
     "Kompres pasfoto 3x4 dan 4x6 ke bawah 200 KB, ganti background merah/biru/putih, cek validitas & enkripsi PDF, simulasi posisi e-Meterai & TTD anti-TMS, dan buat PDF Surat Lamaran 100% lokal di browser.",
   alternates: { canonical: "/alat-berkas" },

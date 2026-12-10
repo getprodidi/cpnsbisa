@@ -115,7 +115,7 @@ export default async function LeaderboardPage({
         <div className="grid grid-cols-1 sm:flex sm:flex-wrap items-center gap-2">
           <a
             href={`/leaderboard?package=${encodeURIComponent(activePackage?.slug || "")}${encodedFormasiParam}`}
-            className={`w-full sm:w-auto inline-flex items-center justify-center min-h-[42px] px-4 rounded-xl text-xs sm:text-sm font-semibold transition-colors ${
+            className={`w-full sm:w-auto inline-flex items-center justify-center min-h-[44px] px-4 rounded-xl text-xs sm:text-sm font-semibold transition-colors ${
               activeMode === "all"
                 ? "bg-[#117560] dark:bg-[#5EEAD4] text-white dark:text-[#0C100F]"
                 : "bg-[#F3F2EC] dark:bg-[#1B2320] text-[#3B4A45] dark:text-[#D8E2DD] border border-[#E5E3DB] dark:border-[#25302C] hover:border-[#117560]"
@@ -125,7 +125,7 @@ export default async function LeaderboardPage({
           </a>
           <a
             href={`/leaderboard?package=${encodeURIComponent(activePackage?.slug || "")}${encodedFormasiParam}&mode=strict`}
-            className={`w-full sm:w-auto inline-flex items-center justify-center gap-1.5 min-h-[42px] px-4 rounded-xl text-xs sm:text-sm font-semibold transition-colors ${
+            className={`w-full sm:w-auto inline-flex items-center justify-center gap-1.5 min-h-[44px] px-4 rounded-xl text-xs sm:text-sm font-semibold transition-colors ${
               activeMode === "strict"
                 ? "bg-[#117560] dark:bg-[#5EEAD4] text-white dark:text-[#0C100F] border border-transparent"
                 : "bg-[#F3F2EC] dark:bg-[#1B2320] text-[#3B4A45] dark:text-[#D8E2DD] border border-[#E5E3DB] dark:border-[#25302C] hover:border-[#117560]"
@@ -144,7 +144,7 @@ export default async function LeaderboardPage({
               <a
                 key={p.id}
                 href={`/leaderboard?package=${encodeURIComponent(p.slug)}${encodedFormasiParam}${activeMode === "strict" ? "&mode=strict" : ""}`}
-                className={`shrink-0 whitespace-nowrap sm:whitespace-normal inline-flex items-center min-h-[42px] py-2 px-3.5 rounded-xl text-xs font-semibold transition-colors ${
+                className={`shrink-0 whitespace-nowrap sm:whitespace-normal inline-flex items-center min-h-[44px] py-2 px-3.5 rounded-xl text-xs font-semibold transition-colors ${
                   activePackage?.id === p.id
                     ? "bg-[#117560] dark:bg-[#5EEAD4] text-white dark:text-[#0C100F]"
                     : "bg-[#F3F2EC] dark:bg-[#1B2320] text-[#3B4A45] dark:text-[#D8E2DD] border border-[#E5E3DB] dark:border-[#25302C] hover:border-[#117560]"

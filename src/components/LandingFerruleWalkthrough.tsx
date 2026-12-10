@@ -121,7 +121,7 @@ export function LandingFerruleWalkthrough({
                 <span>Impor syarat berkas ke Checklist</span>
                 <Link
                   href="/formasi"
-                  className="group inline-flex items-center gap-1 font-semibold text-[#5EEAD4] hover:underline"
+                  className="group inline-flex items-center gap-1 min-h-[44px] font-semibold text-[#5EEAD4] hover:underline"
                 >
                   <span>Buka Explorer</span>
                   <IconArrowRight className="w-3 h-3 transition-transform group-hover:translate-x-0.5" />

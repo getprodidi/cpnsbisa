@@ -10,7 +10,7 @@ import { GajiPnsClient } from "./GajiPnsClient";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Kalkulator Gaji & Tukin PNS 2026 (PP No. 5 Tahun 2024) | CPNSbisa!",
+  title: "Kalkulator Gaji & Tukin PNS 2026 (PP No. 5 Tahun 2024)",
   description:
     "Hitung estimasi take-home pay CPNS (80%) dan PNS (100%) berdasarkan gaji pokok resmi PP No. 5 Tahun 2024, tunjangan keluarga, beras, umum/fungsional, Tukin/TPP, serta potongan IWP dan BPJS.",
   alternates: { canonical: "/gaji-pns" },

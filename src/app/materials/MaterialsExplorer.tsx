@@ -204,7 +204,7 @@ export function MaterialsExplorer({
             </p>
             <Link
               href="/trik-tiu"
-              className="w-full sm:w-auto inline-flex items-center justify-center min-h-[40px] px-4 rounded-xl bg-white dark:bg-[#131917] border border-[#DDDAD0] dark:border-[#25302C] hover:border-[#117560] text-[#0F6855] dark:text-[#6EE0CC] text-xs font-bold transition-colors shrink-0"
+              className="w-full sm:w-auto inline-flex items-center justify-center min-h-[44px] px-4 rounded-xl bg-white dark:bg-[#131917] border border-[#DDDAD0] dark:border-[#25302C] hover:border-[#117560] text-[#0F6855] dark:text-[#6EE0CC] text-xs font-bold transition-colors shrink-0"
             >
               Buka Trik Cepat TIU
             </Link>

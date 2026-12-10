@@ -13,7 +13,7 @@ import { GeneratorSuratClient } from "./GeneratorSuratClient";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Generator Surat Resmi Instansi & Pernyataan CPNS 2026 (PDF & Word) | CPNSbisa!",
+  title: "Generator Surat Resmi Instansi & Pernyataan CPNS 2026 (PDF & Word)",
   description:
     "Template resmi CPNS 2026 per instansi (BPK RI 9 Poin, Kejaksaan Jaksa 7 Poin, Kemendikdasmen Lampiran III), Draf Lamaran, Pernyataan 5 Poin BKN, dan direktori portal 23 instansi. 100% lokal di browser & siap e-Meterai bersih.",
   alternates: { canonical: "/generator-surat" },
@@ -128,7 +128,7 @@ export default async function GeneratorSuratPage({ searchParams }: PageProps) {
           <GoogleOneClickBanner
             nextPath="/generator-surat"
             title="Berkas sudah beres? Lanjut latihan Tryout CAT SKD 2026 gratis"
-            description="Masuk 1 klik pakai akun Google untuk simpan instansi incaran, kerjakan 3.070+ soal SKD & SKB sesuai KepmenPANRB 674/2026, dan unduh sertifikat skor."
+            description="Masuk 1 klik pakai akun Google untuk simpan instansi incaran, kerjakan 3.625+ soal SKD & SKB sesuai KepmenPANRB 674/2026, dan unduh sertifikat skor."
           />
         </div>
       </main>

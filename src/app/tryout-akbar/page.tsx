@@ -24,7 +24,7 @@ import { AkbarCountdown } from "./AkbarCountdown";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Tryout Akbar Nasional Mingguan CPNS 2026 | CPNSbisa!",
+  title: "Tryout Akbar Nasional Mingguan CPNS 2026",
   description:
     "Ikuti Tryout Akbar SKD CPNS 2026 serentak mingguan secara gratis, cek peringkat nasional real-time, dan unduh sertifikat kelulusan serta kartu skor 9:16.",
   alternates: { canonical: "/tryout-akbar" },
