@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { CpnsLogoMark } from "@/components/Icons";
 import { ThemeToggle } from "@/components/ThemeToggle";
@@ -16,7 +16,8 @@ function utf8ByteLength(str: string): number {
   return str.length;
 }
 
-export function ResetPasswordClient({ token }: ResetPasswordClientProps) {
+export function ResetPasswordClient({ token: initialToken }: ResetPasswordClientProps) {
+  const [token] = useState(initialToken);
   const [newPassword, setNewPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
   const [showNew, setShowNew] = useState(false);
@@ -24,6 +25,13 @@ export function ResetPasswordClient({ token }: ResetPasswordClientProps) {
   const [loading, setLoading] = useState(false);
   const [done, setDone] = useState(false);
   const [error, setError] = useState("");
+
+  // Scrub secret reset token from browser address bar and session history immediately on mount.
+  useEffect(() => {
+    if (typeof window !== "undefined" && window.location.search.includes("token=")) {
+      window.history.replaceState(null, "", window.location.pathname);
+    }
+  }, []);
 
   const bytes = useMemo(() => utf8ByteLength(newPassword), [newPassword]);
   const tooLong = bytes > 72;

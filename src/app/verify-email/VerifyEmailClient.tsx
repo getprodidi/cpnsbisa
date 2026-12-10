@@ -19,6 +19,9 @@ export function VerifyEmailClient({ token, isLoggedIn }: VerifyEmailClientProps)
   );
 
   useEffect(() => {
+    if (typeof window !== "undefined" && window.location.search.includes("token=")) {
+      window.history.replaceState(null, "", window.location.pathname);
+    }
     if (!token) return;
     let cancelled = false;
     (async () => {

@@ -27,8 +27,12 @@ const (
 	purposeResetPassword   = "RESET_PASSWORD"
 	verifyOTPTtlMs         = 15 * 60 * 1000
 	resetTokenTtlMs        = 20 * 60 * 1000
-	verifyMaxWrongAttempts = 5
-	emailRateWindowMs      = 15 * 60 * 1000
+	verifyMaxWrongAttempts  = 5
+	emailRateWindowMs       = 15 * 60 * 1000
+	emailGlobalWindowMs     = 24 * 60 * 60 * 1000
+	emailGlobalVerifyLimit  = 80
+	emailGlobalResetLimit   = 50
+	tokenRetentionMs        = 7 * 24 * 60 * 60 * 1000
 )
 
 var (
@@ -115,11 +119,32 @@ func maskEmailAddress(email string) string {
 	return string(local[:2]) + "***@" + parts[1]
 }
 
+func (h *Handler) hasTestEmailOverride() bool {
+	emailSenderMu.RLock()
+	has := emailSenderOverride != nil
+	emailSenderMu.RUnlock()
+	return has
+}
+
+func (h *Handler) pruneExpiredEmailTokens(nowMs int64) {
+	if h.db == nil {
+		return
+	}
+	cutoff := nowMs - tokenRetentionMs
+	_, _ = h.db.Exec(`DELETE FROM AuthEmailToken WHERE createdAt < ?`, cutoff)
+}
+
 // issueAndSendVerificationEmail creates a fresh 6-digit OTP + one-click link token and dispatches it via Resend.
 func (h *Handler) issueAndSendVerificationEmail(r *http.Request, userID, name, email string) error {
 	h.ensureEmailAuthSchema()
 	if !h.emailConfigured() {
 		return fmt.Errorf("email service not configured")
+	}
+	if emailLim := ratelimit.Check("verify:send:email:"+strings.ToLower(strings.TrimSpace(email)), 3, emailRateWindowMs); !emailLim.Allowed {
+		return fmt.Errorf("per-email verification rate limit exceeded")
+	}
+	if globalLim := ratelimit.Check("email:global:verify:24h", emailGlobalVerifyLimit, emailGlobalWindowMs); !globalLim.Allowed {
+		return fmt.Errorf("daily verification email budget exceeded")
 	}
 
 	otpCode, err := generateSixDigitOTP()
@@ -132,6 +157,7 @@ func (h *Handler) issueAndSendVerificationEmail(r *http.Request, userID, name, e
 	}
 
 	nowMs := db.NowMillis()
+	h.pruneExpiredEmailTokens(nowMs)
 	expMs := nowMs + verifyOTPTtlMs
 	tokID := db.NewID()
 	codeHash := hashEmailSecret(purposeVerifyEmail+":otp", otpCode)
@@ -346,18 +372,27 @@ func (h *Handler) handleVerifyEmailConfirm(w http.ResponseWriter, r *http.Reques
 
 	candidateHash := hashEmailSecret(purposeVerifyEmail+":otp", cleanCode)
 	if len(candidateHash) != len(storedCodeHash) || subtle.ConstantTimeCompare([]byte(candidateHash), []byte(storedCodeHash)) != 1 {
-		nextAttempts := attempts + 1
-		if nextAttempts >= verifyMaxWrongAttempts {
-			_, _ = h.db.Exec(`UPDATE AuthEmailToken SET attempts = ?, consumedAt = ? WHERE id = ?`, nextAttempts, nowMs, tokID)
-			httpx.WriteError(w, h.sec, http.StatusBadRequest, "Kode tidak cocok dan batas percobaan habis. Silakan klik Kirim Ulang Kode.")
+		// Atomic attempt increment prevents concurrent brute-force race beyond verifyMaxWrongAttempts.
+		_, _ = h.db.Exec(`
+			UPDATE AuthEmailToken
+			SET attempts = attempts + 1,
+				consumedAt = CASE WHEN attempts + 1 >= ? THEN ? ELSE consumedAt END
+			WHERE id = ? AND consumedAt IS NULL
+		`, verifyMaxWrongAttempts, nowMs, tokID)
+		var updatedAttempts int
+		_ = h.db.QueryRow(`SELECT attempts FROM AuthEmailToken WHERE id = ?`, tokID).Scan(&updatedAttempts)
+		if updatedAttempts >= verifyMaxWrongAttempts {
+			httpx.WriteError(w, h.sec, http.StatusBadRequest, "Kode tidak cocok dan batas percobaan habis. Silakan klik Kirim Ulang Email.")
 			return
 		}
-		_, _ = h.db.Exec(`UPDATE AuthEmailToken SET attempts = ? WHERE id = ?`, nextAttempts, tokID)
 		httpx.WriteError(w, h.sec, http.StatusBadRequest, "Kode verifikasi tidak cocok. Periksa kembali 6 angka di emailmu.")
 		return
 	}
 
-	res, err := h.db.Exec(`UPDATE AuthEmailToken SET consumedAt = ? WHERE id = ? AND consumedAt IS NULL`, nowMs, tokID)
+	res, err := h.db.Exec(`
+		UPDATE AuthEmailToken SET consumedAt = ?
+		WHERE id = ? AND consumedAt IS NULL AND attempts < ?
+	`, nowMs, tokID, verifyMaxWrongAttempts)
 	if err != nil {
 		httpx.WriteError(w, h.sec, http.StatusInternalServerError, "Gagal menyimpan status verifikasi.")
 		return
@@ -418,39 +453,52 @@ func (h *Handler) handleForgotPassword(w http.ResponseWriter, r *http.Request) {
 	}
 
 	// Anti-enumeration response returned regardless of whether email exists.
+	// Dispatch outbound email asynchronously in production so response latency and
+	// upstream Resend errors never act as an account-existence timing/status oracle.
 	const genericOKMsg = "Jika email tersebut terdaftar di CPNSbisa!, tautan reset kata sandi telah dikirim ke Inbox atau folder Spam kamu (berlaku 20 menit)."
 
 	var userID, userName string
 	if err := h.db.QueryRow(`SELECT id, name FROM User WHERE email = ?`, email).Scan(&userID, &userName); err == nil && userID != "" {
-		if rawToken, genErr := randomBase64URL(32); genErr == nil {
-			nowMs := db.NowMillis()
-			expMs := nowMs + resetTokenTtlMs
-			tokID := db.NewID()
-			codeHash := hashEmailSecret(purposeResetPassword, rawToken)
+		if globalReset := ratelimit.Check("email:global:reset:24h", emailGlobalResetLimit, emailGlobalWindowMs); globalReset.Allowed {
+			if rawToken, genErr := randomBase64URL(32); genErr == nil {
+				nowMs := db.NowMillis()
+				h.pruneExpiredEmailTokens(nowMs)
+				expMs := nowMs + resetTokenTtlMs
+				tokID := db.NewID()
+				codeHash := hashEmailSecret(purposeResetPassword, rawToken)
 
-			_, _ = h.db.Exec(`
-				UPDATE AuthEmailToken SET consumedAt = ?
-				WHERE userId = ? AND purpose = ? AND consumedAt IS NULL
-			`, nowMs, userID, purposeResetPassword)
+				_, _ = h.db.Exec(`
+					UPDATE AuthEmailToken SET consumedAt = ?
+					WHERE userId = ? AND purpose = ? AND consumedAt IS NULL
+				`, nowMs, userID, purposeResetPassword)
 
-			if _, insErr := h.db.Exec(`
-				INSERT INTO AuthEmailToken (id, userId, email, purpose, codeHash, linkHash, expiresAt, consumedAt, attempts, createdAt)
-				VALUES (?, ?, ?, ?, ?, NULL, ?, NULL, 0, ?)
-			`, tokID, userID, email, purposeResetPassword, codeHash, expMs, nowMs); insErr == nil {
-				resetURL := h.resolveAppBaseURL(r) + "/reset-password?token=" + url.QueryEscape(rawToken)
-				subject, htmlBody, textBody := buildResetPasswordEmailContent(userName, resetURL)
-				ctx, cancel := context.WithTimeout(r.Context(), 7*time.Second)
-				sendErr := h.sendTransactionalEmail(ctx, OutgoingEmail{
-					To:      email,
-					Subject: subject,
-					HTML:    htmlBody,
-					Text:    textBody,
-				})
-				cancel()
-				if sendErr != nil {
-					_, _ = h.db.Exec(`DELETE FROM AuthEmailToken WHERE id = ?`, tokID)
-					httpx.WriteError(w, h.sec, http.StatusBadGateway, "Layanan pengirim email sedang sibuk. Coba ulangi beberapa saat lagi.")
-					return
+				if _, insErr := h.db.Exec(`
+					INSERT INTO AuthEmailToken (id, userId, email, purpose, codeHash, linkHash, expiresAt, consumedAt, attempts, createdAt)
+					VALUES (?, ?, ?, ?, ?, NULL, ?, NULL, 0, ?)
+				`, tokID, userID, email, purposeResetPassword, codeHash, expMs, nowMs); insErr == nil {
+					resetURL := h.resolveAppBaseURL(r) + "/reset-password?token=" + url.QueryEscape(rawToken)
+					subject, htmlBody, textBody := buildResetPasswordEmailContent(userName, resetURL)
+					msg := OutgoingEmail{
+						To:      email,
+						Subject: subject,
+						HTML:    htmlBody,
+						Text:    textBody,
+					}
+					if h.hasTestEmailOverride() {
+						ctx, cancel := context.WithTimeout(r.Context(), 5*time.Second)
+						if sendErr := h.sendTransactionalEmail(ctx, msg); sendErr != nil {
+							_, _ = h.db.Exec(`DELETE FROM AuthEmailToken WHERE id = ?`, tokID)
+						}
+						cancel()
+					} else {
+						go func(tokenRowID string, out OutgoingEmail) {
+							ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
+							defer cancel()
+							if sendErr := h.sendTransactionalEmail(ctx, out); sendErr != nil {
+								_, _ = h.db.Exec(`DELETE FROM AuthEmailToken WHERE id = ?`, tokenRowID)
+							}
+						}(tokID, msg)
+					}
 				}
 			}
 		}

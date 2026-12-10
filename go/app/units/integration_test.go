@@ -1275,8 +1275,49 @@ func TestEmailVerificationAndPasswordResetFlow(t *testing.T) {
 	if wOldSess := env.req("GET", "/api/user/sync", nil, cookie, nil); wOldSess.Code != http.StatusUnauthorized {
 		t.Fatalf("old session cookie after reset expected 401, got %d", wOldSess.Code)
 	}
-	// New password login works!
-	if wNewLogin := env.req("POST", "/api/auth/login", map[string]any{"email": "verifuser@example.com", "password": "FreshResetPass99!"}, nil, nil); wNewLogin.Code != http.StatusOK {
+	// New password login works and emits Cache-Control: no-store!
+	wNewLogin := env.req("POST", "/api/auth/login", map[string]any{"email": "verifuser@example.com", "password": "FreshResetPass99!"}, nil, nil)
+	if wNewLogin.Code != http.StatusOK {
 		t.Fatalf("login with reset password expected 200, got %d: %s", wNewLogin.Code, wNewLogin.Body.String())
+	}
+	if !strings.Contains(wNewLogin.Header().Get("Cache-Control"), "no-store") {
+		t.Fatalf("login expected Cache-Control: no-store, got %q", wNewLogin.Header().Get("Cache-Control"))
+	}
+	newSessCookie := extractSessionCookie(wNewLogin)
+
+	// 5. Security regression: active reset token MUST be revoked when user changes password via /change-password.
+	wForgot2 := env.req("POST", "/api/auth/forgot-password", map[string]any{"email": "verifuser@example.com"}, nil, nil)
+	if wForgot2.Code != http.StatusOK || len(sent) != 4 {
+		t.Fatalf("second forgot-password expected 200 + 4th email, got %d sent=%d", wForgot2.Code, len(sent))
+	}
+	rIdx2 := strings.Index(sent[3].Text, "/reset-password?token=")
+	resetToken2 := strings.Fields(sent[3].Text[rIdx2+len("/reset-password?token="):])[0]
+
+	wChg := env.req("POST", "/api/auth/change-password", map[string]any{
+		"currentPassword": "FreshResetPass99!",
+		"newPassword":     "ChangedActive99!",
+		"confirmPassword": "ChangedActive99!",
+	}, newSessCookie, nil)
+	if wChg.Code != http.StatusOK {
+		t.Fatalf("change-password expected 200, got %d: %s", wChg.Code, wChg.Body.String())
+	}
+	// Pending resetToken2 must now be revoked!
+	wStaleReset := env.req("POST", "/api/auth/reset-password", map[string]any{
+		"token":           resetToken2,
+		"newPassword":     "AttackerHijack99!",
+		"confirmPassword": "AttackerHijack99!",
+	}, nil, nil)
+	if wStaleReset.Code != http.StatusBadRequest {
+		t.Fatalf("stale reset token after change-password expected 400, got %d", wStaleReset.Code)
+	}
+
+	// 6. Security regression: upstream mailer failure in forgot-password must NOT leak a 502 account oracle.
+	restoreErr := authapi.SetEmailSenderForTest(func(_ context.Context, _ authapi.OutgoingEmail) error {
+		return io.ErrUnexpectedEOF
+	})
+	defer restoreErr()
+	wOracle := env.req("POST", "/api/auth/forgot-password", map[string]any{"email": "verifuser@example.com"}, nil, nil)
+	if wOracle.Code != http.StatusOK {
+		t.Fatalf("forgot-password on upstream mailer failure expected anti-oracle 200, got %d", wOracle.Code)
 	}
 }

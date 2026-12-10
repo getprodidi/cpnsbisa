@@ -111,10 +111,18 @@ func (h *Handler) handleChangePassword(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	if _, err := h.db.Exec(`UPDATE User SET passwordHash = ?, updatedAt = ? WHERE id = ?`, newHash, db.NowMillis(), user.ID); err != nil {
+	nowMs := db.NowMillis()
+	if _, err := h.db.Exec(`UPDATE User SET passwordHash = ?, updatedAt = ? WHERE id = ?`, newHash, nowMs, user.ID); err != nil {
 		httpx.WriteError(w, h.sec, http.StatusInternalServerError, "Gagal menyimpan kata sandi baru. Coba lagi.")
 		return
 	}
+
+	// Revoke any pending reset-password links now that the user actively changed their password.
+	h.ensureEmailAuthSchema()
+	_, _ = h.db.Exec(`
+		UPDATE AuthEmailToken SET consumedAt = ?
+		WHERE userId = ? AND purpose = ? AND consumedAt IS NULL
+	`, nowMs, user.ID, purposeResetPassword)
 
 	ratelimit.Reset(failKey)
 

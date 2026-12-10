@@ -183,7 +183,7 @@ func (h *Handler) handleLogin(w http.ResponseWriter, r *http.Request) {
 			"role":  role,
 		},
 		"needsOnboarding": needsOnboarding,
-	}, nil)
+	}, map[string]string{"Cache-Control": "no-store", "Pragma": "no-cache"})
 }
 
 func (h *Handler) handleRegister(w http.ResponseWriter, r *http.Request) {
@@ -308,7 +308,7 @@ func (h *Handler) handleRegister(w http.ResponseWriter, r *http.Request) {
 		},
 		"needsOnboarding":  needsOnboarding,
 		"verificationSent": verificationSent,
-	}, nil)
+	}, map[string]string{"Cache-Control": "no-store", "Pragma": "no-cache"})
 }
 
 func (h *Handler) handleLogout(w http.ResponseWriter, r *http.Request) {
@@ -323,7 +323,7 @@ func (h *Handler) handleLogout(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	h.auth.ClearSessionCookie(w, r)
-	httpx.WriteJSON(w, h.sec, http.StatusOK, map[string]bool{"ok": true}, nil)
+	httpx.WriteJSON(w, h.sec, http.StatusOK, map[string]bool{"ok": true}, map[string]string{"Cache-Control": "no-store", "Pragma": "no-cache"})
 }
 
 func (h *Handler) handleProfile(w http.ResponseWriter, r *http.Request) {
@@ -406,5 +406,5 @@ func (h *Handler) handleProfile(w http.ResponseWriter, r *http.Request) {
 			"targetFormasiId":      validFormasiID,
 			"dailyTargetQuestions": dailyTarget,
 		},
-	}, nil)
+	}, map[string]string{"Cache-Control": "no-store", "Pragma": "no-cache"})
 }

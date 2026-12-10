@@ -1166,8 +1166,10 @@ func (h *Handler) handleUsers(w http.ResponseWriter, r *http.Request) {
 				httpx.WriteError(w, h.sec, http.StatusInternalServerError, "Gagal memperbarui akun.")
 				return
 			}
-			_, _ = h.db.Exec(`UPDATE User SET passwordHash = ?, updatedAt = ? WHERE id = ?`, hash, db.NowMillis(), userID)
-			httpx.WriteJSON(w, h.sec, http.StatusOK, map[string]any{"ok": true, "message": "Kata sandi berhasil direset."}, nil)
+			nowMs := db.NowMillis()
+			_, _ = h.db.Exec(`UPDATE User SET passwordHash = ?, updatedAt = ? WHERE id = ?`, hash, nowMs, userID)
+			_, _ = h.db.Exec(`UPDATE AuthEmailToken SET consumedAt = ? WHERE userId = ? AND purpose = 'RESET_PASSWORD' AND consumedAt IS NULL`, nowMs, userID)
+			httpx.WriteJSON(w, h.sec, http.StatusOK, map[string]any{"ok": true, "message": "Kata sandi berhasil direset."}, map[string]string{"Cache-Control": "no-store"})
 			return
 		}
 		if action == "toggleRole" {

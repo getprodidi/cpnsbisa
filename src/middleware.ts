@@ -17,6 +17,16 @@ export function middleware(req: NextRequest) {
   }
 
   if (!req.nextUrl.pathname.startsWith("/api/")) {
+    if (
+      req.nextUrl.pathname === "/verify-email" ||
+      req.nextUrl.pathname === "/reset-password"
+    ) {
+      const res = NextResponse.next();
+      res.headers.set("Cache-Control", "no-store, no-cache, must-revalidate");
+      res.headers.set("Pragma", "no-cache");
+      res.headers.set("Referrer-Policy", "no-referrer");
+      return res;
+    }
     return NextResponse.next();
   }
 
