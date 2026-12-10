@@ -60,8 +60,8 @@ export function SiteFooter() {
                 href="/"
                 className="inline-flex items-center gap-2.5 min-h-[44px] group"
               >
-                <span className="w-9 h-9 rounded-xl bg-[#131C19] border border-[#243630] inline-flex items-center justify-center shrink-0 group-hover:border-[#5EEAD4]/60 transition-colors">
-                  <CpnsLogoMark className="w-6 h-6 text-[#5EEAD4]" />
+                <span className="w-9 h-9 rounded-xl bg-[#0C100F] border border-[#243630] inline-flex items-center justify-center shrink-0 group-hover:border-[#5EEAD4]/60 transition-colors">
+                  <CpnsLogoMark className="w-6 h-6" surface="dark" />
                 </span>
                 <span className="text-base font-extrabold tracking-tight text-[#F2F7F4]">
                   CPNS<span className="text-[#6EE0CC]">bisa!</span>

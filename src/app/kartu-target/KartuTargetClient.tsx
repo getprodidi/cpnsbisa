@@ -465,12 +465,12 @@ function drawTargetCard({
   const markSize = isStory ? 50 : 42;
   if (brandImg) {
     drawRoundedRect(ctx, innerX, y, markSize, markSize, 12);
-    ctx.fillStyle = isMidnight ? "#132923" : "#0F6855";
+    ctx.fillStyle = isMidnight ? "#132923" : "#0C100F";
     ctx.fill();
     drawContainedImage(ctx, brandImg, innerX + markSize / 2, y + markSize / 2, markSize * 0.78);
   } else {
     drawRoundedRect(ctx, innerX, y, markSize, markSize, 12);
-    ctx.fillStyle = "#0F6855";
+    ctx.fillStyle = "#0C100F";
     ctx.fill();
   }
 

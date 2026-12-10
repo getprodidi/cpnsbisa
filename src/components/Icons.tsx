@@ -45,41 +45,64 @@ interface IconProps {
 
 interface LogoMarkProps extends IconProps {
   variant?: "default" | "badge";
+  surface?: "auto" | "light" | "dark";
 }
 
 export function CpnsLogoMark({
   className = "w-8 h-8",
   variant = "default",
+  surface = "auto",
 }: LogoMarkProps) {
-  const shieldContent = (
+  const topFill =
+    surface === "dark"
+      ? "fill-[#5EEAD4]"
+      : surface === "light"
+        ? "fill-[#0D9488]"
+        : "fill-[#0D9488] dark:fill-[#5EEAD4]";
+  const bottomFill =
+    surface === "dark"
+      ? "fill-[#17967B]"
+      : surface === "light"
+        ? "fill-[#117560]"
+        : "fill-[#117560] dark:fill-[#17967B]";
+  const wingFill =
+    surface === "dark"
+      ? "fill-[#FAF9F5]"
+      : surface === "light"
+        ? "fill-[#0C100F]"
+        : "fill-[#0C100F] dark:fill-[#FAF9F5]";
+
+  const prismaContent = (
     <>
-      <path d="M11.6 14.8V22.4" stroke="#2DD4BF" strokeWidth="2.1" strokeLinecap="round" />
-      <circle cx="11.6" cy="22.8" r="2.2" fill="#2DD4BF" />
-      <path d="M10.4 24.4H12.8L14.3 31.8H8.9L10.4 24.4Z" fill="#2DD4BF" />
-      <path d="M32 5.5L6.5 15.8L15.5 19.4V25.8L32 20.6V5.5Z" fill="#0B4F40" />
-      <path d="M32 5.5L57.5 15.8L48.5 19.4V25.8L32 20.6V5.5Z" fill="#117560" />
-      <path d="M15.5 29L32 23.8V59.5C22.8 56.2 15.5 50.2 15.5 40.8V29Z" fill="#0B4F40" />
-      <path d="M32 23.8L48.5 29V40.8C48.5 50.2 41.2 56.2 32 59.5V23.8Z" fill="#117560" />
-      <path d="M32 23.8L48.5 29L32 45.2V23.8Z" fill="#2DD4BF" />
-      <path
-        d="M21 41.2L24.5 37.7L31.2 44.4L47.4 28.65L48.5 29V34L31.2 51.2L21 41.2Z"
-        fill="#FFFFFF"
-      />
+      <path d="M10.1 17.6L18.8 9L27.4 17.6V34.9L10.1 17.6Z" className={topFill} />
+      <path d="M4.4 34.9L13 26.2L27.4 40.6V57.9L4.4 34.9Z" className={bottomFill} />
+      <path d="M31.7 57.9V32L57.6 6.1V32L31.7 57.9Z" className={wingFill} />
     </>
   );
 
   if (variant === "badge") {
     return (
       <svg className={className} viewBox="0 0 64 64" fill="none" aria-hidden="true">
-        <rect width="64" height="64" rx="14" fill="#FAF9F5" />
-        <g transform="translate(4.5, 4.2) scale(0.86)">{shieldContent}</g>
+        <rect
+          width="64"
+          height="64"
+          rx="14"
+          className={
+            surface === "dark"
+              ? "fill-[#0C100F]"
+              : surface === "light"
+                ? "fill-[#FAF9F5]"
+                : "fill-[#FAF9F5] dark:fill-[#0C100F]"
+          }
+        />
+        <g transform="translate(7.2, 6.8) scale(0.78)">{prismaContent}</g>
       </svg>
     );
   }
 
   return (
     <svg className={className} viewBox="0 0 64 64" fill="none" aria-hidden="true">
-      {shieldContent}
+      {prismaContent}
     </svg>
   );
 }

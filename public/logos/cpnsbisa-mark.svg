@@ -1,24 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" role="img" aria-label="CPNSbisa! Logo">
-  <defs>
-    <clipPath id="cpns-shield-mark">
-      <path d="M15.5 29L32 23.8L48.5 29V40.8C48.5 50.2 41.2 56.2 32 59.5C22.8 56.2 15.5 50.2 15.5 40.8V29Z" />
-    </clipPath>
-  </defs>
-
-  <!-- Mortarboard Tassel with rounded bead (left) -->
-  <path d="M11.6 14.8V22.4" stroke="#2DD4BF" stroke-width="2.1" stroke-linecap="round" />
-  <circle cx="11.6" cy="22.8" r="2.2" fill="#2DD4BF" />
-  <path d="M10.4 24.4H12.8L14.3 31.8H8.9L10.4 24.4Z" fill="#2DD4BF" />
-
-  <!-- Mortarboard Cap (deep forest emerald & primary teal) -->
-  <path d="M32 5.5L6.5 15.8L15.5 19.4V25.8L32 20.6V5.5Z" fill="#0B4F40" />
-  <path d="M32 5.5L57.5 15.8L48.5 19.4V25.8L32 20.6V5.5Z" fill="#117560" />
-
-  <!-- Shield Body with luminous mint facet & clean slicing checkmark -->
-  <g clip-path="url(#cpns-shield-mark)">
-    <rect x="15" y="23" width="17" height="37" fill="#0B4F40" />
-    <rect x="32" y="23" width="17" height="37" fill="#117560" />
-    <path d="M32 23.8L48.5 29L32 45.2V23.8Z" fill="#2DD4BF" />
-    <path d="M21 41.2L24.5 37.7L31.2 44.4L49.5 26.8V33L31.2 51.2L21 41.2Z" fill="#FFFFFF" />
-  </g>
+  <path d="M10.1 17.6L18.8 9L27.4 17.6V34.9L10.1 17.6Z" fill="#0D9488" />
+  <path d="M4.4 34.9L13 26.2L27.4 40.6V57.9L4.4 34.9Z" fill="#117560" />
+  <path d="M31.7 57.9V32L57.6 6.1V32L31.7 57.9Z" fill="#0C100F" />
 </svg>

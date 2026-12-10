@@ -27,16 +27,17 @@ export default function OpenGraphImage() {
                 width: "56px",
                 height: "56px",
                 borderRadius: "16px",
-                background: "#0a1f1b",
-                color: "#5EEAD4",
+                background: "#0C100F",
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
-                fontSize: "28px",
-                fontWeight: 900,
               }}
             >
-              C!
+              <svg width="38" height="38" viewBox="0 0 64 64" fill="none">
+                <path d="M10.1 17.6L18.8 9L27.4 17.6V34.9L10.1 17.6Z" fill="#5EEAD4" />
+                <path d="M4.4 34.9L13 26.2L27.4 40.6V57.9L4.4 34.9Z" fill="#17967B" />
+                <path d="M31.7 57.9V32L57.6 6.1V32L31.7 57.9Z" fill="#FAF9F5" />
+              </svg>
             </div>
             <div style={{ display: "flex", fontSize: "34px", fontWeight: 900, letterSpacing: "-0.02em" }}>
               <span>CPNS</span>
@@ -64,13 +65,13 @@ export default function OpenGraphImage() {
             <span style={{ color: "#117560" }}>Lulus CPNS lebih siap.</span>
           </div>
           <div style={{ fontSize: "26px", color: "#182723", lineHeight: 1.4 }}>
-            Tryout Akbar SKD 110 Soal, Mini Drill TWK/TIU/TKP, 22 Formasi SKB, 43 Modul Rangkuman &amp; Pembahasan Resmi.
+            Tryout Akbar SKD 110 Soal, Mini Drill TWK/TIU/TKP, 23 Formasi SKB, 48 Modul Rangkuman &amp; Pembahasan Resmi.
           </div>
         </div>
 
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
           <div style={{ display: "flex", gap: "16px" }}>
-            {["TWK • TIU • TKP", "22 Formasi SKB", "43 Modul Materi"].map((pill) => (
+            {["TWK • TIU • TKP", "23 Formasi SKB", "48 Modul Materi"].map((pill) => (
               <div
                 key={pill}
                 style={{

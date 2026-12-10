@@ -39,16 +39,17 @@ export function renderFeatureOgImage(opts: FeatureOgOptions) {
                 width: "52px",
                 height: "52px",
                 borderRadius: "14px",
-                background: "#117560",
-                color: "#FFFFFF",
+                background: "#0C100F",
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
-                fontSize: "26px",
-                fontWeight: 900,
               }}
             >
-              C!
+              <svg width="34" height="34" viewBox="0 0 64 64" fill="none">
+                <path d="M10.1 17.6L18.8 9L27.4 17.6V34.9L10.1 17.6Z" fill="#5EEAD4" />
+                <path d="M4.4 34.9L13 26.2L27.4 40.6V57.9L4.4 34.9Z" fill="#17967B" />
+                <path d="M31.7 57.9V32L57.6 6.1V32L31.7 57.9Z" fill="#FAF9F5" />
+              </svg>
             </div>
             <div
               style={{

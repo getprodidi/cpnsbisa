@@ -185,7 +185,7 @@ export default async function CertificatePage({
                 {/* Header */}
                 <header className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4 pb-4 border-b border-[#E5E3DB]">
                   <div className="flex items-center gap-3">
-                    <CpnsLogoMark className="w-10 h-10 shrink-0" />
+                    <CpnsLogoMark className="w-10 h-10 shrink-0" surface="light" />
                     <div>
                       <p className="text-lg font-extrabold tracking-tight text-[#101A17] leading-tight">
                         CPNSbisa!
