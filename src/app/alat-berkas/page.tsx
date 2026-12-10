@@ -11,13 +11,13 @@ import { AlatBerkasClient, type AlatBerkasTabId } from "./AlatBerkasClient";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Alat Berkas SSCASN CPNS 2026: Kompres Pasfoto, Cek PDF, Simulasi e-Meterai & Generator Surat",
+  title: "Alat Berkas SSCASN CPNS 2026: Kompres Pasfoto, Simulasi e-Meterai & Generator Surat",
   description:
-    "Kompres pasfoto 3x4 dan 4x6 ke bawah 200 KB, ganti background merah/biru/putih, cek validitas & enkripsi PDF, simulasi posisi e-Meterai & TTD anti-TMS, dan buat PDF Surat Lamaran 100% lokal di browser.",
+    "Kompres pasfoto 3x4 dan 4x6 ke bawah 200 KB, ganti background merah/biru/putih, simulasi posisi e-Meterai & TTD anti-TMS, dan buat PDF Surat Lamaran 100% lokal di browser.",
   alternates: { canonical: "/alat-berkas" },
 };
 
-const VALID_TABS: readonly AlatBerkasTabId[] = ["image", "pdf", "bg-foto", "surat-pdf", "emeterai"];
+const VALID_TABS: readonly AlatBerkasTabId[] = ["image", "bg-foto", "surat-pdf", "emeterai"];
 
 export default async function AlatBerkasPage({
   searchParams,
@@ -37,12 +37,12 @@ export default async function AlatBerkasPage({
               Anti-TMS • 100% privat di browser
             </p>
             <h2 className="font-editorial text-xl sm:text-2xl font-bold tracking-[-0.015em]">
-              Alat Cek &amp; Kompres Berkas SSCASN 2026
+              Alat Berkas &amp; Pasfoto SSCASN 2026
             </h2>
             <p className="text-xs sm:text-sm text-[#3B4A45] dark:text-[#B3C3BC] max-w-2xl">
               Crop dan kompres pasfoto 3x4 / 4x6 ke bawah 200 KB, ganti background merah/biru/putih,
-              validasi ukuran PDF, serta buat PDF Surat Lamaran dan Surat Pernyataan 5 Poin BKN
-              langsung di browser.
+              cek posisi e-Meterai &amp; TTD, serta buat PDF Surat Lamaran dan Surat Pernyataan 5
+              Poin BKN langsung di browser.
             </p>
           </section>
           <AlatBerkasClient initialTab={initialTab} />
@@ -56,9 +56,9 @@ export default async function AlatBerkasPage({
       <JsonLd
         data={[
           buildWebAppJsonLd({
-            name: "Alat Cek & Kompres Berkas SSCASN CPNS 2026",
+            name: "Alat Berkas & Pasfoto SSCASN CPNS 2026",
             description:
-              "Kompres pasfoto 3x4 dan 4x6 ke bawah 200 KB, ganti latar merah/biru/putih, dan cek validitas PDF dokumen pendaftaran SSCASN CPNS 2026 100% lokal di browser.",
+              "Kompres pasfoto 3x4 dan 4x6 ke bawah 200 KB, ganti latar merah/biru/putih, simulasi posisi e-Meterai, dan buat surat lamaran SSCASN CPNS 2026 100% lokal di browser.",
             path: "/alat-berkas",
             category: "UtilitiesApplication",
           }),
@@ -83,12 +83,12 @@ export default async function AlatBerkasPage({
               Anti-TMS • Gratis tanpa login
             </p>
             <h1 className="font-editorial text-3xl sm:text-[42px] font-bold tracking-[-0.02em] leading-[1.12] text-[#101A17] dark:text-[#F2F7F4]">
-              Alat Cek &amp; Kompres Berkas SSCASN 2026
+              Alat Berkas &amp; Pasfoto SSCASN 2026
             </h1>
             <p className="text-[15.5px] sm:text-base text-[#3B4A45] dark:text-[#B3C3BC] leading-[1.72] max-w-[60ch]">
-              Rapikan pasfoto 3x4 / 4x6 (&le; 200 KB), ganti latar merah/biru/putih, cek kelayakan
-              PDF, dan buat PDF Surat Lamaran serta Surat Pernyataan 5 Poin CPNS 2026. Diproses 100%
-              langsung di perangkat kamu.
+              Rapikan pasfoto 3x4 / 4x6 (&le; 200 KB), ganti latar merah/biru/putih, simulasi posisi
+              e-Meterai &amp; TTD, dan buat PDF Surat Lamaran serta Surat Pernyataan 5 Poin CPNS
+              2026. Diproses 100% langsung di perangkat kamu.
             </p>
           </div>
         </div>

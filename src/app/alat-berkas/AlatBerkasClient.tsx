@@ -2,12 +2,12 @@
 
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
-import { IconBook, IconShield, IconUpload } from "@/components/Icons";
+import { IconShield, IconUpload } from "@/components/Icons";
 import { PasfotoBgTool } from "./PasfotoBgTool";
 import { SuratCpnsGenerator } from "./SuratCpnsGenerator";
 import { EMeteraiOverlayTool } from "./EMeteraiOverlayTool";
 
-export type AlatBerkasTabId = "image" | "pdf" | "bg-foto" | "surat-pdf" | "emeterai";
+export type AlatBerkasTabId = "image" | "bg-foto" | "surat-pdf" | "emeterai";
 
 type ImagePresetId = "pasfoto-3x4" | "pasfoto-4x6" | "ktp-swafoto" | "scan-jpg";
 
@@ -59,54 +59,6 @@ const IMAGE_PRESETS: ImagePreset[] = [
     targetHeight: null,
   },
 ];
-
-interface PdfRule {
-  id: string;
-  label: string;
-  maxKb: number;
-  note: string;
-}
-
-const PDF_RULES: PdfRule[] = [
-  {
-    id: "ijazah",
-    label: "Ijazah & Akreditasi / Serdik",
-    maxKb: 1000,
-    note: "Batas umum SSCASN: maksimal 1.000 KB (1 MB), format PDF asli bukan foto buram.",
-  },
-  {
-    id: "transkrip",
-    label: "Transkrip Nilai Asli",
-    maxKb: 1000,
-    note: "Gabungkan seluruh halaman transkrip dalam 1 file PDF, maksimal 1.000 KB.",
-  },
-  {
-    id: "surat",
-    label: "Surat Lamaran & Surat Pernyataan (e-Meterai)",
-    maxKb: 1000,
-    note: "Pastikan e-Meterai menempel rapi dan tidak menimpa tanda tangan, maks 1.000 KB.",
-  },
-  {
-    id: "pendukung",
-    label: "Dokumen Syarat Khusus (STR / TOEFL / Akreditasi)",
-    maxKb: 800,
-    note: "Beberapa instansi membatasi dokumen pendukung maksimal 800 KB.",
-  },
-];
-
-interface PdfCheckResult {
-  name: string;
-  sizeBytes: number;
-  sizeKb: number;
-  isValidPdfHeader: boolean;
-  pdfVersion: string | null;
-  isEncrypted: boolean;
-  hasDigitalSignature: boolean;
-  estimatedPages: number | null;
-  isPassSize: boolean;
-  maxKb: number;
-  ruleLabel: string;
-}
 
 function formatKb(bytes: number): string {
   const kb = bytes / 1024;
@@ -194,18 +146,9 @@ export function AlatBerkasClient({
     };
   }, []);
 
-  // PDF Checker State
-  const [pdfRuleId, setPdfRuleId] = useState<string>("ijazah");
-  const [pdfResults, setPdfResults] = useState<PdfCheckResult[]>([]);
-
   const preset = useMemo(
     () => IMAGE_PRESETS.find((p) => p.id === presetId) ?? IMAGE_PRESETS[0],
     [presetId]
-  );
-
-  const activePdfRule = useMemo(
-    () => PDF_RULES.find((r) => r.id === pdfRuleId) ?? PDF_RULES[0],
-    [pdfRuleId]
   );
 
   async function processLoadedImage(
@@ -332,57 +275,6 @@ export function AlatBerkasClient({
     a.click();
   }
 
-  async function handlePdfFiles(files: FileList | null) {
-    if (!files || files.length === 0) return;
-    const rule = activePdfRule;
-    const checks: PdfCheckResult[] = [];
-
-    for (const file of Array.from(files).slice(0, 10)) {
-      let isValidPdfHeader = false;
-      let pdfVersion: string | null = null;
-      let isEncrypted = false;
-      let hasDigitalSignature = false;
-      let estimatedPages: number | null = null;
-
-      try {
-        const inspectBytes = Math.min(file.size, 8 * 1024 * 1024);
-        const buf = await file.slice(0, inspectBytes).arrayBuffer();
-        const text = new TextDecoder("latin1").decode(buf);
-        const headMatch = text.slice(0, 16).match(/^%PDF-(\d+\.\d+)/);
-        isValidPdfHeader = Boolean(headMatch);
-        pdfVersion = headMatch ? headMatch[1] : null;
-
-        if (isValidPdfHeader) {
-          isEncrypted = /\/Encrypt\b/.test(text);
-          hasDigitalSignature =
-            /\/Type\s*\/Sig\b/.test(text) ||
-            (/\/ByteRange\s*\[/.test(text) && /\/Contents\s*</.test(text));
-          const pageMatches = text.match(/\/Type\s*\/Page\b(?!s)/g);
-          estimatedPages = pageMatches && pageMatches.length > 0 ? pageMatches.length : null;
-        }
-      } catch {
-        isValidPdfHeader = false;
-      }
-
-      const sizeKb = Math.ceil(file.size / 1024);
-      checks.push({
-        name: file.name,
-        sizeBytes: file.size,
-        sizeKb,
-        isValidPdfHeader,
-        pdfVersion,
-        isEncrypted,
-        hasDigitalSignature,
-        estimatedPages,
-        isPassSize: sizeKb <= rule.maxKb,
-        maxKb: rule.maxKb,
-        ruleLabel: rule.label,
-      });
-    }
-
-    setPdfResults((prev) => [...checks, ...prev].slice(0, 15));
-  }
-
   const isOutputUnderLimit = outSize !== null && outSize <= preset.maxKb * 1024;
 
   return (
@@ -390,8 +282,9 @@ export function AlatBerkasClient({
       {/* Privacy Assurance Banner */}
       <div className="rounded-2xl bg-[#DCFCE7] dark:bg-emerald-950/40 border border-emerald-300 dark:border-emerald-800 px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
         <div className="text-xs sm:text-sm font-bold text-[#14532D] dark:text-emerald-200">
-          100% Privat &amp; Aman: Seluruh kompresi pasfoto dan pengecekan PDF berjalan langsung di
-          browser kamu. File KTP/Ijazah TIDAK pernah diunggah ke server mana pun.
+          100% Privat &amp; Aman: Seluruh kompresi pasfoto, ganti latar, generator surat, dan
+          simulasi e-Meterai berjalan langsung di browser kamu. File pribadi TIDAK pernah diunggah
+          ke server mana pun.
         </div>
         <Link
           href="/checklist"
@@ -423,19 +316,6 @@ export function AlatBerkasClient({
         <button
           type="button"
           role="tab"
-          aria-selected={activeTab === "pdf"}
-          onClick={() => setActiveTab("pdf")}
-          className={`w-full sm:w-auto min-h-[44px] px-4 rounded-xl text-xs sm:text-sm font-semibold transition-colors text-left sm:text-center border ${
-            activeTab === "pdf"
-              ? "bg-[#117560] dark:bg-[#5EEAD4] text-white dark:text-[#0C100F] border-[#117560] dark:border-[#5EEAD4]"
-              : "bg-white dark:bg-[#131917] border-[#E5E3DB] dark:border-[#25302C] text-[#3B4A45] dark:text-[#D8E2DD] hover:border-[#117560]"
-          }`}
-        >
-          2. Cek Validitas PDF
-        </button>
-        <button
-          type="button"
-          role="tab"
           aria-selected={activeTab === "bg-foto"}
           onClick={() => setActiveTab("bg-foto")}
           className={`w-full sm:w-auto min-h-[44px] px-4 rounded-xl text-xs sm:text-sm font-semibold transition-colors text-left sm:text-center border ${
@@ -444,7 +324,7 @@ export function AlatBerkasClient({
               : "bg-white dark:bg-[#131917] border-[#E5E3DB] dark:border-[#25302C] text-[#3B4A45] dark:text-[#D8E2DD] hover:border-[#117560]"
           }`}
         >
-          3. Ganti Background Pasfoto
+          2. Ganti Background Pasfoto
         </button>
         <button
           type="button"
@@ -457,7 +337,7 @@ export function AlatBerkasClient({
               : "bg-white dark:bg-[#131917] border-[#E5E3DB] dark:border-[#25302C] text-[#3B4A45] dark:text-[#D8E2DD] hover:border-[#117560]"
           }`}
         >
-          4. Generator Surat CPNS (PDF)
+          3. Generator Surat CPNS (PDF)
         </button>
         <button
           type="button"
@@ -470,7 +350,7 @@ export function AlatBerkasClient({
               : "bg-white dark:bg-[#131917] border-[#E5E3DB] dark:border-[#25302C] text-[#3B4A45] dark:text-[#D8E2DD] hover:border-[#117560]"
           }`}
         >
-          5. Cek Posisi e-Meterai &amp; TTD
+          4. Cek Posisi e-Meterai &amp; TTD
         </button>
       </div>
 
@@ -678,173 +558,13 @@ export function AlatBerkasClient({
         </div>
       )}
 
-      {/* TAB 2: PDF VALIDATOR SSCASN */}
-      {activeTab === "pdf" && (
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
-          <section className="lg:col-span-5 bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] rounded-2xl p-5 space-y-4">
-            <div>
-              <h2 className="text-base font-extrabold">Cek Validitas &amp; Ukuran PDF SSCASN</h2>
-              <p className="text-xs text-[#3B4A45] dark:text-slate-400 mt-0.5">
-                Pastikan file PDF tidak korup (header %PDF valid) dan tidak melewati batas KB portal
-                SSCASN agar terhindar dari gagal unggah / TMS.
-              </p>
-            </div>
-
-            <div className="space-y-2">
-              <label htmlFor="pdf-rule-select" className="text-xs font-extrabold block">
-                Jenis Dokumen SSCASN
-              </label>
-              <select
-                id="pdf-rule-select"
-                value={pdfRuleId}
-                onChange={(e) => setPdfRuleId(e.target.value)}
-                className="w-full min-h-[44px] py-2.5 px-3 rounded-xl bg-[#FAF9F5] dark:bg-[#131917] border border-[#7B8C84] dark:border-[#62786F] text-sm font-bold"
-              >
-                {PDF_RULES.map((r) => (
-                  <option key={r.id} value={r.id}>
-                    {r.label} (Maks {r.maxKb} KB)
-                  </option>
-                ))}
-              </select>
-              <p className="text-xs text-[#3B4A45] dark:text-slate-400 leading-relaxed">
-                {activePdfRule.note}
-              </p>
-            </div>
-
-            <label
-              htmlFor="sscasn-pdf-input"
-              className="block w-full cursor-pointer rounded-2xl border-2 border-dashed border-[#117560]/50 hover:border-[#117560] bg-[#FAF9F5] dark:bg-[#0C100F] p-6 text-center transition-colors"
-            >
-              <div className="w-10 h-10 mx-auto mb-2 rounded-xl bg-[#EBF3EF] dark:bg-[#172420] text-[#117560] dark:text-[#5EEAD4] flex items-center justify-center" aria-hidden="true">
-                <IconBook className="w-5 h-5" />
-              </div>
-              <p className="text-sm font-extrabold text-[#117560] dark:text-[#5EEAD4]">
-                Pilih 1 atau Beberapa File PDF untuk Dicek
-              </p>
-              <p className="text-xs text-[#3B4A45] dark:text-slate-400 mt-1">
-                Cek instan tanpa upload ke internet (100% lokal di perangkatmu)
-              </p>
-              <input
-                id="sscasn-pdf-input"
-                type="file"
-                accept="application/pdf,.pdf"
-                multiple
-                onChange={(e) => handlePdfFiles(e.target.files)}
-                className="sr-only"
-              />
-            </label>
-          </section>
-
-          <section className="lg:col-span-7 bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] rounded-2xl p-5 space-y-4">
-            <div className="flex items-center justify-between gap-2">
-              <h3 className="text-base font-extrabold">Hasil Pengecekan Berkas PDF</h3>
-              {pdfResults.length > 0 && (
-                <button
-                  type="button"
-                  onClick={() => setPdfResults([])}
-                  className="text-xs font-bold text-slate-500 hover:text-red-500"
-                >
-                  Bersihkan Daftar
-                </button>
-              )}
-            </div>
-
-            {pdfResults.length === 0 ? (
-              <div className="rounded-xl bg-[#FAF9F5] dark:bg-[#0C100F] border border-[#E5E3DB] dark:border-[#25302C] p-8 text-center space-y-2">
-                <p className="text-sm font-bold">Belum ada file PDF dicek.</p>
-                <p className="text-xs text-[#3B4A45] dark:text-slate-400">
-                  Pilih file PDF Ijazah, Transkrip, Surat Lamaran, atau Akreditasi kamu untuk cek
-                  status kelayakan SSCASN secara instan.
-                </p>
-              </div>
-            ) : (
-              <div className="space-y-3">
-                {pdfResults.map((res, idx) => {
-                  const ok = res.isValidPdfHeader && res.isPassSize && !res.isEncrypted;
-                  return (
-                    <div
-                      key={`${res.name}-${idx}`}
-                      className={`rounded-xl p-4 border space-y-2 ${
-                        ok
-                          ? "bg-[#DCFCE7]/50 dark:bg-emerald-950/30 border-emerald-300 dark:border-emerald-800"
-                          : "bg-[#FEE2E2]/60 dark:bg-rose-950/30 border-rose-300 dark:border-rose-800"
-                      }`}
-                    >
-                      <div className="flex flex-wrap items-center justify-between gap-2">
-                        <span className="text-sm font-extrabold break-all">{res.name}</span>
-                        <span
-                          className={`px-2.5 py-0.5 rounded-md text-xs font-extrabold ${
-                            ok ? "bg-[#15803D] text-white" : "bg-[#B91C1C] text-white"
-                          }`}
-                        >
-                          {ok ? "✓ SIAP UPLOAD" : "✕ PERLU PERBAIKAN"}
-                        </span>
-                      </div>
-                      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-semibold text-[#3B4A45] dark:text-slate-300">
-                        <span>Kategori: {res.ruleLabel}</span>
-                        <span className="tabular-nums">
-                          Ukuran: <strong>{formatKb(res.sizeBytes)}</strong> (Maks {res.maxKb} KB)
-                        </span>
-                        <span>
-                          Header PDF:{" "}
-                          <strong className={res.isValidPdfHeader ? "text-emerald-700 dark:text-emerald-400" : "text-rose-600"}>
-                            {res.isValidPdfHeader ? `Valid (%PDF-${res.pdfVersion ?? "?"})` : "Tidak Valid / Bukan PDF Asli"}
-                          </strong>
-                        </span>
-                        {res.estimatedPages !== null && (
-                          <span className="tabular-nums">
-                            Estimasi Halaman: <strong>{res.estimatedPages} hal.</strong>
-                          </span>
-                        )}
-                        <span>
-                          Enkripsi / Password:{" "}
-                          <strong className={res.isEncrypted ? "text-rose-600 dark:text-rose-400" : "text-emerald-700 dark:text-emerald-400"}>
-                            {res.isEncrypted ? "Terkunci Password" : "Bebas Password"}
-                          </strong>
-                        </span>
-                      </div>
-                      {res.hasDigitalSignature && (
-                        <div className="rounded-lg bg-purple-100/80 dark:bg-purple-950/50 border border-purple-300 dark:border-purple-800 px-3 py-2 text-xs font-bold text-purple-900 dark:text-purple-200">
-                          Terdeteksi Sertifikat Digital / e-Meterai di dalam PDF. Jangan edit atau
-                          kompres ulang file ini agar sertifikat elektroniknya tidak menjadi invalid.
-                        </div>
-                      )}
-                      {res.isEncrypted && (
-                        <p className="text-xs font-bold text-rose-700 dark:text-rose-300 pt-1">
-                          Tips: PDF terenkripsi / terkunci password sering ditolak portal SSCASN dan
-                          gagal dibubuhi e-Meterai. Buka file lalu cetak ulang via Print to PDF
-                          tanpa password.
-                        </p>
-                      )}
-                      {!res.isPassSize && (
-                        <p className="text-xs font-bold text-rose-700 dark:text-rose-300 pt-1">
-                          Tips: File kelebihan {res.sizeKb - res.maxKb} KB. Scan ulang di resolusi
-                          150 DPI warna/grayscale atau gunakan tab Kompres JPG sebelum digabung ke
-                          PDF (lakukan sebelum menempel e-Meterai).
-                        </p>
-                      )}
-                      {!res.isValidPdfHeader && (
-                        <p className="text-xs font-bold text-rose-700 dark:text-rose-300 pt-1">
-                          Tips: Jangan hanya mengganti ekstensi .jpg menjadi .pdf secara manual.
-                          Export lewat Print to PDF agar tidak ditolak sistem SSCASN.
-                        </p>
-                      )}
-                    </div>
-                  );
-                })}
-              </div>
-            )}
-          </section>
-        </div>
-      )}
-
-      {/* TAB 3: GANTI BACKGROUND PASFOTO MERAH / BIRU / PUTIH */}
+      {/* TAB 2: GANTI BACKGROUND PASFOTO MERAH / BIRU / PUTIH */}
       {activeTab === "bg-foto" && <PasfotoBgTool />}
 
-      {/* TAB 4: GENERATOR SURAT LAMARAN & PERNYATAAN 5 POIN CPNS (PDF A4) */}
+      {/* TAB 3: GENERATOR SURAT LAMARAN & PERNYATAAN 5 POIN CPNS (PDF A4) */}
       {activeTab === "surat-pdf" && <SuratCpnsGenerator />}
 
-      {/* TAB 5: SIMULASI & CEK POSISI e-METERAI & TTD ANTI-TMS */}
+      {/* TAB 4: SIMULASI & CEK POSISI e-METERAI & TTD ANTI-TMS */}
       {activeTab === "emeterai" && <EMeteraiOverlayTool />}
     </div>
   );
