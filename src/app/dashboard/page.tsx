@@ -48,6 +48,7 @@ export default async function MemberDashboardPage() {
     activeAnnouncements,
     todayDailyQuiz,
     nasionalSchedule,
+    latestVerifyTok,
   ] = await Promise.all([
     prisma.examAttempt.findMany({
       where: { userId: user.id },
@@ -81,6 +82,13 @@ export default async function MemberDashboardPage() {
       where: { userId_quizDate: { userId: user.id, quizDate: getTodayWibIso() } },
     }),
     getCasnNasionalSchedule().catch(() => null),
+    user.emailVerifiedAt
+      ? Promise.resolve(null)
+      : prisma.authEmailToken.findFirst({
+          where: { userId: user.id, purpose: "VERIFY_EMAIL" },
+          orderBy: { createdAt: "desc" },
+          select: { createdAt: true },
+        }),
   ]);
 
   const submittedAttempts = attempts.filter((a) => a.status === "SUBMITTED");
@@ -200,6 +208,9 @@ export default async function MemberDashboardPage() {
 
   const emailVerified = Boolean(user.emailVerifiedAt);
   const emailServiceReady = Boolean(process.env.RESEND_API_KEY?.trim());
+  const verifyCooldownSec = latestVerifyTok
+    ? Math.max(0, Math.ceil((60_000 - (Date.now() - latestVerifyTok.createdAt.getTime())) / 1000))
+    : 0;
 
   return (
     <AppShell user={user} mode="member" title="Dashboard Peserta">
@@ -209,6 +220,8 @@ export default async function MemberDashboardPage() {
             email={user.email}
             emailServiceReady={emailServiceReady}
             returnPath="/dashboard"
+            initialSent={Boolean(latestVerifyTok)}
+            initialCooldownSec={verifyCooldownSec}
           />
         )}
         {/* Compact single-row announcement strip (never pushes hero or KPIs below the fold) */}

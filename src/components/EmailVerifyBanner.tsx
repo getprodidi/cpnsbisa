@@ -8,6 +8,7 @@ interface EmailVerifyBannerProps {
   emailServiceReady: boolean;
   returnPath?: string;
   initialSent?: boolean;
+  initialCooldownSec?: number;
 }
 
 export function EmailVerifyBanner({
@@ -15,6 +16,7 @@ export function EmailVerifyBanner({
   emailServiceReady,
   returnPath = "/dashboard",
   initialSent = false,
+  initialCooldownSec = 0,
 }: EmailVerifyBannerProps) {
   const router = useRouter();
   const isGmail = email.trim().toLowerCase().endsWith("@gmail.com");
@@ -22,14 +24,13 @@ export function EmailVerifyBanner({
   const [code, setCode] = useState("");
   const [sending, setSending] = useState(false);
   const [confirming, setConfirming] = useState(false);
-  const [cooldown, setCooldown] = useState(initialSent ? 45 : 0);
-  const [sentOnce, setSentOnce] = useState(initialSent);
+  const [cooldown, setCooldown] = useState(Math.max(0, Math.floor(initialCooldownSec)));
   const [verified, setVerified] = useState(false);
   const [feedback, setFeedback] = useState<{ type: "ok" | "err"; msg: string } | null>(
     initialSent
       ? {
           type: "ok",
-          msg: `Kode verifikasi 6 digit sudah dikirim ke ${email}. Cek Inbox atau folder Spam.`,
+          msg: `Email verifikasi berisi kode 6 digit sudah dikirim ke ${email}. Cek Inbox atau folder Spam.`,
         }
       : null
   );
@@ -69,9 +70,13 @@ export function EmailVerifyBanner({
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok) {
+        const retryHeader = Number(res.headers.get("Retry-After") || "0");
+        if (res.status === 429 && Number.isFinite(retryHeader) && retryHeader > 0) {
+          setCooldown(Math.min(180, Math.ceil(retryHeader)));
+        }
         setFeedback({
           type: "err",
-          msg: data.error || "Gagal mengirim kode verifikasi. Coba lagi sebentar lagi.",
+          msg: data.error || "Gagal mengirim ulang email verifikasi. Coba lagi sebentar lagi.",
         });
         return;
       }
@@ -80,7 +85,6 @@ export function EmailVerifyBanner({
         router.refresh();
         return;
       }
-      setSentOnce(true);
       setCooldown(60);
       setFeedback({
         type: "ok",
@@ -187,12 +191,10 @@ export function EmailVerifyBanner({
             className="min-h-[44px] px-4 rounded-xl bg-white hover:bg-[#F3F2EC] dark:bg-[#131917] dark:hover:bg-[#1B2320] disabled:opacity-60 border border-[#C7D1CA] dark:border-[#2C3A34] text-[#101A17] dark:text-[#F2F7F4] text-xs font-semibold transition-colors"
           >
             {sending
-              ? "Mengirim..."
+              ? "Mengirim ulang..."
               : cooldown > 0
-                ? `Kirim ulang (${cooldown} dtk)`
-                : sentOnce
-                  ? "Kirim Ulang Kode"
-                  : "Kirim Kode ke Email"}
+                ? `Kirim Ulang Email (${cooldown} dtk)`
+                : "Kirim Ulang Email"}
           </button>
         </form>
       )}

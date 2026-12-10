@@ -10,7 +10,7 @@ export const dynamic = "force-dynamic";
 
 export default async function ProfilePage() {
   const user = await requireUser();
-  const [formasiList, authRow] = await Promise.all([
+  const [formasiList, authRow, latestVerifyTok] = await Promise.all([
     prisma.formasi.findMany({
       select: { id: true, name: true },
       orderBy: { name: "asc" },
@@ -19,11 +19,21 @@ export default async function ProfilePage() {
       where: { id: user.id },
       select: { passwordHash: true },
     }),
+    user.emailVerifiedAt
+      ? Promise.resolve(null)
+      : prisma.authEmailToken.findFirst({
+          where: { userId: user.id, purpose: "VERIFY_EMAIL" },
+          orderBy: { createdAt: "desc" },
+          select: { createdAt: true },
+        }),
   ]);
 
   const hasPassword = Boolean(authRow?.passwordHash && !authRow.passwordHash.startsWith("!oauth:"));
   const emailVerified = Boolean(user.emailVerifiedAt);
   const emailServiceReady = Boolean(process.env.RESEND_API_KEY?.trim());
+  const verifyCooldownSec = latestVerifyTok
+    ? Math.max(0, Math.ceil((60_000 - (Date.now() - latestVerifyTok.createdAt.getTime())) / 1000))
+    : 0;
 
   return (
     <AppShell user={user} mode="member" title="Profil & Target Belajar">
@@ -33,6 +43,8 @@ export default async function ProfilePage() {
             email={user.email}
             emailServiceReady={emailServiceReady}
             returnPath="/profile"
+            initialSent={Boolean(latestVerifyTok)}
+            initialCooldownSec={verifyCooldownSec}
           />
         )}
         <ProfileForm

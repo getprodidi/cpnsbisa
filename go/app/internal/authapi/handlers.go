@@ -283,6 +283,8 @@ func (h *Handler) handleRegister(w http.ResponseWriter, r *http.Request) {
 	if h.emailConfigured() {
 		if sendErr := h.issueAndSendVerificationEmail(r, newID, name, email); sendErr == nil {
 			verificationSent = true
+			// Start 60s resend cooldown immediately since registration already dispatched the email.
+			ratelimit.Check("verify:send:cool:"+newID, 1, 60*1000)
 		}
 	}
 
