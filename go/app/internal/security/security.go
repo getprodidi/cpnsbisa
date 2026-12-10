@@ -6,6 +6,7 @@ import (
 	"strings"
 
 	"next/internal/httpx"
+	"next/internal/ratelimit"
 )
 
 func isMutating(method string) bool {
@@ -47,7 +48,13 @@ func Middleware(sec httpx.SecurityHeaders, next http.Handler) http.Handler {
 			hostHeader = r.Header.Get("Host")
 		}
 		host := strings.ToLower(strings.TrimSpace(strings.Split(hostHeader, ",")[0]))
-		forwardedProto := strings.ToLower(strings.TrimSpace(strings.Split(r.Header.Get("X-Forwarded-Proto"), ",")[0]))
+		forwardedProto := ""
+		if ratelimit.IsTrustedProxyAddr(r.RemoteAddr) {
+			forwardedProto = strings.ToLower(strings.TrimSpace(strings.Split(r.Header.Get("X-Forwarded-Proto"), ",")[0]))
+		}
+		if r.TLS != nil {
+			forwardedProto = "https"
+		}
 		origin := r.Header.Get("Origin")
 		referer := r.Header.Get("Referer")
 

@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { Prisma } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
 import { getSessionUser } from "@/lib/auth";
-import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
+import { checkRateLimit, getRateLimitIp } from "@/lib/rate-limit";
 import {
   checkModerationPolicy,
   stripUnsafeControlChars,
@@ -71,7 +71,7 @@ function cleanText(raw: string, maxLen: number): string {
 
 export async function GET(req: Request) {
   try {
-    const ip = getClientIp(req);
+    const ip = getRateLimitIp(req);
     const rl = checkRateLimit({ key: `skb-req-get:${ip}`, limit: 90, windowMs: 60_000 });
     if (!rl.allowed) {
       return NextResponse.json({ error: "Terlalu banyak permintaan." }, { status: 429 });
@@ -146,7 +146,7 @@ export async function POST(req: Request) {
 
     const isAdmin = dbUser.role === "ADMIN";
     if (!isAdmin) {
-      const ip = getClientIp(req);
+      const ip = getRateLimitIp(req);
       const ipRl = checkRateLimit({
         key: `skb-req-post-ip:${ip}`,
         limit: 12,

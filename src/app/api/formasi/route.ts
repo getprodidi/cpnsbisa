@@ -1,11 +1,11 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { getSessionUser } from "@/lib/auth";
-import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
+import { checkRateLimit, getRateLimitIp } from "@/lib/rate-limit";
 
 export async function GET(req: Request) {
   const rate = checkRateLimit({
-    key: `formasi-list:ip:${getClientIp(req)}`,
+    key: `formasi-list:ip:${getRateLimitIp(req)}`,
     limit: 60,
     windowMs: 60 * 1000,
   });

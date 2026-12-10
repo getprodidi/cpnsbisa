@@ -168,8 +168,7 @@ func (h *Handler) handleStudyRooms(w http.ResponseWriter, r *http.Request) {
 			httpx.WriteError(w, h.sec, http.StatusUnauthorized, "Silakan masuk untuk melihat ruang mabar.")
 			return
 		}
-		ip := ratelimit.GetRateLimitIP(r)
-		rate := ratelimit.Check("studyroom:list:"+user.ID+":"+ip, 60, 60*1000)
+		rate := ratelimit.Check("studyroom:list:"+user.ID, 60, 60*1000)
 		if !rate.Allowed {
 			httpx.WriteError(w, h.sec, http.StatusTooManyRequests,
 				"Terlalu banyak permintaan daftar ruang.",
@@ -231,8 +230,7 @@ func (h *Handler) handleStudyRooms(w http.ResponseWriter, r *http.Request) {
 			httpx.WriteError(w, h.sec, http.StatusUnauthorized, "Silakan masuk untuk membuat ruang mabar.")
 			return
 		}
-		ip := ratelimit.GetRateLimitIP(r)
-		if !ratelimit.Check("studyroom:create:"+user.ID+":"+ip, 12, 10*60*1000).Allowed {
+		if !ratelimit.Check("studyroom:create:"+user.ID, 12, 10*60*1000).Allowed {
 			httpx.WriteError(w, h.sec, http.StatusTooManyRequests, "Terlalu banyak ruang dibuat. Tunggu beberapa menit sebelum membuat lagi.")
 			return
 		}
@@ -486,6 +484,13 @@ func (h *Handler) handleStudyRoomByCode(w http.ResponseWriter, r *http.Request) 
 		label = room.subtestFilter
 	}
 
+	exposedHostID := room.hostID
+	exposedHostName := room.hostName
+	if !isParticipant && room.status != "WAITING" {
+		exposedHostID = ""
+		exposedHostName = "Host Ruang"
+	}
+
 	httpx.WriteJSON(w, h.sec, http.StatusOK, map[string]any{
 		"id":               room.id,
 		"code":             room.code,
@@ -497,8 +502,8 @@ func (h *Handler) handleStudyRoomByCode(w http.ResponseWriter, r *http.Request) 
 		"durationSec":      room.durationSec,
 		"maxParticipants":  room.maxParticipants,
 		"participantCount": len(room.participants),
-		"hostId":           room.hostID,
-		"hostName":         room.hostName,
+		"hostId":           exposedHostID,
+		"hostName":         exposedHostName,
 		"isHost":           isHost,
 		"isParticipant":    isParticipant,
 		"canJoin":          canJoin,
@@ -520,8 +525,7 @@ func (h *Handler) handleStudyRoomJoin(w http.ResponseWriter, r *http.Request) {
 		httpx.WriteError(w, h.sec, http.StatusUnauthorized, "Silakan masuk untuk bergabung ke ruang mabar.")
 		return
 	}
-	ip := ratelimit.GetRateLimitIP(r)
-	rate := ratelimit.Check("studyroom:join:"+user.ID+":"+ip, 20, 5*60*1000)
+	rate := ratelimit.Check("studyroom:join:"+user.ID, 20, 5*60*1000)
 	if !rate.Allowed {
 		httpx.WriteError(w, h.sec, http.StatusTooManyRequests,
 			"Terlalu banyak percobaan bergabung ruang. Coba lagi sebentar.",
@@ -605,8 +609,7 @@ func (h *Handler) handleStudyRoomStart(w http.ResponseWriter, r *http.Request) {
 		httpx.WriteError(w, h.sec, http.StatusUnauthorized, "Silakan masuk terlebih dahulu.")
 		return
 	}
-	ip := ratelimit.GetRateLimitIP(r)
-	rate := ratelimit.Check("studyroom:start:"+user.ID+":"+ip, 15, 5*60*1000)
+	rate := ratelimit.Check("studyroom:start:"+user.ID, 15, 5*60*1000)
 	if !rate.Allowed {
 		httpx.WriteError(w, h.sec, http.StatusTooManyRequests,
 			"Terlalu banyak permintaan memulai ruang.",
@@ -614,6 +617,9 @@ func (h *Handler) handleStudyRoomStart(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	code := normalizeDuelCode(r.PathValue("code"))
+	unlockRoom := h.lockKey("studyroom-join:" + code)
+	defer unlockRoom()
+
 	var roomID string
 	if err := h.db.QueryRow(`SELECT id FROM StudyRoom WHERE code = ?`, code).Scan(&roomID); err != nil {
 		httpx.WriteError(w, h.sec, http.StatusNotFound, "Ruang mabar tidak ditemukan.")
@@ -654,8 +660,7 @@ func (h *Handler) handleStudyRoomAnswer(w http.ResponseWriter, r *http.Request) 
 		httpx.WriteError(w, h.sec, http.StatusUnauthorized, "Silakan masuk terlebih dahulu.")
 		return
 	}
-	ip := ratelimit.GetRateLimitIP(r)
-	rate := ratelimit.Check("studyroom:answer:"+user.ID+":"+ip, 120, 60*1000)
+	rate := ratelimit.Check("studyroom:answer:"+user.ID, 120, 60*1000)
 	if !rate.Allowed {
 		httpx.WriteError(w, h.sec, http.StatusTooManyRequests,
 			"Terlalu banyak perubahan jawaban per menit.",
@@ -746,8 +751,7 @@ func (h *Handler) handleStudyRoomSubmit(w http.ResponseWriter, r *http.Request) 
 		httpx.WriteError(w, h.sec, http.StatusUnauthorized, "Silakan masuk terlebih dahulu.")
 		return
 	}
-	ip := ratelimit.GetRateLimitIP(r)
-	rate := ratelimit.Check("studyroom:submit:"+user.ID+":"+ip, 20, 5*60*1000)
+	rate := ratelimit.Check("studyroom:submit:"+user.ID, 20, 5*60*1000)
 	if !rate.Allowed {
 		httpx.WriteError(w, h.sec, http.StatusTooManyRequests,
 			"Terlalu banyak pengiriman ruang mabar.",

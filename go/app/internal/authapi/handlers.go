@@ -148,7 +148,7 @@ func (h *Handler) handleLogin(w http.ResponseWriter, r *http.Request) {
 		Scan(&id, &name, &userEmail, &role, &passwordHash, &targetInstansi, &targetFormasiID)
 
 	ok := false
-	if err == nil {
+	if err == nil && strings.HasPrefix(passwordHash, "$2") {
 		ok = auth.ComparePassword(passwordHash, password)
 	} else {
 		_ = auth.ComparePassword(dummyPasswordHash, password)
@@ -165,13 +165,16 @@ func (h *Handler) handleLogin(w http.ResponseWriter, r *http.Request) {
 	ratelimit.Reset(accountFailKey)
 	_, _ = h.db.Exec(`UPDATE User SET lastLoginIp = ?, updatedAt = ? WHERE id = ?`, ip, db.NowMillis(), id)
 
-	_ = h.auth.SetSessionCookie(w, r, auth.SessionPayload{
+	if err := h.auth.SetSessionCookie(w, r, auth.SessionPayload{
 		UserID: id,
 		Email:  userEmail,
 		Role:   role,
 		Name:   name,
 		PwdVer: auth.DerivePwdVersion(passwordHash),
-	})
+	}); err != nil {
+		httpx.WriteError(w, h.sec, http.StatusInternalServerError, "Gagal memproses sesi login.")
+		return
+	}
 
 	needsOnboarding := h.shouldPromptOnboarding(r, id, role, targetInstansi, targetFormasiID, false)
 
@@ -192,8 +195,9 @@ func (h *Handler) handleRegister(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	ip := ratelimit.GetRateLimitIP(r)
-	ipLimit := ratelimit.Check("register:ip:"+ip, 5, 15*60*1000)
+	rawIP := ratelimit.GetClientIP(r)
+	rlIP := ratelimit.NormalizeIPForRateLimit(rawIP)
+	ipLimit := ratelimit.Check("register:ip:"+rlIP, 5, 15*60*1000)
 	if !ipLimit.Allowed {
 		httpx.WriteError(w, h.sec, http.StatusTooManyRequests,
 			"Terlalu banyak percobaan pendaftaran dari jaringan ini. Coba lagi nanti.",
@@ -269,7 +273,7 @@ func (h *Handler) handleRegister(w http.ResponseWriter, r *http.Request) {
 	_, err = h.db.Exec(`
 		INSERT INTO User (id, name, email, passwordHash, role, targetInstansi, targetFormasiId, dailyTargetQuestions, registeredIp, lastLoginIp, createdAt, updatedAt)
 		VALUES (?, ?, ?, ?, 'USER', ?, ?, ?, ?, ?, ?, ?)
-	`, newID, name, email, passwordHash, targetInstansi, validFormasiID, dailyTarget, ip, ip, nowMs, nowMs)
+	`, newID, name, email, passwordHash, targetInstansi, validFormasiID, dailyTarget, rawIP, rawIP, nowMs, nowMs)
 	if err != nil {
 		if strings.Contains(strings.ToLower(err.Error()), "unique") {
 			httpx.WriteError(w, h.sec, http.StatusConflict, "Email sudah terdaftar. Silakan masuk dengan akun tersebut.")
@@ -288,13 +292,16 @@ func (h *Handler) handleRegister(w http.ResponseWriter, r *http.Request) {
 		}
 	}
 
-	_ = h.auth.SetSessionCookie(w, r, auth.SessionPayload{
+	if err := h.auth.SetSessionCookie(w, r, auth.SessionPayload{
 		UserID: newID,
 		Email:  email,
 		Role:   "USER",
 		Name:   name,
 		PwdVer: auth.DerivePwdVersion(passwordHash),
-	})
+	}); err != nil {
+		httpx.WriteError(w, h.sec, http.StatusInternalServerError, "Gagal membuat sesi akun. Silakan coba masuk.")
+		return
+	}
 
 	needsOnboarding := targetInstansi == nil && validFormasiID == nil
 

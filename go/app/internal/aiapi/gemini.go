@@ -633,8 +633,8 @@ func (h *Handler) handleTutor(w http.ResponseWriter, r *http.Request) {
 
 		var body map[string]any
 		if err := httpx.DecodeJSON(r, &body); err != nil || body == nil {
-			httpx.WriteError(w, h.sec, http.StatusInternalServerError,
-				"Terjadi kendala saat memproses permintaan AI Tutor. Coba lagi sebentar.")
+			httpx.WriteError(w, h.sec, http.StatusBadRequest,
+				"Format permintaan AI Tutor tidak valid atau melebihi batas ukuran.")
 			return
 		}
 
@@ -675,6 +675,28 @@ func (h *Handler) handleTutor(w http.ResponseWriter, r *http.Request) {
 		if len([]rune(prompt)) > 500 {
 			httpx.WriteError(w, h.sec, http.StatusBadRequest, "Pertanyaan maksimal 500 karakter.")
 			return
+		}
+
+		if rawMode == "chat" && user.Role != "ADMIN" {
+			nowMs := db.NowMillis()
+			var activeID string
+			if h.db.QueryRow(`SELECT id FROM ExamAttempt WHERE userId = ? AND status = 'IN_PROGRESS' AND expiresAt > ? LIMIT 1`, user.ID, nowMs).Scan(&activeID) == nil {
+				httpx.WriteError(w, h.sec, http.StatusForbidden, "AI Tutor dinonaktifkan sementara selama sesi Tryout CAT berlangsung. Selesaikan ujian dulu ya.")
+				return
+			}
+			if h.db.QueryRow(`SELECT id FROM DuelRoom WHERE status IN ('COUNTDOWN', 'IN_PROGRESS') AND (hostId = ? OR opponentId = ?) AND (expiresAt IS NULL OR expiresAt > ?) LIMIT 1`, user.ID, user.ID, nowMs).Scan(&activeID) == nil {
+				httpx.WriteError(w, h.sec, http.StatusForbidden, "AI Tutor dinonaktifkan sementara selama Duel 1v1 berlangsung. Selesaikan duel dulu ya.")
+				return
+			}
+			if h.db.QueryRow(`
+				SELECT r.id FROM StudyRoom r
+				JOIN StudyRoomParticipant p ON p.roomId = r.id
+				WHERE r.status = 'IN_PROGRESS' AND p.userId = ? AND p.finishedAt IS NULL
+				LIMIT 1
+			`, user.ID).Scan(&activeID) == nil {
+				httpx.WriteError(w, h.sec, http.StatusForbidden, "AI Tutor dinonaktifkan sementara selama Ruang Mabar berlangsung. Kumpulkan jawaban dulu ya.")
+				return
+			}
 		}
 
 		var qCtx *tutorQuestionContext

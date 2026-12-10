@@ -1,11 +1,11 @@
 import { NextResponse } from "next/server";
 import { getCasnLowCompetitionOpportunities } from "@/lib/casn-formasi";
-import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
+import { checkRateLimit, getRateLimitIp } from "@/lib/rate-limit";
 
 export const dynamic = "force-dynamic";
 
 export async function GET(req: Request) {
-  const ip = getClientIp(req);
+  const ip = getRateLimitIp(req);
   const rate = checkRateLimit({
     key: `casn:formasi-sepi:${ip}`,
     limit: 60,

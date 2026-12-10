@@ -119,8 +119,20 @@ async function fetchBknTahapanJsonWithRetry(): Promise<{ data?: RawBknRecord[] }
   }
 }
 
+function isSafeTahapanCacheDir(): boolean {
+  try {
+    const stat = fs.lstatSync(DISK_CACHE_DIR);
+    if (stat.isSymbolicLink() || !stat.isDirectory()) return false;
+    if (typeof process.getuid === "function" && stat.uid !== process.getuid()) return false;
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 function readTahapanDiskCache(): BknTahapanResponse | null {
   try {
+    if (!isSafeTahapanCacheDir()) return null;
     if (!fs.existsSync(TAHAPAN_CACHE_FILE) || fs.lstatSync(TAHAPAN_CACHE_FILE).isSymbolicLink()) {
       return null;
     }
@@ -137,6 +149,7 @@ function readTahapanDiskCache(): BknTahapanResponse | null {
 function writeTahapanDiskCache(payload: BknTahapanResponse) {
   try {
     fs.mkdirSync(DISK_CACHE_DIR, { recursive: true, mode: 0o700 });
+    if (!isSafeTahapanCacheDir()) return;
     if (fs.existsSync(TAHAPAN_CACHE_FILE) && fs.lstatSync(TAHAPAN_CACHE_FILE).isSymbolicLink()) {
       return;
     }

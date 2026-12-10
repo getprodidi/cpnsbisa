@@ -339,7 +339,7 @@ func (o *Original) Proxy(w http.ResponseWriter, r *http.Request) {
 	req, err := http.NewRequest(r.Method, o.base+target, bytes.NewReader(body))
 	if err != nil {
 		recordHTTP(r.Method, target, body, -1)
-		http.Error(w, "front door: "+err.Error(), http.StatusBadGateway)
+		http.Error(w, "front door: upstream request invalid", http.StatusBadGateway)
 		return
 	}
 	connection := map[string]bool{}
@@ -357,7 +357,7 @@ func (o *Original) Proxy(w http.ResponseWriter, r *http.Request) {
 	resp, err := o.client.Do(req)
 	if err != nil {
 		recordHTTP(r.Method, target, body, -1)
-		http.Error(w, "front door: the original did not answer: "+err.Error(), http.StatusBadGateway)
+		http.Error(w, "front door: upstream unreachable", http.StatusBadGateway)
 		return
 	}
 	defer resp.Body.Close()

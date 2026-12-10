@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getSessionUser } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
-import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
+import { checkRateLimit } from "@/lib/rate-limit";
 import { normalizeDuelCode, syncStudyRoomLifecycle } from "@/lib/study-room";
 
 export const dynamic = "force-dynamic";
@@ -15,9 +15,8 @@ export async function POST(
     return NextResponse.json({ error: "Silakan masuk terlebih dahulu." }, { status: 401 });
   }
 
-  const ip = getClientIp(request);
   const rate = checkRateLimit({
-    key: `studyroom:start:${user.id}:${ip}`,
+    key: `studyroom:start:${user.id}`,
     limit: 15,
     windowMs: 5 * 60 * 1000,
   });

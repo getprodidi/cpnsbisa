@@ -56,13 +56,28 @@ export async function verifySessionToken(token: string): Promise<SessionPayload 
   }
 }
 
+function isLoopbackHostHeader(rawHost: string | null): boolean {
+  const first = (rawHost || "").split(",")[0]?.trim() || "";
+  if (!first) return false;
+  const hostname = first.startsWith("[")
+    ? first.slice(1, first.indexOf("]") > 0 ? first.indexOf("]") : undefined)
+    : first.split(":")[0] || "";
+  const lower = hostname.toLowerCase();
+  return lower === "localhost" || lower === "127.0.0.1" || lower === "::1";
+}
+
 async function resolveIsHttpsCookie(): Promise<boolean> {
+  if (process.env.COOKIE_SECURE === "true") return true;
+  if (process.env.COOKIE_SECURE === "false") return false;
   const hdrs = await headers();
-  const proto = hdrs.get("x-forwarded-proto") || "";
-  return (
-    process.env.COOKIE_SECURE === "true" ||
-    (process.env.COOKIE_SECURE !== "false" && proto === "https")
-  );
+  const proto = (hdrs.get("x-forwarded-proto") || "")
+    .split(",")[0]
+    ?.trim()
+    .toLowerCase();
+  if (proto === "https") return true;
+  const host = hdrs.get("x-forwarded-host") || hdrs.get("host");
+  if (proto === "http" && isLoopbackHostHeader(host)) return false;
+  return process.env.NODE_ENV === "production" && !isLoopbackHostHeader(host);
 }
 
 export async function setSessionCookie(payload: SessionPayload) {

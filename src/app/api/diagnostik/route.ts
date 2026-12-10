@@ -3,7 +3,8 @@ import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { getSessionUser } from "@/lib/auth";
 import { getLockedQuestionFilters } from "@/lib/question-guard";
-import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
+import { getDailyQuizQuestions, getTodayWibIso } from "@/lib/daily-quiz";
+import { checkRateLimit, getRateLimitIp } from "@/lib/rate-limit";
 
 export const dynamic = "force-dynamic";
 
@@ -110,7 +111,7 @@ function sampleBalanced<T extends { topicId: string }>(rows: T[], count: number)
 }
 
 export async function GET(request: NextRequest) {
-  const ip = getClientIp(request);
+  const ip = getRateLimitIp(request);
   const rate = checkRateLimit({
     key: `diagnostik:get:${ip}`,
     limit: 20,
@@ -130,6 +131,12 @@ export async function GET(request: NextRequest) {
         ? await getLockedQuestionFilters(user.id)
         : { lockedPackageIds: new Set<string>(), lockedQuestionIds: new Set<string>() };
     const lockedPackageIds = Array.from(locks.lockedPackageIds);
+    if (!user) {
+      const dailyQuestions = await getDailyQuizQuestions(getTodayWibIso());
+      for (const dq of dailyQuestions) {
+        locks.lockedQuestionIds.add(dq.id);
+      }
+    }
     const lockedQuestionIds = Array.from(locks.lockedQuestionIds);
 
     const subtestCodes = ["TWK", "TIU", "TKP"] as const;
@@ -201,7 +208,7 @@ export async function GET(request: NextRequest) {
 }
 
 export async function POST(request: NextRequest) {
-  const ip = getClientIp(request);
+  const ip = getRateLimitIp(request);
   const rate = checkRateLimit({
     key: `diagnostik:post:${ip}`,
     limit: 20,
@@ -250,6 +257,12 @@ export async function POST(request: NextRequest) {
         ? await getLockedQuestionFilters(user.id)
         : { lockedPackageIds: new Set<string>(), lockedQuestionIds: new Set<string>() };
     const lockedPackageIds = Array.from(locks.lockedPackageIds);
+    if (!user) {
+      const dailyQuestions = await getDailyQuizQuestions(getTodayWibIso());
+      for (const dq of dailyQuestions) {
+        locks.lockedQuestionIds.add(dq.id);
+      }
+    }
     const lockedQuestionIds = Array.from(locks.lockedQuestionIds);
 
     const questions = await prisma.question.findMany({

@@ -188,8 +188,20 @@ function safeCacheName(id: string): string {
   return id.replace(/[^a-zA-Z0-9_-]/g, "_").slice(0, 64);
 }
 
+function isSafeCacheDir(): boolean {
+  try {
+    const stat = fs.lstatSync(DISK_CACHE_DIR);
+    if (stat.isSymbolicLink() || !stat.isDirectory()) return false;
+    if (typeof process.getuid === "function" && stat.uid !== process.getuid()) return false;
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 function readJsonDisk<T>(filePath: string): T | null {
   try {
+    if (!isSafeCacheDir()) return null;
     if (!fs.existsSync(filePath) || fs.lstatSync(filePath).isSymbolicLink()) return null;
     return JSON.parse(fs.readFileSync(filePath, "utf8")) as T;
   } catch {
@@ -200,6 +212,7 @@ function readJsonDisk<T>(filePath: string): T | null {
 function writeJsonDisk(filePath: string, data: unknown) {
   try {
     fs.mkdirSync(DISK_CACHE_DIR, { recursive: true, mode: 0o700 });
+    if (!isSafeCacheDir()) return;
     if (fs.existsSync(filePath) && fs.lstatSync(filePath).isSymbolicLink()) return;
     const tmp = `${filePath}.${process.pid}.${crypto.randomBytes(4).toString("hex")}.tmp`;
     fs.writeFileSync(tmp, JSON.stringify(data), { encoding: "utf8", mode: 0o600 });

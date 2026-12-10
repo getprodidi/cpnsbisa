@@ -7,7 +7,9 @@ import (
 	"encoding/hex"
 	"errors"
 	"fmt"
+	"net"
 	"net/http"
+	"os"
 	"strings"
 	"time"
 
@@ -16,6 +18,7 @@ import (
 
 	"next/internal/config"
 	"next/internal/db"
+	"next/internal/ratelimit"
 )
 
 const CookieName = "cpnsbisa_session"
@@ -74,11 +77,13 @@ func ComparePassword(hash, plain string) bool {
 
 func (s *Service) secretKey() ([]byte, error) {
 	envSecret := s.cfg.JWTSecret
-	if s.cfg.NodeEnv == "production" {
-		if len(envSecret) < 32 {
-			return nil, errors.New("JWT_SECRET environment variable must be at least 32 characters in production")
-		}
+	if len(envSecret) >= 32 {
 		return []byte(envSecret), nil
+	}
+	allowDev := (s.cfg.NodeEnv == "development" || s.cfg.NodeEnv == "test") ||
+		strings.TrimSpace(os.Getenv("ALLOW_DEV_FALLBACK_SECRET")) == "1"
+	if !allowDev {
+		return nil, errors.New("JWT_SECRET environment variable must be at least 32 characters")
 	}
 	if envSecret == "" {
 		envSecret = "cpnsbisa-local-dev-secret-change-in-production-2026"
@@ -153,9 +158,35 @@ func (s *Service) IsHTTPSCookie(r *http.Request) bool {
 	return s.resolveIsHTTPSCookie(r)
 }
 
+func isLoopbackHost(hostHeader string) bool {
+	trimmed := strings.TrimSpace(strings.Split(hostHeader, ",")[0])
+	if h, _, err := net.SplitHostPort(trimmed); err == nil {
+		trimmed = h
+	}
+	trimmed = strings.ToLower(strings.Trim(trimmed, "[]"))
+	return trimmed == "localhost" || trimmed == "127.0.0.1" || trimmed == "::1"
+}
+
 func (s *Service) resolveIsHTTPSCookie(r *http.Request) bool {
-	proto := strings.ToLower(strings.TrimSpace(strings.Split(r.Header.Get("X-Forwarded-Proto"), ",")[0]))
-	return s.cfg.CookieSecure == "true" || (s.cfg.CookieSecure != "false" && proto == "https")
+	if s.cfg.CookieSecure == "true" {
+		return true
+	}
+	if s.cfg.CookieSecure == "false" {
+		return false
+	}
+	if r.TLS != nil {
+		return true
+	}
+	if ratelimit.IsTrustedProxyAddr(r.RemoteAddr) {
+		proto := strings.ToLower(strings.TrimSpace(strings.Split(r.Header.Get("X-Forwarded-Proto"), ",")[0]))
+		if proto == "https" {
+			return true
+		}
+		if proto == "http" && isLoopbackHost(r.Host) {
+			return false
+		}
+	}
+	return s.cfg.NodeEnv == "production" && !isLoopbackHost(r.Host)
 }
 
 func formatSessionCookieHeader(value string, maxAge int, secure bool) string {

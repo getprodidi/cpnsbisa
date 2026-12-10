@@ -1,10 +1,10 @@
 import { NextResponse } from "next/server";
 import { clearSessionCookie } from "@/lib/auth";
-import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
+import { checkRateLimit, getRateLimitIp } from "@/lib/rate-limit";
 
 export async function POST(req: Request) {
   const rl = checkRateLimit({
-    key: `logout:ip:${getClientIp(req)}`,
+    key: `logout:ip:${getRateLimitIp(req)}`,
     limit: 30,
     windowMs: 60 * 1000,
   });

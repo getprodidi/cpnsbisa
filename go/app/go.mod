@@ -2,7 +2,7 @@
 // original answers what is not ported yet.
 module next
 
-go 1.26.0
+go 1.26.2
 
 require (
 	github.com/dustin/go-humanize v1.1.0 // indirect

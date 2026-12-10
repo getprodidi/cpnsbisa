@@ -92,6 +92,7 @@ type compactFormasiRow struct {
 	lowPendidikan      string
 	lowGroupPendidikan string
 	lowSearch          string
+	jabatanRank        int
 }
 
 type FormasiSummaryItem struct {
@@ -379,8 +380,12 @@ var (
 			ResponseHeaderTimeout: 20 * time.Second,
 			IdleConnTimeout:       60 * time.Second,
 		},
-		CheckRedirect: func(_ *http.Request, via []*http.Request) error {
+		CheckRedirect: func(req *http.Request, via []*http.Request) error {
 			if len(via) >= 2 {
+				return http.ErrUseLastResponse
+			}
+			host := strings.ToLower(req.URL.Hostname())
+			if req.URL.Scheme != "https" || (!strings.HasSuffix(host, ".bkn.go.id") && host != "bkn.go.id") {
 				return http.ErrUseLastResponse
 			}
 			return nil
@@ -395,7 +400,21 @@ func compareID(a, b string) int {
 }
 
 func diskCacheDir() string {
+	if custom := strings.TrimSpace(os.Getenv("CACHE_DIRECTORY")); custom != "" {
+		first := strings.TrimSpace(strings.Split(custom, ":")[0])
+		if first != "" {
+			return filepath.Join(first, "bkn-cache")
+		}
+	}
 	return filepath.Join(os.TempDir(), "cpnsbisa-bkn-cache")
+}
+
+func isSafeCacheDir(dir string) bool {
+	fi, err := os.Lstat(dir)
+	if err != nil {
+		return false
+	}
+	return fi.Mode()&os.ModeSymlink == 0 && fi.IsDir()
 }
 
 func safeCacheName(id string) string {
@@ -407,19 +426,31 @@ func safeCacheName(id string) string {
 }
 
 func readJSONDisk(filePath string, dst any) bool {
-	fi, err := os.Lstat(filePath)
-	if err != nil || fi.Mode()&os.ModeSymlink != 0 {
+	if !isSafeCacheDir(filepath.Dir(filePath)) {
 		return false
 	}
-	raw, err := os.ReadFile(filePath)
+	fi, err := os.Lstat(filePath)
+	if err != nil || fi.Mode()&os.ModeSymlink != 0 || fi.Size() > 32<<20 {
+		return false
+	}
+	f, err := os.Open(filePath)
 	if err != nil {
+		return false
+	}
+	defer f.Close()
+	raw, err := io.ReadAll(io.LimitReader(f, (32<<20)+1))
+	if err != nil || len(raw) > 32<<20 {
 		return false
 	}
 	return json.Unmarshal(raw, dst) == nil
 }
 
 func writeJSONDisk(filePath string, data any) {
-	_ = os.MkdirAll(diskCacheDir(), 0o700)
+	dir := filepath.Dir(filePath)
+	_ = os.MkdirAll(dir, 0o700)
+	if !isSafeCacheDir(dir) {
+		return
+	}
 	if fi, err := os.Lstat(filePath); err == nil && fi.Mode()&os.ModeSymlink != 0 {
 		return
 	}
@@ -853,6 +884,13 @@ func buildEventDataset(eventID string, rawRows []rawSpfRow, fetchedAt int64) *Ca
 	})
 
 	jabatanList := mapKeysSortedID(jabatanSet)
+	jabatanRank := make(map[string]int, len(jabatanList))
+	for rankIdx, jab := range jabatanList {
+		jabatanRank[jab] = rankIdx
+	}
+	for i := range rows {
+		rows[i].jabatanRank = jabatanRank[rows[i].namaJabatan]
+	}
 	lokasiList := mapKeysSortedID(lokasiSet)
 	pendidikanList := mapKeysSortedID(pendidikanSet)
 	groupPendidikanList := mapKeysSortedID(groupPendSet)
@@ -1118,7 +1156,7 @@ func QueryCasnFormasi(params QueryFormasiParams) (*QueryFormasiResult, error) {
 			})
 		case "jabatan_asc":
 			sort.SliceStable(filtered, func(i, j int) bool {
-				return compareID(filtered[i].namaJabatan, filtered[j].namaJabatan) < 0
+				return filtered[i].jabatanRank < filtered[j].jabatanRank
 			})
 		case "ketat_asc", "pelamar_desc":
 			facetByInst := make(map[string]InstansiFacet, len(dataset.facets.Instansi))

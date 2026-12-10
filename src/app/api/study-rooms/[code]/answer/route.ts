@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getSessionUser } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
-import { parseAnswersJson, parseQuestionIdsJson } from "@/lib/duel";
+import { parseAnswersJson, parseQuestionIdsJson, runDuelUserSerialized } from "@/lib/duel";
 import { checkRateLimit, getRateLimitIp } from "@/lib/rate-limit";
 import { normalizeDuelCode, syncStudyRoomLifecycle } from "@/lib/study-room";
 
@@ -75,22 +75,32 @@ export async function POST(
     return NextResponse.json({ error: "Opsi jawaban tidak cocok dengan soal." }, { status: 400 });
   }
 
-  const currentAnswers = parseAnswersJson(participant.answersJson);
-  currentAnswers[questionId] = optionId;
+  return runDuelUserSerialized(`sr:${code}`, user.id, async () => {
+    const latestParticipant = await prisma.studyRoomParticipant.findUnique({
+      where: { id: participant.id },
+      select: { id: true, answersJson: true, finishedAt: true },
+    });
+    if (!latestParticipant || latestParticipant.finishedAt !== null) {
+      return NextResponse.json({ error: "Jawabanmu sudah dikumpulkan." }, { status: 409 });
+    }
 
-  const updated = await prisma.studyRoomParticipant.updateMany({
-    where: { id: participant.id, finishedAt: null },
-    data: {
-      answersJson: JSON.stringify(currentAnswers),
+    const currentAnswers = parseAnswersJson(latestParticipant.answersJson);
+    currentAnswers[questionId] = optionId;
+
+    const updated = await prisma.studyRoomParticipant.updateMany({
+      where: { id: latestParticipant.id, finishedAt: null },
+      data: {
+        answersJson: JSON.stringify(currentAnswers),
+        answeredCount: Object.keys(currentAnswers).length,
+      },
+    });
+    if (updated.count === 0) {
+      return NextResponse.json({ error: "Jawabanmu sudah dikumpulkan." }, { status: 409 });
+    }
+
+    return NextResponse.json({
+      ok: true,
       answeredCount: Object.keys(currentAnswers).length,
-    },
-  });
-  if (updated.count === 0) {
-    return NextResponse.json({ error: "Jawabanmu sudah dikumpulkan." }, { status: 409 });
-  }
-
-  return NextResponse.json({
-    ok: true,
-    answeredCount: Object.keys(currentAnswers).length,
+    });
   });
 }

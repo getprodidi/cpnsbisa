@@ -246,6 +246,48 @@ export async function POST(req: Request) {
         })),
         userSelectedLabel: selectedOpt?.label ?? null,
       };
+    } else if (user.role !== "ADMIN") {
+      const now = new Date();
+      const [activeExam, activeDuel, activeStudy] = await Promise.all([
+        prisma.examAttempt.findFirst({
+          where: { userId: user.id, status: "IN_PROGRESS", expiresAt: { gt: now } },
+          select: { id: true },
+        }),
+        prisma.duelRoom.findFirst({
+          where: {
+            status: { in: ["COUNTDOWN", "IN_PROGRESS"] },
+            OR: [{ hostId: user.id }, { opponentId: user.id }],
+            AND: [{ OR: [{ expiresAt: null }, { expiresAt: { gt: now } }] }],
+          },
+          select: { id: true },
+        }),
+        prisma.studyRoomParticipant.findFirst({
+          where: {
+            userId: user.id,
+            finishedAt: null,
+            room: { status: "IN_PROGRESS" },
+          },
+          select: { id: true },
+        }),
+      ]);
+      if (activeExam) {
+        return NextResponse.json(
+          { error: "AI Tutor dinonaktifkan sementara selama sesi Tryout CAT berlangsung. Selesaikan ujian dulu ya." },
+          { status: 403 }
+        );
+      }
+      if (activeDuel) {
+        return NextResponse.json(
+          { error: "AI Tutor dinonaktifkan sementara selama Duel 1v1 berlangsung. Selesaikan duel dulu ya." },
+          { status: 403 }
+        );
+      }
+      if (activeStudy) {
+        return NextResponse.json(
+          { error: "AI Tutor dinonaktifkan sementara selama Ruang Mabar berlangsung. Kumpulkan jawaban dulu ya." },
+          { status: 403 }
+        );
+      }
     }
 
     const history: TutorChatMessage[] =

@@ -128,13 +128,16 @@ func (h *Handler) handleChangePassword(w http.ResponseWriter, r *http.Request) {
 
 	// Re-issue session cookie with updated PwdVer so this device stays signed in
 	// while sessions on other devices are immediately invalidated.
-	_ = h.auth.SetSessionCookie(w, r, auth.SessionPayload{
+	if err := h.auth.SetSessionCookie(w, r, auth.SessionPayload{
 		UserID: user.ID,
 		Email:  user.Email,
 		Role:   user.Role,
 		Name:   user.Name,
 		PwdVer: auth.DerivePwdVersion(newHash),
-	})
+	}); err != nil {
+		httpx.WriteError(w, h.sec, http.StatusInternalServerError, "Gagal memperbarui sesi login. Silakan masuk ulang.")
+		return
+	}
 
 	msg := "Kata sandi berhasil diperbarui. Sesi di perangkat lain otomatis keluar demi keamanan."
 	if !hasExistingPassword {

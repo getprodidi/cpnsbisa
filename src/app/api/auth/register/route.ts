@@ -3,7 +3,7 @@ import bcrypt from "bcryptjs";
 import { Prisma } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
 import { setSessionCookie } from "@/lib/auth";
-import { checkRateLimit, getRateLimitIp } from "@/lib/rate-limit";
+import { checkRateLimit, getClientIp, normalizeIpForRateLimit } from "@/lib/rate-limit";
 import { isReservedDisplayName, stripUnsafeControlChars } from "@/lib/chat-moderation";
 import { normalizeTargetInstansi } from "@/lib/normalize-instansi";
 
@@ -11,9 +11,10 @@ const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 export async function POST(req: Request) {
   try {
-    const ip = getRateLimitIp(req);
+    const ip = getClientIp(req);
+    const rlIp = normalizeIpForRateLimit(ip);
     const ipLimit = checkRateLimit({
-      key: `register:ip:${ip}`,
+      key: `register:ip:${rlIp}`,
       limit: 5,
       windowMs: 15 * 60 * 1000,
     });

@@ -32,7 +32,12 @@ type EmailSenderFunc func(ctx context.Context, msg OutgoingEmail) error
 var (
 	emailSenderMu       sync.RWMutex
 	emailSenderOverride EmailSenderFunc
-	resendHTTPClient    = &http.Client{Timeout: 8 * time.Second}
+	resendHTTPClient    = &http.Client{
+		Timeout: 8 * time.Second,
+		CheckRedirect: func(*http.Request, []*http.Request) error {
+			return http.ErrUseLastResponse
+		},
+	}
 )
 
 // SetEmailSenderForTest swaps outbound email delivery in unit/integration tests and returns a restore callback.
@@ -69,13 +74,9 @@ func (h *Handler) resolveAppBaseURL(r *http.Request) string {
 	if h.cfg != nil && strings.TrimSpace(h.cfg.AppBaseURL) != "" {
 		return strings.TrimRight(strings.TrimSpace(h.cfg.AppBaseURL), "/")
 	}
-	if r != nil {
-		host := strings.TrimSpace(strings.Split(r.Host, ",")[0])
-		if strings.EqualFold(host, "www.cpnsbisa.com") {
-			host = "cpnsbisa.com"
-		}
-		if host != "" && (strings.HasPrefix(host, "localhost") || strings.HasPrefix(host, "127.0.0.1")) {
-			return "http://" + host
+	if r != nil && (h.cfg == nil || h.cfg.NodeEnv != "production") {
+		if localHost, ok := isExactLocalhostHost(r.Host); ok {
+			return "http://" + localHost
 		}
 	}
 	return defaultAppBaseURL

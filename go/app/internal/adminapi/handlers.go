@@ -1167,8 +1167,14 @@ func (h *Handler) handleUsers(w http.ResponseWriter, r *http.Request) {
 				return
 			}
 			nowMs := db.NowMillis()
-			_, _ = h.db.Exec(`UPDATE User SET passwordHash = ?, updatedAt = ? WHERE id = ?`, hash, nowMs, userID)
-			_, _ = h.db.Exec(`UPDATE AuthEmailToken SET consumedAt = ? WHERE userId = ? AND purpose = 'RESET_PASSWORD' AND consumedAt IS NULL`, nowMs, userID)
+			if _, err := h.db.Exec(`UPDATE User SET passwordHash = ?, updatedAt = ? WHERE id = ?`, hash, nowMs, userID); err != nil {
+				httpx.WriteError(w, h.sec, http.StatusInternalServerError, "Gagal memperbarui kata sandi akun.")
+				return
+			}
+			if _, err := h.db.Exec(`UPDATE AuthEmailToken SET consumedAt = ? WHERE userId = ? AND purpose = 'RESET_PASSWORD' AND consumedAt IS NULL`, nowMs, userID); err != nil && !strings.Contains(strings.ToLower(err.Error()), "no such table") {
+				httpx.WriteError(w, h.sec, http.StatusInternalServerError, "Gagal mencabut token reset lama.")
+				return
+			}
 			httpx.WriteJSON(w, h.sec, http.StatusOK, map[string]any{"ok": true, "message": "Kata sandi berhasil direset."}, map[string]string{"Cache-Control": "no-store"})
 			return
 		}
@@ -1181,7 +1187,10 @@ func (h *Handler) handleUsers(w http.ResponseWriter, r *http.Request) {
 			if targetRole == "ADMIN" {
 				nextRole = "USER"
 			}
-			_, _ = h.db.Exec(`UPDATE User SET role = ?, updatedAt = ? WHERE id = ?`, nextRole, db.NowMillis(), userID)
+			if _, err := h.db.Exec(`UPDATE User SET role = ?, updatedAt = ? WHERE id = ?`, nextRole, db.NowMillis(), userID); err != nil {
+				httpx.WriteError(w, h.sec, http.StatusInternalServerError, "Gagal mengubah role akun.")
+				return
+			}
 			httpx.WriteJSON(w, h.sec, http.StatusOK, map[string]any{
 				"ok":   true,
 				"user": map[string]any{"id": userID, "role": nextRole},

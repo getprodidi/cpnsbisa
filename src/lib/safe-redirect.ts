@@ -15,12 +15,20 @@ const CONTROL_CHARS_RE = /[\u0000-\u001F\u007F]/;
 export function sanitizeInternalNextPath(raw?: string): string {
   if (typeof raw !== "string") return FALLBACK_PATH;
   const trimmed = raw.trim();
-  if (!trimmed.startsWith("/") || CONTROL_CHARS_RE.test(trimmed)) {
+  if (!trimmed.startsWith("/") || trimmed.includes("\\") || CONTROL_CHARS_RE.test(trimmed)) {
     return FALLBACK_PATH;
   }
   try {
     const url = new URL(trimmed, PARSE_ORIGIN);
-    if (url.origin !== PARSE_ORIGIN) return FALLBACK_PATH;
+    if (
+      url.origin !== PARSE_ORIGIN ||
+      !url.pathname.startsWith("/") ||
+      url.pathname.startsWith("//") ||
+      url.pathname.includes("\\") ||
+      url.pathname.startsWith("/api/auth/")
+    ) {
+      return FALLBACK_PATH;
+    }
     return `${url.pathname}${url.search}${url.hash}`;
   } catch {
     return FALLBACK_PATH;
@@ -40,7 +48,14 @@ export function sanitizeSafeHref(raw?: string | null): string | null {
     if (trimmed.startsWith("//") || trimmed.includes("\\")) return null;
     try {
       const url = new URL(trimmed, PARSE_ORIGIN);
-      if (url.origin !== PARSE_ORIGIN) return null;
+      if (
+        url.origin !== PARSE_ORIGIN ||
+        !url.pathname.startsWith("/") ||
+        url.pathname.startsWith("//") ||
+        url.pathname.includes("\\")
+      ) {
+        return null;
+      }
       return `${url.pathname}${url.search}${url.hash}`;
     } catch {
       return null;
@@ -50,7 +65,7 @@ export function sanitizeSafeHref(raw?: string | null): string | null {
   if (trimmed.startsWith("https://")) {
     try {
       const url = new URL(trimmed);
-      if (url.protocol !== "https:") return null;
+      if (url.protocol !== "https:" || url.username || url.password) return null;
       return url.toString();
     } catch {
       return null;

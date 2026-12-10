@@ -97,17 +97,43 @@ export async function POST(
   const humanPaced =
     elapsedSec >= questionCount * MIN_SECONDS_PER_QUESTION_FOR_VERIFICATION;
 
-  // An earlier submission on this package already exposed its answer key through the
-  // review page, so only the first submission can earn the verified badge.
-  const earlierSubmissions = attempt.strictMode
+  let questionsDisclosed = false;
+  if (attempt.strictMode) {
+    try {
+      const parsed = JSON.parse(attempt.violationLogJson);
+      if (Array.isArray(parsed)) {
+        questionsDisclosed = parsed.some(
+          (entry) => entry && typeof entry === "object" && entry.type === "QUESTIONS_DISCLOSED"
+        );
+      }
+    } catch {
+      questionsDisclosed = false;
+    }
+  }
+
+  // An earlier attempt on this package (unless deleted before question disclosure) exposed
+  // the questions or answer keys, so only Attempt #1 with recorded disclosure can earn the badge.
+  const earlierExposedOrSubmitted = attempt.strictMode
     ? await prisma.examAttempt.count({
-        where: { userId: user.id, packageId: attempt.packageId, status: "SUBMITTED" },
+        where: {
+          userId: user.id,
+          packageId: attempt.packageId,
+          id: { not: attempt.id },
+          OR: [
+            { status: { in: ["SUBMITTED", "EXPIRED", "CANCELLED"] } },
+            { strictMode: false },
+            { violationLogJson: { contains: "QUESTIONS_DISCLOSED" } },
+            { answers: { some: {} } },
+          ],
+        },
       })
     : 0;
 
   const isProctorVerified = Boolean(
     attempt.strictMode &&
-      earlierSubmissions === 0 &&
+      attempt.attemptNumber === 1 &&
+      questionsDisclosed &&
+      earlierExposedOrSubmitted === 0 &&
       attempt.violationCount === 0 &&
       answeredCount > 0 &&
       cameraVerified &&

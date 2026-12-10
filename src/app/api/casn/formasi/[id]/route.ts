@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getCasnFormasiDetail } from "@/lib/casn-formasi";
-import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
+import { checkRateLimit, getRateLimitIp } from "@/lib/rate-limit";
 
 export const dynamic = "force-dynamic";
 
@@ -8,7 +8,7 @@ export async function GET(
   request: NextRequest,
   context: { params: Promise<{ id: string }> }
 ) {
-  const ip = getClientIp(request);
+  const ip = getRateLimitIp(request);
   const rate = checkRateLimit({
     key: `casn:detail:ip:${ip}`,
     limit: 60,

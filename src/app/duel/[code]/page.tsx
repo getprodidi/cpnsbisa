@@ -108,7 +108,9 @@ export default async function DuelRoomPage({
                 <span>UNDANGAN DUEL 1V1 • ROOM {room.code}</span>
               </span>
               <h1 className="font-editorial text-2xl font-semibold tracking-tight pt-1">
-                {room.host.name} Menantangmu Tryout Cepat!
+                {room.status === "WAITING"
+                  ? `${room.host.name} Menantangmu Tryout Cepat!`
+                  : "Undangan Duel Tryout Cepat 1v1"}
               </h1>
               <p className="text-sm text-[#3B4A45] dark:text-[#9FB2AA]">
                 {isJoinable

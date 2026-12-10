@@ -55,16 +55,20 @@ export async function GET(
       where: { questionId, parentId: null },
       include: {
         user: { select: { id: true, name: true, role: true } },
-        upvotes: { select: { userId: true } },
+        _count: { select: { upvotes: true } },
+        upvotes: { where: { userId: user.id }, select: { userId: true } },
         replies: {
           include: {
             user: { select: { id: true, name: true, role: true } },
-            upvotes: { select: { userId: true } },
+            _count: { select: { upvotes: true } },
+            upvotes: { where: { userId: user.id }, select: { userId: true } },
           },
           orderBy: { createdAt: "asc" },
+          take: 50,
         },
       },
       orderBy: [{ isPinned: "desc" }, { createdAt: "desc" }],
+      take: 100,
     });
 
     const formatted = comments.map((c) => ({
@@ -73,15 +77,15 @@ export async function GET(
       isPinned: c.isPinned,
       createdAt: c.createdAt,
       user: c.user,
-      upvoteCount: c.upvotes.length,
-      upvotedByMe: c.upvotes.some((u) => u.userId === user.id),
+      upvoteCount: c._count.upvotes,
+      upvotedByMe: c.upvotes.length > 0,
       replies: c.replies.map((r) => ({
         id: r.id,
         body: r.body,
         createdAt: r.createdAt,
         user: r.user,
-        upvoteCount: r.upvotes.length,
-        upvotedByMe: r.upvotes.some((u) => u.userId === user.id),
+        upvoteCount: r._count.upvotes,
+        upvotedByMe: r.upvotes.length > 0,
       })),
     }));
 
@@ -98,6 +102,17 @@ export async function POST(
 ) {
   const user = await getSessionUser();
   if (!user) return NextResponse.json({ error: "Silakan login untuk berdiskusi." }, { status: 401 });
+
+  const dbUser = await prisma.user.findUnique({
+    where: { id: user.id },
+    select: { chatMutedUntil: true },
+  });
+  if (dbUser?.chatMutedUntil && dbUser.chatMutedUntil.getTime() > Date.now()) {
+    return NextResponse.json(
+      { error: "Akun kamu sedang dibatasi mengirim komentar sementara oleh Admin." },
+      { status: 403 }
+    );
+  }
 
   const rate = checkRateLimit({
     key: `comment:user:${user.id}`,

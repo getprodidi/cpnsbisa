@@ -311,6 +311,8 @@ export async function getStudyRoomStateForUser(
     });
   }
 
+  const showHostIdentity = isParticipant || room.status === "WAITING";
+
   return {
     id: room.id,
     code: room.code,
@@ -323,8 +325,8 @@ export async function getStudyRoomStateForUser(
     durationSec: room.durationSec,
     maxParticipants: room.maxParticipants,
     participantCount: room.participants.length,
-    hostId: room.hostId,
-    hostName: room.host.name,
+    hostId: showHostIdentity ? room.hostId : "",
+    hostName: showHostIdentity ? room.host.name : "Host Ruang",
     isHost,
     isParticipant,
     canJoin,

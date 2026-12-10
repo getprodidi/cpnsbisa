@@ -25,7 +25,7 @@ func main() {
 	}
 	bindAddr := strings.TrimSpace(os.Getenv("BIND_ADDR"))
 	if bindAddr == "" {
-		bindAddr = ":" + port
+		bindAddr = "127.0.0.1:" + port
 	}
 
 	apiOnly := strings.EqualFold(strings.TrimSpace(os.Getenv("GO_API_ONLY")), "1") ||
@@ -40,15 +40,21 @@ func main() {
 				fmt.Fprintf(os.Stderr, "cpnsbisa-go: invalid NEXT_UPSTREAM_URL %q\n", upstreamURL)
 				os.Exit(1)
 			}
-			proxy := httputil.NewSingleHostReverseProxy(u)
-			proxy.Transport = &http.Transport{
-				DialContext: (&net.Dialer{
-					Timeout:   5 * time.Second,
-					KeepAlive: 30 * time.Second,
-				}).DialContext,
-				MaxIdleConns:          100,
-				IdleConnTimeout:       60 * time.Second,
-				ResponseHeaderTimeout: 60 * time.Second,
+			proxy := &httputil.ReverseProxy{
+				Rewrite: func(pr *httputil.ProxyRequest) {
+					pr.SetURL(u)
+					pr.Out.Host = pr.In.Host
+					pr.SetXForwarded()
+				},
+				Transport: &http.Transport{
+					DialContext: (&net.Dialer{
+						Timeout:   5 * time.Second,
+						KeepAlive: 30 * time.Second,
+					}).DialContext,
+					MaxIdleConns:          100,
+					IdleConnTimeout:       60 * time.Second,
+					ResponseHeaderTimeout: 60 * time.Second,
+				},
 			}
 			fallback = proxy
 		}

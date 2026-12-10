@@ -45,11 +45,10 @@ func (h *Handler) ensureEmailAuthSchema() {
 		return
 	}
 	emailSchemaMu.Lock()
+	defer emailSchemaMu.Unlock()
 	if emailSchemaDone[h.db] {
-		emailSchemaMu.Unlock()
 		return
 	}
-	emailSchemaMu.Unlock()
 
 	hasVerifiedCol := false
 	if rows, err := h.db.Query(`PRAGMA table_info('User')`); err == nil {
@@ -64,13 +63,17 @@ func (h *Handler) ensureEmailAuthSchema() {
 			}
 		}
 		_ = rows.Close()
+	} else {
+		return
 	}
 	if !hasVerifiedCol {
-		_, _ = h.db.Exec(`ALTER TABLE "User" ADD COLUMN "emailVerifiedAt" DATETIME`)
+		if _, err := h.db.Exec(`ALTER TABLE "User" ADD COLUMN "emailVerifiedAt" DATETIME`); err != nil {
+			return
+		}
 	}
 
-	_, _ = h.db.Exec(`
-		CREATE TABLE IF NOT EXISTS "AuthEmailToken" (
+	ddl := []string{
+		`CREATE TABLE IF NOT EXISTS "AuthEmailToken" (
 			"id" TEXT NOT NULL PRIMARY KEY,
 			"userId" TEXT NOT NULL,
 			"email" TEXT NOT NULL,
@@ -82,16 +85,19 @@ func (h *Handler) ensureEmailAuthSchema() {
 			"attempts" INTEGER NOT NULL DEFAULT 0,
 			"createdAt" DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
 			CONSTRAINT "AuthEmailToken_userId_fkey" FOREIGN KEY ("userId") REFERENCES "User" ("id") ON DELETE CASCADE ON UPDATE CASCADE
-		)
-	`)
-	_, _ = h.db.Exec(`CREATE INDEX IF NOT EXISTS "AuthEmailToken_userId_purpose_idx" ON "AuthEmailToken"("userId", "purpose")`)
-	_, _ = h.db.Exec(`CREATE INDEX IF NOT EXISTS "AuthEmailToken_email_purpose_idx" ON "AuthEmailToken"("email", "purpose")`)
-	_, _ = h.db.Exec(`CREATE INDEX IF NOT EXISTS "AuthEmailToken_codeHash_idx" ON "AuthEmailToken"("codeHash")`)
-	_, _ = h.db.Exec(`CREATE INDEX IF NOT EXISTS "AuthEmailToken_linkHash_idx" ON "AuthEmailToken"("linkHash")`)
+		)`,
+		`CREATE INDEX IF NOT EXISTS "AuthEmailToken_userId_purpose_idx" ON "AuthEmailToken"("userId", "purpose")`,
+		`CREATE INDEX IF NOT EXISTS "AuthEmailToken_email_purpose_idx" ON "AuthEmailToken"("email", "purpose")`,
+		`CREATE INDEX IF NOT EXISTS "AuthEmailToken_codeHash_idx" ON "AuthEmailToken"("codeHash")`,
+		`CREATE INDEX IF NOT EXISTS "AuthEmailToken_linkHash_idx" ON "AuthEmailToken"("linkHash")`,
+	}
+	for _, stmt := range ddl {
+		if _, err := h.db.Exec(stmt); err != nil {
+			return
+		}
+	}
 
-	emailSchemaMu.Lock()
 	emailSchemaDone[h.db] = true
-	emailSchemaMu.Unlock()
 }
 
 func generateSixDigitOTP() (string, error) {
@@ -317,7 +323,10 @@ func (h *Handler) handleVerifyEmailConfirm(w http.ResponseWriter, r *http.Reques
 			httpx.WriteError(w, h.sec, http.StatusBadRequest, "Tautan verifikasi ini sudah digunakan sebelumnya.")
 			return
 		}
-		_, _ = h.db.Exec(`UPDATE User SET emailVerifiedAt = COALESCE(emailVerifiedAt, ?), updatedAt = ? WHERE id = ?`, nowMs, nowMs, userID)
+		if _, err := h.db.Exec(`UPDATE User SET emailVerifiedAt = COALESCE(emailVerifiedAt, ?), updatedAt = ? WHERE id = ?`, nowMs, nowMs, userID); err != nil {
+			httpx.WriteError(w, h.sec, http.StatusInternalServerError, "Gagal memperbarui status verifikasi akun.")
+			return
+		}
 
 		httpx.WriteJSON(w, h.sec, http.StatusOK, map[string]any{
 			"ok":      true,
@@ -402,7 +411,10 @@ func (h *Handler) handleVerifyEmailConfirm(w http.ResponseWriter, r *http.Reques
 		return
 	}
 
-	_, _ = h.db.Exec(`UPDATE User SET emailVerifiedAt = COALESCE(emailVerifiedAt, ?), updatedAt = ? WHERE id = ?`, nowMs, nowMs, user.ID)
+	if _, err := h.db.Exec(`UPDATE User SET emailVerifiedAt = COALESCE(emailVerifiedAt, ?), updatedAt = ? WHERE id = ?`, nowMs, nowMs, user.ID); err != nil {
+		httpx.WriteError(w, h.sec, http.StatusInternalServerError, "Gagal memperbarui status verifikasi akun.")
+		return
+	}
 
 	httpx.WriteJSON(w, h.sec, http.StatusOK, map[string]any{
 		"ok":      true,

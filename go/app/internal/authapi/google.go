@@ -13,8 +13,10 @@ import (
 	"errors"
 	"fmt"
 	"io"
+	"net"
 	"net/http"
 	"net/url"
+	"path"
 	"strings"
 	"time"
 	"unicode"
@@ -150,6 +152,16 @@ func sanitizeInternalNextPath(raw string) string {
 	if !strings.HasPrefix(parsed.Path, "/") || strings.HasPrefix(parsed.Path, "//") {
 		return fallback
 	}
+	// Reject dot-segments (e.g. /.//evil.com or /a/..//evil.com) that URL parsers collapse to //evil.com.
+	for _, seg := range strings.Split(parsed.Path, "/") {
+		if seg == "." || seg == ".." {
+			return fallback
+		}
+	}
+	cleanedPath := path.Clean(parsed.Path)
+	if !strings.HasPrefix(cleanedPath, "/") || strings.HasPrefix(cleanedPath, "//") {
+		return fallback
+	}
 	// Prevent redirect loops back into auth endpoints.
 	if strings.HasPrefix(parsed.Path, "/api/auth/") {
 		return fallback
@@ -221,23 +233,57 @@ func (h *Handler) googleConfigured() bool {
 		strings.TrimSpace(h.cfg.GoogleClientSecret) != ""
 }
 
+func isExactLocalhostHost(rawHost string) (string, bool) {
+	trimmed := strings.TrimSpace(strings.Split(rawHost, ",")[0])
+	if trimmed == "" {
+		return "", false
+	}
+	host := trimmed
+	port := ""
+	if strings.Contains(trimmed, ":") {
+		h, p, err := net.SplitHostPort(trimmed)
+		if err != nil {
+			h = strings.Trim(trimmed, "[]")
+		} else {
+			host = h
+			port = p
+		}
+	}
+	lowerHost := strings.ToLower(strings.Trim(host, "[]"))
+	if lowerHost != "localhost" && lowerHost != "127.0.0.1" && lowerHost != "::1" {
+		return "", false
+	}
+	if port != "" {
+		for _, r := range port {
+			if r < '0' || r > '9' {
+				return "", false
+			}
+		}
+		if lowerHost == "::1" {
+			return "[::1]:" + port, true
+		}
+		return lowerHost + ":" + port, true
+	}
+	if lowerHost == "::1" {
+		return "[::1]", true
+	}
+	return lowerHost, true
+}
+
 func (h *Handler) resolveGoogleRedirectURI(r *http.Request) string {
 	if h.cfg != nil && strings.TrimSpace(h.cfg.GoogleRedirectURI) != "" {
 		return strings.TrimSpace(h.cfg.GoogleRedirectURI)
 	}
-	host := strings.TrimSpace(strings.Split(r.Host, ",")[0])
-	if host == "" {
-		host = "cpnsbisa.com"
-	}
-	if strings.EqualFold(host, "www.cpnsbisa.com") {
-		host = "cpnsbisa.com"
-	}
-	scheme := "http"
-	if h.auth != nil && h.auth.IsHTTPSCookie(r) {
-		scheme = "https"
-	} else if h.cfg != nil && h.cfg.NodeEnv == "production" &&
-		!strings.HasPrefix(host, "localhost") && !strings.HasPrefix(host, "127.0.0.1") {
-		scheme = "https"
+	host := "cpnsbisa.com"
+	scheme := "https"
+	if h.cfg == nil || h.cfg.NodeEnv != "production" {
+		if localHost, ok := isExactLocalhostHost(r.Host); ok {
+			host = localHost
+			scheme = "http"
+			if h.auth != nil && h.auth.IsHTTPSCookie(r) {
+				scheme = "https"
+			}
+		}
 	}
 	return fmt.Sprintf("%s://%s%s", scheme, host, googleOAuthCookiePath)
 }
@@ -553,38 +599,35 @@ func (h *Handler) handleGoogleCallback(w http.ResponseWriter, r *http.Request) {
 		userEmail       string
 		userRole        string
 		passwordHash    string
-		registeredIP    sql.NullString
+		emailVerifiedAt sql.NullString
 		targetInstansi  sql.NullString
 		targetFormasiID sql.NullString
 		isNewUser       bool
 	)
 
-	err = h.db.QueryRow(`SELECT id, name, email, role, passwordHash, registeredIp, targetInstansi, targetFormasiId FROM User WHERE email = ?`, email).
-		Scan(&userID, &userName, &userEmail, &userRole, &passwordHash, &registeredIP, &targetInstansi, &targetFormasiID)
+	err = h.db.QueryRow(`SELECT id, name, email, role, passwordHash, emailVerifiedAt, targetInstansi, targetFormasiId FROM User WHERE email = ?`, email).
+		Scan(&userID, &userName, &userEmail, &userRole, &passwordHash, &emailVerifiedAt, &targetInstansi, &targetFormasiID)
 
 	if err == nil {
-		// Pre-ATO defense: if a standard USER row has an unverified password hash planted
-		// from a different IP with zero prior activity, neutralize the password hash and
-		// invalidate any pre-existing attacker JWT session (via PwdVer rotation).
+		// Pre-ATO defense: any unverified account (emailVerifiedAt IS NULL) may have
+		// had an attacker-planted passwordHash or active session prior to Google proof of ownership.
+		// Unconditionally rotate passwordHash (invalidating old password + JWT PwdVer) and revoke
+		// pending email tokens before marking emailVerifiedAt verified.
 		rotatedPreATO := false
-		if userRole == "USER" && !strings.HasPrefix(passwordHash, "!oauth:") &&
-			strings.TrimSpace(registeredIP.String) != "" &&
-			strings.TrimSpace(registeredIP.String) != clientIP {
-			var activityCount int
-			if qErr := h.db.QueryRow(`
-				SELECT
-					(SELECT COUNT(*) FROM ExamAttempt WHERE userId = ?) +
-					(SELECT COUNT(*) FROM DailyQuizAttempt WHERE userId = ?) +
-					(SELECT COUNT(*) FROM CommunityChatMessage WHERE userId = ?)
-			`, userID, userID, userID).Scan(&activityCount); qErr == nil && activityCount == 0 {
-				if randHex, genErr := randomHexBytes(32); genErr == nil {
-					newHash := "!oauth:google:" + randHex
-					if _, uErr := h.db.Exec(`UPDATE User SET passwordHash = ?, emailVerifiedAt = COALESCE(emailVerifiedAt, ?), lastLoginIp = ?, updatedAt = ? WHERE id = ?`, newHash, nowMs, clientIP, nowMs, userID); uErr == nil {
-						passwordHash = newHash
-						rotatedPreATO = true
-					}
-				}
+		if !emailVerifiedAt.Valid && !strings.HasPrefix(passwordHash, "!oauth:") {
+			randHex, genErr := randomHexBytes(32)
+			if genErr != nil {
+				h.redirectNoStore(w, r, buildAuthErrorRedirect(from, nextPath, "failed"))
+				return
 			}
+			newHash := "!oauth:google:" + randHex
+			if _, uErr := h.db.Exec(`UPDATE User SET passwordHash = ?, emailVerifiedAt = COALESCE(emailVerifiedAt, ?), lastLoginIp = ?, updatedAt = ? WHERE id = ?`, newHash, nowMs, clientIP, nowMs, userID); uErr != nil {
+				h.redirectNoStore(w, r, buildAuthErrorRedirect(from, nextPath, "failed"))
+				return
+			}
+			_, _ = h.db.Exec(`UPDATE AuthEmailToken SET consumedAt = ? WHERE userId = ? AND purpose IN ('RESET_PASSWORD', 'VERIFY_EMAIL') AND consumedAt IS NULL`, nowMs, userID)
+			passwordHash = newHash
+			rotatedPreATO = true
 		}
 		if !rotatedPreATO {
 			_, _ = h.db.Exec(`UPDATE User SET emailVerifiedAt = COALESCE(emailVerifiedAt, ?), lastLoginIp = ?, updatedAt = ? WHERE id = ?`, nowMs, clientIP, nowMs, userID)
@@ -608,12 +651,22 @@ func (h *Handler) handleGoogleCallback(w http.ResponseWriter, r *http.Request) {
 		`, userID, userName, userEmail, passwordHash, clientIP, clientIP, nowMs, nowMs, nowMs)
 		if insErr != nil {
 			if strings.Contains(strings.ToLower(insErr.Error()), "unique") {
-				if qErr := h.db.QueryRow(`SELECT id, name, email, role, passwordHash, targetInstansi, targetFormasiId FROM User WHERE email = ?`, email).
-					Scan(&userID, &userName, &userEmail, &userRole, &passwordHash, &targetInstansi, &targetFormasiID); qErr != nil {
+				if qErr := h.db.QueryRow(`SELECT id, name, email, role, passwordHash, emailVerifiedAt, targetInstansi, targetFormasiId FROM User WHERE email = ?`, email).
+					Scan(&userID, &userName, &userEmail, &userRole, &passwordHash, &emailVerifiedAt, &targetInstansi, &targetFormasiID); qErr != nil {
 					h.redirectNoStore(w, r, buildAuthErrorRedirect(from, nextPath, "failed"))
 					return
 				}
-				_, _ = h.db.Exec(`UPDATE User SET lastLoginIp = ?, updatedAt = ? WHERE id = ?`, clientIP, nowMs, userID)
+				if !emailVerifiedAt.Valid && !strings.HasPrefix(passwordHash, "!oauth:") {
+					if rh, rErr := randomHexBytes(32); rErr == nil {
+						newHash := "!oauth:google:" + rh
+						if _, uErr := h.db.Exec(`UPDATE User SET passwordHash = ?, emailVerifiedAt = COALESCE(emailVerifiedAt, ?), lastLoginIp = ?, updatedAt = ? WHERE id = ?`, newHash, nowMs, clientIP, nowMs, userID); uErr == nil {
+							passwordHash = newHash
+						}
+					}
+					_, _ = h.db.Exec(`UPDATE AuthEmailToken SET consumedAt = ? WHERE userId = ? AND purpose IN ('RESET_PASSWORD', 'VERIFY_EMAIL') AND consumedAt IS NULL`, nowMs, userID)
+				} else {
+					_, _ = h.db.Exec(`UPDATE User SET emailVerifiedAt = COALESCE(emailVerifiedAt, ?), lastLoginIp = ?, updatedAt = ? WHERE id = ?`, nowMs, clientIP, nowMs, userID)
+				}
 			} else {
 				h.redirectNoStore(w, r, buildAuthErrorRedirect(from, nextPath, "failed"))
 				return

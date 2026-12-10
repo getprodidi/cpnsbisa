@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getSessionUser } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
-import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
+import { checkRateLimit } from "@/lib/rate-limit";
 import {
   DUEL_SUBTESTS,
   STUDY_ROOM_CAPACITIES,
@@ -19,9 +19,8 @@ export async function GET(request: NextRequest) {
     return NextResponse.json({ error: "Silakan masuk untuk melihat ruang mabar." }, { status: 401 });
   }
 
-  const ip = getClientIp(request);
   const rate = checkRateLimit({
-    key: `studyroom:list:${user.id}:${ip}`,
+    key: `studyroom:list:${user.id}`,
     limit: 60,
     windowMs: 60 * 1000,
   });
@@ -72,9 +71,8 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: "Silakan masuk untuk membuat ruang mabar." }, { status: 401 });
   }
 
-  const ip = getClientIp(request);
   const rate = checkRateLimit({
-    key: `studyroom:create:${user.id}:${ip}`,
+    key: `studyroom:create:${user.id}`,
     limit: 12,
     windowMs: 10 * 60 * 1000,
   });

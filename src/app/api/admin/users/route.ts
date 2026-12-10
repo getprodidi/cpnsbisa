@@ -38,17 +38,24 @@ export async function PATCH(req: Request) {
 
     if (action === "resetPassword") {
       const newPassword = String(body.newPassword || "");
-      if (newPassword.length < 8 || newPassword.length > 128) {
+      if (newPassword.length < 8 || Buffer.byteLength(newPassword, "utf8") > 72) {
         return NextResponse.json(
-          { error: "Kata sandi baru minimal 8 karakter (maks 128)." },
+          { error: "Kata sandi baru minimal 8 karakter (maks 72 byte)." },
           { status: 400 }
         );
       }
       const passwordHash = await bcrypt.hash(newPassword, 10);
-      await prisma.user.update({
-        where: { id: userId },
-        data: { passwordHash },
-      });
+      const now = new Date();
+      await prisma.$transaction([
+        prisma.user.update({
+          where: { id: userId },
+          data: { passwordHash },
+        }),
+        prisma.authEmailToken.updateMany({
+          where: { userId, purpose: "RESET_PASSWORD", consumedAt: null },
+          data: { consumedAt: now },
+        }),
+      ]);
       return NextResponse.json({ ok: true, message: "Kata sandi berhasil direset." });
     }
 

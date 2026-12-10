@@ -99,8 +99,20 @@ func NewRouter(fallback http.Handler) http.Handler {
 		})
 	}
 
-	if os.Getenv("GO_ANYTHING_UNIT_SECURITY") == "original" {
-		return mux
+	var handler http.Handler = mux
+	if sqlDB == nil {
+		inner := handler
+		handler = http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+			p := r.URL.Path
+			if strings.HasPrefix(p, "/api/") && !strings.HasPrefix(p, "/api/casn/") && p != "/api/formasi" {
+				httpx.WriteError(w, sec, http.StatusServiceUnavailable, "Layanan database sedang memulihkan koneksi. Coba sebentar lagi.")
+				return
+			}
+			inner.ServeHTTP(w, r)
+		})
 	}
-	return security.Middleware(sec, mux)
+	if os.Getenv("GO_ANYTHING_UNIT_SECURITY") == "original" {
+		return handler
+	}
+	return security.Middleware(sec, handler)
 }

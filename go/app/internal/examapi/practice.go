@@ -12,6 +12,7 @@ import (
 	"math"
 	"math/big"
 	"net/http"
+	"os"
 	"sort"
 	"strconv"
 	"strings"
@@ -336,11 +337,13 @@ func (h *Handler) handleDrillCustom(w http.ResponseWriter, r *http.Request) {
 
 func (h *Handler) diagSigningSecret() ([]byte, error) {
 	secret := h.cfg.JWTSecret
-	if h.cfg.NodeEnv == "production" {
-		if len(secret) < 32 {
-			return nil, errors.New("JWT_SECRET must be at least 32 characters in production")
-		}
+	if len(secret) >= 32 {
 		return []byte("diagnostik-v1:" + secret), nil
+	}
+	allowDev := (h.cfg.NodeEnv == "development" || h.cfg.NodeEnv == "test") ||
+		strings.TrimSpace(os.Getenv("ALLOW_DEV_FALLBACK_SECRET")) == "1"
+	if !allowDev {
+		return nil, errors.New("JWT_SECRET must be at least 32 characters")
 	}
 	if secret == "" {
 		secret = "cpnsbisa-local-dev-secret-change-in-production-2026"
@@ -456,6 +459,13 @@ func (h *Handler) handleDiagnostik(w http.ResponseWriter, r *http.Request) {
 		var lockedPkgs, lockedQs map[string]bool
 		if user != nil && user.Role != "ADMIN" {
 			lockedPkgs, lockedQs = GetLockedQuestionFilters(h.db, user.ID)
+		} else if user == nil {
+			lockedQs = make(map[string]bool)
+			if dailyQs, err := GetDailyQuizQuestions(h.db, db.WIBDateKey(time.Now())); err == nil {
+				for _, q := range dailyQs {
+					lockedQs[q.ID] = true
+				}
+			}
 		}
 
 		selected := make([]ExamQuestionFull, 0, 15)
@@ -585,6 +595,13 @@ func (h *Handler) handleDiagnostik(w http.ResponseWriter, r *http.Request) {
 		var lockedPkgs, lockedQs map[string]bool
 		if user != nil && user.Role != "ADMIN" {
 			lockedPkgs, lockedQs = GetLockedQuestionFilters(h.db, user.ID)
+		} else if user == nil {
+			lockedQs = make(map[string]bool)
+			if dailyQs, err := GetDailyQuizQuestions(h.db, db.WIBDateKey(time.Now())); err == nil {
+				for _, q := range dailyQs {
+					lockedQs[q.ID] = true
+				}
+			}
 		}
 
 		ph := make([]string, len(verifiedIDs))
@@ -1051,6 +1068,7 @@ func (h *Handler) handleQuestionComments(w http.ResponseWriter, r *http.Request)
 			JOIN User u ON u.id = c.userId
 			WHERE c.questionId = ? AND c.parentId IS NULL
 			ORDER BY c.isPinned DESC, c.createdAt DESC
+			LIMIT 100
 		`, user.ID, questionID)
 		if err != nil {
 			httpx.WriteError(w, h.sec, http.StatusInternalServerError, "Gagal memuat diskusi.")
@@ -1084,6 +1102,7 @@ func (h *Handler) handleQuestionComments(w http.ResponseWriter, r *http.Request)
 				JOIN User u ON u.id = c.userId
 				WHERE c.questionId = ? AND c.parentId IS NOT NULL
 				ORDER BY c.createdAt ASC
+				LIMIT 200
 			`, user.ID, questionID)
 			if err == nil {
 				defer rRows.Close()
@@ -1111,6 +1130,14 @@ func (h *Handler) handleQuestionComments(w http.ResponseWriter, r *http.Request)
 			httpx.WriteError(w, h.sec, http.StatusUnauthorized, "Silakan login untuk berdiskusi.")
 			return
 		}
+		var mutedUntil db.PrismaTime
+		if err := h.db.QueryRow(`SELECT chatMutedUntil FROM User WHERE id = ?`, user.ID).Scan(&mutedUntil); err == nil {
+			if mutedUntil.Valid && mutedUntil.Time.After(time.Now()) {
+				httpx.WriteError(w, h.sec, http.StatusForbidden, "Akun kamu sedang dibatasi mengirim komentar sementara oleh Admin.")
+				return
+			}
+		}
+
 		rate := ratelimit.Check("comment:user:"+user.ID, 15, 5*60*1000)
 		if !rate.Allowed {
 			httpx.WriteError(w, h.sec, http.StatusTooManyRequests,

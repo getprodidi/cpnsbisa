@@ -467,61 +467,43 @@ func (h *Handler) handleExamAnswer(w http.ResponseWriter, r *http.Request) {
 		}
 	}
 
-	var (
-		existingID        string
-		existingOpt       sql.NullString
-		existingFlagged   int
-		existingTimeSpent int
-	)
-	err = h.db.QueryRow(`
-		SELECT id, selectedOptionId, isFlagged, timeSpentSec
-		FROM AttemptAnswer WHERE attemptId = ? AND questionId = ?
-	`, attemptID, questionID).Scan(&existingID, &existingOpt, &existingFlagged, &existingTimeSpent)
-
-	var (
-		finalID        string
-		finalOpt       *string
-		finalFlagged   bool
-		finalTimeSpent int
-	)
-	if err == sql.ErrNoRows {
-		finalID = db.NewID()
-		finalOpt = selectedOptionID
-		if isFlaggedPtr != nil {
-			finalFlagged = *isFlaggedPtr
-		}
-		finalTimeSpent = deltaTimeSec
-		_, err = h.db.Exec(`
-			INSERT INTO AttemptAnswer (id, attemptId, questionId, selectedOptionId, isFlagged, timeSpentSec)
-			VALUES (?, ?, ?, ?, ?, ?)
-		`, finalID, attemptID, questionID, finalOpt, db.BoolToInt(finalFlagged), finalTimeSpent)
-	} else if err == nil {
-		finalID = existingID
-		if hasSelectedOpt {
-			finalOpt = selectedOptionID
-		} else if existingOpt.Valid {
-			v := existingOpt.String
-			finalOpt = &v
-		}
-		finalFlagged = existingFlagged != 0
-		if isFlaggedPtr != nil {
-			finalFlagged = *isFlaggedPtr
-		}
-		finalTimeSpent = existingTimeSpent
-		if deltaTimeSec > 0 {
-			finalTimeSpent = existingTimeSpent + deltaTimeSec
-			if finalTimeSpent > 600 {
-				finalTimeSpent = 600
-			}
-		}
-		_, err = h.db.Exec(`
-			UPDATE AttemptAnswer SET selectedOptionId = ?, isFlagged = ?, timeSpentSec = ?
-			WHERE id = ?
-		`, finalOpt, db.BoolToInt(finalFlagged), finalTimeSpent, finalID)
+	var initFlag int
+	if isFlaggedPtr != nil && *isFlaggedPtr {
+		initFlag = 1
 	}
+	_, err = h.db.Exec(`
+		INSERT INTO AttemptAnswer (id, attemptId, questionId, selectedOptionId, isFlagged, timeSpentSec)
+		VALUES (?, ?, ?, ?, ?, ?)
+		ON CONFLICT(attemptId, questionId) DO UPDATE SET
+			selectedOptionId = CASE WHEN ? THEN excluded.selectedOptionId ELSE AttemptAnswer.selectedOptionId END,
+			isFlagged = CASE WHEN ? THEN excluded.isFlagged ELSE AttemptAnswer.isFlagged END,
+			timeSpentSec = MIN(600, AttemptAnswer.timeSpentSec + excluded.timeSpentSec)
+	`,
+		db.NewID(), attemptID, questionID, selectedOptionID, initFlag, deltaTimeSec,
+		db.BoolToInt(hasSelectedOpt), db.BoolToInt(isFlaggedPtr != nil),
+	)
 	if err != nil {
 		httpx.WriteError(w, h.sec, http.StatusBadRequest, "Gagal menyimpan jawaban.")
 		return
+	}
+
+	var (
+		finalID        string
+		existingOpt    sql.NullString
+		finalFlagged   int
+		finalTimeSpent int
+	)
+	if err = h.db.QueryRow(`
+		SELECT id, selectedOptionId, isFlagged, timeSpentSec
+		FROM AttemptAnswer WHERE attemptId = ? AND questionId = ?
+	`, attemptID, questionID).Scan(&finalID, &existingOpt, &finalFlagged, &finalTimeSpent); err != nil {
+		httpx.WriteError(w, h.sec, http.StatusBadRequest, "Gagal menyimpan jawaban.")
+		return
+	}
+	var finalOpt *string
+	if existingOpt.Valid {
+		v := existingOpt.String
+		finalOpt = &v
 	}
 
 	httpx.WriteJSON(w, h.sec, http.StatusOK, map[string]any{
@@ -530,7 +512,7 @@ func (h *Handler) handleExamAnswer(w http.ResponseWriter, r *http.Request) {
 			"attemptId":        attemptID,
 			"questionId":       questionID,
 			"selectedOptionId": finalOpt,
-			"isFlagged":        finalFlagged,
+			"isFlagged":        finalFlagged != 0,
 			"timeSpentSec":     finalTimeSpent,
 		},
 	}, nil)
@@ -566,24 +548,26 @@ func (h *Handler) handleExamSubmit(w http.ResponseWriter, r *http.Request) {
 	var (
 		attUserID        string
 		packageID        string
+		attemptNumber    int
 		status           string
 		totalScorePrev   int
 		isPassedPrev     int
 		strictModeInt    int
 		violationCount   int
+		violationLogJSON string
 		startedAt        db.PrismaTime
 		expiresAt        db.PrismaTime
 		passingGradeJSON string
 	)
 	err := h.db.QueryRow(`
-		SELECT a.userId, a.packageId, a.status, a.totalScore, a.isPassed, a.strictMode, a.violationCount,
-		       a.startedAt, a.expiresAt, p.passingGradeJson
+		SELECT a.userId, a.packageId, a.attemptNumber, a.status, a.totalScore, a.isPassed, a.strictMode, a.violationCount,
+		       a.violationLogJson, a.startedAt, a.expiresAt, p.passingGradeJson
 		FROM ExamAttempt a
 		JOIN ExamPackage p ON p.id = a.packageId
 		WHERE a.id = ?
 	`, attemptID).Scan(
-		&attUserID, &packageID, &status, &totalScorePrev, &isPassedPrev, &strictModeInt,
-		&violationCount, &startedAt, &expiresAt, &passingGradeJSON,
+		&attUserID, &packageID, &attemptNumber, &status, &totalScorePrev, &isPassedPrev, &strictModeInt,
+		&violationCount, &violationLogJSON, &startedAt, &expiresAt, &passingGradeJSON,
 	)
 	if err != nil || attUserID != user.ID {
 		httpx.WriteError(w, h.sec, http.StatusNotFound, "Sesi ujian tidak ditemukan.")
@@ -675,16 +659,36 @@ func (h *Handler) handleExamSubmit(w http.ResponseWriter, r *http.Request) {
 	realisticDuration := qCount < 30 || elapsedSec >= 30
 	humanPaced := elapsedSec >= qCount*MinSecondsPerQuestionForVerification
 
-	earlierSubmissions := 0
+	questionsDisclosed := false
+	if strictModeInt != 0 {
+		var logs []violationLogEntry
+		_ = json.Unmarshal([]byte(violationLogJSON), &logs)
+		for _, entry := range logs {
+			if entry.Type == "QUESTIONS_DISCLOSED" {
+				questionsDisclosed = true
+				break
+			}
+		}
+	}
+
+	earlierExposedOrSubmitted := 0
 	if strictModeInt != 0 {
 		_ = h.db.QueryRow(`
-			SELECT COUNT(*) FROM ExamAttempt
-			WHERE userId = ? AND packageId = ? AND status = 'SUBMITTED'
-		`, user.ID, packageID).Scan(&earlierSubmissions)
+			SELECT COUNT(*) FROM ExamAttempt a
+			WHERE a.userId = ? AND a.packageId = ? AND a.id != ?
+			  AND (
+				a.status IN ('SUBMITTED', 'EXPIRED', 'CANCELLED')
+				OR a.strictMode = 0
+				OR a.violationLogJson LIKE '%QUESTIONS_DISCLOSED%'
+				OR EXISTS (SELECT 1 FROM AttemptAnswer aa WHERE aa.attemptId = a.id)
+			  )
+		`, user.ID, packageID, attemptID).Scan(&earlierExposedOrSubmitted)
 	}
 
 	isProctorVerified := strictModeInt != 0 &&
-		earlierSubmissions == 0 &&
+		attemptNumber == 1 &&
+		questionsDisclosed &&
+		earlierExposedOrSubmitted == 0 &&
 		violationCount == 0 &&
 		answeredCount > 0 &&
 		cameraVerified &&

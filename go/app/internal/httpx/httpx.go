@@ -7,12 +7,16 @@ import (
 	"io"
 	"net/http"
 	"net/url"
+	"regexp"
 	"strings"
 
 	"next/internal/config"
 )
 
-var ErrBodyTooLarge = errors.New("request body exceeds size limit")
+var (
+	ErrBodyTooLarge = errors.New("request body exceeds size limit")
+	safeHostRe      = regexp.MustCompile(`^[a-zA-Z0-9.-]+(:[0-9]{1,5})?$`)
+)
 
 const (
 	NextRouteVary = "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch"
@@ -29,12 +33,12 @@ func BuildSecurityHeaders(cfg *config.Config) SecurityHeaders {
 	}
 	extraOrigin := ""
 	if strings.HasPrefix(raw, "https://") {
-		if u, err := url.Parse(raw); err == nil && u.Scheme != "" && u.Host != "" {
-			extraOrigin = u.Scheme + "://" + u.Host
+		if u, err := url.Parse(raw); err == nil && u.Scheme == "https" && u.Host != "" && safeHostRe.MatchString(u.Host) {
+			extraOrigin = "https://" + u.Host
 		}
 	}
-	r2Origins := []string{"https://*.r2.dev", "https://*.cpnsbisa.com"}
-	if extraOrigin != "" {
+	r2Origins := []string{"https://*.cpnsbisa.com"}
+	if extraOrigin != "" && extraOrigin != "https://cpnsbisa.com" {
 		r2Origins = append(r2Origins, extraOrigin)
 	}
 	r2Joined := strings.Join(r2Origins, " ")
@@ -54,6 +58,7 @@ func BuildSecurityHeaders(cfg *config.Config) SecurityHeaders {
 		"frame-src 'self' blob: https://www.youtube-nocookie.com",
 		"worker-src 'self'",
 		"manifest-src 'self'",
+		"upgrade-insecure-requests",
 	}
 	return SecurityHeaders{CSP: strings.Join(cspParts, "; ")}
 }
@@ -66,6 +71,7 @@ func (s SecurityHeaders) Apply(w http.ResponseWriter, vary string) {
 	h.Set("Referrer-Policy", "strict-origin-when-cross-origin")
 	h.Set("Permissions-Policy", "camera=(self), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()")
 	h.Set("Cross-Origin-Opener-Policy", "same-origin")
+	h.Set("Cross-Origin-Resource-Policy", "same-origin")
 	h.Set("Strict-Transport-Security", "max-age=31536000; includeSubDomains")
 	if vary != "" {
 		h.Set("Vary", vary)
@@ -99,7 +105,25 @@ func WriteJSONWithVary(w http.ResponseWriter, sec SecurityHeaders, status int, p
 		body = []byte(`{"error":"Internal serialization error"}`)
 		status = http.StatusInternalServerError
 	}
-	sec.Apply(w, vary)
+	hasExplicitCache := false
+	isPublicCache := false
+	for k, v := range extraHeaders {
+		if strings.EqualFold(k, "Cache-Control") {
+			hasExplicitCache = true
+			if strings.Contains(strings.ToLower(v), "public") {
+				isPublicCache = true
+			}
+			break
+		}
+	}
+	effectiveVary := vary
+	if !isPublicCache && effectiveVary != "" && !strings.Contains(strings.ToLower(effectiveVary), "cookie") {
+		effectiveVary += ", Cookie"
+	}
+	sec.Apply(w, effectiveVary)
+	if !hasExplicitCache {
+		w.Header().Set("Cache-Control", "private, no-store")
+	}
 	for k, v := range extraHeaders {
 		w.Header().Set(k, v)
 	}
@@ -122,19 +146,21 @@ func WriteMethodNotAllowed(w http.ResponseWriter, sec SecurityHeaders) {
 	w.WriteHeader(http.StatusMethodNotAllowed)
 }
 
-// DecodeJSON reads and decodes a JSON request body (capped at maxBytes, default 2 MiB).
+// DecodeJSON reads and decodes a JSON request body (capped at maxBytes, default 128 KiB).
 func DecodeJSON(r *http.Request, dst any, maxBytes ...int64) error {
-	limit := int64(2 << 20)
+	limit := int64(128 << 10)
 	if len(maxBytes) > 0 && maxBytes[0] > 0 {
 		limit = maxBytes[0]
 	}
 	defer r.Body.Close()
-	data, err := io.ReadAll(io.LimitReader(r.Body, limit+1))
+	limitedReader := http.MaxBytesReader(nil, r.Body, limit)
+	data, err := io.ReadAll(limitedReader)
 	if err != nil {
+		var maxErr *http.MaxBytesError
+		if errors.As(err, &maxErr) {
+			return ErrBodyTooLarge
+		}
 		return err
-	}
-	if int64(len(data)) > limit {
-		return ErrBodyTooLarge
 	}
 	if len(bytes.TrimSpace(data)) == 0 {
 		return io.EOF

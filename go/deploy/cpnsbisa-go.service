@@ -12,6 +12,7 @@ Environment=APP_ROOT=/var/www/cpnsbisa
 Environment=GO_API_ONLY=1
 Environment=BIND_ADDR=127.0.0.1:8080
 Environment=NODE_ENV=production
+Environment=COOKIE_SECURE=true
 ExecStart=/var/www/cpnsbisa/go/app/bin/cpnsbisa-go-linux-amd64
 Restart=always
 RestartSec=2
@@ -19,8 +20,9 @@ LimitNOFILE=65535
 NoNewPrivileges=true
 ProtectSystem=strict
 ProtectHome=true
-ReadWritePaths=/var/www/cpnsbisa/prisma /tmp
-PrivateTmp=false
+CacheDirectory=cpnsbisa-go
+ReadWritePaths=/var/www/cpnsbisa/prisma
+PrivateTmp=true
 
 [Install]
 WantedBy=multi-user.target

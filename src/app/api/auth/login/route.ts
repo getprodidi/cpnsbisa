@@ -72,7 +72,7 @@ export async function POST(req: Request) {
     const user = await prisma.user.findUnique({ where: { email } });
 
     let ok = false;
-    if (user) {
+    if (user && user.passwordHash.startsWith("$2")) {
       ok = await bcrypt.compare(password, user.passwordHash);
     } else {
       await bcrypt.compare(password, DUMMY_PASSWORD_HASH);

@@ -40,9 +40,10 @@ export default async function LeaderboardPage({
         where: {
           packageId: activePackage.id,
           status: "SUBMITTED",
+          attemptNumber: 1,
           ...(activeMode === "strict"
             ? { strictMode: true, isProctorVerified: true }
-            : { attemptNumber: 1 }),
+            : {}),
           ...(activeFormasi !== "all"
             ? { user: { targetFormasi: { slug: activeFormasi } } }
             : {}),
@@ -57,7 +58,8 @@ export default async function LeaderboardPage({
             },
           },
         },
-        orderBy: { startedAt: "asc" },
+        orderBy: [{ isPassed: "desc" }, { totalScore: "desc" }, { startedAt: "asc" }],
+        take: 250,
       })
     : [];
 

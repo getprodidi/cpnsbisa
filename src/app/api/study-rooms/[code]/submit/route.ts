@@ -7,7 +7,7 @@ import {
   parseAnswersJson,
   parseQuestionIdsJson,
 } from "@/lib/duel";
-import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
+import { checkRateLimit } from "@/lib/rate-limit";
 import { normalizeDuelCode, syncStudyRoomLifecycle } from "@/lib/study-room";
 
 export const dynamic = "force-dynamic";
@@ -21,9 +21,8 @@ export async function POST(
     return NextResponse.json({ error: "Silakan masuk terlebih dahulu." }, { status: 401 });
   }
 
-  const ip = getClientIp(request);
   const rate = checkRateLimit({
-    key: `studyroom:submit:${user.id}:${ip}`,
+    key: `studyroom:submit:${user.id}`,
     limit: 20,
     windowMs: 5 * 60 * 1000,
   });
