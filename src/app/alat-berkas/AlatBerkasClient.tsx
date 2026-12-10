@@ -2,7 +2,8 @@
 
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
-import { IconShield, IconUpload } from "@/components/Icons";
+import { IconShield } from "@/components/Icons";
+import { SmilDownloadIcon, SmilSpinnerRingIcon, SmilUploadIcon } from "@/components/ThinkUiIcons";
 import { PasfotoBgTool } from "./PasfotoBgTool";
 import { SuratCpnsGenerator } from "./SuratCpnsGenerator";
 import { EMeteraiOverlayTool } from "./EMeteraiOverlayTool";
@@ -399,7 +400,7 @@ export function AlatBerkasClient({
                 className="block w-full cursor-pointer rounded-2xl border-2 border-dashed border-[#117560]/50 hover:border-[#117560] bg-[#FAF9F5] dark:bg-[#0C100F] p-6 text-center transition-colors"
               >
                 <div className="w-10 h-10 mx-auto mb-2 rounded-xl bg-[#EBF3EF] dark:bg-[#172420] text-[#117560] dark:text-[#5EEAD4] flex items-center justify-center" aria-hidden="true">
-                  <IconUpload className="w-5 h-5" />
+                  <SmilUploadIcon key={origFile ? origFile.name : "idle"} className="w-5 h-5" />
                 </div>
                 <p className="text-sm font-extrabold text-[#117560] dark:text-[#5EEAD4]">
                   {origFile ? "Ganti Foto / Gambar Lain" : "Pilih Pasfoto / Scan KTP dari HP atau Laptop"}
@@ -547,9 +548,14 @@ export function AlatBerkasClient({
                     type="button"
                     disabled={processingImg || !outUrl}
                     onClick={handleDownloadCompressed}
-                    className="min-h-[44px] px-5 rounded-xl bg-[#117560] hover:bg-[#0D5D4C] dark:bg-[#5EEAD4] dark:hover:bg-[#34D8C1] disabled:opacity-50 text-white dark:text-[#0C100F] text-sm font-semibold transition-colors shrink-0"
+                    className="btn-cpns-tactile inline-flex items-center justify-center gap-2 min-h-[44px] px-5 rounded-xl disabled:opacity-50 text-sm font-semibold shrink-0"
                   >
-                    {processingImg ? "Memproses..." : "Unduh JPG Siap Upload"}
+                    {processingImg ? (
+                      <SmilSpinnerRingIcon className="w-4 h-4 shrink-0" />
+                    ) : (
+                      <SmilDownloadIcon key={outUrl ?? "idle"} className="w-4 h-4 shrink-0" />
+                    )}
+                    <span>{processingImg ? "Memproses..." : "Unduh JPG Siap Upload"}</span>
                   </button>
                 </div>
               </>

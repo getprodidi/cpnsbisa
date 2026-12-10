@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import { useRouter } from "next/navigation";
 import { IconShield } from "@/components/Icons";
+import { SmilSpinnerRingIcon } from "@/components/ThinkUiIcons";
 
 interface StartExamButtonProps {
   packageId: string;
@@ -74,8 +75,8 @@ export function StartExamButton({
 
   const cls =
     variant === "primary"
-      ? "w-full sm:w-auto inline-flex items-center justify-center min-h-[44px] px-4 py-2.5 rounded-xl bg-[#117560] hover:bg-[#0D5D4C] dark:bg-[#5EEAD4] dark:hover:bg-[#34D8C1] active:scale-[0.99] disabled:opacity-60 text-white dark:text-[#0C100F] text-sm font-semibold transition-colors"
-      : "w-full sm:w-auto inline-flex items-center justify-center min-h-[44px] px-4 py-2.5 rounded-xl border border-[#DDDAD0] dark:border-[#25302C] bg-white dark:bg-[#131917] text-[#101A17] dark:text-[#F2F7F4] hover:border-[#117560] hover:bg-[#F3F2EC] dark:hover:bg-[#1B2320] active:scale-[0.99] disabled:opacity-60 text-sm font-semibold transition-colors";
+      ? "btn-cpns-tactile w-full sm:w-auto inline-flex items-center justify-center gap-2 min-h-[44px] px-4 py-2.5 rounded-xl disabled:opacity-60 text-sm font-semibold"
+      : "btn-cpns-tactile-ghost w-full sm:w-auto inline-flex items-center justify-center gap-2 min-h-[44px] px-4 py-2.5 rounded-xl disabled:opacity-60 text-sm font-semibold";
 
   const strictActiveCls =
     surface === "dark"
@@ -102,7 +103,8 @@ export function StartExamButton({
           disabled={loadingMode !== null}
           className={cls}
         >
-          {loadingMode === "standard" ? "Menyiapkan ujian..." : label}
+          {loadingMode === "standard" && <SmilSpinnerRingIcon className="w-4 h-4 shrink-0" />}
+          <span>{loadingMode === "standard" ? "Menyiapkan ujian..." : label}</span>
         </button>
 
         {allowStrictMode && (
@@ -119,7 +121,11 @@ export function StartExamButton({
             }
             className={strictExhausted ? strictDisabledCls : strictActiveCls}
           >
-            <IconShield aria-hidden="true" className="w-4 h-4 shrink-0" />
+            {loadingMode === "strict" ? (
+              <SmilSpinnerRingIcon className="w-4 h-4 shrink-0" />
+            ) : (
+              <IconShield aria-hidden="true" className="w-4 h-4 shrink-0" />
+            )}
             <span>
               {loadingMode === "strict"
                 ? "Menyiapkan Mode Ketat..."

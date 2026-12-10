@@ -4,6 +4,7 @@ import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { CpnsLogoMark } from "@/components/Icons";
+import { SmilEmailCheckIcon, SmilSpinnerRingIcon } from "@/components/ThinkUiIcons";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { GoogleAuthSection, getGoogleOAuthErrorMessage } from "@/components/GoogleAuthButton";
 import { suggestEmailTypo } from "@/lib/email-typo";
@@ -276,9 +277,10 @@ export function LoginClient({
             <button
               type="submit"
               disabled={loading}
-              className="w-full min-h-[46px] rounded-xl bg-[#117560] hover:bg-[#0D5D4C] dark:bg-[#5EEAD4] dark:hover:bg-[#34D8C1] disabled:opacity-60 text-white dark:text-[#0C100F] text-sm font-semibold transition-colors"
+              className="btn-cpns-tactile w-full min-h-[46px] inline-flex items-center justify-center gap-2 rounded-xl disabled:opacity-60 text-sm font-semibold"
             >
-              {loading ? "Memverifikasi akun..." : "Masuk Sekarang"}
+              {loading && <SmilSpinnerRingIcon className="w-4 h-4 shrink-0" />}
+              <span>{loading ? "Memverifikasi akun..." : "Masuk Sekarang"}</span>
             </button>
           </form>
 
@@ -350,13 +352,16 @@ export function LoginClient({
                   {recoveryStatus && (
                     <p
                       role={recoveryStatus.type === "err" ? "alert" : "status"}
-                      className={`text-xs font-medium leading-relaxed p-2.5 rounded-xl border ${
+                      className={`flex items-start gap-2 text-xs font-medium leading-relaxed p-2.5 rounded-xl border ${
                         recoveryStatus.type === "ok"
                           ? "bg-[#DCFCE7] dark:bg-emerald-950/50 border-emerald-300 dark:border-emerald-800 text-emerald-900 dark:text-emerald-200"
                           : "bg-rose-50 dark:bg-rose-950/50 border-rose-300 dark:border-rose-800 text-rose-700 dark:text-rose-300"
                       }`}
                     >
-                      {recoveryStatus.text}
+                      {recoveryStatus.type === "ok" && (
+                        <SmilEmailCheckIcon className="w-4 h-4 shrink-0 mt-0.5" />
+                      )}
+                      <span>{recoveryStatus.text}</span>
                     </p>
                   )}
 
@@ -364,13 +369,16 @@ export function LoginClient({
                     <button
                       type="submit"
                       disabled={recoveryLoading}
-                      className="flex-1 min-h-[44px] px-4 rounded-xl bg-[#117560] hover:bg-[#0D5D4C] dark:bg-[#5EEAD4] dark:hover:bg-[#34D8C1] disabled:opacity-60 text-white dark:text-[#0C100F] text-xs font-bold transition-colors"
+                      className="btn-cpns-tactile flex-1 min-h-[44px] inline-flex items-center justify-center gap-2 px-4 rounded-xl disabled:opacity-60 text-xs font-bold"
                     >
-                      {recoveryLoading
-                        ? "Mengirim..."
-                        : emailResetEnabled
-                          ? "Kirim Tautan Reset ke Email"
-                          : "Kirim Permintaan Reset"}
+                      {recoveryLoading && <SmilSpinnerRingIcon className="w-4 h-4 shrink-0" />}
+                      <span>
+                        {recoveryLoading
+                          ? "Mengirim..."
+                          : emailResetEnabled
+                            ? "Kirim Tautan Reset ke Email"
+                            : "Kirim Permintaan Reset"}
+                      </span>
                     </button>
                     <a
                       href="mailto:raave@cpnsbisa.com?subject=Reset%20Kata%20Sandi%20CPNSbisa"

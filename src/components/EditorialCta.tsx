@@ -36,11 +36,9 @@ const COMPACT_NO_BUBBLE_PADDING: Record<EditorialCtaSize, string> = {
 };
 
 const VARIANT_CLASSES: Record<EditorialCtaVariant, string> = {
-  /* HyperUI CTA with icon bubble pattern (MIT) adapted to Botanical tokens */
-  primary:
-    "bg-[#117560] hover:bg-[#0D5D4C] dark:bg-[#5EEAD4] dark:hover:bg-[#34D8C1] text-white dark:text-[#0C100F] shadow-xs active:scale-[0.99]",
-  secondary:
-    "bg-white hover:bg-[#F3F2EC] dark:bg-[#131917] dark:hover:bg-[#1B2320] border border-[#DDDAD0] dark:border-[#25302C] hover:border-[#B9C7C0] dark:hover:border-[#3A4D46] text-[#101A17] dark:text-[#F2F7F4] shadow-xs active:scale-[0.99]",
+  /* Hybrid Editorial Tactile 3px (Uiverse afraid squid 51 + HyperUI focus ring, MIT) */
+  primary: "btn-cpns-tactile",
+  secondary: "btn-cpns-tactile-ghost",
   /* Adapted Uiverse "old emu 32" Frosted Glass Sweep (MIT) for dark surfaces */
   frosted: "btn-frosted-sweep active:scale-[0.99]",
   "frosted-accent":
@@ -62,7 +60,7 @@ const BUBBLE_SIZE: Record<EditorialCtaSize, string> = {
 };
 
 /**
- * Shared HyperUI Icon-Bubble and Frosted Glass Sweep CTA action control.
+ * Shared Editorial Tactile, HyperUI Icon-Bubble, and Frosted Glass Sweep CTA control.
  */
 export function EditorialCta({
   children,

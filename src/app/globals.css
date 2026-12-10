@@ -413,3 +413,105 @@
     transition: none;
   }
 }
+
+/* Adapted Uiverse "afraid squid 51" by andrew-demchenk0 (MIT) + HyperUI focus ring by Mark Mead (MIT) */
+.btn-cpns-tactile {
+  border: 1.5px solid #0c100f;
+  background-color: #117560;
+  color: #ffffff;
+  box-shadow: 3px 3px 0 0 #0c100f;
+  transition:
+    transform 120ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 120ms ease,
+    background-color 160ms ease,
+    border-color 160ms ease;
+}
+
+.btn-cpns-tactile:hover:not(:disabled) {
+  background-color: #0d5d4c;
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 0 #0c100f;
+}
+
+.btn-cpns-tactile:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: 0 0 0 0 #0c100f;
+}
+
+.btn-cpns-tactile:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+
+.dark .btn-cpns-tactile {
+  border-color: #5eead4;
+  background-color: #5eead4;
+  color: #0c100f;
+  box-shadow: 3px 3px 0 0 #117560;
+}
+
+.dark .btn-cpns-tactile:hover:not(:disabled) {
+  background-color: #34d8c1;
+  box-shadow: 4px 4px 0 0 #117560;
+}
+
+.dark .btn-cpns-tactile:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: 0 0 0 0 #117560;
+}
+
+.btn-cpns-tactile-ghost {
+  border: 1.5px solid #0c100f;
+  background-color: #ffffff;
+  color: #101a17;
+  box-shadow: 3px 3px 0 0 #dddad0;
+  transition:
+    transform 120ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 120ms ease,
+    background-color 160ms ease,
+    border-color 160ms ease;
+}
+
+.btn-cpns-tactile-ghost:hover:not(:disabled) {
+  background-color: #ebf3ef;
+  border-color: #0c100f;
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 0 #c6ded4;
+}
+
+.btn-cpns-tactile-ghost:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: 0 0 0 0 #c6ded4;
+}
+
+.btn-cpns-tactile-ghost:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+
+.dark .btn-cpns-tactile-ghost {
+  border-color: #3a4d46;
+  background-color: #131917;
+  color: #f2f7f4;
+  box-shadow: 3px 3px 0 0 #25302c;
+}
+
+.dark .btn-cpns-tactile-ghost:hover:not(:disabled) {
+  background-color: #172420;
+  border-color: #5eead4;
+  box-shadow: 4px 4px 0 0 #117560;
+}
+
+.dark .btn-cpns-tactile-ghost:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: 0 0 0 0 #117560;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-cpns-tactile:hover:not(:disabled),
+  .btn-cpns-tactile:active:not(:disabled),
+  .btn-cpns-tactile-ghost:hover:not(:disabled),
+  .btn-cpns-tactile-ghost:active:not(:disabled) {
+    transform: none;
+  }
+}

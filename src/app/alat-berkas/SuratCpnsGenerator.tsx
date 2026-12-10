@@ -2,7 +2,7 @@
 
 import React, { useMemo, useState } from "react";
 import { PDFDocument, StandardFonts, rgb, type PDFFont } from "pdf-lib";
-import { IconCheckCircle, IconDownload } from "@/components/Icons";
+import { SmilConfirmIcon, SmilDownloadIcon, SmilSpinnerRingIcon } from "@/components/ThinkUiIcons";
 
 type DocTemplate = "lamaran" | "pernyataan";
 
@@ -82,6 +82,7 @@ export function SuratCpnsGenerator() {
   const [form, setForm] = useState<SuratFormState>(DEFAULT_FORM);
   const [generating, setGenerating] = useState(false);
   const [lastPdfKb, setLastPdfKb] = useState<string | null>(null);
+  const [downloadSeq, setDownloadSeq] = useState(0);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
   const updateField = (key: keyof SuratFormState, value: string) => {
@@ -272,6 +273,7 @@ export function SuratCpnsGenerator() {
       const blob = new Blob([new Uint8Array(pdfBytes)], { type: "application/pdf" });
       const kbStr = `${(blob.size / 1024).toFixed(1)} KB`;
       setLastPdfKb(kbStr);
+      setDownloadSeq((prev) => prev + 1);
 
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
@@ -516,16 +518,20 @@ export function SuratCpnsGenerator() {
           type="button"
           disabled={generating}
           onClick={() => void handleDownloadPdf()}
-          className="w-full inline-flex items-center justify-center gap-2 min-h-[46px] px-5 rounded-xl bg-[#117560] dark:bg-[#5EEAD4] text-white dark:text-[#0C100F] text-sm font-bold hover:bg-[#0D5D4C] dark:hover:bg-[#7AF0DE] disabled:opacity-60 transition-colors"
+          className="btn-cpns-tactile w-full inline-flex items-center justify-center gap-2 min-h-[46px] px-5 rounded-xl text-sm font-bold disabled:opacity-60"
         >
-          <IconDownload className="w-4 h-4" />
-          {generating ? "Menyusun PDF A4..." : "Unduh PDF A4 Siap Cetak"}
+          {generating ? (
+            <SmilSpinnerRingIcon className="w-4 h-4 shrink-0" />
+          ) : (
+            <SmilDownloadIcon key={downloadSeq} className="w-4 h-4 shrink-0" />
+          )}
+          <span>{generating ? "Menyusun PDF A4..." : "Unduh PDF A4 Siap Cetak"}</span>
         </button>
 
         {lastPdfKb && (
           <p className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0F6855] dark:text-[#6EE0CC]">
-            <IconCheckCircle className="w-4 h-4" />
-            PDF berhasil dibuat ({lastPdfKb}, jauh di bawah batas 1.000 KB SSCASN).
+            <SmilConfirmIcon key={downloadSeq} className="w-4 h-4 shrink-0" />
+            <span>PDF berhasil dibuat ({lastPdfKb}, jauh di bawah batas 1.000 KB SSCASN).</span>
           </p>
         )}
       </section>

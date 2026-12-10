@@ -1,7 +1,8 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
-import { IconCheckCircle, IconDownload, IconUpload } from "@/components/Icons";
+import { IconCheckCircle } from "@/components/Icons";
+import { SmilDownloadIcon, SmilSpinnerRingIcon, SmilUploadIcon } from "@/components/ThinkUiIcons";
 
 type BgColorKey = "merah" | "biru" | "putih";
 type RatioKey = "3x4" | "4x6";
@@ -360,8 +361,8 @@ export function PasfotoBgTool() {
           htmlFor="bg-foto-input"
           className="block w-full cursor-pointer rounded-2xl border-2 border-dashed border-[#117560]/50 hover:border-[#117560] bg-[#FAF9F5] dark:bg-[#0C100F] p-5 text-center transition-colors"
         >
-          <div className="w-10 h-10 mx-auto mb-2 rounded-xl bg-[#EBF3EF] dark:bg-[#172420] text-[#117560] dark:text-[#5EEAD4] flex items-center justify-center">
-            <IconUpload className="w-5 h-5" />
+          <div className="w-10 h-10 mx-auto mb-2 rounded-xl bg-[#EBF3EF] dark:bg-[#172420] text-[#117560] dark:text-[#5EEAD4] flex items-center justify-center" aria-hidden="true">
+            <SmilUploadIcon key={sourceFile ? sourceFile.name : "idle"} className="w-5 h-5" />
           </div>
           <p className="text-sm font-extrabold text-[#117560] dark:text-[#5EEAD4]">
             {sourceFile ? "Ganti Foto Pasfoto Lain" : "Pilih Foto Wajah Berlatar Polos"}
@@ -574,10 +575,14 @@ export function PasfotoBgTool() {
             type="button"
             disabled={!outputUrl || processing}
             onClick={handleDownload}
-            className="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 rounded-xl bg-[#117560] dark:bg-[#5EEAD4] text-white dark:text-[#0C100F] text-sm font-bold hover:bg-[#0D5D4C] dark:hover:bg-[#7AF0DE] disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+            className="btn-cpns-tactile inline-flex items-center justify-center gap-2 min-h-[44px] px-5 rounded-xl text-sm font-bold disabled:opacity-50 disabled:cursor-not-allowed"
           >
-            <IconDownload className="w-4 h-4" />
-            Unduh Pasfoto JPG
+            {processing ? (
+              <SmilSpinnerRingIcon className="w-4 h-4 shrink-0" />
+            ) : (
+              <SmilDownloadIcon key={outputUrl ?? "idle"} className="w-4 h-4 shrink-0" />
+            )}
+            <span>{processing ? "Memproses..." : "Unduh Pasfoto JPG"}</span>
           </button>
         </div>
       </section>

@@ -3,6 +3,11 @@
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { StrokeCheckboxVisual, TideProgressBadge } from "@/components/UiMoments";
+import {
+  SmilArrowRotateIcon,
+  SmilCheckAllIcon,
+  SmilFolderCheckIcon,
+} from "@/components/ThinkUiIcons";
 
 export interface ChecklistItem {
   id: string;
@@ -285,9 +290,12 @@ export function ChecklistClient({
   return (
     <div className="space-y-6">
       {justImported && importedMeta && (
-        <div className="rounded-2xl bg-[#DCFCE7] dark:bg-emerald-950/60 border border-emerald-300 dark:border-emerald-800 p-4 text-sm font-semibold text-emerald-900 dark:text-emerald-200">
-          Berhasil mengimpor {importedItems.length} syarat dokumen resmi dari formasi{" "}
-          <strong>{importedMeta.namaJabatan}</strong> ({importedMeta.instansi}).
+        <div className="rounded-2xl bg-[#DCFCE7] dark:bg-emerald-950/60 border border-emerald-300 dark:border-emerald-800 p-4 text-sm font-semibold text-emerald-900 dark:text-emerald-200 flex items-start gap-2.5">
+          <SmilFolderCheckIcon className="w-5 h-5 shrink-0 mt-0.5" />
+          <span>
+            Berhasil mengimpor {importedItems.length} syarat dokumen resmi dari formasi{" "}
+            <strong>{importedMeta.namaJabatan}</strong> ({importedMeta.instansi}).
+          </span>
         </div>
       )}
 
@@ -305,17 +313,17 @@ export function ChecklistClient({
               </h2>
             </div>
           </div>
-          <div className="flex flex-wrap gap-2">
+          <div className="flex flex-wrap gap-2.5">
             <Link
               href="/formasi"
-              className="inline-flex items-center justify-center min-h-[44px] px-4 rounded-xl bg-[#117560] hover:bg-[#0D5D4C] dark:bg-[#5EEAD4] dark:hover:bg-[#34D8C1] text-white dark:text-[#0C100F] text-xs font-semibold transition-colors"
+              className="btn-cpns-tactile inline-flex items-center justify-center min-h-[44px] px-4 rounded-xl text-xs font-semibold"
             >
               Impor Syarat dari Formasi
             </Link>
             <button
               type="button"
               onClick={resetChecks}
-              className="inline-flex items-center justify-center min-h-[44px] px-4 rounded-xl border border-[#E5E3DB] dark:border-[#25302C] text-xs font-semibold text-[#3B4A45] dark:text-[#D8E2DD] hover:bg-[#F3F2EC] dark:hover:bg-[#1B2320] transition-colors"
+              className="btn-cpns-tactile-ghost inline-flex items-center justify-center min-h-[44px] px-4 rounded-xl text-xs font-semibold"
             >
               Reset Centang
             </button>
@@ -329,10 +337,18 @@ export function ChecklistClient({
         </div>
         <p className="text-xs text-[#525E59] dark:text-[#9FB2AA]">
           {isLoggedIn ? (
-            <span className="font-semibold text-[#0F6855] dark:text-[#6EE0CC]">
-              {syncState === "saving"
-                ? "Menyinkronkan progres ke akunmu..."
-                : "✓ Progres centang otomatis tersinkron ke akun CPNSbisa! kamu di HP & laptop."}
+            <span className="inline-flex items-center gap-1.5 font-semibold text-[#0F6855] dark:text-[#6EE0CC]">
+              {syncState === "saving" ? (
+                <>
+                  <SmilArrowRotateIcon className="w-3.5 h-3.5 shrink-0" />
+                  <span>Menyinkronkan progres ke akunmu...</span>
+                </>
+              ) : (
+                <>
+                  <SmilCheckAllIcon className="w-4 h-4 shrink-0" />
+                  <span>Progres centang otomatis tersinkron ke akun CPNSbisa! kamu di HP &amp; laptop.</span>
+                </>
+              )}
             </span>
           ) : (
             <>
@@ -400,15 +416,23 @@ export function ChecklistClient({
                       {item.label}
                     </span>
                   </p>
-                  <span
-                    className={`inline-block px-2 py-0.5 rounded-full text-[10px] font-extrabold ${
-                      item.mandatory
-                        ? "bg-rose-100 dark:bg-rose-950 text-rose-700 dark:text-rose-300"
-                        : "bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300"
-                    }`}
-                  >
-                    {item.mandatory ? "Wajib" : "Opsional"}
-                  </span>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span
+                      className={`inline-block px-2 py-0.5 rounded-full text-[10px] font-extrabold ${
+                        item.mandatory
+                          ? "bg-rose-100 dark:bg-rose-950 text-rose-700 dark:text-rose-300"
+                          : "bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300"
+                      }`}
+                    >
+                      {item.mandatory ? "Wajib" : "Opsional"}
+                    </span>
+                    {item.checked && (
+                      <span className="inline-flex items-center gap-1 text-[11px] font-bold text-[#15803D] dark:text-[#4ADE80]">
+                        <SmilFolderCheckIcon className="w-4 h-4 shrink-0" />
+                        <span>Siap</span>
+                      </span>
+                    )}
+                  </div>
                 </div>
               </label>
             ))}
@@ -512,6 +536,12 @@ export function ChecklistClient({
                   >
                     {item.mandatory ? "Wajib" : "Sesuai Formasi"}
                   </span>
+                  {item.checked && (
+                    <span className="inline-flex items-center gap-1 text-[11px] font-bold text-[#15803D] dark:text-[#4ADE80]">
+                      <SmilFolderCheckIcon className="w-4 h-4 shrink-0" />
+                      <span>Siap</span>
+                    </span>
+                  )}
                 </div>
                 {item.tip && (
                   <p className="text-xs text-[#525E59] dark:text-[#9FB2AA] leading-relaxed">
@@ -537,7 +567,7 @@ export function ChecklistClient({
           />
           <button
             type="submit"
-            className="min-h-[44px] px-5 rounded-xl bg-[#117560] hover:bg-[#0D5D4C] dark:bg-[#5EEAD4] dark:hover:bg-[#34D8C1] text-white dark:text-[#0C100F] text-sm font-semibold shrink-0 transition-colors"
+            className="btn-cpns-tactile min-h-[44px] px-5 rounded-xl text-sm font-semibold shrink-0"
           >
             + Tambah Item
           </button>

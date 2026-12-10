@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useCallback, useEffect, useRef, useState } from "react";
+import { SmilConfirmIcon, SmilSpinnerRingIcon } from "@/components/ThinkUiIcons";
 
 // Animated circle check and download ring icon for export and copy buttons.
 export function AnimatedCheckIcon({
@@ -53,33 +54,11 @@ export function DownloadRingIcon({
   className?: string;
 }) {
   if (state === "done") {
-    return <AnimatedCheckIcon checked className={className} />;
+    return <SmilConfirmIcon className={className} />;
   }
 
   if (state === "loading") {
-    return (
-      <svg
-        aria-hidden="true"
-        viewBox="0 0 20 20"
-        fill="none"
-        className={`${className} motion-safe:animate-spin`}
-      >
-        <circle
-          cx="10"
-          cy="10"
-          r="7.5"
-          stroke="currentColor"
-          strokeWidth="2.2"
-          opacity="0.25"
-        />
-        <path
-          d="M10 2.5A7.5 7.5 0 0 1 17.5 10"
-          stroke="currentColor"
-          strokeWidth="2.2"
-          strokeLinecap="round"
-        />
-      </svg>
-    );
+    return <SmilSpinnerRingIcon variant="90" className={className} />;
   }
 
   return (

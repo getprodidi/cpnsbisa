@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { CpnsLogoMark } from "@/components/Icons";
+import { SmilSpinnerRingIcon } from "@/components/ThinkUiIcons";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { PasswordStrengthField } from "@/components/UiMoments";
 import { GoogleAuthSection, getGoogleOAuthErrorMessage } from "@/components/GoogleAuthButton";
@@ -176,9 +177,10 @@ export function RegisterClient({ nextPath, initialOAuthError }: RegisterClientPr
             <button
               type="submit"
               disabled={loading}
-              className="w-full min-h-[46px] rounded-xl bg-[#117560] hover:bg-[#0D5D4C] dark:bg-[#5EEAD4] dark:hover:bg-[#34D8C1] disabled:opacity-60 text-white dark:text-[#0C100F] text-sm font-semibold transition-colors"
+              className="btn-cpns-tactile w-full min-h-[46px] inline-flex items-center justify-center gap-2 rounded-xl disabled:opacity-60 text-sm font-semibold"
             >
-              {loading ? "Membuat akun..." : "Buat Akun & Lanjut"}
+              {loading && <SmilSpinnerRingIcon className="w-4 h-4 shrink-0" />}
+              <span>{loading ? "Membuat akun..." : "Buat Akun & Lanjut"}</span>
             </button>
           </form>
 

@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
+import { SmilEmailCheckIcon, SmilSpinnerRingIcon } from "@/components/ThinkUiIcons";
 
 interface EmailVerifyBannerProps {
   email: string;
@@ -52,9 +53,12 @@ export function EmailVerifyBanner({
     return (
       <div
         role="status"
-        className="rounded-2xl bg-[#DCFCE7] dark:bg-emerald-950/50 border border-emerald-300 dark:border-emerald-800 p-4 text-sm font-semibold text-emerald-900 dark:text-emerald-200"
+        className="rounded-2xl bg-[#DCFCE7] dark:bg-emerald-950/50 border border-emerald-300 dark:border-emerald-800 p-4 text-sm font-semibold text-emerald-900 dark:text-emerald-200 flex items-center gap-2.5"
       >
-        Email {email} berhasil diverifikasi! Akun CPNSbisa! kamu sekarang terlindungi penuh.
+        <SmilEmailCheckIcon className="w-5 h-5 shrink-0" />
+        <span>
+          Email {email} berhasil diverifikasi! Akun CPNSbisa! kamu sekarang terlindungi penuh.
+        </span>
       </div>
     );
   }
@@ -180,21 +184,25 @@ export function EmailVerifyBanner({
           <button
             type="submit"
             disabled={confirming || code.length !== 6}
-            className="min-h-[44px] px-4 rounded-xl bg-[#117560] hover:bg-[#0D5D4C] dark:bg-[#5EEAD4] dark:hover:bg-[#34D8C1] disabled:opacity-50 text-white dark:text-[#0C100F] text-xs font-bold transition-colors"
+            className="btn-cpns-tactile inline-flex items-center justify-center gap-2 min-h-[44px] px-4 rounded-xl disabled:opacity-50 text-xs font-bold"
           >
-            {confirming ? "Memeriksa..." : "Verifikasi Kode"}
+            {confirming && <SmilSpinnerRingIcon className="w-4 h-4 shrink-0" />}
+            <span>{confirming ? "Memeriksa..." : "Verifikasi Kode"}</span>
           </button>
           <button
             type="button"
             onClick={handleSendCode}
             disabled={sending || cooldown > 0}
-            className="min-h-[44px] px-4 rounded-xl bg-white hover:bg-[#F3F2EC] dark:bg-[#131917] dark:hover:bg-[#1B2320] disabled:opacity-60 border border-[#C7D1CA] dark:border-[#2C3A34] text-[#101A17] dark:text-[#F2F7F4] text-xs font-semibold transition-colors"
+            className="btn-cpns-tactile-ghost inline-flex items-center justify-center gap-2 min-h-[44px] px-4 rounded-xl disabled:opacity-60 text-xs font-semibold"
           >
-            {sending
-              ? "Mengirim ulang..."
-              : cooldown > 0
-                ? `Kirim Ulang Email (${cooldown} dtk)`
-                : "Kirim Ulang Email"}
+            {sending && <SmilSpinnerRingIcon className="w-4 h-4 shrink-0" />}
+            <span>
+              {sending
+                ? "Mengirim ulang..."
+                : cooldown > 0
+                  ? `Kirim Ulang Email (${cooldown} dtk)`
+                  : "Kirim Ulang Email"}
+            </span>
           </button>
         </form>
       )}
@@ -202,13 +210,14 @@ export function EmailVerifyBanner({
       {feedback && (
         <p
           role={feedback.type === "err" ? "alert" : "status"}
-          className={`text-xs font-medium px-3 py-2 rounded-xl border ${
+          className={`flex items-start gap-2 text-xs font-medium px-3 py-2 rounded-xl border ${
             feedback.type === "ok"
               ? "bg-[#DCFCE7] dark:bg-emerald-950/50 border-emerald-300 dark:border-emerald-800 text-emerald-900 dark:text-emerald-200"
               : "bg-rose-50 dark:bg-rose-950/50 border-rose-300 dark:border-rose-800 text-rose-700 dark:text-rose-300"
           }`}
         >
-          {feedback.msg}
+          {feedback.type === "ok" && <SmilEmailCheckIcon className="w-4 h-4 shrink-0 mt-0.5" />}
+          <span>{feedback.msg}</span>
         </p>
       )}
     </section>

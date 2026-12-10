@@ -41,7 +41,8 @@ Design direction and craftsmanship contract for CPNSbisa! (Platform Latihan CAT 
 - **`.thinkui-console-glass` (`src/components/LandingHeroConsole.tsx`):** Single controlled `backdrop-blur` accent on the hero live console frame (with `prefers-reduced-transparency: reduce` fallback), staying well within the `R-10` dose cap.
 - **Directional Arrows (`IconArrowRight`):** Reserved strictly for primary workflow CTAs and major progression buttons; omitted on directory list rows and secondary utility links so arrows signal real forward transitions rather than default link decoration.
 - **Status Badges (`R-09`):** Used exclusively for real functional metadata (version tags like `v3.0`, subtest labels `TWK/TIU/TKP`, data provenance like `Data BKN 2026`, or `Lulus PG` status), never empty marketing pills.
-- **Icons (`R-04`):** Minimal stroke icons kept only where they clarify domain controls (calendar, timer, document, download, lock); no decorative sparkle/magic/robot icons.
+- **Icons (`R-04`):** Minimal stroke icons kept only where they clarify domain controls (calendar, timer, document, download, lock); no decorative sparkle/magic/robot icons. Self-contained MIT SMIL micro-state icons (`src/components/ThinkUiIcons.tsx`, sourced via ThinkUI: `line-md`, `svg-spinners`, `eos-icons`) are used strictly for functional feedback (loading, download/upload, email verification, checklist completion, sync) with automatic `prefers-reduced-motion: reduce` static fallback.
+- **Primary & Secondary Tactile CTAs (`.btn-cpns-tactile`, `.btn-cpns-tactile-ghost`):** Hybrid editorial tactile pattern adapted from Uiverse `afraid squid 51` (MIT) + HyperUI focus ring (MIT) using `1.5px` ink border and `3px` hard offset shadow that physically depresses on `:active` (disabled under `prefers-reduced-motion`). Dark bands retain `.btn-frosted-sweep` / `frosted-accent`.
 
 ## 6. Accessibility & Mobile Floor
 

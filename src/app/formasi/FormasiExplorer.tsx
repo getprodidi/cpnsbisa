@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { InstansiLogo } from "@/components/InstansiLogo";
 import { IconBook } from "@/components/Icons";
+import { SmilArrowRotateIcon, SmilSpinnerRingIcon } from "@/components/ThinkUiIcons";
 import { SetTargetActionCard } from "@/components/SetTargetActionCard";
 import { SkbBreakdownCard, SkbStatusBadge } from "@/components/SkbBadge";
 import {
@@ -1568,9 +1569,10 @@ export function FormasiExplorer({
             <button
               type="submit"
               disabled={loadingList}
-              className="flex-1 xl:flex-none min-h-[44px] px-5 rounded-xl bg-[#117560] hover:bg-[#0D5D4C] disabled:opacity-60 text-white text-xs sm:text-sm font-extrabold transition-colors shadow-xs whitespace-nowrap"
+              className="btn-cpns-tactile flex-1 xl:flex-none inline-flex items-center justify-center gap-2 min-h-[44px] px-5 rounded-xl disabled:opacity-60 text-xs sm:text-sm font-extrabold whitespace-nowrap"
             >
-              {loadingList ? "Mencari..." : "Cari Formasi"}
+              {loadingList && <SmilArrowRotateIcon className="w-4 h-4 shrink-0" />}
+              <span>{loadingList ? "Mencari..." : "Cari Formasi"}</span>
             </button>
           </div>
         </div>
@@ -1973,11 +1975,14 @@ export function FormasiExplorer({
                   type="button"
                   onClick={handleLoadMore}
                   disabled={loadingMore}
-                  className="w-full min-h-[46px] rounded-2xl bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] hover:border-[#117560] text-sm font-bold text-[#117560] dark:text-[#5EEAD4] transition-colors disabled:opacity-60"
+                  className="btn-cpns-tactile-ghost w-full inline-flex items-center justify-center gap-2 min-h-[46px] rounded-2xl text-sm font-bold disabled:opacity-60"
                 >
-                  {loadingMore
-                    ? "Memuat formasi lainnya..."
-                    : `Muat 20 Formasi Lainnya (${formatNumber(total - items.length)} tersisa)`}
+                  {loadingMore && <SmilSpinnerRingIcon className="w-4 h-4 shrink-0" />}
+                  <span>
+                    {loadingMore
+                      ? "Memuat formasi lainnya..."
+                      : `Muat 20 Formasi Lainnya (${formatNumber(total - items.length)} tersisa)`}
+                  </span>
                 </button>
               )}
             </>
