@@ -8,6 +8,7 @@ import {
   isCasnNasional2026Event,
   type InstansiPelamarSnapshot,
 } from "./bkn-pelamar-2026";
+import { matchesSkbModeFilter } from "./bkn-skb-matrix-2026";
 
 export interface CasnEvent {
   event_id: string;
@@ -750,6 +751,7 @@ export interface QueryFormasiParams {
   jabatan?: string | null;
   lokasi?: string | null;
   jenisFormasi?: string | null;
+  skbMode?: string | null;
   pendidikan?: string | null;
   jenjang?: string | null;
   q?: string | null;
@@ -768,6 +770,7 @@ export async function queryCasnFormasi(params: QueryFormasiParams) {
     if (params.jabatan) qs.set("jabatan", params.jabatan);
     if (params.lokasi) qs.set("lokasi", params.lokasi);
     if (params.jenisFormasi) qs.set("jenisFormasi", params.jenisFormasi);
+    if (params.skbMode) qs.set("skbMode", params.skbMode);
     if (params.pendidikan) qs.set("pendidikan", params.pendidikan);
     if (params.jenjang) qs.set("jenjang", params.jenjang);
     if (params.q) qs.set("q", params.q);
@@ -796,6 +799,7 @@ export async function queryCasnFormasi(params: QueryFormasiParams) {
   const jabQ = (params.jabatan || "").trim().toLowerCase();
   const lokQ = (params.lokasi || "").trim().toLowerCase();
   const jfQ = (params.jenisFormasi || "").trim().toLowerCase();
+  const skbQ = (params.skbMode || "").trim().toLowerCase();
   const pendQ = (params.pendidikan || "").trim().toLowerCase();
   const jenjQ = (params.jenjang || "").trim().toLowerCase();
   const freeQ = (params.q || "").trim().toLowerCase();
@@ -803,7 +807,7 @@ export async function queryCasnFormasi(params: QueryFormasiParams) {
 
   const sort = (params.sort || "default").toLowerCase();
   const hasFilters = Boolean(
-    idSet || instQ || jfQ || jabQ || lokQ || pendQ || jenjQ || freeQ
+    idSet || instQ || jfQ || skbQ || jabQ || lokQ || pendQ || jenjQ || freeQ
   );
   const limit = Math.min(50, Math.max(1, Number.isFinite(params.limit) ? Math.floor(params.limit!) : 20));
   const page = Math.min(100_000, Math.max(1, Number.isFinite(params.page) ? Math.floor(params.page!) : 1));
@@ -824,6 +828,7 @@ export async function queryCasnFormasi(params: QueryFormasiParams) {
       if (idSet && !idSet.has(r.id)) continue;
       if (instQ && r._instansi !== instQ) continue;
       if (jfQ && r._jenisFormasi !== jfQ) continue;
+      if (skbQ && !matchesSkbModeFilter(r.instansi, skbQ, dataset.eventId)) continue;
       if (jabQ && !r._jabatan.includes(jabQ)) continue;
       if (lokQ && !r._lokasi.includes(lokQ)) continue;
       if (pendQ && !r._pendidikan.includes(pendQ)) continue;
@@ -1514,6 +1519,7 @@ export interface LowCompetitionResult {
 export async function getCasnLowCompetitionOpportunities(params: {
   jurusan?: string | null;
   jenis?: string | null;
+  skbMode?: string | null;
   sort?: string | null;
   limit?: number;
   eventId?: string | null;
@@ -1522,6 +1528,7 @@ export async function getCasnLowCompetitionOpportunities(params: {
     const qs = new URLSearchParams();
     if (params.jurusan) qs.set("jurusan", params.jurusan);
     if (params.jenis) qs.set("jenis", params.jenis);
+    if (params.skbMode) qs.set("skbMode", params.skbMode);
     if (params.sort) qs.set("sort", params.sort);
     if (params.limit) qs.set("limit", String(params.limit));
     const fromGo = await fetchGoCasnJson<LowCompetitionResult>(`/api/casn/formasi-sepi?${qs.toString()}`);
@@ -1532,6 +1539,7 @@ export async function getCasnLowCompetitionOpportunities(params: {
   const jurusan = (params.jurusan || "").trim();
   const needle = jurusan.toLowerCase();
   const jenis = (params.jenis || "semua").trim().toLowerCase();
+  const skbMode = (params.skbMode || "").trim().toLowerCase();
   const sort = (params.sort || "peluang").trim().toLowerCase();
   const limit = Math.min(30, Math.max(5, params.limit ?? 20));
 
@@ -1544,6 +1552,9 @@ export async function getCasnLowCompetitionOpportunities(params: {
   for (let i = 0; i < dataset.rows.length; i++) {
     const r = dataset.rows[i];
     if (needle.length >= 2 && !r._pendidikan.includes(needle) && !r._jabatan.includes(needle)) {
+      continue;
+    }
+    if (skbMode && !matchesSkbModeFilter(r.instansi, skbMode, dataset.eventId)) {
       continue;
     }
     if (jenis !== "semua") {

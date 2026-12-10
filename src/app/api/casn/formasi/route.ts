@@ -35,6 +35,7 @@ export async function GET(request: NextRequest) {
       jabatan: searchParams.get("jabatan")?.slice(0, 160),
       lokasi: searchParams.get("lokasi")?.slice(0, 200),
       jenisFormasi: searchParams.get("jenisFormasi")?.slice(0, 80),
+      skbMode: searchParams.get("skbMode")?.slice(0, 32),
       pendidikan: searchParams.get("pendidikan")?.slice(0, 160),
       jenjang: searchParams.get("jenjang")?.slice(0, 80),
       q: searchParams.get("q")?.slice(0, 120),

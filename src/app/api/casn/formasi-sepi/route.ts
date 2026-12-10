@@ -22,6 +22,7 @@ export async function GET(req: Request) {
     const url = new URL(req.url);
     const jurusan = (url.searchParams.get("jurusan") || "").slice(0, 120);
     const jenis = (url.searchParams.get("jenis") || "semua").slice(0, 40);
+    const skbMode = (url.searchParams.get("skbMode") || "").slice(0, 32);
     const sort = (url.searchParams.get("sort") || "peluang").slice(0, 30);
     const limitRaw = Number(url.searchParams.get("limit") || 20);
     const limit = Number.isFinite(limitRaw) ? Math.min(30, Math.max(5, Math.round(limitRaw))) : 20;
@@ -29,6 +30,7 @@ export async function GET(req: Request) {
     const data = await getCasnLowCompetitionOpportunities({
       jurusan,
       jenis,
+      skbMode,
       sort,
       limit,
     });

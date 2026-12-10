@@ -4,6 +4,7 @@ import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import type { LowCompetitionResult } from "@/lib/casn-formasi";
 import { IconArrowRight, IconSearch, IconTarget } from "@/components/Icons";
+import { SkbStatusBadge } from "@/components/SkbBadge";
 
 interface FormasiSepiClientProps {
   initialData: LowCompetitionResult;
@@ -41,12 +42,13 @@ function tierBadgeClass(tier: LowCompetitionResult["items"][number]["tier"]): st
 export function FormasiSepiClient({ initialData }: FormasiSepiClientProps) {
   const [jurusan, setJurusan] = useState<string>(initialData.jurusan);
   const [jenis, setJenis] = useState<string>(initialData.jenis || "semua");
+  const [skbMode, setSkbMode] = useState<string>("");
   const [sort, setSort] = useState<string>(initialData.sort || "peluang");
   const [data, setData] = useState<LowCompetitionResult>(initialData);
   const [loading, setLoading] = useState<boolean>(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
-  async function runQuery(nextJurusan: string, nextJenis: string, nextSort: string) {
+  async function runQuery(nextJurusan: string, nextJenis: string, nextSort: string, nextSkbMode: string) {
     setLoading(true);
     setErrorMsg(null);
     try {
@@ -56,6 +58,7 @@ export function FormasiSepiClient({ initialData }: FormasiSepiClientProps) {
         sort: nextSort,
         limit: "20",
       });
+      if (nextSkbMode) qs.set("skbMode", nextSkbMode);
       const res = await fetch(`/api/casn/formasi-sepi?${qs.toString()}`);
       const json = await res.json();
       if (!res.ok) {
@@ -71,27 +74,32 @@ export function FormasiSepiClient({ initialData }: FormasiSepiClientProps) {
 
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
-    runQuery(jurusan, jenis, sort);
+    runQuery(jurusan, jenis, sort, skbMode);
   }
 
   // Trigger auto-fetch when filter selects change
   useEffect(() => {
-    if (jenis === initialData.jenis && sort === initialData.sort && jurusan === initialData.jurusan) {
+    if (
+      jenis === initialData.jenis &&
+      sort === initialData.sort &&
+      jurusan === initialData.jurusan &&
+      skbMode === ""
+    ) {
       return;
     }
     const timer = window.setTimeout(() => {
-      runQuery(jurusan, jenis, sort);
+      runQuery(jurusan, jenis, sort, skbMode);
     }, 220);
     return () => window.clearTimeout(timer);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [jenis, sort]);
+  }, [jenis, sort, skbMode]);
 
   return (
     <div className="space-y-6">
       {/* Search & Filter Controls */}
       <section className="rounded-2xl bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] p-5 sm:p-6 space-y-4">
         <form onSubmit={handleSubmit} className="grid grid-cols-1 md:grid-cols-12 gap-3.5 items-end">
-          <div className="md:col-span-5 space-y-1.5">
+          <div className="md:col-span-4 space-y-1.5">
             <label htmlFor="fs-jurusan" className="block text-xs font-semibold text-[#24322D] dark:text-[#D8E2DD]">
               Jurusan / Pendidikan atau Nama Jabatan
             </label>
@@ -108,7 +116,7 @@ export function FormasiSepiClient({ initialData }: FormasiSepiClientProps) {
             </div>
           </div>
 
-          <div className="md:col-span-3 space-y-1.5">
+          <div className="md:col-span-2 space-y-1.5">
             <label htmlFor="fs-jenis" className="block text-xs font-semibold text-[#24322D] dark:text-[#D8E2DD]">
               Jenis Kebutuhan
             </label>
@@ -116,13 +124,31 @@ export function FormasiSepiClient({ initialData }: FormasiSepiClientProps) {
               id="fs-jenis"
               value={jenis}
               onChange={(e) => setJenis(e.target.value)}
-              className="w-full min-h-[44px] px-3.5 rounded-xl bg-[#FAF9F5] dark:bg-[#1B2320] border border-[#7B8C84] dark:border-[#62786F] text-sm text-[#101A17] dark:text-[#F2F7F4]"
+              className="w-full min-h-[44px] px-3 rounded-xl bg-[#FAF9F5] dark:bg-[#1B2320] border border-[#7B8C84] dark:border-[#62786F] text-sm text-[#101A17] dark:text-[#F2F7F4]"
             >
-              <option value="semua">Semua Kebutuhan</option>
-              <option value="umum">Kebutuhan Umum</option>
-              <option value="cumlaude">Cum Laude (Lulusan Terbaik)</option>
-              <option value="disabilitas">Penyandang Disabilitas</option>
+              <option value="semua">Semua</option>
+              <option value="umum">Umum</option>
+              <option value="cumlaude">Cum Laude</option>
+              <option value="disabilitas">Disabilitas</option>
               <option value="papua">Putra/Putri Papua</option>
+            </select>
+          </div>
+
+          <div className="md:col-span-2 space-y-1.5">
+            <label htmlFor="fs-skb" className="block text-xs font-semibold text-[#24322D] dark:text-[#D8E2DD]">
+              Skema SKB 2026
+            </label>
+            <select
+              id="fs-skb"
+              value={skbMode}
+              onChange={(e) => setSkbMode(e.target.value)}
+              className="w-full min-h-[44px] px-3 rounded-xl bg-[#FAF9F5] dark:bg-[#1B2320] border border-[#7B8C84] dark:border-[#62786F] text-sm text-[#101A17] dark:text-[#F2F7F4]"
+            >
+              <option value="">Semua SKB</option>
+              <option value="full_cat">Full CAT 100%</option>
+              <option value="non_gugur">Bebas Tes Gugur</option>
+              <option value="tambahan_non_gugur">Tambahan Non-Gugur</option>
+              <option value="tambahan_gugur">Ada Tahap Gugur</option>
             </select>
           </div>
 
@@ -164,7 +190,7 @@ export function FormasiSepiClient({ initialData }: FormasiSepiClientProps) {
               type="button"
               onClick={() => {
                 setJurusan(m);
-                runQuery(m, jenis, sort);
+                runQuery(m, jenis, sort, skbMode);
               }}
               className={`min-h-[44px] px-3 rounded-lg text-xs font-medium border transition-colors ${
                 jurusan.toLowerCase() === m.toLowerCase()
@@ -175,12 +201,13 @@ export function FormasiSepiClient({ initialData }: FormasiSepiClientProps) {
               {m}
             </button>
           ))}
-          {jurusan && (
+          {(jurusan || skbMode) && (
             <button
               type="button"
               onClick={() => {
                 setJurusan("");
-                runQuery("", jenis, sort);
+                setSkbMode("");
+                runQuery("", jenis, sort, "");
               }}
               className="min-h-[44px] px-3 rounded-lg text-xs font-semibold text-rose-700 dark:text-rose-300 hover:underline"
             >
@@ -244,7 +271,7 @@ export function FormasiSepiClient({ initialData }: FormasiSepiClientProps) {
           <span>{errorMsg}</span>
           <button
             type="button"
-            onClick={() => runQuery(jurusan, jenis, sort)}
+            onClick={() => runQuery(jurusan, jenis, sort, skbMode)}
             className="min-h-[44px] px-4 rounded-xl bg-rose-700 text-white text-xs font-bold shrink-0"
           >
             Coba Lagi
@@ -273,7 +300,8 @@ export function FormasiSepiClient({ initialData }: FormasiSepiClientProps) {
             onClick={() => {
               setJurusan("");
               setJenis("semua");
-              runQuery("", "semua", sort);
+              setSkbMode("");
+              runQuery("", "semua", sort, "");
             }}
             className="min-h-[44px] px-4 rounded-xl bg-[#117560] dark:bg-[#5EEAD4] text-white dark:text-[#0C100F] text-xs font-bold"
           >
@@ -311,6 +339,7 @@ export function FormasiSepiClient({ initialData }: FormasiSepiClientProps) {
                     <span className="px-2 py-0.5 rounded-md bg-[#FAF9F5] dark:bg-[#1B2320] border border-[#E5E3DB] dark:border-[#25302C] text-[11px] font-semibold text-[#3B4A45] dark:text-[#B3C3BC]">
                       {item.jenisFormasi}
                     </span>
+                    <SkbStatusBadge instansi={item.instansi} />
                   </div>
 
                   <h2 className="text-base font-extrabold text-[#101A17] dark:text-[#F2F7F4] leading-snug">

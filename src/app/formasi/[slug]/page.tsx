@@ -22,6 +22,8 @@ import { JsonLd, buildBreadcrumbJsonLd, buildFaqJsonLd } from "@/components/Json
 import { ShareLinkBar } from "@/components/ShareLinkBar";
 import { SscasnCountdownBar } from "@/components/SscasnCountdownBar";
 import { SetTargetActionCard } from "@/components/SetTargetActionCard";
+import { SkbBreakdownCard, SkbStatusBadge } from "@/components/SkbBadge";
+import { findInstansiSkbProfile } from "@/lib/bkn-skb-matrix-2026";
 import { SiteFooter } from "@/components/SiteFooter";
 
 export const dynamic = "force-dynamic";
@@ -168,6 +170,7 @@ export default async function InstansiFormasiSeoPage({
     BKN_PELAMAR_2026_EVENT_ID
   );
   const logoPath = getInstansiLogoPath(entry.canonicalName);
+  const skbProfile = findInstansiSkbProfile(entry.canonicalName, BKN_PELAMAR_2026_EVENT_ID);
 
   const rawPortal =
     schedule?.instansiPortals.find(
@@ -208,6 +211,14 @@ export default async function InstansiFormasiSeoPage({
       question: `Kapan batas akhir pendaftaran CPNS ${entry.shortName} 2026?`,
       answer: `Sesuai jadwal serentak Seleksi CASN Nasional 2026 dari BKN, pendaftaran di portal SSCASN dibuka hingga 21 Desember 2026 pukul 23:59 WIB, diikuti pengumuman hasil seleksi administrasi mulai 5 Januari 2027 dan pelaksanaan SKD CAT pada 2 hingga 21 Februari 2027.`,
     },
+    ...(skbProfile
+      ? [
+          {
+            question: `Apakah SKB CPNS ${entry.shortName} 2026 Full CAT atau ada tes tambahan yang menggugurkan?`,
+            answer: `${skbProfile.headline}. Status menggugurkan: ${skbProfile.disqualifyingSummary}. ${skbProfile.note}`,
+          },
+        ]
+      : []),
   ];
 
   const otherInstansi = INSTANSI_SEO_LIST.filter((i) => i.slug !== entry.slug);
@@ -263,6 +274,11 @@ export default async function InstansiFormasiSeoPage({
                     Peringkat Pelamar #{pelamar.rank} / 23
                   </span>
                 )}
+                <SkbStatusBadge
+                  instansi={entry.canonicalName}
+                  eventId={BKN_PELAMAR_2026_EVENT_ID}
+                  variant="detailed"
+                />
               </div>
               <h1 className="font-editorial text-2xl sm:text-[38px] font-bold tracking-[-0.02em] leading-[1.15]">
                 Formasi CPNS {titleLabel} 2026
@@ -372,6 +388,9 @@ export default async function InstansiFormasiSeoPage({
             </p>
           </div>
         </section>
+
+        {/* Official 2026 SKB Breakdown (Full CAT vs SKB Tambahan & Status Menggugurkan) */}
+        {skbProfile && <SkbBreakdownCard profile={skbProfile} />}
 
         {/* Top Salary Positions */}
         {topSalaryItems.length > 0 && (

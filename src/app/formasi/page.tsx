@@ -33,6 +33,7 @@ export default async function PublicFormasiPage({
     jabatan?: string;
     lokasi?: string;
     jenisFormasi?: string;
+    skbMode?: string;
     pendidikan?: string;
     sort?: string;
   }>;
@@ -47,6 +48,9 @@ export default async function PublicFormasiPage({
   const requestedJabatan = typeof sp.jabatan === "string" ? sp.jabatan.trim().slice(0, 120) : "";
   const requestedLokasi = typeof sp.lokasi === "string" ? sp.lokasi.trim().slice(0, 120) : "";
   const requestedJenis = typeof sp.jenisFormasi === "string" ? sp.jenisFormasi.trim().slice(0, 80) : "";
+  const allowedSkbModes = new Set(["full_cat", "tambahan_non_gugur", "tambahan_gugur", "non_gugur"]);
+  const requestedSkbMode =
+    typeof sp.skbMode === "string" && allowedSkbModes.has(sp.skbMode.trim()) ? sp.skbMode.trim() : "";
   const requestedPendidikan = typeof sp.pendidikan === "string" ? sp.pendidikan.trim().slice(0, 120) : "";
   const allowedSorts = new Set(["default", "kuota_desc", "gaji_desc", "ketat_asc", "pelamar_desc", "jabatan_asc"]);
   const requestedSort =
@@ -80,6 +84,7 @@ export default async function PublicFormasiPage({
       jabatan: requestedJabatan || undefined,
       lokasi: requestedLokasi || undefined,
       jenisFormasi: requestedJenis || undefined,
+      skbMode: requestedSkbMode || undefined,
       pendidikan: requestedPendidikan || undefined,
       sort: requestedSort as "default" | "kuota_desc" | "gaji_desc" | "ketat_asc" | "pelamar_desc" | "jabatan_asc",
       page: 1,
@@ -114,6 +119,7 @@ export default async function PublicFormasiPage({
       initialJabatan={requestedJabatan}
       initialLokasi={requestedLokasi}
       initialJenisFormasi={requestedJenis}
+      initialSkbMode={requestedSkbMode}
       initialPendidikan={requestedPendidikan}
       initialSort={requestedSort}
       initialItems={initialQuery.items}

@@ -6,6 +6,11 @@ import { useRouter } from "next/navigation";
 import { InstansiLogo } from "@/components/InstansiLogo";
 import { IconBook } from "@/components/Icons";
 import { SetTargetActionCard } from "@/components/SetTargetActionCard";
+import { SkbBreakdownCard, SkbStatusBadge } from "@/components/SkbBadge";
+import {
+  findInstansiSkbProfile,
+  SKB_MODE_OPTIONS,
+} from "@/lib/bkn-skb-matrix-2026";
 import {
   BknPelamarBoard,
   getTightnessBadge,
@@ -28,6 +33,7 @@ interface FormasiExplorerProps {
   initialJabatan?: string;
   initialLokasi?: string;
   initialJenisFormasi?: string;
+  initialSkbMode?: string;
   initialPendidikan?: string;
   initialSort?: string;
   initialItems: FormasiSummaryItem[];
@@ -235,6 +241,7 @@ export function FormasiExplorer({
   initialJabatan = "",
   initialLokasi = "",
   initialJenisFormasi = "",
+  initialSkbMode = "",
   initialPendidikan = "",
   initialSort = "default",
   initialItems,
@@ -256,6 +263,7 @@ export function FormasiExplorer({
   const [jabatan, setJabatan] = useState(initialJabatan);
   const [lokasi, setLokasi] = useState(initialLokasi);
   const [jenisFormasi, setJenisFormasi] = useState(initialJenisFormasi);
+  const [skbMode, setSkbMode] = useState(initialSkbMode);
   const [pendidikan, setPendidikan] = useState(initialPendidikan);
   const [sort, setSort] = useState(initialSort);
   const [onlySaved, setOnlySaved] = useState(false);
@@ -267,6 +275,7 @@ export function FormasiExplorer({
     jabatan: initialJabatan,
     lokasi: initialLokasi,
     jenisFormasi: initialJenisFormasi,
+    skbMode: initialSkbMode,
     pendidikan: initialPendidikan,
   });
 
@@ -528,6 +537,7 @@ export function FormasiExplorer({
       jabatanVal: string;
       lokasiVal: string;
       jenisFormasiVal: string;
+      skbModeVal: string;
       pendidikanVal: string;
       sortVal: string;
       savedMode: boolean;
@@ -564,6 +574,7 @@ export function FormasiExplorer({
         if (opts.jabatanVal) qs.set("jabatan", opts.jabatanVal);
         if (opts.lokasiVal) qs.set("lokasi", opts.lokasiVal);
         if (opts.jenisFormasiVal) qs.set("jenisFormasi", opts.jenisFormasiVal);
+        if (opts.skbModeVal) qs.set("skbMode", opts.skbModeVal);
         if (opts.pendidikanVal) qs.set("pendidikan", opts.pendidikanVal);
         if (opts.savedMode) qs.set("ids", opts.savedList.join(","));
         if (opts.includeFacets) qs.set("includeFacets", "1");
@@ -594,6 +605,7 @@ export function FormasiExplorer({
           jabatan: opts.jabatanVal,
           lokasi: opts.lokasiVal,
           jenisFormasi: opts.jenisFormasiVal,
+          skbMode: opts.skbModeVal,
           pendidikan: opts.pendidikanVal,
         });
 
@@ -604,6 +616,7 @@ export function FormasiExplorer({
           if (opts.jabatanVal) urlParams.set("jabatan", opts.jabatanVal);
           if (opts.lokasiVal) urlParams.set("lokasi", opts.lokasiVal);
           if (opts.jenisFormasiVal) urlParams.set("jenisFormasi", opts.jenisFormasiVal);
+          if (opts.skbModeVal) urlParams.set("skbMode", opts.skbModeVal);
           if (opts.pendidikanVal) urlParams.set("pendidikan", opts.pendidikanVal);
           if (opts.sortVal && opts.sortVal !== "default") urlParams.set("sort", opts.sortVal);
           const nextQuery = urlParams.toString();
@@ -641,6 +654,7 @@ export function FormasiExplorer({
     setJabatan("");
     setLokasi("");
     setJenisFormasi("");
+    setSkbMode("");
     setPendidikan("");
     setSort(nextSort);
     setOnlySaved(false);
@@ -651,6 +665,7 @@ export function FormasiExplorer({
       jabatanVal: "",
       lokasiVal: "",
       jenisFormasiVal: "",
+      skbModeVal: "",
       pendidikanVal: "",
       sortVal: nextSort,
       savedMode: false,
@@ -671,6 +686,7 @@ export function FormasiExplorer({
       jabatanVal: jabatan,
       lokasiVal: lokasi,
       jenisFormasiVal: jenisFormasi,
+      skbModeVal: skbMode,
       pendidikanVal: pendidikan,
       sortVal: sort,
       savedMode: onlySaved,
@@ -685,6 +701,25 @@ export function FormasiExplorer({
     }
   };
 
+  const handleSelectSkbMode = (nextMode: string) => {
+    const resolved = skbMode === nextMode ? "" : nextMode;
+    setSkbMode(resolved);
+    fetchList({
+      targetEventId: eventId,
+      instansiVal: instansi,
+      jabatanVal: jabatan,
+      lokasiVal: lokasi,
+      jenisFormasiVal: jenisFormasi,
+      skbModeVal: resolved,
+      pendidikanVal: pendidikan,
+      sortVal: sort,
+      savedMode: onlySaved,
+      savedList: savedIds,
+      targetPage: 1,
+      append: false,
+    });
+  };
+
   const handleSubmitSearch = (e: React.FormEvent) => {
     e.preventDefault();
     fetchList({
@@ -693,6 +728,7 @@ export function FormasiExplorer({
       jabatanVal: jabatan,
       lokasiVal: lokasi,
       jenisFormasiVal: jenisFormasi,
+      skbModeVal: skbMode,
       pendidikanVal: pendidikan,
       sortVal: sort,
       savedMode: onlySaved,
@@ -711,6 +747,7 @@ export function FormasiExplorer({
       jabatanVal: jabatan,
       lokasiVal: lokasi,
       jenisFormasiVal: jenisFormasi,
+      skbModeVal: skbMode,
       pendidikanVal: nextPend,
       sortVal: sort,
       savedMode: onlySaved,
@@ -725,6 +762,7 @@ export function FormasiExplorer({
     setJabatan("");
     setLokasi("");
     setJenisFormasi("");
+    setSkbMode("");
     setPendidikan("");
     setSort("default");
     setOnlySaved(false);
@@ -734,6 +772,7 @@ export function FormasiExplorer({
       jabatanVal: "",
       lokasiVal: "",
       jenisFormasiVal: "",
+      skbModeVal: "",
       pendidikanVal: "",
       sortVal: "default",
       savedMode: false,
@@ -744,12 +783,13 @@ export function FormasiExplorer({
   };
 
   const handleClearSingleFilter = (
-    key: "instansi" | "jabatan" | "lokasi" | "jenisFormasi" | "pendidikan" | "saved"
+    key: "instansi" | "jabatan" | "lokasi" | "jenisFormasi" | "skbMode" | "pendidikan" | "saved"
   ) => {
     const nextInst = key === "instansi" ? "" : appliedFilters.instansi;
     const nextJab = key === "jabatan" ? "" : appliedFilters.jabatan;
     const nextLok = key === "lokasi" ? "" : appliedFilters.lokasi;
     const nextJf = key === "jenisFormasi" ? "" : appliedFilters.jenisFormasi;
+    const nextSkb = key === "skbMode" ? "" : appliedFilters.skbMode;
     const nextPend = key === "pendidikan" ? "" : appliedFilters.pendidikan;
     const nextSaved = key === "saved" ? false : onlySaved;
 
@@ -757,6 +797,7 @@ export function FormasiExplorer({
     if (key === "jabatan") setJabatan("");
     if (key === "lokasi") setLokasi("");
     if (key === "jenisFormasi") setJenisFormasi("");
+    if (key === "skbMode") setSkbMode("");
     if (key === "pendidikan") setPendidikan("");
     if (key === "saved") setOnlySaved(false);
 
@@ -766,6 +807,7 @@ export function FormasiExplorer({
       jabatanVal: nextJab,
       lokasiVal: nextLok,
       jenisFormasiVal: nextJf,
+      skbModeVal: nextSkb,
       pendidikanVal: nextPend,
       sortVal: sort,
       savedMode: nextSaved,
@@ -776,7 +818,7 @@ export function FormasiExplorer({
   };
 
   const activeFilterChips: Array<{
-    key: "instansi" | "jabatan" | "lokasi" | "jenisFormasi" | "pendidikan" | "saved";
+    key: "instansi" | "jabatan" | "lokasi" | "jenisFormasi" | "skbMode" | "pendidikan" | "saved";
     label: string;
     value: string;
   }> = [
@@ -792,6 +834,17 @@ export function FormasiExplorer({
     ...(appliedFilters.jenisFormasi
       ? [{ key: "jenisFormasi" as const, label: "Jenis", value: appliedFilters.jenisFormasi }]
       : []),
+    ...(appliedFilters.skbMode
+      ? [
+          {
+            key: "skbMode" as const,
+            label: "SKB",
+            value:
+              SKB_MODE_OPTIONS.find((o) => o.value === appliedFilters.skbMode)?.shortLabel ??
+              appliedFilters.skbMode,
+          },
+        ]
+      : []),
     ...(appliedFilters.pendidikan
       ? [{ key: "pendidikan" as const, label: "Pendidikan", value: appliedFilters.pendidikan }]
       : []),
@@ -806,6 +859,7 @@ export function FormasiExplorer({
       jabatanVal: jabatan,
       lokasiVal: lokasi,
       jenisFormasiVal: jenisFormasi,
+      skbModeVal: skbMode,
       pendidikanVal: pendidikan,
       sortVal: newSort,
       savedMode: onlySaved,
@@ -824,6 +878,7 @@ export function FormasiExplorer({
       jabatanVal: jabatan,
       lokasiVal: lokasi,
       jenisFormasiVal: jenisFormasi,
+      skbModeVal: skbMode,
       pendidikanVal: pendidikan,
       sortVal: sort,
       savedMode: next,
@@ -841,6 +896,7 @@ export function FormasiExplorer({
       jabatanVal: appliedFilters.jabatan,
       lokasiVal: appliedFilters.lokasi,
       jenisFormasiVal: appliedFilters.jenisFormasi,
+      skbModeVal: appliedFilters.skbMode,
       pendidikanVal: appliedFilters.pendidikan,
       sortVal: sort,
       savedMode: onlySaved,
@@ -1108,6 +1164,12 @@ export function FormasiExplorer({
               </p>
             </div>
           );
+        })()}
+
+        {/* Official 2026 SKB Format & Eliminative Status */}
+        {(() => {
+          const skbProfile = findInstansiSkbProfile(detail.instansi, detail.eventId);
+          return skbProfile ? <SkbBreakdownCard profile={skbProfile} compact /> : null;
         })()}
 
         {/* Extra flags */}
@@ -1427,6 +1489,7 @@ export function FormasiExplorer({
                     </span>
                   </div>
                   <div className="flex flex-wrap items-center gap-2 shrink-0">
+                    <SkbStatusBadge instansi={selectedInstansiFacet.name} eventId={eventId} />
                     <span className={`px-2.5 py-0.5 rounded-md text-[11px] font-extrabold tabular-nums ${badge.className}`}>
                       {formatRatio(selectedInstansiFacet.pelamarPerKuota)} pelamar / kursi • {badge.label}
                     </span>
@@ -1512,6 +1575,52 @@ export function FormasiExplorer({
           </div>
         </div>
 
+        {/* Filter Skema SKB 2026: Full CAT vs SKB Tambahan & Menggugurkan */}
+        <div className="space-y-1.5">
+          <p className="text-[11px] font-bold text-[#525E59] dark:text-[#9FB2AA]">
+            Filter Skema SKB 2026 (Full CAT vs SKB Tambahan &amp; Status Menggugurkan):
+          </p>
+          <div className="flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar sm:flex-wrap sm:overflow-visible">
+            {SKB_MODE_OPTIONS.map((opt) => {
+              const active = skbMode === opt.value;
+              return (
+                <button
+                  key={opt.value || "all"}
+                  type="button"
+                  aria-pressed={active}
+                  onClick={() => handleSelectSkbMode(opt.value)}
+                  className={`shrink-0 inline-flex items-center gap-1.5 min-h-[44px] px-3.5 rounded-xl text-xs font-semibold border transition-colors ${
+                    active
+                      ? "bg-[#117560] dark:bg-[#5EEAD4] text-white dark:text-[#0C100F] border-transparent"
+                      : "bg-[#FAF9F5] dark:bg-[#192220] text-[#24322D] dark:text-[#D8E2DD] border-[#E5E3DB] dark:border-[#2C3A34] hover:border-[#117560] dark:hover:border-[#5EEAD4]"
+                  }`}
+                >
+                  {opt.value === "full_cat" && (
+                    <span
+                      aria-hidden="true"
+                      className={`w-2 h-2 rounded-full ${active ? "bg-white dark:bg-[#0C100F]" : "bg-[#117560] dark:bg-[#5EEAD4]"}`}
+                    />
+                  )}
+                  {opt.value === "tambahan_non_gugur" && (
+                    <span
+                      aria-hidden="true"
+                      className={`w-2 h-2 rounded-full ${active ? "bg-white dark:bg-[#0C100F]" : "bg-amber-600 dark:bg-amber-400"}`}
+                    />
+                  )}
+                  {opt.value === "tambahan_gugur" && (
+                    <span
+                      aria-hidden="true"
+                      className={`w-2 h-2 rounded-full ${active ? "bg-white dark:bg-[#0C100F]" : "bg-rose-600 dark:bg-rose-400"}`}
+                    />
+                  )}
+                  <span>{opt.shortLabel}</span>
+                  <span className="opacity-75 tabular-nums">({opt.count})</span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
         {/* 1-Tap Quick Education Filter Chips (Mobile-First for 65% Android Traffic) */}
         <div className="space-y-1.5">
           <p className="text-[11px] font-bold text-[#525E59] dark:text-[#9FB2AA]">
@@ -1592,6 +1701,7 @@ export function FormasiExplorer({
                 if (appliedFilters.jabatan) urlParams.set("jabatan", appliedFilters.jabatan);
                 if (appliedFilters.lokasi) urlParams.set("lokasi", appliedFilters.lokasi);
                 if (appliedFilters.jenisFormasi) urlParams.set("jenisFormasi", appliedFilters.jenisFormasi);
+                if (appliedFilters.skbMode) urlParams.set("skbMode", appliedFilters.skbMode);
                 if (appliedFilters.pendidikan) urlParams.set("pendidikan", appliedFilters.pendidikan);
                 if (sort && sort !== "default") urlParams.set("sort", sort);
                 const qs = urlParams.toString();
@@ -1806,6 +1916,7 @@ export function FormasiExplorer({
                       <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-[#F3F2EC] dark:bg-[#1B2320] border border-[#E5E3DB] dark:border-[#25302C] text-[#24322D] dark:text-[#D8E2DD]">
                         {item.jenisFormasi}
                       </span>
+                      <SkbStatusBadge instansi={item.instansi} eventId={item.eventId} />
                       <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-[#F3F2EC] dark:bg-[#1B2320] border border-[#E5E3DB] dark:border-[#25302C] text-[#101A17] dark:text-[#F2F7F4] tabular-nums">
                         {formatNumber(item.jumlah)} kebutuhan
                       </span>
@@ -2102,6 +2213,26 @@ export function FormasiExplorer({
                             })}
                           </tr>
                         )}
+                        <tr>
+                          <td className="py-3 pr-4 font-bold text-[#525E59]">Skema SKB 2026</td>
+                          {compareDetails.map((d) => {
+                            const skb = findInstansiSkbProfile(d.instansi, d.eventId);
+                            return (
+                              <td key={d.id} className="py-3 px-3 align-top space-y-1">
+                                {skb ? (
+                                  <>
+                                    <SkbStatusBadge instansi={d.instansi} eventId={d.eventId} variant="detailed" />
+                                    <p className="text-[11px] text-[#3B4A45] dark:text-[#9FB2AA] leading-snug">
+                                      {skb.disqualifyingSummary}
+                                    </p>
+                                  </>
+                                ) : (
+                                  <span className="text-xs text-[#525E59]">-</span>
+                                )}
+                              </td>
+                            );
+                          })}
+                        </tr>
                         <tr>
                           <td className="py-3 pr-4 font-bold text-[#525E59]">Jenis / Pengadaan</td>
                           {compareDetails.map((d) => (

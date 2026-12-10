@@ -3,6 +3,8 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { InstansiLogo } from "@/components/InstansiLogo";
+import { SkbStatusBadge } from "@/components/SkbBadge";
+import { findInstansiSkbProfile } from "@/lib/bkn-skb-matrix-2026";
 import {
   IconArrowRight,
   IconCheckCircle,
@@ -544,6 +546,34 @@ export default function BandingFormasiClient({
 
                 <tr>
                   <th scope="row" className="p-4 text-xs font-bold text-[#3B4A45] dark:text-[#9FB2AA] bg-[#FAF9F5]/60 dark:bg-[#0C100F]/40">
+                    Skema SKB 2026 &amp; Status Menggugurkan
+                  </th>
+                  {selected.map((item) => {
+                    const skb = findInstansiSkbProfile(item.instansi, item.eventId);
+                    return (
+                      <td key={item.id} className="p-4 border-l border-[#E5E3DB] dark:border-[#25302C] space-y-1.5">
+                        {skb ? (
+                          <>
+                            <SkbStatusBadge instansi={item.instansi} eventId={item.eventId} variant="detailed" />
+                            <p className="text-xs font-semibold text-[#101A17] dark:text-[#F2F7F4] leading-snug">
+                              {skb.headline}
+                            </p>
+                            <p className="text-[11px] text-[#525E59] dark:text-[#9FB2AA] leading-relaxed">
+                              {skb.disqualifyingSummary}
+                            </p>
+                          </>
+                        ) : (
+                          <p className="text-xs text-[#525E59] dark:text-[#869B93]">
+                            Cek lampiran pengumuman resmi instansi
+                          </p>
+                        )}
+                      </td>
+                    );
+                  })}
+                </tr>
+
+                <tr>
+                  <th scope="row" className="p-4 text-xs font-bold text-[#3B4A45] dark:text-[#9FB2AA] bg-[#FAF9F5]/60 dark:bg-[#0C100F]/40">
                     Batas Usia &amp; Ketentuan Khusus
                   </th>
                   {selected.map((item) => (
@@ -742,6 +772,32 @@ export default function BandingFormasiClient({
                           Data pelamar instansi belum tersedia
                         </span>
                       )}
+                    </div>
+
+                    <div className="flex flex-col gap-1 border-t border-[#E5E3DB] dark:border-[#25302C] pt-2.5">
+                      <span className="font-bold text-[#525E59] dark:text-[#9FB2AA]">
+                        Skema SKB 2026 &amp; Status Menggugurkan
+                      </span>
+                      {(() => {
+                        const skb = findInstansiSkbProfile(item.instansi, item.eventId);
+                        if (!skb) {
+                          return (
+                            <span className="text-[#525E59] dark:text-[#869B93]">
+                              Cek lampiran pengumuman resmi instansi
+                            </span>
+                          );
+                        }
+                        return (
+                          <div className="space-y-1">
+                            <div>
+                              <SkbStatusBadge instansi={item.instansi} eventId={item.eventId} variant="detailed" />
+                            </div>
+                            <p className="text-[#101A17] dark:text-[#F2F7F4] font-semibold leading-snug">
+                              {skb.disqualifyingSummary}
+                            </p>
+                          </div>
+                        );
+                      })()}
                     </div>
 
                     <div className="flex flex-col gap-0.5 border-t border-[#E5E3DB] dark:border-[#25302C] pt-2.5">

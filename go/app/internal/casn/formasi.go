@@ -188,6 +188,7 @@ type QueryFormasiParams struct {
 	Jabatan       string
 	Lokasi        string
 	JenisFormasi  string
+	SkbMode       string
 	Pendidikan    string
 	Jenjang       string
 	Q             string
@@ -1014,6 +1015,7 @@ func QueryCasnFormasi(params QueryFormasiParams) (*QueryFormasiResult, error) {
 	jabQ := strings.ToLower(strings.TrimSpace(params.Jabatan))
 	lokQ := strings.ToLower(strings.TrimSpace(params.Lokasi))
 	jfQ := strings.ToLower(strings.TrimSpace(params.JenisFormasi))
+	skbQ := strings.ToLower(strings.TrimSpace(params.SkbMode))
 	pendQ := strings.ToLower(strings.TrimSpace(params.Pendidikan))
 	jenjQ := strings.ToLower(strings.TrimSpace(params.Jenjang))
 	freeQ := strings.ToLower(strings.TrimSpace(params.Q))
@@ -1030,7 +1032,7 @@ func QueryCasnFormasi(params QueryFormasiParams) (*QueryFormasiResult, error) {
 	if sortMode == "" {
 		sortMode = "default"
 	}
-	hasFilters := idSet != nil || instQ != "" || jfQ != "" || jabQ != "" || lokQ != "" || pendQ != "" || jenjQ != "" || freeQ != ""
+	hasFilters := idSet != nil || instQ != "" || jfQ != "" || skbQ != "" || jabQ != "" || lokQ != "" || pendQ != "" || jenjQ != "" || freeQ != ""
 
 	limit := params.Limit
 	if limit <= 0 {
@@ -1081,6 +1083,9 @@ func QueryCasnFormasi(params QueryFormasiParams) (*QueryFormasiResult, error) {
 				continue
 			}
 			if jfQ != "" && r.lowJenisFormasi != jfQ {
+				continue
+			}
+			if skbQ != "" && !matchesSkbMode(r.lowInstansi, skbQ) {
 				continue
 			}
 			if jabQ != "" && !strings.Contains(r.lowJabatan, jabQ) {
@@ -1466,7 +1471,7 @@ func GetCasnMajorOpportunity(jurusanRaw, requestedEventID string) (*CasnMajorOpp
 	}, nil
 }
 
-func GetCasnLowCompetitionOpportunities(jurusanRaw, jenisRaw, sortRaw string, limit int, eventID string) (*LowCompetitionResult, error) {
+func GetCasnLowCompetitionOpportunities(jurusanRaw, jenisRaw, skbModeRaw, sortRaw string, limit int, eventID string) (*LowCompetitionResult, error) {
 	dataset, err := GetEventDataset(eventID)
 	if err != nil {
 		return nil, err
@@ -1477,6 +1482,7 @@ func GetCasnLowCompetitionOpportunities(jurusanRaw, jenisRaw, sortRaw string, li
 	if jenis == "" {
 		jenis = "semua"
 	}
+	skbMode := strings.ToLower(strings.TrimSpace(skbModeRaw))
 	sortMode := strings.ToLower(strings.TrimSpace(sortRaw))
 	if sortMode == "" {
 		sortMode = "peluang"
@@ -1500,6 +1506,9 @@ func GetCasnLowCompetitionOpportunities(jurusanRaw, jenisRaw, sortRaw string, li
 	for i := range dataset.rows {
 		r := &dataset.rows[i]
 		if len(needle) >= 2 && !strings.Contains(r.lowPendidikan, needle) && !strings.Contains(r.lowJabatan, needle) {
+			continue
+		}
+		if skbMode != "" && !matchesSkbMode(r.lowInstansi, skbMode) {
 			continue
 		}
 		if jenis != "semua" {

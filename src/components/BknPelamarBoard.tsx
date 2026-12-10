@@ -3,6 +3,7 @@
 import React, { useMemo, useState } from "react";
 import Link from "next/link";
 import { InstansiLogo } from "@/components/InstansiLogo";
+import { SkbStatusBadge } from "@/components/SkbBadge";
 import { BKN_PELAMAR_2026_TOTALS } from "@/lib/bkn-pelamar-2026";
 
 export interface BknPelamarBoardRow {
@@ -242,6 +243,10 @@ export function BknPelamarBoard({
                     </span>
                   </div>
 
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    <SkbStatusBadge instansi={row.name} />
+                  </div>
+
                   <div className="grid grid-cols-3 gap-2 text-center tabular-nums">
                     <div className="rounded-xl bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] py-2 px-1.5">
                       <p className="text-[10px] font-semibold text-[#525E59] dark:text-[#9FB2AA]">Pelamar</p>
@@ -330,9 +335,12 @@ export function BknPelamarBoard({
                             <p className="font-bold text-[#101A17] dark:text-[#F2F7F4] leading-snug">
                               {row.bknLabel}
                             </p>
-                            <p className="text-[11px] text-[#525E59] dark:text-[#9FB2AA] tabular-nums">
-                              {fmtNum(row.formasiCount)} titik formasi • Submit {fmtRatio(row.submitPct)}%
-                            </p>
+                            <div className="flex flex-wrap items-center gap-1.5 mt-0.5">
+                              <span className="text-[11px] text-[#525E59] dark:text-[#9FB2AA] tabular-nums">
+                                {fmtNum(row.formasiCount)} titik formasi • Submit {fmtRatio(row.submitPct)}%
+                              </span>
+                              <SkbStatusBadge instansi={row.name} />
+                            </div>
                           </div>
                         </div>
                       </td>

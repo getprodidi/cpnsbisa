@@ -101,6 +101,7 @@ func (h *Handler) HandleFormasiList(w http.ResponseWriter, r *http.Request) {
 		Jabatan:       sliceCap(q.Get("jabatan"), 160),
 		Lokasi:        sliceCap(q.Get("lokasi"), 200),
 		JenisFormasi:  sliceCap(q.Get("jenisFormasi"), 80),
+		SkbMode:       sliceCap(q.Get("skbMode"), 32),
 		Pendidikan:    sliceCap(q.Get("pendidikan"), 160),
 		Jenjang:       sliceCap(q.Get("jenjang"), 80),
 		Q:             sliceCap(q.Get("q"), 120),
@@ -161,6 +162,7 @@ func (h *Handler) HandleFormasiSepi(w http.ResponseWriter, r *http.Request) {
 		jenis = "semua"
 	}
 	jenis = sliceCap(jenis, 40)
+	skbMode := sliceCap(q.Get("skbMode"), 32)
 	sortMode := q.Get("sort")
 	if sortMode == "" {
 		sortMode = "peluang"
@@ -180,7 +182,7 @@ func (h *Handler) HandleFormasiSepi(w http.ResponseWriter, r *http.Request) {
 		}
 	}
 
-	data, err := GetCasnLowCompetitionOpportunities(jurusan, jenis, sortMode, limit, "")
+	data, err := GetCasnLowCompetitionOpportunities(jurusan, jenis, skbMode, sortMode, limit, "")
 	if err != nil {
 		httpx.WriteError(w, h.sec, http.StatusInternalServerError, "Gagal memuat rekomendasi formasi paling longgar. Silakan coba lagi.")
 		return
