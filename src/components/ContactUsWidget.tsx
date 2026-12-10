@@ -36,7 +36,8 @@ export function ContactUsWidget() {
   const hideOnMobileWorkbench =
     pathname.startsWith("/alat-berkas") ||
     pathname.startsWith("/kartu-target") ||
-    pathname.startsWith("/generator-surat");
+    pathname.startsWith("/generator-surat") ||
+    pathname.startsWith("/sanggah-administrasi");
 
   useEffect(() => {
     if (!open) return;

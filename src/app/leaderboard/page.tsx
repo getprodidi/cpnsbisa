@@ -4,6 +4,7 @@ import { prisma } from "@/lib/prisma";
 import { getSessionUser } from "@/lib/auth";
 import { AppShell } from "@/components/AppShell";
 import { LandingNavbar } from "@/components/LandingNavbar";
+import { SiteFooter } from "@/components/SiteFooter";
 import { IconShield } from "@/components/Icons";
 import { compareBknRank, SubtestScoreMap } from "@/lib/scoring";
 import { filterFirstSubmissions } from "@/lib/exam-integrity";
@@ -369,6 +370,7 @@ export default async function LeaderboardPage({
       <main id="main-content" className="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-8">
         {content}
       </main>
+      <SiteFooter />
     </div>
   );
 }

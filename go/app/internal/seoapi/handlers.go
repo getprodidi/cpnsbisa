@@ -76,6 +76,7 @@ Allow: /checklist
 Allow: /alat-berkas
 Allow: /kartu-target
 Allow: /generator-surat
+Allow: /sanggah-administrasi
 Allow: /gaji-pns
 Allow: /tryout-akbar
 Allow: /diagnostik
@@ -153,6 +154,7 @@ var staticSitemapRoutes = []struct {
 	{"/banding-formasi", "daily", "0.88"},
 	{"/jadwal", "daily", "0.92"},
 	{"/generator-surat", "weekly", "0.94"},
+	{"/sanggah-administrasi", "weekly", "0.92"},
 	{"/alat-berkas", "weekly", "0.92"},
 	{"/kartu-target", "weekly", "0.92"},
 	{"/gaji-pns", "weekly", "0.92"},

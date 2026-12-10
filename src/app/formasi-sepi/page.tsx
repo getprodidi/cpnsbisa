@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { getSessionUser } from "@/lib/auth";
 import { AppShell } from "@/components/AppShell";
 import { LandingNavbar } from "@/components/LandingNavbar";
+import { SiteFooter } from "@/components/SiteFooter";
 import { getCasnLowCompetitionOpportunities } from "@/lib/casn-formasi";
 import { JsonLd, buildBreadcrumbJsonLd, buildFaqJsonLd, buildWebAppJsonLd } from "@/components/JsonLd";
 import { FormasiSepiClient } from "./FormasiSepiClient";
@@ -101,6 +102,7 @@ export default async function FormasiSepiPage({ searchParams }: PageProps) {
           <FormasiSepiClient initialData={initialData} />
         </div>
       </main>
+      <SiteFooter />
     </div>
   );
 }

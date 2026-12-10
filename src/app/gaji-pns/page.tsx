@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { getSessionUser } from "@/lib/auth";
 import { AppShell } from "@/components/AppShell";
 import { LandingNavbar } from "@/components/LandingNavbar";
+import { SiteFooter } from "@/components/SiteFooter";
 import { JsonLd, buildBreadcrumbJsonLd, buildFaqJsonLd, buildWebAppJsonLd } from "@/components/JsonLd";
 import { GajiPnsClient } from "./GajiPnsClient";
 
@@ -91,6 +92,7 @@ export default async function GajiPnsPage() {
       <main id="main-content" className="max-w-[1180px] mx-auto px-4 sm:px-6 lg:px-8 py-6 pb-16">
         <GajiPnsClient />
       </main>
+      <SiteFooter />
     </div>
   );
 }

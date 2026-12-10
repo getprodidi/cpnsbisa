@@ -24,6 +24,11 @@ interface FormasiExplorerProps {
   initialEvents: CasnEvent[];
   initialEventId: string;
   initialInstansi?: string;
+  initialJabatan?: string;
+  initialLokasi?: string;
+  initialJenisFormasi?: string;
+  initialPendidikan?: string;
+  initialSort?: string;
   initialItems: FormasiSummaryItem[];
   initialTotal: number;
   initialTotalKebutuhan: number;
@@ -225,6 +230,11 @@ export function FormasiExplorer({
   initialEvents,
   initialEventId,
   initialInstansi = "",
+  initialJabatan = "",
+  initialLokasi = "",
+  initialJenisFormasi = "",
+  initialPendidikan = "",
+  initialSort = "default",
   initialItems,
   initialTotal,
   initialTotalKebutuhan,
@@ -239,20 +249,21 @@ export function FormasiExplorer({
 
   // Draft filter inputs
   const [instansi, setInstansi] = useState(initialInstansi);
-  const [jabatan, setJabatan] = useState("");
-  const [lokasi, setLokasi] = useState("");
-  const [jenisFormasi, setJenisFormasi] = useState("");
-  const [pendidikan, setPendidikan] = useState("");
-  const [sort, setSort] = useState("default");
+  const [jabatan, setJabatan] = useState(initialJabatan);
+  const [lokasi, setLokasi] = useState(initialLokasi);
+  const [jenisFormasi, setJenisFormasi] = useState(initialJenisFormasi);
+  const [pendidikan, setPendidikan] = useState(initialPendidikan);
+  const [sort, setSort] = useState(initialSort);
   const [onlySaved, setOnlySaved] = useState(false);
+  const [copiedSearchLink, setCopiedSearchLink] = useState(false);
 
   // Applied filter summary for pills
   const [appliedFilters, setAppliedFilters] = useState({
     instansi: initialInstansi,
-    jabatan: "",
-    lokasi: "",
-    jenisFormasi: "",
-    pendidikan: "",
+    jabatan: initialJabatan,
+    lokasi: initialLokasi,
+    jenisFormasi: initialJenisFormasi,
+    pendidikan: initialPendidikan,
   });
 
   // List state
@@ -407,29 +418,73 @@ export function FormasiExplorer({
   );
 
   useEffect(() => {
+    let localIds: string[] = [];
     try {
       const raw = localStorage.getItem(BOOKMARK_STORAGE_KEY);
       if (raw) {
         const parsed = JSON.parse(raw);
-        if (Array.isArray(parsed)) setSavedIds(parsed.filter((s) => typeof s === "string"));
+        if (Array.isArray(parsed)) {
+          localIds = parsed.filter((s): s is string => typeof s === "string").slice(0, 50);
+          setSavedIds(localIds);
+        }
       }
     } catch {
       // ignore storage errors
     }
-  }, []);
 
-  const toggleSave = useCallback((id: string, e?: React.MouseEvent) => {
-    if (e) e.stopPropagation();
-    setSavedIds((prev) => {
-      const next = prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id];
-      try {
-        localStorage.setItem(BOOKMARK_STORAGE_KEY, JSON.stringify(next));
-      } catch {
-        // ignore
-      }
-      return next;
-    });
-  }, []);
+    if (!isLoggedIn) return;
+    let active = true;
+    fetch("/api/user/sync", { cache: "no-store" })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data: { savedFormasiIds?: unknown } | null) => {
+        if (!active || !data || !Array.isArray(data.savedFormasiIds)) return;
+        const serverIds = data.savedFormasiIds.filter((s): s is string => typeof s === "string");
+        const merged = Array.from(new Set([...serverIds, ...localIds])).slice(0, 50);
+        setSavedIds(merged);
+        try {
+          localStorage.setItem(BOOKMARK_STORAGE_KEY, JSON.stringify(merged));
+        } catch {
+          // ignore
+        }
+        if (merged.length !== serverIds.length) {
+          fetch("/api/user/sync", {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ savedFormasiIds: merged }),
+          }).catch(() => {});
+        }
+      })
+      .catch(() => {});
+
+    return () => {
+      active = false;
+    };
+  }, [isLoggedIn]);
+
+  const toggleSave = useCallback(
+    (id: string, e?: React.MouseEvent) => {
+      if (e) e.stopPropagation();
+      setSavedIds((prev) => {
+        const next = prev.includes(id)
+          ? prev.filter((x) => x !== id)
+          : [...prev, id].slice(0, 50);
+        try {
+          localStorage.setItem(BOOKMARK_STORAGE_KEY, JSON.stringify(next));
+        } catch {
+          // ignore
+        }
+        if (isLoggedIn) {
+          fetch("/api/user/sync", {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ savedFormasiIds: next }),
+          }).catch(() => {});
+        }
+        return next;
+      });
+    },
+    [isLoggedIn]
+  );
 
   const fetchDetail = useCallback(async (targetEventId: string, id: string, openMobile: boolean) => {
     setSelectedId(id);
@@ -525,6 +580,20 @@ export function FormasiExplorer({
           jenisFormasi: opts.jenisFormasiVal,
           pendidikan: opts.pendidikanVal,
         });
+
+        // Keep browser URL query parameters synced so filtered views are shareable
+        if (typeof window !== "undefined") {
+          const urlParams = new URLSearchParams();
+          if (opts.instansiVal) urlParams.set("instansi", opts.instansiVal);
+          if (opts.jabatanVal) urlParams.set("jabatan", opts.jabatanVal);
+          if (opts.lokasiVal) urlParams.set("lokasi", opts.lokasiVal);
+          if (opts.jenisFormasiVal) urlParams.set("jenisFormasi", opts.jenisFormasiVal);
+          if (opts.pendidikanVal) urlParams.set("pendidikan", opts.pendidikanVal);
+          if (opts.sortVal && opts.sortVal !== "default") urlParams.set("sort", opts.sortVal);
+          const nextQuery = urlParams.toString();
+          const nextUrl = nextQuery ? `${window.location.pathname}?${nextQuery}` : window.location.pathname;
+          window.history.replaceState(null, "", nextUrl);
+        }
 
         // Auto-select first result on desktop when starting a fresh query
         if (!opts.append && data.items.length > 0) {
@@ -1487,7 +1556,56 @@ export function FormasiExplorer({
             >
               Tersimpan ({savedIds.length})
             </button>
+
+            <button
+              type="button"
+              onClick={async () => {
+                const urlParams = new URLSearchParams();
+                if (appliedFilters.instansi) urlParams.set("instansi", appliedFilters.instansi);
+                if (appliedFilters.jabatan) urlParams.set("jabatan", appliedFilters.jabatan);
+                if (appliedFilters.lokasi) urlParams.set("lokasi", appliedFilters.lokasi);
+                if (appliedFilters.jenisFormasi) urlParams.set("jenisFormasi", appliedFilters.jenisFormasi);
+                if (appliedFilters.pendidikan) urlParams.set("pendidikan", appliedFilters.pendidikan);
+                if (sort && sort !== "default") urlParams.set("sort", sort);
+                const qs = urlParams.toString();
+                const shareUrl = `${window.location.origin}/formasi${qs ? `?${qs}` : ""}`;
+                try {
+                  await navigator.clipboard.writeText(shareUrl);
+                } catch {
+                  const ta = document.createElement("textarea");
+                  ta.value = shareUrl;
+                  document.body.appendChild(ta);
+                  ta.select();
+                  document.execCommand("copy");
+                  document.body.removeChild(ta);
+                }
+                setCopiedSearchLink(true);
+                setTimeout(() => setCopiedSearchLink(false), 2200);
+              }}
+              className="min-h-[44px] px-3.5 rounded-xl text-xs font-semibold border border-[#C6DED4] dark:border-[#2A423A] bg-[#EBF3EF] dark:bg-[#172420] text-[#0F6855] dark:text-[#7FD9C8] hover:border-[#117560] dark:hover:border-[#5EEAD4] transition-colors"
+            >
+              {copiedSearchLink ? "✓ Link Pencarian Tersalin" : "Salin Link Pencarian"}
+            </button>
           </div>
+          {savedIds.length > 0 && (
+            <p className="text-[11.5px] text-[#525E59] dark:text-[#9FB2AA]">
+              {isLoggedIn ? (
+                <span className="font-semibold text-[#0F6855] dark:text-[#6EE0CC]">
+                  ✓ Formasi tersimpan otomatis sinkron ke akunmu
+                </span>
+              ) : (
+                <>
+                  Tersimpan di browser ini saja.{" "}
+                  <a
+                    href="/api/auth/google?from=register&next=%2Fformasi"
+                    className="font-bold text-[#0F6855] dark:text-[#6EE0CC] hover:underline"
+                  >
+                    Masuk 1 klik Google agar sinkron di HP &amp; laptop
+                  </a>
+                </>
+              )}
+            </p>
+          )}
         </div>
       </form>
 
@@ -1515,7 +1633,7 @@ export function FormasiExplorer({
                 type="button"
                 onClick={() => handleClearSingleFilter(chip.key)}
                 title={`Hapus filter ${chip.label}`}
-                className="inline-flex items-center gap-1.5 min-h-[36px] px-3 rounded-lg bg-[#EBF3EF] dark:bg-[#172420] border border-[#C6DED4] dark:border-[#2A423A] text-xs font-semibold text-[#0F6855] dark:text-[#7FD9C8] hover:border-[#117560] transition-colors max-w-full"
+                className="inline-flex items-center gap-1.5 min-h-[44px] px-3 rounded-xl bg-[#EBF3EF] dark:bg-[#172420] border border-[#C6DED4] dark:border-[#2A423A] text-xs font-semibold text-[#0F6855] dark:text-[#7FD9C8] hover:border-[#117560] transition-colors max-w-full"
               >
                 <span className="text-[#525E59] dark:text-[#9FB2AA] font-medium">{chip.label}:</span>
                 <span className="truncate max-w-[200px]">{chip.value}</span>
@@ -1528,7 +1646,7 @@ export function FormasiExplorer({
               <button
                 type="button"
                 onClick={handleReset}
-                className="min-h-[34px] px-2.5 text-xs font-semibold text-[#525E59] dark:text-[#9FB2AA] hover:text-[#101A17] dark:hover:text-[#F2F7F4] underline underline-offset-2"
+                className="min-h-[44px] px-2.5 text-xs font-semibold text-[#525E59] dark:text-[#9FB2AA] hover:text-[#101A17] dark:hover:text-[#F2F7F4] underline underline-offset-2"
               >
                 Reset semua
               </button>

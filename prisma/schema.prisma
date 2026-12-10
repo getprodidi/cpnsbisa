@@ -20,6 +20,8 @@ model User {
   registeredIp         String?
   lastLoginIp          String?
   chatMutedUntil       DateTime?
+  savedFormasiJson     String?
+  checklistJson        String?
   createdAt            DateTime               @default(now())
   updatedAt            DateTime               @updatedAt
 

@@ -5,6 +5,7 @@ import { prisma } from "@/lib/prisma";
 import { getSessionUser } from "@/lib/auth";
 import { AppShell } from "@/components/AppShell";
 import { LandingNavbar } from "@/components/LandingNavbar";
+import { SiteFooter } from "@/components/SiteFooter";
 import { StartExamButton } from "@/components/StartExamButton";
 import {
   IconAward,
@@ -571,6 +572,7 @@ export default async function TryoutAkbarPage({
       <main id="main-content" className="max-w-[1180px] mx-auto px-4 sm:px-6 lg:px-8 py-6 pb-14">
         {content}
       </main>
+      <SiteFooter />
     </div>
   );
 }

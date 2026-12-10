@@ -5,6 +5,7 @@ import { prisma } from "@/lib/prisma";
 import { getSessionUser } from "@/lib/auth";
 import { AppShell } from "@/components/AppShell";
 import { LandingNavbar } from "@/components/LandingNavbar";
+import { SiteFooter } from "@/components/SiteFooter";
 import { TIU_TRICKS } from "@/lib/tiu-tricks";
 import { TrikTiuExplorer } from "./TrikTiuExplorer";
 
@@ -113,6 +114,7 @@ export default async function TrikTiuPage() {
           topicIdByName={topicIdByName}
         />
       </main>
+      <SiteFooter />
     </div>
   );
 }

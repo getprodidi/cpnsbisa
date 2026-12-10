@@ -4,6 +4,7 @@ import { prisma } from "@/lib/prisma";
 import { getSessionUser } from "@/lib/auth";
 import { AppShell } from "@/components/AppShell";
 import { LandingNavbar } from "@/components/LandingNavbar";
+import { SiteFooter } from "@/components/SiteFooter";
 import { SprintTiuClient } from "./SprintTiuClient";
 
 export const dynamic = "force-dynamic";
@@ -73,6 +74,7 @@ export default async function SprintTiuPage() {
           <SprintTiuClient isLoggedIn={false} totalTiuBank={totalTiuBank} />
         </div>
       </main>
+      <SiteFooter />
     </div>
   );
 }

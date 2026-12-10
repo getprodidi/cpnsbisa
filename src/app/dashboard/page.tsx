@@ -413,6 +413,93 @@ export default async function MemberDashboardPage() {
                   </div>
                 </div>
               </>
+            ) : submittedAttempts.length === 0 ? (
+              <>
+                <div className="space-y-2">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#0F6855] dark:text-[#5EEAD4]">
+                      Misi Hari 1 • Mulai dari yang Ringan
+                    </span>
+                    <span className="px-2 py-0.5 rounded-md bg-[#EBF3EF] dark:bg-[#172420] text-[#0F6855] dark:text-[#7FD9C8] font-mono text-[11px] font-bold">
+                      0 sesi selesai
+                    </span>
+                  </div>
+                  <h3 className="font-editorial text-xl sm:text-2xl font-bold text-[#101A17] dark:text-[#F2F7F4] leading-snug">
+                    Raih Skor Pertama Tanpa Harus Langsung 110 Soal
+                  </h3>
+                  <p className="text-xs sm:text-sm text-[#525E59] dark:text-[#9FB2AA] leading-relaxed">
+                    Mulai dari latihan singkat 3 sampai 30 menit di bawah ini agar radar nilai dan
+                    peta topik terlemahmu langsung aktif hari ini.
+                  </p>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                  <Link
+                    href="/daily"
+                    className="group rounded-xl bg-[#EBF3EF]/85 dark:bg-[#15221E] border border-[#C6DED4] dark:border-[#28443C] hover:border-[#117560] p-3.5 flex flex-col justify-between gap-2 transition-colors"
+                  >
+                    <div className="space-y-1">
+                      <span className="font-mono text-[10.5px] font-bold text-[#0F6855] dark:text-[#6EE0CC]">
+                        ~3 MENIT
+                      </span>
+                      <p className="text-xs sm:text-sm font-extrabold text-[#101A17] dark:text-[#F2F7F4] group-hover:text-[#0F6855] dark:group-hover:text-[#6EE0CC]">
+                        Kuis Harian 5 Soal
+                      </p>
+                    </div>
+                    <span className="text-[11px] font-bold text-[#0F6855] dark:text-[#7FD9C8]">
+                      Mulai pemanasan
+                    </span>
+                  </Link>
+
+                  <Link
+                    href="/diagnostik"
+                    className="group rounded-xl bg-[#FAF9F5] dark:bg-[#192220] border border-[#E5E3DB] dark:border-[#2C3A34] hover:border-[#117560] p-3.5 flex flex-col justify-between gap-2 transition-colors"
+                  >
+                    <div className="space-y-1">
+                      <span className="font-mono text-[10.5px] font-bold text-[#0F6855] dark:text-[#6EE0CC]">
+                        ~10 MENIT
+                      </span>
+                      <p className="text-xs sm:text-sm font-extrabold text-[#101A17] dark:text-[#F2F7F4] group-hover:text-[#0F6855] dark:group-hover:text-[#6EE0CC]">
+                        Diagnostik 15 Soal
+                      </p>
+                    </div>
+                    <span className="text-[11px] font-bold text-[#0F6855] dark:text-[#7FD9C8]">
+                      Cek proyeksi PG
+                    </span>
+                  </Link>
+
+                  <Link
+                    href="/tryouts/skd"
+                    className="group rounded-xl bg-[#FAF9F5] dark:bg-[#192220] border border-[#E5E3DB] dark:border-[#2C3A34] hover:border-[#117560] p-3.5 flex flex-col justify-between gap-2 transition-colors"
+                  >
+                    <div className="space-y-1">
+                      <span className="font-mono text-[10.5px] font-bold text-[#0F6855] dark:text-[#6EE0CC]">
+                        ~30 MENIT
+                      </span>
+                      <p className="text-xs sm:text-sm font-extrabold text-[#101A17] dark:text-[#F2F7F4] group-hover:text-[#0F6855] dark:group-hover:text-[#6EE0CC]">
+                        Mini Tryout 30 Soal
+                      </p>
+                    </div>
+                    <span className="text-[11px] font-bold text-[#0F6855] dark:text-[#7FD9C8]">
+                      Pilih paket ringkas
+                    </span>
+                  </Link>
+                </div>
+
+                <div className="flex flex-wrap items-center gap-2.5 pt-1">
+                  <EditorialCta href="/daily" variant="primary" size="md" mobileFullWidth>
+                    Kerjakan Kuis 5 Soal Sekarang
+                  </EditorialCta>
+                  {nextUnreadMaterial && (
+                    <Link
+                      href={`/materials/${nextUnreadMaterial.slug}`}
+                      className="inline-flex items-center justify-center min-h-[44px] px-4 rounded-xl bg-[#FAF9F5] dark:bg-[#1B2320] border border-[#E5E3DB] dark:border-[#25302C] hover:border-[#117560] text-xs sm:text-sm font-semibold text-[#101A17] dark:text-[#F2F7F4] transition-colors"
+                    >
+                      Atau Baca Materi Pertama
+                    </Link>
+                  )}
+                </div>
+              </>
             ) : (
               <>
                 <div className="space-y-2">

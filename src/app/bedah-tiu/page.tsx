@@ -5,6 +5,7 @@ import { prisma } from "@/lib/prisma";
 import { getSessionUser } from "@/lib/auth";
 import { AppShell } from "@/components/AppShell";
 import { LandingNavbar } from "@/components/LandingNavbar";
+import { SiteFooter } from "@/components/SiteFooter";
 import {
   BEDAH_TIU_EPISODES,
   resolveR2PublicBaseUrl,
@@ -180,6 +181,7 @@ export default async function BedahTiuPage({
           isLoggedIn={false}
         />
       </main>
+      <SiteFooter />
     </div>
   );
 }

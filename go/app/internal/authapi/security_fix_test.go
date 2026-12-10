@@ -70,3 +70,38 @@ func TestPassword72ByteRejection(t *testing.T) {
 		}
 	}
 }
+
+func TestUserSyncSanitizers(t *testing.T) {
+	ids, ok := sanitizeSavedFormasiIDs([]any{
+		"00261547-6a04-4ea1-adc5-eb20c1e42ddc",
+		"00261547-6a04-4ea1-adc5-eb20c1e42ddc", // duplicate dropped
+		"bad/id/with/slash",                    // rejected
+		"ab",                                   // too short
+		"valid_formasi_id_2026",
+	})
+	if !ok || len(ids) != 2 {
+		t.Fatalf("expected 2 valid unique IDs, got ok=%v ids=%v", ok, ids)
+	}
+
+	cl, ok := sanitizeChecklistPayload(map[string]any{
+		"items": []any{
+			map[string]any{"id": "core-ktp", "label": "e-KTP\x00 Asli", "mandatory": true, "checked": true, "group": "core"},
+			map[string]any{"id": "custom-1", "label": "Catatan", "group": "invalid-group"},
+		},
+		"importedMeta": map[string]any{
+			"formasiId":   "abc-1234",
+			"namaJabatan": "Analis",
+			"instansi":    "Kementerian Hukum",
+			"importedAt":  "2026-12-10T00:00:00Z",
+		},
+	})
+	if !ok || cl == nil || len(cl.Items) != 2 {
+		t.Fatalf("unexpected checklist sanitize result: ok=%v cl=%+v", ok, cl)
+	}
+	if cl.Items[1].Group != "custom" {
+		t.Fatalf("expected invalid group fallback to custom, got %q", cl.Items[1].Group)
+	}
+	if strings.ContainsRune(cl.Items[0].Label, '\x00') {
+		t.Fatalf("expected control char stripped from label, got %q", cl.Items[0].Label)
+	}
+}

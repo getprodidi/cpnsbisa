@@ -1270,7 +1270,7 @@ export default async function HomePage() {
               ))}
             </div>
 
-            {/* Tier 2: 6 Utility Tools as a Compact Structured Editorial Index */}
+            {/* Tier 2: 8 Utility Tools as a Compact Structured Editorial Index */}
             <div className="rounded-2xl bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] overflow-hidden">
               <div className="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 divide-[#E5E3DB] dark:divide-[#25302C]">
                 {[
@@ -1308,6 +1308,20 @@ export default async function HomePage() {
                     title: "Banding Formasi Head-to-Head",
                     desc: "Bandingkan hingga 3 formasi SSCASN berdampingan: kuota, penghasilan, usia, dan rasio pelamar.",
                     cta: "Bandingkan formasi",
+                  },
+                  {
+                    href: "/sanggah-administrasi",
+                    tag: "9-11 Jan 2027",
+                    title: "Cek & Generator Sanggah TMS 2026",
+                    desc: "Cek kelayakan sanggah alasan TMS dari verifikator dan susun kalimat sanggah baku siap tempel di SSCASN.",
+                    cta: "Susun sanggah TMS",
+                  },
+                  {
+                    href: "/checklist",
+                    tag: "Aturan BKN 2026",
+                    title: "Checklist Berkas Anti-TMS 2026",
+                    desc: "Pantau berkas wajib nasional 2026 vs opsional instansi lengkap dengan impor syarat langsung dari Formasi.",
+                    cta: "Buka checklist berkas",
                   },
                   {
                     href: "/gaji-pns",

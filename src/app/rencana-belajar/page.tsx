@@ -4,6 +4,7 @@ import { prisma } from "@/lib/prisma";
 import { getSessionUser } from "@/lib/auth";
 import { AppShell } from "@/components/AppShell";
 import { LandingNavbar } from "@/components/LandingNavbar";
+import { SiteFooter } from "@/components/SiteFooter";
 import { RencanaBelajarClient } from "./RencanaBelajarClient";
 import type { WeakTopicSignal } from "@/lib/study-plan";
 
@@ -147,6 +148,7 @@ export default async function RencanaBelajarPage() {
       <main id="main-content" className="max-w-[1180px] mx-auto px-4 sm:px-6 lg:px-8 py-6 pb-16">
         <RencanaBelajarClient isLoggedIn={false} telemetry={null} />
       </main>
+      <SiteFooter />
     </div>
   );
 }

@@ -5,6 +5,7 @@ import { prisma } from "@/lib/prisma";
 import { getSessionUser } from "@/lib/auth";
 import { AppShell } from "@/components/AppShell";
 import { LandingNavbar } from "@/components/LandingNavbar";
+import { SiteFooter } from "@/components/SiteFooter";
 import { RuangBelajarLobbyClient, type StudyRoomHistoryItem } from "./RuangBelajarLobbyClient";
 import { IconArrowRight, IconClock, IconTrophy, IconUser } from "@/components/Icons";
 
@@ -81,6 +82,7 @@ export default async function RuangBelajarPage() {
             </div>
           </div>
         </main>
+        <SiteFooter />
       </div>
     );
   }

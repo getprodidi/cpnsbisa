@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import { prisma } from "@/lib/prisma";
 import { getSessionUser } from "@/lib/auth";
 import { LandingNavbar } from "@/components/LandingNavbar";
+import { SiteFooter } from "@/components/SiteFooter";
 import { KisiKisiExplorer, PublicMaterialCard } from "./KisiKisiExplorer";
 import { KisiKisiDiffTable2026 } from "./KisiKisiDiffTable2026";
 import { JsonLd, buildBreadcrumbJsonLd, buildFaqJsonLd } from "@/components/JsonLd";
@@ -97,6 +98,7 @@ export default async function PublicKisiKisiPage() {
         <KisiKisiDiffTable2026 />
         <KisiKisiExplorer items={items} />
       </main>
+      <SiteFooter />
     </div>
   );
 }

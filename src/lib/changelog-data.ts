@@ -11,8 +11,32 @@ export interface ReleaseItem {
 
 export const CHANGELOG_RELEASES: ReleaseItem[] = [
   {
-    version: "v3.1",
+    version: "v3.2",
     date: "Pembaruan Terbaru (10 Des 2026)",
+    title:
+      "Rilis v3.2: Generator Sanggah Administrasi TMS 2026, Sinkronisasi Akun Formasi & Checklist Antar Perangkat, Mini Tryout SKD 30 Soal Seri 2, Misi Hari 1 & Footer Editorial Obsidian Pine",
+    shortTitle:
+      "Generator Sanggah TMS 2026, Sinkron Akun Formasi/Checklist, Mini Tryout SKD 30 Soal & Footer Baru",
+    badge: "Fitur Baru",
+    summary:
+      "Rilis v3.2 melengkapi persiapan menuju penutupan pendaftaran (21 Des 2026), Masa Sanggah (9-11 Jan 2027), hingga pemanasan SKD CAT: alat cek kelayakan & generator kalimat sanggah TMS 2026 (/sanggah-administrasi), sinkronisasi lintas perangkat untuk Formasi Tersimpan & Checklist Berkas ke akun login (/api/user/sync), URL filter yang bisa disalin & dibagikan di /formasi, Mini Tryout SKD 30 Soal Seri 2 + kartu Misi Hari 1 di Dashboard, serta desain ulang Footer Editorial Obsidian Pine di seluruh 27 halaman publik.",
+    highlights: [
+      "Cek Kelayakan & Generator Kalimat Sanggah Administrasi TMS 2026 (/sanggah-administrasi): uji cepat 7 kategori alasan TMS dari verifikator (akreditasi, jurusan, IPK, meterai, surat, dokumen khusus, vs kesalahan pelamar) dan susun kalimat sanggah baku sopan 3 gaya nada lengkap dengan penghitung karakter (100% lokal di browser).",
+      "Sinkronisasi Akun Lintas Perangkat (/api/user/sync): Formasi Tersimpan di /formasi dan progres centang Checklist di /checklist kini otomatis bergabung & tersinkron ke akun login (HP dan laptop tidak lagi terpisah di browser lokal).",
+      "URL Filter Otomatis & Tombol Salin Link Pencarian (/formasi): setiap pilihan instansi, jurusan, jabatan, lokasi, dan urutan langsung tersimpan di URL sehingga mudah dibagikan ke teman atau grup WA/X.",
+      "Aktivasi Member Baru & Mini Tryout SKD CPNS 2026 Seri 2 (30 Soal Cepat): kartu Misi Hari 1 di /dashboard untuk mulai dari Kuis 5 soal, Diagnostik 15 soal, atau Mini Tryout 30 soal Seri 2 baru (8 TWK, 10 TIU, 12 TKP, 30 menit) sesuai KepmenPANRB 674/2026.",
+      "Footer Editorial Obsidian Pine di 100% Halaman Publik: desain penutup gelap berkarakter dengan 3 kolom navigasi CPNS 2026, disclaimer transparan, dan ruang aman dari tombol mengambang di desktop maupun mobile.",
+    ],
+    links: [
+      { label: "Buka Generator Sanggah TMS", href: "/sanggah-administrasi" },
+      { label: "Coba Mini Tryout SKD 30 Soal", href: "/tryouts/skd" },
+      { label: "Cari & Bagikan Link Formasi", href: "/formasi" },
+      { label: "Checklist Berkas Tersinkron", href: "/checklist" },
+    ],
+  },
+  {
+    version: "v3.1",
+    date: "10 Des 2026",
     title:
       "Rilis v3.1: SKB Penyuluh Hukum (Kemenkum), Checklist Penyederhanaan Berkas CPNS 2026, Pemulihan Lupa Sandi, Filter Jurusan 1-Ketuk & Jembatan Persiapan SKD",
     shortTitle:

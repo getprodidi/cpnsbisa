@@ -54,7 +54,7 @@ export default async function ChecklistPage({
               </Link>
             </div>
           </section>
-          <ChecklistClient justImported={sp.imported === "1"} />
+          <ChecklistClient justImported={sp.imported === "1"} isLoggedIn />
         </div>
       </AppShell>
     );
@@ -96,7 +96,7 @@ export default async function ChecklistPage({
       </section>
 
       <main id="main-content" className="max-w-[1180px] mx-auto px-4 sm:px-6 lg:px-8 py-6 pb-14 space-y-6">
-        <ChecklistClient justImported={sp.imported === "1"} />
+        <ChecklistClient justImported={sp.imported === "1"} isLoggedIn={false} />
         <GoogleOneClickBanner
           nextPath="/dashboard"
           title="Berkas aman? Lanjut simulasi CAT SKD & SKB gratis"

@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { prisma } from "@/lib/prisma";
 import { getSessionUser } from "@/lib/auth";
 import { LandingNavbar } from "@/components/LandingNavbar";
+import { SiteFooter } from "@/components/SiteFooter";
 import { ReadingProgressBar } from "@/components/ReadingProgressBar";
 import { extractHeadings, renderMarkdownBlocks } from "@/lib/markdown";
 
@@ -275,6 +276,7 @@ export default async function PublicKisiKisiDetailPage({
           </div>
         </main>
       </div>
+      <SiteFooter />
     </div>
   );
 }

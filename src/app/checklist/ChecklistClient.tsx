@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { StrokeCheckboxVisual, TideProgressBadge } from "@/components/UiMoments";
 
@@ -102,29 +102,63 @@ interface StoredState {
   importedMeta: ImportedFormasiChecklist | null;
 }
 
-export function ChecklistClient({ justImported }: { justImported: boolean }) {
+function refreshCoreItems(rawItems: ChecklistItem[]): ChecklistItem[] {
+  const checkedMap = new Map(rawItems.map((it) => [it.id, Boolean(it.checked)]));
+  const refreshedCore = DEFAULT_CORE_ITEMS.map((def) => ({
+    ...def,
+    checked: checkedMap.get(def.id) ?? false,
+  }));
+  const nonCore = rawItems.filter((it) => it.group !== "core");
+  return [...refreshedCore, ...nonCore];
+}
+
+export function ChecklistClient({
+  justImported,
+  isLoggedIn = false,
+}: {
+  justImported: boolean;
+  isLoggedIn?: boolean;
+}) {
   const [items, setItems] = useState<ChecklistItem[]>(DEFAULT_CORE_ITEMS);
   const [importedMeta, setImportedMeta] = useState<ImportedFormasiChecklist | null>(null);
   const [hydrated, setHydrated] = useState(false);
+  const [syncState, setSyncState] = useState<"idle" | "saving" | "synced">("idle");
   const [customText, setCustomText] = useState("");
+  const syncTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const pushToAccount = (nextItems: ChecklistItem[], nextMeta: ImportedFormasiChecklist | null) => {
+    if (!isLoggedIn) return;
+    if (syncTimerRef.current) clearTimeout(syncTimerRef.current);
+    setSyncState("saving");
+    syncTimerRef.current = setTimeout(() => {
+      fetch("/api/user/sync", {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          checklist: { items: nextItems, importedMeta: nextMeta },
+        }),
+      })
+        .then((res) => {
+          if (res.ok) setSyncState("synced");
+        })
+        .catch(() => {});
+    }, 350);
+  };
 
   useEffect(() => {
+    let localItems: ChecklistItem[] | null = null;
+    let localMeta: ImportedFormasiChecklist | null = null;
     try {
       const raw = localStorage.getItem(CHECKLIST_STORAGE_KEY);
       if (raw) {
         const parsed = JSON.parse(raw) as StoredState;
         if (Array.isArray(parsed.items) && parsed.items.length > 0) {
-          // Keep user's checked status while refreshing core items to latest CPNS 2026 rules
-          const checkedMap = new Map(parsed.items.map((it) => [it.id, Boolean(it.checked)]));
-          const refreshedCore = DEFAULT_CORE_ITEMS.map((def) => ({
-            ...def,
-            checked: checkedMap.get(def.id) ?? false,
-          }));
-          const nonCore = parsed.items.filter((it) => it.group !== "core");
-          setItems([...refreshedCore, ...nonCore]);
+          localItems = refreshCoreItems(parsed.items);
+          setItems(localItems);
         }
         if (parsed.importedMeta) {
-          setImportedMeta(parsed.importedMeta);
+          localMeta = parsed.importedMeta;
+          setImportedMeta(localMeta);
         }
       }
     } catch {
@@ -132,7 +166,61 @@ export function ChecklistClient({ justImported }: { justImported: boolean }) {
     } finally {
       setHydrated(true);
     }
-  }, []);
+
+    if (!isLoggedIn) return;
+    let active = true;
+    fetch("/api/user/sync", { cache: "no-store" })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data: { checklist?: StoredState | null } | null) => {
+        if (!active) return;
+        const serverCl = data?.checklist;
+        if (justImported && localItems) {
+          // Fresh formasi import from local browser takes precedence and syncs up immediately
+          pushToAccount(localItems, localMeta);
+          return;
+        }
+        if (serverCl && Array.isArray(serverCl.items) && serverCl.items.length > 0) {
+          const serverRefreshed = refreshCoreItems(serverCl.items);
+          // Merge checked flags (union true) + keep custom items from both sides
+          const localChecked = new Map((localItems ?? []).map((it) => [it.id, Boolean(it.checked)]));
+          const mergedIds = new Set(serverRefreshed.map((it) => it.id));
+          const mergedItems = serverRefreshed.map((it) => ({
+            ...it,
+            checked: it.checked || Boolean(localChecked.get(it.id)),
+          }));
+          for (const loc of localItems ?? []) {
+            if (loc.group === "custom" && !mergedIds.has(loc.id)) {
+              mergedItems.push(loc);
+            }
+          }
+          const mergedMeta = serverCl.importedMeta ?? localMeta;
+          setItems(mergedItems);
+          setImportedMeta(mergedMeta);
+          setSyncState("synced");
+          try {
+            localStorage.setItem(
+              CHECKLIST_STORAGE_KEY,
+              JSON.stringify({ items: mergedItems, importedMeta: mergedMeta })
+            );
+          } catch {
+            // ignore
+          }
+          if (localItems && localItems.some((it) => it.checked || it.group === "custom")) {
+            pushToAccount(mergedItems, mergedMeta);
+          }
+        } else if (localItems) {
+          // Seed server with existing local progress
+          pushToAccount(localItems, localMeta);
+        }
+      })
+      .catch(() => {});
+
+    return () => {
+      active = false;
+      if (syncTimerRef.current) clearTimeout(syncTimerRef.current);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isLoggedIn, justImported]);
 
   const persist = (nextItems: ChecklistItem[], nextMeta: ImportedFormasiChecklist | null) => {
     setItems(nextItems);
@@ -145,6 +233,7 @@ export function ChecklistClient({ justImported }: { justImported: boolean }) {
     } catch {
       // ignore storage quota errors
     }
+    pushToAccount(nextItems, nextMeta);
   };
 
   const toggleItem = (id: string) => {
@@ -239,7 +328,24 @@ export function ChecklistClient({ justImported }: { justImported: boolean }) {
           />
         </div>
         <p className="text-xs text-[#525E59] dark:text-[#9FB2AA]">
-          Progres centang disimpan otomatis di browser perangkat kamu (tanpa perlu login).
+          {isLoggedIn ? (
+            <span className="font-semibold text-[#0F6855] dark:text-[#6EE0CC]">
+              {syncState === "saving"
+                ? "Menyinkronkan progres ke akunmu..."
+                : "✓ Progres centang otomatis tersinkron ke akun CPNSbisa! kamu di HP & laptop."}
+            </span>
+          ) : (
+            <>
+              Progres centang disimpan otomatis di browser perangkat ini.{" "}
+              <a
+                href="/api/auth/google?from=register&next=%2Fchecklist"
+                className="font-bold text-[#0F6855] dark:text-[#6EE0CC] hover:underline"
+              >
+                Masuk 1 klik Google agar sinkron antar perangkat
+              </a>
+              .
+            </>
+          )}
         </p>
       </section>
 

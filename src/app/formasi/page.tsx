@@ -27,15 +27,29 @@ export const metadata: Metadata = {
 export default async function PublicFormasiPage({
   searchParams,
 }: {
-  searchParams: Promise<{ instansi?: string }>;
+  searchParams: Promise<{
+    instansi?: string;
+    jabatan?: string;
+    lokasi?: string;
+    jenisFormasi?: string;
+    pendidikan?: string;
+    sort?: string;
+  }>;
 }) {
-  const [{ instansi: rawInstansi }, user, events] = await Promise.all([
+  const [sp, user, events] = await Promise.all([
     searchParams,
     getSessionUser(),
     getCasnEvents(),
   ]);
   const defaultEventId = events[0]?.event_id ?? "01a1f6d0-b9de-7098-8ffc-ea929f5ad285";
-  const requestedInstansi = typeof rawInstansi === "string" ? rawInstansi.trim().slice(0, 160) : "";
+  const requestedInstansi = typeof sp.instansi === "string" ? sp.instansi.trim().slice(0, 160) : "";
+  const requestedJabatan = typeof sp.jabatan === "string" ? sp.jabatan.trim().slice(0, 120) : "";
+  const requestedLokasi = typeof sp.lokasi === "string" ? sp.lokasi.trim().slice(0, 120) : "";
+  const requestedJenis = typeof sp.jenisFormasi === "string" ? sp.jenisFormasi.trim().slice(0, 80) : "";
+  const requestedPendidikan = typeof sp.pendidikan === "string" ? sp.pendidikan.trim().slice(0, 120) : "";
+  const allowedSorts = new Set(["default", "kuota_desc", "gaji_desc", "ketat_asc", "pelamar_desc", "jabatan_asc"]);
+  const requestedSort =
+    typeof sp.sort === "string" && allowedSorts.has(sp.sort.trim()) ? sp.sort.trim() : "default";
 
   let initialQuery = {
     eventId: defaultEventId,
@@ -62,6 +76,11 @@ export default async function PublicFormasiPage({
     const q = await queryCasnFormasi({
       eventId: defaultEventId,
       instansi: requestedInstansi || undefined,
+      jabatan: requestedJabatan || undefined,
+      lokasi: requestedLokasi || undefined,
+      jenisFormasi: requestedJenis || undefined,
+      pendidikan: requestedPendidikan || undefined,
+      sort: requestedSort as "default" | "kuota_desc" | "gaji_desc" | "ketat_asc" | "pelamar_desc" | "jabatan_asc",
       page: 1,
       limit: 20,
       includeFacets: true,
@@ -91,6 +110,11 @@ export default async function PublicFormasiPage({
       initialEvents={events}
       initialEventId={initialQuery.eventId}
       initialInstansi={initialInstansi}
+      initialJabatan={requestedJabatan}
+      initialLokasi={requestedLokasi}
+      initialJenisFormasi={requestedJenis}
+      initialPendidikan={requestedPendidikan}
+      initialSort={requestedSort}
       initialItems={initialQuery.items}
       initialTotal={initialQuery.total}
       initialTotalKebutuhan={initialQuery.totalKebutuhan}

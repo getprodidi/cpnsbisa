@@ -21,9 +21,9 @@ const FOOTER_GROUPS = [
     links: [
       { label: "Cek e-Meterai & PDF", href: "/alat-berkas?tab=emeterai" },
       { label: "Generator Surat Resmi", href: "/generator-surat" },
+      { label: "Sanggah Administrasi TMS", href: "/sanggah-administrasi" },
       { label: "Checklist Berkas 2026", href: "/checklist" },
       { label: "Kartu Target PNG", href: "/kartu-target" },
-      { label: "Kalkulator Gaji PNS", href: "/gaji-pns" },
     ],
   },
   {

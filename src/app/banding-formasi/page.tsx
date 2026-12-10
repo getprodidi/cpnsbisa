@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { getSessionUser } from "@/lib/auth";
 import { AppShell } from "@/components/AppShell";
 import { LandingNavbar } from "@/components/LandingNavbar";
+import { SiteFooter } from "@/components/SiteFooter";
 import BandingFormasiClient from "./BandingFormasiClient";
 import {
   getCasnFormasiDetail,
@@ -73,6 +74,7 @@ export default async function BandingFormasiPage({ searchParams }: PageProps) {
       <main id="main-content" className="max-w-6xl mx-auto px-4 sm:px-6 pt-8 pb-16">
         {content}
       </main>
+      <SiteFooter />
     </div>
   );
 }

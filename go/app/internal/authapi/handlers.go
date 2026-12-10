@@ -43,6 +43,7 @@ func (h *Handler) Register(mux *http.ServeMux) {
 	mux.HandleFunc("/api/auth/google", h.handleGoogleStart)
 	mux.HandleFunc("/api/auth/google/callback", h.handleGoogleCallback)
 	mux.HandleFunc("/api/profile", h.handleProfile)
+	mux.HandleFunc("/api/user/sync", h.handleUserSync)
 }
 
 func sliceCap(s string, maxLen int) string {
