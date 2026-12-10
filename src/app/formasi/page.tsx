@@ -10,6 +10,7 @@ import {
 import { LandingNavbar } from "@/components/LandingNavbar";
 import { AppShell } from "@/components/AppShell";
 import { GoogleOneClickBanner } from "@/components/GoogleOneClickBanner";
+import { SscasnCountdownBar } from "@/components/SscasnCountdownBar";
 import { SiteFooter } from "@/components/SiteFooter";
 import { JsonLd, buildBreadcrumbJsonLd, buildWebAppJsonLd } from "@/components/JsonLd";
 import { INSTANSI_SEO_LIST } from "@/lib/seo-catalog";
@@ -122,6 +123,7 @@ export default async function PublicFormasiPage({
       initialFacets={initialQuery.facets}
       initialDetail={initialDetail}
       isLoggedIn={Boolean(user)}
+      initialTargetInstansi={user?.targetInstansi ?? ""}
     />
   );
 
@@ -157,6 +159,7 @@ export default async function PublicFormasiPage({
               </Link>
             </div>
           </section>
+          <SscasnCountdownBar isLoggedIn={true} contextInstansi={initialInstansi || user.targetInstansi || undefined} />
           {explorer}
         </div>
       </AppShell>
@@ -226,13 +229,18 @@ export default async function PublicFormasiPage({
         </div>
       </section>
 
-      <main id="main-content" className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-6 pb-14 space-y-10">
+      <main id="main-content" className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-6 pb-14 space-y-6">
+        <SscasnCountdownBar isLoggedIn={false} contextInstansi={initialInstansi || undefined} />
         {explorer}
 
         <GoogleOneClickBanner
-          nextPath={initialInstansi ? `/formasi?instansi=${encodeURIComponent(initialInstansi)}` : "/formasi"}
+          nextPath={
+            initialInstansi
+              ? `/onboarding?instansi=${encodeURIComponent(initialInstansi)}&next=${encodeURIComponent("/dashboard")}`
+              : "/onboarding"
+          }
           title="Simpan formasi incaran & pantau progres tryout CAT gratis"
-          description="Masuk 1 klik lewat Google untuk menyimpan instansi target ke dashboard, akses 3.070+ soal CAT BKN, dan cek skor SKD sesuai KepmenPANRB 674/2026."
+          description="Masuk 1 klik lewat Google untuk mengunci instansi target ke dashboard, akses 3.625+ soal CAT BKN, dan cek skor SKD sesuai KepmenPANRB 674/2026."
         />
 
         <section

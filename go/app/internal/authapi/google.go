@@ -178,7 +178,10 @@ func buildAuthErrorRedirect(from, nextPath, errCode string) string {
 }
 
 func buildOnboardingRedirect(nextPath string) string {
-	if nextPath != "" && nextPath != "/dashboard" && !strings.HasPrefix(nextPath, "/onboarding") {
+	if strings.HasPrefix(nextPath, "/onboarding") {
+		return nextPath
+	}
+	if nextPath != "" && nextPath != "/dashboard" {
 		return "/onboarding?next=" + url.QueryEscape(nextPath)
 	}
 	return "/onboarding"

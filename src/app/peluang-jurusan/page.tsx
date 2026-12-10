@@ -6,6 +6,7 @@ import { getCasnFormasiStats, getCasnMajorOpportunity } from "@/lib/casn-formasi
 import { LandingNavbar } from "@/components/LandingNavbar";
 import { AppShell } from "@/components/AppShell";
 import { GoogleOneClickBanner } from "@/components/GoogleOneClickBanner";
+import { SscasnCountdownBar } from "@/components/SscasnCountdownBar";
 import { SiteFooter } from "@/components/SiteFooter";
 import { JsonLd, buildBreadcrumbJsonLd, buildWebAppJsonLd } from "@/components/JsonLd";
 import { JURUSAN_SEO_LIST } from "@/lib/seo-catalog";
@@ -51,7 +52,13 @@ export default async function PeluangJurusanPage({
               gaji tertinggi, dan instansi dengan kuota terbanyak.
             </p>
           </section>
-          <PeluangJurusanClient popularMajors={popularMajors} initialData={initialData} />
+          <SscasnCountdownBar isLoggedIn={true} contextInstansi={user.targetInstansi || initialData.topInstansi[0]?.name} />
+          <PeluangJurusanClient
+            popularMajors={popularMajors}
+            initialData={initialData}
+            isLoggedIn={true}
+            initialTargetInstansi={user.targetInstansi ?? ""}
+          />
         </div>
       </AppShell>
     );
@@ -91,16 +98,23 @@ export default async function PeluangJurusanPage({
         </div>
       </section>
 
-      <main id="main-content" className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-6 pb-16 space-y-10">
+      <main id="main-content" className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-6 pb-16 space-y-6">
+        <SscasnCountdownBar isLoggedIn={false} contextInstansi={initialData.topInstansi[0]?.name} />
         <PeluangJurusanClient
           popularMajors={popularMajors}
           initialData={initialData}
+          isLoggedIn={false}
+          initialTargetInstansi=""
         />
 
         <GoogleOneClickBanner
-          nextPath={`/peluang-jurusan?jurusan=${encodeURIComponent(initialJurusan)}`}
+          nextPath={
+            initialData.topInstansi[0]?.name
+              ? `/onboarding?instansi=${encodeURIComponent(initialData.topInstansi[0].name)}&next=${encodeURIComponent("/dashboard")}`
+              : `/peluang-jurusan?jurusan=${encodeURIComponent(initialJurusan)}`
+          }
           title="Kunci target jurusanmu & mulai latihan SKD CAT gratis"
-          description="Daftar 1 klik dengan Google untuk memilih instansi incaran di profil, simpan soal sulit, dan coba Tryout Akbar SKD 2026 tanpa batas."
+          description="Daftar 1 klik dengan Google untuk mengunci instansi incaran di profil, simpan soal sulit, dan coba Tryout Akbar SKD 2026 tanpa batas."
         />
 
         <section

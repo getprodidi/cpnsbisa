@@ -5,6 +5,7 @@ import Link from "next/link";
 import type { CasnMajorOpportunity } from "@/lib/casn-formasi";
 import { ShareChallengeButton } from "@/components/ShareChallengeButton";
 import { InstansiLogo } from "@/components/InstansiLogo";
+import { SetTargetActionCard } from "@/components/SetTargetActionCard";
 
 function fmtNum(n: number): string {
   return new Intl.NumberFormat("id-ID").format(n);
@@ -22,14 +23,22 @@ function fmtRp(n: number | null): string {
 export function PeluangJurusanClient({
   popularMajors,
   initialData,
+  isLoggedIn = false,
+  initialTargetInstansi = "",
 }: {
   popularMajors: string[];
   initialData: CasnMajorOpportunity;
+  isLoggedIn?: boolean;
+  initialTargetInstansi?: string;
 }) {
   const [query, setQuery] = useState(initialData.jurusan);
   const [suggestions, setSuggestions] = useState<string[]>([]);
   const [showDropdown, setShowDropdown] = useState(false);
   const [data, setData] = useState<CasnMajorOpportunity>(initialData);
+  const [selectedInstansi, setSelectedInstansi] = useState<string>(
+    initialData.topInstansi[0]?.name || ""
+  );
+  const [userTargetInstansi, setUserTargetInstansi] = useState(initialTargetInstansi);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const wrapRef = useRef<HTMLDivElement>(null);
@@ -84,6 +93,7 @@ export function PeluangJurusanClient({
         return;
       }
       setData(json);
+      setSelectedInstansi(json.topInstansi?.[0]?.name || "");
     } catch {
       setError("Koneksi bermasalah saat memuat data.");
     } finally {
@@ -267,6 +277,16 @@ export function PeluangJurusanClient({
         )}
       </section>
 
+      {data.totalFormasi > 0 && (selectedInstansi || data.topInstansi[0]?.name) && (
+        <SetTargetActionCard
+          instansi={selectedInstansi || data.topInstansi[0]?.name || ""}
+          jurusan={data.jurusan}
+          isLoggedIn={isLoggedIn}
+          currentTargetInstansi={userTargetInstansi}
+          onTargetSaved={(saved) => setUserTargetInstansi(saved)}
+        />
+      )}
+
       {data.totalFormasi > 0 && (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
           {/* Top Instansi for this major */}
@@ -280,8 +300,16 @@ export function PeluangJurusanClient({
             <div className="space-y-3">
               {data.topInstansi.map((inst) => {
                 const pct = Math.max(8, Math.round((inst.kebutuhan / maxQuota) * 100));
+                const activePick =
+                  (selectedInstansi || data.topInstansi[0]?.name || "").toLowerCase() ===
+                  inst.name.toLowerCase();
                 return (
-                  <div key={inst.name} className="space-y-1.5">
+                  <div
+                    key={inst.name}
+                    className={`rounded-xl p-2.5 -mx-2.5 transition-colors space-y-1.5 ${
+                      activePick ? "bg-[#EBF3EF]/75 dark:bg-[#172420]" : ""
+                    }`}
+                  >
                     <div className="flex items-center justify-between gap-2 text-xs">
                       <span className="flex items-center gap-2 min-w-0 font-bold text-[#101A17] dark:text-white">
                         <InstansiLogo name={inst.name} size="xs" />
@@ -297,9 +325,22 @@ export function PeluangJurusanClient({
                         style={{ width: `${pct}%` }}
                       />
                     </div>
-                    <p className="text-[11px] text-[#525E59] dark:text-[#9FB2AA]">
-                      {fmtNum(inst.formasiCount)} formasi jabatan
-                    </p>
+                    <div className="flex items-center justify-between gap-2">
+                      <p className="text-[11px] text-[#525E59] dark:text-[#9FB2AA]">
+                        {fmtNum(inst.formasiCount)} formasi jabatan
+                      </p>
+                      <button
+                        type="button"
+                        onClick={() => setSelectedInstansi(inst.name)}
+                        className={`inline-flex items-center min-h-[44px] text-xs font-bold px-3 rounded-xl transition-colors cursor-pointer ${
+                          activePick
+                            ? "bg-[#117560] dark:bg-[#5EEAD4] text-white dark:text-[#0C100F]"
+                            : "text-[#0F6855] dark:text-[#6EE0CC] hover:bg-[#EBF3EF] dark:hover:bg-[#1B2A25]"
+                        }`}
+                      >
+                        {activePick ? "✓ Dipilih untuk Target" : "Pilih Instansi Ini"}
+                      </button>
+                    </div>
                   </div>
                 );
               })}

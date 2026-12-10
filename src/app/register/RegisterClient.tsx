@@ -45,9 +45,11 @@ export function RegisterClient({ nextPath, initialOAuthError }: RegisterClientPr
         setError(data.error || "Gagal mendaftarkan akun.");
         return;
       }
-      const onboardingHref = hasCustomNext
-        ? `/onboarding?next=${encodeURIComponent(nextPath)}`
-        : "/onboarding";
+      const onboardingHref = nextPath.startsWith("/onboarding")
+        ? nextPath
+        : hasCustomNext
+          ? `/onboarding?next=${encodeURIComponent(nextPath)}`
+          : "/onboarding";
       router.push(onboardingHref);
       router.refresh();
     } catch {
@@ -76,6 +78,16 @@ export function RegisterClient({ nextPath, initialOAuthError }: RegisterClientPr
       <main id="main-content" className="flex-1 flex items-center justify-center px-4 py-10">
         <div className="w-full max-w-md bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] rounded-2xl p-6 sm:p-8 shadow-xs space-y-6">
           <div className="space-y-1.5">
+            {nextPath.startsWith("/onboarding") && (() => {
+              const idx = nextPath.indexOf("?");
+              const inst = idx >= 0 ? new URLSearchParams(nextPath.slice(idx + 1)).get("instansi") : null;
+              if (!inst) return null;
+              return (
+                <span className="inline-block mb-1.5 px-2.5 py-1 rounded-md bg-[#EBF3EF] dark:bg-[#172420] text-[#0F6855] dark:text-[#7FD9C8] text-xs font-semibold">
+                  Target otomatis: {inst}
+                </span>
+              );
+            })()}
             {nextPath.startsWith("/duel/") && (
               <span className="inline-block mb-1.5 px-2.5 py-0.5 rounded-md bg-[#EBF3EF] dark:bg-[#172420] text-[#0F6855] dark:text-[#7FD9C8] text-xs font-semibold">
                 Undangan Duel 1v1 • Daftar Gratis &amp; Gabung

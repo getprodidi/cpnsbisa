@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { InstansiLogo } from "@/components/InstansiLogo";
 import { IconBook } from "@/components/Icons";
+import { SetTargetActionCard } from "@/components/SetTargetActionCard";
 import {
   BknPelamarBoard,
   getTightnessBadge,
@@ -36,6 +37,7 @@ interface FormasiExplorerProps {
   initialFacets: EventFacets;
   initialDetail: FormasiDetailItem | null;
   isLoggedIn: boolean;
+  initialTargetInstansi?: string;
 }
 
 const BOOKMARK_STORAGE_KEY = "cpnsbisa_saved_formasi_v1";
@@ -242,8 +244,10 @@ export function FormasiExplorer({
   initialFacets,
   initialDetail,
   isLoggedIn,
+  initialTargetInstansi = "",
 }: FormasiExplorerProps) {
   const [events] = useState<CasnEvent[]>(initialEvents);
+  const [userTargetInstansi, setUserTargetInstansi] = useState(initialTargetInstansi);
   const [eventId, setEventId] = useState(initialEventId);
   const [facets, setFacets] = useState<EventFacets>(initialFacets);
 
@@ -992,10 +996,21 @@ export function FormasiExplorer({
           </div>
         </div>
 
+        {/* 1-Click Target Lock & Safe SKD Score CTA */}
+        <SetTargetActionCard
+          instansi={detail.instansi}
+          jabatan={detail.namaJabatan}
+          pelamarPerKuota={detail.instansiPelamar?.pelamarPerKuota ?? null}
+          isLoggedIn={isLoggedIn}
+          currentTargetInstansi={userTargetInstansi}
+          onTargetSaved={(saved) => setUserTargetInstansi(saved)}
+          compact
+        />
+
         {/* Contextual Preparation Tools Strip (Pre-filled for this Formasi) */}
-        <div className="rounded-2xl bg-[#EBF3EF]/75 dark:bg-[#15221E] border border-[#C6DED4] dark:border-[#28443C] p-4 space-y-2.5">
+        <div className="rounded-2xl bg-[#FAF9F5] dark:bg-[#161E1B] border border-[#E5E3DB] dark:border-[#25302C] p-4 space-y-2.5">
           <p className="text-xs font-bold text-[#0F6855] dark:text-[#6EE0CC]">
-            Siapkan Berkas &amp; Target untuk Formasi Ini
+            Alat Bantu Berkas untuk Formasi Ini
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
             <Link
@@ -1017,10 +1032,10 @@ export function FormasiExplorer({
               Cek Posisi e-Meterai &amp; PDF
             </Link>
             <Link
-              href="/diagnostik"
-              className="inline-flex items-center justify-center min-h-[44px] px-3.5 rounded-xl bg-[#117560] hover:bg-[#0D5D4C] dark:bg-[#5EEAD4] dark:hover:bg-[#34D8C1] text-white dark:text-[#0C100F] text-xs font-bold transition-colors"
+              href="/sanggah-administrasi"
+              className="inline-flex items-center justify-center min-h-[44px] px-3.5 rounded-xl bg-white dark:bg-[#131917] border border-[#C6DED4] dark:border-[#2A423A] hover:border-[#117560] text-xs font-semibold text-[#24322D] dark:text-[#D8E2DD] transition-colors"
             >
-              Uji Skor SKD (10 Menit Gratis)
+              Template Sanggah Anti-TMS
             </Link>
           </div>
         </div>

@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 export default async function OnboardingPage({
   searchParams,
 }: {
-  searchParams: Promise<{ next?: string }>;
+  searchParams: Promise<{ next?: string; instansi?: string; jabatan?: string }>;
 }) {
   const user = await requireUser();
   const params = await searchParams;
@@ -28,14 +28,37 @@ export default async function OnboardingPage({
     orderBy: { name: "asc" },
   });
 
+  const prefilledInstansi =
+    typeof params.instansi === "string" ? params.instansi.trim().slice(0, 120) : "";
+  const prefilledJabatan =
+    typeof params.jabatan === "string" ? params.jabatan.trim().slice(0, 120) : "";
+
+  let matchedFormasiId = user.targetFormasiId || "";
+  if (prefilledJabatan) {
+    const lowJab = prefilledJabatan.toLowerCase();
+    const matched = formasiList.find((f) => {
+      const fLow = f.name.toLowerCase();
+      if (lowJab.includes(fLow) || fLow.includes(lowJab)) return true;
+      const tokens = fLow
+        .split(/[\s/&,-]+/)
+        .filter((t) => t.length >= 5 && !["ahli", "pertama", "terampil", "pelaksana", "umum"].includes(t));
+      return tokens.length > 0 && tokens.every((t) => lowJab.includes(t));
+    });
+    if (matched) {
+      matchedFormasiId = matched.id;
+    }
+  }
+
   return (
     <OnboardingClient
       userName={user.name}
-      initialInstansi={user.targetInstansi || ""}
-      initialFormasiId={user.targetFormasiId || ""}
+      initialInstansi={prefilledInstansi || user.targetInstansi || ""}
+      initialFormasiId={matchedFormasiId}
       initialDailyTarget={user.dailyTargetQuestions}
       formasiList={formasiList}
       nextPath={nextPath}
+      prefilledFromFormasi={Boolean(prefilledInstansi)}
+      prefilledJabatan={prefilledJabatan}
     />
   );
 }

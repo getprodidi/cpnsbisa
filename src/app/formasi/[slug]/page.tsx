@@ -20,6 +20,8 @@ import {
 import { LandingNavbar } from "@/components/LandingNavbar";
 import { JsonLd, buildBreadcrumbJsonLd, buildFaqJsonLd } from "@/components/JsonLd";
 import { ShareLinkBar } from "@/components/ShareLinkBar";
+import { SscasnCountdownBar } from "@/components/SscasnCountdownBar";
+import { SetTargetActionCard } from "@/components/SetTargetActionCard";
 import { SiteFooter } from "@/components/SiteFooter";
 
 export const dynamic = "force-dynamic";
@@ -311,7 +313,19 @@ export default async function InstansiFormasiSeoPage({
         </div>
       </section>
 
-      <main id="main-content" className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 pb-16 space-y-8">
+      <main id="main-content" className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 pb-16 space-y-6">
+        <SscasnCountdownBar
+          isLoggedIn={Boolean(user)}
+          contextInstansi={entry.canonicalName}
+        />
+
+        <SetTargetActionCard
+          instansi={entry.canonicalName}
+          pelamarPerKuota={pelamar?.pelamarPerKuota ?? null}
+          isLoggedIn={Boolean(user)}
+          currentTargetInstansi={user?.targetInstansi ?? ""}
+        />
+
         {/* 4 Live KPI Cards */}
         <section aria-label="Ringkasan statistik instansi" className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
           <div className="rounded-2xl bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] p-4 sm:p-5 space-y-1">

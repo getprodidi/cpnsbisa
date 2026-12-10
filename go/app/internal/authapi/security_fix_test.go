@@ -105,3 +105,20 @@ func TestUserSyncSanitizers(t *testing.T) {
 		t.Fatalf("expected control char stripped from label, got %q", cl.Items[0].Label)
 	}
 }
+
+func TestBuildOnboardingRedirectPreservesQueryParams(t *testing.T) {
+	got := buildOnboardingRedirect("/onboarding?instansi=Kementerian+Keuangan&jabatan=Auditor")
+	want := "/onboarding?instansi=Kementerian+Keuangan&jabatan=Auditor"
+	if got != want {
+		t.Fatalf("buildOnboardingRedirect() = %q; want %q", got, want)
+	}
+
+	gotNormal := buildOnboardingRedirect("/formasi?instansi=Kementerian+Keuangan")
+	if !strings.HasPrefix(gotNormal, "/onboarding?next=") {
+		t.Fatalf("expected /onboarding?next=... for non-onboarding path, got %q", gotNormal)
+	}
+
+	if gotDash := buildOnboardingRedirect("/dashboard"); gotDash != "/onboarding" {
+		t.Fatalf("expected /onboarding for /dashboard, got %q", gotDash)
+	}
+}

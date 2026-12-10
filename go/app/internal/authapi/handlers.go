@@ -351,6 +351,16 @@ func (h *Handler) handleProfile(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
+	var existingInstansi, existingFormasiID sql.NullString
+	existingDailyTarget := 20
+	if qErr := h.db.QueryRow(
+		`SELECT targetInstansi, targetFormasiId, dailyTargetQuestions FROM User WHERE id = ?`,
+		user.ID,
+	).Scan(&existingInstansi, &existingFormasiID, &existingDailyTarget); qErr != nil {
+		httpx.WriteError(w, h.sec, http.StatusInternalServerError, "Gagal memuat profil saat ini.")
+		return
+	}
+
 	rawName := anyString(body, "name")
 	if rawName == "" {
 		rawName = user.Name
@@ -358,12 +368,20 @@ func (h *Handler) handleProfile(w http.ResponseWriter, r *http.Request) {
 	name := sliceCap(strings.TrimSpace(moderation.StripUnsafeControlChars(rawName)), 80)
 
 	var targetInstansi *string
-	if rawInst := strings.TrimSpace(moderation.StripUnsafeControlChars(anyString(body, "targetInstansi"))); rawInst != "" {
-		v := sliceCap(normalizeTargetInstansi(rawInst), 120)
+	if _, hasInst := body["targetInstansi"]; hasInst {
+		if rawInst := strings.TrimSpace(moderation.StripUnsafeControlChars(anyString(body, "targetInstansi"))); rawInst != "" {
+			v := sliceCap(normalizeTargetInstansi(rawInst), 120)
+			targetInstansi = &v
+		}
+	} else if existingInstansi.Valid && strings.TrimSpace(existingInstansi.String) != "" {
+		v := existingInstansi.String
 		targetInstansi = &v
 	}
-	rawFormasiID := strings.TrimSpace(anyString(body, "targetFormasiId"))
-	dailyTarget := int(math.Floor(anyNumberOr(body, "dailyTargetQuestions", 20) + 0.5))
+
+	dailyTarget := existingDailyTarget
+	if _, hasDaily := body["dailyTargetQuestions"]; hasDaily {
+		dailyTarget = int(math.Floor(anyNumberOr(body, "dailyTargetQuestions", float64(existingDailyTarget)) + 0.5))
+	}
 	if dailyTarget < 5 {
 		dailyTarget = 5
 	}
@@ -381,11 +399,17 @@ func (h *Handler) handleProfile(w http.ResponseWriter, r *http.Request) {
 	}
 
 	var validFormasiID *string
-	if rawFormasiID != "" {
-		var fid string
-		if err := h.db.QueryRow(`SELECT id FROM Formasi WHERE id = ?`, rawFormasiID).Scan(&fid); err == nil {
-			validFormasiID = &fid
+	if _, hasFormasi := body["targetFormasiId"]; hasFormasi {
+		rawFormasiID := strings.TrimSpace(anyString(body, "targetFormasiId"))
+		if rawFormasiID != "" {
+			var fid string
+			if err := h.db.QueryRow(`SELECT id FROM Formasi WHERE id = ?`, rawFormasiID).Scan(&fid); err == nil {
+				validFormasiID = &fid
+			}
 		}
+	} else if existingFormasiID.Valid && strings.TrimSpace(existingFormasiID.String) != "" {
+		v := existingFormasiID.String
+		validFormasiID = &v
 	}
 
 	_, err := h.db.Exec(`

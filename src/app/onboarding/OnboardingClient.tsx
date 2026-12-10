@@ -20,6 +20,8 @@ interface OnboardingClientProps {
   initialDailyTarget: number;
   formasiList: FormasiOption[];
   nextPath: string;
+  prefilledFromFormasi?: boolean;
+  prefilledJabatan?: string;
 }
 
 const POPULAR_INSTANSI = [
@@ -47,6 +49,8 @@ export function OnboardingClient({
   initialDailyTarget,
   formasiList,
   nextPath,
+  prefilledFromFormasi = false,
+  prefilledJabatan = "",
 }: OnboardingClientProps) {
   const router = useRouter();
   const [targetInstansi, setTargetInstansi] = useState(initialInstansi);
@@ -229,6 +233,17 @@ export function OnboardingClient({
               dan filter leaderboard langsung disesuaikan untukmu. Kalau belum yakin, klik Lewati dulu.
             </p>
           </div>
+
+          {prefilledFromFormasi && targetInstansi.trim() && (
+            <div className="p-3.5 rounded-xl bg-[#EBF3EF] dark:bg-[#172420] border border-[#C6DED4] dark:border-[#2A423A] text-xs sm:text-sm text-[#101A17] dark:text-[#E5ECE8] leading-relaxed">
+              <strong className="text-[#0F6855] dark:text-[#6EE0CC]">
+                Target dari halaman Formasi sudah terisi otomatis:
+              </strong>{" "}
+              {targetInstansi.trim()}
+              {prefilledJabatan ? ` (${prefilledJabatan})` : ""}. Klik{" "}
+              <strong>Simpan Target</strong> di bawah untuk mengunci ke profil dan membuka Dashboard.
+            </div>
+          )}
 
           {error && (
             <div

@@ -25,15 +25,30 @@ export async function PATCH(req: Request) {
 
   try {
     const body = await req.json();
+    const hasInstansi = Object.prototype.hasOwnProperty.call(body, "targetInstansi");
+    const hasFormasi = Object.prototype.hasOwnProperty.call(body, "targetFormasiId");
+    const hasDaily = Object.prototype.hasOwnProperty.call(body, "dailyTargetQuestions");
+
     const name = stripUnsafeControlChars(String(body.name || user.name)).trim().slice(0, 80);
-    const rawInstansi = body.targetInstansi
-      ? stripUnsafeControlChars(String(body.targetInstansi)).trim().slice(0, 120)
-      : null;
-    const targetInstansi = normalizeTargetInstansi(rawInstansi);
-    const rawFormasiId = body.targetFormasiId ? String(body.targetFormasiId).trim() : null;
+    const rawInstansi = hasInstansi
+      ? body.targetInstansi
+        ? stripUnsafeControlChars(String(body.targetInstansi)).trim().slice(0, 120)
+        : null
+      : user.targetInstansi;
+    const targetInstansi = hasInstansi ? normalizeTargetInstansi(rawInstansi) : user.targetInstansi;
+    const rawFormasiId = hasFormasi
+      ? body.targetFormasiId
+        ? String(body.targetFormasiId).trim()
+        : null
+      : user.targetFormasiId;
     const dailyTargetQuestions = Math.min(
       110,
-      Math.max(5, Math.round(Number(body.dailyTargetQuestions) || 20))
+      Math.max(
+        5,
+        Math.round(
+          Number(hasDaily ? body.dailyTargetQuestions : user.dailyTargetQuestions) || 20
+        )
+      )
     );
 
     if (name.length < 2) {
@@ -46,8 +61,8 @@ export async function PATCH(req: Request) {
       );
     }
 
-    let validFormasiId: string | null = null;
-    if (rawFormasiId) {
+    let validFormasiId: string | null = hasFormasi ? null : user.targetFormasiId ?? null;
+    if (hasFormasi && rawFormasiId) {
       const f = await prisma.formasi.findUnique({
         where: { id: rawFormasiId },
         select: { id: true },
@@ -73,7 +88,7 @@ export async function PATCH(req: Request) {
       },
     });
 
-    return NextResponse.json({ user: updated });
+    return NextResponse.json({ user: updated }, { headers: { "Cache-Control": "no-store" } });
   } catch (err) {
     console.error("Profile update error:", err);
     return NextResponse.json({ error: "Gagal menyimpan profil." }, { status: 500 });
