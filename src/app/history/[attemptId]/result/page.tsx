@@ -374,6 +374,14 @@ export default async function AttemptResultPage({
           </section>
         )}
 
+        {/* Post-Tryout Quick Review & Feedback Card (Elevated near top so participants see it immediately) */}
+        <TryoutReviewCard
+          attemptId={attempt.id}
+          packageTitle={attempt.package.title}
+          initialReview={existingReview}
+          hasRecentReviewElsewhere={recentReviewCount > 0}
+        />
+
         {/* SKD Target Instansi & Cutoff 3x Formasi Analysis */}
         {attempt.package.type === "SKD" && (
           <>
@@ -551,14 +559,6 @@ export default async function AttemptResultPage({
             </div>
           </div>
         </section>
-
-        {/* Post-Tryout Quick Review & Feedback Card (Non-blocking, Optional) */}
-        <TryoutReviewCard
-          attemptId={attempt.id}
-          packageTitle={attempt.package.title}
-          initialReview={existingReview}
-          hasRecentReviewElsewhere={recentReviewCount > 0}
-        />
 
         {/* Subtest Passing Grade Cards */}
         <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">

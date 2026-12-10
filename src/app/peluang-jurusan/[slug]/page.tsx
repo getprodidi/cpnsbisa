@@ -281,7 +281,7 @@ export default async function JurusanPeluangSeoPage({
                         {formatNumber(inst.kebutuhan)} kursi
                       </span>
                       <span className="text-[#525E59] dark:text-[#9FB2AA]">
-                        {formatNumber(inst.formasiCount)} formasi →
+                        {formatNumber(inst.formasiCount)} formasi
                       </span>
                     </div>
                   </Link>
@@ -305,9 +305,9 @@ export default async function JurusanPeluangSeoPage({
               </div>
               <Link
                 href={`/formasi-sepi?jurusan=${encodeURIComponent(entry.query)}`}
-                className="text-xs font-semibold text-[#0F6855] dark:text-[#6EE0CC] hover:underline"
+                className="inline-flex items-center min-h-[44px] text-xs font-semibold text-[#0F6855] dark:text-[#6EE0CC] hover:underline"
               >
-                Urutkan berdasarkan peluang tertinggi →
+                Urutkan berdasarkan peluang tertinggi
               </Link>
             </div>
 
@@ -348,6 +348,35 @@ export default async function JurusanPeluangSeoPage({
             </div>
           </section>
         )}
+
+        {/* Post-Registration SKD Readiness Bridge */}
+        <section className="rounded-2xl bg-[#EBF3EF]/85 dark:bg-[#15221E] border border-[#C6DED4] dark:border-[#28443C] p-5 sm:p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div className="space-y-1.5 max-w-2xl">
+            <p className="text-xs font-bold text-[#0F6855] dark:text-[#6EE0CC]">
+              Persiapan SKD CAT BKN • 2 - 21 Februari 2027
+            </p>
+            <h2 className="font-editorial text-xl sm:text-2xl font-bold text-[#101A17] dark:text-[#F2F7F4]">
+              Uji kesiapan SKD untuk pelamar {entry.displayName} (10 menit tanpa login)
+            </h2>
+            <p className="text-xs sm:text-sm text-[#3B4A45] dark:text-[#B3C3BC] leading-relaxed">
+              Kerjakan 15 soal riil TWK, TIU, dan TKP untuk mendapatkan proyeksi passing grade dan peta materi yang perlu dikebut sebelum jadwal CAT Februari 2027.
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+            <Link
+              href="/diagnostik"
+              className="inline-flex items-center justify-center min-h-[44px] px-5 rounded-xl bg-[#117560] hover:bg-[#0D5D4C] dark:bg-[#5EEAD4] dark:hover:bg-[#34D8C1] text-white dark:text-[#0C100F] text-xs sm:text-sm font-bold transition-colors"
+            >
+              Mulai Tes Diagnostik 10 Menit
+            </Link>
+            <Link
+              href="/kartu-target"
+              className="inline-flex items-center justify-center min-h-[44px] px-4 rounded-xl bg-white dark:bg-[#131917] border border-[#C6DED4] dark:border-[#2A423A] hover:border-[#117560] text-[#101A17] dark:text-[#F2F7F4] text-xs sm:text-sm font-semibold transition-colors"
+            >
+              Buat Kartu Target PNG
+            </Link>
+          </div>
+        </section>
 
         {/* FAQ */}
         <section className="rounded-2xl bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] p-5 sm:p-7 space-y-4">

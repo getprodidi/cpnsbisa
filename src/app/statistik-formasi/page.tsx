@@ -7,6 +7,7 @@ import { LandingNavbar } from "@/components/LandingNavbar";
 import { AppShell } from "@/components/AppShell";
 import { InstansiLogo } from "@/components/InstansiLogo";
 import { BknPelamarBoard } from "@/components/BknPelamarBoard";
+import { GoogleOneClickBanner } from "@/components/GoogleOneClickBanner";
 
 export const dynamic = "force-dynamic";
 
@@ -55,7 +56,7 @@ export default async function StatistikFormasiPage({
             <a
               key={ev.event_id}
               href={`/statistik-formasi?event=${ev.event_id}`}
-              className={`shrink-0 inline-flex items-center min-h-[42px] px-4 rounded-xl text-xs sm:text-sm font-semibold border transition-colors ${
+              className={`shrink-0 inline-flex items-center min-h-[44px] px-4 rounded-xl text-xs sm:text-sm font-semibold border transition-colors ${
                 active
                   ? "bg-[#117560] dark:bg-[#5EEAD4] text-white dark:text-[#0C100F] border-transparent"
                   : "bg-white dark:bg-[#131917] text-[#3B4A45] dark:text-[#D8E2DD] border-[#E5E3DB] dark:border-[#25302C] hover:border-[#117560]"
@@ -107,6 +108,15 @@ export default async function StatistikFormasiPage({
           rows={stats.pelamarSnapshot.rows}
           defaultExpanded
           collapsible={false}
+        />
+      )}
+
+      {/* High-traffic guest conversion banner (Statistik Formasi is #3 most visited page) */}
+      {!user && (
+        <GoogleOneClickBanner
+          nextPath="/onboarding"
+          title="Sudah incar instansi dari statistik di atas? Simpan targetmu dalam 1 klik"
+          description="Masuk gratis dengan Google untuk mengunci target instansi & formasi SKB, unduh Kartu Target PNG otomatis, dan mulai latihan CAT SKD ber-timer."
         />
       )}
 
@@ -207,9 +217,25 @@ export default async function StatistikFormasiPage({
                       style={{ width: `${pct}%` }}
                     />
                   </div>
-                  <div className="flex items-center justify-between text-[11px] text-[#525E59] dark:text-[#9FB2AA]">
-                    <span>{fmtNum(ins.formasiCount)} titik formasi</span>
-                    {ins.avgSalaryMax && <span>Rata-rata atas: {fmtRp(ins.avgSalaryMax)}</span>}
+                  <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#525E59] dark:text-[#9FB2AA]">
+                    <span>
+                      {fmtNum(ins.formasiCount)} titik formasi
+                      {ins.avgSalaryMax ? ` • Rata-rata atas: ${fmtRp(ins.avgSalaryMax)}` : ""}
+                    </span>
+                    <div className="flex items-center gap-3">
+                      <Link
+                        href={`/kartu-target?instansi=${encodeURIComponent(ins.name)}`}
+                        className="font-bold text-[#0F6855] dark:text-[#6EE0CC] hover:underline"
+                      >
+                        Kartu Target PNG
+                      </Link>
+                      <Link
+                        href={`/formasi?instansi=${encodeURIComponent(ins.name)}`}
+                        className="font-semibold text-[#3B4A45] dark:text-[#C5D3CD] hover:underline"
+                      >
+                        Lihat Formasi
+                      </Link>
+                    </div>
                   </div>
                 </div>
               );
@@ -271,12 +297,20 @@ export default async function StatistikFormasiPage({
             ))}
           </div>
         </div>
-        <Link
-          href={user ? "/tryouts/skd" : "/register"}
-          className="inline-flex items-center justify-center min-h-[46px] px-6 rounded-xl bg-[#117560] hover:bg-[#0D5D4C] dark:bg-[#5EEAD4] dark:hover:bg-[#34D8C1] text-white dark:text-[#0C100F] text-sm font-semibold shrink-0 transition-colors"
-        >
-          {user ? "Mulai Latihan CAT Sekarang" : "Daftar Gratis & Latihan CAT"}
-        </Link>
+        <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+          <Link
+            href="/diagnostik"
+            className="inline-flex items-center justify-center min-h-[46px] px-5 rounded-xl bg-white hover:bg-[#FAF9F5] dark:bg-[#131917] dark:hover:bg-[#1B2320] border border-[#C6DED4] dark:border-[#2A423A] text-[#0F6855] dark:text-[#7FD9C8] text-sm font-semibold transition-colors"
+          >
+            Tes Diagnostik SKD 10 Menit
+          </Link>
+          <Link
+            href={user ? "/tryouts/skd" : "/register"}
+            className="inline-flex items-center justify-center min-h-[46px] px-6 rounded-xl bg-[#117560] hover:bg-[#0D5D4C] dark:bg-[#5EEAD4] dark:hover:bg-[#34D8C1] text-white dark:text-[#0C100F] text-sm font-semibold transition-colors"
+          >
+            {user ? "Mulai Latihan CAT Sekarang" : "Daftar Gratis & Latihan CAT"}
+          </Link>
+        </div>
       </section>
     </div>
   );

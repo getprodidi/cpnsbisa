@@ -32,65 +32,65 @@ const DEFAULT_CORE_ITEMS: ChecklistItem[] = [
     group: "core",
   },
   {
-    id: "core-ijazah",
-    label: "Scan berwarna Ijazah asli (bukan legalisir)",
-    tip: "Format PDF jernih tidak terpotong. Lulusan luar negeri wajib sertakan surat penyetaraan Kemendikbud/Kemenag.",
-    mandatory: true,
-    checked: false,
-    group: "core",
-  },
-  {
     id: "core-transkrip",
     label: "Scan berwarna Transkrip Nilai asli memuat IPK",
-    tip: "Gabungkan seluruh halaman transkrip dalam 1 file PDF berurutan sesuai batas ukuran file SSCASN.",
+    tip: "Dokumen akademik utama pada penyederhanaan CPNS 2026. Gabungkan seluruh halaman dalam 1 file PDF jernih sesuai batas ukuran SSCASN.",
     mandatory: true,
     checked: false,
     group: "core",
   },
   {
-    id: "core-akreditasi",
-    label: "Sertifikat / tangkapan layar Akreditasi Kampus & Prodi saat lulus",
-    tip: "Unduh dari BAN-PT, LAM, atau PDDikti sesuai tahun kelulusan yang tertera di ijazah.",
-    mandatory: true,
-    checked: false,
-    group: "core",
-  },
-  {
-    id: "core-pasfoto",
-    label: "Pasfoto formal latar belakang merah (4x6, maks 6 bulan terakhir)",
-    tip: "Pakaian rapi kemeja putih/formal, wajah menghadap depan, bukan swafoto atau hasil crop tidak proporsional.",
+    id: "core-ijazah",
+    label: "Scan berwarna Ijazah asli (bukan legalisir)",
+    tip: "Format PDF jernih tidak terpotong (siapkan sesuai rincian instansi). Lulusan luar negeri wajib sertakan penyetaraan Kemdiktisaintek/Kemenag.",
     mandatory: true,
     checked: false,
     group: "core",
   },
   {
     id: "core-swafoto",
-    label: "Siapkan pencahayaan untuk Swafoto langsung di portal SSCASN",
-    tip: "Pastikan kamera HP/laptop jernih dan wajah terlihat terang tanpa aksesoris penutup wajah.",
+    label: "Swafoto (selfie) langsung di portal SSCASN saat buat akun",
+    tip: "Pastikan pencahayaan terang, kamera HP/laptop jernih, dan wajah terlihat jelas tanpa aksesoris penutup wajah.",
     mandatory: true,
     checked: false,
     group: "core",
   },
   {
     id: "core-lamaran",
-    label: "Surat Lamaran sesuai format instansi + e-Meterai / Meterai Rp10.000",
-    tip: "Perhatikan nama pejabat tujuan surat dan apakah wajib diketik atau ditulis tangan sesuai pengumuman instansi.",
+    label: "Surat Lamaran & Pernyataan (gabungan atau terpisah) + Meterai Rp10.000",
+    tip: "Di CPNS 2026 sejumlah instansi menggabungkan Surat Lamaran & Pernyataan menjadi 1 dokumen. Boleh memakai e-Meterai maupun Meterai Tempel (TTD basah atau e-Sign resmi).",
     mandatory: true,
     checked: false,
     group: "core",
   },
   {
     id: "core-pernyataan",
-    label: "Surat Pernyataan Instansi (5 Poin / Kesediaan Penempatan)",
-    tip: "Jangan mengubah redaksi format resmi instansi; tanda tangani dengan pena tinta hitam di atas meterai.",
-    mandatory: true,
+    label: "Surat Pernyataan Instansi / Tidak Pindah 5 Tahun (jika dipisah instansi)",
+    tip: "Periksa format PDF resmi instansi tujuan; jangan mengubah redaksi baku dan perhatikan aturan batas pengabdian 5 tahun pada regulasi 2026.",
+    mandatory: false,
+    checked: false,
+    group: "core",
+  },
+  {
+    id: "core-akreditasi",
+    label: "Sertifikat / tangkapan layar Akreditasi Kampus & Prodi saat lulus",
+    tip: "Unduh dari BAN-PT, LAM, atau PDDikti sesuai tahun kelulusan jika disyaratkan pada pengumuman instansi tujuan.",
+    mandatory: false,
+    checked: false,
+    group: "core",
+  },
+  {
+    id: "core-pasfoto",
+    label: "Pasfoto formal latar belakang merah/biru (hanya jika diminta instansi)",
+    tip: "Sesuai kebijakan penyederhanaan berkas CPNS 2026 dari BKN, pasfoto tidak lagi wajib diunggah secara nasional. Siapkan hanya bila instansi tujuan mencantumkan syarat khusus.",
+    mandatory: false,
     checked: false,
     group: "core",
   },
   {
     id: "core-khusus",
     label: "Dokumen khusus formasi (STR aktif / Serdik / TOEFL / Surat Disabilitas)",
-    tip: "Cek syarat spesifik instansi kamu. Jika melamar tenaga kesehatan tertentu, pastikan STR masih aktif.",
+    tip: "Cek syarat spesifik instansi kamu. Jika melamar tenaga kesehatan tertentu, pastikan STR masih aktif/seumur hidup.",
     mandatory: false,
     checked: false,
     group: "core",
@@ -114,7 +114,14 @@ export function ChecklistClient({ justImported }: { justImported: boolean }) {
       if (raw) {
         const parsed = JSON.parse(raw) as StoredState;
         if (Array.isArray(parsed.items) && parsed.items.length > 0) {
-          setItems(parsed.items);
+          // Keep user's checked status while refreshing core items to latest CPNS 2026 rules
+          const checkedMap = new Map(parsed.items.map((it) => [it.id, Boolean(it.checked)]));
+          const refreshedCore = DEFAULT_CORE_ITEMS.map((def) => ({
+            ...def,
+            checked: checkedMap.get(def.id) ?? false,
+          }));
+          const nonCore = parsed.items.filter((it) => it.group !== "core");
+          setItems([...refreshedCore, ...nonCore]);
         }
         if (parsed.importedMeta) {
           setImportedMeta(parsed.importedMeta);
@@ -303,12 +310,61 @@ export function ChecklistClient({ justImported }: { justImported: boolean }) {
         </section>
       )}
 
+      {/* Official 2026 Simplification Policy Callout */}
+      <section
+        aria-label="Ringkasan penyederhanaan berkas CPNS 2026"
+        className="rounded-2xl bg-[#EBF3EF]/85 dark:bg-[#15221E] border border-[#C6DED4] dark:border-[#28443C] p-5 space-y-3"
+      >
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="space-y-0.5">
+            <p className="text-xs font-bold text-[#0F6855] dark:text-[#6EE0CC]">
+              Update Kebijakan Resmi BKN • CPNS 2026
+            </p>
+            <h3 className="text-sm sm:text-base font-extrabold text-[#101A17] dark:text-[#F2F7F4]">
+              Penyederhanaan Berkas Administrasi CPNS 2026
+            </h3>
+          </div>
+          <div className="flex flex-wrap gap-2">
+            <Link
+              href="/alat-berkas?tab=emeterai"
+              className="inline-flex items-center justify-center min-h-[44px] px-3.5 rounded-xl bg-white dark:bg-[#131917] border border-[#C6DED4] dark:border-[#2A423A] hover:border-[#117560] text-xs font-bold text-[#0F6855] dark:text-[#7FD9C8] transition-colors"
+            >
+              Cek Posisi e-Meterai
+            </Link>
+            <Link
+              href="/generator-surat"
+              className="inline-flex items-center justify-center min-h-[44px] px-3.5 rounded-xl bg-white dark:bg-[#131917] border border-[#C6DED4] dark:border-[#2A423A] hover:border-[#117560] text-xs font-bold text-[#101A17] dark:text-[#F2F7F4] transition-colors"
+            >
+              Buat Surat Lamaran
+            </Link>
+          </div>
+        </div>
+        <ul className="grid grid-cols-1 md:grid-cols-2 gap-2 text-xs text-[#24322D] dark:text-[#C5D3CD] leading-relaxed">
+          <li className="rounded-xl bg-white/80 dark:bg-[#131917]/80 border border-[#DCE7E1] dark:border-[#25302C] px-3.5 py-2.5">
+            <strong className="text-[#101A17] dark:text-[#F2F7F4]">Pasfoto tidak lagi wajib nasional:</strong>{" "}
+            cukup siapkan jika pengumuman instansi tujuan masih mensyaratkan secara khusus.
+          </li>
+          <li className="rounded-xl bg-white/80 dark:bg-[#131917]/80 border border-[#DCE7E1] dark:border-[#25302C] px-3.5 py-2.5">
+            <strong className="text-[#101A17] dark:text-[#F2F7F4]">Surat Lamaran &amp; Pernyataan digabung:</strong>{" "}
+            di banyak instansi cukup 1 dokumen gabungan (cek format resmi di SSCASN).
+          </li>
+          <li className="rounded-xl bg-white/80 dark:bg-[#131917]/80 border border-[#DCE7E1] dark:border-[#25302C] px-3.5 py-2.5">
+            <strong className="text-[#101A17] dark:text-[#F2F7F4]">Bebas Meterai Tempel atau e-Meterai:</strong>{" "}
+            keduanya sah (Rp10.000), dengan TTD basah atau e-Sign bersertifikat resmi.
+          </li>
+          <li className="rounded-xl bg-white/80 dark:bg-[#131917]/80 border border-[#DCE7E1] dark:border-[#25302C] px-3.5 py-2.5">
+            <strong className="text-[#101A17] dark:text-[#F2F7F4]">Transkrip Nilai jadi syarat utama:</strong>{" "}
+            pastikan PDF tidak korup/terkunci password sebelum diunggah sebelum 21 Des 2026.
+          </li>
+        </ul>
+      </section>
+
       {/* Core BKN Standard Documents */}
       <section className="rounded-2xl bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] p-5 sm:p-6 space-y-4">
         <div>
-          <h3 className="text-lg font-extrabold">Dokumen Umum Standar SSCASN BKN</h3>
+          <h3 className="text-lg font-extrabold">Dokumen Umum Standar SSCASN BKN 2026</h3>
           <p className="text-xs text-[#525E59] dark:text-[#9FB2AA]">
-            Checklist anti-TMS (Tidak Memenuhi Syarat) yang hampir selalu diminta di seluruh instansi CPNS.
+            Dipisahkan antara dokumen wajib nasional 2026 dan dokumen opsional yang bergantung pada pengumuman instansi tujuan.
           </p>
         </div>
         <div className="space-y-2.5">

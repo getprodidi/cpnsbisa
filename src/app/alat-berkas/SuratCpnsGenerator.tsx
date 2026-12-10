@@ -33,7 +33,7 @@ const DEFAULT_FORM: SuratFormState = {
   alamat: "",
   kontak: "",
   kotaSurat: "Jakarta",
-  tanggalSurat: "6 Desember 2026",
+  tanggalSurat: "10 Desember 2026",
 };
 
 const FIVE_POINTS_BKN = [
@@ -46,10 +46,9 @@ const FIVE_POINTS_BKN = [
 
 const LAMPIRAN_LAMARAN = [
   "Scan Kartu Tanda Penduduk (KTP) elektronik asli atau surat keterangan perekaman kependudukan;",
-  "Scan Ijazah asli sesuai kualifikasi pendidikan jabatan yang dilamar;",
-  "Scan Transkrip Nilai asli;",
-  "Pasfoto formal terbaru berlatar belakang merah;",
-  "Surat Pernyataan 5 Poin yang telah ditandatangani dan dibubuhi e-Meterai Rp10.000.",
+  "Scan Transkrip Nilai asli dan Ijazah asli sesuai kualifikasi pendidikan jabatan yang dilamar;",
+  "Surat Pernyataan Instansi / 5 Poin yang telah ditandatangani dan dibubuhi e-Meterai atau Meterai Tempel Rp10.000;",
+  "Dokumen persyaratan tambahan sesuai pengumuman instansi tujuan (seperti sertifikat/akreditasi/pasfoto jika dipersyaratkan).",
 ];
 
 function toWinAnsi(raw: string): string {

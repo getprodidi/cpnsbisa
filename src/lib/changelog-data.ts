@@ -11,8 +11,32 @@ export interface ReleaseItem {
 
 export const CHANGELOG_RELEASES: ReleaseItem[] = [
   {
+    version: "v3.1",
+    date: "Pembaruan Terbaru (10 Des 2026)",
+    title:
+      "Rilis v3.1: SKB Penyuluh Hukum (Kemenkum), Checklist Penyederhanaan Berkas CPNS 2026, Pemulihan Lupa Sandi, Filter Jurusan 1-Ketuk & Jembatan Persiapan SKD",
+    shortTitle:
+      "SKB Penyuluh Hukum Kemenkum, Checklist Berkas 2026 Terbaru, Lupa Sandi & Filter Jurusan 1-Ketuk",
+    badge: "Fitur Baru",
+    summary:
+      "Rilis v3.1 merespons langsung masukan pengguna dan pola pemakaian terbanyak: penambahan formasi SKB #23 Penyuluh Hukum Ahli Pertama (Kemenkum) lengkap dengan 15 soal HOTS & modul kisi-kisi BPHN/KUHP Baru, pembaruan Checklist Berkas sesuai penyederhanaan resmi BKN 2026, alur pemulihan Lupa Kata Sandi di /login, chip filter jurusan 1-ketuk ramah HP di /formasi, tombol aksi langsung Surat Lamaran & Kartu Target dari detail formasi, serta jembatan Tes Diagnostik SKD 10 Menit menuju CAT Februari 2027.",
+    highlights: [
+      "Formasi SKB #23: Penyuluh Hukum Ahli Pertama (Kementerian Hukum) lengkap dengan 15 soal HOTS & modul rangkuman ke-48 mencakup BPHN, Kadarkum/Desa Sadar Hukum, UU 16/2011 Bantuan Hukum, Paralegal, UU 13/2022, KUHP Baru (UU 1/2023), dan Diversi SPPA (memenuhi permintaan peserta di /skb-requests).",
+      "Checklist Berkas Diperbarui Sesuai Penyederhanaan CPNS 2026 (/checklist): memisahkan dokumen wajib nasional 2026 (Transkrip, KTP, Swafoto, Surat Lamaran/Pernyataan + Meterai Rp10.000) dari syarat opsional instansi (pasfoto tidak lagi wajib nasional, batas pindah 5 tahun sesuai regulasi terbaru).",
+      "Pemulihan Akun & Lupa Kata Sandi Mandiri (/login): pengguna akun Gmail dapat langsung masuk instan 1-klik lewat Google tanpa reset, sedangkan pengguna email non-Gmail dapat mengirim permintaan reset kata sandi langsung dari formulir /login.",
+      "Filter Jurusan 1-Ketuk & Aksi Langsung dari Formasi (/formasi & /statistik-formasi): tambah 9 chip jurusan populer ramah mobile (SLTA, SMK, S-1 Hukum, Manajemen, Akuntansi, Informatika, Komunikasi, Ners, Dokter) serta tombol langsung Buat Surat Lamaran, Kartu Target PNG, Cek e-Meterai, dan Uji Skor SKD di setiap detail formasi.",
+      "Jembatan Persiapan SKD Februari 2027 & Peningkatan Kualitas UI/Keamanan: tambah ajakan Tes Diagnostik SKD 10 Menit di 48 halaman instansi/jurusan, naikkan kartu ulasan pasca-tryout ke bagian atas halaman hasil, pengerasan keamanan OAuth & cache RSC Nginx, serta pembersihan penuh audit antislop & warning build.",
+    ],
+    links: [
+      { label: "Latihan SKB Penyuluh Hukum", href: "/tryouts/skb" },
+      { label: "Cek Checklist Berkas 2026", href: "/checklist" },
+      { label: "Filter Formasi 1-Ketuk", href: "/formasi" },
+      { label: "Tes Diagnostik SKD 10 Menit", href: "/diagnostik" },
+    ],
+  },
+  {
     version: "v3.0",
-    date: "Pembaruan Terbaru (9 Des 2026)",
+    date: "9 Des 2026",
     title:
       "Rilis Besar v3.0: Simulasi Posisi e-Meterai & Cek PDF Mendalam, Kartu Target CPNS 2026 (PNG 9:16), Login Google 1-Klik + Onboarding Instansi, Template Surat Resmi Instansi & 48 Halaman Panduan SEO",
     shortTitle:

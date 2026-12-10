@@ -122,6 +122,7 @@ export function LandingVideoGuideSection({
                   aria-label={`Putar video ${activeVideo.title}`}
                   className="group relative w-full h-full block text-left"
                 >
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={`https://i.ytimg.com/vi/${activeYoutubeId}/hqdefault.jpg`}
                     alt={activeVideo.title}
@@ -192,6 +193,7 @@ export function LandingVideoGuideSection({
                           R2 MP4
                         </div>
                       ) : itemYtId ? (
+                        /* eslint-disable-next-line @next/next/no-img-element */
                         <img
                           src={`https://i.ytimg.com/vi/${itemYtId}/hqdefault.jpg`}
                           alt={v.title}

@@ -303,6 +303,7 @@ export default async function MemberDashboardPage() {
             <div className="flex items-center gap-3 min-w-0">
               {matchedInstansiLogo && (
                 <div className="w-10 h-10 rounded-xl bg-[#FAF9F5] dark:bg-[#192220] border border-[#E5E3DB] dark:border-[#25302C] p-1.5 flex items-center justify-center shrink-0">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={matchedInstansiLogo}
                     alt={`Logo ${matchedInstansiSeo.shortName}`}

@@ -7,7 +7,6 @@ const sh = (
   size?: "xs" | "sm" | "md" | "lg"
 ): ShapeSpec => ({ kind, fill, rot, size });
 
-const cell = (shape: ShapeSpec): CellSpec => ({ type: "shape", shape });
 const Q: CellSpec = { type: "qmark" };
 
 const ci = (fill: ShapeFill = "black", size?: "xs" | "sm" | "md" | "lg") => sh("circle", fill, 0, size);

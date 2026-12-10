@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import { getSessionUser } from "@/lib/auth";
 import { LandingNavbar } from "@/components/LandingNavbar";
 import { AppShell } from "@/components/AppShell";
+import { GoogleOneClickBanner } from "@/components/GoogleOneClickBanner";
 import { ChecklistClient } from "./ChecklistClient";
 
 export const dynamic = "force-dynamic";
@@ -11,7 +12,7 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "Checklist Berkas Administrasi CPNS 2026 Anti-TMS | CPNSbisa!",
   description:
-    "Pantau kelengkapan dokumen pendaftaran SSCASN CPNS 2026 mulai dari Ijazah, Transkrip, Akreditasi, Pasfoto, hingga syarat khusus formasi incaran kamu secara gratis.",
+    "Pantau kelengkapan berkas pendaftaran SSCASN CPNS 2026 sesuai kebijakan penyederhanaan BKN: Transkrip, Ijazah, Surat Lamaran, e-Meterai/Meterai Tempel, hingga syarat khusus instansi.",
   alternates: { canonical: "/checklist" },
 };
 
@@ -37,12 +38,18 @@ export default async function ChecklistPage({
               Pantau kelengkapan dokumen wajib dan syarat khusus yang kamu impor dari Cari Formasi
               2026 sebelum mengunggah ke portal SSCASN.
             </p>
-            <div className="pt-2">
+            <div className="pt-2 flex flex-wrap gap-2">
               <Link
-                href="/alat-berkas"
-                className="inline-flex items-center gap-1.5 min-h-[44px] px-4 py-2 rounded-xl bg-[#117560] hover:bg-[#0D5D4C] dark:bg-[#5EEAD4] dark:hover:bg-[#34D8C1] text-white dark:text-[#0C100F] text-xs font-semibold transition-colors"
+                href="/alat-berkas?tab=emeterai"
+                className="inline-flex items-center justify-center min-h-[44px] px-4 py-2 rounded-xl bg-[#117560] hover:bg-[#0D5D4C] dark:bg-[#5EEAD4] dark:hover:bg-[#34D8C1] text-white dark:text-[#0C100F] text-xs font-semibold transition-colors"
               >
-                Kompres Pasfoto (&le;200KB) &amp; Cek PDF SSCASN
+                Cek Posisi e-Meterai &amp; PDF SSCASN
+              </Link>
+              <Link
+                href="/generator-surat"
+                className="inline-flex items-center justify-center min-h-[44px] px-4 py-2 rounded-xl bg-white dark:bg-[#131917] border border-[#C6DED4] dark:border-[#2A423A] hover:border-[#117560] text-[#101A17] dark:text-[#F2F7F4] text-xs font-semibold transition-colors"
+              >
+                Buat Surat Lamaran 2026
               </Link>
             </div>
           </section>
@@ -69,20 +76,31 @@ export default async function ChecklistPage({
               portal SSCASN. Kamu juga bisa mengimpor langsung daftar syarat khusus dari halaman
               Formasi 2026.
             </p>
-            <div className="pt-1">
+            <div className="pt-1 flex flex-wrap gap-2.5">
               <Link
-                href="/alat-berkas"
-                className="inline-flex items-center gap-1.5 min-h-[44px] px-4 py-2.5 rounded-xl bg-[#117560] hover:bg-[#0D5D4C] dark:bg-[#5EEAD4] dark:hover:bg-[#34D8C1] text-white dark:text-[#0C100F] text-xs sm:text-sm font-semibold transition-colors"
+                href="/alat-berkas?tab=emeterai"
+                className="inline-flex items-center justify-center min-h-[44px] px-4 py-2.5 rounded-xl bg-[#117560] hover:bg-[#0D5D4C] dark:bg-[#5EEAD4] dark:hover:bg-[#34D8C1] text-white dark:text-[#0C100F] text-xs sm:text-sm font-semibold transition-colors"
               >
-                Buka Alat Kompres Pasfoto &amp; Cek PDF SSCASN
+                Cek Posisi e-Meterai &amp; PDF SSCASN
+              </Link>
+              <Link
+                href="/generator-surat"
+                className="inline-flex items-center justify-center min-h-[44px] px-4 py-2.5 rounded-xl bg-white hover:bg-[#F3F2EC] dark:bg-[#131917] dark:hover:bg-[#1B2320] border border-[#DDDAD0] dark:border-[#25302C] text-[#101A17] dark:text-[#F2F7F4] text-xs sm:text-sm font-semibold transition-colors"
+              >
+                Buat Surat Lamaran 2026
               </Link>
             </div>
           </div>
         </div>
       </section>
 
-      <main id="main-content" className="max-w-[1180px] mx-auto px-4 sm:px-6 lg:px-8 py-6 pb-14">
+      <main id="main-content" className="max-w-[1180px] mx-auto px-4 sm:px-6 lg:px-8 py-6 pb-14 space-y-6">
         <ChecklistClient justImported={sp.imported === "1"} />
+        <GoogleOneClickBanner
+          nextPath="/dashboard"
+          title="Berkas aman? Lanjut simulasi CAT SKD & SKB gratis"
+          description="Masuk 1 klik dengan Google untuk kunci target instansi CPNS 2026, akses 1.300+ soal CAT ber-timer, dan pantau skor passing grade setiap hari."
+        />
       </main>
     </div>
   );

@@ -617,6 +617,24 @@ export function FormasiExplorer({
     });
   };
 
+  const handleQuickPendidikan = (query: string) => {
+    const nextPend = pendidikan.trim().toUpperCase() === query.toUpperCase() ? "" : query;
+    setPendidikan(nextPend);
+    fetchList({
+      targetEventId: eventId,
+      instansiVal: instansi,
+      jabatanVal: jabatan,
+      lokasiVal: lokasi,
+      jenisFormasiVal: jenisFormasi,
+      pendidikanVal: nextPend,
+      sortVal: sort,
+      savedMode: onlySaved,
+      savedList: savedIds,
+      targetPage: 1,
+      append: false,
+    });
+  };
+
   const handleReset = () => {
     setInstansi("");
     setJabatan("");
@@ -902,6 +920,39 @@ export function FormasiExplorer({
             <p className="text-sm sm:text-base font-extrabold text-emerald-700 dark:text-emerald-400 mt-1 tabular-nums">
               {formatSalaryRange(detail.penghasilanMin, detail.penghasilanMax)}
             </p>
+          </div>
+        </div>
+
+        {/* Contextual Preparation Tools Strip (Pre-filled for this Formasi) */}
+        <div className="rounded-2xl bg-[#EBF3EF]/75 dark:bg-[#15221E] border border-[#C6DED4] dark:border-[#28443C] p-4 space-y-2.5">
+          <p className="text-xs font-bold text-[#0F6855] dark:text-[#6EE0CC]">
+            Siapkan Berkas &amp; Target untuk Formasi Ini
+          </p>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <Link
+              href={`/generator-surat?instansi=${encodeURIComponent(detail.instansi)}&jabatan=${encodeURIComponent(detail.namaJabatan)}`}
+              className="inline-flex items-center justify-center min-h-[44px] px-3.5 rounded-xl bg-white dark:bg-[#131917] border border-[#C6DED4] dark:border-[#2A423A] hover:border-[#117560] text-xs font-bold text-[#101A17] dark:text-[#F2F7F4] transition-colors"
+            >
+              Buat Surat Lamaran Instansi Ini
+            </Link>
+            <Link
+              href={`/kartu-target?instansi=${encodeURIComponent(detail.instansi)}`}
+              className="inline-flex items-center justify-center min-h-[44px] px-3.5 rounded-xl bg-white dark:bg-[#131917] border border-[#C6DED4] dark:border-[#2A423A] hover:border-[#117560] text-xs font-bold text-[#0F6855] dark:text-[#7FD9C8] transition-colors"
+            >
+              Buat Kartu Target PNG
+            </Link>
+            <Link
+              href="/alat-berkas?tab=emeterai"
+              className="inline-flex items-center justify-center min-h-[44px] px-3.5 rounded-xl bg-white dark:bg-[#131917] border border-[#C6DED4] dark:border-[#2A423A] hover:border-[#117560] text-xs font-semibold text-[#24322D] dark:text-[#D8E2DD] transition-colors"
+            >
+              Cek Posisi e-Meterai &amp; PDF
+            </Link>
+            <Link
+              href="/diagnostik"
+              className="inline-flex items-center justify-center min-h-[44px] px-3.5 rounded-xl bg-[#117560] hover:bg-[#0D5D4C] dark:bg-[#5EEAD4] dark:hover:bg-[#34D8C1] text-white dark:text-[#0C100F] text-xs font-bold transition-colors"
+            >
+              Uji Skor SKD (10 Menit Gratis)
+            </Link>
           </div>
         </div>
 
@@ -1362,6 +1413,43 @@ export function FormasiExplorer({
             >
               {loadingList ? "Mencari..." : "Cari Formasi"}
             </button>
+          </div>
+        </div>
+
+        {/* 1-Tap Quick Education Filter Chips (Mobile-First for 65% Android Traffic) */}
+        <div className="space-y-1.5">
+          <p className="text-[11px] font-bold text-[#525E59] dark:text-[#9FB2AA]">
+            Filter cepat jurusan populer (1 ketuk):
+          </p>
+          <div className="flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar sm:flex-wrap sm:overflow-visible">
+            {[
+              { label: "SMA / SLTA", query: "SLTA" },
+              { label: "SMK", query: "SMK" },
+              { label: "S-1 Hukum", query: "S-1 HUKUM" },
+              { label: "S-1 Manajemen", query: "S-1 MANAJEMEN" },
+              { label: "S-1 Akuntansi", query: "S-1 AKUNTANSI" },
+              { label: "S-1 Informatika", query: "S-1 TEKNIK INFORMATIKA" },
+              { label: "S-1 Ilmu Komunikasi", query: "S-1 ILMU KOMUNIKASI" },
+              { label: "Profesi Ners", query: "PROFESI NERS" },
+              { label: "Profesi Dokter", query: "PROFESI DOKTER" },
+            ].map((chip) => {
+              const active = pendidikan.trim().toUpperCase() === chip.query;
+              return (
+                <button
+                  key={chip.query}
+                  type="button"
+                  aria-pressed={active}
+                  onClick={() => handleQuickPendidikan(chip.query)}
+                  className={`shrink-0 min-h-[44px] px-3.5 rounded-xl text-xs font-semibold border transition-colors ${
+                    active
+                      ? "bg-[#117560] dark:bg-[#5EEAD4] text-white dark:text-[#0C100F] border-transparent"
+                      : "bg-[#FAF9F5] dark:bg-[#192220] text-[#24322D] dark:text-[#D8E2DD] border-[#E5E3DB] dark:border-[#2C3A34] hover:border-[#117560] dark:hover:border-[#5EEAD4]"
+                  }`}
+                >
+                  {chip.label}
+                </button>
+              );
+            })}
           </div>
         </div>
 
@@ -1916,7 +2004,7 @@ export function FormasiExplorer({
                                 href="https://daftar-sscasn.bkn.go.id/login"
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="inline-flex items-center justify-center min-h-[40px] px-4 rounded-xl bg-[#117560] hover:bg-[#0D5D4C] dark:bg-[#5EEAD4] dark:hover:bg-[#34D8C1] text-white dark:text-[#0C100F] text-xs font-semibold transition-colors"
+                                className="inline-flex items-center justify-center min-h-[44px] px-4 rounded-xl bg-[#117560] hover:bg-[#0D5D4C] dark:bg-[#5EEAD4] dark:hover:bg-[#34D8C1] text-white dark:text-[#0C100F] text-xs font-semibold transition-colors"
                               >
                                 Daftar di SSCASN
                               </a>

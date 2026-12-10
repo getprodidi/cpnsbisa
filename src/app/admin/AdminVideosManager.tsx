@@ -237,6 +237,7 @@ export function AdminVideosManager({ initialItems }: { initialItems: AdminVideoI
                   <span className="text-[10px] text-[#9FB2AA] mt-0.5">{v.duration}</span>
                 </div>
               ) : safeYtId ? (
+                /* eslint-disable-next-line @next/next/no-img-element */
                 <img
                   src={`https://i.ytimg.com/vi/${safeYtId}/hqdefault.jpg`}
                   alt={v.title}

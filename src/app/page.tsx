@@ -1224,7 +1224,7 @@ export default async function HomePage() {
                   href: "/generator-surat",
                   tag: "100% di browser",
                   title: "Generator Surat Lamaran & 5 Poin",
-                  desc: "Buat Surat Lamaran CPNS 2026, Pernyataan 5 Poin BKN, dan Tidak Pindah 10 Tahun rapi siap e-Meterai (PDF & Word).",
+                  desc: "Buat Surat Lamaran CPNS 2026, Pernyataan 5 Poin BKN, dan Tidak Pindah 5/10 Tahun rapi siap e-Meterai (PDF & Word).",
                   cta: "Buat draf surat resmi",
                   featured: false,
                 },

@@ -376,7 +376,7 @@ export function OnboardingClient({
               type="text"
               value={formasiQuery}
               onChange={(e) => setFormasiQuery(e.target.value)}
-              placeholder="Filter 22 formasi SKB (misal: Pranata Komputer, Analis, Perawat...)"
+              placeholder="Filter 23 formasi SKB (misal: Penyuluh Hukum, Pranata Komputer, Analis...)"
               className="w-full min-h-[44px] px-3.5 rounded-xl text-sm bg-white dark:bg-[#131917] border border-[#C7D1CA] dark:border-[#34433E] text-[#101A17] dark:text-[#F2F7F4] placeholder:text-[#525E59] dark:placeholder:text-[#9FB2AA] focus:outline-none focus:ring-2 focus:ring-[#117560] dark:focus:ring-[#5EEAD4]"
             />
 
