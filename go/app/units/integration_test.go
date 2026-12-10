@@ -1024,3 +1024,136 @@ func TestGoogleOAuthFlow(t *testing.T) {
 		t.Fatalf("expected non-empty instansi suggestions for 'keuangan', got %v", sugMap["suggestions"])
 	}
 }
+
+func TestChangePasswordFlow(t *testing.T) {
+	env := newTestEnv(t)
+
+	// 1. Guest must receive 401.
+	wGuest := env.req("POST", "/api/auth/change-password", map[string]any{
+		"currentPassword": "OldPassword123!",
+		"newPassword":     "NewPassword456!",
+		"confirmPassword": "NewPassword456!",
+	}, nil, nil)
+	if wGuest.Code != http.StatusUnauthorized {
+		t.Fatalf("guest change-password expected 401, got %d", wGuest.Code)
+	}
+
+	// 2. Register standard user and log in from a second device.
+	wReg := env.req("POST", "/api/auth/register", map[string]any{
+		"name":     "Peserta Ganti Sandi",
+		"email":    "gantisandi@example.com",
+		"password": "OldPassword123!",
+	}, nil, nil)
+	if wReg.Code != http.StatusOK {
+		t.Fatalf("register failed: %d %s", wReg.Code, wReg.Body.String())
+	}
+	cookieDev1 := extractSessionCookie(wReg)
+
+	wLoginDev2 := env.req("POST", "/api/auth/login", map[string]any{
+		"email":    "gantisandi@example.com",
+		"password": "OldPassword123!",
+	}, nil, nil)
+	if wLoginDev2.Code != http.StatusOK {
+		t.Fatalf("second device login failed: %d", wLoginDev2.Code)
+	}
+	cookieDev2 := extractSessionCookie(wLoginDev2)
+
+	// 3. Reject wrong current password, mismatch confirm, >72 bytes, same password.
+	badPayloads := []map[string]any{
+		{"currentPassword": "WrongPassword!", "newPassword": "NewPassword456!", "confirmPassword": "NewPassword456!"},
+		{"currentPassword": "OldPassword123!", "newPassword": "NewPassword456!", "confirmPassword": "Different456!"},
+		{"currentPassword": "OldPassword123!", "newPassword": "short", "confirmPassword": "short"},
+		{"currentPassword": "OldPassword123!", "newPassword": strings.Repeat("€", 25), "confirmPassword": strings.Repeat("€", 25)},
+		{"currentPassword": "OldPassword123!", "newPassword": "OldPassword123!", "confirmPassword": "OldPassword123!"},
+	}
+	for i, p := range badPayloads {
+		wBad := env.req("POST", "/api/auth/change-password", p, cookieDev1, nil)
+		if wBad.Code != http.StatusBadRequest {
+			t.Fatalf("badPayload[%d] expected 400, got %d: %s", i, wBad.Code, wBad.Body.String())
+		}
+	}
+
+	// 4. Valid password change succeeds, rotates session cookie, and invalidates other devices.
+	wOK := env.req("POST", "/api/auth/change-password", map[string]any{
+		"currentPassword": "OldPassword123!",
+		"newPassword":     "NewPassword456!",
+		"confirmPassword": "NewPassword456!",
+	}, cookieDev1, nil)
+	if wOK.Code != http.StatusOK {
+		t.Fatalf("valid change-password expected 200, got %d: %s", wOK.Code, wOK.Body.String())
+	}
+	if !strings.Contains(wOK.Header().Get("Cache-Control"), "no-store") {
+		t.Fatalf("expected Cache-Control: no-store, got %q", wOK.Header().Get("Cache-Control"))
+	}
+	cookieDev1New := extractSessionCookie(wOK)
+	if cookieDev1New == nil || cookieDev1New.Value == cookieDev1.Value {
+		t.Fatal("expected rotated cpnsbisa_session cookie after password change")
+	}
+
+	// Device 2 old cookie must now be rejected (PwdVer rotated).
+	wDev2After := env.req("GET", "/api/user/sync", nil, cookieDev2, nil)
+	if wDev2After.Code != http.StatusUnauthorized {
+		t.Fatalf("other-device cookie expected 401 after password change, got %d", wDev2After.Code)
+	}
+	// Device 1 rotated cookie stays authenticated.
+	wDev1After := env.req("GET", "/api/user/sync", nil, cookieDev1New, nil)
+	if wDev1After.Code != http.StatusOK {
+		t.Fatalf("rotated cookie expected 200, got %d: %s", wDev1After.Code, wDev1After.Body.String())
+	}
+
+	// Old password login fails; new password login succeeds.
+	if w := env.req("POST", "/api/auth/login", map[string]any{"email": "gantisandi@example.com", "password": "OldPassword123!"}, nil, nil); w.Code != http.StatusUnauthorized {
+		t.Fatalf("old password login expected 401, got %d", w.Code)
+	}
+	if w := env.req("POST", "/api/auth/login", map[string]any{"email": "gantisandi@example.com", "password": "NewPassword456!"}, nil, nil); w.Code != http.StatusOK {
+		t.Fatalf("new password login expected 200, got %d: %s", w.Code, w.Body.String())
+	}
+
+	// 5. Google OAuth user (!oauth: placeholder) can create a first manual password without currentPassword,
+	// then subsequent changes require currentPassword.
+	oauthHash := "!oauth:google:0123456789abcdef0123456789abcdef"
+	nowMs := db.NowMillis()
+	if _, err := env.db.Exec(`
+		INSERT INTO User (id, name, email, passwordHash, role, dailyTargetQuestions, createdAt, updatedAt)
+		VALUES ('oauth-user-1', 'Peserta Google', 'googleuser@example.com', ?, 'USER', 20, ?, ?)
+	`, oauthHash, nowMs, nowMs); err != nil {
+		t.Fatalf("seed oauth user: %v", err)
+	}
+	oauthTok, err := env.authSvc.CreateSessionToken(auth.SessionPayload{
+		UserID: "oauth-user-1",
+		Email:  "googleuser@example.com",
+		Role:   "USER",
+		Name:   "Peserta Google",
+		PwdVer: auth.DerivePwdVersion(oauthHash),
+	})
+	if err != nil {
+		t.Fatalf("create oauth session token: %v", err)
+	}
+	oauthCookie := &http.Cookie{Name: auth.CookieName, Value: oauthTok}
+
+	wSetOAuth := env.req("POST", "/api/auth/change-password", map[string]any{
+		"newPassword":     "GoogleSetPass99!",
+		"confirmPassword": "GoogleSetPass99!",
+	}, oauthCookie, nil)
+	if wSetOAuth.Code != http.StatusOK {
+		t.Fatalf("oauth initial password set expected 200, got %d: %s", wSetOAuth.Code, wSetOAuth.Body.String())
+	}
+	oauthCookieNew := extractSessionCookie(wSetOAuth)
+	if oauthCookieNew == nil {
+		t.Fatal("expected rotated cookie for oauth user")
+	}
+
+	// Now email+password login works for that Google user.
+	if w := env.req("POST", "/api/auth/login", map[string]any{"email": "googleuser@example.com", "password": "GoogleSetPass99!"}, nil, nil); w.Code != http.StatusOK {
+		t.Fatalf("oauth user password login expected 200, got %d: %s", w.Code, w.Body.String())
+	}
+
+	// Next change MUST require currentPassword.
+	wMissingCur := env.req("POST", "/api/auth/change-password", map[string]any{
+		"newPassword":     "AnotherPass88!",
+		"confirmPassword": "AnotherPass88!",
+	}, oauthCookieNew, nil)
+	if wMissingCur.Code != http.StatusBadRequest {
+		t.Fatalf("second change without currentPassword expected 400, got %d", wMissingCur.Code)
+	}
+}

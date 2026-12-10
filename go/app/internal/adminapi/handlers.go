@@ -1157,8 +1157,8 @@ func (h *Handler) handleUsers(w http.ResponseWriter, r *http.Request) {
 		}
 		if action == "resetPassword" {
 			newPass := strField(body, "newPassword")
-			if len(newPass) < 8 || len(newPass) > 128 {
-				httpx.WriteError(w, h.sec, http.StatusBadRequest, "Kata sandi baru minimal 8 karakter (maks 128).")
+			if len([]rune(newPass)) < 8 || len(newPass) < 8 || len([]byte(newPass)) > 72 {
+				httpx.WriteError(w, h.sec, http.StatusBadRequest, "Kata sandi baru minimal 8 karakter (maksimal 72 byte).")
 				return
 			}
 			hash, err := auth.HashPassword(newPass)

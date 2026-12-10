@@ -40,6 +40,7 @@ func (h *Handler) Register(mux *http.ServeMux) {
 	mux.HandleFunc("/api/auth/login", h.handleLogin)
 	mux.HandleFunc("/api/auth/register", h.handleRegister)
 	mux.HandleFunc("/api/auth/logout", h.handleLogout)
+	mux.HandleFunc("/api/auth/change-password", h.handleChangePassword)
 	mux.HandleFunc("/api/auth/google", h.handleGoogleStart)
 	mux.HandleFunc("/api/auth/google/callback", h.handleGoogleCallback)
 	mux.HandleFunc("/api/profile", h.handleProfile)
