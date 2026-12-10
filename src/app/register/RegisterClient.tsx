@@ -7,6 +7,7 @@ import { CpnsLogoMark } from "@/components/Icons";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { PasswordStrengthField } from "@/components/UiMoments";
 import { GoogleAuthSection, getGoogleOAuthErrorMessage } from "@/components/GoogleAuthButton";
+import { suggestEmailTypo } from "@/lib/email-typo";
 
 interface RegisterClientProps {
   nextPath: string;
@@ -23,6 +24,7 @@ export function RegisterClient({ nextPath, initialOAuthError }: RegisterClientPr
 
   const hasCustomNext = nextPath !== "/dashboard";
   const loginHref = hasCustomNext ? `/login?next=${encodeURIComponent(nextPath)}` : "/login";
+  const emailTypoSuggestion = suggestEmailTypo(email);
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -129,6 +131,20 @@ export function RegisterClient({ nextPath, initialOAuthError }: RegisterClientPr
                 placeholder="email@contoh.com"
                 className="w-full min-h-[44px] px-3.5 rounded-xl text-sm bg-white dark:bg-[#131917] border border-[#7B8C84] dark:border-[#62786F] text-[#101A17] dark:text-[#F2F7F4] placeholder:text-[#525E59] dark:placeholder:text-[#9FB2AA]"
               />
+              {emailTypoSuggestion && (
+                <div className="flex flex-wrap items-center justify-between gap-2 px-3 py-2 rounded-xl bg-[#FFFBEB] dark:bg-amber-950/40 border border-amber-300 dark:border-amber-800 text-xs text-amber-900 dark:text-amber-200">
+                  <span>
+                    Maksudmu <strong className="font-mono">{emailTypoSuggestion}</strong>?
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => setEmail(emailTypoSuggestion)}
+                    className="min-h-[44px] px-3 rounded-lg bg-[#117560] text-white font-semibold hover:bg-[#0D5D4C] transition-colors"
+                  >
+                    Perbaiki Email
+                  </button>
+                </div>
+              )}
             </div>
 
             <div className="space-y-1.5">

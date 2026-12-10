@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 interface ProfileFormProps {
   initialName: string;
   email: string;
+  emailVerified?: boolean;
   initialInstansi: string;
   initialFormasiId: string;
   initialDailyTarget: number;
@@ -15,6 +16,7 @@ interface ProfileFormProps {
 export function ProfileForm({
   initialName,
   email,
+  emailVerified = false,
   initialInstansi,
   initialFormasiId,
   initialDailyTarget,
@@ -83,9 +85,20 @@ export function ProfileForm({
       )}
 
       <div className="space-y-1.5">
-        <label htmlFor="prof-email" className="block text-sm font-semibold">
-          Email Akun
-        </label>
+        <div className="flex items-center justify-between gap-2">
+          <label htmlFor="prof-email" className="block text-sm font-semibold">
+            Email Akun
+          </label>
+          {emailVerified ? (
+            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#EBF3EF] dark:bg-[#172420] text-[#0F6855] dark:text-[#6EE0CC] border border-[#C6DED4] dark:border-[#2A423A]">
+              Terverifikasi
+            </span>
+          ) : (
+            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#FFFBEB] dark:bg-amber-950/40 text-amber-800 dark:text-amber-300 border border-amber-300 dark:border-amber-800">
+              Belum Terverifikasi
+            </span>
+          )}
+        </div>
         <input
           id="prof-email"
           type="email"

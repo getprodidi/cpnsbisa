@@ -11,5 +11,12 @@ export default async function LoginPage({
 }) {
   const params = await searchParams;
   const nextPath = sanitizeInternalNextPath(params.next);
-  return <LoginClient nextPath={nextPath} initialOAuthError={params.oauthError || ""} />;
+  const emailResetEnabled = Boolean(process.env.RESEND_API_KEY?.trim());
+  return (
+    <LoginClient
+      nextPath={nextPath}
+      initialOAuthError={params.oauthError || ""}
+      emailResetEnabled={emailResetEnabled}
+    />
+  );
 }

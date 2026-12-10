@@ -2,6 +2,7 @@ package units_test
 
 import (
 	"bytes"
+	"context"
 	"crypto/sha256"
 	"database/sql"
 	"encoding/base64"
@@ -1155,5 +1156,127 @@ func TestChangePasswordFlow(t *testing.T) {
 	}, oauthCookieNew, nil)
 	if wMissingCur.Code != http.StatusBadRequest {
 		t.Fatalf("second change without currentPassword expected 400, got %d", wMissingCur.Code)
+	}
+}
+
+func TestEmailVerificationAndPasswordResetFlow(t *testing.T) {
+	env := newTestEnv(t)
+
+	var sent []authapi.OutgoingEmail
+	restore := authapi.SetEmailSenderForTest(func(_ context.Context, msg authapi.OutgoingEmail) error {
+		sent = append(sent, msg)
+		return nil
+	})
+	defer restore()
+
+	// 1. Register triggers initial verification email (6-digit OTP + one-click link).
+	wReg := env.req("POST", "/api/auth/register", map[string]any{
+		"name":     "Peserta Verif",
+		"email":    "verifuser@example.com",
+		"password": "InitPassword123!",
+	}, nil, nil)
+	if wReg.Code != http.StatusOK {
+		t.Fatalf("register expected 200, got %d: %s", wReg.Code, wReg.Body.String())
+	}
+	regResp := decodeMap(t, wReg)
+	if regResp["verificationSent"] != true {
+		t.Fatalf("expected verificationSent=true, got %v", regResp["verificationSent"])
+	}
+	if len(sent) != 1 || sent[0].To != "verifuser@example.com" {
+		t.Fatalf("expected 1 verification email, got %d", len(sent))
+	}
+	cookie := extractSessionCookie(wReg)
+
+	// Extract 6-digit OTP from subject "Kode Verifikasi CPNSbisa!: 123456"
+	otpParts := strings.Split(sent[0].Subject, ":")
+	otpCode := strings.TrimSpace(otpParts[len(otpParts)-1])
+	if len(otpCode) != 6 {
+		t.Fatalf("failed to extract 6-digit OTP from subject %q", sent[0].Subject)
+	}
+
+	// Wrong OTP rejected cleanly
+	wWrong := env.req("POST", "/api/auth/verify-email/confirm", map[string]any{"code": "000000"}, cookie, nil)
+	if otpCode != "000000" && wWrong.Code != http.StatusBadRequest {
+		t.Fatalf("wrong OTP expected 400, got %d", wWrong.Code)
+	}
+
+	// Valid OTP verifies account
+	wConfirm := env.req("POST", "/api/auth/verify-email/confirm", map[string]any{"code": otpCode}, cookie, nil)
+	if wConfirm.Code != http.StatusOK {
+		t.Fatalf("valid OTP expected 200, got %d: %s", wConfirm.Code, wConfirm.Body.String())
+	}
+	var verifiedAt sql.NullInt64
+	if err := env.db.QueryRow(`SELECT emailVerifiedAt FROM User WHERE email = 'verifuser@example.com'`).Scan(&verifiedAt); err != nil || !verifiedAt.Valid || verifiedAt.Int64 == 0 {
+		t.Fatalf("expected non-null emailVerifiedAt after OTP confirm, got %+v err=%v", verifiedAt, err)
+	}
+
+	// Resend when already verified returns alreadyVerified=true without sending another email
+	wAlready := env.req("POST", "/api/auth/verify-email/send", map[string]any{}, cookie, nil)
+	if wAlready.Code != http.StatusOK || decodeMap(t, wAlready)["alreadyVerified"] != true {
+		t.Fatalf("expected alreadyVerified=true, got %d %s", wAlready.Code, wAlready.Body.String())
+	}
+	if len(sent) != 1 {
+		t.Fatalf("expected no extra email sent when already verified, got %d", len(sent))
+	}
+
+	// 2. One-click link verification works unauthenticated for a second user.
+	wReg2 := env.req("POST", "/api/auth/register", map[string]any{
+		"name":     "Peserta Link",
+		"email":    "linkuser@example.com",
+		"password": "LinkPassword123!",
+	}, nil, nil)
+	if wReg2.Code != http.StatusOK || len(sent) != 2 {
+		t.Fatalf("second register failed: %d sent=%d", wReg2.Code, len(sent))
+	}
+	linkIdx := strings.Index(sent[1].Text, "/verify-email?token=")
+	if linkIdx < 0 {
+		t.Fatalf("missing verify link in text: %s", sent[1].Text)
+	}
+	linkToken := strings.Fields(sent[1].Text[linkIdx+len("/verify-email?token="):])[0]
+	wLinkOK := env.req("POST", "/api/auth/verify-email/confirm", map[string]any{"token": linkToken}, nil, nil)
+	if wLinkOK.Code != http.StatusOK {
+		t.Fatalf("unauthenticated link verify expected 200, got %d: %s", wLinkOK.Code, wLinkOK.Body.String())
+	}
+
+	// 3. Forgot password: anti-enumeration 200 for unknown email AND sends reset email for known user.
+	wUnknown := env.req("POST", "/api/auth/forgot-password", map[string]any{"email": "nobody@example.com"}, nil, nil)
+	if wUnknown.Code != http.StatusOK || len(sent) != 2 {
+		t.Fatalf("unknown email forgot-password expected 200 with no email sent, got %d sent=%d", wUnknown.Code, len(sent))
+	}
+	wForgot := env.req("POST", "/api/auth/forgot-password", map[string]any{"email": "verifuser@example.com"}, nil, nil)
+	if wForgot.Code != http.StatusOK || len(sent) != 3 {
+		t.Fatalf("known email forgot-password expected 200 + 3rd email, got %d sent=%d", wForgot.Code, len(sent))
+	}
+	rIdx := strings.Index(sent[2].Text, "/reset-password?token=")
+	if rIdx < 0 {
+		t.Fatalf("missing reset link in text: %s", sent[2].Text)
+	}
+	resetToken := strings.Fields(sent[2].Text[rIdx+len("/reset-password?token="):])[0]
+
+	// 4. Reset password updates hash, invalidates old session, prevents token replay, and allows new login.
+	wReset := env.req("POST", "/api/auth/reset-password", map[string]any{
+		"token":           resetToken,
+		"newPassword":     "FreshResetPass99!",
+		"confirmPassword": "FreshResetPass99!",
+	}, nil, nil)
+	if wReset.Code != http.StatusOK {
+		t.Fatalf("reset-password expected 200, got %d: %s", wReset.Code, wReset.Body.String())
+	}
+	// Replay same token must fail
+	wReplay := env.req("POST", "/api/auth/reset-password", map[string]any{
+		"token":           resetToken,
+		"newPassword":     "AnotherPass99!",
+		"confirmPassword": "AnotherPass99!",
+	}, nil, nil)
+	if wReplay.Code != http.StatusBadRequest {
+		t.Fatalf("replayed reset token expected 400, got %d", wReplay.Code)
+	}
+	// Old session cookie must now be invalid (PwdVer rotated!)
+	if wOldSess := env.req("GET", "/api/user/sync", nil, cookie, nil); wOldSess.Code != http.StatusUnauthorized {
+		t.Fatalf("old session cookie after reset expected 401, got %d", wOldSess.Code)
+	}
+	// New password login works!
+	if wNewLogin := env.req("POST", "/api/auth/login", map[string]any{"email": "verifuser@example.com", "password": "FreshResetPass99!"}, nil, nil); wNewLogin.Code != http.StatusOK {
+		t.Fatalf("login with reset password expected 200, got %d: %s", wNewLogin.Code, wNewLogin.Body.String())
 	}
 }

@@ -4,6 +4,7 @@ import { prisma } from "@/lib/prisma";
 import { requireUser } from "@/lib/auth";
 import { AppShell } from "@/components/AppShell";
 import { EditorialCta } from "@/components/EditorialCta";
+import { EmailVerifyBanner } from "@/components/EmailVerifyBanner";
 import {
   IconAnimatedCheckAll,
   IconArrowRight,
@@ -197,9 +198,19 @@ export default async function MemberDashboardPage() {
     ? getInstansiLogoPath(matchedInstansiSeo.canonicalName)
     : null;
 
+  const emailVerified = Boolean(user.emailVerifiedAt);
+  const emailServiceReady = Boolean(process.env.RESEND_API_KEY?.trim());
+
   return (
     <AppShell user={user} mode="member" title="Dashboard Peserta">
       <div className="space-y-4 sm:space-y-5">
+        {!emailVerified && (
+          <EmailVerifyBanner
+            email={user.email}
+            emailServiceReady={emailServiceReady}
+            returnPath="/dashboard"
+          />
+        )}
         {/* Compact single-row announcement strip (never pushes hero or KPIs below the fold) */}
         {latestAnnouncement && (() => {
           const safeHref = sanitizeSafeHref(latestAnnouncement.ctaHref);

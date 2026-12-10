@@ -6,13 +6,19 @@ import { useRouter } from "next/navigation";
 import { CpnsLogoMark } from "@/components/Icons";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { GoogleAuthSection, getGoogleOAuthErrorMessage } from "@/components/GoogleAuthButton";
+import { suggestEmailTypo } from "@/lib/email-typo";
 
 interface LoginClientProps {
   nextPath: string;
   initialOAuthError?: string;
+  emailResetEnabled?: boolean;
 }
 
-export function LoginClient({ nextPath, initialOAuthError }: LoginClientProps) {
+export function LoginClient({
+  nextPath,
+  initialOAuthError,
+  emailResetEnabled = false,
+}: LoginClientProps) {
   const router = useRouter();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -28,6 +34,9 @@ export function LoginClient({ nextPath, initialOAuthError }: LoginClientProps) {
 
   const hasCustomNext = nextPath !== "/dashboard";
   const registerHref = hasCustomNext ? `/register?next=${encodeURIComponent(nextPath)}` : "/register";
+  const emailTypoSuggestion = suggestEmailTypo(email);
+  const recoveryEffectiveEmail = (recoveryEmail || email).trim().toLowerCase();
+  const isRecoveryGmail = recoveryEffectiveEmail.endsWith("@gmail.com");
   const googleLoginHref = (() => {
     const p = new URLSearchParams({ from: "login" });
     if (hasCustomNext) p.set("next", nextPath);
@@ -53,6 +62,31 @@ export function LoginClient({ nextPath, initialOAuthError }: LoginClientProps) {
     setRecoveryLoading(true);
     setRecoveryStatus(null);
     try {
+      if (emailResetEnabled) {
+        const res = await fetch("/api/auth/forgot-password", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ email: targetEmail }),
+        });
+        const data = await res.json().catch(() => ({}));
+        if (res.ok) {
+          setRecoveryStatus({
+            type: "ok",
+            text:
+              data.message ||
+              "Jika email tersebut terdaftar di CPNSbisa!, tautan reset kata sandi telah dikirim ke Inbox atau folder Spam kamu (berlaku 20 menit).",
+          });
+          return;
+        }
+        if (data.emailConfigured !== false) {
+          setRecoveryStatus({
+            type: "err",
+            text: data.error || "Gagal mengirim tautan reset kata sandi. Coba lagi sebentar lagi.",
+          });
+          return;
+        }
+      }
+
       const contactInfo = recoveryContact.trim() || targetEmail;
       const res = await fetch("/api/contact", {
         method: "POST",
@@ -181,6 +215,20 @@ export function LoginClient({ nextPath, initialOAuthError }: LoginClientProps) {
                 placeholder="nama@email.com"
                 className="w-full min-h-[44px] px-3.5 rounded-xl text-sm bg-white dark:bg-[#131917] border border-[#7B8C84] dark:border-[#62786F] text-[#101A17] dark:text-[#F2F7F4] placeholder:text-[#525E59] dark:placeholder:text-[#9FB2AA]"
               />
+              {emailTypoSuggestion && (
+                <div className="flex flex-wrap items-center justify-between gap-2 px-3 py-2 rounded-xl bg-[#FFFBEB] dark:bg-amber-950/40 border border-amber-300 dark:border-amber-800 text-xs text-amber-900 dark:text-amber-200">
+                  <span>
+                    Maksudmu <strong className="font-mono">{emailTypoSuggestion}</strong>?
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => setEmail(emailTypoSuggestion)}
+                    className="min-h-[44px] px-3 rounded-lg bg-[#117560] text-white font-semibold hover:bg-[#0D5D4C] transition-colors"
+                  >
+                    Perbaiki Email
+                  </button>
+                </div>
+              )}
             </div>
 
             <div className="space-y-1.5">
@@ -232,7 +280,15 @@ export function LoginClient({ nextPath, initialOAuthError }: LoginClientProps) {
                   Pemulihan Akun CPNSbisa!
                 </p>
                 <p className="text-xs text-[#3B4A45] dark:text-[#B3C3BC] leading-relaxed">
-                  Jika email akunmu menggunakan <strong className="text-[#101A17] dark:text-[#F2F7F4]">Gmail</strong>, kamu bisa langsung masuk kembali tanpa reset sandi lewat tombol Google:
+                  {isRecoveryGmail ? (
+                    <>
+                      Email <strong className="text-[#101A17] dark:text-[#F2F7F4]">{recoveryEffectiveEmail}</strong> adalah akun Gmail. Cara tercepat tanpa reset sandi adalah klik tombol Google di bawah:
+                    </>
+                  ) : (
+                    <>
+                      Jika email akunmu menggunakan <strong className="text-[#101A17] dark:text-[#F2F7F4]">Gmail</strong>, kamu bisa langsung masuk kembali tanpa reset sandi lewat tombol Google:
+                    </>
+                  )}
                 </p>
                 <a
                   href={googleLoginHref}
@@ -244,7 +300,9 @@ export function LoginClient({ nextPath, initialOAuthError }: LoginClientProps) {
 
               <div className="pt-3 border-t border-[#E5E3DB] dark:border-[#25302C] space-y-2.5">
                 <p className="text-xs font-semibold text-[#101A17] dark:text-[#F2F7F4]">
-                  Pakai email non-Gmail? Minta reset kata sandi:
+                  {emailResetEnabled
+                    ? "Atau kirim tautan reset kata sandi otomatis ke emailmu:"
+                    : "Pakai email non-Gmail? Minta reset kata sandi:"}
                 </p>
                 <form onSubmit={handleRecoverySubmit} className="space-y-2.5">
                   <div>
@@ -261,19 +319,21 @@ export function LoginClient({ nextPath, initialOAuthError }: LoginClientProps) {
                       className="w-full min-h-[44px] px-3 rounded-xl text-xs bg-white dark:bg-[#131917] border border-[#7B8C84] dark:border-[#62786F] text-[#101A17] dark:text-[#F2F7F4]"
                     />
                   </div>
-                  <div>
-                    <label htmlFor="recovery-contact" className="block text-[11px] font-semibold text-[#525E59] dark:text-[#9FB2AA] mb-1">
-                      WhatsApp / Email balasan (opsional)
-                    </label>
-                    <input
-                      id="recovery-contact"
-                      type="text"
-                      value={recoveryContact}
-                      onChange={(e) => setRecoveryContact(e.target.value)}
-                      placeholder="08xx atau email aktif"
-                      className="w-full min-h-[44px] px-3 rounded-xl text-xs bg-white dark:bg-[#131917] border border-[#7B8C84] dark:border-[#62786F] text-[#101A17] dark:text-[#F2F7F4]"
-                    />
-                  </div>
+                  {!emailResetEnabled && (
+                    <div>
+                      <label htmlFor="recovery-contact" className="block text-[11px] font-semibold text-[#525E59] dark:text-[#9FB2AA] mb-1">
+                        WhatsApp / Email balasan (opsional)
+                      </label>
+                      <input
+                        id="recovery-contact"
+                        type="text"
+                        value={recoveryContact}
+                        onChange={(e) => setRecoveryContact(e.target.value)}
+                        placeholder="08xx atau email aktif"
+                        className="w-full min-h-[44px] px-3 rounded-xl text-xs bg-white dark:bg-[#131917] border border-[#7B8C84] dark:border-[#62786F] text-[#101A17] dark:text-[#F2F7F4]"
+                      />
+                    </div>
+                  )}
 
                   {recoveryStatus && (
                     <p
@@ -294,7 +354,11 @@ export function LoginClient({ nextPath, initialOAuthError }: LoginClientProps) {
                       disabled={recoveryLoading}
                       className="flex-1 min-h-[44px] px-4 rounded-xl bg-[#117560] hover:bg-[#0D5D4C] dark:bg-[#5EEAD4] dark:hover:bg-[#34D8C1] disabled:opacity-60 text-white dark:text-[#0C100F] text-xs font-bold transition-colors"
                     >
-                      {recoveryLoading ? "Mengirim permintaan..." : "Kirim Permintaan Reset"}
+                      {recoveryLoading
+                        ? "Mengirim..."
+                        : emailResetEnabled
+                          ? "Kirim Tautan Reset ke Email"
+                          : "Kirim Permintaan Reset"}
                     </button>
                     <a
                       href="mailto:raave@cpnsbisa.com?subject=Reset%20Kata%20Sandi%20CPNSbisa"

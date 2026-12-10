@@ -25,6 +25,9 @@ type Config struct {
 	GoogleClientID     string
 	GoogleClientSecret string
 	GoogleRedirectURI  string
+	ResendAPIKey       string
+	EmailFrom          string
+	AppBaseURL         string
 }
 
 var (
@@ -74,6 +77,9 @@ func loadFresh(rootDir string) *Config {
 		GoogleClientID:     strings.TrimSpace(os.Getenv("GOOGLE_CLIENT_ID")),
 		GoogleClientSecret: strings.TrimSpace(os.Getenv("GOOGLE_CLIENT_SECRET")),
 		GoogleRedirectURI:  strings.TrimSpace(os.Getenv("GOOGLE_REDIRECT_URI")),
+		ResendAPIKey:       strings.TrimSpace(os.Getenv("RESEND_API_KEY")),
+		EmailFrom:          strings.TrimSpace(os.Getenv("EMAIL_FROM")),
+		AppBaseURL:         strings.TrimSpace(os.Getenv("APP_BASE_URL")),
 	}
 }
 

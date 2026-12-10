@@ -41,6 +41,10 @@ func (h *Handler) Register(mux *http.ServeMux) {
 	mux.HandleFunc("/api/auth/register", h.handleRegister)
 	mux.HandleFunc("/api/auth/logout", h.handleLogout)
 	mux.HandleFunc("/api/auth/change-password", h.handleChangePassword)
+	mux.HandleFunc("/api/auth/verify-email/send", h.handleVerifyEmailSend)
+	mux.HandleFunc("/api/auth/verify-email/confirm", h.handleVerifyEmailConfirm)
+	mux.HandleFunc("/api/auth/forgot-password", h.handleForgotPassword)
+	mux.HandleFunc("/api/auth/reset-password", h.handleResetPassword)
 	mux.HandleFunc("/api/auth/google", h.handleGoogleStart)
 	mux.HandleFunc("/api/auth/google/callback", h.handleGoogleCallback)
 	mux.HandleFunc("/api/profile", h.handleProfile)
@@ -261,6 +265,7 @@ func (h *Handler) handleRegister(w http.ResponseWriter, r *http.Request) {
 
 	nowMs := db.NowMillis()
 	newID := db.NewID()
+	h.ensureEmailAuthSchema()
 	_, err = h.db.Exec(`
 		INSERT INTO User (id, name, email, passwordHash, role, targetInstansi, targetFormasiId, dailyTargetQuestions, registeredIp, lastLoginIp, createdAt, updatedAt)
 		VALUES (?, ?, ?, ?, 'USER', ?, ?, ?, ?, ?, ?, ?)
@@ -272,6 +277,13 @@ func (h *Handler) handleRegister(w http.ResponseWriter, r *http.Request) {
 		}
 		httpx.WriteError(w, h.sec, http.StatusInternalServerError, "Gagal mendaftarkan akun. Coba lagi.")
 		return
+	}
+
+	verificationSent := false
+	if h.emailConfigured() {
+		if sendErr := h.issueAndSendVerificationEmail(r, newID, name, email); sendErr == nil {
+			verificationSent = true
+		}
 	}
 
 	_ = h.auth.SetSessionCookie(w, r, auth.SessionPayload{
@@ -286,12 +298,14 @@ func (h *Handler) handleRegister(w http.ResponseWriter, r *http.Request) {
 
 	httpx.WriteJSON(w, h.sec, http.StatusOK, map[string]any{
 		"user": map[string]any{
-			"id":    newID,
-			"name":  name,
-			"email": email,
-			"role":  "USER",
+			"id":            newID,
+			"name":          name,
+			"email":         email,
+			"role":          "USER",
+			"emailVerified": false,
 		},
-		"needsOnboarding": needsOnboarding,
+		"needsOnboarding":  needsOnboarding,
+		"verificationSent": verificationSent,
 	}, nil)
 }
 

@@ -542,6 +542,7 @@ func (h *Handler) handleGoogleCallback(w http.ResponseWriter, r *http.Request) {
 
 	clientIP := ratelimit.GetClientIP(r)
 	nowMs := db.NowMillis()
+	h.ensureEmailAuthSchema()
 
 	var (
 		userID          string
@@ -575,7 +576,7 @@ func (h *Handler) handleGoogleCallback(w http.ResponseWriter, r *http.Request) {
 			`, userID, userID, userID).Scan(&activityCount); qErr == nil && activityCount == 0 {
 				if randHex, genErr := randomHexBytes(32); genErr == nil {
 					newHash := "!oauth:google:" + randHex
-					if _, uErr := h.db.Exec(`UPDATE User SET passwordHash = ?, lastLoginIp = ?, updatedAt = ? WHERE id = ?`, newHash, clientIP, nowMs, userID); uErr == nil {
+					if _, uErr := h.db.Exec(`UPDATE User SET passwordHash = ?, emailVerifiedAt = COALESCE(emailVerifiedAt, ?), lastLoginIp = ?, updatedAt = ? WHERE id = ?`, newHash, nowMs, clientIP, nowMs, userID); uErr == nil {
 						passwordHash = newHash
 						rotatedPreATO = true
 					}
@@ -583,7 +584,7 @@ func (h *Handler) handleGoogleCallback(w http.ResponseWriter, r *http.Request) {
 			}
 		}
 		if !rotatedPreATO {
-			_, _ = h.db.Exec(`UPDATE User SET lastLoginIp = ?, updatedAt = ? WHERE id = ?`, clientIP, nowMs, userID)
+			_, _ = h.db.Exec(`UPDATE User SET emailVerifiedAt = COALESCE(emailVerifiedAt, ?), lastLoginIp = ?, updatedAt = ? WHERE id = ?`, nowMs, clientIP, nowMs, userID)
 		}
 	} else if errors.Is(err, sql.ErrNoRows) {
 		randHex, genErr := randomHexBytes(32)
@@ -599,9 +600,9 @@ func (h *Handler) handleGoogleCallback(w http.ResponseWriter, r *http.Request) {
 		passwordHash = "!oauth:google:" + randHex
 
 		_, insErr := h.db.Exec(`
-			INSERT INTO User (id, name, email, passwordHash, role, targetInstansi, targetFormasiId, dailyTargetQuestions, registeredIp, lastLoginIp, createdAt, updatedAt)
-			VALUES (?, ?, ?, ?, 'USER', NULL, NULL, 20, ?, ?, ?, ?)
-		`, userID, userName, userEmail, passwordHash, clientIP, clientIP, nowMs, nowMs)
+			INSERT INTO User (id, name, email, passwordHash, role, targetInstansi, targetFormasiId, dailyTargetQuestions, registeredIp, lastLoginIp, emailVerifiedAt, createdAt, updatedAt)
+			VALUES (?, ?, ?, ?, 'USER', NULL, NULL, 20, ?, ?, ?, ?, ?)
+		`, userID, userName, userEmail, passwordHash, clientIP, clientIP, nowMs, nowMs, nowMs)
 		if insErr != nil {
 			if strings.Contains(strings.ToLower(insErr.Error()), "unique") {
 				if qErr := h.db.QueryRow(`SELECT id, name, email, role, passwordHash, targetInstansi, targetFormasiId FROM User WHERE email = ?`, email).

@@ -122,6 +122,7 @@ export async function getSessionUser() {
         select: { id: true, name: true, slug: true },
       },
       dailyTargetQuestions: true,
+      emailVerifiedAt: true,
       createdAt: true,
     },
   });
