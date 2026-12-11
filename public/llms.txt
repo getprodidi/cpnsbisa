@@ -26,6 +26,8 @@
 - [Simulasi Ranking & Peluang Lolos SKD/SKB](https://cpnsbisa.com/simulasi-ranking): Estimasi posisi peringkat akhir dengan bobot 40% SKD dan 60% SKB.
 
 ### Simulasi CAT, Kisi-kisi & Latihan Gratis
+- [Passing Grade CPNS 2026 & Kalkulator SKD](https://cpnsbisa.com/passing-grade): Tabel nilai ambang batas resmi semua jalur (Umum, Cumlaude, Diaspora, Disabilitas, Papua, Daerah Tertinggal) beserta kalkulator cek lulus dan zona aman ranking 3x formasi.
+- [Contoh Soal CPNS 2026 & Pembahasan](https://cpnsbisa.com/contoh-soal): Latihan interaktif tanpa login lengkap kunci & pembahasan untuk [TWK](https://cpnsbisa.com/contoh-soal/twk), [TIU](https://cpnsbisa.com/contoh-soal/tiu), [TKP (bobot skor 1-5)](https://cpnsbisa.com/contoh-soal/tkp), dan [SKB](https://cpnsbisa.com/contoh-soal/skb).
 - [Kisi-kisi & 48 Modul Materi CPNS 2026](https://cpnsbisa.com/kisi-kisi): Rangkuman terstruktur TWK, TIU, TKP, dan SKB sesuai KepmenPANRB 674/2026.
 - [Tryout Akbar SKD HOTS 110 Soal](https://cpnsbisa.com/tryout-akbar): Simulasi CAT SKD ber-timer 100 menit dengan pembahasan tiap nomor dan analisis per topik.
 - [Tes Diagnostik SKD 10 Menit](https://cpnsbisa.com/diagnostik): Uji cepat 15 soal acak (TWK, TIU, TKP) tanpa login untuk proyeksi passing grade dan pemetaan subtes terlemah.

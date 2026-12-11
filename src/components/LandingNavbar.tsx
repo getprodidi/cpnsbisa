@@ -46,6 +46,8 @@ export function LandingNavbar({ isLoggedIn, isAdmin }: LandingNavbarProps) {
   ];
 
   const mobileQuickTools = [
+    { href: "/passing-grade", label: "Passing Grade CPNS 2026 & Kalkulator" },
+    { href: "/contoh-soal", label: "Contoh Soal TWK, TIU, TKP & SKB" },
     { href: "/cek-tms", label: "Cek Risiko TMS 60 Detik" },
     { href: "/bedah-tiu", label: "Video Bedah TIU (12 Episode)" },
     { href: "/latihan-matriks", label: "Simulator Matriks Figural 3x3" },

@@ -31,11 +31,12 @@ const FOOTER_GROUPS = [
     index: "03",
     heading: "Latihan CAT",
     links: [
+      { label: "Passing Grade CPNS 2026", href: "/passing-grade" },
+      { label: "Contoh Soal & Pembahasan", href: "/contoh-soal" },
       { label: "Tes Diagnostik 10 Menit", href: "/diagnostik" },
       { label: "Rangkuman Kisi-Kisi", href: "/kisi-kisi" },
       { label: "Seri Video Bedah TIU", href: "/bedah-tiu" },
       { label: "Simulator Matriks 3x3", href: "/latihan-matriks" },
-      { label: "Catatan Pembaruan", href: "/changelog" },
     ],
   },
 ] as const;

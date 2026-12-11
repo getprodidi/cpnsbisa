@@ -85,6 +85,9 @@ Allow: /rencana-belajar
 Allow: /sprint-tiu
 Allow: /ruang-belajar
 Allow: /simulasi-ranking
+Allow: /passing-grade
+Allow: /contoh-soal
+Allow: /contoh-soal/
 Allow: /duel
 Allow: /changelog
 Allow: /kisi-kisi
@@ -177,6 +180,12 @@ var staticSitemapRoutes = []struct {
 	{"/ruang-belajar", "daily", "0.82", siteContentLastMod},
 	{"/duel", "daily", "0.85", siteContentLastMod},
 	{"/simulasi-ranking", "weekly", "0.92", siteContentLastMod},
+	{"/passing-grade", "weekly", "0.96", siteContentLastMod},
+	{"/contoh-soal", "weekly", "0.96", siteContentLastMod},
+	{"/contoh-soal/twk", "weekly", "0.94", siteContentLastMod},
+	{"/contoh-soal/tiu", "weekly", "0.94", siteContentLastMod},
+	{"/contoh-soal/tkp", "weekly", "0.94", siteContentLastMod},
+	{"/contoh-soal/skb", "weekly", "0.92", siteContentLastMod},
 	{"/kisi-kisi", "daily", "0.95", siteContentLastMod},
 	{"/trik-tiu", "daily", "0.95", siteContentLastMod},
 	{"/bedah-tiu", "weekly", "0.94", siteContentLastMod},
@@ -209,7 +218,7 @@ var staticSitemapRoutes = []struct {
 	{"/formasi/kejaksaan-ri", "daily", "0.9", bknDataLastMod},
 	{"/formasi/mahkamah-agung", "daily", "0.9", bknDataLastMod},
 	{"/formasi/polri", "daily", "0.9", bknDataLastMod},
-	// 25 Programmatic SEO Jurusan CPNS 2026 pages
+	// 55 Programmatic SEO Jurusan CPNS 2026 pages
 	{"/peluang-jurusan/sma-sederajat", "daily", "0.88", bknDataLastMod},
 	{"/peluang-jurusan/smk-sederajat", "daily", "0.88", bknDataLastMod},
 	{"/peluang-jurusan/s1-manajemen", "daily", "0.88", bknDataLastMod},
@@ -235,6 +244,36 @@ var staticSitemapRoutes = []struct {
 	{"/peluang-jurusan/profesi-ners", "daily", "0.88", bknDataLastMod},
 	{"/peluang-jurusan/d3-keperawatan", "daily", "0.88", bknDataLastMod},
 	{"/peluang-jurusan/d3-akuntansi", "daily", "0.88", bknDataLastMod},
+	{"/peluang-jurusan/s1-sosiologi", "daily", "0.88", bknDataLastMod},
+	{"/peluang-jurusan/s1-perencanaan-wilayah", "daily", "0.88", bknDataLastMod},
+	{"/peluang-jurusan/s1-geografi", "daily", "0.88", bknDataLastMod},
+	{"/peluang-jurusan/s1-pendidikan", "daily", "0.88", bknDataLastMod},
+	{"/peluang-jurusan/s1-matematika", "daily", "0.88", bknDataLastMod},
+	{"/peluang-jurusan/s1-teknik-lingkungan", "daily", "0.88", bknDataLastMod},
+	{"/peluang-jurusan/s1-teknik-industri", "daily", "0.88", bknDataLastMod},
+	{"/peluang-jurusan/s1-ekonomi-pembangunan", "daily", "0.88", bknDataLastMod},
+	{"/peluang-jurusan/s1-ilmu-komputer", "daily", "0.88", bknDataLastMod},
+	{"/peluang-jurusan/s1-ilmu-politik", "daily", "0.88", bknDataLastMod},
+	{"/peluang-jurusan/s1-administrasi-negara", "daily", "0.88", bknDataLastMod},
+	{"/peluang-jurusan/s1-dkv", "daily", "0.88", bknDataLastMod},
+	{"/peluang-jurusan/s1-administrasi-bisnis", "daily", "0.88", bknDataLastMod},
+	{"/peluang-jurusan/s1-agribisnis", "daily", "0.88", bknDataLastMod},
+	{"/peluang-jurusan/d3-administrasi-perkantoran", "daily", "0.88", bknDataLastMod},
+	{"/peluang-jurusan/s1-sastra-inggris", "daily", "0.88", bknDataLastMod},
+	{"/peluang-jurusan/d3-manajemen-informatika", "daily", "0.88", bknDataLastMod},
+	{"/peluang-jurusan/s1-kimia", "daily", "0.88", bknDataLastMod},
+	{"/peluang-jurusan/s1-kedokteran-hewan", "daily", "0.88", bknDataLastMod},
+	{"/peluang-jurusan/s1-teknik-elektro", "daily", "0.88", bknDataLastMod},
+	{"/peluang-jurusan/s1-agroteknologi", "daily", "0.88", bknDataLastMod},
+	{"/peluang-jurusan/s1-teknik-mesin", "daily", "0.88", bknDataLastMod},
+	{"/peluang-jurusan/s1-arsitektur", "daily", "0.88", bknDataLastMod},
+	{"/peluang-jurusan/s1-geologi", "daily", "0.88", bknDataLastMod},
+	{"/peluang-jurusan/s1-kesehatan-masyarakat", "daily", "0.88", bknDataLastMod},
+	{"/peluang-jurusan/s1-farmasi", "daily", "0.88", bknDataLastMod},
+	{"/peluang-jurusan/s1-gizi", "daily", "0.88", bknDataLastMod},
+	{"/peluang-jurusan/profesi-apoteker", "daily", "0.88", bknDataLastMod},
+	{"/peluang-jurusan/d3-farmasi", "daily", "0.88", bknDataLastMod},
+	{"/peluang-jurusan/d3-rekam-medis", "daily", "0.88", bknDataLastMod},
 }
 
 func (h *Handler) handleSitemap(w http.ResponseWriter, _ *http.Request) {

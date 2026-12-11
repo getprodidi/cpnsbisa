@@ -136,7 +136,7 @@ export default async function PeluangJurusanPage({
               Panduan Peluang per Kualifikasi Pendidikan 2026
             </p>
             <h2 id="dir-jurusan-heading" className="font-editorial text-xl sm:text-2xl font-bold">
-              Daftar Peluang Formasi CPNS 2026 untuk 25 Jurusan Populer
+              Daftar Peluang Formasi CPNS 2026 untuk {JURUSAN_SEO_LIST.length} Jurusan Populer
             </h2>
             <p className="text-sm text-[#525E59] dark:text-[#9FB2AA]">
               Klik jurusan pendidikanmu untuk melihat analisis kuota, rentang gaji, instansi pembuka terbanyak, dan jabatan terpopuler.
