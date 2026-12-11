@@ -11,8 +11,30 @@ export interface ReleaseItem {
 
 export const CHANGELOG_RELEASES: ReleaseItem[] = [
   {
+    version: "v3.3",
+    date: "Pembaruan Terbaru (11 Des 2026)",
+    title:
+      "Rilis v3.3: Tryout Akbar SKD CPNS 2026 Edisi HOTS Ekstrem Seri 3 (Ultra Kompleks - Full 110 Soal), 12 Visual Matriks/Tabel/Grafik Baru & Penguatan Keamanan Full-Stack",
+    shortTitle:
+      "Tryout Akbar SKD 2026 HOTS Ekstrem Seri 3 (110 Soal Ultra Kompleks) & 12 Visual SVG/Tabel Baru",
+    badge: "Fitur Baru",
+    summary:
+      "Rilis v3.3 menghadirkan paket latihan SKD dengan tingkat kesulitan paling menantang di CPNSbisa!: Tryout Akbar SKD CPNS 2026 Edisi HOTS Ekstrem Seri 3 (Ultra Kompleks - Full 110 Soal) berstandar KepmenPANRB Nomor 674 Tahun 2026 lengkap dengan 12 visual baru (Matriks Figural 3x3 SVG, XOR garis/strip, grafik batang, dan tabel optimasi multi-kendala), pengumuman live baru, serta pengerasan keamanan autentikasi, rate-limit, dan integritas tryout.",
+    highlights: [
+      "30 Soal TWK Ultra Kompleks: studi kasus berlapis konflik norma konstitusi (MK, MA, Perppu, UU 13/2022), konflik kepentingan & gratifikasi terselubung, ancaman nirmiliter hibrida (siber, disinformasi, TPPU), kedaulatan maritim/digital, dan sintaksis + EYD V tingkat lanjut.",
+      "35 Soal TIU Ultra Kompleks + 12 Visual Baru: silogisme majemuk De Morgan, penalaran induktif bias seleksi & base-rate fallacy, analitis 6-7 variabel multi-kendala, deret & matriks bilangan berlapis, Kecukupan Data A-E, tabel optimasi & grafik batang, serta 5 soal Figural & Matriks 3x3 SVG (termasuk XOR garis & strip) tanpa analogi kata lama.",
+      "45 Soal TKP Dilema Etis Abu-Abu ASN BerAKHLAK: seluruh 5 opsi disusun realistis dan sopan dengan gradasi skor 1-5 yang tajam mencakup krisis layanan publik, ego sektoral lintas instansi, tata kelola AI & UU PDP 2022, konflik tenggat profesional, dan deteksi dini radikalisme halus.",
+      "Pengerasan Keamanan & Integritas Tryout: perlindungan linking Google OAuth, rate-limit terisolasi, pencegahan kebocoran soal kuis harian/tryout aktif, serta pengetatan Content-Security-Policy (CSP).",
+    ],
+    links: [
+      { label: "Kerjakan HOTS Ekstrem Seri 3", href: "/tryouts/skd" },
+      { label: "Cek Peta Kisi-Kisi SKD 2026", href: "/kisi-kisi" },
+      { label: "Latihan Matriks Figural 3x3", href: "/latihan-matriks" },
+    ],
+  },
+  {
     version: "v3.2",
-    date: "Pembaruan Terbaru (10 Des 2026)",
+    date: "10 Des 2026",
     title:
       "Rilis v3.2: Generator Sanggah Administrasi TMS 2026, Sinkronisasi Akun Formasi & Checklist Antar Perangkat, Mini Tryout SKD 30 Soal Seri 2, Misi Hari 1 & Footer Editorial Obsidian Pine",
     shortTitle:
