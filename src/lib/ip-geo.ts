@@ -12,16 +12,40 @@ interface CacheEntry {
   expiresAt: number;
 }
 
-const GEO_TTL_MS = 24 * 60 * 60 * 1000; // 24 hours
+const GEO_TTL_MS = 24 * 60 * 60 * 1000; // 24 hours for resolved entries
+const FAILURE_TTL_MS = 2 * 60 * 1000; // 2 minutes for transient failures (never poison cache for 24h)
 const MAX_CACHE_ENTRIES = 2000;
-const MAX_UNCACHED_LOOKUPS_PER_CALL = 20;
-const LOOKUP_CONCURRENCY = 5;
+const MAX_UNCACHED_LOOKUPS_PER_CALL = 100;
+const GEOJS_BATCH_SIZE = 25;
+const MAX_FALLBACK_LOOKUPS = 15;
+const FALLBACK_CONCURRENCY = 5;
+const GEO_USER_AGENT = "CPNSbisa-Admin-Geo/1.0";
 
 const globalGeo = globalThis as unknown as {
   __cpnsIpGeoCache?: Map<string, CacheEntry>;
 };
 
 const geoCache = (globalGeo.__cpnsIpGeoCache ??= new Map());
+
+let regionNames: Intl.DisplayNames | null = null;
+try {
+  regionNames = new Intl.DisplayNames(["en"], { type: "region" });
+} catch {
+  regionNames = null;
+}
+
+function countryCodeToName(code: string | null): string | null {
+  if (!code) return null;
+  try {
+    const resolved = regionNames?.of(code);
+    if (resolved && resolved.toUpperCase() !== code) {
+      return sanitizeGeoText(resolved, 64);
+    }
+  } catch {
+    // Ignore unsupported region codes
+  }
+  return code;
+}
 
 function expandIpv6ToGroups(ip: string): number[] | null {
   let addr = ip.toLowerCase();
@@ -113,12 +137,16 @@ function isValidPublicIp(ip: string): boolean {
 function sanitizeGeoText(raw: unknown, maxLen: number): string | null {
   if (typeof raw !== "string") return null;
   const cleaned = raw.replace(/[\u0000-\u001f\u007f]/g, "").trim().slice(0, maxLen);
-  return cleaned || null;
+  if (!cleaned) return null;
+  const low = cleaned.toLowerCase();
+  if (low === "nil" || low === "null" || low === "none" || low === "unknown") return null;
+  return cleaned;
 }
 
 function sanitizeCountryCode(raw: unknown): string | null {
   if (typeof raw !== "string") return null;
   const code = raw.trim().toUpperCase();
+  if (code === "XX" || code === "ZZ") return null;
   return /^[A-Z]{2}$/.test(code) ? code : null;
 }
 
@@ -136,41 +164,142 @@ const UNKNOWN_INFO: IpGeoInfo = {
   isPrivate: false,
 };
 
-function cacheGeo(ip: string, info: IpGeoInfo, now: number) {
+function cacheGeo(ip: string, info: IpGeoInfo, now: number, ttlMs = GEO_TTL_MS) {
   if (geoCache.size >= MAX_CACHE_ENTRIES) {
     const oldest = geoCache.keys().next().value;
     if (oldest) geoCache.delete(oldest);
   }
-  geoCache.set(ip, { info, expiresAt: now + GEO_TTL_MS });
+  geoCache.set(ip, { info, expiresAt: now + ttlMs });
 }
 
-async function fetchSingleIpGeoHttps(ip: string): Promise<IpGeoInfo> {
-  const res = await fetch(
-    `https://ipwho.is/${encodeURIComponent(ip)}?fields=success,ip,country,country_code,city`,
-    {
-      method: "GET",
-      headers: { Accept: "application/json" },
-      signal: AbortSignal.timeout(2500),
-      cache: "no-store",
-    }
-  );
-  if (!res.ok) return UNKNOWN_INFO;
+interface GeoJsRow {
+  ip?: unknown;
+  country?: unknown;
+  country_code?: unknown;
+  city?: unknown;
+  region?: unknown;
+}
+
+/**
+ * Primary batch provider: GeoJS HTTPS batch endpoint (25 IPs per request, no rate-limit cliff).
+ */
+async function fetchGeoJsBatchHttps(ips: string[]): Promise<Map<string, IpGeoInfo>> {
+  const found = new Map<string, IpGeoInfo>();
+  if (ips.length === 0) return found;
+
+  const joined = ips.map((ip) => encodeURIComponent(ip)).join(",");
+  const res = await fetch(`https://get.geojs.io/v1/ip/geo.json?ip=${joined}`, {
+    method: "GET",
+    headers: {
+      Accept: "application/json",
+      "User-Agent": GEO_USER_AGENT,
+    },
+    redirect: "error",
+    signal: AbortSignal.timeout(4000),
+    cache: "no-store",
+  });
+  if (!res.ok) return found;
+
+  const parsed = (await res.json()) as GeoJsRow | GeoJsRow[];
+  const rows = Array.isArray(parsed) ? parsed : parsed && typeof parsed === "object" ? [parsed] : [];
+
+  for (const row of rows) {
+    const rawIp = typeof row?.ip === "string" ? normalizeIp(row.ip) : "";
+    if (!rawIp) continue;
+    const countryCode = sanitizeCountryCode(row.country_code);
+    const country = sanitizeGeoText(row.country, 64) ?? countryCodeToName(countryCode);
+    if (!country) continue;
+    const city = sanitizeGeoText(row.city, 64) ?? sanitizeGeoText(row.region, 64);
+    found.set(rawIp, {
+      country,
+      countryCode,
+      city,
+      isPrivate: false,
+    });
+  }
+
+  return found;
+}
+
+/**
+ * Secondary fallback provider: ipinfo.io HTTPS (returns ISO-2 country + city/region).
+ */
+async function fetchIpInfoHttps(ip: string): Promise<IpGeoInfo | null> {
+  const res = await fetch(`https://ipinfo.io/${encodeURIComponent(ip)}/json`, {
+    method: "GET",
+    headers: {
+      Accept: "application/json",
+      "User-Agent": GEO_USER_AGENT,
+    },
+    redirect: "error",
+    signal: AbortSignal.timeout(2500),
+    cache: "no-store",
+  });
+  if (!res.ok) return null;
 
   const row = (await res.json()) as {
-    success?: boolean;
     country?: unknown;
-    country_code?: unknown;
     city?: unknown;
+    region?: unknown;
+    bogon?: boolean;
   };
-  const country = row?.success ? sanitizeGeoText(row.country, 64) : null;
-  if (!country) return UNKNOWN_INFO;
+  if (row?.bogon) return PRIVATE_INFO;
+
+  const countryCode = sanitizeCountryCode(row?.country);
+  const country = countryCodeToName(countryCode);
+  if (!country) return null;
 
   return {
     country,
-    countryCode: sanitizeCountryCode(row.country_code),
-    city: sanitizeGeoText(row.city, 64),
+    countryCode,
+    city: sanitizeGeoText(row?.city, 64) ?? sanitizeGeoText(row?.region, 64),
     isPrivate: false,
   };
+}
+
+/**
+ * Tertiary fallback provider: api.country.is HTTPS (lightweight country-code lookup).
+ */
+async function fetchCountryIsHttps(ip: string): Promise<IpGeoInfo | null> {
+  const res = await fetch(`https://api.country.is/${encodeURIComponent(ip)}`, {
+    method: "GET",
+    headers: {
+      Accept: "application/json",
+      "User-Agent": GEO_USER_AGENT,
+    },
+    redirect: "error",
+    signal: AbortSignal.timeout(2500),
+    cache: "no-store",
+  });
+  if (!res.ok) return null;
+
+  const row = (await res.json()) as { country?: unknown };
+  const countryCode = sanitizeCountryCode(row?.country);
+  const country = countryCodeToName(countryCode);
+  if (!country) return null;
+
+  return {
+    country,
+    countryCode,
+    city: null,
+    isPrivate: false,
+  };
+}
+
+async function fetchSingleFallbackHttps(ip: string): Promise<IpGeoInfo | null> {
+  try {
+    const info = await fetchIpInfoHttps(ip);
+    if (info) return info;
+  } catch {
+    // Fall through to tertiary provider
+  }
+  try {
+    const info = await fetchCountryIsHttps(ip);
+    if (info) return info;
+  } catch {
+    // Non-fatal
+  }
+  return null;
 }
 
 export async function lookupIpCountries(rawIps: string[]): Promise<Map<string, IpGeoInfo>> {
@@ -204,17 +333,42 @@ export async function lookupIpCountries(rawIps: string[]): Promise<Map<string, I
     }
   }
 
-  // Fetch uncached public IPs strictly over HTTPS with bounded concurrency so /admin stays fast
+  // 1. Primary batch lookup via GeoJS (25 IPs/req in parallel -> all 100 IPs in ~250ms)
   const batch = toFetch.slice(0, MAX_UNCACHED_LOOKUPS_PER_CALL);
-  for (let i = 0; i < batch.length; i += LOOKUP_CONCURRENCY) {
-    const chunk = batch.slice(i, i + LOOKUP_CONCURRENCY);
+  const chunks: string[][] = [];
+  for (let i = 0; i < batch.length; i += GEOJS_BATCH_SIZE) {
+    chunks.push(batch.slice(i, i + GEOJS_BATCH_SIZE));
+  }
+
+  const resolvedSet = new Set<string>();
+  await Promise.all(
+    chunks.map(async (chunk) => {
+      try {
+        const mapped = await fetchGeoJsBatchHttps(chunk);
+        for (const [ip, info] of mapped.entries()) {
+          cacheGeo(ip, info, now, GEO_TTL_MS);
+          resolvedSet.add(ip);
+        }
+      } catch {
+        // Non-fatal: unresolved IPs fall through to fallback providers
+      }
+    })
+  );
+
+  // 2. Fallback lookup for any IPs missed by GeoJS (bounded so /admin stays snappy)
+  const missed = batch.filter((ip) => !resolvedSet.has(ip));
+  const fallbackTargets = missed.slice(0, MAX_FALLBACK_LOOKUPS);
+  for (let i = 0; i < fallbackTargets.length; i += FALLBACK_CONCURRENCY) {
+    const slice = fallbackTargets.slice(i, i + FALLBACK_CONCURRENCY);
     await Promise.all(
-      chunk.map(async (ip) => {
-        try {
-          const info = await fetchSingleIpGeoHttps(ip);
-          cacheGeo(ip, info, now);
-        } catch {
-          // Non-fatal: fall back gracefully so /admin never stalls
+      slice.map(async (ip) => {
+        const info = await fetchSingleFallbackHttps(ip);
+        if (info) {
+          cacheGeo(ip, info, now, GEO_TTL_MS);
+          resolvedSet.add(ip);
+        } else {
+          // Short TTL so transient network blips recover automatically within 2 minutes
+          cacheGeo(ip, UNKNOWN_INFO, now, FAILURE_TTL_MS);
         }
       })
     );
