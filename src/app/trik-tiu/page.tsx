@@ -1,6 +1,7 @@
 import React from "react";
 import Link from "next/link";
 import type { Metadata } from "next";
+import { buildPublicMetadata } from "@/lib/seo-meta";
 import { prisma } from "@/lib/prisma";
 import { getSessionUser } from "@/lib/auth";
 import { AppShell } from "@/components/AppShell";
@@ -12,12 +13,12 @@ import { TrikTiuExplorer } from "./TrikTiuExplorer";
 
 export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = {
-  title: "Cheat Sheet & 18 Trik Cepat TIU CPNS 2026 (KepmenPANRB 674/2026)",
+export const metadata: Metadata = buildPublicMetadata({
+  path: "/trik-tiu",
+  title: "18 Trik Cepat & Rumus TIU CPNS 2026 Gratis",
   description:
-    "Kumpulan 18 rumus dan trik cepat Tes Intelegensia Umum (TIU) CPNS 2026 sesuai KepmenPANRB 674/2026: berhitung setara, deret & matriks pola, perbandingan kuantitatif 2-3 data & kecukupan data, soal cerita & tabel pernyataan, silogisme, penalaran induktif, analitis, dan penalaran matriks 3x3 gratis.",
-  alternates: { canonical: "/trik-tiu" },
-};
+    "Cheat sheet 18 rumus cepat TIU CPNS 2026 (KepmenPANRB 674/2026): berhitung setara, deret pola, perbandingan data, silogisme, analitis & matriks 3x3.",
+});
 
 export default async function TrikTiuPage() {
   const [user, tiuTopics, totalTiuQuestions] = await Promise.all([

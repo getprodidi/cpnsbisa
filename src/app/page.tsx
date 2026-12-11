@@ -1,5 +1,6 @@
 import React from "react";
 import Link from "next/link";
+import type { Metadata } from "next";
 import { prisma } from "@/lib/prisma";
 import { getSessionUser } from "@/lib/auth";
 import { LandingNavbar } from "@/components/LandingNavbar";
@@ -40,6 +41,30 @@ import {
 } from "@/components/Icons";
 
 export const dynamic = "force-dynamic";
+
+export const metadata: Metadata = {
+  title: {
+    absolute: "CPNSbisa! | Latihan CAT SKD & SKB CPNS 2026 Gratis",
+  },
+  description:
+    "Simulasi CAT SKD (TWK, TIU, TKP) & SKB 24 formasi CPNS 2026 gratis: Tryout Akbar 110 soal, 48 modul kisi-kisi resmi, cek formasi BKN & leaderboard.",
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    locale: "id_ID",
+    siteName: "CPNSbisa!",
+    url: "https://cpnsbisa.com",
+    title: "CPNSbisa! | Latihan CAT SKD & SKB CPNS 2026 Gratis",
+    description:
+      "Tryout Akbar SKD 110 Soal, Mini Drill TWK/TIU/TKP, 24 Formasi SKB, 48 Modul Kisi-kisi Resmi & Cek Formasi BKN Gratis.",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "CPNSbisa! | Latihan CAT SKD & SKB CPNS 2026 Gratis",
+    description:
+      "Simulasi CAT SKD & SKB CPNS 2026 gratis lengkap dengan pembahasan resmi, cek formasi BKN, flashcard, dan leaderboard.",
+  },
+};
 
 function shortenInstansiName(name: string): string {
   const map: Record<string, string> = {
@@ -337,25 +362,49 @@ export default async function HomePage() {
     formasiCount: formasiList.length,
   });
 
-  const faqJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: faqItems.map((item) => ({
-      "@type": "Question",
-      name: item.question,
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: item.answer,
+  const homeGraphJsonLd = [
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      name: "CPNSbisa!",
+      url: "https://cpnsbisa.com",
+      logo: "https://cpnsbisa.com/pwa-icon/512",
+      description:
+        "Platform latihan simulasi CAT SKD & SKB CPNS Indonesia gratis lengkap dengan eksplorer formasi BKN, kisi-kisi KepmenPANRB 674/2026, dan alat berkas SSCASN.",
+      sameAs: ["https://discord.gg/eqbhjgkwhn"],
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      name: "CPNSbisa!",
+      url: "https://cpnsbisa.com",
+      inLanguage: "id-ID",
+      potentialAction: {
+        "@type": "SearchAction",
+        target: "https://cpnsbisa.com/formasi?jabatan={search_term_string}",
+        "query-input": "required name=search_term_string",
       },
-    })),
-  };
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      mainEntity: faqItems.map((item) => ({
+        "@type": "Question",
+        name: item.question,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: item.answer,
+        },
+      })),
+    },
+  ];
 
   return (
     <div className="min-h-screen bg-[#FAF9F5] dark:bg-[#0C100F] text-[#101A17] dark:text-[#F2F7F4]">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(faqJsonLd).replace(/</g, "\\u003c"),
+          __html: JSON.stringify(homeGraphJsonLd).replace(/</g, "\\u003c"),
         }}
       />
 

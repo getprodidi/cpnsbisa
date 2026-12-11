@@ -15,6 +15,7 @@ import { JsonLd, buildBreadcrumbJsonLd, buildFaqJsonLd } from "@/components/Json
 import { ShareLinkBar } from "@/components/ShareLinkBar";
 import { SscasnCountdownBar } from "@/components/SscasnCountdownBar";
 import { SetTargetActionCard } from "@/components/SetTargetActionCard";
+import { trimMetaText } from "@/lib/seo-meta";
 import { SiteFooter } from "@/components/SiteFooter";
 
 export const dynamic = "force-dynamic";
@@ -47,22 +48,25 @@ export async function generateMetadata({
 
   const data = await getCasnMajorOpportunity(entry.query).catch(() => null);
   const totalKuota = data?.totalKebutuhan ?? 0;
-  const totalFormasi = data?.totalFormasi ?? 0;
   const instCount = data?.instansiCount ?? 0;
   const maxGaji = data?.highestSalaryMax ?? 0;
 
-  const title =
+  const candidateTitle =
     totalKuota > 0
-      ? `Formasi CPNS ${entry.displayName} 2026: ${formatNumber(totalKuota)} Kuota di ${instCount} Instansi`
-      : `Formasi CPNS ${entry.displayName} 2026: Daftar Jabatan, Kuota & Gaji`;
+      ? `Formasi CPNS ${entry.displayName} 2026 (${formatNumber(totalKuota)} Kuota)`
+      : `Formasi CPNS ${entry.displayName} 2026: Kuota & Gaji`;
+  const title =
+    candidateTitle.length <= 52
+      ? candidateTitle
+      : trimMetaText(`Formasi CPNS ${entry.displayName} 2026`, 52);
 
   const descriptionParts = [
-    `Cek peluang formasi resmi CPNS 2026 untuk lulusan ${entry.displayName}:`,
-    totalKuota > 0 ? `${formatNumber(totalKuota)} kursi pada ${formatNumber(totalFormasi)} formasi di ${instCount} instansi` : null,
-    maxGaji > 0 ? `gaji tertinggi ${formatRupiah(maxGaji)}/bulan` : null,
-    "lengkap dengan radar formasi sepi dan latihan CAT SKD gratis.",
+    `Peluang CPNS 2026 jurusan ${entry.displayName}:`,
+    totalKuota > 0 ? `${formatNumber(totalKuota)} kuota di ${instCount} instansi` : null,
+    maxGaji > 0 ? `gaji s.d. ${formatRupiah(maxGaji)}/bln` : null,
+    "cek formasi sepi & latihan CAT SKD gratis.",
   ].filter(Boolean);
-  const description = descriptionParts.join(", ");
+  const description = trimMetaText(descriptionParts.join(", "), 158);
 
   return {
     title,
@@ -76,10 +80,17 @@ export async function generateMetadata({
     ],
     alternates: { canonical: `/peluang-jurusan/${entry.slug}` },
     openGraph: {
-      title,
+      title: `${title} | CPNSbisa!`,
       description,
       url: `https://cpnsbisa.com/peluang-jurusan/${entry.slug}`,
       type: "website",
+      locale: "id_ID",
+      siteName: "CPNSbisa!",
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${title} | CPNSbisa!`,
+      description,
     },
   };
 }

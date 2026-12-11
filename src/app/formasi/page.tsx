@@ -1,6 +1,7 @@
 import React from "react";
 import Link from "next/link";
 import type { Metadata } from "next";
+import { buildPublicMetadata } from "@/lib/seo-meta";
 import { getSessionUser } from "@/lib/auth";
 import {
   getCasnEvents,
@@ -20,12 +21,12 @@ import { FormasiExplorer } from "./FormasiExplorer";
 
 export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = {
-  title: "Daftar Formasi CPNS & CASN 2026 (Cari Jabatan, Gaji & Syarat)",
+export const metadata: Metadata = buildPublicMetadata({
+  path: "/formasi",
+  title: "Daftar Formasi CPNS 2026: Jabatan & Gaji",
   description:
-    "Cari ribuan formasi CPNS dan PPPK 2026 berdasarkan instansi, jabatan, lokasi penempatan, jenis formasi, dan jurusan pendidikan lengkap dengan estimasi gaji serta syarat administrasi.",
-  alternates: { canonical: "/formasi" },
-};
+    "Cari ribuan formasi CPNS & CASN 2026 berdasarkan instansi, jabatan, lokasi, jenis kebutuhan, dan jurusan pendidikan lengkap dengan gaji & syarat.",
+});
 
 export default async function PublicFormasiPage({
   searchParams,

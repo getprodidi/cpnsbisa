@@ -1,5 +1,6 @@
 import React from "react";
 import type { Metadata } from "next";
+import { buildPublicMetadata } from "@/lib/seo-meta";
 import { getSessionUser } from "@/lib/auth";
 import { LandingNavbar } from "@/components/LandingNavbar";
 import { AppShell } from "@/components/AppShell";
@@ -16,12 +17,12 @@ import { CekTmsClient } from "./CekTmsClient";
 
 export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = {
-  title: "Cek Risiko TMS 60 Detik: Audit Pra-Submit SSCASN CPNS 2026",
+export const metadata: Metadata = buildPublicMetadata({
+  path: "/cek-tms",
+  title: "Cek Risiko TMS SSCASN CPNS 2026 (60 Detik)",
   description:
-    "Audit cepat 10 titik rawan Tidak Memenuhi Syarat (TMS) sebelum klik Akhiri Pendaftaran di SSCASN CPNS 2026. Dapatkan skor kesiapan 0-100%, daftar merah perbaikan, dan Kartu Siap Submit PNG.",
-  alternates: { canonical: "/cek-tms" },
-};
+    "Audit cepat 10 titik rawan TMS sebelum klik Akhiri Pendaftaran di SSCASN CPNS 2026. Cek akreditasi, e-Meterai, usia, skor kesiapan & Kartu PNG.",
+});
 
 const FAQS = [
   {

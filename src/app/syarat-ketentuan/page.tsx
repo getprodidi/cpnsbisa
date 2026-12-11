@@ -1,19 +1,36 @@
 import React from "react";
 import Link from "next/link";
 import type { Metadata } from "next";
+import { buildPublicMetadata } from "@/lib/seo-meta";
 import { CpnsLogoMark } from "@/components/Icons";
 import { ThemeToggle } from "@/components/ThemeToggle";
+import { JsonLd, buildBreadcrumbJsonLd } from "@/components/JsonLd";
 
-export const metadata: Metadata = {
-  title: "Syarat & Ketentuan",
+export const metadata: Metadata = buildPublicMetadata({
+  path: "/syarat-ketentuan",
+  title: "Syarat & Ketentuan Layanan CPNSbisa!",
   description:
-    "Syarat dan Ketentuan penggunaan platform simulasi CAT SKD & SKB CPNS gratis CPNSbisa!.",
-  alternates: { canonical: "/syarat-ketentuan" },
-};
+    "Syarat dan Ketentuan penggunaan platform simulasi CAT SKD & SKB CPNS gratis CPNSbisa!, aturan akun, integritas ujian, dan hak penggunaan materi.",
+});
 
 export default function SyaratKetentuanPage() {
   return (
     <div className="min-h-screen flex flex-col bg-[#FAF9F5] dark:bg-[#0C100F] text-[#101A17] dark:text-[#F2F7F4]">
+      <JsonLd
+        data={[
+          {
+            "@context": "https://schema.org",
+            "@type": "WebPage",
+            name: "Syarat & Ketentuan CPNSbisa!",
+            url: "https://cpnsbisa.com/syarat-ketentuan",
+            inLanguage: "id-ID",
+          },
+          buildBreadcrumbJsonLd([
+            { name: "Beranda", path: "/" },
+            { name: "Syarat & Ketentuan", path: "/syarat-ketentuan" },
+          ]),
+        ]}
+      />
       <header className="w-full bg-white dark:bg-[#131917] border-b border-[#E5E3DB] dark:border-[#25302C]">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
           <Link href="/" className="flex items-center gap-2.5 min-h-[44px] text-[#101A17] dark:text-[#F2F7F4]">

@@ -1,5 +1,6 @@
 import React from "react";
 import type { Metadata } from "next";
+import { buildPublicMetadata } from "@/lib/seo-meta";
 import { getSessionUser } from "@/lib/auth";
 import { getCasnNasionalSchedule } from "@/lib/bkn-tahapan";
 import { LandingNavbar } from "@/components/LandingNavbar";
@@ -10,12 +11,12 @@ import { JadwalLiveClient } from "./JadwalLiveClient";
 
 export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = {
-  title: "Jadwal & Countdown Resmi CASN Nasional 2026 (Live BKN)",
+export const metadata: Metadata = buildPublicMetadata({
+  path: "/jadwal",
+  title: "Jadwal & Countdown Resmi CPNS 2026 Live BKN",
   description:
-    "Jadwal serentak dan hitung mundur resmi pendaftaran, seleksi administrasi, SKD CAT, SKB, hingga DRH Seleksi CASN Nasional 2026 langsung dari API BKN.",
-  alternates: { canonical: "/jadwal" },
-};
+    "Pantau jadwal serentak dan hitung mundur pendaftaran SSCASN, seleksi administrasi, SKD CAT, SKB, hingga DRH CASN Nasional 2026 live dari BKN.",
+});
 
 export default async function JadwalPage() {
   const [user, schedule] = await Promise.all([

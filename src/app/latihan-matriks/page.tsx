@@ -1,5 +1,6 @@
 import React from "react";
 import type { Metadata } from "next";
+import { buildPublicMetadata } from "@/lib/seo-meta";
 import { getSessionUser } from "@/lib/auth";
 import { AppShell } from "@/components/AppShell";
 import { LandingNavbar } from "@/components/LandingNavbar";
@@ -9,12 +10,12 @@ import { LatihanMatriksClient } from "./LatihanMatriksClient";
 
 export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = {
-  title: "Latihan Matriks Figural 3x3 Tanpa Batas (TIU CPNS 2026)",
+export const metadata: Metadata = buildPublicMetadata({
+  path: "/latihan-matriks",
+  title: "Latihan Matriks Figural 3x3 TIU CPNS 2026",
   description:
-    "Simulator generator soal Penalaran Matriks 3x3 sesuai kisi-kisi baru KepmenPANRB 674/2026: rotasi, distribusi Latin, aritmetika elemen, XOR garis, pergeseran grid, dan HOTS 2 aturan gratis tanpa login.",
-  alternates: { canonical: "/latihan-matriks" },
-};
+    "Simulator generator soal Penalaran Matriks 3x3 TIU CPNS 2026 (rotasi, distribusi Latin, XOR garis, pergeseran grid & HOTS 2 aturan) gratis tanpa login.",
+});
 
 export default async function LatihanMatriksPage() {
   const user = await getSessionUser();

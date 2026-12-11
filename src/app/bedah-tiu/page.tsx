@@ -1,6 +1,7 @@
 import React from "react";
 import Link from "next/link";
 import type { Metadata } from "next";
+import { buildPublicMetadata } from "@/lib/seo-meta";
 import { prisma } from "@/lib/prisma";
 import { getSessionUser } from "@/lib/auth";
 import { AppShell } from "@/components/AppShell";
@@ -17,12 +18,12 @@ import { BedahTiuClient } from "./BedahTiuClient";
 
 export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = {
-  title: "Seri Video Bedah TIU Bareng Mimin (12 Episode)",
+export const metadata: Metadata = buildPublicMetadata({
+  path: "/bedah-tiu",
+  title: "Video Bedah TIU CPNS 2026 (12 Episode)",
   description:
-    "Tonton 12 episode seri Bedah TIU CPNS 2026: trik cepat 3-5 detik aljabar, Hukum De Morgan, pecahan 1/8, deret 2 larik, analitis 5 kotak, kubus 3D, analogi kalimat, dan E-J-O-T-Y lengkap dengan mini kuis interaktif.",
-  alternates: { canonical: "/bedah-tiu" },
-};
+    "Tonton 12 episode Bedah TIU CPNS 2026: trik 3-5 detik aljabar, De Morgan, pecahan, deret, analitis, kubus 3D, analogi & E-J-O-T-Y plus kuis gratis.",
+});
 
 export default async function BedahTiuPage({
   searchParams,

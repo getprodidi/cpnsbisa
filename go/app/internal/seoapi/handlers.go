@@ -84,7 +84,6 @@ Allow: /diagnostik
 Allow: /rencana-belajar
 Allow: /sprint-tiu
 Allow: /ruang-belajar
-Allow: /calculator
 Allow: /simulasi-ranking
 Allow: /duel
 Allow: /changelog
@@ -96,13 +95,16 @@ Allow: /latihan-matriks
 Allow: /leaderboard
 Allow: /kebijakan-privasi
 Allow: /syarat-ketentuan
-Allow: /login
-Allow: /register
 Disallow: /admin
 Disallow: /admin/
 Disallow: /api/
+Disallow: /calculator
 Disallow: /dashboard
 Disallow: /onboarding
+Disallow: /login
+Disallow: /register
+Disallow: /reset-password
+Disallow: /verify-email
 Disallow: /duel/
 Disallow: /ruang-belajar/
 Disallow: /exam/
@@ -142,100 +144,105 @@ type xmlURLEnt struct {
 	Priority   string `xml:"priority"`
 }
 
+const (
+	siteContentLastMod = "2026-12-11T00:00:00.000Z"
+	bknDataLastMod     = "2026-12-08T02:30:00.000Z"
+	legalPagesLastMod  = "2026-12-01T00:00:00.000Z"
+)
+
 var staticSitemapRoutes = []struct {
 	path       string
 	changeFreq string
 	priority   string
+	lastMod    string
 }{
-	{"/", "daily", "1"},
-	{"/formasi", "daily", "0.96"},
-	{"/formasi-sepi", "daily", "0.95"},
-	{"/peluang-jurusan", "daily", "0.94"},
-	{"/statistik-formasi", "daily", "0.92"},
-	{"/banding-formasi", "daily", "0.88"},
-	{"/jadwal", "daily", "0.92"},
-	{"/cek-tms", "weekly", "0.95"},
-	{"/generator-surat", "weekly", "0.94"},
-	{"/sanggah-administrasi", "weekly", "0.92"},
-	{"/alat-berkas", "weekly", "0.92"},
-	{"/kartu-target", "weekly", "0.92"},
-	{"/gaji-pns", "weekly", "0.92"},
-	{"/checklist", "weekly", "0.86"},
-	{"/tryout-akbar", "daily", "0.94"},
-	{"/diagnostik", "weekly", "0.9"},
-	{"/rencana-belajar", "weekly", "0.86"},
-	{"/sprint-tiu", "weekly", "0.88"},
-	{"/ruang-belajar", "daily", "0.82"},
-	{"/duel", "daily", "0.88"},
-	{"/calculator", "weekly", "0.86"},
-	{"/simulasi-ranking", "weekly", "0.92"},
-	{"/kisi-kisi", "daily", "0.95"},
-	{"/trik-tiu", "daily", "0.95"},
-	{"/bedah-tiu", "weekly", "0.94"},
-	{"/latihan-matriks", "weekly", "0.95"},
-	{"/leaderboard", "hourly", "0.8"},
-	{"/changelog", "weekly", "0.72"},
-	{"/kebijakan-privasi", "monthly", "0.4"},
-	{"/syarat-ketentuan", "monthly", "0.4"},
+	{"/", "daily", "1", siteContentLastMod},
+	{"/formasi", "daily", "0.96", bknDataLastMod},
+	{"/formasi-sepi", "daily", "0.95", bknDataLastMod},
+	{"/peluang-jurusan", "daily", "0.94", bknDataLastMod},
+	{"/statistik-formasi", "daily", "0.92", bknDataLastMod},
+	{"/banding-formasi", "daily", "0.88", bknDataLastMod},
+	{"/jadwal", "daily", "0.92", bknDataLastMod},
+	{"/cek-tms", "weekly", "0.95", siteContentLastMod},
+	{"/generator-surat", "weekly", "0.94", siteContentLastMod},
+	{"/sanggah-administrasi", "weekly", "0.92", siteContentLastMod},
+	{"/alat-berkas", "weekly", "0.92", siteContentLastMod},
+	{"/kartu-target", "weekly", "0.92", siteContentLastMod},
+	{"/gaji-pns", "weekly", "0.92", siteContentLastMod},
+	{"/checklist", "weekly", "0.86", siteContentLastMod},
+	{"/tryout-akbar", "daily", "0.94", siteContentLastMod},
+	{"/diagnostik", "weekly", "0.9", siteContentLastMod},
+	{"/rencana-belajar", "weekly", "0.86", siteContentLastMod},
+	{"/sprint-tiu", "weekly", "0.88", siteContentLastMod},
+	{"/ruang-belajar", "daily", "0.82", siteContentLastMod},
+	{"/duel", "daily", "0.85", siteContentLastMod},
+	{"/simulasi-ranking", "weekly", "0.92", siteContentLastMod},
+	{"/kisi-kisi", "daily", "0.95", siteContentLastMod},
+	{"/trik-tiu", "daily", "0.95", siteContentLastMod},
+	{"/bedah-tiu", "weekly", "0.94", siteContentLastMod},
+	{"/latihan-matriks", "weekly", "0.95", siteContentLastMod},
+	{"/leaderboard", "hourly", "0.82", siteContentLastMod},
+	{"/changelog", "weekly", "0.72", siteContentLastMod},
+	{"/kebijakan-privasi", "monthly", "0.4", legalPagesLastMod},
+	{"/syarat-ketentuan", "monthly", "0.4", legalPagesLastMod},
 	// 23 Programmatic SEO Instansi CPNS 2026 pages
-	{"/formasi/kementerian-kehutanan", "daily", "0.9"},
-	{"/formasi/kementerian-imigrasi-dan-pemasyarakatan", "daily", "0.9"},
-	{"/formasi/kementerian-hukum", "daily", "0.9"},
-	{"/formasi/kementerian-hak-asasi-manusia", "daily", "0.9"},
-	{"/formasi/kementerian-kesehatan", "daily", "0.9"},
-	{"/formasi/kemdiktisaintek", "daily", "0.9"},
-	{"/formasi/kementerian-agama", "daily", "0.9"},
-	{"/formasi/kemendikdasmen", "daily", "0.9"},
-	{"/formasi/kementerian-pertanian", "daily", "0.9"},
-	{"/formasi/kementerian-kelautan-dan-perikanan", "daily", "0.9"},
-	{"/formasi/kementerian-keuangan", "daily", "0.9"},
-	{"/formasi/kementerian-koperasi", "daily", "0.9"},
-	{"/formasi/kementerian-luar-negeri", "daily", "0.9"},
-	{"/formasi/bkkbn", "daily", "0.9"},
-	{"/formasi/badan-gizi-nasional", "daily", "0.9"},
-	{"/formasi/badan-pusat-statistik", "daily", "0.9"},
-	{"/formasi/badan-pemeriksa-keuangan", "daily", "0.9"},
-	{"/formasi/bpkp", "daily", "0.9"},
-	{"/formasi/badan-intelijen-negara", "daily", "0.9"},
-	{"/formasi/bssn", "daily", "0.9"},
-	{"/formasi/kejaksaan-ri", "daily", "0.9"},
-	{"/formasi/mahkamah-agung", "daily", "0.9"},
-	{"/formasi/polri", "daily", "0.9"},
+	{"/formasi/kementerian-kehutanan", "daily", "0.9", bknDataLastMod},
+	{"/formasi/kementerian-imigrasi-dan-pemasyarakatan", "daily", "0.9", bknDataLastMod},
+	{"/formasi/kementerian-hukum", "daily", "0.9", bknDataLastMod},
+	{"/formasi/kementerian-hak-asasi-manusia", "daily", "0.9", bknDataLastMod},
+	{"/formasi/kementerian-kesehatan", "daily", "0.9", bknDataLastMod},
+	{"/formasi/kemdiktisaintek", "daily", "0.9", bknDataLastMod},
+	{"/formasi/kementerian-agama", "daily", "0.9", bknDataLastMod},
+	{"/formasi/kemendikdasmen", "daily", "0.9", bknDataLastMod},
+	{"/formasi/kementerian-pertanian", "daily", "0.9", bknDataLastMod},
+	{"/formasi/kementerian-kelautan-dan-perikanan", "daily", "0.9", bknDataLastMod},
+	{"/formasi/kementerian-keuangan", "daily", "0.9", bknDataLastMod},
+	{"/formasi/kementerian-koperasi", "daily", "0.9", bknDataLastMod},
+	{"/formasi/kementerian-luar-negeri", "daily", "0.9", bknDataLastMod},
+	{"/formasi/bkkbn", "daily", "0.9", bknDataLastMod},
+	{"/formasi/badan-gizi-nasional", "daily", "0.9", bknDataLastMod},
+	{"/formasi/badan-pusat-statistik", "daily", "0.9", bknDataLastMod},
+	{"/formasi/badan-pemeriksa-keuangan", "daily", "0.9", bknDataLastMod},
+	{"/formasi/bpkp", "daily", "0.9", bknDataLastMod},
+	{"/formasi/badan-intelijen-negara", "daily", "0.9", bknDataLastMod},
+	{"/formasi/bssn", "daily", "0.9", bknDataLastMod},
+	{"/formasi/kejaksaan-ri", "daily", "0.9", bknDataLastMod},
+	{"/formasi/mahkamah-agung", "daily", "0.9", bknDataLastMod},
+	{"/formasi/polri", "daily", "0.9", bknDataLastMod},
 	// 25 Programmatic SEO Jurusan CPNS 2026 pages
-	{"/peluang-jurusan/sma-sederajat", "daily", "0.88"},
-	{"/peluang-jurusan/smk-sederajat", "daily", "0.88"},
-	{"/peluang-jurusan/s1-manajemen", "daily", "0.88"},
-	{"/peluang-jurusan/s1-hukum", "daily", "0.88"},
-	{"/peluang-jurusan/s1-ekonomi", "daily", "0.88"},
-	{"/peluang-jurusan/s1-akuntansi", "daily", "0.88"},
-	{"/peluang-jurusan/s1-sistem-informasi", "daily", "0.88"},
-	{"/peluang-jurusan/s1-teknik-informatika", "daily", "0.88"},
-	{"/peluang-jurusan/s1-ilmu-komunikasi", "daily", "0.88"},
-	{"/peluang-jurusan/s1-administrasi-publik", "daily", "0.88"},
-	{"/peluang-jurusan/s1-ilmu-pemerintahan", "daily", "0.88"},
-	{"/peluang-jurusan/s1-statistika", "daily", "0.88"},
-	{"/peluang-jurusan/s1-psikologi", "daily", "0.88"},
-	{"/peluang-jurusan/s1-hubungan-internasional", "daily", "0.88"},
-	{"/peluang-jurusan/s1-teknik-sipil", "daily", "0.88"},
-	{"/peluang-jurusan/s1-pertanian", "daily", "0.88"},
-	{"/peluang-jurusan/s1-kehutanan", "daily", "0.88"},
-	{"/peluang-jurusan/s1-biologi", "daily", "0.88"},
-	{"/peluang-jurusan/s1-peternakan", "daily", "0.88"},
-	{"/peluang-jurusan/s1-perikanan", "daily", "0.88"},
-	{"/peluang-jurusan/profesi-dokter", "daily", "0.88"},
-	{"/peluang-jurusan/profesi-dokter-gigi", "daily", "0.88"},
-	{"/peluang-jurusan/profesi-ners", "daily", "0.88"},
-	{"/peluang-jurusan/d3-keperawatan", "daily", "0.88"},
-	{"/peluang-jurusan/d3-akuntansi", "daily", "0.88"},
+	{"/peluang-jurusan/sma-sederajat", "daily", "0.88", bknDataLastMod},
+	{"/peluang-jurusan/smk-sederajat", "daily", "0.88", bknDataLastMod},
+	{"/peluang-jurusan/s1-manajemen", "daily", "0.88", bknDataLastMod},
+	{"/peluang-jurusan/s1-hukum", "daily", "0.88", bknDataLastMod},
+	{"/peluang-jurusan/s1-ekonomi", "daily", "0.88", bknDataLastMod},
+	{"/peluang-jurusan/s1-akuntansi", "daily", "0.88", bknDataLastMod},
+	{"/peluang-jurusan/s1-sistem-informasi", "daily", "0.88", bknDataLastMod},
+	{"/peluang-jurusan/s1-teknik-informatika", "daily", "0.88", bknDataLastMod},
+	{"/peluang-jurusan/s1-ilmu-komunikasi", "daily", "0.88", bknDataLastMod},
+	{"/peluang-jurusan/s1-administrasi-publik", "daily", "0.88", bknDataLastMod},
+	{"/peluang-jurusan/s1-ilmu-pemerintahan", "daily", "0.88", bknDataLastMod},
+	{"/peluang-jurusan/s1-statistika", "daily", "0.88", bknDataLastMod},
+	{"/peluang-jurusan/s1-psikologi", "daily", "0.88", bknDataLastMod},
+	{"/peluang-jurusan/s1-hubungan-internasional", "daily", "0.88", bknDataLastMod},
+	{"/peluang-jurusan/s1-teknik-sipil", "daily", "0.88", bknDataLastMod},
+	{"/peluang-jurusan/s1-pertanian", "daily", "0.88", bknDataLastMod},
+	{"/peluang-jurusan/s1-kehutanan", "daily", "0.88", bknDataLastMod},
+	{"/peluang-jurusan/s1-biologi", "daily", "0.88", bknDataLastMod},
+	{"/peluang-jurusan/s1-peternakan", "daily", "0.88", bknDataLastMod},
+	{"/peluang-jurusan/s1-perikanan", "daily", "0.88", bknDataLastMod},
+	{"/peluang-jurusan/profesi-dokter", "daily", "0.88", bknDataLastMod},
+	{"/peluang-jurusan/profesi-dokter-gigi", "daily", "0.88", bknDataLastMod},
+	{"/peluang-jurusan/profesi-ners", "daily", "0.88", bknDataLastMod},
+	{"/peluang-jurusan/d3-keperawatan", "daily", "0.88", bknDataLastMod},
+	{"/peluang-jurusan/d3-akuntansi", "daily", "0.88", bknDataLastMod},
 }
 
 func (h *Handler) handleSitemap(w http.ResponseWriter, _ *http.Request) {
-	nowISO := db.FormatJSISO(time.Now())
 	urls := make([]xmlURLEnt, 0, len(staticSitemapRoutes)+60)
 	for _, r := range staticSitemapRoutes {
 		urls = append(urls, xmlURLEnt{
 			Loc:        siteBaseURL + r.path,
-			LastMod:    nowISO,
+			LastMod:    r.lastMod,
 			ChangeFreq: r.changeFreq,
 			Priority:   r.priority,
 		})
@@ -250,7 +257,7 @@ func (h *Handler) handleSitemap(w http.ResponseWriter, _ *http.Request) {
 				if rows.Scan(&slug, &ct) == nil && strings.TrimSpace(slug) != "" {
 					lastMod := ct.ISOString()
 					if lastMod == "" {
-						lastMod = nowISO
+						lastMod = siteContentLastMod
 					}
 					urls = append(urls, xmlURLEnt{
 						Loc:        siteBaseURL + "/kisi-kisi/" + slug,

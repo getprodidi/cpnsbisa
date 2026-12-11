@@ -1,5 +1,6 @@
 import React from "react";
 import type { Metadata } from "next";
+import { buildPublicMetadata } from "@/lib/seo-meta";
 import { getSessionUser } from "@/lib/auth";
 import { AppShell } from "@/components/AppShell";
 import { LandingNavbar } from "@/components/LandingNavbar";
@@ -15,12 +16,12 @@ import {
 
 export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = {
-  title: "Banding Formasi Head-to-Head CPNS 2026",
+export const metadata: Metadata = buildPublicMetadata({
+  path: "/banding-formasi",
+  title: "Banding Formasi CPNS 2026 Head-to-Head",
   description:
-    "Bandingkan hingga 3 formasi riil SSCASN BKN berdampingan: kuota, penghasilan, batas usia, keketatan pelamar, dan kualifikasi pendidikan.",
-  alternates: { canonical: "/banding-formasi" },
-};
+    "Bandingkan hingga 3 formasi SSCASN BKN berdampingan: kuota, penghasilan, batas usia, rasio keketatan pelamar, dan syarat pendidikan.",
+});
 
 interface PageProps {
   searchParams: Promise<{ ids?: string }>;

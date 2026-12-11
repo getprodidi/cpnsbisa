@@ -1,6 +1,7 @@
 import React from "react";
 import Link from "next/link";
 import type { Metadata } from "next";
+import { buildPublicMetadata } from "@/lib/seo-meta";
 import { prisma } from "@/lib/prisma";
 import { getSessionUser } from "@/lib/auth";
 import { AppShell } from "@/components/AppShell";
@@ -24,12 +25,12 @@ import { AkbarCountdown } from "./AkbarCountdown";
 
 export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = {
-  title: "Tryout Akbar Nasional Mingguan CPNS 2026",
+export const metadata: Metadata = buildPublicMetadata({
+  path: "/tryout-akbar",
+  title: "Tryout Akbar Nasional SKD CPNS 2026 Gratis",
   description:
-    "Ikuti Tryout Akbar SKD CPNS 2026 serentak mingguan secara gratis, cek peringkat nasional real-time, dan unduh sertifikat kelulusan serta kartu skor 9:16.",
-  alternates: { canonical: "/tryout-akbar" },
-};
+    "Ikuti Tryout Akbar SKD CPNS 2026 serentak mingguan (110 soal) gratis, cek peringkat nasional live, dan unduh sertifikat PDF serta kartu skor 9:16.",
+});
 
 export default async function TryoutAkbarPage({
   searchParams,

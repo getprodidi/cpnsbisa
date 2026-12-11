@@ -1,6 +1,7 @@
 import React from "react";
 import Link from "next/link";
 import type { Metadata } from "next";
+import { buildPublicMetadata } from "@/lib/seo-meta";
 import { prisma } from "@/lib/prisma";
 import { getSessionUser } from "@/lib/auth";
 import { LandingNavbar } from "@/components/LandingNavbar";
@@ -12,12 +13,12 @@ import { TIU_TRICKS } from "@/lib/tiu-tricks";
 
 export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = {
-  title: "Kisi-kisi & Rangkuman Materi CPNS 2026 Gratis (KepmenPANRB 674/2026)",
+export const metadata: Metadata = buildPublicMetadata({
+  path: "/kisi-kisi",
+  title: "Kisi-kisi & Materi CPNS 2026 (Kepmen 674)",
   description:
-    "Pelajari rangkuman lengkap kisi-kisi resmi SKD 2026 sesuai salinan KepmenPANRB 674/2026 (Empat Konsensus Kebangsaan, Bahasa Indonesia, Penalaran Induktif, Perbandingan Kuantitatif 2-3 data, Soal Cerita, Penalaran Matriks, Adaptasi TIK, & Ambang Batas) plus SKB 22 formasi CPNS gratis.",
-  alternates: { canonical: "/kisi-kisi" },
-};
+    "Pelajari 48 modul rangkuman kisi-kisi resmi SKD 2026 (TWK, TIU, TKP sesuai KepmenPANRB 674/2026) dan SKB 24 formasi CPNS gratis di CPNSbisa!.",
+});
 
 export default async function PublicKisiKisiPage() {
   const [user, materials, formasiCount] = await Promise.all([

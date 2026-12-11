@@ -1,5 +1,6 @@
 import React from "react";
 import type { Metadata } from "next";
+import { buildPublicMetadata } from "@/lib/seo-meta";
 import { getSessionUser } from "@/lib/auth";
 import { AppShell } from "@/components/AppShell";
 import { LandingNavbar } from "@/components/LandingNavbar";
@@ -9,12 +10,12 @@ import { GajiPnsClient } from "./GajiPnsClient";
 
 export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = {
-  title: "Kalkulator Gaji & Tukin PNS 2026 (PP No. 5 Tahun 2024)",
+export const metadata: Metadata = buildPublicMetadata({
+  path: "/gaji-pns",
+  title: "Kalkulator Gaji & Tukin PNS 2026 (PP 5/2024)",
   description:
-    "Hitung estimasi take-home pay CPNS (80%) dan PNS (100%) berdasarkan gaji pokok resmi PP No. 5 Tahun 2024, tunjangan keluarga, beras, umum/fungsional, Tukin/TPP, serta potongan IWP dan BPJS.",
-  alternates: { canonical: "/gaji-pns" },
-};
+    "Hitung estimasi take-home pay CPNS (80%) dan PNS (100%) berdasarkan gaji pokok PP 5/2024, tunjangan keluarga, Tukin/TPP, serta potongan IWP & BPJS.",
+});
 
 export default async function GajiPnsPage() {
   const user = await getSessionUser();

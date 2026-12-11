@@ -1,6 +1,12 @@
 import React from "react";
 
-export default function Loading() {
+export function PageLoadingCard({
+  label = "Memuat halaman CPNSbisa!...",
+  sublabel = "Menyiapkan data bank soal dan progres belajar kamu.",
+}: {
+  label?: string;
+  sublabel?: string;
+}) {
   return (
     <div
       role="status"
@@ -12,10 +18,8 @@ export default function Loading() {
           className="w-8 h-8 mx-auto rounded-full border-2 border-[#E5E3DB] dark:border-[#25302C] border-t-[#117560] motion-safe:animate-spin"
           aria-hidden="true"
         />
-        <p className="text-sm font-bold">Memuat halaman CPNSbisa!...</p>
-        <p className="text-xs text-[#3B4A45] dark:text-[#9FB2AA]">
-          Menyiapkan data bank soal dan progres belajar kamu.
-        </p>
+        <p className="text-sm font-bold">{label}</p>
+        <p className="text-xs text-[#3B4A45] dark:text-[#9FB2AA]">{sublabel}</p>
       </div>
     </div>
   );

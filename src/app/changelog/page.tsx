@@ -1,19 +1,21 @@
 import React from "react";
 import Link from "next/link";
 import type { Metadata } from "next";
+import { buildPublicMetadata } from "@/lib/seo-meta";
 import { getSessionUser } from "@/lib/auth";
 import { LandingNavbar } from "@/components/LandingNavbar";
 import { SiteFooter } from "@/components/SiteFooter";
+import { JsonLd, buildBreadcrumbJsonLd } from "@/components/JsonLd";
 import { CHANGELOG_RELEASES, type ReleaseItem } from "@/lib/changelog-data";
 
 export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = {
-  title: "Changelog & Pembaruan Fitur",
+export const metadata: Metadata = buildPublicMetadata({
+  path: "/changelog",
+  title: "Changelog & Pembaruan Fitur CPNSbisa!",
   description:
-    "Catatan riwayat pembaruan fitur, peningkatan performa, dan penguatan keamanan platform latihan CAT CPNS gratis CPNSbisa!.",
-  alternates: { canonical: "/changelog" },
-};
+    "Riwayat rilis fitur baru, paket tryout HOTS SKD/SKB, peningkatan kecepatan, dan penguatan keamanan platform latihan CAT CPNS gratis CPNSbisa!.",
+});
 
 function badgeStyle(badge: ReleaseItem["badge"]): string {
   if (badge === "Fitur Baru") {
@@ -30,6 +32,21 @@ export default async function ChangelogPage() {
 
   return (
     <div className="min-h-screen bg-[#FAF9F5] dark:bg-[#0C100F] text-[#101A17] dark:text-[#F2F7F4]">
+      <JsonLd
+        data={[
+          {
+            "@context": "https://schema.org",
+            "@type": "WebPage",
+            name: "Changelog & Pembaruan Fitur CPNSbisa!",
+            url: "https://cpnsbisa.com/changelog",
+            inLanguage: "id-ID",
+          },
+          buildBreadcrumbJsonLd([
+            { name: "Beranda", path: "/" },
+            { name: "Changelog", path: "/changelog" },
+          ]),
+        ]}
+      />
       <LandingNavbar isLoggedIn={Boolean(user)} isAdmin={user?.role === "ADMIN"} />
       <section className="bg-[#FCFBF8] dark:bg-[#101514] border-b border-[#E5E3DB] dark:border-[#25302C]">
         <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-11">

@@ -63,13 +63,13 @@ export function SkbBreakdownCard({ profile, compact = false }: SkbBreakdownCardP
               {profile.catWeightLabel}
             </span>
           </div>
-          <h3
+          <h2
             className={`${
               compact ? "text-sm sm:text-[15px]" : "text-base sm:text-lg"
             } font-bold text-[#101A17] dark:text-[#F2F7F4] leading-snug`}
           >
             Skema SKB 2026: {profile.headline}
-          </h3>
+          </h2>
         </div>
 
         {safeUrl && (

@@ -24,6 +24,7 @@ import { SscasnCountdownBar } from "@/components/SscasnCountdownBar";
 import { SetTargetActionCard } from "@/components/SetTargetActionCard";
 import { SkbBreakdownCard, SkbStatusBadge } from "@/components/SkbBadge";
 import { findInstansiSkbProfile } from "@/lib/bkn-skb-matrix-2026";
+import { trimMetaText } from "@/lib/seo-meta";
 import { SiteFooter } from "@/components/SiteFooter";
 
 export const dynamic = "force-dynamic";
@@ -93,20 +94,16 @@ export async function generateMetadata({
   }
 
   const snap = buildInstansiPelamarSnapshot(entry.canonicalName, totalKebutuhan, BKN_PELAMAR_2026_EVENT_ID);
-  const titleLabel =
-    entry.shortName.toLowerCase() === entry.canonicalName.toLowerCase()
-      ? entry.canonicalName
-      : `${entry.canonicalName} (${entry.shortName})`;
-
-  const title = `Formasi CPNS ${titleLabel} 2026: Kuota, Gaji & Jumlah Pelamar`;
+  const rawTitle = `Formasi CPNS ${entry.shortName} 2026: Kuota & Gaji`;
+  const title = rawTitle.length <= 52 ? rawTitle : trimMetaText(`Formasi CPNS ${entry.shortName} 2026`, 52);
   const parts = [
-    `Cek formasi resmi CPNS ${entry.canonicalName} 2026:`,
+    `Formasi resmi CPNS ${entry.shortName} 2026:`,
     totalKebutuhan > 0 ? `${formatNumber(totalKebutuhan)} kuota (${formatNumber(totalFormasi)} formasi)` : null,
-    snap ? `${formatNumber(snap.pelamar)} pelamar (${formatNumber(snap.submit)} submit)` : null,
-    maxSalary > 0 ? `gaji hingga ${formatRupiah(maxSalary)}` : null,
-    "lengkap dengan jadwal BKN, generator surat lamaran, dan latihan CAT SKD gratis.",
+    snap ? `${formatNumber(snap.pelamar)} pelamar` : null,
+    maxSalary > 0 ? `gaji s.d. ${formatRupiah(maxSalary)}` : null,
+    "jadwal BKN & tryout SKD gratis.",
   ].filter(Boolean);
-  const description = parts.join(", ");
+  const description = trimMetaText(parts.join(", "), 158);
 
   return {
     title,
@@ -121,10 +118,17 @@ export async function generateMetadata({
     ],
     alternates: { canonical: `/formasi/${entry.slug}` },
     openGraph: {
-      title,
+      title: `${title} | CPNSbisa!`,
       description,
       url: `https://cpnsbisa.com/formasi/${entry.slug}`,
       type: "website",
+      locale: "id_ID",
+      siteName: "CPNSbisa!",
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${title} | CPNSbisa!`,
+      description,
     },
   };
 }

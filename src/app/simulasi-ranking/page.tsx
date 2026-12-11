@@ -1,5 +1,6 @@
 import React from "react";
 import type { Metadata } from "next";
+import { buildPublicMetadata } from "@/lib/seo-meta";
 import { getSessionUser } from "@/lib/auth";
 import { AppShell } from "@/components/AppShell";
 import { LandingNavbar } from "@/components/LandingNavbar";
@@ -9,12 +10,12 @@ import { SimulasiRankingClient } from "./SimulasiRankingClient";
 
 export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = {
-  title: "Simulasi Integrasi SKD 40% + SKB 60% & Target Ranking 3x Formasi",
+export const metadata: Metadata = buildPublicMetadata({
+  path: "/simulasi-ranking",
+  title: "Simulasi Ranking SKD 40% + SKB 60% CPNS 2026",
   description:
-    "Hitung skor SKB minimal untuk menyalip pesaing berdasarkan rumus resmi KepmenPANRB 674/2026 (40% SKD + 60% SKB, bonus +10% KDKMP/KNMP, afirmasi Serdik) dan batas ranking 3x kuota formasi.",
-  alternates: { canonical: "/simulasi-ranking" },
-};
+    "Hitung skor SKB minimal untuk menyalip pesaing dengan rumus resmi KepmenPANRB 674/2026 (40% SKD + 60% SKB, bonus KDKMP, Serdik) & batas 3x formasi.",
+});
 
 export default async function SimulasiRankingPage() {
   const user = await getSessionUser();

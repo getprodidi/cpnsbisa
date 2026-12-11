@@ -1,21 +1,23 @@
 import React from "react";
 import Link from "next/link";
 import type { Metadata } from "next";
+import { buildPublicMetadata } from "@/lib/seo-meta";
 import { getSessionUser } from "@/lib/auth";
 import { LandingNavbar } from "@/components/LandingNavbar";
 import { AppShell } from "@/components/AppShell";
 import { GoogleOneClickBanner } from "@/components/GoogleOneClickBanner";
 import { SiteFooter } from "@/components/SiteFooter";
+import { JsonLd, buildBreadcrumbJsonLd, buildWebAppJsonLd } from "@/components/JsonLd";
 import { ChecklistClient } from "./ChecklistClient";
 
 export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = {
-  title: "Checklist Berkas Administrasi CPNS 2026 Anti-TMS",
+export const metadata: Metadata = buildPublicMetadata({
+  path: "/checklist",
+  title: "Checklist Berkas CPNS 2026 Anti-TMS",
   description:
-    "Pantau kelengkapan berkas pendaftaran SSCASN CPNS 2026 sesuai kebijakan penyederhanaan BKN: Transkrip, Ijazah, Surat Lamaran, e-Meterai/Meterai Tempel, hingga syarat khusus instansi.",
-  alternates: { canonical: "/checklist" },
-};
+    "Pantau kelengkapan berkas SSCASN CPNS 2026: Ijazah, Transkrip, Surat Lamaran, e-Meterai, pasfoto, hingga syarat khusus instansi agar lolos verifikasi.",
+});
 
 export default async function ChecklistPage({
   searchParams,
@@ -62,6 +64,20 @@ export default async function ChecklistPage({
 
   return (
     <div className="min-h-screen bg-[#FAF9F5] dark:bg-[#0C100F] text-[#101A17] dark:text-[#F2F7F4]">
+      <JsonLd
+        data={[
+          buildWebAppJsonLd({
+            name: "Checklist Berkas CPNS 2026 Anti-TMS",
+            description:
+              "Alat pantau kelengkapan dokumen wajib pendaftaran SSCASN CPNS 2026 dan impor syarat khusus instansi.",
+            path: "/checklist",
+          }),
+          buildBreadcrumbJsonLd([
+            { name: "Beranda", path: "/" },
+            { name: "Checklist Berkas", path: "/checklist" },
+          ]),
+        ]}
+      />
       <LandingNavbar isLoggedIn={false} isAdmin={false} />
       <section className="bg-[#FCFBF8] dark:bg-[#101514] border-b border-[#E5E3DB] dark:border-[#25302C]">
         <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-7 sm:py-10">

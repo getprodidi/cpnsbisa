@@ -32,7 +32,7 @@ export const metadata: Metadata = {
     template: "%s | CPNSbisa!",
   },
   description:
-    "Platform latihan CAT CPNS gratis untuk SKD (TWK, TIU, TKP) dan SKB 24 formasi dengan Tryout Akbar 110 soal, Mini Drill, 48 modul rangkuman kisi-kisi resmi PermenPANRB, flashcard, kalkulator SKD+SKB, dan leaderboard nasional.",
+    "Simulasi CAT SKD (TWK, TIU, TKP) & SKB 24 formasi CPNS 2026 gratis: Tryout Akbar 110 soal, 48 modul kisi-kisi resmi, cek formasi BKN & leaderboard.",
   keywords: [
     "tryout CPNS gratis",
     "latihan CAT CPNS",
@@ -43,9 +43,6 @@ export const metadata: Metadata = {
     "simulasi CAT BKN",
     "CPNSbisa",
   ],
-  alternates: {
-    canonical: "/",
-  },
   verification: {
     google: "mnYFM-Jq2oQAsgSH29CzJGNmO8JYcKsGyKkzJy1lVj8",
   },
@@ -57,17 +54,16 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "id_ID",
-    url: "https://cpnsbisa.com",
     siteName: "CPNSbisa!",
     title: "CPNSbisa! | Latihan CAT SKD & SKB CPNS Gratis",
     description:
-      "Tryout Akbar SKD 110 Soal, Mini Drill TWK/TIU/TKP, 24 Formasi SKB, 48 Modul Rangkuman Kisi-kisi Resmi, Flashcard & Pembahasan Lengkap Gratis.",
+      "Tryout Akbar SKD 110 Soal, Mini Drill TWK/TIU/TKP, 24 Formasi SKB, 48 Modul Kisi-kisi Resmi & Pembahasan Lengkap Gratis.",
   },
   twitter: {
     card: "summary_large_image",
     title: "CPNSbisa! | Latihan CAT SKD & SKB CPNS Gratis",
     description:
-      "Simulasi CAT SKD & SKB CPNS gratis lengkap dengan pembahasan resmi, flashcard, kalkulator integrasi nilai, dan leaderboard.",
+      "Simulasi CAT SKD & SKB CPNS gratis lengkap dengan pembahasan resmi, flashcard, kalkulator nilai, dan leaderboard.",
   },
 };
 

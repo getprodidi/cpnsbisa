@@ -1,5 +1,6 @@
 import React from "react";
 import type { Metadata } from "next";
+import { buildPublicMetadata } from "@/lib/seo-meta";
 import { getSessionUser } from "@/lib/auth";
 import { AppShell } from "@/components/AppShell";
 import { LandingNavbar } from "@/components/LandingNavbar";
@@ -10,12 +11,12 @@ import { FormasiSepiClient } from "./FormasiSepiClient";
 
 export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = {
-  title: "Radar Formasi CPNS 2026 Paling Sepi & Peluang Tertinggi per Jurusan",
+export const metadata: Metadata = buildPublicMetadata({
+  path: "/formasi-sepi",
+  title: "Radar Formasi CPNS 2026 Paling Sepi Peminat",
   description:
-    "Temukan otomatis Top 20 formasi CPNS 2026 paling longgar berdasarkan jurusan, kuota BKN, rasio pelamar resmi BKN, jenis kebutuhan, dan estimasi gaji tertinggi.",
-  alternates: { canonical: "/formasi-sepi" },
-};
+    "Temukan Top 20 formasi CPNS 2026 paling sepi peminat sesuai jurusan, kuota resmi BKN, rasio pelamar, jenis kebutuhan, dan estimasi gaji tertinggi.",
+});
 
 interface PageProps {
   searchParams: Promise<{ jurusan?: string; jenis?: string; sort?: string }>;

@@ -1,16 +1,26 @@
 import React from "react";
 import Link from "next/link";
+import type { Metadata } from "next";
 import { prisma } from "@/lib/prisma";
 import { getSessionUser } from "@/lib/auth";
 import { AppShell } from "@/components/AppShell";
 import { LandingNavbar } from "@/components/LandingNavbar";
 import { SiteFooter } from "@/components/SiteFooter";
+import { JsonLd, buildBreadcrumbJsonLd, buildWebAppJsonLd } from "@/components/JsonLd";
+import { buildPublicMetadata } from "@/lib/seo-meta";
 import { IconShield } from "@/components/Icons";
 import { compareBknRank, SubtestScoreMap } from "@/lib/scoring";
 import { filterFirstSubmissions } from "@/lib/exam-integrity";
 import { LeaderboardFormasiFilter } from "./LeaderboardFormasiFilter";
 
 export const dynamic = "force-dynamic";
+
+export const metadata: Metadata = buildPublicMetadata({
+  path: "/leaderboard",
+  title: "Leaderboard Nasional Tryout SKD CPNS 2026",
+  description:
+    "Cek peringkat nasional Tryout SKD CPNS 2026 real-time berdasarkan percobaan pertama (Attempt #1) dan urutan tie-breaker resmi BKN: PG, Total, TKP, TIU, TWK.",
+});
 
 export default async function LeaderboardPage({
   searchParams,
@@ -368,6 +378,20 @@ export default async function LeaderboardPage({
 
   return (
     <div className="min-h-screen flex flex-col bg-[#FAF9F5] dark:bg-[#0C100F] text-[#101A17] dark:text-[#F2F7F4]">
+      <JsonLd
+        data={[
+          buildWebAppJsonLd({
+            name: "Leaderboard Nasional Tryout SKD CPNS 2026",
+            description:
+              "Papan peringkat nasional Tryout SKD CPNS 2026 dengan urutan tie-breaker resmi BKN dan filter Mode Ketat Terverifikasi.",
+            path: "/leaderboard",
+          }),
+          buildBreadcrumbJsonLd([
+            { name: "Beranda", path: "/" },
+            { name: "Leaderboard Nasional", path: "/leaderboard" },
+          ]),
+        ]}
+      />
       <LandingNavbar isLoggedIn={false} isAdmin={false} />
       <main id="main-content" className="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-8">
         {content}

@@ -1,5 +1,6 @@
 import React from "react";
 import type { Metadata } from "next";
+import { buildPublicMetadata } from "@/lib/seo-meta";
 import { getSessionUser } from "@/lib/auth";
 import { LandingNavbar } from "@/components/LandingNavbar";
 import { AppShell } from "@/components/AppShell";
@@ -10,12 +11,12 @@ import { AlatBerkasClient, type AlatBerkasTabId } from "./AlatBerkasClient";
 
 export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = {
-  title: "Alat Berkas SSCASN CPNS 2026: Kompres Pasfoto, Simulasi e-Meterai & Generator Surat",
+export const metadata: Metadata = buildPublicMetadata({
+  path: "/alat-berkas",
+  title: "Alat Berkas SSCASN CPNS 2026 & Pasfoto",
   description:
-    "Kompres pasfoto 3x4 dan 4x6 ke bawah 200 KB, ganti background merah/biru/putih, simulasi posisi e-Meterai & TTD anti-TMS, dan buat PDF Surat Lamaran 100% lokal di browser.",
-  alternates: { canonical: "/alat-berkas" },
-};
+    "Kompres pasfoto 3x4 & 4x6 di bawah 200 KB, ganti background merah/biru, simulasi e-Meterai anti-TMS, dan buat PDF Surat Lamaran lokal di browser.",
+});
 
 const VALID_TABS: readonly AlatBerkasTabId[] = ["image", "bg-foto", "surat-pdf", "emeterai"];
 

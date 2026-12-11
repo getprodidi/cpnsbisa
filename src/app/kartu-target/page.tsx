@@ -1,5 +1,6 @@
 import React from "react";
 import type { Metadata } from "next";
+import { buildPublicMetadata } from "@/lib/seo-meta";
 import { getSessionUser } from "@/lib/auth";
 import { getCasnEvents, queryCasnFormasi } from "@/lib/casn-formasi";
 import {
@@ -17,12 +18,12 @@ import { KartuTargetClient, type TargetInstansiMetric } from "./KartuTargetClien
 
 export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = {
-  title: "Buat Kartu Target & Peluang CPNS 2026 (PNG 9:16 Story & 4:5 X)",
+export const metadata: Metadata = buildPublicMetadata({
+  path: "/kartu-target",
+  title: "Buat Kartu Target CPNS 2026 (Story & Feed)",
   description:
-    "Buat Kartu Target CPNS 2026 siap unduh PNG 9:16 (IG Story / TikTok) dan 4:5 (X / Feed) lengkap dengan data resmi pelamar BKN, rasio persaingan instansi, dan target skor SKD KepmenPANRB 674/2026.",
-  alternates: { canonical: "/kartu-target" },
-};
+    "Buat Kartu Target CPNS 2026 siap unduh PNG 9:16 (IG Story/TikTok) & 4:5 (X) lengkap dengan data pelamar BKN, rasio instansi, dan target skor SKD.",
+});
 
 export default async function KartuTargetPage({
   searchParams,

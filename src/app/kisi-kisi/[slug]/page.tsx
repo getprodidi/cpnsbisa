@@ -8,6 +8,7 @@ import { LandingNavbar } from "@/components/LandingNavbar";
 import { SiteFooter } from "@/components/SiteFooter";
 import { ReadingProgressBar } from "@/components/ReadingProgressBar";
 import { extractHeadings, renderMarkdownBlocks } from "@/lib/markdown";
+import { trimMetaText } from "@/lib/seo-meta";
 
 export const dynamic = "force-dynamic";
 
@@ -26,15 +27,26 @@ export async function generateMetadata({
     return { title: "Materi Tidak Ditemukan" };
   }
 
+  const rawTitle = `${material.title} (${material.topic.subtest.code})`;
+  const title = rawTitle.length <= 52 ? rawTitle : trimMetaText(material.title, 52);
+  const description = trimMetaText(material.summary, 158);
+
   return {
-    title: `${material.title} (${material.topic.subtest.code})`,
-    description: material.summary,
+    title,
+    description,
     alternates: { canonical: `/kisi-kisi/${material.slug}` },
     openGraph: {
       type: "article",
+      locale: "id_ID",
+      siteName: "CPNSbisa!",
       url: `https://cpnsbisa.com/kisi-kisi/${material.slug}`,
-      title: material.title,
-      description: material.summary,
+      title: `${title} | CPNSbisa!`,
+      description,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${title} | CPNSbisa!`,
+      description,
     },
   };
 }

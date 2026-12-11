@@ -1,5 +1,6 @@
 import React from "react";
 import type { Metadata } from "next";
+import { buildPublicMetadata } from "@/lib/seo-meta";
 import { prisma } from "@/lib/prisma";
 import { getSessionUser } from "@/lib/auth";
 import { AppShell } from "@/components/AppShell";
@@ -10,12 +11,12 @@ import { SprintTiuClient } from "./SprintTiuClient";
 
 export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = {
-  title: "Sprint TIU 60 Detik Tanpa Login (Pecahan Kilat, E-J-O-T-Y, Silogisme)",
+export const metadata: Metadata = buildPublicMetadata({
+  path: "/sprint-tiu",
+  title: "Sprint TIU CPNS 60 Detik Gratis Tanpa Login",
   description:
-    "Uji refleks 3 detik per soal TIU CPNS 2026: konversi persen ke pecahan, patokan huruf E-J-O-T-Y, perbandingan X vs Y, dan silogisme kilat gratis tanpa login.",
-  alternates: { canonical: "/sprint-tiu" },
-};
+    "Uji refleks 3 detik per soal TIU CPNS 2026: konversi persen-pecahan, huruf E-J-O-T-Y, perbandingan X vs Y, dan silogisme kilat gratis tanpa login.",
+});
 
 export default async function SprintTiuPage() {
   const [user, totalTiuBank] = await Promise.all([

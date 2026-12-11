@@ -1,5 +1,6 @@
 import React from "react";
 import type { Metadata } from "next";
+import { buildPublicMetadata } from "@/lib/seo-meta";
 import { prisma } from "@/lib/prisma";
 import { getSessionUser } from "@/lib/auth";
 import { AppShell } from "@/components/AppShell";
@@ -10,12 +11,12 @@ import { DiagnostikClient } from "./DiagnostikClient";
 
 export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = {
-  title: "Tes Diagnostik SKD CPNS 2026 (10 Menit Tanpa Login)",
+export const metadata: Metadata = buildPublicMetadata({
+  path: "/diagnostik",
+  title: "Tes Diagnostik SKD CPNS 2026 (Tanpa Login)",
   description:
-    "Ukur kesiapan SKD CPNS 2026 lewat 15 soal acak (5 TWK, 5 TIU, 5 TKP) dalam 10 menit tanpa login. Dapatkan proyeksi passing grade BKN dan daftar topik terlemah otomatis.",
-  alternates: { canonical: "/diagnostik" },
-};
+    "Ukur kesiapan SKD CPNS 2026 lewat 15 soal acak (TWK, TIU, TKP) dalam 10 menit tanpa login. Lihat proyeksi passing grade BKN dan topik terlemahmu.",
+});
 
 export default async function DiagnostikPage() {
   const [user, totalPublishedSkd] = await Promise.all([

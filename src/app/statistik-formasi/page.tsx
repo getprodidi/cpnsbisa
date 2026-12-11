@@ -1,6 +1,7 @@
 import React from "react";
 import Link from "next/link";
 import type { Metadata } from "next";
+import { buildPublicMetadata } from "@/lib/seo-meta";
 import { getSessionUser } from "@/lib/auth";
 import { getCasnEvents, getCasnFormasiStats } from "@/lib/casn-formasi";
 import { LandingNavbar } from "@/components/LandingNavbar";
@@ -15,12 +16,12 @@ import { JsonLd, buildBreadcrumbJsonLd, buildWebAppJsonLd } from "@/components/J
 
 export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = {
-  title: "Statistik Formasi & Top Gaji CPNS CASN 2026",
+export const metadata: Metadata = buildPublicMetadata({
+  path: "/statistik-formasi",
+  title: "Statistik Formasi & Top Gaji CPNS 2026",
   description:
-    "Lihat Top 15 formasi CPNS 2026 dengan estimasi gaji tertinggi, ranking instansi kuota terbanyak, dan 15 jurusan kuliah paling banyak dicari di CASN 2026.",
-  alternates: { canonical: "/statistik-formasi" },
-};
+    "Lihat Top 15 formasi CPNS 2026 dengan estimasi gaji tertinggi, ranking instansi berkuota terbanyak, dan 15 jurusan paling dicari di CASN 2026.",
+});
 
 function fmtNum(n: number): string {
   return new Intl.NumberFormat("id-ID").format(n);

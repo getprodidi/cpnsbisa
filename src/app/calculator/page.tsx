@@ -1,4 +1,5 @@
 import React from "react";
+import type { Metadata } from "next";
 import { prisma } from "@/lib/prisma";
 import { requireUser } from "@/lib/auth";
 import { AppShell } from "@/components/AppShell";
@@ -6,6 +7,12 @@ import { SubtestScoreMap } from "@/lib/scoring";
 import { CalculatorClient } from "./CalculatorClient";
 
 export const dynamic = "force-dynamic";
+
+export const metadata: Metadata = {
+  title: "Kalkulator Integrasi SKD & SKB",
+  description: "Hitung integrasi nilai SKD 40% dan SKB 60% dari riwayat tryout pribadimu di CPNSbisa!.",
+  robots: { index: false, follow: false },
+};
 
 export default async function CalculatorPage({
   searchParams,

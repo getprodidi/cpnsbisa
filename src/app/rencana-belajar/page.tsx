@@ -1,21 +1,23 @@
 import React from "react";
 import type { Metadata } from "next";
+import { buildPublicMetadata } from "@/lib/seo-meta";
 import { prisma } from "@/lib/prisma";
 import { getSessionUser } from "@/lib/auth";
 import { AppShell } from "@/components/AppShell";
 import { LandingNavbar } from "@/components/LandingNavbar";
 import { SiteFooter } from "@/components/SiteFooter";
+import { JsonLd, buildBreadcrumbJsonLd, buildWebAppJsonLd } from "@/components/JsonLd";
 import { RencanaBelajarClient } from "./RencanaBelajarClient";
 import type { WeakTopicSignal } from "@/lib/study-plan";
 
 export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPublicMetadata({
+  path: "/rencana-belajar",
   title: "Rencana Belajar CPNS 30/45/60 Hari Otomatis",
   description:
-    "Susun jadwal belajar harian SKD CPNS 2026 selama 30, 45, atau 60 hari sesuai waktu luang dan topik terlemahmu, lengkap dengan tautan langsung ke materi, Sprint TIU, dan Tryout CAT.",
-  alternates: { canonical: "/rencana-belajar" },
-};
+    "Susun jadwal belajar harian SKD CPNS 2026 selama 30, 45, atau 60 hari sesuai waktu luang dan topik terlemahmu lengkap dengan materi & Tryout CAT.",
+});
 
 export default async function RencanaBelajarPage() {
   const user = await getSessionUser();
@@ -127,6 +129,20 @@ export default async function RencanaBelajarPage() {
 
   return (
     <div className="min-h-screen bg-[#FAF9F5] dark:bg-[#0C100F] text-[#101A17] dark:text-[#F2F7F4]">
+      <JsonLd
+        data={[
+          buildWebAppJsonLd({
+            name: "Rencana Belajar CPNS 30/45/60 Hari Otomatis",
+            description:
+              "Generator jadwal belajar harian SKD CPNS 2026 terstruktur yang terhubung ke materi, Sprint TIU, Kuis Harian, dan Tryout CAT.",
+            path: "/rencana-belajar",
+          }),
+          buildBreadcrumbJsonLd([
+            { name: "Beranda", path: "/" },
+            { name: "Rencana Belajar", path: "/rencana-belajar" },
+          ]),
+        ]}
+      />
       <LandingNavbar isLoggedIn={false} isAdmin={false} />
       <section className="bg-[#FCFBF8] dark:bg-[#101514] border-b border-[#E5E3DB] dark:border-[#25302C]">
         <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-7 sm:py-10">

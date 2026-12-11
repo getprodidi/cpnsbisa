@@ -1,6 +1,7 @@
 import React from "react";
 import Link from "next/link";
 import type { Metadata } from "next";
+import { buildPublicMetadata } from "@/lib/seo-meta";
 import { getSessionUser } from "@/lib/auth";
 import { getCasnFormasiStats, getCasnMajorOpportunity } from "@/lib/casn-formasi";
 import { LandingNavbar } from "@/components/LandingNavbar";
@@ -16,12 +17,12 @@ import { PeluangJurusanClient } from "./PeluangJurusanClient";
 
 export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPublicMetadata({
+  path: "/peluang-jurusan",
   title: "Cek Peluang Jurusan CPNS & CASN 2026",
   description:
-    "Pilih jurusan kuliah atau pendidikanmu untuk melihat jumlah formasi CASN 2026 yang terbuka, estimasi gaji tertinggi, dan instansi dengan kuota terbanyak secara real-time.",
-  alternates: { canonical: "/peluang-jurusan" },
-};
+    "Pilih jurusan kuliah atau pendidikanmu untuk cek jumlah formasi CPNS 2026 terbuka, estimasi gaji tertinggi, dan instansi berkuota terbesar live BKN.",
+});
 
 export default async function PeluangJurusanPage({
   searchParams,

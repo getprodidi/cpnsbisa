@@ -1,19 +1,36 @@
 import React from "react";
 import Link from "next/link";
 import type { Metadata } from "next";
+import { buildPublicMetadata } from "@/lib/seo-meta";
 import { CpnsLogoMark } from "@/components/Icons";
 import { ThemeToggle } from "@/components/ThemeToggle";
+import { JsonLd, buildBreadcrumbJsonLd } from "@/components/JsonLd";
 
-export const metadata: Metadata = {
-  title: "Kebijakan Privasi",
+export const metadata: Metadata = buildPublicMetadata({
+  path: "/kebijakan-privasi",
+  title: "Kebijakan Privasi Pengguna CPNSbisa!",
   description:
-    "Kebijakan Privasi CPNSbisa! mengenai pengumpulan, penggunaan, keamanan, dan penghapusan data peserta termasuk layanan Masuk dengan Google (Google OAuth).",
-  alternates: { canonical: "/kebijakan-privasi" },
-};
+    "Kebijakan Privasi CPNSbisa! mengenai pengumpulan, penggunaan, keamanan, dan penghapusan data peserta termasuk layanan Masuk dengan Google.",
+});
 
 export default function KebijakanPrivasiPage() {
   return (
     <div className="min-h-screen flex flex-col bg-[#FAF9F5] dark:bg-[#0C100F] text-[#101A17] dark:text-[#F2F7F4]">
+      <JsonLd
+        data={[
+          {
+            "@context": "https://schema.org",
+            "@type": "WebPage",
+            name: "Kebijakan Privasi CPNSbisa!",
+            url: "https://cpnsbisa.com/kebijakan-privasi",
+            inLanguage: "id-ID",
+          },
+          buildBreadcrumbJsonLd([
+            { name: "Beranda", path: "/" },
+            { name: "Kebijakan Privasi", path: "/kebijakan-privasi" },
+          ]),
+        ]}
+      />
       <header className="w-full bg-white dark:bg-[#131917] border-b border-[#E5E3DB] dark:border-[#25302C]">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
           <Link href="/" className="flex items-center gap-2.5 min-h-[44px] text-[#101A17] dark:text-[#F2F7F4]">

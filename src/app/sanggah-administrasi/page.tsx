@@ -1,5 +1,6 @@
 import React from "react";
 import type { Metadata } from "next";
+import { buildPublicMetadata } from "@/lib/seo-meta";
 import { getSessionUser } from "@/lib/auth";
 import { LandingNavbar } from "@/components/LandingNavbar";
 import { AppShell } from "@/components/AppShell";
@@ -15,12 +16,12 @@ import { SanggahClient } from "./SanggahClient";
 
 export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = {
-  title: "Cek Kelayakan & Generator Kalimat Sanggah Administrasi TMS CPNS 2026",
+export const metadata: Metadata = buildPublicMetadata({
+  path: "/sanggah-administrasi",
+  title: "Cek & Generator Sanggah TMS CPNS 2026",
   description:
-    "Cek apakah alasan TMS CPNS 2026 dari verifikator layak disanggah dan buat kalimat sanggah administrasi SSCASN yang baku, sopan, dan tepat sasaran untuk Masa Sanggah 9-11 Januari 2027.",
-  alternates: { canonical: "/sanggah-administrasi" },
-};
+    "Cek kelayakan alasan TMS CPNS 2026 dan buat kalimat sanggah administrasi SSCASN yang baku, sopan, dan tepat sasaran untuk Masa Sanggah BKN.",
+});
 
 const FAQS = [
   {

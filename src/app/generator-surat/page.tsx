@@ -1,6 +1,7 @@
 import React from "react";
 import Link from "next/link";
 import type { Metadata } from "next";
+import { buildPublicMetadata } from "@/lib/seo-meta";
 import { getSessionUser } from "@/lib/auth";
 import { AppShell } from "@/components/AppShell";
 import { LandingNavbar } from "@/components/LandingNavbar";
@@ -12,12 +13,12 @@ import { GeneratorSuratClient } from "./GeneratorSuratClient";
 
 export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = {
-  title: "Generator Surat Resmi Instansi & Pernyataan CPNS 2026 (PDF & Word)",
+export const metadata: Metadata = buildPublicMetadata({
+  path: "/generator-surat",
+  title: "Generator Surat Lamaran & Pernyataan CPNS 2026",
   description:
-    "Template resmi CPNS 2026 per instansi (BPK RI 9 Poin, Kejaksaan Jaksa 7 Poin, Kemendikdasmen Lampiran III), Draf Lamaran, Pernyataan 5 Poin BKN, dan direktori portal 23 instansi. 100% lokal di browser & siap e-Meterai bersih.",
-  alternates: { canonical: "/generator-surat" },
-};
+    "Buat Surat Lamaran dan Surat Pernyataan 5 Poin CPNS 2026 (PDF & Word) sesuai format BPK, Kejaksaan, Kemendikdasmen & 23 instansi siap e-Meterai.",
+});
 
 interface PageProps {
   searchParams: Promise<{ instansi?: string; jabatan?: string; lokasi?: string }>;
