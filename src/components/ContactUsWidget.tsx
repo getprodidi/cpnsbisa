@@ -35,6 +35,7 @@ export function ContactUsWidget() {
   // On dense interactive mobile workbench pages, hide floating trigger on narrow screens so it never obscures sliders or canvas tools
   const hideOnMobileWorkbench =
     pathname.startsWith("/alat-berkas") ||
+    pathname.startsWith("/cek-tms") ||
     pathname.startsWith("/kartu-target") ||
     pathname.startsWith("/generator-surat") ||
     pathname.startsWith("/sanggah-administrasi") ||

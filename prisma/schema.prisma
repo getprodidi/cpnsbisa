@@ -20,11 +20,13 @@ model User {
   registeredIp         String?
   lastLoginIp          String?
   chatMutedUntil       DateTime?
-  savedFormasiJson     String?
-  checklistJson        String?
-  emailVerifiedAt      DateTime?
-  createdAt            DateTime               @default(now())
-  updatedAt            DateTime               @updatedAt
+  savedFormasiJson      String?
+  checklistJson         String?
+  emailVerifiedAt       DateTime?
+  emailDigestEnabled    Boolean                @default(true)
+  emailDigestLastSentAt DateTime?
+  createdAt             DateTime               @default(now())
+  updatedAt             DateTime               @updatedAt
 
   attempts             ExamAttempt[]
   materialProgress     UserMaterialProgress[]
@@ -45,6 +47,7 @@ model User {
   studyRoomsHosted     StudyRoom[]            @relation("StudyRoomHost")
   studyRoomEntries     StudyRoomParticipant[]
   authEmailTokens      AuthEmailToken[]
+  wrongQuestionSrs     WrongQuestionSrs[]
 }
 
 model AuthEmailToken {
@@ -133,6 +136,7 @@ model Question {
   bookmarks   QuestionBookmark[]
   comments    QuestionComment[]
   reports     QuestionReport[]
+  srsEntries  WrongQuestionSrs[]
 
   @@index([packageId, orderNumber])
   @@index([topicId])
@@ -532,4 +536,22 @@ model StudyRoomParticipant {
   @@unique([roomId, userId])
   @@index([roomId, score, elapsedSec])
   @@index([userId, joinedAt])
+}
+
+model WrongQuestionSrs {
+  id                 String    @id @default(cuid())
+  userId             String
+  user               User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  questionId         String
+  question           Question  @relation(fields: [questionId], references: [id], onDelete: Cascade)
+  stage              Int       @default(0) // 0=due now, 1=H+1, 2=H+3, 3=H+7 (mastered)
+  consecutiveCorrect Int       @default(0)
+  reviewCount        Int       @default(0)
+  nextReviewAt       DateTime  @default(now())
+  lastReviewedAt     DateTime?
+  createdAt          DateTime  @default(now())
+  updatedAt          DateTime  @updatedAt
+
+  @@unique([userId, questionId])
+  @@index([userId, nextReviewAt])
 }

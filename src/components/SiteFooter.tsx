@@ -19,6 +19,7 @@ const FOOTER_GROUPS = [
     index: "02",
     heading: "Berkas Anti-TMS",
     links: [
+      { label: "Cek Risiko TMS 60 Detik", href: "/cek-tms" },
       { label: "Cek e-Meterai & Pasfoto", href: "/alat-berkas?tab=emeterai" },
       { label: "Generator Surat Resmi", href: "/generator-surat" },
       { label: "Sanggah Administrasi TMS", href: "/sanggah-administrasi" },

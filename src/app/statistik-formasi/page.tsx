@@ -8,6 +8,8 @@ import { AppShell } from "@/components/AppShell";
 import { InstansiLogo } from "@/components/InstansiLogo";
 import { BknPelamarBoard } from "@/components/BknPelamarBoard";
 import { GoogleOneClickBanner } from "@/components/GoogleOneClickBanner";
+import { PreSubmitToolsStrip } from "@/components/PreSubmitToolsStrip";
+import { GuestHotsPreviewWidget } from "@/components/GuestHotsPreviewWidget";
 import { SiteFooter } from "@/components/SiteFooter";
 
 export const dynamic = "force-dynamic";
@@ -112,13 +114,21 @@ export default async function StatistikFormasiPage({
         />
       )}
 
+      <PreSubmitToolsStrip />
+
       {/* High-traffic guest conversion banner (Statistik Formasi is #3 most visited page) */}
       {!user && (
-        <GoogleOneClickBanner
-          nextPath="/onboarding"
-          title="Sudah incar instansi dari statistik di atas? Simpan targetmu dalam 1 klik"
-          description="Masuk gratis dengan Google untuk mengunci target instansi & formasi SKB, unduh Kartu Target PNG otomatis, dan mulai latihan CAT SKD ber-timer."
-        />
+        <>
+          <GuestHotsPreviewWidget
+            nextPath="/tryouts/skd"
+            contextLabel="Sambil Cek Statistik Pelamar, Uji Dulu 3 Soal HOTS SKD 2026"
+          />
+          <GoogleOneClickBanner
+            nextPath="/onboarding"
+            title="Sudah incar instansi dari statistik di atas? Simpan targetmu dalam 1 klik"
+            description="Masuk gratis dengan Google untuk mengunci target instansi & formasi SKB, unduh Kartu Target PNG otomatis, dan mulai latihan CAT SKD ber-timer."
+          />
+        </>
       )}
 
       {/* Top 15 Gaji Tertinggi */}

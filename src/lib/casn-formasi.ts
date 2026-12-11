@@ -288,6 +288,8 @@ export const SKB_MATERIAL_SLUG_BY_FORMASI: Record<string, string> = {
   "koperasi-perdagangan-cukai": "skb-koperasi-perdagangan-cukai-kisi-kisi",
   "pertanian-perikanan-veteriner": "skb-pertanian-perikanan-veteriner-kisi-kisi",
   "penyuluh-kb-sosial": "skb-penyuluh-kb-sosial-kisi-kisi",
+  "penyuluh-hukum": "skb-penyuluh-hukum-kisi-kisi",
+  "pranata-laboratorium-pendidikan": "skb-pranata-lab-pendidikan-kisi-kisi",
 };
 
 function withMaterial(slug: string, label: string): {
@@ -358,9 +360,16 @@ export function matchRecommendedSkb(namaJabatan: string): {
   if (/statistisi|analis data ilmiah/.test(j)) {
     return withMaterial("statistisi", "SKB Statistisi & Asisten Statistisi");
   }
+  // 10b. Pranata Laboratorium Pendidikan (Kemdiktisaintek) - spesifik sebelum Dosen
+  if (/pranata laboratorium pendidikan|laboratorium pendidikan/.test(j)) {
+    return withMaterial(
+      "pranata-laboratorium-pendidikan",
+      "SKB Pranata Laboratorium Pendidikan (Kemdiktisaintek)"
+    );
+  }
   // 11. Dosen, Widyaiswara & Pendidik Tinggi
   if (
-    /dosen|widyaiswara|instruktur|teknologi pembelajaran|penilaian pendidikan|pengembang kurikulum|laboratorium pendidikan|pemanfaatan ilmu pengetahuan|perekayasa/.test(
+    /dosen|widyaiswara|instruktur|teknologi pembelajaran|penilaian pendidikan|pengembang kurikulum|pemanfaatan ilmu pengetahuan|perekayasa/.test(
       j
     )
   ) {

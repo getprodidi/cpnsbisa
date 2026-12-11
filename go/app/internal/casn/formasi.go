@@ -319,7 +319,9 @@ var skbMaterialSlugByFormasi = map[string]string{
 	"sdm-aparatur":                  "skb-sdm-aparatur-kisi-kisi",
 	"koperasi-perdagangan-cukai":    "skb-koperasi-perdagangan-cukai-kisi-kisi",
 	"pertanian-perikanan-veteriner": "skb-pertanian-perikanan-veteriner-kisi-kisi",
-	"penyuluh-kb-sosial":            "skb-penyuluh-kb-sosial-kisi-kisi",
+	"penyuluh-kb-sosial":              "skb-penyuluh-kb-sosial-kisi-kisi",
+	"penyuluh-hukum":                  "skb-penyuluh-hukum-kisi-kisi",
+	"pranata-laboratorium-pendidikan": "skb-pranata-lab-pendidikan-kisi-kisi",
 }
 
 type skbRule struct {
@@ -339,7 +341,8 @@ var skbRules = []skbRule{
 	{regexp.MustCompile(`\bbidan\b|kebidanan`), "bidan", "SKB Bidan"},
 	{regexp.MustCompile(`radiografer|apoteker|farmasi|laboratorium kesehatan|perekam medis|nutrisionis|\bgizi\b|fisioterapis|elektromedis|fisikawan medis|anestesi|transfusi darah|terapis gigi|teknisi gigi|okupasi terapis|operator laboratorium`), "penunjang-medis", "SKB Radiografer, Apoteker & Penunjang Medis"},
 	{regexp.MustCompile(`statistisi|analis data ilmiah`), "statistisi", "SKB Statistisi & Asisten Statistisi"},
-	{regexp.MustCompile(`dosen|widyaiswara|instruktur|teknologi pembelajaran|penilaian pendidikan|pengembang kurikulum|laboratorium pendidikan|pemanfaatan ilmu pengetahuan|perekayasa`), "dosen-pendidikan-tinggi", "SKB Dosen, Widyaiswara & Pendidik Tinggi"},
+	{regexp.MustCompile(`pranata laboratorium pendidikan|laboratorium pendidikan`), "pranata-laboratorium-pendidikan", "SKB Pranata Laboratorium Pendidikan (Kemdiktisaintek)"},
+	{regexp.MustCompile(`dosen|widyaiswara|instruktur|teknologi pembelajaran|penilaian pendidikan|pengembang kurikulum|pemanfaatan ilmu pengetahuan|perekayasa`), "dosen-pendidikan-tinggi", "SKB Dosen, Widyaiswara & Pendidik Tinggi"},
 	{regexp.MustCompile(`pranata komputer|informatika|sistem informasi|teknologi informasi|sandiman|siber|sistem intelijen`), "pranata-komputer", "SKB Pranata Komputer & TI"},
 	{regexp.MustCompile(`sumber daya manusia aparatur|sdm aparatur|konselor sdm|kompetensi asn|kepegawaian`), "sdm-aparatur", "SKB Analis & Pranata SDM Aparatur"},
 	{regexp.MustCompile(`koperasi|perdagangan|bea cukai|kena cukai|impor|ekspor|penera|metrologi|kewirausahaan|standardisasi`), "koperasi-perdagangan-cukai", "SKB Pengawas Koperasi, Perdagangan & Bea Cukai"},

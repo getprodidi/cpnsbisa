@@ -4,6 +4,7 @@ import { prisma } from "@/lib/prisma";
 import { getSessionUser } from "@/lib/auth";
 import { LandingNavbar } from "@/components/LandingNavbar";
 import { LandingHeroShowcase } from "@/components/LandingHeroShowcase";
+import { GuestHotsPreviewWidget } from "@/components/GuestHotsPreviewWidget";
 import { LandingHeroConsole, type LandingHeroBknRadar } from "@/components/LandingHeroConsole";
 import { LandingFerruleWalkthrough } from "@/components/LandingFerruleWalkthrough";
 import { LandingPwaInstallSection } from "@/components/LandingPwaInstallSection";
@@ -951,6 +952,13 @@ export default async function HomePage() {
             />
           </section>
 
+          {!user && (
+            <GuestHotsPreviewWidget
+              nextPath="/tryouts/skd"
+              contextLabel="Tantangan Cepat Tanpa Login • Cuplikan HOTS Ekstrem Seri 3"
+            />
+          )}
+
           {/* Supporting tools asymmetric 12-col Bento Grid (Parallax + Magic UI pattern) */}
           <section className="space-y-5">
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
@@ -1274,6 +1282,13 @@ export default async function HomePage() {
             <div className="rounded-2xl bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] overflow-hidden">
               <div className="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 divide-[#E5E3DB] dark:divide-[#25302C]">
                 {[
+                  {
+                    href: "/cek-tms",
+                    tag: "60 Detik + PNG",
+                    title: "Cek Risiko TMS Pra-Submit SSCASN",
+                    desc: "Audit 10 titik rawan TMS (prodi, akreditasi tanggal lulus, e-Meterai, PDF) plus unduh Kartu Siap Submit PNG.",
+                    cta: "Mulai audit TMS",
+                  },
                   {
                     href: "/kartu-target",
                     tag: "PNG Story & X",

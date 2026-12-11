@@ -11,6 +11,8 @@ import { LandingNavbar } from "@/components/LandingNavbar";
 import { AppShell } from "@/components/AppShell";
 import { GoogleOneClickBanner } from "@/components/GoogleOneClickBanner";
 import { SscasnCountdownBar } from "@/components/SscasnCountdownBar";
+import { PreSubmitToolsStrip } from "@/components/PreSubmitToolsStrip";
+import { GuestHotsPreviewWidget } from "@/components/GuestHotsPreviewWidget";
 import { SiteFooter } from "@/components/SiteFooter";
 import { JsonLd, buildBreadcrumbJsonLd, buildWebAppJsonLd } from "@/components/JsonLd";
 import { INSTANSI_SEO_LIST } from "@/lib/seo-catalog";
@@ -166,6 +168,7 @@ export default async function PublicFormasiPage({
             </div>
           </section>
           <SscasnCountdownBar isLoggedIn={true} contextInstansi={initialInstansi || user.targetInstansi || undefined} />
+          <PreSubmitToolsStrip contextInstansi={initialInstansi || user.targetInstansi || undefined} />
           {explorer}
         </div>
       </AppShell>
@@ -237,7 +240,13 @@ export default async function PublicFormasiPage({
 
       <main id="main-content" className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-6 pb-14 space-y-6">
         <SscasnCountdownBar isLoggedIn={false} contextInstansi={initialInstansi || undefined} />
+        <PreSubmitToolsStrip contextInstansi={initialInstansi || undefined} />
         {explorer}
+
+        <GuestHotsPreviewWidget
+          nextPath="/tryouts/skd"
+          contextLabel="Sudah Dapat Formasi Incaran? Uji Dulu 3 Soal HOTS SKD 2026"
+        />
 
         <GoogleOneClickBanner
           nextPath={

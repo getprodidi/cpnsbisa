@@ -49,6 +49,7 @@ func (h *Handler) Register(mux *http.ServeMux) {
 	mux.HandleFunc("/api/auth/google/callback", h.handleGoogleCallback)
 	mux.HandleFunc("/api/profile", h.handleProfile)
 	mux.HandleFunc("/api/user/sync", h.handleUserSync)
+	mux.HandleFunc("/api/email/unsubscribe", h.handleEmailUnsubscribe)
 }
 
 func sliceCap(s string, maxLen int) string {
@@ -428,6 +429,23 @@ func (h *Handler) handleProfile(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
+	emailDigestEnabled := true
+	if rawDigest, hasDigest := body["emailDigestEnabled"]; hasDigest {
+		if b, ok := rawDigest.(bool); ok {
+			emailDigestEnabled = b
+			digestInt := 0
+			if b {
+				digestInt = 1
+			}
+			_, _ = h.db.Exec(`UPDATE User SET emailDigestEnabled = ? WHERE id = ?`, digestInt, user.ID)
+		}
+	} else {
+		var curDigest int
+		if err := h.db.QueryRow(`SELECT emailDigestEnabled FROM User WHERE id = ?`, user.ID).Scan(&curDigest); err == nil {
+			emailDigestEnabled = curDigest != 0
+		}
+	}
+
 	httpx.WriteJSON(w, h.sec, http.StatusOK, map[string]any{
 		"user": map[string]any{
 			"id":                   user.ID,
@@ -436,6 +454,7 @@ func (h *Handler) handleProfile(w http.ResponseWriter, r *http.Request) {
 			"targetInstansi":       targetInstansi,
 			"targetFormasiId":      validFormasiID,
 			"dailyTargetQuestions": dailyTarget,
+			"emailDigestEnabled":   emailDigestEnabled,
 		},
 	}, map[string]string{"Cache-Control": "no-store", "Pragma": "no-cache"})
 }

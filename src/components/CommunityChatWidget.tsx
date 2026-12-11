@@ -925,6 +925,7 @@ export function CommunityChatWidget() {
               : "right-[64px] md:bottom-[74px] md:right-5"
           } z-40 ${
             pathname.startsWith("/alat-berkas") ||
+            pathname.startsWith("/cek-tms") ||
             pathname.startsWith("/kartu-target") ||
             pathname.startsWith("/generator-surat") ||
             pathname.startsWith("/sanggah-administrasi") ||

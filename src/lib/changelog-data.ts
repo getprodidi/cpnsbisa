@@ -11,6 +11,30 @@ export interface ReleaseItem {
 
 export const CHANGELOG_RELEASES: ReleaseItem[] = [
   {
+    version: "v3.4",
+    date: "Pembaruan Terbaru (11 Des 2026)",
+    title:
+      "Rilis Besar v3.4: Cek Risiko TMS 60 Detik + Kartu PNG, Mode Tampilan Klasik CAT BKN 1:1, Smart Spaced Repetition Soal Salah (H+1/H+3/H+7), SKB #24 Pranata Lab Pendidikan, Lencana Pejuang & Pengingat Email",
+    shortTitle:
+      "Cek Risiko TMS 60 Detik, Mode CAT BKN 1:1, Smart SRS Soal Salah, SKB #24 PLP & Lencana Pejuang",
+    badge: "Fitur Baru",
+    summary:
+      "Rilis besar v3.4 melengkapi alur pra-submit menjelang penutupan pendaftaran CPNS 2026 (21 Desember 2026) sekaligus mempersiapkan gelombang latihan CAT SKD menuju Februari 2027: audit 10 titik rawan TMS dalam 60 detik (/cek-tms) plus unduh Kartu Status PNG, jembatan alat anti-TMS & simulasi 3 soal HOTS tanpa login di halaman Formasi, paket SKB #24 Pranata Laboratorium Pendidikan (Kemdiktisaintek), sistem 8 Lencana Pejuang + pengingat email opt-in, Mode Tampilan Klasik CAT BKN 1:1 di ruang ujian, serta penjadwalan ulang otomatis Smart Spaced Repetition (H+1/H+3/H+7) di /drill/wrong.",
+    highlights: [
+      "Cek Risiko TMS 60 Detik / Audit Pra-Submit SSCASN (/cek-tms): periksa 10 titik paling rawan TMS (kesesuaian prodi ijazah, akreditasi tanggal kelulusan, IPK, usia, e-Meterai & TTD, redaksi surat 2026, format PDF, foto/KTP, syarat khusus, dan skema SKB) untuk mendapatkan skor kesiapan 0-100%, daftar merah perbaikan dengan tautan alat 1-klik, dan ekspor Kartu Status Siap Submit PNG (Story 9:16 & Feed/WA 4:5) 100% lokal di browser.",
+      "Jembatan Konversi Formasi & Cuplikan 3 Soal HOTS Tanpa Login (/formasi, /statistik-formasi, /peluang-jurusan, /): strip alat wajib pra-submit 21 Des, tombol 1-ketuk Urut Paling Sepi & tautan Radar Top 20 Sepi di /formasi, serta mini simulasi 3 soal HOTS 2026 (TWK, TIU Figural SVG, TKP) yang bisa langsung dicoba tanpa login.",
+      "Formasi SKB #24: Pranata Laboratorium Pendidikan Ahli Pertama (Kemdiktisaintek) lengkap dengan 15 soal HOTS & modul kisi-kisi ke-49 (PermenPANRB 7/2019, kategori peralatan 1-3, K3 & GHS/SDS 16 seksi, BSL 1-4, ISO/IEC 17025:2017, kalibrasi-verifikasi, dan limbah B3 PP 22/2021) memenuhi request peserta di /tryouts/skb.",
+      "Sistem 8 Lencana Pejuang & Pengingat Email Mingguan Opt-In (/dashboard & /profile): lencana pencapaian otomatis berbasis progres nyata (Akun Aman, Target Terkunci, Langkah Pertama, Tembus PG, Penakluk HOTS 2026, Pejuang Konsisten, Kuasai Kisi-Kisi, Petarung Arena) serta pengaturan pengingat email jadwal & Tryout Akbar yang bisa diaktifkan atau dimatikan 1-klik kapan saja.",
+      "Mode Tampilan Klasik CAT BKN 1:1 (/exam/[attemptId]) & Smart Spaced Repetition (/drill/wrong): beralih 1-klik antara tampilan modern CPNSbisa! dan tampilan biru-putih klasik CAT BKN (grid Hijau Dijawab, Merah Kosong, Kuning Ragu, Simpan & Lanjutkan), ditambah algoritma pengulangan berjarak otomatis H+1, H+3, dan H+7 untuk soal salah sampai dikuasai 2x benar beruntun.",
+    ],
+    links: [
+      { label: "Coba Cek Risiko TMS 60 Detik", href: "/cek-tms" },
+      { label: "Cari Formasi Paling Sepi", href: "/formasi" },
+      { label: "Latihan SKB Pranata Lab Pendidikan", href: "/tryouts/skb" },
+      { label: "Buka Smart SRS Soal Salah", href: "/drill/wrong" },
+    ],
+  },
+  {
     version: "v3.3",
     date: "Pembaruan Terbaru (11 Des 2026)",
     title:

@@ -1683,6 +1683,28 @@ export function FormasiExplorer({
               <option value="jabatan_asc">Abjad Nama Jabatan (A-Z)</option>
             </select>
 
+            {pelamarBoardRows.length > 0 && (
+              <button
+                type="button"
+                aria-pressed={sort === "ketat_asc"}
+                onClick={() => handleChangeSort(sort === "ketat_asc" ? "default" : "ketat_asc")}
+                className={`min-h-[44px] px-3.5 rounded-xl text-xs font-bold border transition-colors ${
+                  sort === "ketat_asc"
+                    ? "bg-[#117560] dark:bg-[#5EEAD4] border-[#117560] dark:border-[#5EEAD4] text-white dark:text-[#0C100F]"
+                    : "bg-[#EBF3EF] dark:bg-[#172420] border-[#C6DED4] dark:border-[#2A423A] text-[#0F6855] dark:text-[#7FD9C8] hover:border-[#117560] dark:hover:border-[#5EEAD4]"
+                }`}
+              >
+                {sort === "ketat_asc" ? "✓ Paling Longgar / Sepi" : "Urut Paling Sepi"}
+              </button>
+            )}
+
+            <Link
+              href="/formasi-sepi"
+              className="inline-flex items-center justify-center min-h-[44px] px-3.5 rounded-xl text-xs font-semibold border border-[#E5E3DB] dark:border-[#25302C] bg-[#FAF9F5] dark:bg-[#131917] text-[#3B4A45] dark:text-[#D8E2DD] hover:border-[#117560] transition-colors"
+            >
+              Radar Top 20 Sepi
+            </Link>
+
             <button
               type="button"
               onClick={handleToggleSavedMode}

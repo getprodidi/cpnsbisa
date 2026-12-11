@@ -146,6 +146,7 @@ export function AppShell({ user, mode, title, activeAdminTab, children }: AppShe
         { href: "/peluang-jurusan", label: "Peluang Jurusan", icon: <IconSearch className="w-5 h-5" /> },
         { href: "/statistik-formasi", label: "Statistik & Top Gaji", icon: <IconChart className="w-5 h-5" /> },
         { href: "/gaji-pns", label: "Kalkulator Gaji PNS", icon: <IconCalculator className="w-5 h-5" /> },
+        { href: "/cek-tms", label: "Cek Risiko TMS 60d", icon: <IconShield className="w-5 h-5" /> },
         { href: "/generator-surat", label: "Generator Surat SSCASN", icon: <IconBook className="w-5 h-5" /> },
         { href: "/checklist", label: "Checklist Berkas", icon: <IconBookmark className="w-5 h-5" /> },
         { href: "/alat-berkas", label: "Alat Berkas SSCASN", icon: <IconUpload className="w-5 h-5" /> },

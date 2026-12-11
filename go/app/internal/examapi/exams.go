@@ -59,6 +59,7 @@ func (h *Handler) Register(mux *http.ServeMux) {
 
 	mux.HandleFunc("/api/daily", h.handleDaily)
 	mux.HandleFunc("/api/drill/custom", h.handleDrillCustom)
+	mux.HandleFunc("/api/drill/wrong-srs", h.handleWrongSrs)
 	mux.HandleFunc("/api/diagnostik", h.handleDiagnostik)
 	mux.HandleFunc("/api/bookmarks", h.handleBookmarks)
 	mux.HandleFunc("/api/materials/{materialId}/progress", h.handleMaterialProgress)

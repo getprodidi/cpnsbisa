@@ -98,6 +98,29 @@ export function CatExamClient({
   const [scratchOpen, setScratchOpen] = useState(false);
   const [scratchText, setScratchText] = useState("");
 
+  // Authentic Classic BKN CAT 1:1 Skin Toggle (persisted locally)
+  const [bknClassic, setBknClassic] = useState(false);
+  useEffect(() => {
+    try {
+      if (window.localStorage.getItem("cpnsbisa_cat_bkn_classic_v1") === "1") {
+        setBknClassic(true);
+      }
+    } catch {
+      // ignore storage access errors
+    }
+  }, []);
+  const toggleBknClassic = useCallback(() => {
+    setBknClassic((prev) => {
+      const next = !prev;
+      try {
+        window.localStorage.setItem("cpnsbisa_cat_bkn_classic_v1", next ? "1" : "0");
+      } catch {
+        // ignore storage errors
+      }
+      return next;
+    });
+  }, []);
+
   // Strict Proctored BKN Mode states
   const [strictReady, setStrictReady] = useState(!strictMode);
   const [cameraStream, setCameraStream] = useState<MediaStream | null>(null);
@@ -704,15 +727,31 @@ export function CatExamClient({
   }
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#FAF9F5] dark:bg-[#0C100F] text-[#101A17] dark:text-[#F2F7F4]">
+    <div
+      className={`min-h-screen flex flex-col ${
+        bknClassic
+          ? "bg-[#E8EEF5] text-[#111827]"
+          : "bg-[#FAF9F5] dark:bg-[#0C100F] text-[#101A17] dark:text-[#F2F7F4]"
+      }`}
+    >
       {/* Sticky Exam Topbar with subtle 2px completion progress bar */}
-      <header className="sticky top-0 z-30 bg-white dark:bg-[#131917] border-b border-[#E5E3DB] dark:border-[#25302C] px-3 sm:px-6 py-2 md:py-0 md:h-16 flex flex-col md:flex-row md:items-center md:justify-between gap-2 md:gap-3">
+      <header
+        className={`sticky top-0 z-30 px-3 sm:px-6 py-2 md:py-0 md:h-16 flex flex-col md:flex-row md:items-center md:justify-between gap-2 md:gap-3 ${
+          bknClassic
+            ? "bg-[#0B3B6E] text-white border-b-4 border-[#F59E0B] shadow-sm"
+            : "bg-white dark:bg-[#131917] border-b border-[#E5E3DB] dark:border-[#25302C]"
+        }`}
+      >
         <div
           aria-hidden="true"
-          className="absolute bottom-0 left-0 right-0 h-[2px] bg-[#F3F2EC] dark:bg-[#1B2320]"
+          className={`absolute bottom-0 left-0 right-0 h-[2px] ${
+            bknClassic ? "bg-[#164E8A]" : "bg-[#F3F2EC] dark:bg-[#1B2320]"
+          }`}
         >
           <div
-            className="h-full bg-[#117560] dark:bg-[#6EE0CC] transition-all duration-300"
+            className={`h-full transition-all duration-300 ${
+              bknClassic ? "bg-[#FDE047]" : "bg-[#117560] dark:bg-[#6EE0CC]"
+            }`}
             style={{
               width: `${questions.length > 0 ? Math.round((answeredCount / questions.length) * 100) : 0}%`,
             }}
@@ -720,11 +759,29 @@ export function CatExamClient({
         </div>
         <div className="flex items-center justify-between gap-2 min-w-0 w-full md:w-auto md:flex-1">
           <div className="flex items-center gap-2.5 min-w-0 flex-1">
-            <CpnsLogoMark className="w-7 h-7 sm:w-8 sm:h-8 text-[#117560] dark:text-[#6EE0CC] shrink-0" />
+            <CpnsLogoMark
+              surface={bknClassic ? "dark" : undefined}
+              className={`w-7 h-7 sm:w-8 sm:h-8 shrink-0 ${
+                bknClassic ? "text-[#FDE047]" : "text-[#117560] dark:text-[#6EE0CC]"
+              }`}
+            />
             <div className="min-w-0 flex-1">
-              <h1 className="text-sm sm:text-base font-bold truncate">{packageTitle}</h1>
-              <p className="text-xs text-[#525E59] dark:text-[#9FB2AA] truncate">
-                Simulasi CAT CPNSbisa! (Percobaan #{attemptNumber})
+              <div className="flex items-center gap-2 min-w-0">
+                <h1 className="text-sm sm:text-base font-bold truncate">{packageTitle}</h1>
+                {bknClassic && (
+                  <span className="hidden sm:inline-block px-2 py-0.5 rounded bg-[#F59E0B] text-[#111827] font-mono text-[10px] font-extrabold uppercase shrink-0">
+                    CAT BKN 1:1
+                  </span>
+                )}
+              </div>
+              <p
+                className={`text-xs truncate ${
+                  bknClassic ? "text-[#DBEAFE]" : "text-[#525E59] dark:text-[#9FB2AA]"
+                }`}
+              >
+                {bknClassic
+                  ? `Mode Tampilan Klasik CAT BKN (Percobaan #${attemptNumber})`
+                  : `Simulasi CAT CPNSbisa! (Percobaan #${attemptNumber})`}
               </p>
             </div>
           </div>
@@ -766,13 +823,31 @@ export function CatExamClient({
           )}
           <button
             type="button"
+            onClick={toggleBknClassic}
+            aria-pressed={bknClassic}
+            title="Beralih antara tampilan modern CPNSbisa! dan tampilan klasik CAT BKN"
+            className={`inline-flex items-center justify-center min-h-[44px] px-2.5 sm:px-3 rounded-lg border text-xs font-bold transition-colors whitespace-nowrap ${
+              bknClassic
+                ? "bg-[#F59E0B] border-[#F59E0B] text-[#111827] hover:bg-[#FBBF24]"
+                : "border-[#E5E3DB] dark:border-[#25302C] bg-[#FAF9F5] dark:bg-[#1B2320] text-[#101A17] dark:text-[#F2F7F4] hover:border-[#1D4ED8]"
+            }`}
+          >
+            <span className="sm:hidden">{bknClassic ? "Modern" : "BKN"}</span>
+            <span className="hidden sm:inline">{bknClassic ? "Mode Modern" : "Mode CAT BKN"}</span>
+          </button>
+          <button
+            type="button"
             onClick={() => setScratchOpen((v) => !v)}
             aria-expanded={scratchOpen}
             aria-controls="cat-scratchpad-panel"
             className={`inline-flex items-center justify-center gap-1.5 min-h-[44px] px-2.5 sm:px-3 rounded-lg border text-xs font-bold transition-colors whitespace-nowrap ${
               scratchOpen
-                ? "bg-[#117560] border-[#117560] text-white"
-                : "border-[#E5E3DB] dark:border-[#25302C] hover:border-[#117560]"
+                ? bknClassic
+                  ? "bg-white border-white text-[#0B3B6E]"
+                  : "bg-[#117560] border-[#117560] text-white"
+                : bknClassic
+                  ? "border-[#4B7BB0] bg-[#164E8A] text-white hover:bg-[#1E5E9F]"
+                  : "border-[#E5E3DB] dark:border-[#25302C] hover:border-[#117560]"
             }`}
           >
             <IconExam className="w-4 h-4 shrink-0" />
@@ -783,7 +858,11 @@ export function CatExamClient({
             <button
               type="button"
               onClick={toggleFullscreen}
-              className="hidden lg:inline-flex items-center justify-center min-h-[44px] px-3 rounded-lg border border-[#E5E3DB] dark:border-[#25302C] text-xs font-semibold hover:border-[#117560] whitespace-nowrap"
+              className={`hidden lg:inline-flex items-center justify-center min-h-[44px] px-3 rounded-lg border text-xs font-semibold whitespace-nowrap ${
+                bknClassic
+                  ? "border-[#4B7BB0] bg-[#164E8A] text-white hover:bg-[#1E5E9F]"
+                  : "border-[#E5E3DB] dark:border-[#25302C] hover:border-[#117560]"
+              }`}
             >
               {isFullscreen ? "Keluar Fullscreen" : "Layar Penuh"}
             </button>
@@ -792,23 +871,37 @@ export function CatExamClient({
             aria-live="off"
             className={`inline-flex items-center gap-1.5 min-h-[44px] px-2.5 sm:px-3 rounded-lg border font-mono text-xs sm:text-base font-bold tabular-nums shrink-0 ${
               secondsLeft <= 600
-                ? "bg-rose-50 dark:bg-rose-950/50 border-rose-300 dark:border-rose-700 text-rose-700 dark:text-rose-300"
-                : "bg-[#F3F2EC] dark:bg-[#1B2320] border-[#E5E3DB] dark:border-[#25302C] text-[#101A17] dark:text-[#F2F7F4]"
+                ? "bg-rose-600 border-rose-400 text-white"
+                : bknClassic
+                  ? "bg-[#062240] border-[#3B82F6] text-[#FDE047]"
+                  : "bg-[#F3F2EC] dark:bg-[#1B2320] border-[#E5E3DB] dark:border-[#25302C] text-[#101A17] dark:text-[#F2F7F4]"
             }`}
           >
-            <IconClock className="w-4 h-4 text-[#117560] dark:text-[#6EE0CC] shrink-0" />
+            <IconClock
+              className={`w-4 h-4 shrink-0 ${
+                secondsLeft <= 600
+                  ? "text-white"
+                  : bknClassic
+                    ? "text-[#FDE047]"
+                    : "text-[#117560] dark:text-[#6EE0CC]"
+              }`}
+            />
             <span>
               {hh}:{mm}:{ss}
             </span>
           </div>
-          <ThemeToggle compact />
+          {!bknClassic && <ThemeToggle compact />}
           <button
             type="button"
             onClick={() => {
               setReviewTab(emptyCount > 0 ? "empty" : flaggedCount > 0 ? "flagged" : "all");
               setConfirmOpen(true);
             }}
-            className="min-h-[44px] px-3 sm:px-3.5 rounded-lg bg-[#117560] hover:bg-[#0D5D4C] text-white text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap shrink-0"
+            className={`min-h-[44px] px-3 sm:px-3.5 rounded-lg text-white text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap shrink-0 ${
+              bknClassic
+                ? "bg-[#DC2626] hover:bg-[#B91C1C]"
+                : "bg-[#117560] hover:bg-[#0D5D4C]"
+            }`}
           >
             <span className="sm:hidden">Selesai</span>
             <span className="hidden sm:inline">Selesai Ujian</span>
@@ -827,20 +920,68 @@ export function CatExamClient({
         </div>
       )}
 
+      {/* Classic BKN Live Summary Strip */}
+      {bknClassic && (
+        <div className="bg-white border-b border-[#CBD5E1] px-4 py-2">
+          <div className="max-w-[1600px] mx-auto flex flex-wrap items-center justify-between gap-2 text-xs font-bold">
+            <div className="flex flex-wrap items-center gap-3 sm:gap-5 tabular-nums">
+              <span className="text-[#0B3B6E]">Total Soal: {questions.length}</span>
+              <span className="inline-flex items-center gap-1.5 text-[#15803D]">
+                <span className="w-2.5 h-2.5 rounded-xs bg-[#15803D]" aria-hidden="true" />
+                Dijawab: {answeredCount}
+              </span>
+              <span className="inline-flex items-center gap-1.5 text-[#DC2626]">
+                <span className="w-2.5 h-2.5 rounded-xs bg-[#DC2626]" aria-hidden="true" />
+                Belum Dijawab: {emptyCount}
+              </span>
+              <span className="inline-flex items-center gap-1.5 text-[#B45309]">
+                <span className="w-2.5 h-2.5 rounded-xs bg-[#D97706]" aria-hidden="true" />
+                Ragu-ragu: {flaggedCount}
+              </span>
+            </div>
+            <span className="text-[11px] font-semibold text-[#475569]">
+              Subtes aktif: {currentQuestion.subtestCode} ({currentQuestion.topicName})
+            </span>
+          </div>
+        </div>
+      )}
+
       {/* Exam Workspace (1-col Mobile + drawer, 7+5 Tablet, 8+4 Desktop & 1920x1080) */}
       <main id="main-content" className="flex-1 max-w-[1600px] w-full mx-auto p-3.5 sm:p-6 xl:px-8 grid grid-cols-1 md:grid-cols-12 gap-5">
         {/* Left: Question Panel */}
-        <section className="md:col-span-7 lg:col-span-8 bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] rounded-2xl p-4 sm:p-6 xl:p-8 flex flex-col justify-between gap-6">
+        <section
+          className={`md:col-span-7 lg:col-span-8 flex flex-col justify-between gap-6 ${
+            bknClassic
+              ? "bg-white border-2 border-[#CBD5E1] rounded-md p-4 sm:p-6 shadow-xs"
+              : "bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] rounded-2xl p-4 sm:p-6 xl:p-8"
+          }`}
+        >
           <div className="space-y-5">
-            <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-[#E5E3DB] dark:border-[#25302C]">
+            <div
+              className={`flex flex-wrap items-center justify-between gap-2 ${
+                bknClassic
+                  ? "-mx-4 -mt-4 sm:-mx-6 sm:-mt-6 px-4 sm:px-6 py-3 bg-[#1E4E8C] text-white rounded-t-sm"
+                  : "pb-4 border-b border-[#E5E3DB] dark:border-[#25302C]"
+              }`}
+            >
               <div className="flex flex-wrap items-center gap-2">
                 <span className="text-sm font-extrabold">
                   Soal No. {currentQuestion.orderNumber} dari {questions.length}
                 </span>
-                <span className="px-2.5 py-0.5 rounded-md bg-[#EBF3EF] dark:bg-[#172420] text-[#0F6855] dark:text-[#7FD9C8] text-xs font-bold">
+                <span
+                  className={`px-2.5 py-0.5 rounded-md text-xs font-bold ${
+                    bknClassic
+                      ? "bg-[#FDE047] text-[#111827]"
+                      : "bg-[#EBF3EF] dark:bg-[#172420] text-[#0F6855] dark:text-[#7FD9C8]"
+                  }`}
+                >
                   {currentQuestion.subtestCode}
                 </span>
-                <span className="text-xs text-[#525E59] dark:text-[#9FB2AA]">
+                <span
+                  className={`text-xs ${
+                    bknClassic ? "text-[#DBEAFE]" : "text-[#525E59] dark:text-[#9FB2AA]"
+                  }`}
+                >
                   {currentQuestion.topicName}
                 </span>
               </div>
@@ -848,11 +989,19 @@ export function CatExamClient({
                 <button
                   type="button"
                   onClick={() => setMobileNavOpen(true)}
-                  className="md:hidden min-h-[44px] px-3.5 rounded-lg bg-[#EBF3EF] dark:bg-[#172420] text-[#0F6855] dark:text-[#5EEAD4] text-xs font-bold"
+                  className={`md:hidden min-h-[44px] px-3.5 rounded-lg text-xs font-bold ${
+                    bknClassic
+                      ? "bg-white text-[#0B3B6E]"
+                      : "bg-[#EBF3EF] dark:bg-[#172420] text-[#0F6855] dark:text-[#5EEAD4]"
+                  }`}
                 >
                   Nomor ({answeredCount}/{questions.length})
                 </button>
-                <span className="text-xs font-medium text-[#3B4A45] dark:text-[#9FB2AA]">
+                <span
+                  className={`text-xs font-medium ${
+                    bknClassic ? "text-[#DBEAFE]" : "text-[#3B4A45] dark:text-[#9FB2AA]"
+                  }`}
+                >
                   {saveState === "saving"
                     ? "Menyimpan..."
                     : saveState === "offline"
@@ -864,7 +1013,9 @@ export function CatExamClient({
 
             <QuestionStem
               content={currentQuestion.content}
-              textClassName="text-base xl:text-lg leading-relaxed font-medium text-[#101A17] dark:text-slate-100 whitespace-pre-line"
+              textClassName={`text-base xl:text-lg leading-relaxed font-medium whitespace-pre-line ${
+                bknClassic ? "text-[#111827]" : "text-[#101A17] dark:text-slate-100"
+              }`}
             />
 
             {(() => {
@@ -885,8 +1036,12 @@ export function CatExamClient({
                           onClick={() => handleSelectOption(opt.id)}
                           className={`p-2.5 rounded-xl border transition-all cursor-pointer ${
                             selected
-                              ? "border-[#117560] bg-[#EBF3EF] dark:bg-[#172420] ring-2 ring-[#117560]"
-                              : "border-[#E5E3DB] dark:border-[#25302C] bg-white dark:bg-[#131917] hover:border-[#117560]"
+                              ? bknClassic
+                                ? "border-[#1D4ED8] bg-[#EFF6FF] ring-2 ring-[#1D4ED8]"
+                                : "border-[#117560] bg-[#EBF3EF] dark:bg-[#172420] ring-2 ring-[#117560]"
+                              : bknClassic
+                                ? "border-[#CBD5E1] bg-white hover:border-[#1D4ED8]"
+                                : "border-[#E5E3DB] dark:border-[#25302C] bg-white dark:bg-[#131917] hover:border-[#117560]"
                           }`}
                         >
                           <VisualOptionContent
@@ -913,17 +1068,25 @@ export function CatExamClient({
                         role="radio"
                         aria-checked={selected}
                         onClick={() => handleSelectOption(opt.id)}
-                        className={`w-full text-left min-h-[52px] px-4 py-3 rounded-xl border flex items-start gap-3 transition-colors ${
-                          selected
-                            ? "border-[#117560] bg-[#EBF3EF] dark:bg-[#172420] ring-1 ring-[#117560]"
-                            : "border-[#E5E3DB] dark:border-[#25302C] bg-white dark:bg-[#131917] hover:border-[#117560]"
+                        className={`w-full text-left min-h-[52px] px-4 py-3 border flex items-start gap-3 transition-colors ${
+                          bknClassic
+                            ? selected
+                              ? "rounded-md border-[#1D4ED8] bg-[#EFF6FF] ring-1 ring-[#1D4ED8] text-[#0F172A]"
+                              : "rounded-md border-[#CBD5E1] bg-white hover:bg-[#F8FAFC] hover:border-[#1D4ED8] text-[#111827]"
+                            : selected
+                              ? "rounded-xl border-[#117560] bg-[#EBF3EF] dark:bg-[#172420] ring-1 ring-[#117560]"
+                              : "rounded-xl border-[#E5E3DB] dark:border-[#25302C] bg-white dark:bg-[#131917] hover:border-[#117560]"
                         }`}
                       >
                         <span
-                          className={`w-7 h-7 rounded-lg flex items-center justify-center text-xs font-bold shrink-0 ${
-                            selected
-                              ? "bg-[#117560] text-white"
-                              : "bg-[#F3F2EC] dark:bg-[#1B2320] border border-[#E5E3DB] dark:border-[#25302C]"
+                          className={`w-7 h-7 flex items-center justify-center text-xs font-bold shrink-0 ${
+                            bknClassic
+                              ? selected
+                                ? "rounded-full bg-[#1D4ED8] text-white"
+                                : "rounded-full bg-[#F1F5F9] border border-[#94A3B8] text-[#1E293B]"
+                              : selected
+                                ? "rounded-lg bg-[#117560] text-white"
+                                : "rounded-lg bg-[#F3F2EC] dark:bg-[#1B2320] border border-[#E5E3DB] dark:border-[#25302C]"
                           }`}
                         >
                           {opt.label}
@@ -937,7 +1100,11 @@ export function CatExamClient({
             })()}
           </div>
 
-          <div className="pt-4 border-t border-[#E5E3DB] dark:border-[#25302C] flex flex-col sm:flex-row sm:flex-wrap sm:items-center sm:justify-between gap-2.5">
+          <div
+            className={`pt-4 border-t flex flex-col sm:flex-row sm:flex-wrap sm:items-center sm:justify-between gap-2.5 ${
+              bknClassic ? "border-[#CBD5E1]" : "border-[#E5E3DB] dark:border-[#25302C]"
+            }`}
+          >
             {/* Utility tools row on mobile; inline group on sm+ */}
             <div className="flex flex-wrap items-center gap-2 sm:order-2">
               <button
@@ -945,7 +1112,11 @@ export function CatExamClient({
                 disabled={undoStack.length === 0}
                 onClick={handleUndo}
                 title="Kembalikan perubahan jawaban terakhir (Ctrl+Z atau U)"
-                className="flex-1 sm:flex-none inline-flex items-center justify-center min-h-[44px] px-3.5 rounded-xl border border-[#E5E3DB] dark:border-[#25302C] bg-white dark:bg-[#1B2320] text-[#101A17] dark:text-slate-100 hover:border-[#117560] active:bg-[#F3F2EC] dark:active:bg-[#1E312B] disabled:opacity-45 text-xs sm:text-sm font-semibold transition-colors"
+                className={`flex-1 sm:flex-none inline-flex items-center justify-center min-h-[44px] px-3.5 border disabled:opacity-45 text-xs sm:text-sm font-semibold transition-colors ${
+                  bknClassic
+                    ? "rounded-md border-[#CBD5E1] bg-[#F8FAFC] text-[#1E293B] hover:border-[#1D4ED8]"
+                    : "rounded-xl border-[#E5E3DB] dark:border-[#25302C] bg-white dark:bg-[#1B2320] text-[#101A17] dark:text-slate-100 hover:border-[#117560] active:bg-[#F3F2EC] dark:active:bg-[#1E312B]"
+                }`}
               >
                 Undo{undoStack.length > 0 ? ` (${undoStack.length})` : ""}
               </button>
@@ -955,7 +1126,11 @@ export function CatExamClient({
                   type="button"
                   onClick={handleClearOption}
                   title="Kosongkan pilihan pada soal ini (Backspace)"
-                  className="flex-1 sm:flex-none inline-flex items-center justify-center min-h-[44px] px-3.5 rounded-xl border border-[#E5E3DB] dark:border-[#25302C] bg-white dark:bg-[#1B2320] text-[#3B4A45] dark:text-slate-300 hover:border-rose-400 hover:text-[#B91C1C] dark:hover:text-[#F87171] active:bg-rose-50 dark:active:bg-rose-950/40 text-xs sm:text-sm font-semibold transition-colors"
+                  className={`flex-1 sm:flex-none inline-flex items-center justify-center min-h-[44px] px-3.5 border text-xs sm:text-sm font-semibold transition-colors ${
+                    bknClassic
+                      ? "rounded-md border-[#CBD5E1] bg-white text-[#475569] hover:border-[#DC2626] hover:text-[#DC2626]"
+                      : "rounded-xl border-[#E5E3DB] dark:border-[#25302C] bg-white dark:bg-[#1B2320] text-[#3B4A45] dark:text-slate-300 hover:border-rose-400 hover:text-[#B91C1C] dark:hover:text-[#F87171] active:bg-rose-50 dark:active:bg-rose-950/40"
+                  }`}
                 >
                   Kosongkan
                 </button>
@@ -965,10 +1140,14 @@ export function CatExamClient({
                 type="button"
                 onClick={handleToggleFlag}
                 aria-pressed={currentState.isFlagged}
-                className={`flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 min-h-[44px] px-3.5 sm:px-4 rounded-xl border text-xs sm:text-sm font-semibold transition-colors active:scale-[0.99] ${
-                  currentState.isFlagged
-                    ? "bg-[#FEF3C7] dark:bg-amber-950/60 border-amber-400 text-[#92400E] dark:text-[#FACC15]"
-                    : "border-[#E5E3DB] dark:border-[#25302C] hover:border-amber-400"
+                className={`flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 min-h-[44px] px-3.5 sm:px-4 border text-xs sm:text-sm font-semibold transition-colors active:scale-[0.99] ${
+                  bknClassic
+                    ? currentState.isFlagged
+                      ? "rounded-md bg-[#D97706] border-[#D97706] text-white"
+                      : "rounded-md bg-[#FEF3C7] border-[#F59E0B] text-[#92400E] hover:bg-[#FDE68A]"
+                    : currentState.isFlagged
+                      ? "rounded-xl bg-[#FEF3C7] dark:bg-amber-950/60 border-amber-400 text-[#92400E] dark:text-[#FACC15]"
+                      : "rounded-xl border-[#E5E3DB] dark:border-[#25302C] hover:border-amber-400"
                 }`}
               >
                 <IconFlag aria-hidden="true" className="w-4 h-4 shrink-0" />
@@ -982,7 +1161,11 @@ export function CatExamClient({
                 type="button"
                 disabled={currentIdx === 0}
                 onClick={() => setCurrentIdx((i) => Math.max(0, i - 1))}
-                className="sm:order-1 inline-flex items-center justify-center min-h-[46px] sm:min-h-[44px] px-4 rounded-xl border border-[#E5E3DB] dark:border-[#25302C] bg-white dark:bg-[#1B2320] hover:border-[#117560] active:bg-[#F3F2EC] dark:active:bg-[#1E312B] disabled:opacity-45 text-sm font-semibold transition-colors"
+                className={`sm:order-1 inline-flex items-center justify-center min-h-[46px] sm:min-h-[44px] px-4 border disabled:opacity-45 text-sm font-semibold transition-colors ${
+                  bknClassic
+                    ? "rounded-md border-[#CBD5E1] bg-[#F8FAFC] text-[#1E293B] hover:border-[#1D4ED8]"
+                    : "rounded-xl border-[#E5E3DB] dark:border-[#25302C] bg-white dark:bg-[#1B2320] hover:border-[#117560] active:bg-[#F3F2EC] dark:active:bg-[#1E312B]"
+                }`}
               >
                 Sebelumnya
               </button>
@@ -991,9 +1174,17 @@ export function CatExamClient({
                 <button
                   type="button"
                   onClick={() => setCurrentIdx((i) => Math.min(questions.length - 1, i + 1))}
-                  className="sm:order-3 inline-flex items-center justify-center min-h-[46px] sm:min-h-[44px] px-4 sm:px-5 rounded-xl bg-[#117560] hover:bg-[#0D5D4C] active:bg-[#0D5D4C] active:scale-[0.99] text-white text-sm font-semibold transition-all"
+                  className={`sm:order-3 inline-flex items-center justify-center min-h-[46px] sm:min-h-[44px] px-4 sm:px-5 text-white text-sm font-semibold transition-all ${
+                    bknClassic
+                      ? "rounded-md bg-[#1D4ED8] hover:bg-[#1E40AF]"
+                      : "rounded-xl bg-[#117560] hover:bg-[#0D5D4C] active:bg-[#0D5D4C] active:scale-[0.99]"
+                  }`}
                 >
-                  Simpan &amp; Lanjut
+                  {bknClassic
+                    ? currentState.selectedOptionId
+                      ? "Simpan dan Lanjutkan"
+                      : "Lewatkan Soal Ini"
+                    : "Simpan & Lanjut"}
                 </button>
               ) : (
                 <button
@@ -1002,7 +1193,11 @@ export function CatExamClient({
                     setReviewTab(emptyCount > 0 ? "empty" : flaggedCount > 0 ? "flagged" : "all");
                     setConfirmOpen(true);
                   }}
-                  className="sm:order-3 inline-flex items-center justify-center min-h-[46px] sm:min-h-[44px] px-4 sm:px-5 rounded-xl bg-[#15803D] hover:bg-green-800 active:bg-green-900 active:scale-[0.99] text-white text-sm font-semibold transition-all"
+                  className={`sm:order-3 inline-flex items-center justify-center min-h-[46px] sm:min-h-[44px] px-4 sm:px-5 text-white text-sm font-semibold transition-all ${
+                    bknClassic
+                      ? "rounded-md bg-[#15803D] hover:bg-green-800"
+                      : "rounded-xl bg-[#15803D] hover:bg-green-800 active:bg-green-900 active:scale-[0.99]"
+                  }`}
                 >
                   Review &amp; Selesai
                 </button>
@@ -1012,44 +1207,96 @@ export function CatExamClient({
         </section>
 
         {/* Right: Navigation Grid (visible on Tablet md+ and Desktop; drawer on Mobile) */}
-        <aside className="hidden md:block md:col-span-5 lg:col-span-4 bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] rounded-2xl p-5 space-y-5 h-fit sticky top-20">
+        <aside
+          className={`hidden md:block md:col-span-5 lg:col-span-4 p-5 space-y-5 h-fit sticky top-20 ${
+            bknClassic
+              ? "bg-white border-2 border-[#CBD5E1] rounded-md shadow-xs"
+              : "bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] rounded-2xl"
+          }`}
+        >
           <div className="grid grid-cols-3 gap-2 text-center">
-            <div className="p-2.5 rounded-xl bg-[#E0F2FE] dark:bg-sky-950/50">
-              <p className="text-lg font-extrabold tabular-nums text-[#0369A1] dark:text-[#38BDF8]">
+            <div
+              className={`p-2.5 rounded-xl ${
+                bknClassic ? "bg-[#DCFCE7] border border-[#86EFAC]" : "bg-[#E0F2FE] dark:bg-sky-950/50"
+              }`}
+            >
+              <p
+                className={`text-lg font-extrabold tabular-nums ${
+                  bknClassic ? "text-[#15803D]" : "text-[#0369A1] dark:text-[#38BDF8]"
+                }`}
+              >
                 {answeredCount}
               </p>
-              <p className="text-xs font-medium text-[#0369A1] dark:text-[#38BDF8]">Dijawab</p>
+              <p
+                className={`text-xs font-medium ${
+                  bknClassic ? "text-[#15803D]" : "text-[#0369A1] dark:text-[#38BDF8]"
+                }`}
+              >
+                Dijawab
+              </p>
             </div>
-            <div className="p-2.5 rounded-xl bg-[#FEF3C7] dark:bg-amber-950/40">
+            <div
+              className={`p-2.5 rounded-xl ${
+                bknClassic ? "bg-[#FEF3C7] border border-[#FCD34D]" : "bg-[#FEF3C7] dark:bg-amber-950/40"
+              }`}
+            >
               <p className="text-lg font-extrabold tabular-nums text-[#92400E] dark:text-[#FACC15]">
                 {flaggedCount}
               </p>
               <p className="text-xs font-medium text-[#92400E] dark:text-[#FACC15]">Ragu</p>
             </div>
-            <div className="p-2.5 rounded-xl bg-[#F3F2EC] dark:bg-[#1B2320]">
-              <p className="text-lg font-extrabold tabular-nums text-[#3B4A45] dark:text-[#9FB2AA]">
+            <div
+              className={`p-2.5 rounded-xl ${
+                bknClassic ? "bg-[#FEE2E2] border border-[#FCA5A5]" : "bg-[#F3F2EC] dark:bg-[#1B2320]"
+              }`}
+            >
+              <p
+                className={`text-lg font-extrabold tabular-nums ${
+                  bknClassic ? "text-[#DC2626]" : "text-[#3B4A45] dark:text-[#9FB2AA]"
+                }`}
+              >
                 {emptyCount}
               </p>
-              <p className="text-xs font-medium text-[#3B4A45] dark:text-[#9FB2AA]">Kosong</p>
+              <p
+                className={`text-xs font-medium ${
+                  bknClassic ? "text-[#DC2626]" : "text-[#3B4A45] dark:text-[#9FB2AA]"
+                }`}
+              >
+                Kosong
+              </p>
             </div>
           </div>
 
           <div>
-            <h2 className="text-sm font-bold mb-3">Navigasi Nomor Soal ({questions.length} soal)</h2>
-            <div className="grid grid-cols-5 sm:grid-cols-6 lg:grid-cols-5 gap-2 max-h-[380px] overflow-y-auto pr-1">
+            <h2 className="text-sm font-bold mb-3">
+              Navigasi Nomor Soal ({questions.length} soal)
+            </h2>
+            <div
+              className={`grid gap-1.5 max-h-[380px] overflow-y-auto pr-1 ${
+                bknClassic
+                  ? "grid-cols-5 lg:grid-cols-6 xl:grid-cols-7"
+                  : "grid-cols-5 sm:grid-cols-6 lg:grid-cols-5 gap-2"
+              }`}
+            >
               {questions.map((q, idx) => {
                 const st = answers[q.id];
-                let styleCls =
-                  "bg-[#F3F2EC] dark:bg-[#1B2320] border-[#E5E3DB] dark:border-[#25302C] text-[#101A17] dark:text-slate-200";
+                let styleCls = bknClassic
+                  ? "bg-[#DC2626] border-[#B91C1C] text-white"
+                  : "bg-[#F3F2EC] dark:bg-[#1B2320] border-[#E5E3DB] dark:border-[#25302C] text-[#101A17] dark:text-slate-200";
                 if (st?.isFlagged) {
-                  styleCls =
-                    "bg-[#FEF3C7] dark:bg-amber-900/60 border-amber-400 text-[#92400E] dark:text-[#FACC15]";
+                  styleCls = bknClassic
+                    ? "bg-[#D97706] border-[#B45309] text-white"
+                    : "bg-[#FEF3C7] dark:bg-amber-900/60 border-amber-400 text-[#92400E] dark:text-[#FACC15]";
                 } else if (st?.selectedOptionId) {
-                  styleCls = "bg-[#0284C7] border-[#0284C7] text-white";
+                  styleCls = bknClassic
+                    ? "bg-[#15803D] border-[#166534] text-white"
+                    : "bg-[#0284C7] border-[#0284C7] text-white";
                 }
                 const activeCls =
                   idx === currentIdx
-                    ? "ring-2 ring-[#117560] dark:ring-[#5EEAD4] ring-offset-2 ring-offset-white dark:ring-offset-[#131917]"
+                    ? bknClassic
+                      ? "ring-2 ring-[#0B3B6E] ring-offset-2 ring-offset-white"
+                      : "ring-2 ring-[#117560] dark:ring-[#5EEAD4] ring-offset-2 ring-offset-white dark:ring-offset-[#131917]"
                     : "";
                 return (
                   <button
@@ -1058,7 +1305,7 @@ export function CatExamClient({
                     onClick={() => setCurrentIdx(idx)}
                     aria-label={`Pindah ke soal nomor ${q.orderNumber}`}
                     aria-current={idx === currentIdx ? "step" : undefined}
-                    className={`min-h-[44px] rounded-lg border text-xs font-bold tabular-nums transition-colors ${styleCls} ${activeCls}`}
+                    className={`min-h-[44px] ${bknClassic ? "rounded-sm" : "rounded-lg"} border text-xs font-bold tabular-nums transition-colors ${styleCls} ${activeCls}`}
                   >
                     {q.orderNumber}
                   </button>
@@ -1067,8 +1314,16 @@ export function CatExamClient({
             </div>
           </div>
 
-          <div className="pt-3 border-t border-[#E5E3DB] dark:border-[#25302C] text-xs text-[#3B4A45] dark:text-[#9FB2AA] space-y-1">
-            <p className="font-semibold text-[#101A17] dark:text-slate-200">Pintasan Keyboard:</p>
+          <div
+            className={`pt-3 border-t text-xs space-y-1 ${
+              bknClassic
+                ? "border-[#CBD5E1] text-[#475569]"
+                : "border-[#E5E3DB] dark:border-[#25302C] text-[#3B4A45] dark:text-[#9FB2AA]"
+            }`}
+          >
+            <p className={`font-semibold ${bknClassic ? "text-[#0F172A]" : "text-[#101A17] dark:text-slate-200"}`}>
+              Pintasan Keyboard:
+            </p>
             <p>
               A sampai E pilih jawaban, U / Ctrl+Z untuk Undo, Backspace untuk kosongkan, R untuk
               ragu-ragu, Panah Kiri/Kanan pindah soal.
@@ -1099,17 +1354,23 @@ export function CatExamClient({
             <div className="grid grid-cols-5 gap-2">
               {questions.map((q, idx) => {
                 const st = answers[q.id];
-                let styleCls =
-                  "bg-[#F3F2EC] dark:bg-[#1B2320] border-[#E5E3DB] dark:border-[#25302C] text-[#101A17] dark:text-slate-200";
+                let styleCls = bknClassic
+                  ? "bg-[#DC2626] border-[#B91C1C] text-white"
+                  : "bg-[#F3F2EC] dark:bg-[#1B2320] border-[#E5E3DB] dark:border-[#25302C] text-[#101A17] dark:text-slate-200";
                 if (st?.isFlagged) {
-                  styleCls =
-                    "bg-[#FEF3C7] dark:bg-amber-900/60 border-amber-400 text-[#92400E] dark:text-[#FACC15]";
+                  styleCls = bknClassic
+                    ? "bg-[#D97706] border-[#B45309] text-white"
+                    : "bg-[#FEF3C7] dark:bg-amber-900/60 border-amber-400 text-[#92400E] dark:text-[#FACC15]";
                 } else if (st?.selectedOptionId) {
-                  styleCls = "bg-[#0284C7] border-[#0284C7] text-white";
+                  styleCls = bknClassic
+                    ? "bg-[#15803D] border-[#166534] text-white"
+                    : "bg-[#0284C7] border-[#0284C7] text-white";
                 }
                 const activeCls =
                   idx === currentIdx
-                    ? "ring-2 ring-[#117560] dark:ring-[#5EEAD4]"
+                    ? bknClassic
+                      ? "ring-2 ring-[#0B3B6E]"
+                      : "ring-2 ring-[#117560] dark:ring-[#5EEAD4]"
                     : "";
                 return (
                   <button
@@ -1119,7 +1380,7 @@ export function CatExamClient({
                       setCurrentIdx(idx);
                       setMobileNavOpen(false);
                     }}
-                    className={`min-h-[44px] rounded-lg border text-xs font-bold tabular-nums ${styleCls} ${activeCls}`}
+                    className={`min-h-[44px] ${bknClassic ? "rounded-sm" : "rounded-lg"} border text-xs font-bold tabular-nums ${styleCls} ${activeCls}`}
                   >
                     {q.orderNumber}
                   </button>

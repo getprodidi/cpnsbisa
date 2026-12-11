@@ -5,6 +5,8 @@ import { requireUser } from "@/lib/auth";
 import { AppShell } from "@/components/AppShell";
 import { EditorialCta } from "@/components/EditorialCta";
 import { EmailVerifyBanner } from "@/components/EmailVerifyBanner";
+import { PejuangBadgesCard } from "@/components/PejuangBadgesCard";
+import { computePejuangBadges } from "@/lib/pejuang-badges";
 import {
   IconAnimatedCheckAll,
   IconArrowRight,
@@ -49,12 +51,15 @@ export default async function MemberDashboardPage() {
     todayDailyQuiz,
     nasionalSchedule,
     latestVerifyTok,
+    totalDailyQuizzes,
+    duelCount,
+    studyRoomCount,
   ] = await Promise.all([
     prisma.examAttempt.findMany({
       where: { userId: user.id },
-      include: { package: { select: { id: true, title: true, type: true } } },
+      include: { package: { select: { id: true, title: true, slug: true, type: true } } },
       orderBy: { startedAt: "desc" },
-      take: 10,
+      take: 25,
     }),
     prisma.studyMaterial.count({ where: { isPublished: true } }),
     prisma.userMaterialProgress.count({ where: { userId: user.id, isCompleted: true } }),
@@ -89,6 +94,11 @@ export default async function MemberDashboardPage() {
           orderBy: { createdAt: "desc" },
           select: { createdAt: true },
         }),
+    prisma.dailyQuizAttempt.count({ where: { userId: user.id } }),
+    prisma.duelRoom.count({
+      where: { OR: [{ hostId: user.id }, { opponentId: user.id }] },
+    }),
+    prisma.studyRoomParticipant.count({ where: { userId: user.id } }),
   ]);
 
   const submittedAttempts = attempts.filter((a) => a.status === "SUBMITTED");
@@ -211,6 +221,19 @@ export default async function MemberDashboardPage() {
   const verifyCooldownSec = latestVerifyTok
     ? Math.max(0, Math.ceil((60_000 - (Date.now() - latestVerifyTok.createdAt.getTime())) / 1000))
     : 0;
+
+  const pejuangBadges = computePejuangBadges({
+    emailVerified,
+    hasTarget: Boolean(user.targetInstansi || user.targetFormasiId),
+    submittedAttemptCount: submittedAttempts.length,
+    passedAttemptCount: passedCount,
+    hotsAttemptCount: submittedAttempts.filter((a) => /hots/i.test(a.package.slug)).length,
+    dailyQuizCount: totalDailyQuizzes,
+    completedMaterials,
+    streakDays: streak,
+    activeDaysCount: activities.length,
+    arenaParticipationCount: duelCount + studyRoomCount,
+  });
 
   return (
     <AppShell user={user} mode="member" title="Dashboard Peserta">
@@ -978,7 +1001,7 @@ export default async function MemberDashboardPage() {
                   { href: "/kartu-target", label: "Kartu Target", icon: <IconTarget className="w-5 h-5" /> },
                   { href: "/alat-berkas?tab=emeterai", label: "Cek e-Meterai", icon: <IconUpload className="w-5 h-5" /> },
                   { href: "/generator-surat", label: "Surat CPNS", icon: <IconBook className="w-5 h-5" /> },
-                  { href: "/checklist", label: "Anti-TMS", icon: <IconBookmark className="w-5 h-5" /> },
+                  { href: "/cek-tms", label: "Cek TMS 60d", icon: <IconBookmark className="w-5 h-5" /> },
                   { href: "/calculator", label: "Simulasi 3x", icon: <IconCalculator className="w-5 h-5" /> },
                   { href: "/ai-tutor", label: "AI Tutor", icon: <IconChat className="w-5 h-5" /> },
                 ].map((tile) => (
@@ -1154,6 +1177,8 @@ export default async function MemberDashboardPage() {
             </section>
           </div>
         </div>
+
+        <PejuangBadgesCard badges={pejuangBadges} />
       </div>
     </AppShell>
   );

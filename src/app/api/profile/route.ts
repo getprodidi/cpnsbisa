@@ -28,6 +28,10 @@ export async function PATCH(req: Request) {
     const hasInstansi = Object.prototype.hasOwnProperty.call(body, "targetInstansi");
     const hasFormasi = Object.prototype.hasOwnProperty.call(body, "targetFormasiId");
     const hasDaily = Object.prototype.hasOwnProperty.call(body, "dailyTargetQuestions");
+    const hasDigest = Object.prototype.hasOwnProperty.call(body, "emailDigestEnabled");
+    const emailDigestEnabled = hasDigest
+      ? Boolean(body.emailDigestEnabled)
+      : user.emailDigestEnabled;
 
     const name = stripUnsafeControlChars(String(body.name || user.name)).trim().slice(0, 80);
     const rawInstansi = hasInstansi
@@ -77,6 +81,7 @@ export async function PATCH(req: Request) {
         targetInstansi,
         targetFormasiId: validFormasiId,
         dailyTargetQuestions,
+        emailDigestEnabled,
       },
       select: {
         id: true,
@@ -85,6 +90,7 @@ export async function PATCH(req: Request) {
         targetInstansi: true,
         targetFormasiId: true,
         dailyTargetQuestions: true,
+        emailDigestEnabled: true,
       },
     });
 

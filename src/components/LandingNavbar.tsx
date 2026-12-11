@@ -38,6 +38,7 @@ export function LandingNavbar({ isLoggedIn, isAdmin }: LandingNavbarProps) {
   ];
 
   const mobileQuickTools = [
+    { href: "/cek-tms", label: "Cek Risiko TMS 60 Detik" },
     { href: "/bedah-tiu", label: "Video Bedah TIU (12 Episode)" },
     { href: "/latihan-matriks", label: "Simulator Matriks Figural 3x3" },
     { href: "/simulasi-ranking", label: "Simulasi Ranking SKD 40% + SKB 60%" },

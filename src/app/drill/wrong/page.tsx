@@ -11,7 +11,7 @@ export const dynamic = "force-dynamic";
 export default async function WrongDrillPage() {
   const user = await requireUser();
 
-  const [rawWrongAnswers, rawBookmarks, locks] = await Promise.all([
+  const [rawWrongAnswers, rawBookmarks, srsRows, locks] = await Promise.all([
     prisma.attemptAnswer.findMany({
       where: {
         attempt: { userId: user.id, status: "SUBMITTED" },
@@ -41,8 +41,21 @@ export default async function WrongDrillPage() {
       orderBy: { createdAt: "desc" },
       take: 50,
     }),
+    prisma.wrongQuestionSrs.findMany({
+      where: { userId: user.id },
+      select: {
+        questionId: true,
+        stage: true,
+        consecutiveCorrect: true,
+        reviewCount: true,
+        nextReviewAt: true,
+      },
+    }),
     getLockedQuestionFilters(user.id),
   ]);
+
+  const srsMap = new Map(srsRows.map((row) => [row.questionId, row]));
+  const nowMs = Date.now();
 
   const isLocked = (q: { id: string; packageId: string }) =>
     user.role !== "ADMIN" &&
@@ -52,6 +65,29 @@ export default async function WrongDrillPage() {
   const bookmarks = rawBookmarks.filter((b) => !isLocked(b.question));
 
   const seen = new Map<string, WrongDrillQuestion>();
+
+  const attachSrs = (questionId: string) => {
+    const srs = srsMap.get(questionId);
+    if (!srs) {
+      return {
+        srsStage: 0,
+        consecutiveCorrect: 0,
+        reviewCount: 0,
+        nextReviewAtIso: null,
+        isDue: true,
+        isMastered: false,
+      };
+    }
+    const nextMs = srs.nextReviewAt.getTime();
+    return {
+      srsStage: srs.stage,
+      consecutiveCorrect: srs.consecutiveCorrect,
+      reviewCount: srs.reviewCount,
+      nextReviewAtIso: srs.nextReviewAt.toISOString(),
+      isDue: nextMs <= nowMs,
+      isMastered: srs.consecutiveCorrect >= 2,
+    };
+  };
 
   for (const ans of wrongAnswers) {
     const q = ans.question;
@@ -64,6 +100,7 @@ export default async function WrongDrillPage() {
         content: q.content,
         explanation: q.explanation,
         origin: "WRONG",
+        ...attachSrs(q.id),
         options: q.options.map((o) => ({
           id: o.id,
           label: o.label,
@@ -85,6 +122,7 @@ export default async function WrongDrillPage() {
         content: q.content,
         explanation: q.explanation,
         origin: "BOOKMARK",
+        ...attachSrs(q.id),
         options: q.options.map((o) => ({
           id: o.id,
           label: o.label,
@@ -95,8 +133,16 @@ export default async function WrongDrillPage() {
     }
   }
 
+  // Prioritize Spaced Repetition queue: Due Now first -> Upcoming Scheduled -> Mastered
+  const orderedQuestions = Array.from(seen.values()).sort((a, b) => {
+    const rank = (q: WrongDrillQuestion) => (q.isDue ? 0 : q.isMastered ? 2 : 1);
+    const diff = rank(a) - rank(b);
+    if (diff !== 0) return diff;
+    return a.srsStage - b.srsStage;
+  });
+
   return (
-    <AppShell user={user} mode="member" title="Smart Review Drill">
+    <AppShell user={user} mode="member" title="Smart Review Drill (SRS)">
       <div className="space-y-4">
         <Link
           href="/bookmarks"
@@ -104,7 +150,7 @@ export default async function WrongDrillPage() {
         >
           Kembali ke Bookmark &amp; Soal Salah
         </Link>
-        <WrongDrillClient questions={Array.from(seen.values())} />
+        <WrongDrillClient questions={orderedQuestions} />
       </div>
     </AppShell>
   );

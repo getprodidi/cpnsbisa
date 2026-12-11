@@ -138,6 +138,7 @@ export async function getSessionUser() {
       },
       dailyTargetQuestions: true,
       emailVerifiedAt: true,
+      emailDigestEnabled: true,
       createdAt: true,
     },
   });

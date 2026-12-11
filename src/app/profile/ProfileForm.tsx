@@ -10,6 +10,7 @@ interface ProfileFormProps {
   initialInstansi: string;
   initialFormasiId: string;
   initialDailyTarget: number;
+  initialEmailDigestEnabled?: boolean;
   formasiList: Array<{ id: string; name: string }>;
 }
 
@@ -20,6 +21,7 @@ export function ProfileForm({
   initialInstansi,
   initialFormasiId,
   initialDailyTarget,
+  initialEmailDigestEnabled = true,
   formasiList,
 }: ProfileFormProps) {
   const router = useRouter();
@@ -27,6 +29,7 @@ export function ProfileForm({
   const [targetInstansi, setTargetInstansi] = useState(initialInstansi);
   const [targetFormasiId, setTargetFormasiId] = useState(initialFormasiId);
   const [dailyTargetQuestions, setDailyTargetQuestions] = useState(initialDailyTarget);
+  const [emailDigestEnabled, setEmailDigestEnabled] = useState(initialEmailDigestEnabled);
   const [saving, setSaving] = useState(false);
   const [feedback, setFeedback] = useState<{ type: "ok" | "err"; msg: string } | null>(null);
 
@@ -43,6 +46,7 @@ export function ProfileForm({
           targetInstansi,
           targetFormasiId: targetFormasiId || null,
           dailyTargetQuestions,
+          emailDigestEnabled,
         }),
       });
       const data = await res.json();
@@ -171,6 +175,25 @@ export function ProfileForm({
             className="w-full min-h-[44px] px-3.5 rounded-lg text-sm bg-[#F3F2EC] dark:bg-[#131917] border border-[#7B8C84] dark:border-[#62786F]"
           />
         </div>
+      </div>
+
+      <div className="rounded-xl bg-[#FAF9F5] dark:bg-[#192220] border border-[#E5E3DB] dark:border-[#25302C] p-4 flex items-start justify-between gap-4">
+        <div className="space-y-1">
+          <label htmlFor="prof-digest" className="block text-sm font-bold text-[#101A17] dark:text-[#F2F7F4] cursor-pointer">
+            Pengingat Email Mingguan &amp; Info Jadwal BKN
+          </label>
+          <p className="text-xs text-[#525E59] dark:text-[#9FB2AA] leading-relaxed">
+            Terima ringkasan Tryout Akbar, pengingat deadline pendaftaran 21 Des 2026, dan evaluasi
+            topik lemah lewat email. Bisa dimatikan kapan saja.
+          </p>
+        </div>
+        <input
+          id="prof-digest"
+          type="checkbox"
+          checked={emailDigestEnabled}
+          onChange={(e) => setEmailDigestEnabled(e.target.checked)}
+          className="mt-1 h-5 w-5 rounded border-[#7B8C84] accent-[#117560] cursor-pointer shrink-0"
+        />
       </div>
 
       <button

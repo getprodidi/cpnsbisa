@@ -7,6 +7,8 @@ import { LandingNavbar } from "@/components/LandingNavbar";
 import { AppShell } from "@/components/AppShell";
 import { GoogleOneClickBanner } from "@/components/GoogleOneClickBanner";
 import { SscasnCountdownBar } from "@/components/SscasnCountdownBar";
+import { PreSubmitToolsStrip } from "@/components/PreSubmitToolsStrip";
+import { GuestHotsPreviewWidget } from "@/components/GuestHotsPreviewWidget";
 import { SiteFooter } from "@/components/SiteFooter";
 import { JsonLd, buildBreadcrumbJsonLd, buildWebAppJsonLd } from "@/components/JsonLd";
 import { JURUSAN_SEO_LIST } from "@/lib/seo-catalog";
@@ -53,6 +55,7 @@ export default async function PeluangJurusanPage({
             </p>
           </section>
           <SscasnCountdownBar isLoggedIn={true} contextInstansi={user.targetInstansi || initialData.topInstansi[0]?.name} />
+          <PreSubmitToolsStrip contextInstansi={user.targetInstansi || initialData.topInstansi[0]?.name} />
           <PeluangJurusanClient
             popularMajors={popularMajors}
             initialData={initialData}
@@ -100,11 +103,17 @@ export default async function PeluangJurusanPage({
 
       <main id="main-content" className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-6 pb-16 space-y-6">
         <SscasnCountdownBar isLoggedIn={false} contextInstansi={initialData.topInstansi[0]?.name} />
+        <PreSubmitToolsStrip contextInstansi={initialData.topInstansi[0]?.name} />
         <PeluangJurusanClient
           popularMajors={popularMajors}
           initialData={initialData}
           isLoggedIn={false}
           initialTargetInstansi=""
+        />
+
+        <GuestHotsPreviewWidget
+          nextPath="/tryouts/skd"
+          contextLabel="Uji Kesiapan SKD Jurusanmu (3 Soal HOTS 2026)"
         />
 
         <GoogleOneClickBanner
