@@ -69,6 +69,7 @@ export function AppShell({ user, mode, title, activeAdminTab, children }: AppShe
   const [loggingOut, setLoggingOut] = useState(false);
   const [currentAdminTab, setCurrentAdminTab] = useState<string>(activeAdminTab || "traffic");
   const triggerRef = useRef<HTMLButtonElement>(null);
+  const searchInputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     if (activeAdminTab) {
@@ -102,6 +103,17 @@ export function AppShell({ user, mode, title, activeAdminTab, children }: AppShe
       if (e.key === "Escape" && mobileOpen) {
         setMobileOpen(false);
         triggerRef.current?.focus();
+        return;
+      }
+      if (e.key === "/" && !e.metaKey && !e.ctrlKey && !e.altKey) {
+        const tag = (e.target as HTMLElement | null)?.tagName;
+        if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || (e.target as HTMLElement | null)?.isContentEditable) {
+          return;
+        }
+        if (searchInputRef.current && window.innerWidth >= 1024) {
+          e.preventDefault();
+          searchInputRef.current.focus();
+        }
       }
     }
     window.addEventListener("keydown", handleKeyDown);
@@ -268,15 +280,15 @@ export function AppShell({ user, mode, title, activeAdminTab, children }: AppShe
 
   const sidebarContent = (isDrawer: boolean) => (
     <div className="flex flex-col h-full bg-white dark:bg-[#131917] border-r border-[#E5E3DB] dark:border-[#25302C]">
-      {/* Clean integrated brand header matching sidebar surface (Shadcn Admin pattern) */}
+      {/* Clean integrated brand header sharing h-16 horizontal midline with top bar */}
       <div
-        className={`bg-white dark:bg-[#131917] text-[#101A17] dark:text-[#F2F7F4] px-4 h-16 flex items-center relative border-b border-[#E5E3DB] dark:border-[#25302C] ${
-          collapsed && !isDrawer ? "justify-center px-2" : "justify-between"
+        className={`bg-white dark:bg-[#131917] text-[#101A17] dark:text-[#F2F7F4] h-16 flex items-center relative border-b border-[#E5E3DB] dark:border-[#25302C] ${
+          collapsed && !isDrawer ? "justify-center px-2" : "justify-between px-4"
         }`}
       >
         <Link
           href="/"
-          className="flex items-center gap-2.5 min-w-0 rounded-lg py-1 focus-visible:outline-[#117560]"
+          className="flex items-center gap-2.5 min-w-0 rounded-xl py-1 focus-visible:outline-[#117560]"
         >
           <span className="w-9 h-9 rounded-xl bg-[#FAF9F5] dark:bg-[#0E1715] border border-[#E5E3DB] dark:border-[#25302C] inline-flex items-center justify-center shrink-0">
             <CpnsLogoMark className="w-6 h-6" />
@@ -300,15 +312,15 @@ export function AppShell({ user, mode, title, activeAdminTab, children }: AppShe
               triggerRef.current?.focus();
             }}
             aria-label="Tutup menu navigasi"
-            className="min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded-lg text-[#525E59] dark:text-[#9FB2AA] hover:bg-[#F3F2EC] dark:hover:bg-[#1B2320] shrink-0"
+            className="min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded-xl text-[#525E59] dark:text-[#9FB2AA] hover:bg-[#F3F2EC] dark:hover:bg-[#1B2320] transition-[transform,background-color,color] duration-150 ease-out active:scale-[0.96] shrink-0"
           >
             <IconClose className="w-5 h-5" />
           </button>
         )}
       </div>
 
-      {/* Navigation groups (collapsible secondary groups in member mode to avoid a 33-link wall) */}
-      <nav aria-label={mode === "admin" ? "Navigasi Admin" : "Navigasi Peserta"} className="flex-1 overflow-y-auto px-3 py-4 space-y-3.5">
+      {/* Navigation groups (aligned vertical spine, touching rows inside groups, smooth grid fold) */}
+      <nav aria-label={mode === "admin" ? "Navigasi Admin" : "Navigasi Peserta"} className="flex-1 overflow-y-auto px-3 py-4 space-y-4">
         {groups.map((group) => {
           const isIconOnly = collapsed && !isDrawer;
           const isExpanded = isIconOnly || group.alwaysOpen || Boolean(openGroups[group.label]);
@@ -324,20 +336,20 @@ export function AppShell({ user, mode, title, activeAdminTab, children }: AppShe
                     type="button"
                     onClick={() => toggleGroup(group.label)}
                     aria-expanded={isExpanded}
-                    className="w-full flex items-center justify-between gap-2 px-3 min-h-[44px] mb-1 rounded-lg hover:bg-[#F3F2EC] dark:hover:bg-[#1B2320] text-[#3B4A45] dark:text-[#9FB2AA] transition-colors"
+                    className="w-full flex items-center justify-between gap-2 px-3 min-h-[44px] mb-0.5 rounded-xl hover:bg-[#F3F2EC] dark:hover:bg-[#1B2320] text-[#3B4A45] dark:text-[#9FB2AA] transition-colors"
                   >
                     <span className="font-mono text-[11px] font-bold uppercase tracking-wider truncate">
                       {group.label}
                     </span>
                     <span className="inline-flex items-center gap-1.5 shrink-0">
-                      <span className="font-mono text-[10px] px-1.5 py-0.5 rounded bg-[#F3F2EC] dark:bg-[#1B2320] text-[#525E59] dark:text-[#9FB2AA] tabular-nums">
+                      <span className="font-mono text-[10px] px-1.5 py-0.5 rounded-md bg-[#F3F2EC] dark:bg-[#1B2320] text-[#525E59] dark:text-[#9FB2AA] tabular-nums">
                         {group.items.length}
                       </span>
                       <svg
                         aria-hidden="true"
                         viewBox="0 0 16 16"
                         fill="none"
-                        className={`w-3.5 h-3.5 transition-transform duration-150 ${isExpanded ? "rotate-90" : ""}`}
+                        className={`w-3.5 h-3.5 transition-transform duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] ${isExpanded ? "rotate-90" : ""}`}
                       >
                         <path
                           d="M6 3.5L10.5 8L6 12.5"
@@ -351,45 +363,52 @@ export function AppShell({ user, mode, title, activeAdminTab, children }: AppShe
                   </button>
                 )
               )}
-              {isExpanded && (
-                <ul className="space-y-1">
-                  {group.items.map((item) => {
-                    const active = isActive(item.href, item.matchExact, item.adminTab);
-                    return (
-                      <li key={item.href}>
-                        <Link
-                          href={item.href}
-                          prefetch={false}
-                          onClick={() => {
-                            setMobileOpen(false);
-                            if (item.adminTab) {
-                              setCurrentAdminTab(item.adminTab);
-                              window.dispatchEvent(new CustomEvent("cpnsbisa:admintab", { detail: item.adminTab }));
-                            }
-                          }}
-                          aria-label={isIconOnly ? item.label : undefined}
-                          title={isIconOnly ? item.label : undefined}
-                          aria-current={active ? "page" : undefined}
-                          className={`flex items-center gap-3 min-h-[44px] px-3 rounded-xl text-sm transition-colors ${
-                            active
-                              ? "bg-[#EBF3EF] dark:bg-[#172420] text-[#0F6855] dark:text-[#7FD9C8] shadow-[inset_3px_0_0_0_#117560] dark:shadow-[inset_3px_0_0_0_#5EEAD4] font-semibold"
-                              : "font-medium text-[#3B4A45] dark:text-[#B3C3BC] hover:bg-[#F3F2EC] dark:hover:bg-[#1B2320] hover:text-[#101A17] dark:hover:text-[#F2F7F4]"
-                          } ${isIconOnly ? "justify-center px-0 shadow-none" : ""}`}
-                        >
-                          <span className="shrink-0">{item.icon}</span>
-                          {!isIconOnly && <span className="truncate">{item.label}</span>}
-                        </Link>
-                      </li>
-                    );
-                  })}
-                </ul>
-              )}
+              <div
+                className={`grid transition-[grid-template-rows,opacity] duration-200 ease-[cubic-bezier(0.32,0.72,0,1)] ${
+                  isExpanded ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
+                }`}
+              >
+                <div className="overflow-hidden">
+                  <ul className="flex flex-col gap-0" aria-hidden={!isExpanded}>
+                    {group.items.map((item) => {
+                      const active = isActive(item.href, item.matchExact, item.adminTab);
+                      return (
+                        <li key={item.href}>
+                          <Link
+                            href={item.href}
+                            prefetch={false}
+                            tabIndex={isExpanded ? undefined : -1}
+                            onClick={() => {
+                              setMobileOpen(false);
+                              if (item.adminTab) {
+                                setCurrentAdminTab(item.adminTab);
+                                window.dispatchEvent(new CustomEvent("cpnsbisa:admintab", { detail: item.adminTab }));
+                              }
+                            }}
+                            aria-label={isIconOnly ? item.label : undefined}
+                            title={isIconOnly ? item.label : undefined}
+                            aria-current={active ? "page" : undefined}
+                            className={`flex items-center gap-3 min-h-[44px] px-3 rounded-xl text-sm transition-colors ${
+                              active
+                                ? "bg-[#EBF3EF] dark:bg-[#172420] text-[#0F6855] dark:text-[#7FD9C8] shadow-[inset_3px_0_0_0_#117560] dark:shadow-[inset_3px_0_0_0_#5EEAD4] font-semibold"
+                                : "font-medium text-[#3B4A45] dark:text-[#B3C3BC] hover:bg-[#F3F2EC] dark:hover:bg-[#1B2320] hover:text-[#101A17] dark:hover:text-[#F2F7F4]"
+                            } ${isIconOnly ? "justify-center px-0 shadow-none" : ""}`}
+                          >
+                            <span className="shrink-0">{item.icon}</span>
+                            {!isIconOnly && <span className="truncate">{item.label}</span>}
+                          </Link>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </div>
+              </div>
             </div>
           );
         })}
       </nav>
 
-      {/* Bottom Discord CTA & Logout */}
+      {/* Bottom Discord CTA & Logout (unified rounded-xl control family) */}
       <div className="p-3 border-t border-[#E5E3DB] dark:border-[#25302C] space-y-1.5">
         <a
           href="https://discord.gg/eQbHjGKwhn"
@@ -397,7 +416,7 @@ export function AppShell({ user, mode, title, activeAdminTab, children }: AppShe
           rel="noopener noreferrer"
           aria-label="Gabung Server Discord CPNSbisa"
           title="Gabung Server Discord CPNSbisa"
-          className={`w-full flex items-center gap-3 min-h-[44px] px-3 rounded-xl text-sm font-semibold bg-[#F3F2EC] hover:bg-[#E7E5DC] dark:bg-[#1B2320] dark:hover:bg-[#24302C] text-[#101A17] dark:text-[#F2F7F4] border border-[#E5E3DB] dark:border-[#25302C] transition-colors ${
+          className={`w-full flex items-center gap-3 min-h-[44px] px-3 rounded-xl text-sm font-semibold bg-[#F3F2EC] hover:bg-[#E7E5DC] dark:bg-[#1B2320] dark:hover:bg-[#24302C] text-[#101A17] dark:text-[#F2F7F4] border border-[#E5E3DB] dark:border-[#25302C] transition-[transform,background-color,border-color] duration-150 ease-out active:scale-[0.96] ${
             collapsed && !isDrawer ? "justify-center px-0" : ""
           }`}
         >
@@ -411,7 +430,7 @@ export function AppShell({ user, mode, title, activeAdminTab, children }: AppShe
           onClick={handleLogout}
           disabled={loggingOut}
           aria-label="Keluar dari akun"
-          className={`w-full flex items-center gap-3 min-h-[44px] px-3 rounded-lg text-sm font-semibold text-[#B91C1C] dark:text-[#F87171] hover:bg-red-50 dark:hover:bg-red-950/40 transition-colors ${
+          className={`w-full flex items-center gap-3 min-h-[44px] px-3 rounded-xl text-sm font-semibold text-[#B91C1C] dark:text-[#F87171] hover:bg-red-50 dark:hover:bg-red-950/40 transition-[transform,background-color,color] duration-150 ease-out active:scale-[0.96] disabled:opacity-50 ${
             collapsed && !isDrawer ? "justify-center px-0" : ""
           }`}
         >
@@ -423,27 +442,27 @@ export function AppShell({ user, mode, title, activeAdminTab, children }: AppShe
   );
 
   return (
-    <div className="min-h-screen flex bg-[#FAF9F5] dark:bg-[#0C100F] text-[#101A17] dark:text-[#F2F7F4]">
+    <div className="min-h-dvh flex bg-[#FAF9F5] dark:bg-[#0C100F] text-[#101A17] dark:text-[#F2F7F4]">
       {/* Desktop Sidebar */}
       <aside
-        className={`hidden lg:block shrink-0 sticky top-0 h-screen transition-all duration-200 ${
+        className={`hidden lg:block shrink-0 sticky top-0 h-dvh transition-[width] duration-200 ease-out ${
           collapsed ? "w-20" : "w-64"
         }`}
       >
         {sidebarContent(false)}
       </aside>
 
-      {/* Mobile Drawer */}
+      {/* Mobile Drawer (solid scrim without backdrop blur per R-10 dose cap) */}
       {mobileOpen && (
         <div className="fixed inset-0 z-50 lg:hidden flex" role="dialog" aria-modal="true" aria-label="Menu navigasi">
           <div
-            className="fixed inset-0 bg-[#0C100F]/60 backdrop-blur-[1px]"
+            className="fixed inset-0 bg-[#0C100F]/55"
             onClick={() => {
               setMobileOpen(false);
               triggerRef.current?.focus();
             }}
           />
-          <div className="relative z-10 w-72 max-w-[85vw] h-full">{sidebarContent(true)}</div>
+          <div className="relative z-10 w-72 max-w-[85vw] h-full cpns-panel-enter">{sidebarContent(true)}</div>
         </div>
       )}
 
@@ -455,12 +474,27 @@ export function AppShell({ user, mode, title, activeAdminTab, children }: AppShe
             <button
               ref={triggerRef}
               type="button"
-              onClick={() => setMobileOpen(true)}
-              aria-label="Buka menu navigasi"
+              onClick={() => setMobileOpen((v) => !v)}
+              aria-label={mobileOpen ? "Tutup menu navigasi" : "Buka menu navigasi"}
               aria-expanded={mobileOpen}
-              className="lg:hidden inline-flex items-center gap-1 min-h-[44px] px-2.5 rounded-xl border border-[#E5E3DB] dark:border-[#25302C] text-[#24322D] dark:text-[#E1EAE5] hover:bg-[#F3F2EC] dark:hover:bg-[#1B2320] text-xs sm:text-sm font-semibold shrink-0 transition-colors"
+              className="lg:hidden inline-flex items-center gap-1.5 min-h-[44px] pl-2.5 pr-3 rounded-xl border border-[#E5E3DB] dark:border-[#25302C] text-[#24322D] dark:text-[#E1EAE5] hover:bg-[#F3F2EC] dark:hover:bg-[#1B2320] text-xs sm:text-sm font-semibold shrink-0 transition-[transform,background-color,border-color] duration-150 ease-out active:scale-[0.96]"
             >
-              <IconMenu className="w-4 h-4 sm:w-5 sm:h-5" />
+              <span className="relative w-4 h-4 sm:w-5 sm:h-5 inline-flex items-center justify-center shrink-0" aria-hidden="true">
+                <span
+                  className={`absolute inset-0 inline-flex items-center justify-center transition-[opacity,filter,transform] duration-300 ease-[cubic-bezier(0.2,0,0,1)] ${
+                    mobileOpen ? "scale-100 opacity-100 blur-0" : "scale-[0.25] opacity-0 blur-[4px]"
+                  }`}
+                >
+                  <IconClose className="w-4 h-4 sm:w-5 sm:h-5" />
+                </span>
+                <span
+                  className={`inline-flex items-center justify-center transition-[opacity,filter,transform] duration-300 ease-[cubic-bezier(0.2,0,0,1)] ${
+                    mobileOpen ? "scale-[0.25] opacity-0 blur-[4px]" : "scale-100 opacity-100 blur-0"
+                  }`}
+                >
+                  <IconMenu className="w-4 h-4 sm:w-5 sm:h-5" />
+                </span>
+              </span>
               <span>Menu</span>
             </button>
 
@@ -469,7 +503,7 @@ export function AppShell({ user, mode, title, activeAdminTab, children }: AppShe
               onClick={() => setCollapsed((c) => !c)}
               aria-label={collapsed ? "Perluas sidebar" : "Ciutkan sidebar"}
               aria-expanded={!collapsed}
-              className="hidden lg:inline-flex items-center justify-center min-h-[44px] min-w-[44px] rounded-xl text-[#3B4A45] dark:text-[#C7D4CE] hover:bg-[#F3F2EC] dark:hover:bg-[#1B2320] transition-colors"
+              className="hidden lg:inline-flex items-center justify-center min-h-[44px] min-w-[44px] rounded-xl text-[#3B4A45] dark:text-[#C7D4CE] hover:bg-[#F3F2EC] dark:hover:bg-[#1B2320] transition-[transform,background-color,color] duration-150 ease-out active:scale-[0.96]"
             >
               <IconMenu className="w-5 h-5" />
             </button>
@@ -484,13 +518,22 @@ export function AppShell({ user, mode, title, activeAdminTab, children }: AppShe
               </label>
               <IconSearch className="w-4 h-4 text-[#3B4A45] dark:text-[#9FB2AA] absolute left-3 pointer-events-none" />
               <input
+                ref={searchInputRef}
                 id="topbar-search"
                 type="search"
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
                 placeholder={mode === "admin" ? "Cari paket tryout..." : "Cari tryout atau materi..."}
-                className="w-56 xl:w-64 min-h-[44px] pl-9 pr-3 py-2 rounded-lg text-sm bg-white dark:bg-[#131917] border border-[#7B8C84] dark:border-[#62786F] text-[#101A17] dark:text-[#F2F7F4] placeholder:text-[#525E59] dark:placeholder:text-[#9FB2AA]"
+                className="w-56 xl:w-64 min-h-[44px] pl-9 pr-9 py-2 rounded-xl text-sm bg-white dark:bg-[#131917] border border-[#7B8C84] dark:border-[#62786F] text-[#101A17] dark:text-[#F2F7F4] placeholder:text-[#525E59] dark:placeholder:text-[#9FB2AA]"
               />
+              {!searchTerm && (
+                <kbd
+                  aria-hidden="true"
+                  className="pointer-events-none absolute right-2.5 px-1.5 py-0.5 rounded-md border border-[#E5E3DB] dark:border-[#25302C] bg-[#FAF9F5] dark:bg-[#1B2320] font-mono text-[10px] font-bold text-[#525E59] dark:text-[#9FB2AA]"
+                >
+                  /
+                </kbd>
+              )}
             </form>
 
             <PwaInstallButton />
@@ -500,7 +543,7 @@ export function AppShell({ user, mode, title, activeAdminTab, children }: AppShe
             <Link
               href="/profile"
               aria-label={`Profil ${user.name}`}
-              className="flex items-center justify-center sm:justify-start gap-2.5 min-h-[44px] min-w-[44px] p-1 sm:pl-1.5 sm:pr-2.5 rounded-xl text-[#101A17] dark:text-[#F2F7F4] hover:bg-[#F3F2EC] dark:hover:bg-[#1B2320] transition-colors"
+              className="flex items-center justify-center sm:justify-start gap-2.5 min-h-[44px] min-w-[44px] p-1 sm:pl-1.5 sm:pr-2.5 rounded-xl text-[#101A17] dark:text-[#F2F7F4] hover:bg-[#F3F2EC] dark:hover:bg-[#1B2320] transition-[transform,background-color] duration-150 ease-out active:scale-[0.96]"
             >
               <span className="w-9 h-9 rounded-full bg-[#117560] text-white flex items-center justify-center text-xs font-bold shrink-0">
                 {getInitials(user.name)}
@@ -528,7 +571,7 @@ export function AppShell({ user, mode, title, activeAdminTab, children }: AppShe
         <nav
           data-mobile-bottom-nav="1"
           aria-label="Navigasi cepat mobile"
-          className="md:hidden fixed bottom-0 inset-x-0 z-30 bg-white dark:bg-[#131917] border-t border-[#E5E3DB] dark:border-[#25302C] px-2 pt-1.5 pb-[max(0.45rem,env(safe-area-inset-bottom))]"
+          className="md:hidden fixed bottom-0 inset-x-0 z-30 bg-white dark:bg-[#131917] border-t border-[#E5E3DB] dark:border-[#25302C] shadow-[0_-6px_22px_-14px_rgba(16,26,23,0.18)] dark:shadow-[0_-6px_22px_-12px_rgba(0,0,0,0.65)] px-2 pt-1.5 pb-[max(0.45rem,env(safe-area-inset-bottom))]"
         >
           <ul className="grid grid-cols-4 gap-1">
             {(mode === "admin"
@@ -554,12 +597,18 @@ export function AppShell({ user, mode, title, activeAdminTab, children }: AppShe
                     href={item.href}
                     prefetch={false}
                     aria-current={active ? "page" : undefined}
-                    className={`flex flex-col items-center justify-center min-h-[48px] rounded-xl text-[11px] font-semibold gap-0.5 transition-colors active:scale-[0.97] ${
+                    className={`relative flex flex-col items-center justify-center min-h-[48px] rounded-xl text-[11px] font-semibold gap-0.5 transition-[transform,background-color,color] duration-150 ease-out active:scale-[0.96] ${
                       active
                         ? "bg-[#EBF3EF] dark:bg-[#172420] text-[#0F6855] dark:text-[#7FD9C8] font-bold"
                         : "text-[#525E59] dark:text-[#9FB2AA] hover:bg-[#F3F2EC] dark:hover:bg-white/5"
                     }`}
                   >
+                    {active && (
+                      <span
+                        aria-hidden="true"
+                        className="absolute top-0 inset-x-4 h-[2.5px] rounded-b-full bg-[#117560] dark:bg-[#5EEAD4]"
+                      />
+                    )}
                     {item.icon}
                     <span>{item.label}</span>
                   </Link>

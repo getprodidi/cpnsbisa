@@ -18,6 +18,7 @@ interface EditorialCtaProps {
   mobileFullWidth?: boolean;
   leadingIcon?: React.ReactNode;
   hideArrow?: boolean;
+  static?: boolean;
   className?: string;
   ariaLabel?: string;
   prefetch?: boolean;
@@ -40,9 +41,9 @@ const VARIANT_CLASSES: Record<EditorialCtaVariant, string> = {
   primary: "btn-cpns-tactile",
   secondary: "btn-cpns-tactile-ghost",
   /* Adapted Uiverse "old emu 32" Frosted Glass Sweep (MIT) for dark surfaces */
-  frosted: "btn-frosted-sweep active:scale-[0.99]",
+  frosted: "btn-frosted-sweep",
   "frosted-accent":
-    "btn-frosted-sheen bg-[#5EEAD4] hover:bg-[#34D8C1] text-[#0C100F] shadow-xs active:scale-[0.99]",
+    "btn-frosted-sheen bg-[#5EEAD4] hover:bg-[#34D8C1] text-[#0C100F] shadow-xs",
 };
 
 const BUBBLE_CLASSES: Record<EditorialCtaVariant, string> = {
@@ -54,9 +55,9 @@ const BUBBLE_CLASSES: Record<EditorialCtaVariant, string> = {
 };
 
 const BUBBLE_SIZE: Record<EditorialCtaSize, string> = {
-  sm: "w-6 h-6 rounded-lg",
-  md: "w-7 h-7 rounded-lg",
-  lg: "w-8 h-8 rounded-lg",
+  sm: "w-6 h-6 rounded-md",
+  md: "w-7 h-7 rounded-md",
+  lg: "w-8 h-8 rounded-md",
 };
 
 /**
@@ -75,6 +76,7 @@ export function EditorialCta({
   mobileFullWidth = false,
   leadingIcon,
   hideArrow = false,
+  static: isStatic = false,
   className = "",
   ariaLabel,
   prefetch,
@@ -85,10 +87,15 @@ export function EditorialCta({
     : mobileFullWidth
       ? "w-full sm:w-auto justify-center"
       : "shrink-0 justify-center";
+  const pressScaleCls =
+    !isStatic && (variant === "frosted" || variant === "frosted-accent")
+      ? "active:scale-[0.96]"
+      : "";
   const baseCls = [
-    "group inline-flex items-center font-semibold transition-all whitespace-nowrap select-none",
+    "group inline-flex items-center font-semibold transition-[transform,box-shadow,background-color,border-color,color] duration-150 ease-out whitespace-nowrap select-none",
     layoutCls,
     VARIANT_CLASSES[variant],
+    pressScaleCls,
     widthCls,
     disabled ? "opacity-55 pointer-events-none" : "",
     className,

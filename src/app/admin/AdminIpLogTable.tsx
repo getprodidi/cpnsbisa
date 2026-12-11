@@ -64,10 +64,10 @@ export function AdminIpLogTable({ days, topCountries, rows }: AdminIpLogTablePro
   }
 
   return (
-    <section className="bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] rounded-2xl p-5 space-y-4">
+    <section className="bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] shadow-[var(--shadow-border)] rounded-2xl p-5 space-y-4">
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
         <div>
-          <h3 className="font-bold text-base text-[#101A17] dark:text-[#F2F7F4]">
+          <h3 className="font-bold text-base text-[#101A17] dark:text-[#F2F7F4] tabular-nums">
             Log IP Pengunjung ({rows.length} IP Unik · {days} Hari Terakhir)
           </h3>
           <p className="text-xs text-[#525E59] dark:text-[#9FB2AA]">
@@ -83,11 +83,12 @@ export function AdminIpLogTable({ days, topCountries, rows }: AdminIpLogTablePro
                 <button
                   key={country}
                   type="button"
+                  aria-pressed={active}
                   onClick={() => {
                     setCountryFilter(active ? "ALL" : country);
                     setPage(1);
                   }}
-                  className={`inline-flex items-center gap-1 min-h-[32px] px-2.5 py-1 rounded-full border text-[11px] font-bold transition-colors ${
+                  className={`inline-flex items-center gap-1 min-h-[44px] px-3 rounded-xl border text-xs font-bold transition-[transform,background-color,border-color,color] duration-150 ease-out active:scale-[0.96] ${
                     active
                       ? "bg-[#117560] border-[#117560] text-white"
                       : "bg-[#FAF9F5] dark:bg-[#1B2320] border-[#E5E3DB] dark:border-[#25302C] text-[#24322D] dark:text-[#D8E2DD] hover:border-[#117560]"
@@ -107,7 +108,7 @@ export function AdminIpLogTable({ days, topCountries, rows }: AdminIpLogTablePro
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-2.5 pt-1">
         <div className="flex flex-wrap items-center gap-2 flex-1">
           <div className="relative flex-1 min-w-[200px] max-w-sm">
-            <IconSearch className="w-4 h-4 text-[#525E59] dark:text-[#9FB2AA] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <IconSearch aria-hidden="true" className="w-4 h-4 text-[#525E59] dark:text-[#9FB2AA] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
               type="search"
               value={query}
@@ -117,7 +118,7 @@ export function AdminIpLogTable({ days, topCountries, rows }: AdminIpLogTablePro
               }}
               placeholder="Cari IP, path, negara, atau akun..."
               aria-label="Cari log IP pengunjung"
-              className="w-full min-h-[42px] pl-9 pr-3 rounded-xl bg-[#FAF9F5] dark:bg-[#0C100F] border border-[#7B8C84] dark:border-[#62786F] focus:border-[#117560] text-xs sm:text-sm text-[#101A17] dark:text-[#F2F7F4] placeholder:text-[#525E59] dark:placeholder:text-[#8CA098]"
+              className="w-full min-h-[44px] pl-9 pr-3 rounded-xl bg-[#FAF9F5] dark:bg-[#0C100F] border border-[#7B8C84] dark:border-[#62786F] focus:border-[#117560] text-xs sm:text-sm text-[#101A17] dark:text-[#F2F7F4] placeholder:text-[#525E59] dark:placeholder:text-[#8CA098]"
             />
           </div>
 
@@ -130,11 +131,12 @@ export function AdminIpLogTable({ days, topCountries, rows }: AdminIpLogTablePro
               <button
                 key={dev}
                 type="button"
+                aria-pressed={deviceFilter === dev}
                 onClick={() => {
                   setDeviceFilter(dev);
                   setPage(1);
                 }}
-                className={`min-h-[34px] px-2.5 rounded-lg text-xs font-semibold transition-colors ${
+                className={`min-h-[44px] px-3 rounded-lg text-xs font-semibold transition-[transform,background-color,color] duration-150 ease-out active:scale-[0.96] ${
                   deviceFilter === dev
                     ? "bg-[#117560] text-white"
                     : "text-[#525E59] dark:text-[#9FB2AA] hover:text-[#101A17] dark:hover:text-[#F2F7F4]"
@@ -152,7 +154,7 @@ export function AdminIpLogTable({ days, topCountries, rows }: AdminIpLogTablePro
               setCountryFilter(e.target.value);
               setPage(1);
             }}
-            className="min-h-[42px] px-3 rounded-xl bg-[#FAF9F5] dark:bg-[#0C100F] border border-[#7B8C84] dark:border-[#62786F] text-xs font-semibold text-[#101A17] dark:text-[#F2F7F4]"
+            className="min-h-[44px] px-3 rounded-xl bg-[#FAF9F5] dark:bg-[#0C100F] border border-[#7B8C84] dark:border-[#62786F] text-xs font-semibold text-[#101A17] dark:text-[#F2F7F4]"
           >
             <option value="ALL">Semua Negara ({rows.length})</option>
             {countryOptions.map(([c, cnt]) => (
@@ -166,7 +168,7 @@ export function AdminIpLogTable({ days, topCountries, rows }: AdminIpLogTablePro
             <button
               type="button"
               onClick={resetFilters}
-              className="min-h-[42px] px-3 rounded-xl text-xs font-semibold text-[#0F6855] dark:text-[#5EEAD4] hover:bg-[#EBF3EF] dark:hover:bg-[#172420] transition-colors"
+              className="min-h-[44px] px-3 rounded-xl text-xs font-semibold text-[#0F6855] dark:text-[#5EEAD4] hover:bg-[#EBF3EF] dark:hover:bg-[#172420] transition-[transform,background-color] duration-150 ease-out active:scale-[0.96]"
             >
               Reset
             </button>
@@ -256,7 +258,7 @@ export function AdminIpLogTable({ days, topCountries, rows }: AdminIpLogTablePro
                   type="button"
                   disabled={safePage <= 1}
                   onClick={() => setPage((p) => Math.max(1, p - 1))}
-                  className="min-h-[40px] px-3 rounded-lg border border-[#E5E3DB] dark:border-[#25302C] text-xs font-semibold disabled:opacity-40 hover:border-[#117560] transition-colors"
+                  className="min-h-[44px] px-3 rounded-lg border border-[#E5E3DB] dark:border-[#25302C] text-xs font-semibold disabled:opacity-40 hover:border-[#117560] transition-[transform,border-color] duration-150 ease-out active:scale-[0.96]"
                 >
                   Sebelumnya
                 </button>
@@ -264,7 +266,7 @@ export function AdminIpLogTable({ days, topCountries, rows }: AdminIpLogTablePro
                   type="button"
                   disabled={safePage >= totalPages}
                   onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
-                  className="min-h-[40px] px-3 rounded-lg border border-[#E5E3DB] dark:border-[#25302C] text-xs font-semibold disabled:opacity-40 hover:border-[#117560] transition-colors"
+                  className="min-h-[44px] px-3 rounded-lg border border-[#E5E3DB] dark:border-[#25302C] text-xs font-semibold disabled:opacity-40 hover:border-[#117560] transition-[transform,border-color] duration-150 ease-out active:scale-[0.96]"
                 >
                   Berikutnya
                 </button>

@@ -400,6 +400,22 @@ export default async function HomePage() {
                   </EditorialCta>
                 </div>
 
+                {/* Trust & Authority Provenance Pills (UI/UX Pro Max) */}
+                <ul className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs font-medium text-[#3B4A45] dark:text-[#B3C3BC]">
+                  <li className="inline-flex items-center gap-1.5">
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#117560] dark:bg-[#5EEAD4]" aria-hidden="true" />
+                    <span>Standar KepmenPANRB 674/2026</span>
+                  </li>
+                  <li className="inline-flex items-center gap-1.5">
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#117560] dark:bg-[#5EEAD4]" aria-hidden="true" />
+                    <span>Dataset Resmi API BKN</span>
+                  </li>
+                  <li className="inline-flex items-center gap-1.5">
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#117560] dark:bg-[#5EEAD4]" aria-hidden="true" />
+                    <span>Tanpa Iklan &amp; Paywall</span>
+                  </li>
+                </ul>
+
                 {/* Real DB & BKN Proof Metrics Strip with Aether vertical dividers */}
                 <dl className="grid grid-cols-2 sm:grid-cols-4 gap-4 2xl:gap-5 pt-5 mt-1 border-t border-[#E5E3DB] dark:border-[#25302C]">
                   <div>
@@ -479,7 +495,7 @@ export default async function HomePage() {
                         </span>
                         <span
                           aria-hidden="true"
-                          className="text-xs text-[#9AA6A1] dark:text-[#60726B] group-hover:text-[#0F6855] dark:group-hover:text-[#6EE0CC] group-hover:translate-x-0.5 transition-all"
+                          className="text-xs text-[#9AA6A1] dark:text-[#60726B] group-hover:text-[#0F6855] dark:group-hover:text-[#6EE0CC] group-hover:translate-x-0.5 transition-[transform,color] duration-150 ease-out"
                         >
                           &rarr;
                         </span>
@@ -501,7 +517,7 @@ export default async function HomePage() {
               {/* Tall / Anchor Tile (col-span-5): Tryout Akbar SKD 110 Soal with 20-tile CAT grid + real latest packages */}
               <Link
                 href="/tryout-akbar"
-                className="md:col-span-2 lg:col-span-5 group rounded-2xl bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] hover:border-[#117560] dark:hover:border-[#6EE0CC]/60 p-5 sm:p-6 flex flex-col justify-between gap-4 transition-colors"
+                className="md:col-span-2 lg:col-span-5 group cpns-card-interactive rounded-2xl bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] hover:border-[#117560] dark:hover:border-[#6EE0CC]/60 p-5 sm:p-6 flex flex-col justify-between gap-4"
               >
                 <div className="space-y-2">
                   <div className="flex items-start justify-between gap-3">
@@ -627,7 +643,7 @@ export default async function HomePage() {
               <div className="min-w-0 lg:col-span-4 grid grid-rows-2 gap-4">
                 <Link
                   href="/formasi"
-                  className="group min-w-0 rounded-2xl bg-[#EBF3EF] dark:bg-[#172420] border border-[#C6DED4] dark:border-[#2A423A] hover:border-[#117560] dark:hover:border-[#6EE0CC]/60 text-[#101A17] dark:text-[#F2F7F4] p-5 flex flex-col justify-between gap-3.5 transition-colors"
+                  className="group cpns-card-interactive min-w-0 rounded-2xl bg-[#EBF3EF] dark:bg-[#172420] border border-[#C6DED4] dark:border-[#2A423A] hover:border-[#117560] dark:hover:border-[#6EE0CC]/60 text-[#101A17] dark:text-[#F2F7F4] p-5 flex flex-col justify-between gap-3.5"
                 >
                   <div className="space-y-2">
                     <div className="flex items-center justify-between gap-2">
@@ -683,7 +699,7 @@ export default async function HomePage() {
 
                 <Link
                   href={user ? "/tryouts/skd" : "/register"}
-                  className="group min-w-0 rounded-2xl bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] hover:border-[#117560] dark:hover:border-[#6EE0CC]/50 p-5 flex flex-col justify-between gap-3.5 transition-colors"
+                  className="group cpns-card-interactive min-w-0 rounded-2xl bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] hover:border-[#117560] dark:hover:border-[#6EE0CC]/50 p-5 flex flex-col justify-between gap-3.5"
                 >
                   <div className="space-y-1.5">
                     <div className="flex items-center justify-between gap-2">
@@ -743,7 +759,7 @@ export default async function HomePage() {
               <div className="min-w-0 lg:col-span-3 grid grid-rows-2 gap-4">
                 <Link
                   href={user ? "/calculator" : "/kisi-kisi"}
-                  className="group min-w-0 rounded-2xl bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] hover:border-[#117560] dark:hover:border-[#6EE0CC]/50 p-5 flex flex-col justify-between gap-3 transition-colors"
+                  className="group cpns-card-interactive min-w-0 rounded-2xl bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] hover:border-[#117560] dark:hover:border-[#6EE0CC]/50 p-5 flex flex-col justify-between gap-3"
                 >
                   <div className="flex items-start justify-between gap-2">
                     <div className="flex items-center gap-2.5">
@@ -802,7 +818,7 @@ export default async function HomePage() {
 
                 <Link
                   href={user ? "/tryouts/skb" : "/register"}
-                  className="group rounded-2xl bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] hover:border-[#117560] dark:hover:border-[#6EE0CC]/50 p-5 flex flex-col justify-between gap-3 transition-colors"
+                  className="group cpns-card-interactive rounded-2xl bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] hover:border-[#117560] dark:hover:border-[#6EE0CC]/50 p-5 flex flex-col justify-between gap-3"
                 >
                   <div className="flex items-center justify-between gap-2">
                     <div className="flex items-center gap-2.5 min-w-0">
@@ -979,7 +995,7 @@ export default async function HomePage() {
               {/* Bento Tile 1 (Wide 7 cols): Kisi-kisi Resmi Publik */}
               <Link
                 href="/kisi-kisi"
-                className="lg:col-span-7 group rounded-2xl bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] hover:border-[#117560] dark:hover:border-[#6EE0CC]/50 p-6 flex flex-col justify-between gap-5 transition-colors"
+                className="lg:col-span-7 group cpns-card-interactive rounded-2xl bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] hover:border-[#117560] dark:hover:border-[#6EE0CC]/50 p-6 flex flex-col justify-between gap-5"
               >
                 <div className="flex items-center justify-between gap-3">
                   <span className="inline-flex items-center gap-2.5 text-xs font-semibold text-[#0F6855] dark:text-[#6EE0CC]">
@@ -1008,7 +1024,7 @@ export default async function HomePage() {
                       { k: "TWK", v: "Pancasila & UUD" },
                       { k: "TIU", v: "Silogisme & Matriks" },
                       { k: "TKP", v: "Anti-Radikalisme" },
-                      { k: "SKB", v: "22 Rumpun Jabatan" },
+                      { k: "SKB", v: `${formasiList.length} Rumpun Jabatan` },
                     ].map((sub) => (
                       <div
                         key={sub.k}
@@ -1038,7 +1054,7 @@ export default async function HomePage() {
               {/* Bento Tile 2 (5 cols): Peluang Jurusan */}
               <Link
                 href="/peluang-jurusan"
-                className="lg:col-span-5 group rounded-2xl bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] hover:border-[#117560] dark:hover:border-[#6EE0CC]/50 p-6 flex flex-col justify-between gap-5 transition-colors"
+                className="lg:col-span-5 group cpns-card-interactive rounded-2xl bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] hover:border-[#117560] dark:hover:border-[#6EE0CC]/50 p-6 flex flex-col justify-between gap-5"
               >
                 <div className="flex items-center justify-between gap-2">
                   <span className="icon-squircle-emerald w-10 h-10">
@@ -1083,7 +1099,7 @@ export default async function HomePage() {
               {/* Bento Tile 3 (5 cols): Kalkulator SKD 40% + SKB 60% */}
               <Link
                 href={user ? "/calculator" : "/register"}
-                className="lg:col-span-5 group rounded-2xl bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] hover:border-[#117560] dark:hover:border-[#6EE0CC]/50 p-6 flex flex-col justify-between gap-5 transition-colors"
+                className="lg:col-span-5 group cpns-card-interactive rounded-2xl bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] hover:border-[#117560] dark:hover:border-[#6EE0CC]/50 p-6 flex flex-col justify-between gap-5"
               >
                 <div className="flex items-center justify-between">
                   <span className="icon-squircle-emerald w-10 h-10">
@@ -1128,7 +1144,7 @@ export default async function HomePage() {
               {/* Bento Tile 4 (Wide 7 cols): Daily 5 + Flashcards with Daybook/Recall Room preview */}
               <Link
                 href={user ? "/daily" : "/register"}
-                className="lg:col-span-7 group rounded-2xl bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] hover:border-[#117560] dark:hover:border-[#6EE0CC]/50 p-6 flex flex-col justify-between gap-5 transition-colors"
+                className="lg:col-span-7 group cpns-card-interactive rounded-2xl bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] hover:border-[#117560] dark:hover:border-[#6EE0CC]/50 p-6 flex flex-col justify-between gap-5"
               >
                 <div className="flex items-center justify-between gap-2">
                   <span className="inline-flex items-center gap-2.5 text-xs font-semibold text-[#0F6855] dark:text-[#6EE0CC]">
@@ -1249,7 +1265,7 @@ export default async function HomePage() {
                 <Link
                   key={tool.href}
                   href={tool.href}
-                  className={`group rounded-2xl border p-5 sm:p-6 2xl:p-7 flex flex-col justify-between gap-5 transition-colors ${
+                  className={`group cpns-card-interactive rounded-2xl border p-5 sm:p-6 2xl:p-7 flex flex-col justify-between gap-5 ${
                     tool.featured
                       ? "bg-[#EBF3EF]/75 dark:bg-[#15221E] border-[#C6DED4] dark:border-[#28443C] hover:border-[#117560] dark:hover:border-[#5EEAD4]"
                       : "bg-white dark:bg-[#131917] border-[#E5E3DB] dark:border-[#25302C] hover:border-[#117560] dark:hover:border-[#5EEAD4]"
@@ -1345,6 +1361,13 @@ export default async function HomePage() {
                     desc: "Simulasi take-home pay CPNS (80%) vs PNS (100%) lengkap dengan tunjangan dan potongan IWP.",
                     cta: "Simulasi THP PNS",
                   },
+                  {
+                    href: "/trik-tiu",
+                    tag: "18 Rumus Kilat",
+                    title: "Cheat Sheet & Trik Cepat TIU 2026",
+                    desc: "Kumpulan 18 pola 3-8 detik Numerik, Verbal, dan Figural lengkap dengan jebakan BKN dan uji 1 soal.",
+                    cta: "Buka cheat sheet",
+                  },
                 ].map((tool, idx) => (
                   <Link
                     key={tool.href}
@@ -1377,7 +1400,7 @@ export default async function HomePage() {
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 2xl:gap-6">
               <Link
                 href="/latihan-matriks"
-                className="group rounded-2xl bg-[#EBF3EF]/85 dark:bg-[#172420]/85 border border-[#CADED5] dark:border-[#28443C] hover:border-[#117560] dark:hover:border-[#5EEAD4] p-5 sm:p-6 flex flex-col justify-between gap-4 transition-colors"
+                className="group cpns-card-interactive rounded-2xl bg-[#EBF3EF]/85 dark:bg-[#172420]/85 border border-[#CADED5] dark:border-[#28443C] hover:border-[#117560] dark:hover:border-[#5EEAD4] p-5 sm:p-6 flex flex-col justify-between gap-4"
               >
                 <div className="space-y-1.5">
                   <p className="text-xs font-bold text-[#0F6855] dark:text-[#6EE0CC]">
@@ -1399,7 +1422,7 @@ export default async function HomePage() {
 
               <Link
                 href="/ruang-belajar"
-                className="group rounded-2xl bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] hover:border-[#117560] dark:hover:border-[#5EEAD4] p-5 sm:p-6 flex flex-col justify-between gap-4 transition-colors"
+                className="group cpns-card-interactive rounded-2xl bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] hover:border-[#117560] dark:hover:border-[#5EEAD4] p-5 sm:p-6 flex flex-col justify-between gap-4"
               >
                 <div className="space-y-1.5">
                   <p className="text-xs font-bold text-[#0F6855] dark:text-[#6EE0CC]">

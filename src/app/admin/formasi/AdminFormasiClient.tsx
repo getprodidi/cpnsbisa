@@ -49,7 +49,7 @@ export function AdminFormasiClient({ formasiList }: AdminFormasiClientProps) {
     <div className="space-y-6">
       <form
         onSubmit={handleAdd}
-        className="bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] rounded-2xl p-5 sm:p-6 space-y-4 max-w-2xl"
+        className="bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] shadow-[var(--shadow-border)] rounded-2xl p-5 sm:p-6 space-y-4 max-w-2xl"
       >
         <h2 className="text-base font-extrabold">Tambah Formasi SKB Baru</h2>
         {msg && (
@@ -91,7 +91,7 @@ export function AdminFormasiClient({ formasiList }: AdminFormasiClientProps) {
         <button
           type="submit"
           disabled={saving}
-          className="min-h-[44px] px-5 rounded-lg bg-[#117560] hover:bg-[#0D5D4C] disabled:opacity-60 text-white text-sm font-semibold"
+          className="min-h-[44px] px-5 rounded-lg bg-[#117560] hover:bg-[#0D5D4C] disabled:opacity-60 text-white text-sm font-semibold transition-[transform,background-color] duration-150 ease-out active:scale-[0.96]"
         >
           {saving ? "Menyimpan..." : "Tambah Formasi"}
         </button>
@@ -101,14 +101,14 @@ export function AdminFormasiClient({ formasiList }: AdminFormasiClientProps) {
         {formasiList.map((f) => (
           <article
             key={f.id}
-            className="bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] rounded-2xl p-5 space-y-2"
+            className="bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] shadow-[var(--shadow-border)] rounded-2xl p-5 space-y-2"
           >
             <div className="flex items-center justify-between gap-2">
               <h3 className="font-bold text-base">{f.name}</h3>
               <span className="text-xs font-mono text-[#3B4A45] dark:text-[#9FB2AA]">{f.slug}</span>
             </div>
             <p className="text-sm text-[#3B4A45] dark:text-[#9FB2AA]">{f.description}</p>
-            <p className="text-xs font-semibold text-[#117560] dark:text-[#5EEAD4] pt-1">
+            <p className="text-xs font-semibold text-[#117560] dark:text-[#5EEAD4] tabular-nums pt-1">
               {f.packageCount} paket SKB • {f.userCount} peserta menargetkan formasi ini
             </p>
           </article>

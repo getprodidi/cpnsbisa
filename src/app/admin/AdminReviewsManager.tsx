@@ -124,12 +124,12 @@ export function AdminReviewsManager({ initialItems }: AdminReviewsManagerProps) 
   return (
     <section
       id="reviews"
-      className="bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] rounded-2xl p-5 sm:p-6 space-y-4 scroll-mt-20"
+      className="bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] shadow-[var(--shadow-border)] rounded-2xl p-5 sm:p-6 space-y-4 scroll-mt-20"
     >
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
         <div>
           <div className="flex flex-wrap items-center gap-2">
-            <h3 className="font-bold text-base">
+            <h3 className="font-bold text-base tabular-nums">
               Review &amp; Kuesioner Peserta ({items.length})
             </h3>
             {items.length > 0 && (
@@ -163,10 +163,10 @@ export function AdminReviewsManager({ initialItems }: AdminReviewsManagerProps) 
               type="button"
               onClick={() => setFilterMode(tab.id)}
               aria-pressed={filterMode === tab.id}
-              className={`inline-flex items-center justify-center min-h-[44px] px-3.5 rounded-lg text-xs font-bold border transition-colors ${
+              className={`inline-flex items-center justify-center min-h-[44px] px-3.5 rounded-lg text-xs font-bold border tabular-nums transition-[transform,background-color,border-color,color] duration-150 ease-out active:scale-[0.96] ${
                 filterMode === tab.id
                   ? "bg-[#117560] border-[#117560] text-white"
-                  : "bg-[#F3F2EC] dark:bg-[#1B2320] border-[#E5E3DB] dark:border-[#25302C] text-[#101A17] dark:text-slate-200 hover:border-[#117560]"
+                  : "bg-[#F3F2EC] dark:bg-[#1B2320] border-[#E5E3DB] dark:border-[#25302C] text-[#101A17] dark:text-[#D8E2DD] hover:border-[#117560]"
               }`}
             >
               {tab.label}
@@ -233,19 +233,19 @@ export function AdminReviewsManager({ initialItems }: AdminReviewsManagerProps) 
                       <span className="font-bold text-sm text-[#101A17] dark:text-white">
                         {item.userName}
                       </span>
-                      <span className="text-xs text-[#525E59] truncate">{item.userEmail}</span>
+                      <span className="text-xs text-[#525E59] dark:text-[#9FB2AA] truncate">{item.userEmail}</span>
                       {item.isApproved && (
                         <span className="px-2 py-0.5 rounded-md bg-[#DCFCE7] dark:bg-green-950/60 text-[#15803D] dark:text-[#4ADE80] text-[11px] font-extrabold">
                           TAYANG DI BERANDA
                         </span>
                       )}
                       {!item.allowPublic && (
-                        <span className="px-2 py-0.5 rounded-md bg-slate-200 dark:bg-slate-800 text-[#3B4A45] dark:text-slate-300 text-[11px] font-bold">
+                        <span className="px-2 py-0.5 rounded-md bg-[#F3F2EC] dark:bg-[#1B2320] border border-[#E5E3DB] dark:border-[#25302C] text-[#3B4A45] dark:text-[#B3C3BC] text-[11px] font-bold">
                           Privat
                         </span>
                       )}
                     </div>
-                    <p className="text-xs text-[#3B4A45] dark:text-[#9FB2AA]">
+                    <p className="text-xs text-[#3B4A45] dark:text-[#9FB2AA] tabular-nums">
                       <span className="font-semibold text-[#117560] dark:text-[#5EEAD4]">
                         {item.packageTitle}
                       </span>{" "}
@@ -260,16 +260,16 @@ export function AdminReviewsManager({ initialItems }: AdminReviewsManagerProps) 
                         type="button"
                         disabled={isBusy}
                         onClick={() => toggleApprove(item)}
-                        className={`inline-flex items-center justify-center min-h-[44px] px-3.5 rounded-lg text-xs font-bold border transition-colors disabled:opacity-50 ${
+                        className={`inline-flex items-center justify-center min-h-[44px] px-3.5 rounded-lg text-xs font-bold border transition-[transform,background-color,border-color,color] duration-150 ease-out active:scale-[0.96] disabled:opacity-50 ${
                           item.isApproved
-                            ? "bg-white dark:bg-[#131917] border-[#E5E3DB] dark:border-[#25302C] text-[#3B4A45] dark:text-slate-200 hover:border-[#B91C1C]"
+                            ? "bg-white dark:bg-[#131917] border-[#E5E3DB] dark:border-[#25302C] text-[#3B4A45] dark:text-[#D8E2DD] hover:border-[#B91C1C]"
                             : "bg-[#15803D] border-[#15803D] text-white hover:bg-[#166534]"
                         }`}
                       >
                         {item.isApproved ? "Sembunyikan" : "Tampilkan di Beranda"}
                       </button>
                     ) : (
-                      <span className="inline-flex items-center min-h-[44px] px-3 rounded-lg text-xs font-semibold text-[#525E59] bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C]">
+                      <span className="inline-flex items-center min-h-[44px] px-3 rounded-lg text-xs font-semibold text-[#525E59] dark:text-[#9FB2AA] bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C]">
                         Tidak untuk publik
                       </span>
                     )}
@@ -277,7 +277,7 @@ export function AdminReviewsManager({ initialItems }: AdminReviewsManagerProps) 
                       type="button"
                       disabled={isBusy}
                       onClick={() => handleDelete(item)}
-                      className="inline-flex items-center justify-center min-h-[44px] px-3.5 rounded-lg border border-rose-300 dark:border-rose-800 bg-white dark:bg-[#131917] text-xs font-bold text-[#B91C1C] dark:text-[#F87171] hover:bg-rose-50 dark:hover:bg-rose-950/40 transition-colors disabled:opacity-50"
+                      className="inline-flex items-center justify-center min-h-[44px] px-3.5 rounded-lg border border-rose-300 dark:border-rose-800 bg-white dark:bg-[#131917] text-xs font-bold text-[#B91C1C] dark:text-[#F87171] hover:bg-rose-50 dark:hover:bg-rose-950/40 transition-[transform,background-color,border-color] duration-150 ease-out active:scale-[0.96] disabled:opacity-50"
                     >
                       Hapus
                     </button>
@@ -310,7 +310,7 @@ export function AdminReviewsManager({ initialItems }: AdminReviewsManagerProps) 
                     &ldquo;{item.comment}&rdquo;
                   </p>
                 ) : (
-                  <p className="text-xs italic text-[#525E59]">
+                  <p className="text-xs italic text-[#525E59] dark:text-[#9FB2AA]">
                     Tanpa komentar tertulis (hanya rating &amp; tag).
                   </p>
                 )}

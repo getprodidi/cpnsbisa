@@ -226,8 +226,12 @@ export function LandingCountdownStrip({
             {info?.primary && (
               <Link
                 href="/jadwal"
-                className={`${bknTicker ? "pl-4" : ""} flex items-baseline gap-1.5 hover:opacity-80 transition-opacity whitespace-nowrap`}
+                className={`${bknTicker ? "pl-4" : ""} flex items-center gap-1.5 hover:opacity-80 transition-opacity whitespace-nowrap`}
               >
+                <span
+                  aria-hidden="true"
+                  className="w-1.5 h-1.5 rounded-full bg-[#117560] dark:bg-[#5EEAD4] shrink-0"
+                />
                 <span className="font-mono text-[10.5px] font-semibold uppercase tracking-wider text-[#0F6855] dark:text-[#6EE0CC]">
                   {info.skdDays !== null ? `H-${info.skdDays} SKD` : "CASN 2026"}
                 </span>

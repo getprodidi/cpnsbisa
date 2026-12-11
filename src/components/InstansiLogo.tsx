@@ -46,7 +46,7 @@ export function InstansiLogo({ name, size = "md", className = "" }: InstansiLogo
 
   return (
     <span
-      className={`${sizeCls} bg-white border border-slate-200/90 dark:border-slate-700 inline-flex items-center justify-center shrink-0 overflow-hidden shadow-2xs ${className}`}
+      className={`${sizeCls} bg-white outline outline-1 -outline-offset-1 outline-black/10 dark:outline-white/10 inline-flex items-center justify-center shrink-0 overflow-hidden shadow-2xs ${className}`}
     >
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img

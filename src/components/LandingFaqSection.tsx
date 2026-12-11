@@ -43,7 +43,14 @@ export function LandingFaqSection({ items }: { items: LandingFaqItem[] }) {
             const panelId = `faq-panel-${item.id}`;
 
             return (
-              <div key={item.id} className="transition-colors">
+              <div
+                key={item.id}
+                className={`transition-colors ${
+                  isOpen
+                    ? "bg-[#FAF9F5]/80 dark:bg-[#131917]/70 -mx-3 px-3 rounded-xl border-l-2 border-[#117560] dark:border-[#5EEAD4]"
+                    : ""
+                }`}
+              >
                 <h3 className="m-0">
                   <button
                     id={buttonId}
@@ -80,16 +87,21 @@ export function LandingFaqSection({ items }: { items: LandingFaqItem[] }) {
                     </svg>
                   </button>
                 </h3>
-                {isOpen && (
-                  <div
-                    id={panelId}
-                    role="region"
-                    aria-labelledby={buttonId}
-                    className="pb-5 pr-8 text-[15px] sm:text-[15.5px] text-[#24322D] dark:text-[#D8E2DD] leading-[1.8] max-w-[66ch]"
-                  >
-                    {item.answer}
+                <div
+                  id={panelId}
+                  role="region"
+                  aria-labelledby={buttonId}
+                  aria-hidden={!isOpen}
+                  className={`grid transition-[grid-template-rows,opacity] duration-200 ease-out ${
+                    isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
+                  }`}
+                >
+                  <div className="overflow-hidden">
+                    <div className="pb-5 pr-8 text-[15px] sm:text-[15.5px] text-[#24322D] dark:text-[#D8E2DD] leading-[1.8] max-w-[66ch]">
+                      {item.answer}
+                    </div>
                   </div>
-                )}
+                </div>
               </div>
             );
           })}

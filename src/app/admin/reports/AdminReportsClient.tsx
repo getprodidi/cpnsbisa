@@ -55,8 +55,8 @@ export function AdminReportsClient({ reports, comments }: AdminReportsClientProp
   return (
     <div className="space-y-8">
       {/* Reported Questions */}
-      <section className="bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] rounded-2xl p-5 space-y-4">
-        <h2 className="text-base font-extrabold">Laporan Soal dari Peserta ({reports.length})</h2>
+      <section className="bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] shadow-[var(--shadow-border)] rounded-2xl p-5 space-y-4">
+        <h2 className="text-base font-extrabold tabular-nums">Laporan Soal dari Peserta ({reports.length})</h2>
         {reports.length === 0 ? (
           <p className="text-sm text-[#3B4A45] dark:text-[#9FB2AA]">
             Belum ada laporan soal masuk. Semua soal dalam kondisi bersih.
@@ -91,7 +91,7 @@ export function AdminReportsClient({ reports, comments }: AdminReportsClientProp
                 <button
                   type="button"
                   onClick={() => toggleReportStatus(r.id, r.status)}
-                  className="min-h-[40px] px-4 rounded-lg bg-[#117560] hover:bg-[#0D5D4C] text-white text-xs font-semibold shrink-0"
+                  className="min-h-[44px] px-4 rounded-lg bg-[#117560] hover:bg-[#0D5D4C] text-white text-xs font-semibold transition-[transform,background-color] duration-150 ease-out active:scale-[0.96] shrink-0"
                 >
                   {r.status === "OPEN" ? "Tandai Selesai" : "Buka Kembali"}
                 </button>
@@ -102,8 +102,8 @@ export function AdminReportsClient({ reports, comments }: AdminReportsClientProp
       </section>
 
       {/* Forum Discussion Moderation */}
-      <section className="bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] rounded-2xl p-5 space-y-4">
-        <h2 className="text-base font-extrabold">Moderasi Komentar Forum Diskusi ({comments.length})</h2>
+      <section className="bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] shadow-[var(--shadow-border)] rounded-2xl p-5 space-y-4">
+        <h2 className="text-base font-extrabold tabular-nums">Moderasi Komentar Forum Diskusi ({comments.length})</h2>
         {comments.length === 0 ? (
           <p className="text-sm text-[#3B4A45] dark:text-[#9FB2AA]">Belum ada komentar forum.</p>
         ) : (
@@ -131,14 +131,14 @@ export function AdminReportsClient({ reports, comments }: AdminReportsClientProp
                   <button
                     type="button"
                     onClick={() => togglePinComment(c.id, c.isPinned)}
-                    className="min-h-[38px] px-3 rounded-lg border border-[#E5E3DB] dark:border-[#25302C] bg-white dark:bg-[#131917] text-xs font-semibold hover:border-[#117560]"
+                    className="min-h-[44px] px-3.5 rounded-lg border border-[#E5E3DB] dark:border-[#25302C] bg-white dark:bg-[#131917] text-xs font-semibold hover:border-[#117560] transition-[transform,border-color,background-color] duration-150 ease-out active:scale-[0.96]"
                   >
                     {c.isPinned ? "Lepas Pin" : "Pin Komentar"}
                   </button>
                   <button
                     type="button"
                     onClick={() => deleteComment(c.id)}
-                    className="min-h-[38px] px-3 rounded-lg bg-[#FEE2E2] dark:bg-red-950/60 text-[#B91C1C] dark:text-[#F87171] text-xs font-bold"
+                    className="min-h-[44px] px-3.5 rounded-lg bg-[#FEE2E2] dark:bg-red-950/60 text-[#B91C1C] dark:text-[#F87171] text-xs font-bold transition-[transform,background-color] duration-150 ease-out active:scale-[0.96]"
                   >
                     Hapus
                   </button>

@@ -87,7 +87,7 @@ export function LandingVideoGuideSection({
         </div>
         <Link
           href="/bedah-tiu"
-          className="inline-flex items-center justify-center min-h-[44px] px-4 rounded-xl bg-white dark:bg-[#131917] border border-[#DDDAD0] dark:border-[#25302C] hover:border-[#117560] dark:hover:border-[#5EEAD4] text-xs sm:text-sm font-bold text-[#0F6855] dark:text-[#6EE0CC] transition-colors shrink-0"
+          className="inline-flex items-center justify-center min-h-[44px] px-4 rounded-xl bg-white dark:bg-[#131917] border border-[#DDDAD0] dark:border-[#25302C] hover:border-[#117560] dark:hover:border-[#5EEAD4] text-xs sm:text-sm font-bold text-[#0F6855] dark:text-[#6EE0CC] transition-[transform,border-color,color] duration-150 ease-out active:scale-[0.96] shrink-0"
         >
           Tonton Seri Video Bedah TIU (12 Eps) -&gt;
         </Link>
@@ -129,10 +129,10 @@ export function LandingVideoGuideSection({
                     width={480}
                     height={360}
                     loading="lazy"
-                    className="w-full h-full object-cover opacity-85 group-hover:opacity-95 transition-opacity"
+                    className="w-full h-full object-cover opacity-85 group-hover:opacity-95 outline outline-1 -outline-offset-1 outline-black/10 dark:outline-white/10 transition-opacity duration-200"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#0C100F]/80 via-[#0C100F]/20 to-transparent flex items-center justify-center">
-                    <span className="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-white group-hover:scale-105 text-[#101A17] inline-flex items-center justify-center shadow-xl transition-transform">
+                    <span className="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-white group-hover:scale-105 group-active:scale-[0.96] text-[#101A17] inline-flex items-center justify-center shadow-xl transition-transform duration-150 ease-out">
                       <svg aria-hidden="true" viewBox="0 0 24 24" className="w-8 h-8 ml-1" fill="currentColor">
                         <path d="M8 5v14l11-7z" />
                       </svg>
@@ -166,8 +166,8 @@ export function LandingVideoGuideSection({
           {/* Right side: Playlist (if > 1 video) or Quick 4-step companion */}
           <div className="lg:col-span-4 space-y-3">
             {videos.length > 1 ? (
-              <div className="rounded-2xl bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] p-4 space-y-2.5">
-                <p className="text-xs font-semibold text-[#525E59] dark:text-[#9FB2AA] px-1">
+              <div className="rounded-[20px] bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] p-2 space-y-1.5">
+                <p className="text-xs font-semibold text-[#525E59] dark:text-[#9FB2AA] px-2 pt-1">
                   Daftar video panduan ({videos.length})
                 </p>
                 {videos.map((v, idx) => {
@@ -182,14 +182,14 @@ export function LandingVideoGuideSection({
                         setSelectedIdx(idx);
                         setPlayingId(null);
                       }}
-                      className={`w-full text-left flex gap-3 p-2.5 rounded-2xl border transition-colors ${
+                      className={`w-full text-left flex gap-3 p-1.5 rounded-xl border transition-[transform,background-color,border-color] duration-150 ease-out active:scale-[0.96] ${
                         isSelected
                           ? "bg-[#FAF9F5] dark:bg-[#1B2320] border-[#117560] dark:border-[#6EE0CC]/60"
                           : "bg-transparent border-transparent hover:bg-[#FAF9F5] dark:hover:bg-[#1B2320]/60"
                       }`}
                     >
                       {itemDirect ? (
-                        <div className="w-20 h-14 rounded-xl shrink-0 bg-[#101A17] border border-[#25302C] flex items-center justify-center font-mono text-[10px] font-bold text-[#5EEAD4]">
+                        <div className="w-20 h-14 rounded-md shrink-0 bg-[#101A17] outline outline-1 -outline-offset-1 outline-white/10 flex items-center justify-center font-mono text-[10px] font-bold text-[#5EEAD4]">
                           R2 MP4
                         </div>
                       ) : itemYtId ? (
@@ -200,10 +200,10 @@ export function LandingVideoGuideSection({
                           width={160}
                           height={112}
                           loading="lazy"
-                          className="w-20 h-14 object-cover rounded-xl shrink-0 bg-slate-900"
+                          className="w-20 h-14 object-cover rounded-md shrink-0 bg-slate-900 outline outline-1 -outline-offset-1 outline-black/10 dark:outline-white/10"
                         />
                       ) : (
-                        <div className="w-20 h-14 rounded-xl shrink-0 bg-[#101A17] border border-[#25302C] flex items-center justify-center font-mono text-[10px] font-bold text-[#9FB2AA]">
+                        <div className="w-20 h-14 rounded-md shrink-0 bg-[#101A17] outline outline-1 -outline-offset-1 outline-white/10 flex items-center justify-center font-mono text-[10px] font-bold text-[#9FB2AA]">
                           VIDEO
                         </div>
                       )}
@@ -220,15 +220,15 @@ export function LandingVideoGuideSection({
                 })}
               </div>
             ) : (
-              <div className="rounded-2xl bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] p-5 space-y-3">
-                <p className="text-xs font-semibold text-[#0F6855] dark:text-[#6EE0CC]">
+              <div className="rounded-[20px] bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] p-3 space-y-1.5">
+                <p className="text-xs font-semibold text-[#0F6855] dark:text-[#6EE0CC] px-2.5 pt-1">
                   Ringkasan 4 langkah di video
                 </p>
                 {guideSteps.map((s) => (
                   <Link
                     key={s.step}
                     href={s.href}
-                    className="group flex items-start gap-3 p-2.5 rounded-2xl hover:bg-[#FAF9F5] dark:hover:bg-[#1B2320] transition-colors"
+                    className="group flex items-start gap-3 p-2.5 rounded-lg hover:bg-[#FAF9F5] dark:hover:bg-[#1B2320] transition-colors"
                   >
                     <span className="font-editorial w-7 h-7 rounded-full bg-[#F3F2EC] dark:bg-[#1B2320] text-[#0F6855] dark:text-[#6EE0CC] border border-[#E5E3DB] dark:border-[#25302C] text-xs font-bold inline-flex items-center justify-center shrink-0 tabular-nums">
                       {s.step}

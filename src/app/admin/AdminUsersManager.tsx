@@ -138,10 +138,10 @@ export function AdminUsersManager({ currentAdminId, initialUsers }: AdminUsersMa
   }
 
   return (
-    <section className="bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] rounded-2xl p-5 space-y-4">
+    <section className="bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] shadow-[var(--shadow-border)] rounded-2xl p-5 space-y-4">
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
         <div>
-          <h3 className="font-bold text-base">Daftar Akun Terdaftar ({users.length})</h3>
+          <h3 className="font-bold text-base tabular-nums">Daftar Akun Terdaftar ({users.length})</h3>
           <p className="text-xs text-[#525E59] dark:text-[#9FB2AA]">
             Cari peserta, filter role, reset kata sandi, ubah role, atau hapus akun spam.
           </p>
@@ -156,11 +156,12 @@ export function AdminUsersManager({ currentAdminId, initialUsers }: AdminUsersMa
               <button
                 key={r}
                 type="button"
+                aria-pressed={roleFilter === r}
                 onClick={() => {
                   setRoleFilter(r);
                   setPage(1);
                 }}
-                className={`min-h-[34px] px-2.5 rounded-lg text-xs font-semibold transition-colors ${
+                className={`min-h-[44px] px-3 rounded-lg text-xs font-semibold transition-[transform,background-color,color] duration-150 ease-out active:scale-[0.96] ${
                   roleFilter === r
                     ? "bg-[#117560] text-white"
                     : "text-[#525E59] dark:text-[#9FB2AA] hover:text-[#101A17] dark:hover:text-[#F2F7F4]"
@@ -183,7 +184,7 @@ export function AdminUsersManager({ currentAdminId, initialUsers }: AdminUsersMa
                 setPage(1);
               }}
               placeholder="Cari nama, email, IP..."
-              className="w-full min-h-[42px] px-3 rounded-xl bg-[#FAF9F5] dark:bg-[#0C100F] border border-[#7B8C84] dark:border-[#62786F] focus:border-[#117560] text-xs sm:text-sm"
+              className="w-full min-h-[44px] px-3 rounded-xl bg-[#FAF9F5] dark:bg-[#0C100F] border border-[#7B8C84] dark:border-[#62786F] focus:border-[#117560] text-xs sm:text-sm"
             />
           </div>
         </div>
@@ -226,7 +227,7 @@ export function AdminUsersManager({ currentAdminId, initialUsers }: AdminUsersMa
             <button
               type="submit"
               disabled={busyId === resetTarget.id}
-              className="min-h-[44px] px-4 rounded-lg bg-[#117560] hover:bg-[#0D5D4C] text-white text-xs font-bold disabled:opacity-50"
+              className="min-h-[44px] px-4 rounded-lg bg-[#117560] hover:bg-[#0D5D4C] text-white text-xs font-bold transition-[transform,background-color] duration-150 ease-out active:scale-[0.96] disabled:opacity-50"
             >
               Simpan Password
             </button>
@@ -236,7 +237,7 @@ export function AdminUsersManager({ currentAdminId, initialUsers }: AdminUsersMa
                 setResetTarget(null);
                 setNewPassword("");
               }}
-              className="min-h-[44px] px-3.5 rounded-lg border border-[#E5E3DB] dark:border-[#25302C] bg-white dark:bg-[#131917] text-xs font-semibold"
+              className="min-h-[44px] px-3.5 rounded-lg border border-[#E5E3DB] dark:border-[#25302C] bg-white dark:bg-[#131917] text-xs font-semibold transition-[transform,border-color,background-color] duration-150 ease-out active:scale-[0.96]"
             >
               Batal
             </button>
@@ -266,7 +267,7 @@ export function AdminUsersManager({ currentAdminId, initialUsers }: AdminUsersMa
               {visibleUsers.map((u) => {
                 const isSelf = u.id === currentAdminId;
                 return (
-                  <tr key={u.id}>
+                  <tr key={u.id} className="hover:bg-[#FAF9F5] dark:hover:bg-[#171E1C] transition-colors">
                     <td className="py-2.5 pr-3">
                       <p className="font-semibold text-[#101A17] dark:text-white">{u.name}</p>
                       <p className="text-xs text-[#3B4A45] dark:text-[#9FB2AA]">{u.email}</p>
@@ -306,7 +307,7 @@ export function AdminUsersManager({ currentAdminId, initialUsers }: AdminUsersMa
                             setNewPassword("");
                           }}
                           disabled={busyId === u.id}
-                          className="min-h-[44px] px-3 rounded-lg border border-[#E5E3DB] dark:border-[#25302C] text-xs font-semibold hover:border-[#117560] disabled:opacity-50"
+                          className="min-h-[44px] px-3 rounded-lg border border-[#E5E3DB] dark:border-[#25302C] text-xs font-semibold hover:border-[#117560] transition-[transform,border-color] duration-150 ease-out active:scale-[0.96] disabled:opacity-50"
                         >
                           Reset PW
                         </button>
@@ -316,7 +317,7 @@ export function AdminUsersManager({ currentAdminId, initialUsers }: AdminUsersMa
                               type="button"
                               onClick={() => handleToggleRole(u)}
                               disabled={busyId === u.id}
-                              className="min-h-[44px] px-3 rounded-lg border border-[#E5E3DB] dark:border-[#25302C] text-xs font-semibold hover:border-[#117560] disabled:opacity-50"
+                              className="min-h-[44px] px-3 rounded-lg border border-[#E5E3DB] dark:border-[#25302C] text-xs font-semibold hover:border-[#117560] transition-[transform,border-color] duration-150 ease-out active:scale-[0.96] disabled:opacity-50"
                             >
                               {u.role === "ADMIN" ? "Jadikan User" : "Jadikan Admin"}
                             </button>
@@ -324,7 +325,7 @@ export function AdminUsersManager({ currentAdminId, initialUsers }: AdminUsersMa
                               type="button"
                               onClick={() => handleDelete(u)}
                               disabled={busyId === u.id}
-                              className="min-h-[44px] px-3 rounded-lg bg-[#FEE2E2] dark:bg-red-950/60 text-[#B91C1C] dark:text-[#F87171] text-xs font-bold disabled:opacity-50"
+                              className="min-h-[44px] px-3 rounded-lg bg-[#FEE2E2] dark:bg-red-950/60 text-[#B91C1C] dark:text-[#F87171] text-xs font-bold transition-[transform,background-color] duration-150 ease-out active:scale-[0.96] disabled:opacity-50"
                             >
                               Hapus
                             </button>
@@ -350,7 +351,7 @@ export function AdminUsersManager({ currentAdminId, initialUsers }: AdminUsersMa
               type="button"
               disabled={safePage <= 1}
               onClick={() => setPage((p) => Math.max(1, p - 1))}
-              className="min-h-[40px] px-3 rounded-lg border border-[#E5E3DB] dark:border-[#25302C] text-xs font-semibold disabled:opacity-40 hover:border-[#117560] transition-colors"
+              className="min-h-[44px] px-3 rounded-lg border border-[#E5E3DB] dark:border-[#25302C] text-xs font-semibold disabled:opacity-40 hover:border-[#117560] transition-[transform,border-color] duration-150 ease-out active:scale-[0.96]"
             >
               Sebelumnya
             </button>
@@ -358,7 +359,7 @@ export function AdminUsersManager({ currentAdminId, initialUsers }: AdminUsersMa
               type="button"
               disabled={safePage >= totalPages}
               onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
-              className="min-h-[40px] px-3 rounded-lg border border-[#E5E3DB] dark:border-[#25302C] text-xs font-semibold disabled:opacity-40 hover:border-[#117560] transition-colors"
+              className="min-h-[44px] px-3 rounded-lg border border-[#E5E3DB] dark:border-[#25302C] text-xs font-semibold disabled:opacity-40 hover:border-[#117560] transition-[transform,border-color] duration-150 ease-out active:scale-[0.96]"
             >
               Berikutnya
             </button>

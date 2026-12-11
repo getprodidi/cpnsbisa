@@ -326,7 +326,7 @@ export default async function MemberDashboardPage() {
           <div className="flex flex-wrap items-center gap-2 shrink-0">
             <Link
               href="/jadwal"
-              className="inline-flex items-center gap-2 min-h-[44px] px-3.5 rounded-xl bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] hover:border-[#117560] text-xs font-semibold text-[#24322D] dark:text-[#D8E2DD] transition-colors"
+              className="inline-flex items-center gap-2 min-h-[44px] px-3.5 rounded-xl bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] shadow-[var(--shadow-border)] hover:border-[#117560] text-xs font-semibold text-[#24322D] dark:text-[#D8E2DD] transition-[transform,border-color,color] duration-150 ease-out active:scale-[0.96]"
             >
               <IconCalendar className="w-3.5 h-3.5 text-[#117560] dark:text-[#5EEAD4]" />
               <span>{todayLabelWib}</span>
@@ -345,18 +345,18 @@ export default async function MemberDashboardPage() {
         {matchedInstansiSeo && (
           <section
             aria-label="Ringkasan instansi incaran"
-            className="rounded-2xl bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] px-4 sm:px-5 py-3.5 flex flex-col md:flex-row md:items-center justify-between gap-3"
+            className="rounded-2xl bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] shadow-[var(--shadow-border)] px-4 sm:px-5 py-3.5 flex flex-col md:flex-row md:items-center justify-between gap-3"
           >
             <div className="flex items-center gap-3 min-w-0">
               {matchedInstansiLogo && (
-                <div className="w-10 h-10 rounded-xl bg-[#FAF9F5] dark:bg-[#192220] border border-[#E5E3DB] dark:border-[#25302C] p-1.5 flex items-center justify-center shrink-0">
+                <div className="w-10 h-10 rounded-xl bg-white outline outline-1 -outline-offset-1 outline-black/10 dark:outline-white/10 p-1.5 flex items-center justify-center shrink-0">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={matchedInstansiLogo}
                     alt={`Logo ${matchedInstansiSeo.shortName}`}
                     width={40}
                     height={40}
-                    className="w-full h-full object-contain"
+                    className="w-full h-full object-contain rounded-md"
                   />
                 </div>
               )}
@@ -368,7 +368,7 @@ export default async function MemberDashboardPage() {
                   {matchedInstansiSeo.canonicalName}
                 </p>
                 {matchedInstansiPelamar && (
-                  <p className="text-xs text-[#525E59] dark:text-[#9FB2AA]">
+                  <p className="text-xs text-[#525E59] dark:text-[#9FB2AA] tabular-nums">
                     {new Intl.NumberFormat("id-ID").format(matchedInstansiPelamar.pelamar)} pelamar (
                     {new Intl.NumberFormat("id-ID").format(matchedInstansiPelamar.submit)} submit) • Rank #{matchedInstansiPelamar.rank}/23 ({BKN_PELAMAR_2026_SHORT_AS_OF})
                   </p>
@@ -378,19 +378,19 @@ export default async function MemberDashboardPage() {
             <div className="flex flex-wrap items-center gap-2 shrink-0">
               <Link
                 href={`/kartu-target?instansi=${encodeURIComponent(matchedInstansiSeo.canonicalName)}`}
-                className="inline-flex items-center justify-center min-h-[44px] px-3.5 rounded-xl bg-[#117560] hover:bg-[#0D5D4C] dark:bg-[#5EEAD4] dark:hover:bg-[#34D8C1] text-white dark:text-[#0C100F] text-xs font-bold transition-colors"
+                className="inline-flex items-center justify-center min-h-[44px] px-3.5 rounded-xl bg-[#117560] hover:bg-[#0D5D4C] dark:bg-[#5EEAD4] dark:hover:bg-[#34D8C1] text-white dark:text-[#0C100F] text-xs font-bold transition-[transform,background-color] duration-150 ease-out active:scale-[0.96]"
               >
                 Unduh Kartu Target PNG
               </Link>
               <Link
                 href={`/formasi/${matchedInstansiSeo.slug}`}
-                className="inline-flex items-center justify-center min-h-[44px] px-3.5 rounded-xl bg-[#EBF3EF] dark:bg-[#172420] border border-[#C6DED4] dark:border-[#2A423A] hover:border-[#117560] text-xs font-semibold text-[#0F6855] dark:text-[#7FD9C8] transition-colors"
+                className="inline-flex items-center justify-center min-h-[44px] px-3.5 rounded-xl bg-[#EBF3EF] dark:bg-[#172420] border border-[#C6DED4] dark:border-[#2A423A] hover:border-[#117560] text-xs font-semibold text-[#0F6855] dark:text-[#7FD9C8] transition-[transform,border-color,background-color] duration-150 ease-out active:scale-[0.96]"
               >
                 Detail Formasi &amp; Gaji
               </Link>
               <Link
                 href={`/generator-surat?instansi=${encodeURIComponent(matchedInstansiSeo.canonicalName)}`}
-                className="inline-flex items-center justify-center min-h-[44px] px-3.5 rounded-xl bg-[#FAF9F5] dark:bg-[#192220] border border-[#DDDAD0] dark:border-[#2C3A34] hover:border-[#117560] text-xs font-semibold text-[#101A17] dark:text-[#F2F7F4] transition-colors"
+                className="inline-flex items-center justify-center min-h-[44px] px-3.5 rounded-xl bg-[#FAF9F5] dark:bg-[#192220] border border-[#DDDAD0] dark:border-[#2C3A34] hover:border-[#117560] text-xs font-semibold text-[#101A17] dark:text-[#F2F7F4] transition-[transform,border-color,background-color] duration-150 ease-out active:scale-[0.96]"
               >
                 Buat Surat Lamaran
               </Link>
@@ -399,7 +399,7 @@ export default async function MemberDashboardPage() {
         )}
 
         <section className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5">
-          <div className="lg:col-span-7 rounded-2xl bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] p-5 sm:p-6 flex flex-col justify-between gap-5">
+          <div className="lg:col-span-7 rounded-2xl bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] shadow-[var(--shadow-border)] p-5 sm:p-6 flex flex-col justify-between gap-5">
             {activeResumableAttempt ? (
               <>
                 <div className="space-y-2.5">
@@ -407,7 +407,7 @@ export default async function MemberDashboardPage() {
                     <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#B45309] dark:text-[#FACC15]">
                       Sesi Sedang Berlangsung
                     </span>
-                    <span className="px-2 py-0.5 rounded-md bg-[#FEF3C7] dark:bg-amber-950/60 text-[#92400E] dark:text-[#FACC15] text-[11px] font-bold">
+                    <span className="px-2 py-0.5 rounded-md bg-[#FEF3C7] dark:bg-amber-950/60 text-[#92400E] dark:text-[#FACC15] text-[11px] font-bold tabular-nums">
                       Percobaan #{activeResumableAttempt.attemptNumber}
                     </span>
                   </div>
@@ -446,13 +446,13 @@ export default async function MemberDashboardPage() {
                     </EditorialCta>
                     <Link
                       href="/tryouts/skd"
-                      className="inline-flex items-center justify-center min-h-[44px] px-4 rounded-xl bg-[#FAF9F5] dark:bg-[#1B2320] border border-[#E5E3DB] dark:border-[#25302C] hover:border-[#117560] text-xs sm:text-sm font-semibold text-[#101A17] dark:text-[#F2F7F4] transition-colors"
+                      className="inline-flex items-center justify-center min-h-[44px] px-4 rounded-xl bg-[#FAF9F5] dark:bg-[#1B2320] border border-[#E5E3DB] dark:border-[#25302C] hover:border-[#117560] text-xs sm:text-sm font-semibold text-[#101A17] dark:text-[#F2F7F4] transition-[transform,border-color,background-color] duration-150 ease-out active:scale-[0.96]"
                     >
                       Semua Paket SKD
                     </Link>
                     <Link
                       href="/ai-tutor"
-                      className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-3.5 rounded-xl text-xs sm:text-sm font-semibold text-[#0F6855] dark:text-[#5EEAD4] hover:bg-[#EBF3EF] dark:hover:bg-[#172420] transition-colors"
+                      className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-3.5 rounded-xl text-xs sm:text-sm font-semibold text-[#0F6855] dark:text-[#5EEAD4] hover:bg-[#EBF3EF] dark:hover:bg-[#172420] transition-[transform,background-color] duration-150 ease-out active:scale-[0.96]"
                     >
                       <IconChat className="w-4 h-4 shrink-0" />
                       <span>AI Tutor</span>
@@ -483,7 +483,7 @@ export default async function MemberDashboardPage() {
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
                   <Link
                     href="/daily"
-                    className="group rounded-xl bg-[#EBF3EF]/85 dark:bg-[#15221E] border border-[#C6DED4] dark:border-[#28443C] hover:border-[#117560] p-3.5 flex flex-col justify-between gap-2 transition-colors"
+                    className="group cpns-card-interactive rounded-xl bg-[#EBF3EF]/85 dark:bg-[#15221E] border border-[#C6DED4] dark:border-[#28443C] hover:border-[#117560] p-3.5 flex flex-col justify-between gap-2 active:scale-[0.96]"
                   >
                     <div className="space-y-1">
                       <span className="font-mono text-[10.5px] font-bold text-[#0F6855] dark:text-[#6EE0CC]">
@@ -500,7 +500,7 @@ export default async function MemberDashboardPage() {
 
                   <Link
                     href="/diagnostik"
-                    className="group rounded-xl bg-[#FAF9F5] dark:bg-[#192220] border border-[#E5E3DB] dark:border-[#2C3A34] hover:border-[#117560] p-3.5 flex flex-col justify-between gap-2 transition-colors"
+                    className="group cpns-card-interactive rounded-xl bg-[#FAF9F5] dark:bg-[#192220] border border-[#E5E3DB] dark:border-[#2C3A34] hover:border-[#117560] p-3.5 flex flex-col justify-between gap-2 active:scale-[0.96]"
                   >
                     <div className="space-y-1">
                       <span className="font-mono text-[10.5px] font-bold text-[#0F6855] dark:text-[#6EE0CC]">
@@ -517,7 +517,7 @@ export default async function MemberDashboardPage() {
 
                   <Link
                     href="/tryouts/skd"
-                    className="group rounded-xl bg-[#FAF9F5] dark:bg-[#192220] border border-[#E5E3DB] dark:border-[#2C3A34] hover:border-[#117560] p-3.5 flex flex-col justify-between gap-2 transition-colors"
+                    className="group cpns-card-interactive rounded-xl bg-[#FAF9F5] dark:bg-[#192220] border border-[#E5E3DB] dark:border-[#2C3A34] hover:border-[#117560] p-3.5 flex flex-col justify-between gap-2 active:scale-[0.96]"
                   >
                     <div className="space-y-1">
                       <span className="font-mono text-[10.5px] font-bold text-[#0F6855] dark:text-[#6EE0CC]">
@@ -540,7 +540,7 @@ export default async function MemberDashboardPage() {
                   {nextUnreadMaterial && (
                     <Link
                       href={`/materials/${nextUnreadMaterial.slug}`}
-                      className="inline-flex items-center justify-center min-h-[44px] px-4 rounded-xl bg-[#FAF9F5] dark:bg-[#1B2320] border border-[#E5E3DB] dark:border-[#25302C] hover:border-[#117560] text-xs sm:text-sm font-semibold text-[#101A17] dark:text-[#F2F7F4] transition-colors"
+                      className="inline-flex items-center justify-center min-h-[44px] px-4 rounded-xl bg-[#FAF9F5] dark:bg-[#1B2320] border border-[#E5E3DB] dark:border-[#25302C] hover:border-[#117560] text-xs sm:text-sm font-semibold text-[#101A17] dark:text-[#F2F7F4] transition-[transform,border-color,background-color] duration-150 ease-out active:scale-[0.96]"
                     >
                       Atau Baca Materi Pertama
                     </Link>
@@ -582,7 +582,7 @@ export default async function MemberDashboardPage() {
                     </div>
                     <div className="h-2 rounded-full bg-[#F3F2EC] dark:bg-[#1B2320] overflow-hidden">
                       <div
-                        className="h-full rounded-full bg-[#117560] dark:bg-[#5EEAD4] transition-all"
+                        className="h-full rounded-full bg-[#117560] dark:bg-[#5EEAD4] transition-[width] duration-300 ease-out"
                         style={{ width: `${Math.max(materialPct > 0 ? 6 : 0, materialPct)}%` }}
                       />
                     </div>
@@ -600,7 +600,7 @@ export default async function MemberDashboardPage() {
                     {nextUnreadMaterial && (
                       <Link
                         href={`/materials/${nextUnreadMaterial.slug}`}
-                        className="inline-flex items-center justify-center min-h-[44px] px-4 rounded-xl bg-[#FAF9F5] dark:bg-[#1B2320] border border-[#E5E3DB] dark:border-[#25302C] hover:border-[#117560] text-xs sm:text-sm font-semibold text-[#101A17] dark:text-[#F2F7F4] transition-colors"
+                        className="inline-flex items-center justify-center min-h-[44px] px-4 rounded-xl bg-[#FAF9F5] dark:bg-[#1B2320] border border-[#E5E3DB] dark:border-[#25302C] hover:border-[#117560] text-xs sm:text-sm font-semibold text-[#101A17] dark:text-[#F2F7F4] transition-[transform,border-color,background-color] duration-150 ease-out active:scale-[0.96]"
                       >
                         Baca Materi ({nextUnreadMaterial.topic.subtest.code})
                       </Link>
@@ -608,14 +608,14 @@ export default async function MemberDashboardPage() {
                     <div className="grid grid-cols-2 sm:flex items-center gap-2">
                       <Link
                         href="/ai-tutor"
-                        className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-3.5 rounded-xl border border-[#E5E3DB] dark:border-[#25302C] sm:border-transparent text-xs sm:text-sm font-semibold text-[#0F6855] dark:text-[#5EEAD4] hover:bg-[#EBF3EF] dark:hover:bg-[#172420] transition-colors"
+                        className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-3.5 rounded-xl border border-[#E5E3DB] dark:border-[#25302C] sm:border-transparent text-xs sm:text-sm font-semibold text-[#0F6855] dark:text-[#5EEAD4] hover:bg-[#EBF3EF] dark:hover:bg-[#172420] transition-[transform,background-color] duration-150 ease-out active:scale-[0.96]"
                       >
                         <IconChat className="w-4 h-4 shrink-0" />
                         <span>AI Tutor</span>
                       </Link>
                       <Link
                         href="/progress"
-                        className="inline-flex items-center justify-center min-h-[44px] px-3.5 rounded-xl border border-[#E5E3DB] dark:border-[#25302C] sm:border-transparent text-xs sm:text-sm font-semibold text-[#3B4A45] dark:text-[#B3C3BC] hover:bg-[#F3F2EC] dark:hover:bg-[#1B2320] transition-colors"
+                        className="inline-flex items-center justify-center min-h-[44px] px-3.5 rounded-xl border border-[#E5E3DB] dark:border-[#25302C] sm:border-transparent text-xs sm:text-sm font-semibold text-[#3B4A45] dark:text-[#B3C3BC] hover:bg-[#F3F2EC] dark:hover:bg-[#1B2320] transition-[transform,background-color] duration-150 ease-out active:scale-[0.96]"
                       >
                         Radar Nilai
                       </Link>
@@ -626,7 +626,7 @@ export default async function MemberDashboardPage() {
             )}
           </div>
 
-          <div className="lg:col-span-5 rounded-2xl bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] p-5 sm:p-6 flex flex-col justify-between gap-4">
+          <div className="lg:col-span-5 rounded-2xl bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] shadow-[var(--shadow-border)] p-5 sm:p-6 flex flex-col justify-between gap-4">
             <div className="space-y-4">
               <div className="flex items-center justify-between gap-2">
                 <div>
@@ -687,7 +687,7 @@ export default async function MemberDashboardPage() {
                 </div>
                 <div className="h-2 rounded-full bg-[#F3F2EC] dark:bg-[#1B2320] overflow-hidden">
                   <div
-                    className="h-full rounded-full bg-[#117560] dark:bg-[#5EEAD4]"
+                    className="h-full rounded-full bg-[#117560] dark:bg-[#5EEAD4] transition-[width] duration-300 ease-out"
                     style={{ width: `${Math.max(dailyGoalPct > 0 ? 6 : 0, dailyGoalPct)}%` }}
                   />
                 </div>
@@ -714,7 +714,7 @@ export default async function MemberDashboardPage() {
                 <Link
                   href="/daily"
                   prefetch={false}
-                  className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-3 rounded-xl bg-[#117560] hover:bg-[#0D5D4C] text-white text-xs font-bold transition-colors"
+                  className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-3 rounded-xl bg-[#117560] hover:bg-[#0D5D4C] text-white text-xs font-bold transition-[transform,background-color] duration-150 ease-out active:scale-[0.96]"
                 >
                   <span>{todayDailyQuiz ? "Skor Harian" : "Kerjakan Kuis"}</span>
                   <IconArrowRight className="w-3.5 h-3.5" />
@@ -722,7 +722,7 @@ export default async function MemberDashboardPage() {
                 <Link
                   href="/duel"
                   prefetch={false}
-                  className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-3 rounded-xl border border-[#E5E3DB] dark:border-[#25302C] bg-[#FAF9F5] dark:bg-[#1B2320] hover:border-[#117560] text-[#101A17] dark:text-[#F2F7F4] text-xs font-bold transition-colors"
+                  className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-3 rounded-xl border border-[#E5E3DB] dark:border-[#25302C] bg-[#FAF9F5] dark:bg-[#1B2320] hover:border-[#117560] text-[#101A17] dark:text-[#F2F7F4] text-xs font-bold transition-[transform,border-color,background-color] duration-150 ease-out active:scale-[0.96]"
                 >
                   <IconDuel aria-hidden="true" className="w-4 h-4 text-[#117560] dark:text-[#5EEAD4] shrink-0" />
                   <span>Duel 1v1</span>
@@ -733,7 +733,7 @@ export default async function MemberDashboardPage() {
         </section>
 
         <section aria-label="Ringkasan statistik belajar" className="grid grid-cols-2 xl:grid-cols-4 gap-3 sm:gap-4">
-          <div className="bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] rounded-xl p-4 space-y-1.5">
+          <div className="bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] shadow-[var(--shadow-border)] rounded-xl p-4 space-y-1.5">
             <div className="flex items-center justify-between gap-2">
               <p className="text-xs font-medium text-[#525E59] dark:text-[#9FB2AA] truncate">
                 Rata-rata SKD
@@ -743,12 +743,12 @@ export default async function MemberDashboardPage() {
             <p className="text-2xl sm:text-[26px] font-extrabold tracking-tight tabular-nums text-[#101A17] dark:text-[#F2F7F4]">
               {avgSkd !== null ? avgSkd : "-"}
             </p>
-            <p className="text-xs text-[#525E59] dark:text-[#9FB2AA] truncate">
+            <p className="text-xs text-[#525E59] dark:text-[#9FB2AA] tabular-nums truncate">
               {skdAttempts.length} sesi SKD selesai
             </p>
           </div>
 
-          <div className="bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] rounded-xl p-4 space-y-1.5">
+          <div className="bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] shadow-[var(--shadow-border)] rounded-xl p-4 space-y-1.5">
             <div className="flex items-center justify-between gap-2">
               <p className="text-xs font-medium text-[#525E59] dark:text-[#9FB2AA] truncate">
                 Tryout Selesai
@@ -758,12 +758,12 @@ export default async function MemberDashboardPage() {
             <p className="text-2xl sm:text-[26px] font-extrabold tracking-tight tabular-nums text-[#101A17] dark:text-[#F2F7F4]">
               {submittedAttempts.length}
             </p>
-            <p className="text-xs text-[#525E59] dark:text-[#9FB2AA] truncate">
+            <p className="text-xs text-[#525E59] dark:text-[#9FB2AA] tabular-nums truncate">
               {passedCount} kali lulus PG ({passRate}%)
             </p>
           </div>
 
-          <div className="bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] rounded-xl p-4 space-y-1.5">
+          <div className="bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] shadow-[var(--shadow-border)] rounded-xl p-4 space-y-1.5">
             <div className="flex items-center justify-between gap-2">
               <p className="text-xs font-medium text-[#525E59] dark:text-[#9FB2AA] truncate">
                 Materi Terbaca
@@ -773,14 +773,14 @@ export default async function MemberDashboardPage() {
             <p className="text-2xl sm:text-[26px] font-extrabold tracking-tight tabular-nums text-[#101A17] dark:text-[#F2F7F4]">
               {completedMaterials}/{totalMaterials}
             </p>
-            <p className="text-xs text-[#525E59] dark:text-[#9FB2AA] truncate">
+            <p className="text-xs text-[#525E59] dark:text-[#9FB2AA] tabular-nums truncate">
               {materialPct}% modul selesai
             </p>
           </div>
 
           <Link
             href="/bookmarks"
-            className="group bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] hover:border-[#117560] rounded-xl p-4 space-y-1.5 transition-colors"
+            className="group cpns-card-interactive bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] hover:border-[#117560] rounded-xl p-4 space-y-1.5 active:scale-[0.96]"
           >
             <div className="flex items-center justify-between gap-2">
               <p className="text-xs font-medium text-[#525E59] dark:text-[#9FB2AA] truncate">
@@ -802,7 +802,7 @@ export default async function MemberDashboardPage() {
           {/* Left Column (7 cols) */}
           <div className="lg:col-span-7 space-y-4 sm:space-y-5">
             {/* Recent Tryout Attempts */}
-            <section className="bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] rounded-2xl p-4 sm:p-5 space-y-3.5 sm:space-y-4">
+            <section className="bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] shadow-[var(--shadow-border)] rounded-2xl p-4 sm:p-5 space-y-3.5 sm:space-y-4">
               <div className="flex items-center justify-between gap-2">
                 <div>
                   <h3 className="font-bold text-base text-[#101A17] dark:text-[#F2F7F4]">
@@ -846,7 +846,7 @@ export default async function MemberDashboardPage() {
                             <p className="font-bold text-sm text-[#101A17] dark:text-white leading-snug">
                               {att.package.title}
                             </p>
-                            <p className="text-xs text-[#525E59] dark:text-[#9FB2AA]">
+                            <p className="text-xs text-[#525E59] dark:text-[#9FB2AA] tabular-nums">
                               Percobaan #{att.attemptNumber} •{" "}
                               {new Date(att.startedAt).toLocaleDateString("id-ID", {
                                 day: "2-digit",
@@ -889,14 +889,14 @@ export default async function MemberDashboardPage() {
                             ) : att.status === "IN_PROGRESS" ? (
                               <Link
                                 href={`/exam/${att.id}`}
-                                className="inline-flex items-center justify-center min-h-[44px] px-3.5 rounded-lg bg-[#B45309] hover:bg-[#92400E] text-white text-xs font-bold transition-colors shrink-0"
+                                className="inline-flex items-center justify-center min-h-[44px] px-3.5 rounded-lg bg-[#B45309] hover:bg-[#92400E] text-white text-xs font-bold transition-[transform,background-color] duration-150 ease-out active:scale-[0.96] shrink-0"
                               >
                                 Lanjutkan
                               </Link>
                             ) : (
                               <Link
                                 href={`/history/${att.id}/review`}
-                                className="inline-flex items-center justify-center min-h-[44px] px-3.5 rounded-lg bg-[#EBF3EF] dark:bg-[#172420] hover:bg-[#D4ECE5] dark:hover:bg-[#153830] text-[#0F6855] dark:text-[#5EEAD4] text-xs font-bold transition-colors shrink-0"
+                                className="inline-flex items-center justify-center min-h-[44px] px-3.5 rounded-lg bg-[#EBF3EF] dark:bg-[#172420] hover:bg-[#D4ECE5] dark:hover:bg-[#153830] text-[#0F6855] dark:text-[#5EEAD4] text-xs font-bold transition-[transform,background-color] duration-150 ease-out active:scale-[0.96] shrink-0"
                               >
                                 Pembahasan
                               </Link>
@@ -925,7 +925,7 @@ export default async function MemberDashboardPage() {
                               <p className="font-semibold text-sm text-[#101A17] dark:text-[#F2F7F4]">
                                 {att.package.title}
                               </p>
-                              <p className="text-xs text-[#525E59] dark:text-[#9FB2AA]">
+                              <p className="text-xs text-[#525E59] dark:text-[#9FB2AA] tabular-nums">
                                 Percobaan #{att.attemptNumber} •{" "}
                                 {new Date(att.startedAt).toLocaleDateString("id-ID", {
                                   day: "2-digit",
@@ -984,8 +984,8 @@ export default async function MemberDashboardPage() {
               )}
             </section>
 
-            {/* Quick Access 2026 (6 monochrome-pine tiles) */}
-            <section className="bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] rounded-2xl p-4 sm:p-5 space-y-3.5">
+            {/* Quick Access 2026 (8 monochrome-pine tiles) */}
+            <section className="bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] shadow-[var(--shadow-border)] rounded-2xl p-4 sm:p-5 space-y-3.5">
               <div className="flex items-center justify-between gap-2">
                 <h3 className="font-bold text-base text-[#101A17] dark:text-[#F2F7F4]">
                   Akses Cepat 2026
@@ -1008,9 +1008,9 @@ export default async function MemberDashboardPage() {
                   <Link
                     key={tile.href}
                     href={tile.href}
-                    className="group p-3 rounded-xl bg-[#FAF9F5] dark:bg-[#1B2320] hover:border-[#117560] border border-[#E5E3DB] dark:border-[#25302C] flex flex-col items-center justify-center gap-2 text-center transition-colors min-h-[82px]"
+                    className="group cpns-card-interactive p-3 rounded-xl bg-[#FAF9F5] dark:bg-[#1B2320] hover:border-[#117560] border border-[#E5E3DB] dark:border-[#25302C] flex flex-col items-center justify-center gap-2 text-center min-h-[82px] active:scale-[0.96]"
                   >
-                    <span className="icon-squircle-emerald w-9 h-9 transition-transform group-hover:-translate-y-0.5">
+                    <span className="icon-squircle-emerald !rounded-lg w-9 h-9 transition-transform duration-150 ease-out group-hover:-translate-y-0.5">
                       {tile.icon}
                     </span>
                     <span className="text-xs font-semibold text-[#101A17] dark:text-[#F2F7F4]">
@@ -1025,7 +1025,7 @@ export default async function MemberDashboardPage() {
           {/* Right Supporting Rail (5 cols) */}
           <div className="lg:col-span-5 space-y-4 sm:space-y-5">
             {/* Recommended Next Materials */}
-            <section className="bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] rounded-2xl p-4 sm:p-5 space-y-3.5">
+            <section className="bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] shadow-[var(--shadow-border)] rounded-2xl p-4 sm:p-5 space-y-3.5">
               <div className="flex items-center justify-between gap-2">
                 <h3 className="font-bold text-base text-[#101A17] dark:text-[#F2F7F4]">
                   Rekomendasi Materi
@@ -1048,7 +1048,7 @@ export default async function MemberDashboardPage() {
                     <li key={m.id}>
                       <Link
                         href={`/materials/${m.slug}`}
-                        className="group flex items-start gap-3 p-3 rounded-xl bg-[#FAF9F5] dark:bg-[#1B2320] hover:border-[#117560] border border-[#E5E3DB] dark:border-[#25302C] transition-colors"
+                        className="group cpns-card-interactive flex items-start gap-3 p-3 rounded-xl bg-[#FAF9F5] dark:bg-[#1B2320] hover:border-[#117560] border border-[#E5E3DB] dark:border-[#25302C] active:scale-[0.96]"
                       >
                         <span className="w-9 h-9 rounded-lg bg-[#EBF3EF] dark:bg-[#172420] text-[#0F6855] dark:text-[#5EEAD4] font-mono font-bold text-xs flex items-center justify-center shrink-0">
                           {m.topic.subtest.code}
@@ -1060,7 +1060,7 @@ export default async function MemberDashboardPage() {
                           <p className="text-xs text-[#525E59] dark:text-[#9FB2AA] mt-0.5 line-clamp-2">
                             {m.summary}
                           </p>
-                          <p className="font-mono text-[11px] font-semibold text-[#0F6855] dark:text-[#5EEAD4] mt-1">
+                          <p className="font-mono text-[11px] font-semibold text-[#0F6855] dark:text-[#5EEAD4] tabular-nums mt-1">
                             Estimasi baca {m.estimatedReadMin} menit
                           </p>
                         </div>
@@ -1072,7 +1072,7 @@ export default async function MemberDashboardPage() {
             </section>
 
             {/* Performance Overview Donut + Subtest Bars */}
-            <section className="bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] rounded-2xl p-4 sm:p-5 space-y-4">
+            <section className="bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] shadow-[var(--shadow-border)] rounded-2xl p-4 sm:p-5 space-y-4">
               <div className="flex items-center justify-between">
                 <h3 className="font-bold text-base text-[#101A17] dark:text-[#F2F7F4]">
                   Tingkat Kelulusan PG
@@ -1101,11 +1101,12 @@ export default async function MemberDashboardPage() {
                       cy="50"
                       r={donutRadius}
                       fill="none"
-                      stroke="#117560"
+                      stroke="currentColor"
                       strokeWidth="10"
                       strokeLinecap="round"
                       strokeDasharray={donutCircumference}
                       strokeDashoffset={donutOffset}
+                      className="text-[#117560] dark:text-[#5EEAD4]"
                     />
                   </svg>
                   <div className="absolute inset-0 flex flex-col items-center justify-center">
@@ -1130,7 +1131,7 @@ export default async function MemberDashboardPage() {
                         </div>
                         <div className="h-1.5 rounded-full bg-[#F3F2EC] dark:bg-[#1B2320] overflow-hidden">
                           <div
-                            className="h-full rounded-full bg-[#117560] dark:bg-[#5EEAD4]"
+                            className="h-full rounded-full bg-[#117560] dark:bg-[#5EEAD4] transition-[width] duration-300 ease-out"
                             style={{ width: `${pct !== null ? Math.max(6, pct) : 0}%` }}
                           />
                         </div>
@@ -1142,7 +1143,7 @@ export default async function MemberDashboardPage() {
             </section>
 
             {/* 14-Day Activity Consistency Strip */}
-            <section className="bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] rounded-2xl p-4 sm:p-5 space-y-3.5">
+            <section className="bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] shadow-[var(--shadow-border)] rounded-2xl p-4 sm:p-5 space-y-3.5">
               <div className="flex items-center justify-between gap-2">
                 <div>
                   <h3 className="font-bold text-base text-[#101A17] dark:text-[#F2F7F4]">

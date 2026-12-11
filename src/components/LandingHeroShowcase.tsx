@@ -44,6 +44,18 @@ export function LandingHeroShowcase({
 
   const correctOption = sampleQuestion?.options.find((o) => o.scoreWeight === 5);
 
+  function handleSlideKeyDown(e: React.KeyboardEvent<HTMLDivElement>) {
+    let next: 0 | 1 | 2 | null = null;
+    if (e.key === "ArrowRight") next = ((slide + 1) % 3) as 0 | 1 | 2;
+    else if (e.key === "ArrowLeft") next = ((slide + 2) % 3) as 0 | 1 | 2;
+    else if (e.key === "Home") next = 0;
+    else if (e.key === "End") next = 2;
+    if (next === null) return;
+    e.preventDefault();
+    setSlide(next);
+    document.getElementById(`cat-preview-tab-${next}`)?.focus();
+  }
+
   return (
     <div className="space-y-5">
       {/* Unified Mode Switcher Tabs */}
@@ -51,18 +63,21 @@ export function LandingHeroShowcase({
         className="flex flex-wrap items-center justify-between gap-3"
         role="tablist"
         aria-label="Pilih tampilan pratinjau CAT"
+        onKeyDown={handleSlideKeyDown}
       >
         <div className="flex flex-wrap gap-2">
           {slides.map((s) => {
             const active = slide === s.id;
             return (
               <button
+                id={`cat-preview-tab-${s.id}`}
                 key={s.id}
                 type="button"
                 role="tab"
                 aria-selected={active}
+                tabIndex={active ? 0 : -1}
                 onClick={() => setSlide(s.id)}
-                className={`min-h-[44px] px-4 rounded-xl text-xs sm:text-sm font-semibold transition-colors ${
+                className={`min-h-[44px] px-4 rounded-xl text-xs sm:text-sm font-semibold transition-[transform,background-color,border-color,color] duration-150 ease-out active:scale-[0.96] ${
                   active
                     ? "bg-[#117560] dark:bg-[#5EEAD4] text-white dark:text-[#0C100F]"
                     : "bg-[#F3F2EC] dark:bg-[#1B2320] text-[#3B4A45] dark:text-[#D8E2DD] border border-[#E5E3DB] dark:border-[#25302C] hover:border-[#117560]/50"

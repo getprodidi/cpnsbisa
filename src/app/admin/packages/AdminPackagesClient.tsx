@@ -73,7 +73,7 @@ export function AdminPackagesClient({ packages, formasiList }: AdminPackagesClie
       {/* Create Package Form */}
       <form
         onSubmit={handleCreate}
-        className="bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] rounded-2xl p-5 sm:p-6 space-y-4"
+        className="bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] shadow-[var(--shadow-border)] rounded-2xl p-5 sm:p-6 space-y-4"
       >
         <h2 className="text-base font-extrabold">Buat Paket Tryout Baru</h2>
         {feedback && (
@@ -171,15 +171,15 @@ export function AdminPackagesClient({ packages, formasiList }: AdminPackagesClie
         <button
           type="submit"
           disabled={saving}
-          className="min-h-[44px] px-5 rounded-lg bg-[#117560] hover:bg-[#0D5D4C] disabled:opacity-60 text-white text-sm font-semibold"
+          className="min-h-[44px] px-5 rounded-lg bg-[#117560] hover:bg-[#0D5D4C] disabled:opacity-60 text-white text-sm font-semibold transition-[transform,background-color] duration-150 ease-out active:scale-[0.96]"
         >
           {saving ? "Menyimpan..." : "Buat Paket Tryout"}
         </button>
       </form>
 
       {/* Packages Table */}
-      <section className="bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] rounded-2xl p-5 overflow-x-auto">
-        <h2 className="text-base font-extrabold mb-4">Daftar Paket Tryout ({packages.length})</h2>
+      <section className="bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] shadow-[var(--shadow-border)] rounded-2xl p-5 overflow-x-auto">
+        <h2 className="text-base font-extrabold mb-4 tabular-nums">Daftar Paket Tryout ({packages.length})</h2>
         <table className="w-full text-sm text-left">
           <thead className="text-xs text-[#3B4A45] dark:text-[#9FB2AA] border-b border-[#E5E3DB] dark:border-[#25302C]">
             <tr>
@@ -193,7 +193,7 @@ export function AdminPackagesClient({ packages, formasiList }: AdminPackagesClie
           </thead>
           <tbody className="divide-y divide-[#E5E3DB] dark:divide-[#25302C]">
             {packages.map((p) => (
-              <tr key={p.id}>
+              <tr key={p.id} className="hover:bg-[#FAF9F5] dark:hover:bg-[#171E1C] transition-colors">
                 <td className="py-3 pr-3">
                   <p className="font-semibold">{p.title}</p>
                   {p.formasiName && (
@@ -208,10 +208,10 @@ export function AdminPackagesClient({ packages, formasiList }: AdminPackagesClie
                   <button
                     type="button"
                     onClick={() => togglePublish(p.id, p.isPublished)}
-                    className={`min-h-[36px] px-3 rounded-lg text-xs font-bold ${
+                    className={`min-h-[44px] px-3.5 rounded-lg text-xs font-bold transition-[transform,background-color] duration-150 ease-out active:scale-[0.96] ${
                       p.isPublished
                         ? "bg-[#DCFCE7] dark:bg-green-950/50 text-[#15803D] dark:text-[#4ADE80]"
-                        : "bg-slate-100 dark:bg-slate-800 text-[#3B4A45] dark:text-[#9FB2AA]"
+                        : "bg-[#F3F2EC] dark:bg-[#1B2320] text-[#3B4A45] dark:text-[#9FB2AA]"
                     }`}
                   >
                     {p.isPublished ? "Published" : "Draft"}

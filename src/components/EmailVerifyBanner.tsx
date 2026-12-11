@@ -140,7 +140,7 @@ export function EmailVerifyBanner({
   return (
     <section
       aria-label="Verifikasi alamat email"
-      className="rounded-2xl bg-[#FFFBEB] dark:bg-amber-950/30 border border-amber-300 dark:border-amber-800/80 p-4 sm:p-5 space-y-3.5"
+      className="rounded-2xl bg-[#FFFBEB] dark:bg-amber-950/30 border border-amber-300 dark:border-amber-800/80 shadow-[var(--shadow-border)] p-4 sm:p-5 space-y-3.5"
     >
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div className="space-y-1">
@@ -158,7 +158,7 @@ export function EmailVerifyBanner({
         {isGmail && (
           <a
             href={googleVerifyHref}
-            className="inline-flex items-center justify-center min-h-[44px] px-3.5 rounded-xl bg-white hover:bg-[#F3F2EC] dark:bg-[#131917] dark:hover:bg-[#1B2320] border border-amber-300 dark:border-amber-700 text-xs font-bold text-[#101A17] dark:text-[#F2F7F4] transition-colors shrink-0"
+            className="inline-flex items-center justify-center min-h-[44px] px-3.5 rounded-xl bg-white hover:bg-[#F3F2EC] dark:bg-[#131917] dark:hover:bg-[#1B2320] border border-amber-300 dark:border-amber-700 text-xs font-bold text-[#101A17] dark:text-[#F2F7F4] transition-[transform,background-color,border-color] duration-150 ease-out active:scale-[0.96] shrink-0"
           >
             Verifikasi Instan via Google
           </a>
@@ -179,7 +179,7 @@ export function EmailVerifyBanner({
             value={code}
             onChange={(e) => setCode(e.target.value.replace(/\D/g, "").slice(0, 6))}
             placeholder="Kode 6 digit"
-            className="w-36 min-h-[44px] px-3.5 rounded-xl text-sm font-mono tracking-[0.2em] text-center bg-white dark:bg-[#131917] border border-[#7B8C84] dark:border-[#62786F] text-[#101A17] dark:text-[#F2F7F4]"
+            className="w-36 min-h-[44px] px-3.5 rounded-xl text-sm font-mono tabular-nums tracking-[0.2em] text-center bg-white dark:bg-[#131917] border border-[#7B8C84] dark:border-[#62786F] text-[#101A17] dark:text-[#F2F7F4]"
           />
           <button
             type="submit"
@@ -196,7 +196,7 @@ export function EmailVerifyBanner({
             className="btn-cpns-tactile-ghost inline-flex items-center justify-center gap-2 min-h-[44px] px-4 rounded-xl disabled:opacity-60 text-xs font-semibold"
           >
             {sending && <SmilSpinnerRingIcon className="w-4 h-4 shrink-0" />}
-            <span>
+            <span className="tabular-nums">
               {sending
                 ? "Mengirim ulang..."
                 : cooldown > 0

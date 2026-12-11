@@ -1,8 +1,9 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useMemo, useState } from "react";
 import { IconAnimatedCheckAll, IconAnimatedSpeedometer, IconShield } from "./Icons";
 import { EditorialCta } from "./EditorialCta";
+import { CHANGELOG_RELEASES } from "@/lib/changelog-data";
 
 export interface LandingHeroBknRow {
   shortName: string;
@@ -32,16 +33,20 @@ interface LandingHeroConsoleProps {
   bknRadar?: LandingHeroBknRadar | null;
 }
 
-const SUBTEST_META: Array<{
+type ConsoleTabId = "distribusi" | "radar" | "proktor";
+
+function buildSubtestMeta(formasiCount: number): Array<{
   code: "TWK" | "TIU" | "TKP" | "SKB";
   name: string;
   target: string;
-}> = [
-  { code: "TWK", name: "Wawasan Kebangsaan", target: "PG 65 / 150" },
-  { code: "TIU", name: "Intelegensia Umum", target: "PG 80 / 175" },
-  { code: "TKP", name: "Karakteristik Pribadi", target: "PG 166 / 225" },
-  { code: "SKB", name: "22 Rumpun Jabatan", target: "Bobot 60%" },
-];
+}> {
+  return [
+    { code: "TWK", name: "Wawasan Kebangsaan", target: "PG 65 / 150" },
+    { code: "TIU", name: "Intelegensia Umum", target: "PG 80 / 175" },
+    { code: "TKP", name: "Karakteristik Pribadi", target: "PG 166 / 225" },
+    { code: "SKB", name: `${formasiCount} Rumpun Jabatan`, target: "Bobot 60%" },
+  ];
+}
 
 export function LandingHeroConsole({
   questionCount,
@@ -53,8 +58,28 @@ export function LandingHeroConsole({
   ctaHref,
   bknRadar,
 }: LandingHeroConsoleProps) {
-  const [tab, setTab] = useState<"distribusi" | "radar" | "proktor">("distribusi");
+  const [tab, setTab] = useState<ConsoleTabId>("distribusi");
   const [strictPreview, setStrictPreview] = useState(true);
+  const subtestMeta = useMemo(() => buildSubtestMeta(formasiCount), [formasiCount]);
+  const latestVersion = CHANGELOG_RELEASES[0]?.version ?? "v3.4";
+  const tabOrder: ConsoleTabId[] = bknRadar
+    ? ["distribusi", "radar", "proktor"]
+    : ["distribusi", "proktor"];
+
+  function handleTabKeyDown(e: React.KeyboardEvent<HTMLDivElement>) {
+    const idx = tabOrder.indexOf(tab);
+    if (idx < 0) return;
+    let nextIdx: number | null = null;
+    if (e.key === "ArrowRight") nextIdx = (idx + 1) % tabOrder.length;
+    else if (e.key === "ArrowLeft") nextIdx = (idx - 1 + tabOrder.length) % tabOrder.length;
+    else if (e.key === "Home") nextIdx = 0;
+    else if (e.key === "End") nextIdx = tabOrder.length - 1;
+    if (nextIdx === null) return;
+    e.preventDefault();
+    const nextTab = tabOrder[nextIdx];
+    setTab(nextTab);
+    document.getElementById(`hero-console-tab-${nextTab}`)?.focus();
+  }
 
   const safeTotal = Math.max(1, questionCount);
   const maxVal = Math.max(
@@ -80,7 +105,7 @@ export function LandingHeroConsole({
             CAT BKN Console
           </span>
           <span className="hidden sm:inline-block font-mono text-[11px] text-[#9FB2AA]">
-            v2.9 / prod-2026
+            {latestVersion} / prod-2026
           </span>
         </div>
         <div className="flex items-center px-2 py-0.5 rounded-md bg-[#172420] border border-[#28443C] shrink-0">
@@ -90,19 +115,23 @@ export function LandingHeroConsole({
         </div>
       </div>
 
-      {/* 3-Tab Mode Switcher */}
+      {/* 3-Tab Mode Switcher with WCAG APG keyboard navigation */}
       <div className="px-4 sm:px-5 pt-3.5">
         <div
           role="tablist"
           aria-label="Mode tampilan konsol CAT dan Radar BKN"
+          onKeyDown={handleTabKeyDown}
           className={`grid ${bknRadar ? "grid-cols-3" : "grid-cols-2"} gap-1 p-1 rounded-xl bg-[#0A0F0E] border border-[#1F2C28]`}
         >
           <button
+            id="hero-console-tab-distribusi"
             type="button"
             role="tab"
             aria-selected={tab === "distribusi"}
+            aria-controls="hero-console-panel"
+            tabIndex={tab === "distribusi" ? 0 : -1}
             onClick={() => setTab("distribusi")}
-            className={`min-h-[44px] sm:min-h-[38px] px-2 rounded-lg text-[11.5px] sm:text-xs font-semibold transition-colors whitespace-nowrap ${
+            className={`min-h-[44px] sm:min-h-[38px] px-2 rounded-lg text-[11.5px] sm:text-xs font-semibold transition-[transform,background-color,border-color,color] duration-150 ease-out active:scale-[0.96] whitespace-nowrap ${
               tab === "distribusi"
                 ? "bg-[#172420] text-[#5EEAD4] border border-[#2B4940]"
                 : "text-[#9FB2AA] hover:text-[#F2F7F4]"
@@ -112,11 +141,14 @@ export function LandingHeroConsole({
           </button>
           {bknRadar && (
             <button
+              id="hero-console-tab-radar"
               type="button"
               role="tab"
               aria-selected={tab === "radar"}
+              aria-controls="hero-console-panel"
+              tabIndex={tab === "radar" ? 0 : -1}
               onClick={() => setTab("radar")}
-              className={`min-h-[44px] sm:min-h-[38px] px-2 rounded-lg text-[11.5px] sm:text-xs font-semibold transition-colors whitespace-nowrap ${
+              className={`min-h-[44px] sm:min-h-[38px] px-2 rounded-lg text-[11.5px] sm:text-xs font-semibold transition-[transform,background-color,border-color,color] duration-150 ease-out active:scale-[0.96] whitespace-nowrap ${
                 tab === "radar"
                   ? "bg-[#172420] text-[#5EEAD4] border border-[#2B4940]"
                   : "text-[#9FB2AA] hover:text-[#F2F7F4]"
@@ -126,11 +158,14 @@ export function LandingHeroConsole({
             </button>
           )}
           <button
+            id="hero-console-tab-proktor"
             type="button"
             role="tab"
             aria-selected={tab === "proktor"}
+            aria-controls="hero-console-panel"
+            tabIndex={tab === "proktor" ? 0 : -1}
             onClick={() => setTab("proktor")}
-            className={`min-h-[44px] sm:min-h-[38px] px-2 rounded-lg text-[11.5px] sm:text-xs font-semibold transition-colors whitespace-nowrap ${
+            className={`min-h-[44px] sm:min-h-[38px] px-2 rounded-lg text-[11.5px] sm:text-xs font-semibold transition-[transform,background-color,border-color,color] duration-150 ease-out active:scale-[0.96] whitespace-nowrap ${
               tab === "proktor"
                 ? "bg-[#172420] text-[#5EEAD4] border border-[#2B4940]"
                 : "text-[#9FB2AA] hover:text-[#F2F7F4]"
@@ -142,7 +177,13 @@ export function LandingHeroConsole({
       </div>
 
       {tab === "distribusi" ? (
-        <div className="p-4 sm:p-5 space-y-4">
+        <div
+          id="hero-console-panel"
+          key="distribusi"
+          role="tabpanel"
+          aria-labelledby="hero-console-tab-distribusi"
+          className="p-4 sm:p-5 space-y-4 cpns-panel-enter"
+        >
           <div className="flex items-baseline justify-between gap-3">
             <div>
               <p className="font-mono text-[11px] uppercase tracking-wider text-[#9FB2AA]">
@@ -159,7 +200,7 @@ export function LandingHeroConsole({
           </div>
 
           <div className="space-y-3 pt-1">
-            {SUBTEST_META.map((item) => {
+            {subtestMeta.map((item) => {
               const count = subtestTotals[item.code] || 0;
               const pctShare = Math.round((count / safeTotal) * 100);
               const widthPct = Math.max(12, Math.round((count / maxVal) * 100));
@@ -179,7 +220,7 @@ export function LandingHeroConsole({
                   </div>
                   <div className="h-1.5 rounded-full bg-[#1C2824] overflow-hidden">
                     <div
-                      className="h-full rounded-full bg-gradient-to-r from-[#117560] to-[#5EEAD4] transition-all duration-300"
+                      className="h-full rounded-full bg-gradient-to-r from-[#117560] to-[#5EEAD4] transition-[width] duration-300 ease-out"
                       style={{ width: `${widthPct}%` }}
                       title={`${item.code}: ${count} soal (${pctShare}% total)`}
                     />
@@ -200,7 +241,13 @@ export function LandingHeroConsole({
           </div>
         </div>
       ) : tab === "radar" && bknRadar ? (
-        <div className="p-4 sm:p-5 space-y-4">
+        <div
+          id="hero-console-panel"
+          key="radar"
+          role="tabpanel"
+          aria-labelledby="hero-console-tab-radar"
+          className="p-4 sm:p-5 space-y-4 cpns-panel-enter"
+        >
           <div className="flex items-baseline justify-between gap-3">
             <div>
               <p className="font-mono text-[11px] uppercase tracking-wider text-[#9FB2AA]">
@@ -255,7 +302,7 @@ export function LandingHeroConsole({
                   </div>
                   <div className="h-1.5 rounded-full bg-[#1C2824] overflow-hidden">
                     <div
-                      className={`h-full rounded-full transition-all duration-300 ${
+                      className={`h-full rounded-full transition-[width] duration-300 ease-out ${
                         isKetat
                           ? "bg-gradient-to-r from-[#B91C1C] to-[#FCA5A5]"
                           : "bg-gradient-to-r from-[#117560] to-[#5EEAD4]"
@@ -281,7 +328,13 @@ export function LandingHeroConsole({
           </div>
         </div>
       ) : (
-        <div className="p-4 sm:p-5 space-y-4">
+        <div
+          id="hero-console-panel"
+          key="proktor"
+          role="tabpanel"
+          aria-labelledby="hero-console-tab-proktor"
+          className="p-4 sm:p-5 space-y-4 cpns-panel-enter"
+        >
           <div className="flex items-start justify-between gap-3">
             <div>
               <p className="font-mono text-[11px] uppercase tracking-wider text-[#9FB2AA]">

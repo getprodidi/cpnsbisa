@@ -107,9 +107,9 @@ export function AdminVideosManager({ initialItems }: { initialItems: AdminVideoI
   }
 
   return (
-    <section className="bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] rounded-2xl p-5 space-y-5">
+    <section className="bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] shadow-[var(--shadow-border)] rounded-2xl p-5 space-y-5">
       <div>
-        <h3 className="font-bold text-base">Video Panduan &amp; Seri Bedah TIU ({items.length})</h3>
+        <h3 className="font-bold text-base tabular-nums">Video Panduan &amp; Seri Bedah TIU ({items.length})</h3>
         <p className="text-xs text-[#3B4A45] dark:text-[#9FB2AA]">
           Tempel link langsung MP4 Cloudflare R2 (mis. https://media.cpnsbisa.com/bedah-tiu/eps-13.mp4) atau link YouTube. Kategori TIU otomatis masuk ke halaman /bedah-tiu.
         </p>
@@ -210,7 +210,7 @@ export function AdminVideosManager({ initialItems }: { initialItems: AdminVideoI
           <button
             type="submit"
             disabled={submitting}
-            className="min-h-[44px] px-4 rounded-lg bg-[#117560] hover:bg-[#0D5D4C] active:scale-[0.99] disabled:opacity-60 text-white text-xs font-bold transition-colors"
+            className="min-h-[44px] px-4 rounded-lg bg-[#117560] hover:bg-[#0D5D4C] active:scale-[0.96] disabled:opacity-60 text-white text-xs font-bold transition-[transform,background-color] duration-150 ease-out"
           >
             {submitting ? "Menyimpan..." : "+ Tambah Video Panduan"}
           </button>
@@ -232,7 +232,7 @@ export function AdminVideosManager({ initialItems }: { initialItems: AdminVideoI
               className="flex gap-3 p-3 rounded-xl border border-[#E5E3DB] dark:border-[#25302C] bg-[#FAF9F5] dark:bg-[#131917]"
             >
               {directUrl ? (
-                <div className="w-28 h-20 rounded-lg shrink-0 bg-[#101A17] border border-[#25302C] flex flex-col items-center justify-center text-center px-2">
+                <div className="w-28 h-20 rounded-md shrink-0 bg-[#101A17] outline outline-1 -outline-offset-1 outline-white/10 flex flex-col items-center justify-center text-center px-2">
                   <span className="font-mono text-[10px] font-bold text-[#5EEAD4]">R2 MP4</span>
                   <span className="text-[10px] text-[#9FB2AA] mt-0.5">{v.duration}</span>
                 </div>
@@ -244,10 +244,10 @@ export function AdminVideosManager({ initialItems }: { initialItems: AdminVideoI
                   width={224}
                   height={160}
                   loading="lazy"
-                  className="w-28 h-20 object-cover rounded-lg shrink-0 bg-slate-900"
+                  className="w-28 h-20 object-cover rounded-md shrink-0 bg-slate-900 outline outline-1 -outline-offset-1 outline-black/10 dark:outline-white/10"
                 />
               ) : (
-                <div className="w-28 h-20 rounded-lg shrink-0 bg-[#101A17] border border-[#25302C] flex items-center justify-center text-center px-2">
+                <div className="w-28 h-20 rounded-md shrink-0 bg-[#101A17] outline outline-1 -outline-offset-1 outline-white/10 flex items-center justify-center text-center px-2">
                   <span className="font-mono text-[10px] font-bold text-[#9FB2AA]">VIDEO</span>
                 </div>
               )}
@@ -282,7 +282,7 @@ export function AdminVideosManager({ initialItems }: { initialItems: AdminVideoI
                     type="button"
                     disabled={busyId === v.id}
                     onClick={() => toggleActive(v)}
-                    className="min-h-[44px] px-3 rounded-lg border border-[#E5E3DB] dark:border-[#25302C] bg-white dark:bg-[#1B2320] hover:border-[#117560] text-xs font-bold disabled:opacity-50"
+                    className="min-h-[44px] px-3 rounded-lg border border-[#E5E3DB] dark:border-[#25302C] bg-white dark:bg-[#1B2320] hover:border-[#117560] text-xs font-bold transition-[transform,border-color,background-color] duration-150 ease-out active:scale-[0.96] disabled:opacity-50"
                   >
                     {v.isActive ? "Sembunyikan" : "Tampilkan"}
                   </button>
@@ -290,7 +290,7 @@ export function AdminVideosManager({ initialItems }: { initialItems: AdminVideoI
                     type="button"
                     disabled={busyId === v.id}
                     onClick={() => removeVideo(v.id)}
-                    className="min-h-[44px] px-3 rounded-lg border border-red-200 dark:border-red-900 text-[#B91C1C] dark:text-[#F87171] hover:bg-red-50 dark:hover:bg-red-950/40 text-xs font-bold disabled:opacity-50"
+                    className="min-h-[44px] px-3 rounded-lg border border-red-200 dark:border-red-900 text-[#B91C1C] dark:text-[#F87171] hover:bg-red-50 dark:hover:bg-red-950/40 text-xs font-bold transition-[transform,background-color,border-color] duration-150 ease-out active:scale-[0.96] disabled:opacity-50"
                   >
                     Hapus
                   </button>

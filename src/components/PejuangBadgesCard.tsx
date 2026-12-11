@@ -78,7 +78,7 @@ export function PejuangBadgesCard({ badges, compact = false }: PejuangBadgesCard
   return (
     <section
       aria-label="Lencana Pejuang CPNS"
-      className="bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] rounded-2xl p-4 sm:p-5 space-y-4"
+      className="bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] shadow-[var(--shadow-border)] rounded-2xl p-4 sm:p-5 space-y-4"
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
@@ -96,7 +96,7 @@ export function PejuangBadgesCard({ badges, compact = false }: PejuangBadgesCard
 
       <div className="h-1.5 rounded-full bg-[#F3F2EC] dark:bg-[#1B2320] overflow-hidden">
         <div
-          className="h-full rounded-full bg-[#117560] dark:bg-[#5EEAD4] transition-all"
+          className="h-full rounded-full bg-[#117560] dark:bg-[#5EEAD4] transition-[width] duration-300 ease-out"
           style={{ width: `${Math.max(unlockedCount > 0 ? 8 : 0, pct)}%` }}
         />
       </div>
@@ -151,7 +151,7 @@ export function PejuangBadgesCard({ badges, compact = false }: PejuangBadgesCard
               {!badge.unlocked && (
                 <Link
                   href={badge.actionHref}
-                  className="text-[11px] font-bold text-[#0F6855] dark:text-[#6EE0CC] hover:underline shrink-0"
+                  className="inline-flex items-center min-h-[44px] -my-2.5 px-1 text-[11px] font-bold text-[#0F6855] dark:text-[#6EE0CC] hover:underline shrink-0"
                 >
                   {badge.actionLabel}
                 </Link>

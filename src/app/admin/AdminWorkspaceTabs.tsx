@@ -89,6 +89,21 @@ export function AdminWorkspaceTabs({
     { key: "ip-log", label: "Log IP", badge: counts.ipLog },
   ];
 
+  function handleTabKeyDown(e: React.KeyboardEvent<HTMLDivElement>) {
+    const idx = tabs.findIndex((t) => t.key === activeTab);
+    if (idx === -1) return;
+    let nextIdx: number | null = null;
+    if (e.key === "ArrowRight") nextIdx = (idx + 1) % tabs.length;
+    else if (e.key === "ArrowLeft") nextIdx = (idx - 1 + tabs.length) % tabs.length;
+    else if (e.key === "Home") nextIdx = 0;
+    else if (e.key === "End") nextIdx = tabs.length - 1;
+    if (nextIdx === null) return;
+    e.preventDefault();
+    const nextKey = tabs[nextIdx].key;
+    selectTab(nextKey);
+    document.getElementById(`admin-tab-${nextKey}`)?.focus();
+  }
+
   const tabParam = activeTab === "traffic" ? "" : `&tab=${encodeURIComponent(activeTab)}`;
 
   return (
@@ -99,25 +114,26 @@ export function AdminWorkspaceTabs({
             <h2 className="font-editorial text-2xl sm:text-[28px] font-bold tracking-[-0.015em] text-[#101A17] dark:text-[#F2F7F4] leading-tight">
               Operasional &amp; Analitik CPNSbisa!
             </h2>
-            <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#DCFCE7] dark:bg-green-950/60 border border-[#BBF7D0] dark:border-green-900 text-[#15803D] dark:text-[#4ADE80] text-xs font-bold">
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#DCFCE7] dark:bg-green-950/60 border border-[#BBF7D0] dark:border-green-900 text-[#15803D] dark:text-[#4ADE80] text-xs font-bold tabular-nums">
               <span className="w-1.5 h-1.5 rounded-full bg-[#15803D] dark:bg-[#4ADE80]" aria-hidden="true" />
               {liveExamsCount} ujian berlangsung
             </span>
           </div>
-          <p className="text-xs sm:text-sm text-[#525E59] dark:text-[#9FB2AA]">
+          <p className="text-xs sm:text-sm text-[#525E59] dark:text-[#9FB2AA] tabular-nums">
             Pantauan kunjungan halaman nyata, moderasi peserta, dan manajemen konten ({totalQuestions.toLocaleString("id-ID")} soal aktif).
           </p>
         </div>
 
-        {/* Period Switcher (7d / 30d preserving current tab) */}
+        {/* Period Switcher (7d / 30d preserving current tab, concentric 12px outer / 4px pad / 8px inner) */}
         <div
           role="group"
           aria-label="Pilih rentang waktu traffic"
-          className="inline-flex items-center p-1 rounded-xl bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] self-start shrink-0"
+          className="inline-flex items-center p-1 rounded-xl bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] shadow-[var(--shadow-border)] self-start shrink-0"
         >
           <a
             href={`/admin?range=7d${tabParam}`}
-            className={`inline-flex items-center justify-center min-h-[38px] px-3.5 rounded-lg text-xs font-bold transition-colors ${
+            aria-current={days === 7 ? "page" : undefined}
+            className={`inline-flex items-center justify-center min-h-[44px] px-3.5 rounded-lg text-xs font-bold transition-[transform,background-color,color] duration-150 ease-out active:scale-[0.96] ${
               days === 7
                 ? "bg-[#117560] text-white"
                 : "text-[#3B4A45] dark:text-[#B3C3BC] hover:text-[#101A17] dark:hover:text-[#F2F7F4]"
@@ -127,7 +143,8 @@ export function AdminWorkspaceTabs({
           </a>
           <a
             href={`/admin?range=30d${tabParam}`}
-            className={`inline-flex items-center justify-center min-h-[38px] px-3.5 rounded-lg text-xs font-bold transition-colors ${
+            aria-current={days === 30 ? "page" : undefined}
+            className={`inline-flex items-center justify-center min-h-[44px] px-3.5 rounded-lg text-xs font-bold transition-[transform,background-color,color] duration-150 ease-out active:scale-[0.96] ${
               days === 30
                 ? "bg-[#117560] text-white"
                 : "text-[#3B4A45] dark:text-[#B3C3BC] hover:text-[#101A17] dark:hover:text-[#F2F7F4]"
@@ -142,18 +159,22 @@ export function AdminWorkspaceTabs({
         <div
           role="tablist"
           aria-label="Modul panel admin"
+          onKeyDown={handleTabKeyDown}
           className="flex items-center gap-1.5 overflow-x-auto pb-2.5 -mb-px"
         >
           {tabs.map((t) => {
             const active = activeTab === t.key;
             return (
               <button
+                id={`admin-tab-${t.key}`}
                 key={t.key}
                 type="button"
                 role="tab"
                 aria-selected={active}
+                aria-controls={`admin-panel-${t.key}`}
+                tabIndex={active ? 0 : -1}
                 onClick={() => selectTab(t.key)}
-                className={`inline-flex items-center gap-2 min-h-[42px] px-3.5 rounded-xl text-xs font-semibold whitespace-nowrap border transition-colors ${
+                className={`inline-flex items-center gap-2 min-h-[44px] px-3.5 rounded-xl text-xs font-semibold whitespace-nowrap border transition-[transform,background-color,border-color,color] duration-150 ease-out active:scale-[0.96] ${
                   active
                     ? "bg-[#117560] border-[#117560] text-white"
                     : "bg-white dark:bg-[#131917] border-[#E5E3DB] dark:border-[#25302C] text-[#3B4A45] dark:text-[#B3C3BC] hover:border-[#117560] hover:text-[#101A17] dark:hover:text-[#F2F7F4]"
@@ -181,7 +202,12 @@ export function AdminWorkspaceTabs({
         </div>
       </div>
 
-      <div role="tabpanel" aria-label={`Tab ${activeTab}`}>
+      <div
+        id={`admin-panel-${activeTab}`}
+        role="tabpanel"
+        aria-labelledby={`admin-tab-${activeTab}`}
+        className="cpns-panel-enter"
+      >
         {panels[activeTab]}
       </div>
     </div>

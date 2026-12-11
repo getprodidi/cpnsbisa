@@ -65,7 +65,7 @@ export const QuestionStem: React.FC<QuestionStemProps> = ({
       <p className={textClassName}>{promptText}</p>
       {imageSrc && (
         <div className="flex justify-center">
-          <div className="inline-flex max-w-full items-center justify-center rounded-2xl border-2 border-[#C3D2C8] dark:border-slate-500 bg-white p-3 sm:p-4 shadow-sm overflow-x-auto">
+          <div className="inline-flex max-w-full items-center justify-center rounded-[20px] border-2 border-[#C3D2C8] dark:border-slate-500 bg-white p-3 shadow-sm overflow-x-auto">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={imageSrc}
@@ -73,7 +73,7 @@ export const QuestionStem: React.FC<QuestionStemProps> = ({
               height={360}
               alt="Diagram visual soal figural dan spasial"
               loading="lazy"
-              className="max-w-full h-auto max-h-[460px] object-contain select-none"
+              className="max-w-full h-auto max-h-[460px] object-contain select-none rounded-lg outline outline-1 -outline-offset-1 outline-black/10 dark:outline-white/10"
             />
           </div>
         </div>

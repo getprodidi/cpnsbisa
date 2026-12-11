@@ -62,7 +62,7 @@ export function BulkImportClient({ packages, topics }: BulkImportClientProps) {
 
   return (
     <div className="space-y-6">
-      <section className="bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] rounded-2xl p-5 sm:p-6 space-y-4">
+      <section className="bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] shadow-[var(--shadow-border)] rounded-2xl p-5 sm:p-6 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h2 className="text-base font-extrabold">Import Massal Bank Soal (CSV)</h2>
@@ -73,7 +73,7 @@ export function BulkImportClient({ packages, topics }: BulkImportClientProps) {
           <button
             type="button"
             onClick={() => setCsvText(SAMPLE_CSV)}
-            className="min-h-[40px] px-3.5 rounded-lg border border-[#E5E3DB] dark:border-[#25302C] text-xs font-semibold hover:border-[#117560]"
+            className="min-h-[44px] px-3.5 rounded-lg border border-[#E5E3DB] dark:border-[#25302C] text-xs font-semibold hover:border-[#117560] transition-[transform,border-color] duration-150 ease-out active:scale-[0.96]"
           >
             Isi Contoh Format CSV
           </button>
@@ -153,14 +153,14 @@ export function BulkImportClient({ packages, topics }: BulkImportClientProps) {
         {parsed.valid.length > 0 && (
           <div className="space-y-3 pt-2 border-t border-[#E5E3DB] dark:border-[#25302C]">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <p className="text-sm font-bold text-[#15803D] dark:text-[#4ADE80]">
+              <p className="text-sm font-bold text-[#15803D] dark:text-[#4ADE80] tabular-nums">
                 Pratinjau Siap Impor: {parsed.valid.length} soal valid
               </p>
               <button
                 type="button"
                 disabled={importing}
                 onClick={handleCommitImport}
-                className="min-h-[44px] px-5 rounded-lg bg-[#117560] hover:bg-[#0D5D4C] disabled:opacity-60 text-white text-sm font-semibold"
+                className="min-h-[44px] px-5 rounded-lg bg-[#117560] hover:bg-[#0D5D4C] disabled:opacity-60 text-white text-sm font-semibold transition-[transform,background-color] duration-150 ease-out active:scale-[0.96]"
               >
                 {importing ? "Menyimpan ke database..." : `Simpan ${parsed.valid.length} Soal`}
               </button>
@@ -186,7 +186,7 @@ export function BulkImportClient({ packages, topics }: BulkImportClientProps) {
       </section>
 
       {/* Topic Slug Reference */}
-      <section className="bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] rounded-2xl p-5 space-y-3">
+      <section className="bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] shadow-[var(--shadow-border)] rounded-2xl p-5 space-y-3">
         <h3 className="text-sm font-bold">Daftar topicSlug Valid di Database</h3>
         <div className="flex flex-wrap gap-2">
           {topics.map((t) => (

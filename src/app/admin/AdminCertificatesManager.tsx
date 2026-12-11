@@ -46,12 +46,12 @@ export function AdminCertificatesManager({ items }: AdminCertificatesManagerProp
   const verifiedStrictCount = items.filter((i) => i.isProctorVerified).length;
 
   return (
-    <section className="bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] rounded-2xl p-5 sm:p-6 space-y-4">
+    <section className="bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] shadow-[var(--shadow-border)] rounded-2xl p-5 sm:p-6 space-y-4">
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
         <div>
           <div className="flex flex-wrap items-center gap-2">
-            <IconAward className="w-5 h-5 text-[#117560] dark:text-[#5EEAD4] shrink-0" />
-            <h3 className="font-bold text-base">
+            <IconAward aria-hidden="true" className="w-5 h-5 text-[#117560] dark:text-[#5EEAD4] shrink-0" />
+            <h3 className="font-bold text-base tabular-nums">
               Sertifikat Kelulusan Terbit ({items.length})
             </h3>
             {verifiedStrictCount > 0 && (
@@ -80,10 +80,10 @@ export function AdminCertificatesManager({ items }: AdminCertificatesManagerProp
               type="button"
               onClick={() => setFilterMode(tab.id)}
               aria-pressed={filterMode === tab.id}
-              className={`inline-flex items-center justify-center min-h-[44px] px-3.5 rounded-lg text-xs font-bold border transition-colors ${
+              className={`inline-flex items-center justify-center min-h-[44px] px-3.5 rounded-lg text-xs font-bold border tabular-nums transition-[transform,background-color,border-color,color] duration-150 ease-out active:scale-[0.96] ${
                 filterMode === tab.id
                   ? "bg-[#117560] border-[#117560] text-white"
-                  : "bg-[#F3F2EC] dark:bg-[#1B2320] border-[#E5E3DB] dark:border-[#25302C] text-[#101A17] dark:text-slate-200 hover:border-[#117560]"
+                  : "bg-[#F3F2EC] dark:bg-[#1B2320] border-[#E5E3DB] dark:border-[#25302C] text-[#101A17] dark:text-[#D8E2DD] hover:border-[#117560]"
               }`}
             >
               {tab.label}
@@ -128,7 +128,7 @@ export function AdminCertificatesManager({ items }: AdminCertificatesManagerProp
             </thead>
             <tbody className="divide-y divide-[#E5E3DB] dark:divide-[#25302C]">
               {filtered.map((item) => (
-                <tr key={item.attemptId}>
+                <tr key={item.attemptId} className="hover:bg-[#FAF9F5] dark:hover:bg-[#171E1C] transition-colors">
                   <td className="py-3 pr-2 whitespace-nowrap">
                     <p className="font-mono text-xs font-bold text-[#117560] dark:text-[#5EEAD4]">
                       {item.certificateNo}
@@ -179,7 +179,7 @@ export function AdminCertificatesManager({ items }: AdminCertificatesManagerProp
                     <div className="inline-flex items-center justify-end gap-1.5">
                       <Link
                         href={`/sertifikat/${item.attemptId}`}
-                        className="inline-flex items-center justify-center min-h-[44px] px-3 rounded-lg bg-[#117560] hover:bg-[#0D5D4C] text-white text-xs font-bold transition-colors"
+                        className="inline-flex items-center justify-center min-h-[44px] px-3 rounded-lg bg-[#117560] hover:bg-[#0D5D4C] text-white text-xs font-bold transition-[transform,background-color] duration-150 ease-out active:scale-[0.96]"
                       >
                         Preview
                       </Link>
@@ -187,16 +187,16 @@ export function AdminCertificatesManager({ items }: AdminCertificatesManagerProp
                         href={`/api/sertifikat/${item.attemptId}/pdf`}
                         download
                         aria-label={`Unduh PDF sertifikat ${item.userName}`}
-                        className="inline-flex items-center justify-center gap-1 min-h-[44px] px-3 rounded-lg border border-[#E5E3DB] dark:border-[#25302C] bg-white dark:bg-[#1B2320] text-[#101A17] dark:text-slate-100 hover:border-[#117560] text-xs font-bold transition-colors"
+                        className="inline-flex items-center justify-center gap-1 min-h-[44px] px-3 rounded-lg border border-[#E5E3DB] dark:border-[#25302C] bg-white dark:bg-[#1B2320] text-[#101A17] dark:text-[#F2F7F4] hover:border-[#117560] text-xs font-bold transition-[transform,border-color,background-color] duration-150 ease-out active:scale-[0.96]"
                       >
-                        <IconDownload className="w-3.5 h-3.5 shrink-0" />
+                        <IconDownload aria-hidden="true" className="w-3.5 h-3.5 shrink-0" />
                         <span>PDF</span>
                       </a>
                       <Link
                         href={`/sertifikat/verifikasi/${item.attemptId}`}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center justify-center min-h-[44px] px-3 rounded-lg border border-[#E5E3DB] dark:border-[#25302C] text-xs font-semibold text-[#3B4A45] dark:text-slate-300 hover:border-[#117560] transition-colors"
+                        className="inline-flex items-center justify-center min-h-[44px] px-3 rounded-lg border border-[#E5E3DB] dark:border-[#25302C] text-xs font-semibold text-[#3B4A45] dark:text-[#D8E2DD] hover:border-[#117560] transition-[transform,border-color] duration-150 ease-out active:scale-[0.96]"
                       >
                         Verifikasi
                       </Link>

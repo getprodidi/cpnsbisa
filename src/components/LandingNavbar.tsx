@@ -15,7 +15,15 @@ interface LandingNavbarProps {
 export function LandingNavbar({ isLoggedIn, isAdmin }: LandingNavbarProps) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const triggerRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 10);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   useEffect(() => {
     function onKeyDown(e: KeyboardEvent) {
@@ -57,8 +65,14 @@ export function LandingNavbar({ isLoggedIn, isAdmin }: LandingNavbarProps) {
   }
 
   return (
-    <header className="w-full bg-white dark:bg-[#131917] border-b border-[#E5E3DB] dark:border-[#25302C]">
-      <div className="max-w-[1440px] 2xl:max-w-[1800px] mx-auto px-4 sm:px-6 lg:px-8 2xl:px-14 py-3 2xl:py-3.5">
+    <header
+      className={`sticky top-0 z-40 w-full bg-white dark:bg-[#131917] border-b transition-[box-shadow,border-color] duration-200 ease-out ${
+        scrolled
+          ? "border-[#DDDAD0] dark:border-[#2A3733] shadow-[0_6px_20px_-14px_rgba(16,26,23,0.22)] dark:shadow-[0_8px_22px_-14px_rgba(0,0,0,0.65)]"
+          : "border-[#E5E3DB] dark:border-[#25302C]"
+      }`}
+    >
+      <div className="max-w-[1440px] 2xl:max-w-[1800px] mx-auto px-4 sm:px-6 lg:px-8 2xl:px-14 py-2.5 2xl:py-3">
         <div className="flex items-center justify-between gap-3 sm:gap-4">
           <Link
             href="/"
@@ -72,8 +86,8 @@ export function LandingNavbar({ isLoggedIn, isAdmin }: LandingNavbarProps) {
             </span>
           </Link>
 
-          {/* Desktop nav links */}
-          <nav aria-label="Navigasi utama" className="hidden lg:flex items-center gap-6 xl:gap-7 2xl:gap-9">
+          {/* Desktop nav links with clear active indicator bar */}
+          <nav aria-label="Navigasi utama" className="hidden lg:flex items-center gap-1.5 xl:gap-2 2xl:gap-3">
             {navLinks.map((item) => {
               const active = isLinkActive(item.href);
               return (
@@ -81,13 +95,19 @@ export function LandingNavbar({ isLoggedIn, isAdmin }: LandingNavbarProps) {
                   key={item.href}
                   href={item.href}
                   aria-current={active ? "page" : undefined}
-                  className={`text-sm 2xl:text-[15px] py-2 transition-colors whitespace-nowrap ${
+                  className={`relative inline-flex items-center min-h-[44px] px-3 rounded-xl text-sm 2xl:text-[15px] transition-colors whitespace-nowrap ${
                     active
-                      ? "font-semibold text-[#0F6855] dark:text-[#6EE0CC]"
-                      : "font-medium text-[#525E59] dark:text-[#9FB2AA] hover:text-[#101A17] dark:hover:text-[#F2F7F4]"
+                      ? "font-semibold text-[#0F6855] dark:text-[#6EE0CC] bg-[#EBF3EF]/75 dark:bg-[#172420]"
+                      : "font-medium text-[#3B4A45] dark:text-[#B3C3BC] hover:text-[#101A17] dark:hover:text-[#F2F7F4] hover:bg-[#F3F2EC]/70 dark:hover:bg-[#1B2320]/70"
                   }`}
                 >
                   {item.label}
+                  {active && (
+                    <span
+                      aria-hidden="true"
+                      className="absolute inset-x-3 bottom-1 h-[2px] rounded-full bg-[#117560] dark:bg-[#5EEAD4]"
+                    />
+                  )}
                 </Link>
               );
             })}
@@ -120,19 +140,35 @@ export function LandingNavbar({ isLoggedIn, isAdmin }: LandingNavbarProps) {
               type="button"
               onClick={() => setOpen((v) => !v)}
               aria-expanded={open}
+              aria-controls="landing-mobile-menu"
               aria-label={open ? "Tutup menu" : "Buka menu"}
-              className="inline-flex items-center gap-1.5 min-h-[44px] px-3 rounded-xl bg-white dark:bg-[#1B2320] border border-[#E5E3DB] dark:border-[#25302C] text-sm font-semibold text-[#101A17] dark:text-[#F2F7F4]"
+              className="inline-flex items-center gap-1.5 min-h-[44px] pl-2.5 pr-3 rounded-xl bg-white dark:bg-[#1B2320] border border-[#E5E3DB] dark:border-[#25302C] hover:border-[#117560] text-sm font-semibold text-[#101A17] dark:text-[#F2F7F4] transition-[transform,border-color,background-color] duration-150 ease-out active:scale-[0.96]"
             >
-              {open ? <IconClose className="w-5 h-5" /> : <IconMenu className="w-5 h-5" />}
+              <span className="relative w-5 h-5 inline-flex items-center justify-center shrink-0" aria-hidden="true">
+                <span
+                  className={`absolute inset-0 inline-flex items-center justify-center transition-[opacity,filter,transform] duration-300 ease-[cubic-bezier(0.2,0,0,1)] ${
+                    open ? "scale-100 opacity-100 blur-0" : "scale-[0.25] opacity-0 blur-[4px]"
+                  }`}
+                >
+                  <IconClose className="w-5 h-5" />
+                </span>
+                <span
+                  className={`inline-flex items-center justify-center transition-[opacity,filter,transform] duration-300 ease-[cubic-bezier(0.2,0,0,1)] ${
+                    open ? "scale-[0.25] opacity-0 blur-[4px]" : "scale-100 opacity-100 blur-0"
+                  }`}
+                >
+                  <IconMenu className="w-5 h-5" />
+                </span>
+              </span>
               <span>Menu</span>
             </button>
           </div>
         </div>
 
-        {/* Tablet medium quick nav bar (768px - 1023px) */}
+        {/* Tablet medium quick nav bar (768px - 1023px) with full 44px touch targets */}
         <nav
           aria-label="Navigasi tablet"
-          className="hidden md:flex lg:hidden items-center justify-center flex-wrap gap-x-5 gap-y-1 pt-2.5 mt-2.5 border-t border-[#E5E3DB] dark:border-[#25302C]"
+          className="hidden md:flex lg:hidden items-center justify-center flex-wrap gap-x-2 gap-y-0.5 pt-2 mt-2 border-t border-[#E5E3DB] dark:border-[#25302C]"
         >
           {navLinks.map((item) => {
             const active = isLinkActive(item.href);
@@ -140,10 +176,11 @@ export function LandingNavbar({ isLoggedIn, isAdmin }: LandingNavbarProps) {
               <Link
                 key={item.href}
                 href={item.href}
-                className={`text-sm py-1 ${
+                aria-current={active ? "page" : undefined}
+                className={`inline-flex items-center min-h-[44px] px-3 rounded-xl text-sm transition-colors ${
                   active
-                    ? "font-semibold text-[#0F6855] dark:text-[#6EE0CC]"
-                    : "font-medium text-[#525E59] dark:text-[#9FB2AA] hover:text-[#101A17] dark:hover:text-[#F2F7F4]"
+                    ? "font-semibold bg-[#EBF3EF]/80 dark:bg-[#172420] text-[#0F6855] dark:text-[#6EE0CC]"
+                    : "font-medium text-[#3B4A45] dark:text-[#B3C3BC] hover:text-[#101A17] dark:hover:text-[#F2F7F4]"
                 }`}
               >
                 {item.label}
@@ -152,15 +189,24 @@ export function LandingNavbar({ isLoggedIn, isAdmin }: LandingNavbarProps) {
           })}
         </nav>
 
-        {/* Mobile Drawer */}
+        {/* Mobile Drawer (scrollable within viewport height + click-outside backdrop) */}
         {open && (
-          <div className="md:hidden mt-3 p-3 rounded-2xl bg-[#FAF9F5] dark:bg-[#1B2320] border border-[#E5E3DB] dark:border-[#25302C] space-y-1">
+          <>
+            <div
+              aria-hidden="true"
+              onClick={() => setOpen(false)}
+              className="md:hidden fixed inset-0 top-[65px] z-30 bg-[#0C100F]/45"
+            />
+            <div
+              id="landing-mobile-menu"
+              className="md:hidden relative z-40 mt-3 p-2 rounded-2xl bg-[#FAF9F5] dark:bg-[#1B2320] border border-[#E5E3DB] dark:border-[#25302C] shadow-xl space-y-1 max-h-[calc(100dvh-5.5rem)] overflow-y-auto cpns-panel-enter"
+            >
             {navLinks.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
                 onClick={() => setOpen(false)}
-                className={`flex items-center min-h-[44px] px-3 rounded-xl text-sm font-semibold ${
+                className={`flex items-center min-h-[44px] px-3 rounded-lg text-sm font-semibold transition-colors ${
                   isLinkActive(item.href)
                     ? "bg-[#EBF3EF] dark:bg-[#172420] text-[#0F6855] dark:text-[#7FD9C8]"
                     : "text-[#101A17] dark:text-[#F2F7F4] hover:bg-white dark:hover:bg-[#131917]"
@@ -178,7 +224,7 @@ export function LandingNavbar({ isLoggedIn, isAdmin }: LandingNavbarProps) {
                   key={item.href}
                   href={item.href}
                   onClick={() => setOpen(false)}
-                  className={`flex items-center min-h-[44px] px-3 rounded-xl text-sm font-semibold ${
+                  className={`flex items-center min-h-[44px] px-3 rounded-lg text-sm font-semibold transition-colors ${
                     isLinkActive(item.href)
                       ? "bg-[#EBF3EF] dark:bg-[#172420] text-[#0F6855] dark:text-[#7FD9C8]"
                       : "text-[#101A17] dark:text-[#F2F7F4] hover:bg-white dark:hover:bg-[#131917]"
@@ -222,6 +268,7 @@ export function LandingNavbar({ isLoggedIn, isAdmin }: LandingNavbarProps) {
               )}
             </div>
           </div>
+          </>
         )}
       </div>
     </header>

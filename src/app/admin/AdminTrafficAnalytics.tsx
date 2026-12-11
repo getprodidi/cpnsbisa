@@ -106,10 +106,10 @@ export function AdminTrafficAnalytics({
   return (
     <div className="space-y-5">
       <section aria-label="Ringkasan metrik admin" className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-        <div className="bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] rounded-xl p-4 space-y-1.5">
+        <div className="bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] shadow-[var(--shadow-border)] rounded-xl p-4 space-y-1.5">
           <div className="flex items-center justify-between gap-2">
             <p className="text-xs font-medium text-[#525E59] dark:text-[#9FB2AA]">Unique Visitors</p>
-            <IconUser className="w-4 h-4 text-[#525E59] dark:text-[#9FB2AA] shrink-0" />
+            <IconUser aria-hidden="true" className="w-4 h-4 text-[#525E59] dark:text-[#9FB2AA] shrink-0" />
           </div>
           <p className="text-2xl sm:text-[26px] font-extrabold tracking-tight tabular-nums text-[#101A17] dark:text-[#F2F7F4]">
             {uniqueVisitors.toLocaleString("id-ID")}
@@ -117,10 +117,10 @@ export function AdminTrafficAnalytics({
           <p className="text-xs text-[#525E59] dark:text-[#9FB2AA]">{days} hari terakhir</p>
         </div>
 
-        <div className="bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] rounded-xl p-4 space-y-1.5">
+        <div className="bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] shadow-[var(--shadow-border)] rounded-xl p-4 space-y-1.5">
           <div className="flex items-center justify-between gap-2">
             <p className="text-xs font-medium text-[#525E59] dark:text-[#9FB2AA]">Total Pageviews</p>
-            <IconChart className="w-4 h-4 text-[#525E59] dark:text-[#9FB2AA] shrink-0" />
+            <IconChart aria-hidden="true" className="w-4 h-4 text-[#525E59] dark:text-[#9FB2AA] shrink-0" />
           </div>
           <p className="text-2xl sm:text-[26px] font-extrabold tracking-tight tabular-nums text-[#101A17] dark:text-[#F2F7F4]">
             {totalPageviews.toLocaleString("id-ID")}
@@ -130,10 +130,10 @@ export function AdminTrafficAnalytics({
           </p>
         </div>
 
-        <div className="bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] rounded-xl p-4 space-y-1.5">
+        <div className="bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] shadow-[var(--shadow-border)] rounded-xl p-4 space-y-1.5">
           <div className="flex items-center justify-between gap-2">
             <p className="text-xs font-medium text-[#525E59] dark:text-[#9FB2AA]">Sesi Tryout Dimulai</p>
-            <IconExam className="w-4 h-4 text-[#525E59] dark:text-[#9FB2AA] shrink-0" />
+            <IconExam aria-hidden="true" className="w-4 h-4 text-[#525E59] dark:text-[#9FB2AA] shrink-0" />
           </div>
           <p className="text-2xl sm:text-[26px] font-extrabold tracking-tight tabular-nums text-[#101A17] dark:text-[#F2F7F4]">
             {attemptsInPeriod.toLocaleString("id-ID")}
@@ -143,10 +143,11 @@ export function AdminTrafficAnalytics({
           </p>
         </div>
 
-        <div className="bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] rounded-xl p-4 space-y-1.5">
+        <div className="bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] shadow-[var(--shadow-border)] rounded-xl p-4 space-y-1.5">
           <div className="flex items-center justify-between gap-2">
             <p className="text-xs font-medium text-[#525E59] dark:text-[#9FB2AA]">Antrean Moderasi</p>
             <IconFlag
+              aria-hidden="true"
               className={`w-4 h-4 shrink-0 ${
                 moderationTotal > 0 ? "text-[#B91C1C] dark:text-[#FCA5A5]" : "text-[#525E59] dark:text-[#9FB2AA]"
               }`}
@@ -158,7 +159,7 @@ export function AdminTrafficAnalytics({
           <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs">
             <Link
               href="/admin/reports"
-              className="font-semibold text-[#0F6855] dark:text-[#5EEAD4] hover:underline"
+              className="inline-flex items-center min-h-[44px] -my-2.5 font-semibold text-[#0F6855] dark:text-[#5EEAD4] hover:underline tabular-nums"
             >
               {openReportsCount} laporan
             </Link>
@@ -172,7 +173,7 @@ export function AdminTrafficAnalytics({
                   window.dispatchEvent(new CustomEvent("cpnsbisa:admintab", { detail: "inbox" }));
                 }
               }}
-              className="font-semibold text-[#0F6855] dark:text-[#5EEAD4] hover:underline"
+              className="inline-flex items-center min-h-[44px] -my-2.5 font-semibold text-[#0F6855] dark:text-[#5EEAD4] hover:underline tabular-nums"
             >
               {unreadInboxCount} inbox baru
             </button>
@@ -181,7 +182,7 @@ export function AdminTrafficAnalytics({
       </section>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
-        <section className="lg:col-span-5 bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] rounded-2xl p-5 flex flex-col justify-between gap-5">
+        <section className="lg:col-span-5 bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] shadow-[var(--shadow-border)] rounded-2xl p-5 flex flex-col justify-between gap-5">
           <div className="space-y-4">
             <div>
               <h3 className="font-bold text-base text-[#101A17] dark:text-[#F2F7F4]">
@@ -209,7 +210,7 @@ export function AdminTrafficAnalytics({
                           backgroundColor: PROPORTION_SHADES[idx % PROPORTION_SHADES.length],
                         }}
                         title={`${ref}: ${cnt.toLocaleString("id-ID")} (${Math.round(share)}%)`}
-                        className="h-full transition-all"
+                        className="h-full transition-[width] duration-300 ease-out"
                       />
                     );
                   })}
@@ -259,7 +260,7 @@ export function AdminTrafficAnalytics({
           </div>
         </section>
 
-        <section className="lg:col-span-7 bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] rounded-2xl p-5 space-y-4">
+        <section className="lg:col-span-7 bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] shadow-[var(--shadow-border)] rounded-2xl p-5 space-y-4">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
               <h3 className="font-bold text-base text-[#101A17] dark:text-[#F2F7F4]">
@@ -275,12 +276,13 @@ export function AdminTrafficAnalytics({
             <div
               role="group"
               aria-label="Pilih metrik grafik"
-              className="inline-flex p-1 rounded-lg bg-[#F3F2EC] dark:bg-[#1B2320] border border-[#E5E3DB] dark:border-[#25302C] self-start"
+              className="inline-flex p-1 rounded-xl bg-[#F3F2EC] dark:bg-[#1B2320] border border-[#E5E3DB] dark:border-[#25302C] self-start"
             >
               <button
                 type="button"
+                aria-pressed={chartMetric === "views"}
                 onClick={() => setChartMetric("views")}
-                className={`min-h-[34px] px-3 rounded-md text-xs font-semibold transition-colors ${
+                className={`min-h-[44px] px-3.5 rounded-lg text-xs font-semibold transition-[transform,background-color,color] duration-150 ease-out active:scale-[0.96] ${
                   chartMetric === "views"
                     ? "bg-white dark:bg-[#131917] text-[#0F6855] dark:text-[#5EEAD4] shadow-xs"
                     : "text-[#525E59] dark:text-[#9FB2AA]"
@@ -290,8 +292,9 @@ export function AdminTrafficAnalytics({
               </button>
               <button
                 type="button"
+                aria-pressed={chartMetric === "visitors"}
                 onClick={() => setChartMetric("visitors")}
-                className={`min-h-[34px] px-3 rounded-md text-xs font-semibold transition-colors ${
+                className={`min-h-[44px] px-3.5 rounded-lg text-xs font-semibold transition-[transform,background-color,color] duration-150 ease-out active:scale-[0.96] ${
                   chartMetric === "visitors"
                     ? "bg-white dark:bg-[#131917] text-[#0F6855] dark:text-[#5EEAD4] shadow-xs"
                     : "text-[#525E59] dark:text-[#9FB2AA]"
@@ -310,15 +313,15 @@ export function AdminTrafficAnalytics({
             <div className="w-full overflow-x-auto">
               <svg
                 viewBox={`0 0 ${chartStats.width} ${chartStats.height}`}
-                className="w-full h-52 min-w-[420px]"
+                className="w-full h-52 min-w-[420px] text-[#117560] dark:text-[#5EEAD4]"
                 role="img"
                 aria-label={`Grafik ${chartMetric === "views" ? "pageviews" : "unique visitors"} harian`}
                 onMouseLeave={() => setHoveredIdx(null)}
               >
                 <defs>
                   <linearGradient id="adminTrafficAreaGrad" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stopColor="#117560" stopOpacity="0.24" />
-                    <stop offset="100%" stopColor="#117560" stopOpacity="0.01" />
+                    <stop offset="0%" stopColor="currentColor" stopOpacity="0.24" />
+                    <stop offset="100%" stopColor="currentColor" stopOpacity="0.01" />
                   </linearGradient>
                 </defs>
 
@@ -346,12 +349,12 @@ export function AdminTrafficAnalytics({
                   </g>
                 ))}
 
-                {/* Area fill & crisp botanical line */}
+                {/* Area fill & crisp botanical line (theme-aware via currentColor) */}
                 <path d={chartStats.areaPath} fill="url(#adminTrafficAreaGrad)" />
                 <path
                   d={chartStats.linePath}
                   fill="none"
-                  stroke="#117560"
+                  stroke="currentColor"
                   strokeWidth="2.25"
                   strokeLinejoin="round"
                   strokeLinecap="round"
@@ -375,7 +378,7 @@ export function AdminTrafficAnalytics({
                           x2={pt.x}
                           y1={chartStats.padTop}
                           y2={chartStats.padTop + chartStats.innerH}
-                          stroke="#117560"
+                          stroke="currentColor"
                           strokeDasharray="2 2"
                           strokeOpacity="0.45"
                         />
@@ -386,8 +389,8 @@ export function AdminTrafficAnalytics({
                         r={isActive ? 4.5 : days <= 7 ? 3 : 2}
                         className={
                           isActive
-                            ? "fill-[#117560] stroke-white dark:stroke-[#131917]"
-                            : "fill-[#117560]/70"
+                            ? "fill-[#117560] dark:fill-[#5EEAD4] stroke-white dark:stroke-[#131917]"
+                            : "fill-[#117560]/70 dark:fill-[#5EEAD4]/75"
                         }
                         strokeWidth={isActive ? 2 : 0}
                       />
@@ -431,7 +434,7 @@ export function AdminTrafficAnalytics({
       </div>
 
       {/* Top Pages Table + Quick Admin Actions */}
-      <section className="bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] rounded-2xl p-5 space-y-4">
+      <section className="bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] shadow-[var(--shadow-border)] rounded-2xl p-5 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h3 className="font-bold text-base text-[#101A17] dark:text-[#F2F7F4]">
@@ -444,13 +447,13 @@ export function AdminTrafficAnalytics({
           <div className="flex flex-wrap gap-2">
             <Link
               href="/admin/questions/import"
-              className="inline-flex items-center min-h-[42px] px-4 rounded-xl bg-[#117560] hover:bg-[#0D5D4C] text-white text-xs font-semibold transition-colors"
+              className="inline-flex items-center min-h-[44px] px-4 rounded-xl bg-[#117560] hover:bg-[#0D5D4C] text-white text-xs font-semibold transition-[transform,background-color] duration-150 ease-out active:scale-[0.96]"
             >
               Import Bank Soal (CSV)
             </Link>
             <Link
               href="/admin/packages"
-              className="inline-flex items-center min-h-[42px] px-4 rounded-xl border border-[#E5E3DB] dark:border-[#25302C] bg-[#FAF9F5] dark:bg-[#1B2320] text-xs font-semibold hover:border-[#117560] transition-colors"
+              className="inline-flex items-center min-h-[44px] px-4 rounded-xl border border-[#E5E3DB] dark:border-[#25302C] bg-[#FAF9F5] dark:bg-[#1B2320] text-xs font-semibold hover:border-[#117560] transition-[transform,border-color,background-color] duration-150 ease-out active:scale-[0.96]"
             >
               Kelola Paket Tryout
             </Link>

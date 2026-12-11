@@ -16,13 +16,15 @@ const R2_MEDIA_ORIGINS = [
   ...(EXTRA_R2_ORIGIN && EXTRA_R2_ORIGIN !== "https://cpnsbisa.com" ? [EXTRA_R2_ORIGIN] : []),
 ].join(" ");
 
+const IS_DEV = process.env.NODE_ENV !== "production";
+
 const CONTENT_SECURITY_POLICY = [
   "default-src 'self'",
   "base-uri 'self'",
   "form-action 'self'",
   "frame-ancestors 'none'",
   "object-src 'none'",
-  "script-src 'self' 'unsafe-inline'",
+  IS_DEV ? "script-src 'self' 'unsafe-inline' 'unsafe-eval'" : "script-src 'self' 'unsafe-inline'",
   "style-src 'self' 'unsafe-inline'",
   `img-src 'self' data: blob: https://i.ytimg.com ${R2_MEDIA_ORIGINS}`,
   "font-src 'self' data:",

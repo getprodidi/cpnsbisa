@@ -119,7 +119,7 @@ export function AdminAnnouncementsManager({
   }
 
   return (
-    <section className="bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] rounded-2xl p-5 space-y-5">
+    <section className="bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] shadow-[var(--shadow-border)] rounded-2xl p-5 space-y-5">
       <div>
         <h3 className="font-bold text-base">Pengumuman &amp; Jadwal Tryout Akbar</h3>
         <p className="text-xs text-[#3B4A45] dark:text-[#9FB2AA]">
@@ -191,7 +191,7 @@ export function AdminAnnouncementsManager({
           <button
             type="submit"
             disabled={saving}
-            className="w-full min-h-[44px] px-4 rounded-lg bg-[#117560] hover:bg-[#0D5D4C] disabled:opacity-60 text-white text-xs font-bold"
+            className="w-full min-h-[44px] px-4 rounded-lg bg-[#117560] hover:bg-[#0D5D4C] disabled:opacity-60 text-white text-xs font-bold transition-[transform,background-color] duration-150 ease-out active:scale-[0.96]"
           >
             {saving ? "Menyimpan..." : "Terbitkan Pengumuman"}
           </button>
@@ -227,12 +227,12 @@ export function AdminAnnouncementsManager({
                     className={`px-2 py-0.5 rounded text-[11px] font-bold ${
                       item.isActive
                         ? "bg-[#DCFCE7] dark:bg-green-950/50 text-[#15803D] dark:text-[#4ADE80]"
-                        : "bg-slate-200 dark:bg-slate-800 text-[#3B4A45] dark:text-[#9FB2AA]"
+                        : "bg-[#F3F2EC] dark:bg-[#1B2320] text-[#3B4A45] dark:text-[#9FB2AA]"
                     }`}
                   >
                     {item.isActive ? "Aktif" : "Nonaktif"}
                   </span>
-                  <span className="text-xs text-[#3B4A45] dark:text-[#9FB2AA]">
+                  <span className="text-xs text-[#3B4A45] dark:text-[#9FB2AA] tabular-nums">
                     {item.createdAtLabel}
                   </span>
                 </div>
@@ -244,7 +244,7 @@ export function AdminAnnouncementsManager({
                   type="button"
                   disabled={busyId === item.id}
                   onClick={() => handleToggle(item)}
-                  className="min-h-[44px] px-3.5 rounded-lg border border-[#E5E3DB] dark:border-[#25302C] text-xs font-semibold hover:border-[#117560] disabled:opacity-50"
+                  className="min-h-[44px] px-3.5 rounded-lg border border-[#E5E3DB] dark:border-[#25302C] text-xs font-semibold hover:border-[#117560] transition-[transform,border-color] duration-150 ease-out active:scale-[0.96] disabled:opacity-50"
                 >
                   {item.isActive ? "Nonaktifkan" : "Aktifkan"}
                 </button>
@@ -252,7 +252,7 @@ export function AdminAnnouncementsManager({
                   type="button"
                   disabled={busyId === item.id}
                   onClick={() => handleDelete(item.id)}
-                  className="min-h-[44px] px-3.5 rounded-lg bg-[#FEE2E2] dark:bg-red-950/60 text-[#B91C1C] dark:text-[#F87171] text-xs font-bold disabled:opacity-50"
+                  className="min-h-[44px] px-3.5 rounded-lg bg-[#FEE2E2] dark:bg-red-950/60 text-[#B91C1C] dark:text-[#F87171] text-xs font-bold transition-[transform,background-color] duration-150 ease-out active:scale-[0.96] disabled:opacity-50"
                 >
                   Hapus
                 </button>
