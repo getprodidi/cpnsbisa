@@ -3,12 +3,14 @@ package publicapi
 import (
 	"database/sql"
 	"encoding/json"
+	"errors"
 	"fmt"
 	"math"
 	"net/http"
 	"regexp"
 	"strconv"
 	"strings"
+	"time"
 
 	"next/internal/auth"
 	"next/internal/db"
@@ -35,14 +37,133 @@ var (
 	}
 )
 
+type pageViewRow struct {
+	id          string
+	path        string
+	sessionHash string
+	userID      *string
+	referrer    string
+	deviceType  string
+	ipAddress   string
+	createdAt   int64
+}
+
+const (
+	pageViewBufferCap     = 512
+	pageViewBatchSize     = 32
+	pageViewFlushInterval = 5 * time.Second
+	pageViewPruneInterval = 6 * time.Hour
+	pageViewRetentionDays = 90
+	pageViewPruneBatch    = 5000
+)
+
 type Handler struct {
 	db   *sql.DB
 	auth *auth.Service
 	sec  httpx.SecurityHeaders
+	pvCh chan pageViewRow
 }
 
 func NewHandler(database *sql.DB, authSvc *auth.Service, sec httpx.SecurityHeaders) *Handler {
-	return &Handler{db: database, auth: authSvc, sec: sec}
+	h := &Handler{
+		db:   database,
+		auth: authSvc,
+		sec:  sec,
+	}
+	if database != nil {
+		h.pvCh = make(chan pageViewRow, pageViewBufferCap)
+		go h.runPageViewWorker()
+	}
+	return h
+}
+
+func isClosedDBErr(err error) bool {
+	if err == nil {
+		return false
+	}
+	return errors.Is(err, sql.ErrConnDone) || strings.Contains(strings.ToLower(err.Error()), "database is closed")
+}
+
+func (h *Handler) runPageViewWorker() {
+	flushTicker := time.NewTicker(pageViewFlushInterval)
+	defer flushTicker.Stop()
+	pruneTicker := time.NewTicker(pageViewPruneInterval)
+	defer pruneTicker.Stop()
+
+	batch := make([]pageViewRow, 0, pageViewBatchSize)
+	flush := func() bool {
+		if len(batch) == 0 {
+			return true
+		}
+		err := h.flushPageViews(batch)
+		batch = batch[:0]
+		return !isClosedDBErr(err)
+	}
+
+	for {
+		select {
+		case row, ok := <-h.pvCh:
+			if !ok {
+				_ = flush()
+				return
+			}
+			batch = append(batch, row)
+			if len(batch) >= pageViewBatchSize {
+				if !flush() {
+					return
+				}
+			}
+		case <-flushTicker.C:
+			if !flush() {
+				return
+			}
+		case <-pruneTicker.C:
+			if isClosedDBErr(h.pruneOldPageViews()) {
+				return
+			}
+		}
+	}
+}
+
+func (h *Handler) flushPageViews(rows []pageViewRow) error {
+	if h.db == nil || len(rows) == 0 {
+		return nil
+	}
+	tx, err := h.db.Begin()
+	if err != nil {
+		return err
+	}
+	stmt, err := tx.Prepare(`
+		INSERT INTO PageViewEvent (id, path, sessionHash, userId, referrer, deviceType, ipAddress, createdAt)
+		VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+	`)
+	if err != nil {
+		_ = tx.Rollback()
+		return err
+	}
+	for _, r := range rows {
+		if _, err := stmt.Exec(r.id, r.path, r.sessionHash, r.userID, r.referrer, r.deviceType, r.ipAddress, r.createdAt); err != nil {
+			_ = stmt.Close()
+			_ = tx.Rollback()
+			return err
+		}
+	}
+	_ = stmt.Close()
+	return tx.Commit()
+}
+
+func (h *Handler) pruneOldPageViews() error {
+	if h.db == nil {
+		return nil
+	}
+	cutoff := time.Now().UTC().AddDate(0, 0, -pageViewRetentionDays).UnixMilli()
+	_, err := h.db.Exec(`
+		DELETE FROM PageViewEvent
+		WHERE rowid IN (
+			SELECT rowid FROM PageViewEvent WHERE createdAt < ? LIMIT ?
+		)
+	`, cutoff, pageViewPruneBatch)
+	return err
 }
 
 func (h *Handler) Register(mux *http.ServeMux) {
@@ -153,10 +274,30 @@ func (h *Handler) handlePageview(w http.ResponseWriter, r *http.Request) {
 		userID = &uid
 	}
 
+	row := pageViewRow{
+		id:          db.NewID(),
+		path:        pagePath,
+		sessionHash: sessionHash,
+		userID:      userID,
+		referrer:    referrer,
+		deviceType:  deviceType,
+		ipAddress:   ip,
+		createdAt:   db.NowMillis(),
+	}
+	if h.pvCh != nil {
+		select {
+		case h.pvCh <- row:
+		default:
+			// Drop gracefully under extreme burst rather than stalling HTTP requests.
+		}
+		httpx.WriteJSON(w, h.sec, http.StatusOK, map[string]any{"ok": true}, nil)
+		return
+	}
+
 	_, err := h.db.Exec(`
 		INSERT INTO PageViewEvent (id, path, sessionHash, userId, referrer, deviceType, ipAddress, createdAt)
 		VALUES (?, ?, ?, ?, ?, ?, ?, ?)
-	`, db.NewID(), pagePath, sessionHash, userID, referrer, deviceType, ip, db.NowMillis())
+	`, row.id, row.path, row.sessionHash, row.userID, row.referrer, row.deviceType, row.ipAddress, row.createdAt)
 	if err != nil {
 		httpx.WriteJSON(w, h.sec, http.StatusOK, map[string]any{"ok": false}, nil)
 		return

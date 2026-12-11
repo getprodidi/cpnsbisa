@@ -1,14 +1,53 @@
-// Minimal pass-through Service Worker to enable native PWA installation on Android & Desktop.
-// Intentionally avoids caching dynamic HTML/API/auth responses so exam timers & sessions stay fresh.
+// Safe immutable-asset Service Worker for CPNSbisa PWA.
+// Caches ONLY versioned/immutable static assets (/_next/static, /soal-visuals, /logos, /pwa-icon)
+// and NEVER intercepts HTML documents, RSC payloads, auth endpoints, API calls, or CAT exam timers.
+
+const STATIC_CACHE = "cpnsbisa-static-v1";
+const CACHEABLE_PREFIXES = [
+  "/_next/static/",
+  "/soal-visuals/",
+  "/logos/",
+  "/pwa-icon/",
+];
 
 self.addEventListener("install", () => {
   self.skipWaiting();
 });
 
 self.addEventListener("activate", (event) => {
-  event.waitUntil(self.clients.claim());
+  event.waitUntil(
+    caches
+      .keys()
+      .then((keys) =>
+        Promise.all(
+          keys
+            .filter((k) => k.startsWith("cpnsbisa-static-") && k !== STATIC_CACHE)
+            .map((k) => caches.delete(k))
+        )
+      )
+      .then(() => self.clients.claim())
+  );
 });
 
-self.addEventListener("fetch", () => {
-  // Pass through directly to network
+self.addEventListener("fetch", (event) => {
+  const req = event.request;
+  if (req.method !== "GET") return;
+
+  const url = new URL(req.url);
+  if (url.origin !== self.location.origin) return;
+
+  const isCacheableStatic = CACHEABLE_PREFIXES.some((prefix) => url.pathname.startsWith(prefix));
+  if (!isCacheableStatic) return;
+
+  event.respondWith(
+    caches.open(STATIC_CACHE).then(async (cache) => {
+      const cached = await cache.match(req);
+      if (cached) return cached;
+      const networkRes = await fetch(req);
+      if (networkRes && networkRes.ok && networkRes.type === "basic") {
+        cache.put(req, networkRes.clone()).catch(() => {});
+      }
+      return networkRes;
+    })
+  );
 });

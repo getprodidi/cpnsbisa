@@ -47,15 +47,33 @@ const SECURITY_HEADERS = [
   { key: "Strict-Transport-Security", value: "max-age=31536000; includeSubDomains" },
 ];
 
+const SEO_BOT_UA_RE =
+  /Googlebot|Bingbot|Slurp|DuckDuckBot|Baiduspider|YandexBot|facebookexternalhit|Twitterbot|WhatsApp|TelegramBot|LinkedInBot|Discordbot|Applebot|Pinterestbot|Slackbot|Embedly|ia_archiver|SemrushBot|AhrefsBot/i;
+
 const nextConfig: NextConfig = {
   poweredByHeader: false,
-  // Emit <title>, <meta description>, <link rel="canonical">, and OpenGraph synchronously inside <head>.
-  htmlLimitedBots: /.*/,
+  // Emit synchronous <head> metadata for SEO/social crawlers while keeping Streaming SSR enabled for browsers.
+  htmlLimitedBots: SEO_BOT_UA_RE,
+  experimental: {
+    optimizePackageImports: ["@phosphor-icons/react"],
+  },
   async headers() {
     return [
       {
         source: "/(.*)",
         headers: SECURITY_HEADERS,
+      },
+      {
+        source: "/soal-visuals/(.*)",
+        headers: [
+          { key: "Cache-Control", value: "public, max-age=31536000, immutable" },
+        ],
+      },
+      {
+        source: "/logos/(.*)",
+        headers: [
+          { key: "Cache-Control", value: "public, max-age=31536000, immutable" },
+        ],
       },
     ];
   },

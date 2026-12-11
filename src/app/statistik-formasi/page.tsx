@@ -11,6 +11,7 @@ import { GoogleOneClickBanner } from "@/components/GoogleOneClickBanner";
 import { PreSubmitToolsStrip } from "@/components/PreSubmitToolsStrip";
 import { GuestHotsPreviewWidget } from "@/components/GuestHotsPreviewWidget";
 import { SiteFooter } from "@/components/SiteFooter";
+import { JsonLd, buildBreadcrumbJsonLd, buildWebAppJsonLd } from "@/components/JsonLd";
 
 export const dynamic = "force-dynamic";
 
@@ -366,6 +367,21 @@ export default async function StatistikFormasiPage({
 
   return (
     <div className="min-h-screen bg-[#FAF9F5] dark:bg-[#0C100F] text-[#101A17] dark:text-[#F2F7F4]">
+      <JsonLd
+        data={[
+          buildWebAppJsonLd({
+            name: "Statistik Formasi, Top Gaji & Pelamar CPNS CASN 2026",
+            description:
+              "Ringkasan statistik live BKN 2026: Top 15 formasi gaji tertinggi, ranking instansi kuota terbanyak, rekap pelamar 23 instansi, dan 15 jurusan paling banyak dicari.",
+            path: "/statistik-formasi",
+            category: "ReferenceApplication",
+          }),
+          buildBreadcrumbJsonLd([
+            { name: "Beranda", path: "/" },
+            { name: "Statistik Formasi 2026", path: "/statistik-formasi" },
+          ]),
+        ]}
+      />
       <LandingNavbar isLoggedIn={false} isAdmin={false} />
       <section className="bg-[#FCFBF8] dark:bg-[#101514] border-b border-[#E5E3DB] dark:border-[#25302C]">
         <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-7 sm:py-10">

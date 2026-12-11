@@ -20,25 +20,47 @@ export function PageViewTracker() {
 
   useEffect(() => {
     if (!pathname) return;
-    const sessionHash = getOrCreateSessionHash();
-    const deviceType = window.innerWidth < 768 ? "MOBILE" : "DESKTOP";
-    let referrer = "Direct";
-    try {
-      if (document.referrer) {
-        const host = new URL(document.referrer).hostname;
-        if (host && host !== window.location.hostname) {
-          referrer = host;
+    let cancelled = false;
+    const send = () => {
+      if (cancelled) return;
+      const sessionHash = getOrCreateSessionHash();
+      const deviceType = window.innerWidth < 768 ? "MOBILE" : "DESKTOP";
+      let referrer = "Direct";
+      try {
+        if (document.referrer) {
+          const host = new URL(document.referrer).hostname;
+          if (host && host !== window.location.hostname) {
+            referrer = host;
+          }
         }
+      } catch {
+        referrer = "Direct";
       }
-    } catch {
-      referrer = "Direct";
-    }
 
-    fetch("/api/analytics/pageview", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ path: pathname, sessionHash, deviceType, referrer }),
-    }).catch(() => {});
+      const payload = JSON.stringify({ path: pathname, sessionHash, deviceType, referrer });
+      fetch("/api/analytics/pageview", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: payload,
+        keepalive: true,
+      }).catch(() => {});
+    };
+
+    const ric = (window as Window & { requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number })
+      .requestIdleCallback;
+    if (typeof ric === "function") {
+      const idleId = ric(send, { timeout: 2000 });
+      return () => {
+        cancelled = true;
+        const cancelRic = (window as Window & { cancelIdleCallback?: (id: number) => void }).cancelIdleCallback;
+        if (typeof cancelRic === "function") cancelRic(idleId);
+      };
+    }
+    const timer = window.setTimeout(send, 250);
+    return () => {
+      cancelled = true;
+      window.clearTimeout(timer);
+    };
   }, [pathname]);
 
   return null;

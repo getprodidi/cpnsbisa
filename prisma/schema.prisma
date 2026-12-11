@@ -48,6 +48,8 @@ model User {
   studyRoomEntries     StudyRoomParticipant[]
   authEmailTokens      AuthEmailToken[]
   wrongQuestionSrs     WrongQuestionSrs[]
+
+  @@index([emailDigestEnabled, emailVerifiedAt])
 }
 
 model AuthEmailToken {
@@ -179,7 +181,9 @@ model ExamAttempt {
 
   @@index([packageId, attemptNumber])
   @@index([packageId, strictMode, isProctorVerified])
+  @@index([packageId, status, totalScore])
   @@index([userId, status])
+  @@index([userId, status, submittedAt])
 }
 
 model AttemptAnswer {
@@ -194,6 +198,7 @@ model AttemptAnswer {
   timeSpentSec     Int         @default(0)
 
   @@unique([attemptId, questionId])
+  @@index([questionId])
 }
 
 model StudyMaterial {
@@ -300,6 +305,7 @@ model PageViewEvent {
   createdAt   DateTime @default(now())
 
   @@index([createdAt])
+  @@index([createdAt, path])
   @@index([path])
   @@index([ipAddress])
 }

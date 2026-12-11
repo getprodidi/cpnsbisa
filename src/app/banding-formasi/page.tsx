@@ -4,6 +4,7 @@ import { getSessionUser } from "@/lib/auth";
 import { AppShell } from "@/components/AppShell";
 import { LandingNavbar } from "@/components/LandingNavbar";
 import { SiteFooter } from "@/components/SiteFooter";
+import { JsonLd, buildBreadcrumbJsonLd, buildWebAppJsonLd } from "@/components/JsonLd";
 import BandingFormasiClient from "./BandingFormasiClient";
 import {
   getCasnFormasiDetail,
@@ -18,6 +19,7 @@ export const metadata: Metadata = {
   title: "Banding Formasi Head-to-Head CPNS 2026",
   description:
     "Bandingkan hingga 3 formasi riil SSCASN BKN berdampingan: kuota, penghasilan, batas usia, keketatan pelamar, dan kualifikasi pendidikan.",
+  alternates: { canonical: "/banding-formasi" },
 };
 
 interface PageProps {
@@ -70,6 +72,22 @@ export default async function BandingFormasiPage({ searchParams }: PageProps) {
 
   return (
     <div className="min-h-screen bg-[#FAF9F5] dark:bg-[#0C100F] text-[#101A17] dark:text-[#F2F7F4]">
+      <JsonLd
+        data={[
+          buildWebAppJsonLd({
+            name: "Banding Formasi Head-to-Head CPNS 2026",
+            description:
+              "Bandingkan hingga 3 formasi riil SSCASN BKN berdampingan: kuota, estimasi penghasilan, batas usia, keketatan pelamar, dan kualifikasi pendidikan.",
+            path: "/banding-formasi",
+            category: "UtilitiesApplication",
+          }),
+          buildBreadcrumbJsonLd([
+            { name: "Beranda", path: "/" },
+            { name: "Cari Formasi", path: "/formasi" },
+            { name: "Banding Formasi", path: "/banding-formasi" },
+          ]),
+        ]}
+      />
       <LandingNavbar isLoggedIn={false} isAdmin={false} />
       <main id="main-content" className="max-w-6xl mx-auto px-4 sm:px-6 pt-8 pb-16">
         {content}

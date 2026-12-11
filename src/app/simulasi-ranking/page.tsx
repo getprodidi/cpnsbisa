@@ -4,6 +4,7 @@ import { getSessionUser } from "@/lib/auth";
 import { AppShell } from "@/components/AppShell";
 import { LandingNavbar } from "@/components/LandingNavbar";
 import { SiteFooter } from "@/components/SiteFooter";
+import { JsonLd, buildBreadcrumbJsonLd, buildWebAppJsonLd } from "@/components/JsonLd";
 import { SimulasiRankingClient } from "./SimulasiRankingClient";
 
 export const dynamic = "force-dynamic";
@@ -42,6 +43,21 @@ export default async function SimulasiRankingPage() {
 
   return (
     <div className="min-h-screen bg-[#FAF9F5] dark:bg-[#0C100F] text-[#101A17] dark:text-[#F2F7F4]">
+      <JsonLd
+        data={[
+          buildWebAppJsonLd({
+            name: "Simulator Integrasi SKD 40% + SKB 60% & Ranking 3x Formasi CPNS 2026",
+            description:
+              "Hitung skor SKB minimal untuk menyalip pesaing berdasarkan rumus resmi KepmenPANRB 674/2026 (40% SKD + 60% SKB, bonus +10% KDKMP/KNMP, afirmasi Serdik) dan batas ranking 3x formasi.",
+            path: "/simulasi-ranking",
+            category: "EducationalApplication",
+          }),
+          buildBreadcrumbJsonLd([
+            { name: "Beranda", path: "/" },
+            { name: "Simulasi Ranking SKD + SKB", path: "/simulasi-ranking" },
+          ]),
+        ]}
+      />
       <LandingNavbar isLoggedIn={false} isAdmin={false} />
       <main id="main-content">
         <section className="bg-[#FCFBF8] dark:bg-[#101514] border-b border-[#E5E3DB] dark:border-[#25302C]">

@@ -6,6 +6,7 @@ import { getSessionUser } from "@/lib/auth";
 import { AppShell } from "@/components/AppShell";
 import { LandingNavbar } from "@/components/LandingNavbar";
 import { SiteFooter } from "@/components/SiteFooter";
+import { JsonLd, buildBreadcrumbJsonLd, buildWebAppJsonLd } from "@/components/JsonLd";
 import {
   BEDAH_TIU_EPISODES,
   resolveR2PublicBaseUrl,
@@ -166,6 +167,21 @@ export default async function BedahTiuPage({
 
   return (
     <div className="min-h-screen bg-[#FAF9F5] dark:bg-[#0C100F] text-[#101A17] dark:text-[#F2F7F4]">
+      <JsonLd
+        data={[
+          buildWebAppJsonLd({
+            name: "Seri Video Bedah TIU Bareng Mimin (12 Episode) CPNS 2026",
+            description:
+              "Maraton 12 episode video panduan vertikal 9:16 trik 3-5 detik soal Numerik, Verbal, dan Figural TIU CPNS 2026 lengkap dengan catatan rumus cepat dan mini kuis interaktif.",
+            path: "/bedah-tiu",
+            category: "EducationalApplication",
+          }),
+          buildBreadcrumbJsonLd([
+            { name: "Beranda", path: "/" },
+            { name: "Bedah TIU 12 Episode", path: "/bedah-tiu" },
+          ]),
+        ]}
+      />
       <LandingNavbar isLoggedIn={false} isAdmin={false} />
       <section className="bg-[#FCFBF8] dark:bg-[#101514] border-b border-[#E5E3DB] dark:border-[#25302C]">
         <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-7 sm:py-9 flex flex-col lg:flex-row lg:items-center justify-between gap-4">

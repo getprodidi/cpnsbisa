@@ -6,6 +6,7 @@ import { getSessionUser } from "@/lib/auth";
 import { AppShell } from "@/components/AppShell";
 import { LandingNavbar } from "@/components/LandingNavbar";
 import { SiteFooter } from "@/components/SiteFooter";
+import { JsonLd, buildBreadcrumbJsonLd, buildWebAppJsonLd } from "@/components/JsonLd";
 import { StartExamButton } from "@/components/StartExamButton";
 import {
   IconAward,
@@ -568,6 +569,21 @@ export default async function TryoutAkbarPage({
 
   return (
     <div className="min-h-screen bg-[#FAF9F5] dark:bg-[#0C100F] text-[#101A17] dark:text-[#F2F7F4]">
+      <JsonLd
+        data={[
+          buildWebAppJsonLd({
+            name: "Tryout Akbar Nasional Mingguan SKD CPNS 2026",
+            description:
+              "Tryout Akbar SKD CPNS 2026 serentak mingguan 110 soal CAT BKN gratis lengkap dengan leaderboard nasional real-time, Mode Ketat BKN, dan sertifikat PDF.",
+            path: "/tryout-akbar",
+            category: "EducationalApplication",
+          }),
+          buildBreadcrumbJsonLd([
+            { name: "Beranda", path: "/" },
+            { name: "Tryout Akbar Mingguan", path: "/tryout-akbar" },
+          ]),
+        ]}
+      />
       <LandingNavbar isLoggedIn={false} isAdmin={false} />
       <main id="main-content" className="max-w-[1180px] mx-auto px-4 sm:px-6 lg:px-8 py-6 pb-14">
         {content}

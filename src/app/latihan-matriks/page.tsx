@@ -4,6 +4,7 @@ import { getSessionUser } from "@/lib/auth";
 import { AppShell } from "@/components/AppShell";
 import { LandingNavbar } from "@/components/LandingNavbar";
 import { SiteFooter } from "@/components/SiteFooter";
+import { JsonLd, buildBreadcrumbJsonLd, buildWebAppJsonLd } from "@/components/JsonLd";
 import { LatihanMatriksClient } from "./LatihanMatriksClient";
 
 export const dynamic = "force-dynamic";
@@ -43,6 +44,21 @@ export default async function LatihanMatriksPage() {
 
   return (
     <div className="min-h-screen bg-[#FAF9F5] dark:bg-[#0C100F] text-[#101A17] dark:text-[#F2F7F4]">
+      <JsonLd
+        data={[
+          buildWebAppJsonLd({
+            name: "Generator Latihan Matriks Figural 3x3 TIU CPNS 2026",
+            description:
+              "Simulator soal Penalaran Matriks 3x3 tanpa batas sesuai kisi-kisi TIU KepmenPANRB 674/2026 lengkap dengan 6 keluarga pola logika dan pembahasan otomatis.",
+            path: "/latihan-matriks",
+            category: "EducationalApplication",
+          }),
+          buildBreadcrumbJsonLd([
+            { name: "Beranda", path: "/" },
+            { name: "Latihan Matriks 3x3", path: "/latihan-matriks" },
+          ]),
+        ]}
+      />
       <LandingNavbar isLoggedIn={false} isAdmin={false} />
       <main id="main-content">
         <section className="bg-[#FCFBF8] dark:bg-[#101514] border-b border-[#E5E3DB] dark:border-[#25302C]">

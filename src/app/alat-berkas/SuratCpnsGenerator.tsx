@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useMemo, useState } from "react";
-import { PDFDocument, StandardFonts, rgb, type PDFFont } from "pdf-lib";
+import type { PDFFont } from "pdf-lib";
 import { SmilConfirmIcon, SmilDownloadIcon, SmilSpinnerRingIcon } from "@/components/ThinkUiIcons";
 
 type DocTemplate = "lamaran" | "pernyataan";
@@ -110,6 +110,7 @@ export function SuratCpnsGenerator() {
     setGenerating(true);
     setErrorMsg(null);
     try {
+      const { PDFDocument, StandardFonts, rgb } = await import("pdf-lib");
       const pdfDoc = await PDFDocument.create();
       const page = pdfDoc.addPage([595.28, 841.89]); // A4 portrait
       const regular = await pdfDoc.embedFont(StandardFonts.TimesRoman);

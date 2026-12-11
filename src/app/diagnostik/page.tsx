@@ -5,6 +5,7 @@ import { getSessionUser } from "@/lib/auth";
 import { AppShell } from "@/components/AppShell";
 import { LandingNavbar } from "@/components/LandingNavbar";
 import { SiteFooter } from "@/components/SiteFooter";
+import { JsonLd, buildBreadcrumbJsonLd, buildWebAppJsonLd } from "@/components/JsonLd";
 import { DiagnostikClient } from "./DiagnostikClient";
 
 export const dynamic = "force-dynamic";
@@ -51,8 +52,23 @@ export default async function DiagnostikPage() {
 
   return (
     <div className="min-h-screen bg-[#FAF9F5] dark:bg-[#0C100F] text-[#101A17] dark:text-[#F2F7F4]">
+      <JsonLd
+        data={[
+          buildWebAppJsonLd({
+            name: "Tes Diagnostik SKD CPNS 2026 (10 Menit)",
+            description:
+              "Ukur kesiapan SKD CPNS 2026 lewat 15 soal acak (5 TWK, 5 TIU, 5 TKP) dalam 10 menit tanpa login lengkap dengan proyeksi passing grade BKN dan daftar topik terlemah.",
+            path: "/diagnostik",
+            category: "EducationalApplication",
+          }),
+          buildBreadcrumbJsonLd([
+            { name: "Beranda", path: "/" },
+            { name: "Tes Diagnostik 10 Menit", path: "/diagnostik" },
+          ]),
+        ]}
+      />
       <LandingNavbar isLoggedIn={false} isAdmin={false} />
-      <main>
+      <main id="main-content">
         <section className="bg-[#FCFBF8] dark:bg-[#101514] border-b border-[#E5E3DB] dark:border-[#25302C]">
           <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-7 sm:py-10">
             <div className="max-w-3xl space-y-2.5">

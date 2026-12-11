@@ -10,9 +10,9 @@ const CATEGORIES = [
   { value: "LAINNYA", label: "Lainnya" },
 ] as const;
 
-export function ContactUsWidget() {
+export function ContactUsWidget({ initialOpen = false }: { initialOpen?: boolean } = {}) {
   const pathname = usePathname() || "/";
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState(initialOpen);
   const [name, setName] = useState("");
   const [contact, setContact] = useState("");
   const [category, setCategory] = useState<string>("SARAN");

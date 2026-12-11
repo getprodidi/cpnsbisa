@@ -1,9 +1,27 @@
 "use client";
 
 import React from "react";
+import dynamic from "next/dynamic";
 import { canRenderVisualOptions, resolveOptionCell, resolveQuestionVisual } from "@/lib/figural/registry";
 import { CellSpec } from "@/lib/figural/types";
-import { FiguralDiagramSvg, FiguralOptionSvg } from "./FiguralSvgRenderer";
+
+const FiguralDiagramSvg = dynamic(
+  () => import("./FiguralSvgRenderer").then((m) => m.FiguralDiagramSvg),
+  {
+    loading: () => (
+      <div className="h-[140px] w-[260px] max-w-full rounded-xl bg-[#F3F2EC] animate-pulse" aria-hidden="true" />
+    ),
+  }
+);
+
+const FiguralOptionSvg = dynamic(
+  () => import("./FiguralSvgRenderer").then((m) => m.FiguralOptionSvg),
+  {
+    loading: () => (
+      <div className="h-[64px] w-[64px] rounded-lg bg-[#F3F2EC] animate-pulse" aria-hidden="true" />
+    ),
+  }
+);
 
 export { canRenderVisualOptions, resolveOptionCell, resolveQuestionVisual };
 

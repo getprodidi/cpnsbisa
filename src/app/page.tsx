@@ -739,7 +739,7 @@ export default async function HomePage() {
                 </Link>
               </div>
 
-              {/* Right Stacked Column (col-span-3): Ambang Batas 311+ + 22 Formasi SKB */}
+              {/* Right Stacked Column (col-span-3): Ambang Batas 311+ + 24 Formasi SKB */}
               <div className="min-w-0 lg:col-span-3 grid grid-rows-2 gap-4">
                 <Link
                   href={user ? "/calculator" : "/kisi-kisi"}

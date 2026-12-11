@@ -252,6 +252,11 @@ export function CommunityChatWidget() {
     try {
       const res = await fetch("/api/chat?mode=summary", { cache: "no-store" });
       if (res.status === 401) {
+        try {
+          window.sessionStorage.setItem("cpnsbisa_chat_auth_v1", `guest:${Date.now()}`);
+        } catch {
+          // ignore
+        }
         setIsMember(false);
         setOpen(false);
         return false;
@@ -262,6 +267,11 @@ export function CommunityChatWidget() {
         channels?: Partial<Record<ChatChannelId, ChannelLatestSummary | null>>;
       };
       if (data.authenticated === false) {
+        try {
+          window.sessionStorage.setItem("cpnsbisa_chat_auth_v1", `guest:${Date.now()}`);
+        } catch {
+          // ignore
+        }
         setIsMember(false);
         setOpen(false);
         return false;
@@ -419,7 +429,7 @@ export function CommunityChatWidget() {
       cancelled = true;
       if (timer) clearInterval(timer);
     };
-  }, [isHidden, pathname, notifEnabled, pollSummary]);
+  }, [isHidden, notifEnabled, pollSummary]);
 
   // Cleanup toast timer on unmount
   useEffect(() => {

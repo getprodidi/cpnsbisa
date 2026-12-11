@@ -6,6 +6,7 @@ import (
 	"encoding/binary"
 	"fmt"
 	"math/big"
+	"runtime"
 	"strconv"
 	"strings"
 	"sync/atomic"
@@ -16,7 +17,15 @@ import (
 
 // Open opens a Prisma-compatible SQLite database using pure-Go modernc.org/sqlite (no cgo).
 func Open(sqlitePath string) (*sql.DB, error) {
-	dsn := fmt.Sprintf("file:%s?_pragma=busy_timeout(5000)&_pragma=foreign_keys(1)&_pragma=journal_mode(WAL)", sqlitePath)
+	mmapPragma := ""
+	if runtime.GOOS != "windows" {
+		mmapPragma = "&_pragma=mmap_size(134217728)"
+	}
+	dsn := fmt.Sprintf(
+		"file:%s?_pragma=busy_timeout(5000)&_pragma=foreign_keys(1)&_pragma=journal_mode(WAL)&_pragma=synchronous(NORMAL)&_pragma=cache_size(-32000)&_pragma=temp_store(MEMORY)&_pragma=wal_autocheckpoint(1000)%s",
+		sqlitePath,
+		mmapPragma,
+	)
 	conn, err := sql.Open("sqlite", dsn)
 	if err != nil {
 		return nil, fmt.Errorf("open sqlite %s: %w", sqlitePath, err)
@@ -24,6 +33,7 @@ func Open(sqlitePath string) (*sql.DB, error) {
 	// SQLite handles concurrent reads well, and keeping pool modest avoids SQLITE_BUSY under parallel writes.
 	conn.SetMaxOpenConns(4)
 	conn.SetMaxIdleConns(4)
+	conn.SetConnMaxLifetime(30 * time.Minute)
 	if err := conn.Ping(); err != nil {
 		_ = conn.Close()
 		return nil, fmt.Errorf("ping sqlite %s: %w", sqlitePath, err)

@@ -2,8 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Plus_Jakarta_Sans, Source_Serif_4 } from "next/font/google";
 import "./globals.css";
 import { PageViewTracker } from "@/components/PageViewTracker";
-import { ContactUsWidget } from "@/components/ContactUsWidget";
-import { CommunityChatWidget } from "@/components/CommunityChatWidget";
+import { GlobalWidgetsShell } from "@/components/GlobalWidgetsShell";
 
 const jakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
@@ -33,7 +32,7 @@ export const metadata: Metadata = {
     template: "%s | CPNSbisa!",
   },
   description:
-    "Platform latihan CAT CPNS gratis untuk SKD (TWK, TIU, TKP) dan SKB 23 formasi dengan Tryout Akbar 110 soal, Mini Drill, 48 modul rangkuman kisi-kisi resmi PermenPANRB, flashcard, kalkulator SKD+SKB, dan leaderboard nasional.",
+    "Platform latihan CAT CPNS gratis untuk SKD (TWK, TIU, TKP) dan SKB 24 formasi dengan Tryout Akbar 110 soal, Mini Drill, 48 modul rangkuman kisi-kisi resmi PermenPANRB, flashcard, kalkulator SKD+SKB, dan leaderboard nasional.",
   keywords: [
     "tryout CPNS gratis",
     "latihan CAT CPNS",
@@ -62,7 +61,7 @@ export const metadata: Metadata = {
     siteName: "CPNSbisa!",
     title: "CPNSbisa! | Latihan CAT SKD & SKB CPNS Gratis",
     description:
-      "Tryout Akbar SKD 110 Soal, Mini Drill TWK/TIU/TKP, 23 Formasi SKB, 48 Modul Rangkuman Kisi-kisi Resmi, Flashcard & Pembahasan Lengkap Gratis.",
+      "Tryout Akbar SKD 110 Soal, Mini Drill TWK/TIU/TKP, 24 Formasi SKB, 48 Modul Rangkuman Kisi-kisi Resmi, Flashcard & Pembahasan Lengkap Gratis.",
   },
   twitter: {
     card: "summary_large_image",
@@ -106,8 +105,7 @@ export default function RootLayout({
         </a>
         <PageViewTracker />
         {children}
-        <CommunityChatWidget />
-        <ContactUsWidget />
+        <GlobalWidgetsShell />
       </body>
     </html>
   );

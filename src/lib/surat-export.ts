@@ -1,4 +1,3 @@
-import { PDFDocument, StandardFonts, rgb } from "pdf-lib";
 import type { SuratDocumentModel } from "./surat-templates-2026";
 
 const PAGE_W = 595.28; // A4 portrait width (pt)
@@ -85,6 +84,7 @@ function wrapTextLines(
  *   inside the meterai zone so Peruri e-Meterai QR never collides with printed elements.
  */
 export async function buildSuratPdfBytes(doc: SuratDocumentModel): Promise<Uint8Array> {
+  const { PDFDocument, StandardFonts, rgb } = await import("pdf-lib");
   const pdfDoc = await PDFDocument.create();
   let page = pdfDoc.addPage([PAGE_W, PAGE_H]);
   const fontRegular = await pdfDoc.embedFont(StandardFonts.TimesRoman);

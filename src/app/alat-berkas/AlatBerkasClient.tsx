@@ -2,11 +2,28 @@
 
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
+import dynamic from "next/dynamic";
 import { IconShield } from "@/components/Icons";
 import { SmilDownloadIcon, SmilSpinnerRingIcon, SmilUploadIcon } from "@/components/ThinkUiIcons";
-import { PasfotoBgTool } from "./PasfotoBgTool";
-import { SuratCpnsGenerator } from "./SuratCpnsGenerator";
-import { EMeteraiOverlayTool } from "./EMeteraiOverlayTool";
+
+const TabToolSkeleton = () => (
+  <div className="rounded-2xl border border-[#E5E3DB] dark:border-[#25302C] bg-white dark:bg-[#131917] p-8 text-center text-sm text-[#525E59] dark:text-[#9FB2AA]">
+    Memuat alat berkas...
+  </div>
+);
+
+const PasfotoBgTool = dynamic(() => import("./PasfotoBgTool").then((m) => m.PasfotoBgTool), {
+  ssr: false,
+  loading: TabToolSkeleton,
+});
+const SuratCpnsGenerator = dynamic(
+  () => import("./SuratCpnsGenerator").then((m) => m.SuratCpnsGenerator),
+  { ssr: false, loading: TabToolSkeleton }
+);
+const EMeteraiOverlayTool = dynamic(
+  () => import("./EMeteraiOverlayTool").then((m) => m.EMeteraiOverlayTool),
+  { ssr: false, loading: TabToolSkeleton }
+);
 
 export type AlatBerkasTabId = "image" | "bg-foto" | "surat-pdf" | "emeterai";
 

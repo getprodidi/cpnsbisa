@@ -111,6 +111,7 @@ func NewRouter(fallback http.Handler) http.Handler {
 			inner.ServeHTTP(w, r)
 		})
 	}
+	handler = httpx.GzipMiddleware(handler)
 	if os.Getenv("GO_ANYTHING_UNIT_SECURITY") == "original" {
 		return handler
 	}

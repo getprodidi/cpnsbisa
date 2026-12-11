@@ -6,6 +6,7 @@ import { getSessionUser } from "@/lib/auth";
 import { AppShell } from "@/components/AppShell";
 import { LandingNavbar } from "@/components/LandingNavbar";
 import { SiteFooter } from "@/components/SiteFooter";
+import { JsonLd, buildBreadcrumbJsonLd, buildWebAppJsonLd } from "@/components/JsonLd";
 import { TIU_TRICKS } from "@/lib/tiu-tricks";
 import { TrikTiuExplorer } from "./TrikTiuExplorer";
 
@@ -100,6 +101,21 @@ export default async function TrikTiuPage() {
 
   return (
     <div className="min-h-screen bg-[#FAF9F5] dark:bg-[#0C100F] text-[#101A17] dark:text-[#F2F7F4]">
+      <JsonLd
+        data={[
+          buildWebAppJsonLd({
+            name: "Cheat Sheet & 18 Trik Cepat TIU CPNS 2026",
+            description:
+              "Kumpulan 18 rumus dan trik cepat TIU CPNS 2026 sesuai KepmenPANRB 674/2026 lengkap dengan jebakan BKN dan uji coba soal langsung tanpa login.",
+            path: "/trik-tiu",
+            category: "EducationalApplication",
+          }),
+          buildBreadcrumbJsonLd([
+            { name: "Beranda", path: "/" },
+            { name: "Trik Cepat TIU", path: "/trik-tiu" },
+          ]),
+        ]}
+      />
       <LandingNavbar isLoggedIn={false} isAdmin={false} />
       <section className="bg-[#FCFBF8] dark:bg-[#101514] border-b border-[#E5E3DB] dark:border-[#25302C]">
         <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-7 sm:py-9 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
