@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { getSessionUser } from "@/lib/auth";
+import { checkRateLimit } from "@/lib/rate-limit";
 import {
   buildDigestUnsubscribeUrl,
   buildRetentionEmail,
@@ -18,6 +19,18 @@ export async function POST(req: Request) {
   const user = await getSessionUser();
   if (!user || user.role !== "ADMIN") {
     return NextResponse.json({ error: "Khusus admin." }, { status: 403 });
+  }
+
+  const rl = checkRateLimit({
+    key: `admin:retention-email:post:${user.id}`,
+    limit: 10,
+    windowMs: 10 * 60 * 1000,
+  });
+  if (!rl.allowed) {
+    return NextResponse.json(
+      { error: "Terlalu banyak permintaan pengiriman digest. Tunggu beberapa menit." },
+      { status: 429, headers: { "Retry-After": String(rl.retryAfterSec) } }
+    );
   }
 
   try {

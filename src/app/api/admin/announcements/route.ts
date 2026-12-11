@@ -44,13 +44,18 @@ async function syncAnnouncementToDiscord(ann: {
             url: fullUrl,
             color: badgeColors[ann.badge] ?? 0x117560,
             fields: ann.ctaLabel
-              ? [
-                  {
-                    name: "Akses Langsung",
-                    value: `[${ann.ctaLabel}](${fullUrl})`,
-                    inline: false,
-                  },
-                ]
+              ? (() => {
+                  const safeLabel = ann.ctaLabel.replace(/[\[\]()\r\n]/g, "").trim();
+                  return safeLabel
+                    ? [
+                        {
+                          name: "Akses Langsung",
+                          value: `[${safeLabel}](${fullUrl})`,
+                          inline: false,
+                        },
+                      ]
+                    : [];
+                })()
               : [],
             footer: { text: "Pengumuman Resmi cpnsbisa.com • Auto-Sync" },
             timestamp: new Date().toISOString(),

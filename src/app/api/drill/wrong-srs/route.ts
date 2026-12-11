@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { getSessionUser } from "@/lib/auth";
 import { checkRateLimit } from "@/lib/rate-limit";
+import { getQuestionLockReason } from "@/lib/question-guard";
 
 const ONE_DAY_MS = 24 * 60 * 60 * 1000;
 
@@ -78,10 +79,33 @@ export async function POST(req: Request) {
 
     const option = await prisma.option.findFirst({
       where: { id: selectedOptionId, questionId },
-      select: { id: true, scoreWeight: true },
+      select: {
+        id: true,
+        scoreWeight: true,
+        question: {
+          select: {
+            packageId: true,
+            package: { select: { isPublished: true } },
+          },
+        },
+      },
     });
-    if (!option) {
+    if (!option || (!option.question.package.isPublished && user.role !== "ADMIN")) {
       return NextResponse.json({ error: "Opsi jawaban tidak ditemukan." }, { status: 404 });
+    }
+    if (user.role !== "ADMIN") {
+      const lockReason = await getQuestionLockReason(
+        user.id,
+        questionId,
+        option.question.packageId
+      );
+      if (lockReason) {
+        const msg =
+          lockReason === "UNSUBMITTED_EXAM"
+            ? "Soal tryout baru bisa dievaluasi di Smart Review setelah kamu mengumpulkan tryoutnya."
+            : "Soal yang sedang diujikan belum bisa dievaluasi di Smart Review. Selesaikan sesi ujian/kuis dulu ya.";
+        return NextResponse.json({ error: msg }, { status: 403 });
+      }
     }
 
     const existing = await prisma.wrongQuestionSrs.findUnique({

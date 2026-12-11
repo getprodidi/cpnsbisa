@@ -5,6 +5,7 @@ import (
 	"context"
 	"database/sql"
 	"encoding/json"
+	"errors"
 	"fmt"
 	"io"
 	"math"
@@ -110,6 +111,7 @@ func (h *Handler) Register(mux *http.ServeMux) {
 	mux.HandleFunc("/api/admin/promo-voiceover", h.handlePromoVoiceover)
 	mux.HandleFunc("/api/admin/questions/import", h.handleQuestionsImport)
 	mux.HandleFunc("/api/admin/reports", h.handleReports)
+	mux.HandleFunc("/api/admin/retention-email", h.handleRetentionEmail)
 	mux.HandleFunc("/api/admin/reviews", h.handleReviews)
 	mux.HandleFunc("/api/admin/users", h.handleUsers)
 	mux.HandleFunc("/api/admin/videos", h.handleVideos)
@@ -171,7 +173,8 @@ func sanitizeSafeHref(raw string) *string {
 		}
 		base, _ := url.Parse(parseOrigin)
 		u, err := base.Parse(trimmed)
-		if err != nil || u.Scheme+"://"+u.Host != parseOrigin {
+		if err != nil || u.Scheme+"://"+u.Host != parseOrigin ||
+			!strings.HasPrefix(u.Path, "/") || strings.HasPrefix(u.Path, "//") || strings.Contains(u.Path, "\\") {
 			return nil
 		}
 		out := u.Path
@@ -185,7 +188,7 @@ func sanitizeSafeHref(raw string) *string {
 	}
 	if strings.HasPrefix(trimmed, "https://") {
 		u, err := url.Parse(trimmed)
-		if err != nil || !strings.EqualFold(u.Scheme, "https") || u.Host == "" {
+		if err != nil || !strings.EqualFold(u.Scheme, "https") || u.Host == "" || u.User != nil || isPrivateOrLocalHost(u.Hostname()) {
 			return nil
 		}
 		out := u.String()
@@ -216,11 +219,15 @@ func syncAnnouncementToDiscord(title, body, badge string, ctaLabel, ctaHref *str
 	}
 	fields := []map[string]any{}
 	if ctaLabel != nil && *ctaLabel != "" {
-		fields = append(fields, map[string]any{
-			"name":   "Akses Langsung",
-			"value":  fmt.Sprintf("[%s](%s)", *ctaLabel, fullURL),
-			"inline": false,
-		})
+		safeLabel := strings.NewReplacer("[", "", "]", "", "(", "", ")", "", "\r", " ", "\n", " ").Replace(*ctaLabel)
+		safeLabel = strings.TrimSpace(safeLabel)
+		if safeLabel != "" {
+			fields = append(fields, map[string]any{
+				"name":   "Akses Langsung",
+				"value":  fmt.Sprintf("[%s](%s)", safeLabel, fullURL),
+				"inline": false,
+			})
+		}
 	}
 	payload, _ := json.Marshal(map[string]any{
 		"username": "CPNSbisa! Pengumuman",
@@ -802,7 +809,11 @@ func (h *Handler) handlePromoVoiceover(w http.ResponseWriter, r *http.Request) {
 		}
 		var body map[string]any
 		if err := httpx.DecodeJSON(r, &body); err != nil || body == nil {
-			httpx.WriteError(w, h.sec, http.StatusInternalServerError, "Gagal menghasilkan audio voiceover ElevenLabs.")
+			if errors.Is(err, httpx.ErrBodyTooLarge) {
+				httpx.WriteError(w, h.sec, http.StatusRequestEntityTooLarge, "Ukuran payload melebihi batas.")
+				return
+			}
+			httpx.WriteError(w, h.sec, http.StatusBadRequest, "Format permintaan voiceover tidak valid.")
 			return
 		}
 		text := strings.TrimSpace(strField(body, "text"))
@@ -913,7 +924,11 @@ func (h *Handler) handleQuestionsImport(w http.ResponseWriter, r *http.Request) 
 		Questions []rowIn `json:"questions"`
 	}
 	if err := httpx.DecodeJSON(r, &payload, 10<<20); err != nil {
-		httpx.WriteError(w, h.sec, http.StatusInternalServerError, "Gagal mengimpor soal ke database.")
+		if errors.Is(err, httpx.ErrBodyTooLarge) {
+			httpx.WriteError(w, h.sec, http.StatusRequestEntityTooLarge, "Ukuran file import melebihi batas 10 MB.")
+			return
+		}
+		httpx.WriteError(w, h.sec, http.StatusBadRequest, "Format JSON import soal tidak valid.")
 		return
 	}
 	if payload.PackageID == "" || len(payload.Questions) == 0 {

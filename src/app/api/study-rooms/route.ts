@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { getSessionUser } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { checkRateLimit } from "@/lib/rate-limit";
+import { checkModerationPolicy, stripUnsafeControlChars } from "@/lib/chat-moderation";
 import {
   DUEL_SUBTESTS,
   STUDY_ROOM_CAPACITIES,
@@ -85,7 +86,18 @@ export async function POST(request: NextRequest) {
 
   try {
     const body = await request.json();
-    const title = typeof body?.title === "string" ? body.title.trim() : "Ruang Mabar CPNS 2026";
+    const rawTitle =
+      typeof body?.title === "string"
+        ? stripUnsafeControlChars(body.title).trim().slice(0, 64)
+        : "";
+    let title = "Ruang Mabar CPNS 2026";
+    if (rawTitle) {
+      const mod = checkModerationPolicy(rawTitle, user.role === "ADMIN");
+      if (!mod.ok) {
+        return NextResponse.json({ error: mod.error }, { status: 400 });
+      }
+      title = mod.cleaned.slice(0, 64);
+    }
     const subtestFilter = DUEL_SUBTESTS.includes(body?.subtestFilter)
       ? (body.subtestFilter as DuelSubtestFilter)
       : "ALL";

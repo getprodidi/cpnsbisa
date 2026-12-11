@@ -7,7 +7,20 @@ export async function GET(req: Request) {
   const userId = (searchParams.get("u") || "").trim();
   const sig = (searchParams.get("s") || "").trim();
 
-  if (!verifyDigestUnsubscribe(userId, sig)) {
+  let valid = false;
+  try {
+    valid = verifyDigestUnsubscribe(userId, sig);
+  } catch {
+    return new NextResponse(
+      `<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Layanan Sementara Tidak Tersedia | CPNSbisa!</title></head><body style="font-family:sans-serif;background:#FAF9F5;color:#101A17;padding:32px 16px;"><div style="max-width:480px;margin:40px auto;background:#fff;border:1px solid #E5E3DB;border-radius:16px;padding:28px;"><h1 style="margin:0 0 10px;font-size:20px;">Konfigurasi Keamanan Belum Lengkap</h1><p style="font-size:14px;color:#3B4A45;line-height:1.6;">Silakan atur preferensi pengingat email langsung melalui halaman <a href="/profile" style="color:#0F6855;font-weight:700;">Profil Akun CPNSbisa!</a>.</p></div></body></html>`,
+      {
+        status: 500,
+        headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" },
+      }
+    );
+  }
+
+  if (!valid) {
     return new NextResponse(
       `<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tautan Tidak Valid | CPNSbisa!</title></head><body style="font-family:sans-serif;background:#FAF9F5;color:#101A17;padding:32px 16px;"><div style="max-width:480px;margin:40px auto;background:#fff;border:1px solid #E5E3DB;border-radius:16px;padding:28px;"><h1 style="margin:0 0 10px;font-size:20px;">Tautan Berhenti Berlangganan Tidak Valid</h1><p style="font-size:14px;color:#3B4A45;line-height:1.6;">Silakan atur preferensi pengingat email langsung melalui halaman <a href="/profile" style="color:#0F6855;font-weight:700;">Profil Akun CPNSbisa!</a>.</p></div></body></html>`,
       {

@@ -58,7 +58,11 @@ func (h *Handler) handleDaily(w http.ResponseWriter, r *http.Request) {
 
 	var body map[string]any
 	if err := httpx.DecodeJSON(r, &body); err != nil || body == nil {
-		httpx.WriteError(w, h.sec, http.StatusInternalServerError, "Gagal menyimpan jawaban Kuis Harian.")
+		if errors.Is(err, httpx.ErrBodyTooLarge) {
+			httpx.WriteError(w, h.sec, http.StatusRequestEntityTooLarge, "Ukuran payload melebihi batas.")
+			return
+		}
+		httpx.WriteError(w, h.sec, http.StatusBadRequest, "Format jawaban Kuis Harian tidak valid.")
 		return
 	}
 
@@ -160,7 +164,11 @@ func (h *Handler) handleDrillCustom(w http.ResponseWriter, r *http.Request) {
 
 		var body map[string]any
 		if err := httpx.DecodeJSON(r, &body); err != nil || body == nil {
-			httpx.WriteError(w, h.sec, http.StatusInternalServerError, "Gagal membuat sesi latihan custom.")
+			if errors.Is(err, httpx.ErrBodyTooLarge) {
+				httpx.WriteError(w, h.sec, http.StatusRequestEntityTooLarge, "Ukuran payload melebihi batas.")
+				return
+			}
+			httpx.WriteError(w, h.sec, http.StatusBadRequest, "Format permintaan latihan custom tidak valid.")
 			return
 		}
 

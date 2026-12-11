@@ -35,6 +35,40 @@ export function sanitizeInternalNextPath(raw?: string): string {
   }
 }
 
+function isPrivateOrLocalHostname(rawHost: string): boolean {
+  const host = rawHost.toLowerCase().replace(/^\[|\]$/g, "");
+  if (!host || host === "localhost" || host.endsWith(".local") || host.endsWith(".internal")) {
+    return true;
+  }
+  const ipv4 = host.match(/^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})$/);
+  if (ipv4) {
+    const [a, b] = [Number(ipv4[1]), Number(ipv4[2])];
+    if (a === 0 || a === 10 || a === 127) return true;
+    if (a === 169 && b === 254) return true;
+    if (a === 172 && b >= 16 && b <= 31) return true;
+    if (a === 192 && b === 168) return true;
+    if (a === 100 && b >= 64 && b <= 127) return true;
+    if (a >= 224) return true;
+    return false;
+  }
+  if (host.includes(":")) {
+    return (
+      host === "::" ||
+      host === "::1" ||
+      host.startsWith("fc") ||
+      host.startsWith("fd") ||
+      host.startsWith("fe8") ||
+      host.startsWith("fe9") ||
+      host.startsWith("fea") ||
+      host.startsWith("feb") ||
+      host.startsWith("ff") ||
+      host.startsWith("::ffff:") ||
+      host.startsWith("0:0:0:0:")
+    );
+  }
+  return false;
+}
+
 /**
  * Validates CTA hrefs stored in announcements or external links:
  * allows only safe internal relative paths or clean https:// URLs.
@@ -65,7 +99,14 @@ export function sanitizeSafeHref(raw?: string | null): string | null {
   if (trimmed.startsWith("https://")) {
     try {
       const url = new URL(trimmed);
-      if (url.protocol !== "https:" || url.username || url.password) return null;
+      if (
+        url.protocol !== "https:" ||
+        url.username ||
+        url.password ||
+        isPrivateOrLocalHostname(url.hostname)
+      ) {
+        return null;
+      }
       return url.toString();
     } catch {
       return null;

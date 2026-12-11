@@ -46,16 +46,35 @@ func (h *Handler) handleWrongSrs(w http.ResponseWriter, r *http.Request) {
 	}
 
 	var scoreWeight int
-	if err := h.db.QueryRow(
-		`SELECT scoreWeight FROM Option WHERE id = ? AND questionId = ?`,
-		selectedOptionID, questionID,
-	).Scan(&scoreWeight); err != nil {
+	var pkgID string
+	var isPublished int
+	if err := h.db.QueryRow(`
+		SELECT o.scoreWeight, q.packageId, p.isPublished
+		FROM Option o
+		JOIN Question q ON q.id = o.questionId
+		JOIN ExamPackage p ON p.id = q.packageId
+		WHERE o.id = ? AND o.questionId = ?
+	`, selectedOptionID, questionID).Scan(&scoreWeight, &pkgID, &isPublished); err != nil {
 		if err == sql.ErrNoRows {
 			httpx.WriteError(w, h.sec, http.StatusNotFound, "Opsi jawaban tidak ditemukan.")
 			return
 		}
 		httpx.WriteError(w, h.sec, http.StatusInternalServerError, "Gagal memeriksa jawaban.")
 		return
+	}
+	if isPublished == 0 && user.Role != "ADMIN" {
+		httpx.WriteError(w, h.sec, http.StatusNotFound, "Opsi jawaban tidak ditemukan.")
+		return
+	}
+	if user.Role != "ADMIN" {
+		if lockReason := GetQuestionLockReason(h.db, user.ID, questionID, pkgID); lockReason != "" {
+			msg := "Soal yang sedang diujikan belum bisa dievaluasi di Smart Review. Selesaikan sesi ujian/kuis dulu ya."
+			if lockReason == "UNSUBMITTED_EXAM" {
+				msg = "Soal tryout baru bisa dievaluasi di Smart Review setelah kamu mengumpulkan tryoutnya."
+			}
+			httpx.WriteError(w, h.sec, http.StatusForbidden, msg)
+			return
+		}
 	}
 
 	var existingID string

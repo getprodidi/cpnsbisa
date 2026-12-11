@@ -10,10 +10,20 @@ const DEFAULT_EMAIL_FROM = "CPNSbisa! <noreply@cpnsbisa.com>";
 const RESEND_ENDPOINT = "https://api.resend.com/emails";
 
 function resolveSecret(): string {
-  return (
-    process.env.JWT_SECRET?.trim() ||
-    "cpnsbisa-local-dev-secret-change-in-production-2026"
-  );
+  const envSecret = process.env.JWT_SECRET?.trim() || "";
+  if (envSecret.length >= 32) {
+    return envSecret;
+  }
+  const allowDev =
+    process.env.NODE_ENV === "development" ||
+    process.env.NODE_ENV === "test" ||
+    process.env.ALLOW_DEV_FALLBACK_SECRET?.trim() === "1";
+  if (!allowDev) {
+    throw new Error(
+      "JWT_SECRET environment variable must be at least 32 characters in production."
+    );
+  }
+  return envSecret || "cpnsbisa-local-dev-secret-change-in-production-2026";
 }
 
 export function resolveAppBaseUrl(): string {

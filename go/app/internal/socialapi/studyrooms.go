@@ -14,6 +14,7 @@ import (
 	"next/internal/db"
 	"next/internal/examapi"
 	"next/internal/httpx"
+	"next/internal/moderation"
 	"next/internal/ratelimit"
 )
 
@@ -241,9 +242,17 @@ func (h *Handler) handleStudyRooms(w http.ResponseWriter, r *http.Request) {
 			return
 		}
 
-		title := sliceCap(strings.TrimSpace(strField(body, "title")), 64)
+		rawTitle := strings.TrimSpace(moderation.StripUnsafeControlChars(strField(body, "title")))
+		title := sliceCap(rawTitle, 64)
 		if title == "" {
 			title = "Ruang Mabar CPNS 2026"
+		} else {
+			cleanedTitle, modErr := moderation.CheckModerationPolicy(title, user.Role == "ADMIN")
+			if modErr != "" {
+				httpx.WriteError(w, h.sec, http.StatusBadRequest, modErr)
+				return
+			}
+			title = sliceCap(cleanedTitle, 64)
 		}
 		sub := strField(body, "subtestFilter")
 		if !duelSubtests[sub] {

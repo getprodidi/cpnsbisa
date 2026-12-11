@@ -1,6 +1,7 @@
 package auth
 
 import (
+	"crypto/hmac"
 	"crypto/sha256"
 	"crypto/subtle"
 	"database/sql"
@@ -73,6 +74,34 @@ func HashPassword(plain string) (string, error) {
 
 func ComparePassword(hash, plain string) bool {
 	return bcrypt.CompareHashAndPassword([]byte(hash), []byte(plain)) == nil
+}
+
+func (s *Service) SignDigestUnsubscribe(userID string) (string, error) {
+	key, err := s.secretKey()
+	if err != nil {
+		return "", err
+	}
+	mac := hmac.New(sha256.New, key)
+	_, _ = mac.Write([]byte("digest-unsub:v1:" + userID))
+	sum := hex.EncodeToString(mac.Sum(nil))
+	if len(sum) > 32 {
+		return sum[:32], nil
+	}
+	return sum, nil
+}
+
+func (s *Service) VerifyDigestUnsubscribe(userID, sig string) (bool, error) {
+	if userID == "" || sig == "" {
+		return false, nil
+	}
+	expected, err := s.SignDigestUnsubscribe(userID)
+	if err != nil {
+		return false, err
+	}
+	if len(sig) != len(expected) {
+		return false, nil
+	}
+	return subtle.ConstantTimeCompare([]byte(sig), []byte(expected)) == 1, nil
 }
 
 func (s *Service) secretKey() ([]byte, error) {
