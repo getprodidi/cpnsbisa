@@ -7,6 +7,7 @@ import { getSessionUser } from "@/lib/auth";
 import { LandingNavbar } from "@/components/LandingNavbar";
 import { SiteFooter } from "@/components/SiteFooter";
 import { ReadingProgressBar } from "@/components/ReadingProgressBar";
+import { JsonLd, buildBreadcrumbJsonLd } from "@/components/JsonLd";
 import { extractHeadings, renderMarkdownBlocks } from "@/lib/markdown";
 import { trimMetaText } from "@/lib/seo-meta";
 
@@ -42,6 +43,9 @@ export async function generateMetadata({
       url: `https://cpnsbisa.com/kisi-kisi/${material.slug}`,
       title: `${title} | CPNSbisa!`,
       description,
+      publishedTime: material.createdAt.toISOString(),
+      modifiedTime: material.createdAt.toISOString(),
+      section: material.topic.subtest.code,
     },
     twitter: {
       card: "summary_large_image",
@@ -83,28 +87,50 @@ export default async function PublicKisiKisiDetailPage({
   const nextItem =
     currentIdx >= 0 && currentIdx < orderedList.length - 1 ? orderedList[currentIdx + 1] : null;
 
-  const jsonLd = {
+  const isoPublished = material.createdAt.toISOString();
+  const pageUrl = `https://cpnsbisa.com/kisi-kisi/${material.slug}`;
+  const articleJsonLd = {
     "@context": "https://schema.org",
     "@type": "Article",
     headline: material.title,
     description: material.summary,
-    inLanguage: "id",
+    inLanguage: "id-ID",
+    articleSection: `${material.topic.subtest.code} - ${material.topic.name}`,
+    datePublished: isoPublished,
+    dateModified: isoPublished,
+    image: `${pageUrl}/opengraph-image`,
+    author: {
+      "@type": "Organization",
+      name: "Tim Akademik CPNSbisa!",
+      url: "https://cpnsbisa.com",
+    },
     publisher: {
       "@type": "Organization",
       name: "CPNSbisa!",
       url: "https://cpnsbisa.com",
+      logo: {
+        "@type": "ImageObject",
+        url: "https://cpnsbisa.com/pwa-icon/512",
+      },
     },
-    mainEntityOfPage: `https://cpnsbisa.com/kisi-kisi/${material.slug}`,
+    mainEntityOfPage: {
+      "@type": "WebPage",
+      "@id": pageUrl,
+    },
   };
 
   return (
     <div className="min-h-screen bg-[#FAF9F5] dark:bg-[#0C100F] text-[#101A17] dark:text-[#F2F7F4]">
       <ReadingProgressBar />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
-        }}
+      <JsonLd
+        data={[
+          articleJsonLd,
+          buildBreadcrumbJsonLd([
+            { name: "Beranda", path: "/" },
+            { name: "Kisi-kisi & Materi", path: "/kisi-kisi" },
+            { name: material.title, path: `/kisi-kisi/${material.slug}` },
+          ]),
+        ]}
       />
 
       <LandingNavbar isLoggedIn={Boolean(user)} isAdmin={user?.role === "ADMIN"} />

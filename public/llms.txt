@@ -1,0 +1,44 @@
+# CPNSbisa!
+
+> Platform persiapan seleksi CPNS & CASN 2026 gratis di Indonesia. Menyediakan simulasi CAT SKD & SKB sesuai KepmenPANRB 674/2026, eksplorer formasi & pelamar berbasis data resmi BKN, 48 modul kisi-kisi materi TWK/TIU/TKP/SKB, serta alat berkas SSCASN anti-TMS yang berjalan lokal di browser.
+
+## Informasi Utama
+- Website: https://cpnsbisa.com
+- Bahasa: Bahasa Indonesia (`id-ID`)
+- Sitemap XML: https://cpnsbisa.com/sitemap.xml
+- Akses: Gratis digunakan (banyak tool latihan & eksplorer formasi dapat diakses langsung tanpa login)
+
+## Standar Passing Grade SKD CPNS 2026 (Formasi Umum)
+- TWK (Tes Wawasan Kebangsaan): 30 soal, nilai ambang batas minimal 65
+- TIU (Tes Intelegensia Umum): 35 soal, nilai ambang batas minimal 80
+- TKP (Tes Karakteristik Pribadi): 45 soal, nilai ambang batas minimal 166
+- Total: 110 soal dalam waktu 100 menit, skor maksimal 550
+
+## Halaman & Fitur Utama
+
+### Eksplorer Formasi & Data BKN 2026
+- [Cari Formasi CPNS 2026](https://cpnsbisa.com/formasi): Pencarian formasi resmi berdasarkan instansi, jabatan, jurusan pendidikan, kuota, dan estimasi penghasilan.
+- [Peluang Formasi per Jurusan](https://cpnsbisa.com/peluang-jurusan): Analisis kuota kursi, jumlah instansi pembuka, dan kisaran gaji tertinggi per latar belakang pendidikan (S1/D3/SMA).
+- [Radar Formasi Sepi Peminat](https://cpnsbisa.com/formasi-sepi): Pemeringkatan formasi dengan rasio persaingan rendah.
+- [Statistik Formasi CPNS 2026](https://cpnsbisa.com/statistik-formasi): Ringkasan tren kuota, sebaran gaji, dan persaingan instansi pusat maupun daerah.
+- [Bandingkan Formasi Head-to-Head](https://cpnsbisa.com/banding-formasi): Perbandingan kuota, rasio pelamar, dan estimasi gaji antar formasi target.
+- [Kalkulator Gaji & Tunjangan PNS](https://cpnsbisa.com/gaji-pns): Simulasi take-home pay PNS golongan II dan III termasuk tukin instansi.
+- [Simulasi Ranking & Peluang Lolos SKD/SKB](https://cpnsbisa.com/simulasi-ranking): Estimasi posisi peringkat akhir dengan bobot 40% SKD dan 60% SKB.
+
+### Simulasi CAT, Kisi-kisi & Latihan Gratis
+- [Kisi-kisi & 48 Modul Materi CPNS 2026](https://cpnsbisa.com/kisi-kisi): Rangkuman terstruktur TWK, TIU, TKP, dan SKB sesuai KepmenPANRB 674/2026.
+- [Tryout Akbar SKD HOTS 110 Soal](https://cpnsbisa.com/tryout-akbar): Simulasi CAT SKD ber-timer 100 menit dengan pembahasan tiap nomor dan analisis per topik.
+- [Tes Diagnostik SKD 10 Menit](https://cpnsbisa.com/diagnostik): Uji cepat 15 soal acak (TWK, TIU, TKP) tanpa login untuk proyeksi passing grade dan pemetaan subtes terlemah.
+- [Generator Latihan Matriks Figural 3x3 TIU](https://cpnsbisa.com/latihan-matriks): Simulator prosedural 6 keluarga pola matriks figural 3x3 lengkap dengan pembahasan visual.
+- [Sprint TIU 60 Detik](https://cpnsbisa.com/sprint-tiu): Latihan refleks 3 detik per soal untuk pecahan istimewa, E-J-O-T-Y, perbandingan X vs Y, dan silogisme kilat.
+- [Trik Cepat TIU](https://cpnsbisa.com/trik-tiu) & [Bedah Soal TIU](https://cpnsbisa.com/bedah-tiu): Panduan pola hitung cepat, verbal, analitis, dan figural.
+- [Duel CAT 1v1](https://cpnsbisa.com/duel), [Ruang Belajar Bareng](https://cpnsbisa.com/ruang-belajar), [Leaderboard Nasional](https://cpnsbisa.com/leaderboard), & [Rencana Belajar Mingguan](https://cpnsbisa.com/rencana-belajar).
+
+### Alat Berkas & Administrasi SSCASN Anti-TMS
+- [Alat Berkas & Pasfoto SSCASN](https://cpnsbisa.com/alat-berkas): Kompres pasfoto 3x4/4x6 di bawah 200 KB, ganti latar merah/biru/putih, simulasi posisi e-Meterai & tanda tangan, dan cetak PDF surat lamaran 100% lokal di browser.
+- [Generator Surat Lamaran & Pernyataan 5 Poin](https://cpnsbisa.com/generator-surat): Template surat resmi siap ekspor PDF.
+- [Cek Risiko TMS](https://cpnsbisa.com/cek-tms), [Panduan Sanggah Administrasi](https://cpnsbisa.com/sanggah-administrasi), [Checklist Berkas SSCASN](https://cpnsbisa.com/checklist), [Jadwal CPNS 2026](https://cpnsbisa.com/jadwal), & [Kartu Target CPNS](https://cpnsbisa.com/kartu-target).
+
+## Atribusi & Sumber Data
+- Data formasi, kebutuhan, dan rentang gaji merujuk pada data publik resmi portal SSCASN / BKN 2026 yang diperbarui secara berkala.
+- Materi latihan dan kisi-kisi disusun oleh Tim Akademik CPNSbisa! mengacu pada ketentuan KepmenPANRB terbaru.
