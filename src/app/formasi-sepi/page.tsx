@@ -75,7 +75,7 @@ export default async function FormasiSepiPage({ searchParams }: PageProps) {
             {
               question: "Instansi CPNS 2026 mana yang paling sepi peminat?",
               answer:
-                "Berdasarkan data resmi BKN per 8 Desember 2026, instansi dengan jumlah pelamar paling sedikit antara lain Kementerian Luar Negeri, Badan Intelijen Negara, Kejaksaan RI, dan Kemdiktisaintek.",
+                "Berdasarkan data resmi BKN per 11 Desember 2026 pukul 12.30 WIB, instansi dengan jumlah pelamar paling sedikit antara lain Kementerian Luar Negeri (4.167), Badan Intelijen Negara (4.750), Kejaksaan RI (5.597), dan Kementerian Kependudukan/BKKBN (12.257).",
             },
           ]),
         ]}
