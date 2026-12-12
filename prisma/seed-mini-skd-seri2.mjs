@@ -2,7 +2,20 @@
 // Designed for mobile-first activation (8 TWK + 10 TIU + 12 TKP, KepmenPANRB 674/2026 aligned).
 // Usage: node prisma/seed-mini-skd-seri2.mjs
 
+import fs from "fs";
 import { PrismaClient } from "@prisma/client";
+
+if (!process.env.DATABASE_URL && fs.existsSync(".env")) {
+  for (const line of fs.readFileSync(".env", "utf8").split(/\r?\n/)) {
+    const trimmed = line.trim();
+    if (!trimmed || trimmed.startsWith("#")) continue;
+    const eq = trimmed.indexOf("=");
+    if (eq === -1) continue;
+    const key = trimmed.slice(0, eq).trim();
+    const val = trimmed.slice(eq + 1).trim().replace(/^['"]|['"]$/g, "");
+    if (!process.env[key]) process.env[key] = val;
+  }
+}
 
 const prisma = new PrismaClient();
 
@@ -315,9 +328,9 @@ const QUESTIONS = [
     content:
       "Lima menit sebelum jam loket pelayanan ditutup, datang seorang lansia dari desa jauh yang berkasnya kurang satu fotokopi KTP sehingga ia kebingungan. Tindakan terbaik Anda sebagai petugas loket adalah...",
     options: [
-      { label: "A", content: "Menolak langsung karena jam loket sebentar lagi tutup dan memintanya kembali besok pagi", scoreWeight: 1 },
-      { label: "B", content: "Menyuruhnya mencari tempat fotokopi di luar sendiri, lalu jika lewat jam tutup tidak dilayani", scoreWeight: 2 },
-      { label: "C", content: "Menjelaskan kekurangan berkas dengan sopan dan memintanya datang lebih pagi keesokan hari", scoreWeight: 3 },
+      { label: "A", content: "Menolak langsung karena jam loket sebentar lagi tutup dan memintanya kembali besok pagi", scoreWeight: 2 },
+      { label: "B", content: "Menyuruhnya mencari tempat fotokopi di luar sendiri, lalu jika lewat jam tutup tidak dilayani", scoreWeight: 3 },
+      { label: "C", content: "Menjelaskan kekurangan berkas dengan sopan dan memintanya datang lebih pagi keesokan hari", scoreWeight: 4 },
       { label: "D", content: "Memberi kelonggaran menerima berkas tanpa KTP agar cepat selesai dan Anda bisa pulang", scoreWeight: 1 },
       { label: "E", content: "Membantu memfotokopikan KTP-nya di fasilitas kantor atau mengarahkan dengan ramah dan menyelesaikan pelayanannya sesuai prosedur agar ia tidak perlu menempuh perjalanan jauh lagi", scoreWeight: 5 },
     ],
@@ -332,8 +345,8 @@ const QUESTIONS = [
       "Seorang pemohon layanan marah dengan suara keras di ruang tunggu karena antreannya tertunda akibat gangguan sistem pusat selama 20 menit. Sikap paling tepat yang Anda lakukan adalah...",
     options: [
       { label: "A", content: "Membalas dengan nada tinggi agar pemohon tahu gangguan bukan salah petugas loket", scoreWeight: 1 },
-      { label: "B", content: "Mendiamkannya dan berpura-pura sibuk menatap layar monitor", scoreWeight: 2 },
-      { label: "C", content: "Menyalahkan kantor pusat di depan seluruh pengantre agar Anda tidak dimarahi", scoreWeight: 3 },
+      { label: "B", content: "Mendiamkannya dan berpura-pura sibuk menatap layar monitor", scoreWeight: 3 },
+      { label: "C", content: "Menyalahkan kantor pusat di depan seluruh pengantre agar Anda tidak dimarahi", scoreWeight: 4 },
       { label: "D", content: "Meminta maaf dengan tenang, menjelaskan penyebab gangguan secara transparan beserta estimasi penyelesaian, dan menyiapkan pencatatan manual sementara agar antrean tetap tertib", scoreWeight: 5 },
       { label: "E", content: "Meminta petugas keamanan langsung mengusir pemohon keluar ruangan", scoreWeight: 2 },
     ],
@@ -347,10 +360,10 @@ const QUESTIONS = [
     content:
       "Anda baru dipindahkan ke seksi baru yang anggotanya sebagian besar lebih senior dan terbiasa bekerja dengan cara lama. Untuk membangun kolaborasi efektif sejak minggu pertama, langkah Anda adalah...",
     options: [
-      { label: "A", content: "Langsung mengkritik semua cara kerja lama di rapat pertama agar terlihat inovatif", scoreWeight: 2 },
-      { label: "B", content: "Menyendiri dan hanya mengerjakan tugas pribadi tanpa banyak berinteraksi", scoreWeight: 1 },
+      { label: "A", content: "Langsung mengkritik semua cara kerja lama di rapat pertama agar terlihat inovatif", scoreWeight: 4 },
+      { label: "B", content: "Menyendiri dan hanya mengerjakan tugas pribadi tanpa banyak berinteraksi", scoreWeight: 2 },
       { label: "C", content: "Mempelajari alur kerja yang berjalan, berdiskusi santun dengan rekan senior, menghargai pengalaman mereka, lalu mengusulkan perbaikan bertahap secara kolaboratif", scoreWeight: 5 },
-      { label: "D", content: "Mengikuti cara kerja lama sepenuhnya meski ada kesalahan prosedur fatal", scoreWeight: 2 },
+      { label: "D", content: "Mengikuti cara kerja lama sepenuhnya meski ada kesalahan prosedur fatal", scoreWeight: 3 },
       { label: "E", content: "Melaporkan rekan senior kepada pimpinan agar langsung dimutasi", scoreWeight: 1 },
     ],
     explanation:
@@ -364,10 +377,10 @@ const QUESTIONS = [
       "Dalam proyek lintas unit, data dari unit lain terlambat dikirim dua hari dari jadwal sehingga mengganggu penyusunan laporan akhir tim Anda. Sikap yang paling konstruktif adalah...",
     options: [
       { label: "A", content: "Menghubungi PIC unit terkait secara baik-baik untuk menanyakan kendala, menawarkan bantuan format rekap agar cepat selesai, dan menyepakati jadwal kirim bersama", scoreWeight: 5 },
-      { label: "B", content: "Mengirim surat teguran bernada keras dengan tembusan ke seluruh kepala bidang tanpa konfirmasi dulu", scoreWeight: 2 },
-      { label: "C", content: "Menunggu pasif sampai mereka ingat mengirimkan datanya sendiri", scoreWeight: 1 },
+      { label: "B", content: "Mengirim surat teguran bernada keras dengan tembusan ke seluruh kepala bidang tanpa konfirmasi dulu", scoreWeight: 4 },
+      { label: "C", content: "Menunggu pasif sampai mereka ingat mengirimkan datanya sendiri", scoreWeight: 3 },
       { label: "D", content: "Mengarang angka perkiraan sendiri agar laporan Anda cepat selesai", scoreWeight: 1 },
-      { label: "E", content: "Menceritakan keburukan unit tersebut di grup chat internal kantor", scoreWeight: 1 },
+      { label: "E", content: "Menceritakan keburukan unit tersebut di grup chat internal kantor", scoreWeight: 2 },
     ],
     explanation:
       "Komunikasi proaktif, solutif, dan menjaga sinergi antarunit adalah ciri utama skor tertinggi pada Jejaring Kerja (skor 5).",
@@ -379,11 +392,11 @@ const QUESTIONS = [
     content:
       "Anda ditempatkan di daerah dengan adat istiadat dan bahasa daerah yang sangat berbeda dari daerah asal Anda. Saat rapat koordinasi dengan tokoh masyarakat setempat, sikap terbaik Anda adalah...",
     options: [
-      { label: "A", content: "Meminta warga menyesuaikan sepenuhnya dengan kebiasaan daerah asal Anda", scoreWeight: 1 },
+      { label: "A", content: "Meminta warga menyesuaikan sepenuhnya dengan kebiasaan daerah asal Anda", scoreWeight: 3 },
       { label: "B", content: "Menghormati tata krama lokal, mempelajari sapaan dasar bahasa setempat, dan menyampaikan program pemerintah dengan bahasa yang inklusif dan ramah budaya", scoreWeight: 5 },
-      { label: "C", content: "Menolak hadir di pertemuan desa dan hanya berkomunikasi lewat surat resmi", scoreWeight: 2 },
+      { label: "C", content: "Menolak hadir di pertemuan desa dan hanya berkomunikasi lewat surat resmi", scoreWeight: 4 },
       { label: "D", content: "Menertawakan logat bicara warga karena terdengar asing di telinga Anda", scoreWeight: 1 },
-      { label: "E", content: "Hanya mau bekerja sama dengan perantau yang berasal dari suku yang sama", scoreWeight: 1 },
+      { label: "E", content: "Hanya mau bekerja sama dengan perantau yang berasal dari suku yang sama", scoreWeight: 2 },
     ],
     explanation:
       "Kompetensi Sosial Budaya ASN menuntut keterbukaan, empati lintas budaya, dan kemampuan menjadi perekat bangsa di wilayah penempatan mana pun (skor 5).",
@@ -395,11 +408,11 @@ const QUESTIONS = [
     content:
       "Di kantor Anda, jadwal rapat penting bertepatan dengan waktu ibadah hari besar keagamaan salah satu rekan tim. Sebagai koordinator rapat, keputusan Anda adalah...",
     options: [
-      { label: "A", content: "Tetap memaksa rekan tersebut hadir demi alasan profesionalisme", scoreWeight: 1 },
+      { label: "A", content: "Tetap memaksa rekan tersebut hadir demi alasan profesionalisme", scoreWeight: 2 },
       { label: "B", content: "Menjadwal ulang rapat di waktu yang tidak bentrok dengan ibadah, atau bila mendesak memberi izin ibadah penuh serta meminta masukan tertulis sebelumnya", scoreWeight: 5 },
       { label: "C", content: "Mengeluarkan rekan tersebut dari tim proyek karena dianggap merepotkan", scoreWeight: 1 },
-      { label: "D", content: "Tetap rapat tanpa memberitahu hasil keputusan kepadanya", scoreWeight: 2 },
-      { label: "E", content: "Membatalkan seluruh proyek tanpa berdiskusi dengan atasan", scoreWeight: 1 },
+      { label: "D", content: "Tetap rapat tanpa memberitahu hasil keputusan kepadanya", scoreWeight: 4 },
+      { label: "E", content: "Membatalkan seluruh proyek tanpa berdiskusi dengan atasan", scoreWeight: 3 },
     ],
     explanation:
       "Menghormati kebebasan beribadah sekaligus menjaga kinerja organisasi melalui penjadwalan adaptif adalah wujud toleransi aktif Sosial Budaya (skor 5).",
@@ -411,11 +424,11 @@ const QUESTIONS = [
     content:
       "Instansi Anda baru meluncurkan aplikasi e-Office baru untuk disposisi surat. Beberapa rekan senior kesulitan menggunakannya dan mengeluh ingin kembali ke surat kertas. Sikap Anda adalah...",
     options: [
-      { label: "A", content: "Ikut mengeluh dan tetap memakai surat kertas agar kompak dengan tim", scoreWeight: 1 },
+      { label: "A", content: "Ikut mengeluh dan tetap memakai surat kertas agar kompak dengan tim", scoreWeight: 2 },
       { label: "B", content: "Mempelajari aplikasi dengan cepat, membuat panduan ringkas bergambar untuk tim, dan meluangkan waktu mendampingi rekan senior mempraktikkannya", scoreWeight: 5 },
-      { label: "C", content: "Hanya menggunakannya untuk diri sendiri dan membiarkan rekan lain tertinggal", scoreWeight: 3 },
+      { label: "C", content: "Hanya menggunakannya untuk diri sendiri dan membiarkan rekan lain tertinggal", scoreWeight: 4 },
       { label: "D", content: "Mengejek rekan senior yang lambat belajar teknologi baru", scoreWeight: 1 },
-      { label: "E", content: "Menunggu sampai ada sanksi resmi baru mau mencoba aplikasinya", scoreWeight: 2 },
+      { label: "E", content: "Menunggu sampai ada sanksi resmi baru mau mencoba aplikasinya", scoreWeight: 3 },
     ],
     explanation:
       "Adaptasi TIK terbaik tidak hanya cepat menguasai sistem baru secara pribadi, tetapi juga proaktif membantu transformasi digital rekan kerja (skor 5).",
@@ -428,10 +441,10 @@ const QUESTIONS = [
       "Anda menerima email yang mengatasnamakan 'Tim IT Pusat' meminta Anda segera memasukkan kata sandi akun kepegawaian melalui tautan domain asing yang mencurigakan. Langkah paling tepat adalah...",
     options: [
       { label: "A", content: "Segera mengisi kata sandi karena takut akun kepegawaian terblokir", scoreWeight: 1 },
-      { label: "B", content: "Meneruskan tautan tersebut ke grup kantor agar teman lain juga mengeceknya", scoreWeight: 1 },
+      { label: "B", content: "Meneruskan tautan tersebut ke grup kantor agar teman lain juga mengeceknya", scoreWeight: 3 },
       { label: "C", content: "Tidak mengklik tautan, memverifikasi langsung melalui kanal resmi tim IT instansi, dan melaporkan indikasi phishing tersebut agar pegawai lain waspada", scoreWeight: 5 },
-      { label: "D", content: "Menghapus email tanpa memberi tahu siapa pun meski kemungkinan rekan lain juga menerimanya", scoreWeight: 3 },
-      { label: "E", content: "Membalas email dengan mengirim foto kartu pegawai untuk konfirmasi", scoreWeight: 1 },
+      { label: "D", content: "Menghapus email tanpa memberi tahu siapa pun meski kemungkinan rekan lain juga menerimanya", scoreWeight: 4 },
+      { label: "E", content: "Membalas email dengan mengirim foto kartu pegawai untuk konfirmasi", scoreWeight: 2 },
     ],
     explanation:
       "Kesadaran keamanan siber (anti-phishing) sekaligus melaporkan ancaman ke tim IT resmi melindungi keamanan data instansi secara menyeluruh (skor 5).",
@@ -443,11 +456,11 @@ const QUESTIONS = [
     content:
       "Anda baru menyadari adanya kesalahan hitung kecil pada laporan realisasi yang sudah Anda kirim ke atasan 30 menit lalu, padahal atasan belum membacanya. Tindakan profesional yang Anda ambil adalah...",
     options: [
-      { label: "A", content: "Diam saja dan berharap atasan tidak menyadari kesalahan kecil tersebut", scoreWeight: 1 },
+      { label: "A", content: "Diam saja dan berharap atasan tidak menyadari kesalahan kecil tersebut", scoreWeight: 3 },
       { label: "B", content: "Segera mengoreksi data secara akurat, menghubungi atasan secara jujur untuk menarik versi sebelumnya, dan mengirimkan laporan revisi yang telah diperiksa ulang", scoreWeight: 5 },
       { label: "C", content: "Menyalahkan staf administrasi yang mengetik tabel lampiran", scoreWeight: 1 },
-      { label: "D", content: "Menunggu sampai rapat evaluasi bulan depan baru memperbaikinya", scoreWeight: 2 },
-      { label: "E", content: "Menghapus file laporan di server bersama tanpa memberitahu atasan", scoreWeight: 1 },
+      { label: "D", content: "Menunggu sampai rapat evaluasi bulan depan baru memperbaikinya", scoreWeight: 4 },
+      { label: "E", content: "Menghapus file laporan di server bersama tanpa memberitahu atasan", scoreWeight: 2 },
     ],
     explanation:
       "Profesionalisme dan akuntabilitas terlihat dari keberanian mengakui kesalahan lebih awal, bertindak cepat memperbaiki, dan menjaga akurasi dokumen negara (skor 5).",
@@ -459,10 +472,10 @@ const QUESTIONS = [
     content:
       "Menjelang tenggat akhir bulan, atasan memberi tugas mendadak menyusun bahan paparan pimpinan, sementara pekerjaan rutin Anda masih tersisa dua berkas. Sikap terbaik Anda adalah...",
     options: [
-      { label: "A", content: "Menolak tugas mendadak dengan alasan bukan jadwal pekerjaan harian Anda", scoreWeight: 1 },
+      { label: "A", content: "Menolak tugas mendadak dengan alasan bukan jadwal pekerjaan harian Anda", scoreWeight: 2 },
       { label: "B", content: "Menerima tugas dengan tenang, memetakan skala prioritas tenggat, menyelaraskan estimasi waktu dengan atasan, lalu menyelesaikan keduanya secara terukur", scoreWeight: 5 },
-      { label: "C", content: "Mengiyakan semua tugas lalu meninggalkannya setengah jadi saat jam pulang", scoreWeight: 2 },
-      { label: "D", content: "Mengerjakan tugas mendadak asal-asalan yang penting cepat terkirim", scoreWeight: 2 },
+      { label: "C", content: "Mengiyakan semua tugas lalu meninggalkannya setengah jadi saat jam pulang", scoreWeight: 3 },
+      { label: "D", content: "Mengerjakan tugas mendadak asal-asalan yang penting cepat terkirim", scoreWeight: 4 },
       { label: "E", content: "Mengeluh di media sosial tentang beban kerja kantor yang tidak adil", scoreWeight: 1 },
     ],
     explanation:
@@ -475,11 +488,11 @@ const QUESTIONS = [
     content:
       "Dalam sebuah grup percakapan alumni, beredar kiriman pesan yang menghasut kebencian terhadap kelompok agama tertentu serta mengajak menolak konstitusi NKRI. Sikap Anda sebagai ASN adalah...",
     options: [
-      { label: "A", content: "Ikut membagikan pesan tersebut ke grup lain sekadar untuk bertanya kebenarannya", scoreWeight: 1 },
+      { label: "A", content: "Ikut membagikan pesan tersebut ke grup lain sekadar untuk bertanya kebenarannya", scoreWeight: 2 },
       { label: "B", content: "Mendukung narasi tersebut secara diam-diam dengan menekan tombol suka", scoreWeight: 1 },
       { label: "C", content: "Menolak ikut menyebarkan, meluruskan secara santun dan menyejukkan bahwa konten provokatif bertentangan dengan nilai Pancasila/NKRI, serta melaporkan konten kebencian pada fitur platform", scoreWeight: 5 },
-      { label: "D", content: "Membalas dengan kata-kata kasar dan ancaman pribadi kepada pengirimnya", scoreWeight: 2 },
-      { label: "E", content: "Tidak peduli sama sekali meski pesan mulai memicu perpecahan di grup", scoreWeight: 3 },
+      { label: "D", content: "Membalas dengan kata-kata kasar dan ancaman pribadi kepada pengirimnya", scoreWeight: 3 },
+      { label: "E", content: "Tidak peduli sama sekali meski pesan mulai memicu perpecahan di grup", scoreWeight: 4 },
     ],
     explanation:
       "ASN wajib bersikap tegas menolak narasi intoleran/anti-NKRI secara santun, menyejukkan, dan tidak reaktif emosional (skor 5).",
@@ -491,11 +504,11 @@ const QUESTIONS = [
     content:
       "Seorang rekan sekantor mulai sering menyebarkan selebaran yang mengajak pegawai tidak mengikuti upacara bendera dan menganggap sistem pemerintahan negara tidak sah. Langkah paling tepat sesuai peran ASN adalah...",
     options: [
-      { label: "A", content: "Membiarkannya karena dianggap urusan keyakinan pribadi semata", scoreWeight: 2 },
+      { label: "A", content: "Membiarkannya karena dianggap urusan keyakinan pribadi semata", scoreWeight: 4 },
       { label: "B", content: "Ikut tidak menghadiri upacara bendera agar tidak berdebat dengannya", scoreWeight: 1 },
       { label: "C", content: "Mengajak berdialog secara persuasif dan sejuk tentang sumpah/janji setia ASN pada Pancasila & UUD 1945, serta melaporkan secara objektif kepada atasan/pembina kepegawaian agar dilakukan pembinaan resmi", scoreWeight: 5 },
-      { label: "D", content: "Mengucilkannya bersama seluruh kantor dan memviralkan fotonya di media sosial", scoreWeight: 2 },
-      { label: "E", content: "Menghancurkan barang pribadinya di meja kerja sebagai bentuk peringatan", scoreWeight: 1 },
+      { label: "D", content: "Mengucilkannya bersama seluruh kantor dan memviralkan fotonya di media sosial", scoreWeight: 3 },
+      { label: "E", content: "Menghancurkan barang pribadinya di meja kerja sebagai bentuk peringatan", scoreWeight: 2 },
     ],
     explanation:
       "Penanganan indikasi radikalisme di lingkungan instansi dilakukan melalui pendekatan dialogis yang bijak sekaligus pelaporan berjenjang ke pimpinan/pembina kepegawaian untuk pembinaan sesuai aturan ASN (skor 5).",
@@ -538,6 +551,7 @@ async function main() {
 
   const existingCount = await prisma.question.count({ where: { packageId: pkg.id } });
   let created = 0;
+  let updatedOptionWeights = 0;
 
   if (existingCount === 0) {
     for (const q of QUESTIONS) {
@@ -560,6 +574,34 @@ async function main() {
       });
       created += 1;
     }
+  } else {
+    // Idempotently sync exact 1..5 TKP option weights on existing records while strictly preserving score-5 keys
+    const dbQuestions = await prisma.question.findMany({
+      where: { packageId: pkg.id },
+      include: { options: { orderBy: { label: "asc" } } },
+    });
+    const byOrder = new Map(dbQuestions.map((dq) => [dq.orderNumber, dq]));
+    for (const q of QUESTIONS) {
+      const dq = byOrder.get(q.orderNumber);
+      if (!dq) continue;
+      const targetFive = q.options.find((o) => o.scoreWeight === 5)?.label;
+      const existingFive = dq.options.find((o) => o.scoreWeight === 5)?.label;
+      if (targetFive !== existingFive) {
+        throw new Error(
+          `Safety guard tripped on #${q.orderNumber}: existing score-5=${existingFive}, target=${targetFive}`
+        );
+      }
+      for (const targetOpt of q.options) {
+        const dbOpt = dq.options.find((o) => o.label === targetOpt.label);
+        if (dbOpt && dbOpt.scoreWeight !== targetOpt.scoreWeight) {
+          await prisma.option.update({
+            where: { id: dbOpt.id },
+            data: { scoreWeight: targetOpt.scoreWeight },
+          });
+          updatedOptionWeights += 1;
+        }
+      }
+    }
   }
 
   const totalSkdPackages = await prisma.examPackage.count({ where: { type: "SKD", isPublished: true } });
@@ -571,6 +613,7 @@ async function main() {
         status: "OK",
         package: pkg.slug,
         createdQuestions: created,
+        updatedOptionWeights,
         totalSkdPackages,
         totalQuestions,
       },
