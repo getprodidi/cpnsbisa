@@ -1,4 +1,5 @@
 import React from "react";
+import Link from "next/link";
 import type { Metadata } from "next";
 import { buildPublicMetadata } from "@/lib/seo-meta";
 import { getSessionUser } from "@/lib/auth";
@@ -41,17 +42,25 @@ export default async function FormasiSepiPage({ searchParams }: PageProps) {
     return (
       <AppShell user={user} mode="member" title="Radar Formasi Sepi">
         <div className="max-w-5xl space-y-6">
-          <section className="rounded-2xl bg-[#EBF3EF] dark:bg-[#172420] border border-[#CADED5] dark:border-[#28443C] p-5 sm:p-6 space-y-1.5">
-            <p className="text-xs font-semibold text-[#0F6855] dark:text-[#6EE0CC]">
-              Auto-Ranking Peluang • 28.683 Formasi + Snapshot Pelamar Resmi BKN
-            </p>
-            <h1 className="font-editorial text-2xl sm:text-3xl font-bold tracking-[-0.015em] text-[#101A17] dark:text-[#F2F7F4]">
-              Radar Formasi Paling Sepi &amp; Peluang Tertinggi
-            </h1>
-            <p className="text-sm text-[#3B4A45] dark:text-[#B3C3BC] max-w-2xl">
-              Masukkan jurusanmu untuk mengurutkan otomatis formasi dengan rasio pelamar paling
-              longgar, kuota kursi terbanyak, atau estimasi penghasilan tertinggi.
-            </p>
+          <section className="rounded-2xl bg-[#EBF3EF] dark:bg-[#172420] border border-[#CADED5] dark:border-[#28443C] p-5 sm:p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div className="space-y-1.5">
+              <p className="text-xs font-semibold text-[#0F6855] dark:text-[#6EE0CC]">
+                Auto-Ranking Peluang • 28.683 Formasi + Snapshot Pelamar Resmi BKN
+              </p>
+              <h1 className="font-editorial text-2xl sm:text-3xl font-bold tracking-[-0.015em] text-[#101A17] dark:text-[#F2F7F4]">
+                Radar Formasi Paling Sepi &amp; Peluang Tertinggi
+              </h1>
+              <p className="text-sm text-[#3B4A45] dark:text-[#B3C3BC] max-w-2xl">
+                Masukkan jurusanmu untuk mengurutkan otomatis formasi dengan rasio pelamar paling
+                longgar, kuota kursi terbanyak, atau estimasi penghasilan tertinggi.
+              </p>
+            </div>
+            <Link
+              href="/kuadran-emas"
+              className="inline-flex items-center justify-center min-h-[44px] px-4 rounded-xl bg-[#117560] hover:bg-[#0D5D4C] dark:bg-[#5EEAD4] dark:hover:bg-[#34D8C1] text-white dark:text-[#0C100F] text-xs font-semibold transition-colors shrink-0"
+            >
+              Peta Kuadran Emas 2D
+            </Link>
           </section>
           <FormasiSepiClient initialData={initialData} />
           <SkdConversionStrip
@@ -90,17 +99,25 @@ export default async function FormasiSepiPage({ searchParams }: PageProps) {
       <main id="main-content">
         <section className="bg-[#FCFBF8] dark:bg-[#101514] border-b border-[#E5E3DB] dark:border-[#25302C]">
           <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-7 sm:py-10">
-            <div className="max-w-3xl space-y-2.5">
-              <p className="text-xs font-semibold text-[#0F6855] dark:text-[#6EE0CC]">
-                Gratis tanpa login • Data Resmi Formasi &amp; Pelamar BKN 2026
-              </p>
-              <h1 className="font-editorial text-3xl sm:text-4xl font-bold tracking-[-0.02em] text-[#101A17] dark:text-[#F2F7F4]">
-                Radar Formasi Paling Sepi &amp; Peluang Tertinggi per Jurusan
-              </h1>
-              <p className="text-sm sm:text-base text-[#3B4A45] dark:text-[#B3C3BC] leading-relaxed">
-                Ketik jurusanmu, lalu langsung lihat daftar formasi CPNS 2026 dengan rasio
-                persaingan paling longgar dan langsung buat surat lamaran atau bandingkan kuotanya.
-              </p>
+            <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5">
+              <div className="max-w-3xl space-y-2.5">
+                <p className="text-xs font-semibold text-[#0F6855] dark:text-[#6EE0CC]">
+                  Gratis tanpa login • Data Resmi Formasi &amp; Pelamar BKN 2026
+                </p>
+                <h1 className="font-editorial text-3xl sm:text-4xl font-bold tracking-[-0.02em] text-[#101A17] dark:text-[#F2F7F4]">
+                  Radar Formasi Paling Sepi &amp; Peluang Tertinggi per Jurusan
+                </h1>
+                <p className="text-sm sm:text-base text-[#3B4A45] dark:text-[#B3C3BC] leading-relaxed">
+                  Ketik jurusanmu, lalu langsung lihat daftar formasi CPNS 2026 dengan rasio
+                  persaingan paling longgar dan langsung buat surat lamaran atau bandingkan kuotanya.
+                </p>
+              </div>
+              <Link
+                href="/kuadran-emas"
+                className="inline-flex items-center justify-center min-h-[44px] px-5 rounded-xl bg-[#117560] hover:bg-[#0D5D4C] dark:bg-[#5EEAD4] dark:hover:bg-[#34D8C1] text-white dark:text-[#0C100F] text-sm font-semibold transition-colors shrink-0"
+              >
+                Buka Peta Kuadran Emas 2D
+              </Link>
             </div>
           </div>
         </section>

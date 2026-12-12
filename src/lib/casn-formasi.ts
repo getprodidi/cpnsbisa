@@ -3,12 +3,20 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import {
+  BKN_PELAMAR_2026_EVENT_ID,
+  BKN_PELAMAR_2026_ROWS,
   BKN_PELAMAR_2026_TOTALS,
   buildInstansiPelamarSnapshot,
   isCasnNasional2026Event,
   type InstansiPelamarSnapshot,
 } from "./bkn-pelamar-2026";
-import { matchesSkbModeFilter } from "./bkn-skb-matrix-2026";
+import {
+  findInstansiSkbProfile,
+  matchesSkbModeFilter,
+  type SkbMode,
+} from "./bkn-skb-matrix-2026";
+import { getInstansiLogoPath } from "./instansi-logos";
+import { findInstansiSeoByName } from "./seo-catalog";
 
 export interface CasnEvent {
   event_id: string;
@@ -1652,5 +1660,234 @@ export async function getCasnLowCompetitionOpportunities(params: {
     totalKebutuhan,
     trackedInstansiMatched,
     items: matched.slice(0, limit),
+  };
+}
+
+export interface CasnQuadrantItem {
+  canonicalInstansi: string;
+  shortName: string;
+  slug: string;
+  logoPath: string | null;
+  category: string;
+  pelamarRank: number;
+  pelamar: number;
+  submit: number;
+  submitPct: number;
+  totalKuota: number;
+  totalFormasi: number;
+  pelamarPerKuota: number;
+  submitPerKuota: number;
+  avgSalaryMax: number;
+  highestSalaryMax: number;
+  lowestSalaryMin: number | null;
+  topJabatan: string;
+  // Jurusan-filtered metrics (equals overall when jurusan is empty)
+  matchesJurusan: boolean;
+  matchedFormasiCount: number;
+  matchedKuota: number;
+  matchedAvgSalaryMax: number;
+  matchedHighestSalaryMax: number;
+  matchedTopJabatan: string;
+  // Official 2026 SKB profile
+  skbMode: SkbMode;
+  skbShortBadge: string;
+  skbHeadline: string;
+  hasDisqualifyingStage: boolean;
+}
+
+export interface CasnQuadrantResult {
+  eventId: string;
+  asOf: string;
+  jurusan: string;
+  totalInstansi: number;
+  matchedInstansiCount: number;
+  medianRatio: number;
+  medianAvgSalary: number;
+  medianMaxSalary: number;
+  items: CasnQuadrantItem[];
+}
+
+function calcMedian(nums: number[]): number {
+  const valid = nums.filter((n) => Number.isFinite(n) && n > 0).sort((a, b) => a - b);
+  if (valid.length === 0) return 0;
+  const mid = Math.floor(valid.length / 2);
+  if (valid.length % 2 === 1) return valid[mid];
+  return (valid[mid - 1] + valid[mid]) / 2;
+}
+
+function matchesJurusanTokens(
+  pendidikanLow: string,
+  groupPendLow: string,
+  jabatanLow: string,
+  tokens: string[]
+): boolean {
+  for (const tok of tokens) {
+    if (pendidikanLow.includes(tok) || groupPendLow.includes(tok) || jabatanLow.includes(tok)) {
+      return true;
+    }
+  }
+  return false;
+}
+
+export async function getCasnQuadrantData(params?: {
+  jurusan?: string | null;
+}): Promise<CasnQuadrantResult> {
+  const dataset = await getEventDataset(BKN_PELAMAR_2026_EVENT_ID);
+  const jurusan = (params?.jurusan || "").trim().slice(0, 100);
+  const lowJurusan = jurusan.toLowerCase();
+
+  let tokens: string[] = [];
+  if (lowJurusan.length >= 2) {
+    if (lowJurusan === "sma/smk" || lowJurusan === "sma" || lowJurusan === "slta") {
+      tokens = ["sma", "smk", "slta", "sederajat"];
+    } else if (lowJurusan.includes("/")) {
+      tokens = lowJurusan
+        .split("/")
+        .map((s) => s.trim())
+        .filter((s) => s.length >= 2);
+    } else {
+      tokens = [lowJurusan];
+    }
+  }
+  const hasFilter = tokens.length > 0;
+
+  interface InstAgg {
+    totalKuota: number;
+    totalFormasi: number;
+    salSum: number;
+    salCnt: number;
+    maxSal: number;
+    minSal: number | null;
+    topJabatan: string;
+    mFormasi: number;
+    mKuota: number;
+    mSalSum: number;
+    mSalCnt: number;
+    mMaxSal: number;
+    mTopJabatan: string;
+  }
+
+  const byInst = new Map<string, InstAgg>();
+
+  for (let i = 0; i < dataset.rows.length; i++) {
+    const r = dataset.rows[i];
+    const key = r.instansi.toLowerCase();
+    let agg = byInst.get(key);
+    if (!agg) {
+      agg = {
+        totalKuota: 0,
+        totalFormasi: 0,
+        salSum: 0,
+        salCnt: 0,
+        maxSal: 0,
+        minSal: null,
+        topJabatan: r.namaJabatan,
+        mFormasi: 0,
+        mKuota: 0,
+        mSalSum: 0,
+        mSalCnt: 0,
+        mMaxSal: 0,
+        mTopJabatan: "",
+      };
+      byInst.set(key, agg);
+    }
+
+    agg.totalFormasi += 1;
+    agg.totalKuota += r.jumlah;
+
+    const salMax = r.penghasilanMax && r.penghasilanMax > 0 ? r.penghasilanMax : 0;
+    const salMin = r.penghasilanMin && r.penghasilanMin > 0 ? r.penghasilanMin : 0;
+    if (salMax > 0) {
+      agg.salSum += salMax;
+      agg.salCnt += 1;
+      if (salMax > agg.maxSal) {
+        agg.maxSal = salMax;
+        agg.topJabatan = r.namaJabatan;
+      }
+    }
+    if (salMin > 0 && (agg.minSal === null || salMin < agg.minSal)) {
+      agg.minSal = salMin;
+    }
+
+    if (!hasFilter || matchesJurusanTokens(r._pendidikan, r._groupPendidikan, r._jabatan, tokens)) {
+      agg.mFormasi += 1;
+      agg.mKuota += r.jumlah;
+      if (salMax > 0) {
+        agg.mSalSum += salMax;
+        agg.mSalCnt += 1;
+        if (salMax > agg.mMaxSal) {
+          agg.mMaxSal = salMax;
+          agg.mTopJabatan = r.namaJabatan;
+        }
+      } else if (!agg.mTopJabatan) {
+        agg.mTopJabatan = r.namaJabatan;
+      }
+    }
+  }
+
+  const items: CasnQuadrantItem[] = BKN_PELAMAR_2026_ROWS.map((row) => {
+    const key = row.canonicalInstansi.toLowerCase();
+    const agg = byInst.get(key);
+    const totalKuota = Math.max(1, agg?.totalKuota ?? 1);
+    const totalFormasi = agg?.totalFormasi ?? 0;
+    const avgSalaryMax = agg && agg.salCnt > 0 ? Math.round(agg.salSum / agg.salCnt) : 0;
+    const highestSalaryMax = agg?.maxSal ?? 0;
+
+    const matchesJurusan = !hasFilter || (agg?.mFormasi ?? 0) > 0;
+    const matchedFormasiCount = agg?.mFormasi ?? 0;
+    const matchedKuota = agg?.mKuota ?? 0;
+    const matchedAvgSalaryMax =
+      agg && agg.mSalCnt > 0 ? Math.round(agg.mSalSum / agg.mSalCnt) : avgSalaryMax;
+    const matchedHighestSalaryMax =
+      agg && agg.mMaxSal > 0 ? agg.mMaxSal : highestSalaryMax;
+
+    const seo = findInstansiSeoByName(row.canonicalInstansi);
+    const skb = findInstansiSkbProfile(row.canonicalInstansi, BKN_PELAMAR_2026_EVENT_ID);
+
+    return {
+      canonicalInstansi: row.canonicalInstansi,
+      shortName: seo?.shortName ?? row.bknLabel,
+      slug: seo?.slug ?? "kementerian-keuangan",
+      logoPath: getInstansiLogoPath(row.canonicalInstansi),
+      category: seo?.category ?? "Kementerian / Lembaga",
+      pelamarRank: row.rank,
+      pelamar: row.pelamar,
+      submit: row.submit,
+      submitPct: row.pelamar > 0 ? Math.round((row.submit / row.pelamar) * 1000) / 10 : 0,
+      totalKuota,
+      totalFormasi,
+      pelamarPerKuota: Math.round((row.pelamar / totalKuota) * 10) / 10,
+      submitPerKuota: Math.round((row.submit / totalKuota) * 10) / 10,
+      avgSalaryMax,
+      highestSalaryMax,
+      lowestSalaryMin: agg?.minSal ?? null,
+      topJabatan: agg?.topJabatan || "Jabatan Fungsional",
+      matchesJurusan,
+      matchedFormasiCount,
+      matchedKuota,
+      matchedAvgSalaryMax,
+      matchedHighestSalaryMax,
+      matchedTopJabatan: agg?.mTopJabatan || agg?.topJabatan || "Jabatan Fungsional",
+      skbMode: skb?.mode ?? "tambahan_gugur",
+      skbShortBadge: skb?.shortBadge ?? "SKB Tambahan",
+      skbHeadline: skb?.headline ?? "SKB sesuai ketentuan instansi",
+      hasDisqualifyingStage: skb?.hasDisqualifyingStage ?? true,
+    };
+  });
+
+  const medianRatio = Math.round(calcMedian(items.map((i) => i.pelamarPerKuota)) * 10) / 10;
+  const medianAvgSalary = Math.round(calcMedian(items.map((i) => i.avgSalaryMax)));
+  const medianMaxSalary = Math.round(calcMedian(items.map((i) => i.highestSalaryMax)));
+
+  return {
+    eventId: BKN_PELAMAR_2026_EVENT_ID,
+    asOf: BKN_PELAMAR_2026_TOTALS.shortAsOf,
+    jurusan,
+    totalInstansi: items.length,
+    matchedInstansiCount: items.filter((i) => i.matchesJurusan).length,
+    medianRatio,
+    medianAvgSalary,
+    medianMaxSalary,
+    items,
   };
 }

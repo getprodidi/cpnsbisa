@@ -4,7 +4,7 @@ import { INSTANSI_SEO_LIST, JURUSAN_SEO_LIST } from "@/lib/seo-catalog";
 
 export const dynamic = "force-dynamic";
 
-const SITE_CONTENT_LASTMOD = new Date("2026-12-11T00:00:00.000Z");
+const SITE_CONTENT_LASTMOD = new Date("2026-12-12T00:00:00.000Z");
 const BKN_DATA_LASTMOD = new Date("2026-12-08T02:30:00.000Z");
 const LEGAL_PAGES_LASTMOD = new Date("2026-12-01T00:00:00.000Z");
 
@@ -21,6 +21,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${baseUrl}/`, lastModified: SITE_CONTENT_LASTMOD, changeFrequency: "daily", priority: 1 },
     { url: `${baseUrl}/formasi`, lastModified: BKN_DATA_LASTMOD, changeFrequency: "daily", priority: 0.96 },
     { url: `${baseUrl}/formasi-sepi`, lastModified: BKN_DATA_LASTMOD, changeFrequency: "daily", priority: 0.95 },
+    { url: `${baseUrl}/kuadran-emas`, lastModified: SITE_CONTENT_LASTMOD, changeFrequency: "daily", priority: 0.95 },
     { url: `${baseUrl}/peluang-jurusan`, lastModified: BKN_DATA_LASTMOD, changeFrequency: "daily", priority: 0.94 },
     { url: `${baseUrl}/statistik-formasi`, lastModified: BKN_DATA_LASTMOD, changeFrequency: "daily", priority: 0.92 },
     { url: `${baseUrl}/banding-formasi`, lastModified: BKN_DATA_LASTMOD, changeFrequency: "daily", priority: 0.88 },

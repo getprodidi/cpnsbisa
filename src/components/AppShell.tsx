@@ -154,6 +154,7 @@ export function AppShell({ user, mode, title, activeAdminTab, children }: AppShe
       items: [
         { href: "/formasi", label: "Cari Formasi 2026", icon: <IconSearch className="w-5 h-5" /> },
         { href: "/formasi-sepi", label: "Radar Formasi Sepi", icon: <IconTarget className="w-5 h-5" /> },
+        { href: "/kuadran-emas", label: "Kuadran Emas 2D", icon: <IconChart className="w-5 h-5" /> },
         { href: "/banding-formasi", label: "Banding Formasi", icon: <IconChart className="w-5 h-5" /> },
         { href: "/peluang-jurusan", label: "Peluang Jurusan", icon: <IconSearch className="w-5 h-5" /> },
         { href: "/statistik-formasi", label: "Statistik & Top Gaji", icon: <IconChart className="w-5 h-5" /> },

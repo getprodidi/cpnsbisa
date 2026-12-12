@@ -359,8 +359,14 @@ export default async function StatistikFormasiPage({
             </div>
             <div className="flex flex-wrap gap-2 shrink-0">
               <Link
-                href="/formasi"
+                href="/kuadran-emas"
                 className="inline-flex items-center justify-center min-h-[44px] px-4 rounded-xl bg-[#117560] hover:bg-[#0D5D4C] dark:bg-[#5EEAD4] dark:hover:bg-[#34D8C1] text-white dark:text-[#0C100F] text-xs font-semibold transition-colors"
+              >
+                Peta Kuadran Emas 2D
+              </Link>
+              <Link
+                href="/formasi"
+                className="inline-flex items-center justify-center min-h-[44px] px-4 rounded-xl bg-white dark:bg-[#131917] hover:bg-[#F3F2EC] dark:hover:bg-[#1B2320] border border-[#DDDAD0] dark:border-[#25302C] text-[#101A17] dark:text-[#F2F7F4] text-xs font-semibold transition-colors"
               >
                 Cari Formasi
               </Link>
@@ -413,8 +419,14 @@ export default async function StatistikFormasiPage({
             </div>
             <div className="flex flex-wrap gap-2.5 shrink-0">
               <Link
-                href="/formasi"
+                href="/kuadran-emas"
                 className="inline-flex items-center justify-center min-h-[44px] px-5 rounded-xl bg-[#117560] hover:bg-[#0D5D4C] dark:bg-[#5EEAD4] dark:hover:bg-[#34D8C1] text-white dark:text-[#0C100F] text-sm font-semibold transition-colors"
+              >
+                Peta Kuadran Emas 2D
+              </Link>
+              <Link
+                href="/formasi"
+                className="inline-flex items-center justify-center min-h-[44px] px-5 rounded-xl bg-white hover:bg-[#F3F2EC] dark:bg-[#131917] dark:hover:bg-[#1B2320] text-[#101A17] dark:text-[#F2F7F4] text-sm font-semibold border border-[#DDDAD0] dark:border-[#25302C] transition-colors"
               >
                 Cari &amp; Bandingkan Formasi
               </Link>

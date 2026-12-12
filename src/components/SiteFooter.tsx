@@ -9,6 +9,7 @@ const FOOTER_GROUPS = [
     heading: "Formasi 2026",
     links: [
       { label: "Cari Formasi 2026", href: "/formasi" },
+      { label: "Kuadran Emas (Gaji vs Rasio)", href: "/kuadran-emas" },
       { label: "Statistik Pelamar & Gaji", href: "/statistik-formasi" },
       { label: "Peluang per Jurusan", href: "/peluang-jurusan" },
       { label: "Radar Formasi Sepi", href: "/formasi-sepi" },

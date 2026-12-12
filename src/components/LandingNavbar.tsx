@@ -46,6 +46,7 @@ export function LandingNavbar({ isLoggedIn, isAdmin }: LandingNavbarProps) {
   ];
 
   const mobileQuickTools = [
+    { href: "/kuadran-emas", label: "Kuadran Emas: Peta Gaji vs Rasio" },
     { href: "/passing-grade", label: "Passing Grade CPNS 2026 & Kalkulator" },
     { href: "/contoh-soal", label: "Contoh Soal TWK, TIU, TKP & SKB" },
     { href: "/cek-tms", label: "Cek Risiko TMS 60 Detik" },
