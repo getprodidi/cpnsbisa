@@ -29,6 +29,8 @@ import {
 } from "./Icons";
 import { ThemeToggle } from "./ThemeToggle";
 import { PwaInstallButton } from "./PwaInstallButton";
+import { IconCoffeeCup } from "./SupportTakoButton";
+import { TAKO_SUPPORT_URL } from "@/lib/support-config";
 import { getInitials } from "@/lib/scoring";
 
 export interface ShellUser {
@@ -135,6 +137,7 @@ export function AppShell({ user, mode, title, activeAdminTab, children }: AppShe
       label: "1. Riset Formasi 2026",
       items: [
         { href: "/formasi", label: "Cari Formasi 2026", icon: <IconSearch className="w-5 h-5" /> },
+        { href: "/instansi", label: "Panduan 23 Instansi", icon: <IconBriefcase className="w-5 h-5" /> },
         { href: "/kuadran-emas", label: "Kuadran Emas 2D", icon: <IconChart className="w-5 h-5" /> },
         { href: "/formasi-sepi", label: "Radar Formasi Sepi", icon: <IconTarget className="w-5 h-5" /> },
         { href: "/peluang-jurusan", label: "Peluang Jurusan", icon: <IconSearch className="w-5 h-5" /> },
@@ -416,8 +419,21 @@ export function AppShell({ user, mode, title, activeAdminTab, children }: AppShe
         })}
       </nav>
 
-      {/* Bottom Discord CTA & Logout (unified rounded-xl control family) */}
+      {/* Bottom Voluntary Support, Discord CTA & Logout (unified rounded-xl control family) */}
       <div className="p-3 border-t border-[#E5E3DB] dark:border-[#25302C] space-y-1.5">
+        <a
+          href={TAKO_SUPPORT_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Traktir Kopi Server CPNSbisa via Tako (sukarela)"
+          title="Traktir Kopi Server CPNSbisa via Tako (sukarela)"
+          className={`w-full flex items-center gap-3 min-h-[44px] px-3 rounded-xl text-sm font-bold bg-[#EBF3EF] hover:bg-[#DCEBE4] dark:bg-[#172420] dark:hover:bg-[#1E312B] text-[#0F6855] dark:text-[#6EE0CC] border border-[#C6DED4] dark:border-[#28443C] transition-[transform,background-color,border-color] duration-150 ease-out active:scale-[0.96] ${
+            collapsed && !isDrawer ? "justify-center px-0" : ""
+          }`}
+        >
+          <IconCoffeeCup className="w-5 h-5 shrink-0" />
+          {(!collapsed || isDrawer) && <span className="truncate">Traktir Kopi (Tako)</span>}
+        </a>
         <a
           href="https://discord.gg/eQbHjGKwhn"
           target="_blank"

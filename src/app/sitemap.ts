@@ -20,6 +20,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const staticRoutes: MetadataRoute.Sitemap = [
     { url: `${baseUrl}/`, lastModified: SITE_CONTENT_LASTMOD, changeFrequency: "daily", priority: 1 },
     { url: `${baseUrl}/formasi`, lastModified: BKN_DATA_LASTMOD, changeFrequency: "daily", priority: 0.96 },
+    { url: `${baseUrl}/instansi`, lastModified: BKN_DATA_LASTMOD, changeFrequency: "daily", priority: 0.95 },
     { url: `${baseUrl}/formasi-sepi`, lastModified: BKN_DATA_LASTMOD, changeFrequency: "daily", priority: 0.95 },
     { url: `${baseUrl}/kuadran-emas`, lastModified: SITE_CONTENT_LASTMOD, changeFrequency: "daily", priority: 0.95 },
     { url: `${baseUrl}/peluang-jurusan`, lastModified: BKN_DATA_LASTMOD, changeFrequency: "daily", priority: 0.94 },
@@ -51,6 +52,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${baseUrl}/bedah-tiu`, lastModified: SITE_CONTENT_LASTMOD, changeFrequency: "weekly", priority: 0.94 },
     { url: `${baseUrl}/latihan-matriks`, lastModified: SITE_CONTENT_LASTMOD, changeFrequency: "weekly", priority: 0.95 },
     { url: `${baseUrl}/leaderboard`, lastModified: SITE_CONTENT_LASTMOD, changeFrequency: "hourly", priority: 0.82 },
+    { url: `${baseUrl}/dukung`, lastModified: SITE_CONTENT_LASTMOD, changeFrequency: "monthly", priority: 0.65 },
     { url: `${baseUrl}/changelog`, lastModified: SITE_CONTENT_LASTMOD, changeFrequency: "weekly", priority: 0.72 },
     { url: `${baseUrl}/kebijakan-privasi`, lastModified: LEGAL_PAGES_LASTMOD, changeFrequency: "monthly", priority: 0.4 },
     { url: `${baseUrl}/syarat-ketentuan`, lastModified: LEGAL_PAGES_LASTMOD, changeFrequency: "monthly", priority: 0.4 },

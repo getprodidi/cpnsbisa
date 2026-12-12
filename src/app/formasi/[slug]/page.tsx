@@ -23,7 +23,9 @@ import { ShareLinkBar } from "@/components/ShareLinkBar";
 import { SscasnCountdownBar } from "@/components/SscasnCountdownBar";
 import { SetTargetActionCard } from "@/components/SetTargetActionCard";
 import { SkbBreakdownCard, SkbStatusBadge } from "@/components/SkbBadge";
+import { InstansiChecklistCard } from "@/components/InstansiChecklistCard";
 import { findInstansiSkbProfile } from "@/lib/bkn-skb-matrix-2026";
+import { buildInstansiChecklist } from "@/lib/instansi-checklist-2026";
 import { trimMetaText } from "@/lib/seo-meta";
 import { SiteFooter } from "@/components/SiteFooter";
 
@@ -175,6 +177,12 @@ export default async function InstansiFormasiSeoPage({
   );
   const logoPath = getInstansiLogoPath(entry.canonicalName);
   const skbProfile = findInstansiSkbProfile(entry.canonicalName, BKN_PELAMAR_2026_EVENT_ID);
+  const checklistItems = buildInstansiChecklist(
+    entry.slug,
+    entry.canonicalName,
+    entry.shortName,
+    skbProfile
+  );
 
   const rawPortal =
     schedule?.instansiPortals.find(
@@ -248,8 +256,8 @@ export default async function InstansiFormasiSeoPage({
               Beranda
             </Link>
             <span aria-hidden="true">/</span>
-            <Link href="/formasi" className="hover:text-[#0F6855] dark:hover:text-[#6EE0CC] hover:underline">
-              Formasi CPNS 2026
+            <Link href="/instansi" className="hover:text-[#0F6855] dark:hover:text-[#6EE0CC] hover:underline">
+              Panduan 23 Instansi
             </Link>
             <span aria-hidden="true">/</span>
             <span className="font-semibold text-[#101A17] dark:text-[#F2F7F4]">{entry.shortName}</span>
@@ -393,8 +401,130 @@ export default async function InstansiFormasiSeoPage({
           </div>
         </section>
 
+        {/* 3-Day BKN Applicant Surge Trend & Unsubmitted Tracker (8 Des vs 11 Des 2026) */}
+        {pelamar && (
+          <section
+            aria-label={`Tren pelamar ${entry.shortName} 8 Des hingga 11 Des 2026`}
+            className="rounded-2xl bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] p-5 sm:p-6 space-y-4"
+          >
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+              <div className="space-y-1">
+                <p className="text-xs font-semibold text-[#0F6855] dark:text-[#6EE0CC]">
+                  Tren Resmi BKN • {pelamar.prevAsOf} s.d. {BKN_PELAMAR_2026_SHORT_AS_OF}
+                </p>
+                <h2 className="font-editorial text-xl sm:text-2xl font-bold text-[#101A17] dark:text-[#F2F7F4]">
+                  Lonjakan Pelamar 3 Hari &amp; Progres Submit {entry.shortName}
+                </h2>
+              </div>
+              <Link
+                href="/statistik-formasi"
+                className="inline-flex items-center min-h-[44px] sm:min-h-[36px] text-xs font-semibold text-[#0F6855] dark:text-[#6EE0CC] hover:underline"
+              >
+                Bandingkan 23 instansi di Statistik Formasi
+              </Link>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-3 tabular-nums">
+              <div className="rounded-xl bg-[#FAF9F5] dark:bg-[#0F1513] border border-[#E5E3DB] dark:border-[#25302C] p-4 space-y-1">
+                <p className="text-xs font-semibold text-[#525E59] dark:text-[#9FB2AA]">
+                  Tambahan Pelamar (3 Hari)
+                </p>
+                <div className="flex items-baseline gap-2 flex-wrap">
+                  <span className="text-2xl font-extrabold text-[#101A17] dark:text-[#F2F7F4]">
+                    +{formatNumber(pelamar.pelamarDelta)}
+                  </span>
+                  <span
+                    className={`px-2 py-0.5 rounded-md text-xs font-bold ${
+                      pelamar.pelamarDeltaPct >= 50
+                        ? "bg-rose-50 dark:bg-rose-950/40 text-rose-800 dark:text-rose-300"
+                        : "bg-[#EBF3EF] dark:bg-[#172420] text-[#0F6855] dark:text-[#7FD9C8]"
+                    }`}
+                  >
+                    +{pelamar.pelamarDeltaPct}%
+                  </span>
+                </div>
+                <p className="text-xs text-[#525E59] dark:text-[#9FB2AA]">
+                  Dari {formatNumber(pelamar.prevPelamar)} pelamar pada 8 Des 2026
+                </p>
+              </div>
+
+              <div className="rounded-xl bg-[#FAF9F5] dark:bg-[#0F1513] border border-[#E5E3DB] dark:border-[#25302C] p-4 space-y-1">
+                <p className="text-xs font-semibold text-[#525E59] dark:text-[#9FB2AA]">
+                  Belum Klik Submit
+                </p>
+                <div className="flex items-baseline gap-2 flex-wrap">
+                  <span className="text-2xl font-extrabold text-amber-800 dark:text-amber-300">
+                    {formatNumber(pelamar.belumSubmit)}
+                  </span>
+                  <span className="text-xs font-bold text-[#525E59] dark:text-[#9FB2AA]">
+                    ({pelamar.belumSubmitPct}%)
+                  </span>
+                </div>
+                <p className="text-xs text-[#525E59] dark:text-[#9FB2AA]">
+                  Pelamar yang baru memilih formasi dan belum mengakhiri pendaftaran
+                </p>
+              </div>
+
+              <div className="rounded-xl bg-[#FAF9F5] dark:bg-[#0F1513] border border-[#E5E3DB] dark:border-[#25302C] p-4 space-y-1">
+                <p className="text-xs font-semibold text-[#525E59] dark:text-[#9FB2AA]">
+                  Pergerakan Peringkat Peminat
+                </p>
+                <div className="flex items-baseline gap-2 flex-wrap">
+                  <span className="text-2xl font-extrabold text-[#101A17] dark:text-[#F2F7F4]">
+                    #{pelamar.rank}
+                  </span>
+                  <span
+                    className={`px-2 py-0.5 rounded-md text-xs font-bold ${
+                      pelamar.rankDelta > 0
+                        ? "bg-rose-50 dark:bg-rose-950/40 text-rose-800 dark:text-rose-300"
+                        : pelamar.rankDelta < 0
+                          ? "bg-emerald-50 dark:bg-emerald-950/40 text-emerald-800 dark:text-emerald-300"
+                          : "bg-[#F3F2EC] dark:bg-[#1B2320] text-[#3B4A45] dark:text-[#9FB2AA]"
+                    }`}
+                  >
+                    {pelamar.rankDelta > 0
+                      ? `Naik ${pelamar.rankDelta} peringkat`
+                      : pelamar.rankDelta < 0
+                        ? `Turun ${Math.abs(pelamar.rankDelta)} peringkat`
+                        : "Stabil dari 8 Des"}
+                  </span>
+                </div>
+                <p className="text-xs text-[#525E59] dark:text-[#9FB2AA]">
+                  Peringkat sebelumnya #{pelamar.prevRank} dari 23 instansi nasional
+                </p>
+              </div>
+            </div>
+
+            {/* Submit vs Unsubmitted Visual Bar */}
+            <div className="space-y-1.5">
+              <div className="flex items-center justify-between text-xs font-semibold tabular-nums">
+                <span className="text-[#0F6855] dark:text-[#6EE0CC]">
+                  Sudah Submit: {formatNumber(pelamar.submit)} ({pelamar.submitPct}%)
+                </span>
+                <span className="text-[#525E59] dark:text-[#9FB2AA]">
+                  Belum Submit: {formatNumber(pelamar.belumSubmit)} ({pelamar.belumSubmitPct}%)
+                </span>
+              </div>
+              <div className="w-full h-3 rounded-full bg-[#F3F2EC] dark:bg-[#1B2320] border border-[#E5E3DB] dark:border-[#25302C] overflow-hidden flex">
+                <div
+                  className="h-full bg-[#117560] dark:bg-[#5EEAD4]"
+                  style={{ width: `${Math.min(100, Math.max(0, pelamar.submitPct))}%` }}
+                />
+              </div>
+            </div>
+          </section>
+        )}
+
         {/* Official 2026 SKB Breakdown (Full CAT vs SKB Tambahan & Status Menggugurkan) */}
         {skbProfile && <SkbBreakdownCard profile={skbProfile} />}
+
+        {/* Interactive Per-Instansi Anti-TMS Checklist */}
+        <InstansiChecklistCard
+          slug={entry.slug}
+          shortName={entry.shortName}
+          canonicalName={entry.canonicalName}
+          items={checklistItems}
+        />
 
         {/* Top Salary Positions */}
         {topSalaryItems.length > 0 && (

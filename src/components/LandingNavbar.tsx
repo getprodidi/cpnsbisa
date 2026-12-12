@@ -6,6 +6,8 @@ import { usePathname } from "next/navigation";
 import { CpnsLogoMark, IconClose, IconMenu } from "./Icons";
 import { EditorialCta } from "./EditorialCta";
 import { ThemeToggle } from "./ThemeToggle";
+import { IconCoffeeCup } from "./SupportTakoButton";
+import { TAKO_SUPPORT_URL } from "@/lib/support-config";
 
 interface LandingNavbarProps {
   isLoggedIn: boolean;
@@ -50,6 +52,7 @@ export function LandingNavbar({ isLoggedIn, isAdmin }: LandingNavbarProps) {
       title: "1. Riset Formasi 2026",
       items: [
         { href: "/formasi", label: "Cari 28.683 Formasi" },
+        { href: "/instansi", label: "Panduan 23 Instansi" },
         { href: "/kuadran-emas", label: "Peta Kuadran Emas 2D" },
         { href: "/formasi-sepi", label: "Radar Formasi Sepi" },
         { href: "/peluang-jurusan", label: "Peluang per Jurusan" },
@@ -249,6 +252,16 @@ export function LandingNavbar({ isLoggedIn, isAdmin }: LandingNavbarProps) {
               </div>
             ))}
             <div className="pt-2.5 mt-1 border-t border-[#E5E3DB] dark:border-[#25302C] grid grid-cols-2 gap-2">
+              <a
+                href={TAKO_SUPPORT_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => setOpen(false)}
+                className="col-span-2 flex items-center justify-center gap-2 min-h-[44px] px-4 rounded-xl bg-[#EBF3EF] dark:bg-[#172420] border border-[#C6DED4] dark:border-[#28443C] text-xs font-bold text-[#0F6855] dark:text-[#6EE0CC]"
+              >
+                <IconCoffeeCup className="w-4 h-4 shrink-0" />
+                <span>Traktir Kopi Server (Tako) • 100% Sukarela</span>
+              </a>
               {isLoggedIn ? (
                 <EditorialCta
                   href={isAdmin ? "/admin" : "/dashboard"}

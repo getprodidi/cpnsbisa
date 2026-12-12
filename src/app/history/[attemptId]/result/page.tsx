@@ -19,6 +19,8 @@ import { ShareChallengeButton } from "@/components/ShareChallengeButton";
 import { SkdTargetAnalysisCard } from "@/components/SkdTargetAnalysisCard";
 import { TryoutReviewCard } from "@/components/TryoutReviewCard";
 import { ExamTimeHeatmapCard, type HeatmapQuestionEntry } from "@/components/ExamTimeHeatmapCard";
+import { SkdWeaknessReportCard, type WeaknessTopicEntry } from "@/components/SkdWeaknessReportCard";
+import { SupportTakoStrip } from "@/components/SupportTakoButton";
 import { orderPackageQuestionsForAttempt } from "@/lib/exam-order";
 import { SubtestScoreMap } from "@/lib/scoring";
 import { evaluateSkdKepmen674, KEBUTUHAN_SPECS } from "@/lib/kepmen-674-2026";
@@ -182,8 +184,18 @@ export default async function AttemptResultPage({
   );
   const topicStats = new Map<
     string,
-    { topicId: string; topicName: string; subtestCode: string; earned: number; max: number; count: number }
+    {
+      topicId: string;
+      topicName: string;
+      subtestCode: string;
+      earned: number;
+      max: number;
+      count: number;
+      totalSec: number;
+      timedCount: number;
+    }
   >();
+  let wrongQuestionCount = 0;
 
   for (const q of attempt.package.questions) {
     const key = q.topic.id;
@@ -194,20 +206,69 @@ export default async function AttemptResultPage({
       earned: 0,
       max: 0,
       count: 0,
+      totalSec: 0,
+      timedCount: 0,
     };
     const maxW = Math.max(...q.options.map((o) => o.scoreWeight), 5);
     const chosenId = ansMap.get(q.id);
     const chosenOpt = q.options.find((o) => o.id === chosenId);
-    entry.earned += chosenOpt?.scoreWeight ?? 0;
+    const earnedW = chosenOpt?.scoreWeight ?? 0;
+    if (earnedW < maxW) {
+      wrongQuestionCount += 1;
+    }
+    entry.earned += earnedW;
     entry.max += maxW;
     entry.count += 1;
+    const rec = answerRecordMap.get(q.id);
+    if (rec && rec.timeSpentSec > 0 && rec.timeSpentSec <= 600) {
+      entry.totalSec += rec.timeSpentSec;
+      entry.timedCount += 1;
+    }
     topicStats.set(key, entry);
   }
 
-  const sortedTopics = Array.from(topicStats.values()).sort(
-    (a, b) => a.earned / Math.max(1, a.max) - b.earned / Math.max(1, b.max)
-  );
-  const weakestTopic = sortedTopics[0] || null;
+  const topicIds = Array.from(topicStats.keys());
+  const relatedMaterials =
+    topicIds.length > 0
+      ? await prisma.studyMaterial.findMany({
+          where: { isPublished: true, topicId: { in: topicIds } },
+          select: { topicId: true, slug: true, title: true, estimatedReadMin: true },
+          orderBy: { orderNumber: "asc" },
+        })
+      : [];
+  const materialByTopicId = new Map<
+    string,
+    { slug: string; title: string; estimatedReadMin: number }
+  >();
+  for (const mat of relatedMaterials) {
+    if (mat.topicId && !materialByTopicId.has(mat.topicId)) {
+      materialByTopicId.set(mat.topicId, {
+        slug: mat.slug,
+        title: mat.title,
+        estimatedReadMin: mat.estimatedReadMin,
+      });
+    }
+  }
+
+  const weaknessTopics: WeaknessTopicEntry[] = Array.from(topicStats.values())
+    .map((t) => {
+      const mat = materialByTopicId.get(t.topicId);
+      return {
+        topicId: t.topicId,
+        topicName: t.topicName,
+        subtestCode: t.subtestCode,
+        earned: t.earned,
+        max: t.max,
+        lostPoints: Math.max(0, t.max - t.earned),
+        count: t.count,
+        pct: Math.round((t.earned / Math.max(1, t.max)) * 100),
+        avgSec: t.timedCount > 0 ? Math.round(t.totalSec / t.timedCount) : null,
+        materialSlug: mat?.slug ?? null,
+        materialTitle: mat?.title ?? null,
+        materialReadMin: mat?.estimatedReadMin ?? null,
+      };
+    })
+    .sort((a, b) => a.pct - b.pct || b.lostPoints - a.lostPoints);
 
   const subtestEntries = Object.entries(subtestScores);
   const maxTotal = subtestEntries.reduce((sum, [, s]) => sum + s.maxScore, 0);
@@ -635,63 +696,15 @@ export default async function AttemptResultPage({
           entries={heatmapEntries}
         />
 
-        {/* Topic Weakness Analysis */}
-        <section className="bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] rounded-2xl p-5 sm:p-6 space-y-4">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div>
-              <h3 className="text-base font-bold">
-                Analitik Penguasaan per Topik
-              </h3>
-              <p className="text-xs text-[#3B4A45] dark:text-[#9FB2AA] mt-0.5">
-                Diurutkan dari persentase terendah agar kamu langsung tahu materi prioritas untuk latihan ulang.
-              </p>
-            </div>
-            {weakestTopic && (
-              <Link
-                href={`/drill/custom?subtest=${weakestTopic.subtestCode}&topicId=${weakestTopic.topicId}&count=10`}
-                className="inline-flex items-center justify-center min-h-[44px] px-4 rounded-lg border border-[#E5E3DB] dark:border-[#25302C] bg-[#FAF9F5] dark:bg-[#1B2320] hover:border-[#117560] text-xs font-bold text-[#117560] dark:text-[#5EEAD4] transition-colors shrink-0 self-start sm:self-auto"
-              >
-                Latih Topik Terlemah ({weakestTopic.subtestCode})
-              </Link>
-            )}
-          </div>
+        {/* SKD/SKB Diagnostic Weakness Radar & Priority Drill Report */}
+        <SkdWeaknessReportCard
+          topics={weaknessTopics}
+          idealSecPerQuestion={idealSecPerQuestion}
+          wrongQuestionCount={wrongQuestionCount}
+        />
 
-          <div className="space-y-3">
-            {sortedTopics.map((t) => {
-              const pct = Math.round((t.earned / Math.max(1, t.max)) * 100);
-              return (
-                <div key={`${t.subtestCode}-${t.topicName}`} className="space-y-1.5">
-                  <div className="flex items-center justify-between text-sm gap-2">
-                    <span className="font-medium min-w-0">
-                      <span className="font-bold text-[#117560] dark:text-[#5EEAD4] mr-1.5">
-                        {t.subtestCode}
-                      </span>
-                      <span>{t.topicName}</span>
-                      <span className="text-xs text-[#3B4A45] dark:text-[#9FB2AA] ml-1.5">
-                        ({t.count} soal)
-                      </span>
-                    </span>
-                    <span className="font-bold tabular-nums shrink-0">
-                      {pct}% ({t.earned}/{t.max})
-                    </span>
-                  </div>
-                  <div className="w-full h-2.5 rounded-full bg-[#F3F2EC] dark:bg-[#1B2320] overflow-hidden">
-                    <div
-                      className={`h-full rounded-full ${
-                        pct >= 75
-                          ? "bg-[#15803D] dark:bg-[#4ADE80]"
-                          : pct >= 50
-                            ? "bg-amber-500"
-                            : "bg-[#B91C1C] dark:bg-[#F87171]"
-                      }`}
-                      style={{ width: `${pct}%` }}
-                    />
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        </section>
+        {/* Voluntary Coffee Support Strip (100% Free Forever, Non-Intrusive) */}
+        <SupportTakoStrip />
       </div>
     </AppShell>
   );
