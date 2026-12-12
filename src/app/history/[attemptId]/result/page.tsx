@@ -31,11 +31,13 @@ export const dynamic = "force-dynamic";
 
 export default async function AttemptResultPage({
   params,
+  searchParams,
 }: {
   params: Promise<{ attemptId: string }>;
+  searchParams: Promise<{ justFinished?: string }>;
 }) {
   const user = await requireUser();
-  const { attemptId } = await params;
+  const [{ attemptId }, { justFinished }] = await Promise.all([params, searchParams]);
 
   const attempt = await prisma.examAttempt.findUnique({
     where: { id: attemptId },
@@ -374,12 +376,17 @@ export default async function AttemptResultPage({
           </section>
         )}
 
-        {/* Post-Tryout Quick Review & Feedback Card (Elevated near top so participants see it immediately) */}
+        {/* Post-Tryout Quick Review & Feedback Card + Auto Popup after fresh Tryout / Mini Drill / SKB submit */}
         <TryoutReviewCard
           attemptId={attempt.id}
           packageTitle={attempt.package.title}
+          packageType={attempt.package.type}
+          totalScore={attempt.totalScore}
+          maxTotal={maxTotal}
+          isPassed={attempt.isPassed}
           initialReview={existingReview}
           hasRecentReviewElsewhere={recentReviewCount > 0}
+          autoOpenPopup={justFinished === "1" && !existingReview && recentReviewCount === 0}
         />
 
         {/* SKD Target Instansi & Cutoff 3x Formasi Analysis */}

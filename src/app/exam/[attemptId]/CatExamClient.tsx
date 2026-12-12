@@ -272,7 +272,7 @@ export function CatExamClient({
       if (document.fullscreenElement) {
         document.exitFullscreen().catch(() => {});
       }
-      router.push(`/history/${attemptId}/result`);
+      router.push(`/history/${attemptId}/result?justFinished=1`);
       router.refresh();
     } catch {
       setSubmitError("Koneksi terputus saat submit. Periksa internet lalu coba lagi.");
