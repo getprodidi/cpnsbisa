@@ -13,6 +13,8 @@ interface AdminWorkspaceTabsProps {
     inboxUnread: number;
     users: number;
     reviews: number;
+    skbRequestsTotal: number;
+    skbRequestsOpen: number;
     announcements: number;
     certificates: number;
     videos: number;
@@ -83,6 +85,11 @@ export function AdminWorkspaceTabs({
     },
     { key: "users", label: "Pengguna", badge: counts.users },
     { key: "reviews", label: "Review", badge: counts.reviews },
+    {
+      key: "skb-requests",
+      label: "Request SKB",
+      badge: counts.skbRequestsOpen > 0 ? `${counts.skbRequestsOpen} buka` : counts.skbRequestsTotal,
+    },
     { key: "pengumuman", label: "Pengumuman", badge: counts.announcements },
     { key: "sertifikat", label: "Sertifikat", badge: counts.certificates },
     { key: "videos", label: "Video", badge: counts.videos },

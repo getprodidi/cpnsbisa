@@ -9,6 +9,7 @@ import { AppShell } from "@/components/AppShell";
 import { GoogleOneClickBanner } from "@/components/GoogleOneClickBanner";
 import { SscasnCountdownBar } from "@/components/SscasnCountdownBar";
 import { PreSubmitToolsStrip } from "@/components/PreSubmitToolsStrip";
+import { SkdConversionStrip } from "@/components/SkdConversionStrip";
 import { GuestHotsPreviewWidget } from "@/components/GuestHotsPreviewWidget";
 import { SiteFooter } from "@/components/SiteFooter";
 import { JsonLd, buildBreadcrumbJsonLd, buildWebAppJsonLd } from "@/components/JsonLd";
@@ -63,6 +64,10 @@ export default async function PeluangJurusanPage({
             isLoggedIn={true}
             initialTargetInstansi={user.targetInstansi ?? ""}
           />
+          <SkdConversionStrip
+            isLoggedIn={true}
+            contextInstansi={user.targetInstansi || initialData.topInstansi[0]?.name}
+          />
         </div>
       </AppShell>
     );
@@ -110,6 +115,11 @@ export default async function PeluangJurusanPage({
           initialData={initialData}
           isLoggedIn={false}
           initialTargetInstansi=""
+        />
+
+        <SkdConversionStrip
+          isLoggedIn={false}
+          contextInstansi={initialData.topInstansi[0]?.name}
         />
 
         <GuestHotsPreviewWidget

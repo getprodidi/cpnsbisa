@@ -190,6 +190,7 @@ export function AppShell({ user, mode, title, activeAdminTab, children }: AppShe
         { href: "/admin?tab=inbox", label: "Kotak Masuk", icon: <IconChat className="w-5 h-5" />, adminTab: "inbox" },
         { href: "/admin?tab=users", label: "Daftar Pengguna", icon: <IconUser className="w-5 h-5" />, adminTab: "users" },
         { href: "/admin?tab=reviews", label: "Review & Testimoni", icon: <IconTrophy className="w-5 h-5" />, adminTab: "reviews" },
+        { href: "/admin?tab=skb-requests", label: "Request SKB", icon: <IconBriefcase className="w-5 h-5" />, adminTab: "skb-requests" },
         { href: "/admin?tab=ip-log", label: "Log IP Pengunjung", icon: <IconShield className="w-5 h-5" />, adminTab: "ip-log" },
       ],
     },

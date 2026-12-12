@@ -392,10 +392,22 @@ export default async function JurusanPeluangSeoPage({
           </div>
           <div className="flex flex-wrap items-center gap-2.5 shrink-0">
             <Link
-              href="/diagnostik"
-              className="inline-flex items-center justify-center min-h-[44px] px-5 rounded-xl bg-[#117560] hover:bg-[#0D5D4C] dark:bg-[#5EEAD4] dark:hover:bg-[#34D8C1] text-white dark:text-[#0C100F] text-xs sm:text-sm font-bold transition-colors"
+              href="/contoh-soal"
+              className="inline-flex items-center justify-center min-h-[44px] px-4 rounded-xl bg-[#117560] hover:bg-[#0D5D4C] dark:bg-[#5EEAD4] dark:hover:bg-[#34D8C1] text-white dark:text-[#0C100F] text-xs sm:text-sm font-bold transition-colors"
             >
-              Mulai Tes Diagnostik 10 Menit
+              Coba 40 Contoh Soal SKD
+            </Link>
+            <Link
+              href="/passing-grade"
+              className="inline-flex items-center justify-center min-h-[44px] px-4 rounded-xl bg-white dark:bg-[#131917] border border-[#C6DED4] dark:border-[#2A423A] hover:border-[#117560] text-[#101A17] dark:text-[#F2F7F4] text-xs sm:text-sm font-semibold transition-colors"
+            >
+              Passing Grade 2026
+            </Link>
+            <Link
+              href="/diagnostik"
+              className="inline-flex items-center justify-center min-h-[44px] px-4 rounded-xl bg-white dark:bg-[#131917] border border-[#C6DED4] dark:border-[#2A423A] hover:border-[#117560] text-[#0F6855] dark:text-[#7FD9C8] text-xs sm:text-sm font-semibold transition-colors"
+            >
+              Tes Diagnostik 10 Menit
             </Link>
             <Link
               href="/kartu-target"

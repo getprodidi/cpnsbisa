@@ -10,6 +10,7 @@ import { InstansiLogo } from "@/components/InstansiLogo";
 import { BknPelamarBoard } from "@/components/BknPelamarBoard";
 import { GoogleOneClickBanner } from "@/components/GoogleOneClickBanner";
 import { PreSubmitToolsStrip } from "@/components/PreSubmitToolsStrip";
+import { SkdConversionStrip } from "@/components/SkdConversionStrip";
 import { GuestHotsPreviewWidget } from "@/components/GuestHotsPreviewWidget";
 import { SiteFooter } from "@/components/SiteFooter";
 import { JsonLd, buildBreadcrumbJsonLd, buildWebAppJsonLd } from "@/components/JsonLd";
@@ -117,6 +118,11 @@ export default async function StatistikFormasiPage({
       )}
 
       <PreSubmitToolsStrip />
+
+      <SkdConversionStrip
+        isLoggedIn={Boolean(user)}
+        contextLabel="Sambil pantau rasio pelamar 23 instansi, cek skor aman SKD 2026"
+      />
 
       {/* High-traffic guest conversion banner (Statistik Formasi is #3 most visited page) */}
       {!user && (
@@ -312,10 +318,16 @@ export default async function StatistikFormasiPage({
         </div>
         <div className="flex flex-wrap items-center gap-2.5 shrink-0">
           <Link
-            href="/diagnostik"
-            className="inline-flex items-center justify-center min-h-[46px] px-5 rounded-xl bg-white hover:bg-[#FAF9F5] dark:bg-[#131917] dark:hover:bg-[#1B2320] border border-[#C6DED4] dark:border-[#2A423A] text-[#0F6855] dark:text-[#7FD9C8] text-sm font-semibold transition-colors"
+            href="/passing-grade"
+            className="inline-flex items-center justify-center min-h-[46px] px-4 rounded-xl bg-white hover:bg-[#FAF9F5] dark:bg-[#131917] dark:hover:bg-[#1B2320] border border-[#C6DED4] dark:border-[#2A423A] text-[#101A17] dark:text-[#F2F7F4] text-sm font-semibold transition-colors"
           >
-            Tes Diagnostik SKD 10 Menit
+            Cek Passing Grade 2026
+          </Link>
+          <Link
+            href="/contoh-soal"
+            className="inline-flex items-center justify-center min-h-[46px] px-4 rounded-xl bg-white hover:bg-[#FAF9F5] dark:bg-[#131917] dark:hover:bg-[#1B2320] border border-[#C6DED4] dark:border-[#2A423A] text-[#0F6855] dark:text-[#7FD9C8] text-sm font-semibold transition-colors"
+          >
+            40 Contoh Soal SKD
           </Link>
           <Link
             href={user ? "/tryouts/skd" : "/register"}

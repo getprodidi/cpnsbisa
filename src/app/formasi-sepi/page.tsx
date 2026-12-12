@@ -4,6 +4,8 @@ import { buildPublicMetadata } from "@/lib/seo-meta";
 import { getSessionUser } from "@/lib/auth";
 import { AppShell } from "@/components/AppShell";
 import { LandingNavbar } from "@/components/LandingNavbar";
+import { GoogleOneClickBanner } from "@/components/GoogleOneClickBanner";
+import { SkdConversionStrip } from "@/components/SkdConversionStrip";
 import { SiteFooter } from "@/components/SiteFooter";
 import { getCasnLowCompetitionOpportunities } from "@/lib/casn-formasi";
 import { JsonLd, buildBreadcrumbJsonLd, buildFaqJsonLd, buildWebAppJsonLd } from "@/components/JsonLd";
@@ -52,6 +54,10 @@ export default async function FormasiSepiPage({ searchParams }: PageProps) {
             </p>
           </section>
           <FormasiSepiClient initialData={initialData} />
+          <SkdConversionStrip
+            isLoggedIn={true}
+            contextLabel="Sudah nemu formasi rasio terlonggar? Cek target skor aman SKD 2026"
+          />
         </div>
       </AppShell>
     );
@@ -99,8 +105,17 @@ export default async function FormasiSepiPage({ searchParams }: PageProps) {
           </div>
         </section>
 
-        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-7 sm:py-9">
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-7 sm:py-9 space-y-6">
           <FormasiSepiClient initialData={initialData} />
+          <SkdConversionStrip
+            isLoggedIn={false}
+            contextLabel="Sudah nemu formasi rasio terlonggar? Uji kesiapan SKD 2026 tanpa login"
+          />
+          <GoogleOneClickBanner
+            nextPath="/onboarding"
+            title="Simpan formasi incaran & pantau kesiapan tryout CAT gratis"
+            description="Masuk 1 klik lewat Google untuk menyimpan target instansi di profil, cek skor SKD sesuai KepmenPANRB 674/2026, dan ikut Tryout Akbar 110 soal."
+          />
         </div>
       </main>
       <SiteFooter />

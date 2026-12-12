@@ -3,6 +3,7 @@ export type AdminTabKey =
   | "inbox"
   | "users"
   | "reviews"
+  | "skb-requests"
   | "pengumuman"
   | "sertifikat"
   | "videos"
@@ -13,6 +14,7 @@ const VALID_TABS = new Set<AdminTabKey>([
   "inbox",
   "users",
   "reviews",
+  "skb-requests",
   "pengumuman",
   "sertifikat",
   "videos",

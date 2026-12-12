@@ -13,6 +13,7 @@ import { AppShell } from "@/components/AppShell";
 import { GoogleOneClickBanner } from "@/components/GoogleOneClickBanner";
 import { SscasnCountdownBar } from "@/components/SscasnCountdownBar";
 import { PreSubmitToolsStrip } from "@/components/PreSubmitToolsStrip";
+import { SkdConversionStrip } from "@/components/SkdConversionStrip";
 import { GuestHotsPreviewWidget } from "@/components/GuestHotsPreviewWidget";
 import { SiteFooter } from "@/components/SiteFooter";
 import { JsonLd, buildBreadcrumbJsonLd, buildWebAppJsonLd } from "@/components/JsonLd";
@@ -171,6 +172,10 @@ export default async function PublicFormasiPage({
           <SscasnCountdownBar isLoggedIn={true} contextInstansi={initialInstansi || user.targetInstansi || undefined} />
           <PreSubmitToolsStrip contextInstansi={initialInstansi || user.targetInstansi || undefined} />
           {explorer}
+          <SkdConversionStrip
+            isLoggedIn={true}
+            contextInstansi={initialInstansi || user.targetInstansi || undefined}
+          />
         </div>
       </AppShell>
     );
@@ -243,6 +248,11 @@ export default async function PublicFormasiPage({
         <SscasnCountdownBar isLoggedIn={false} contextInstansi={initialInstansi || undefined} />
         <PreSubmitToolsStrip contextInstansi={initialInstansi || undefined} />
         {explorer}
+
+        <SkdConversionStrip
+          isLoggedIn={false}
+          contextInstansi={initialInstansi || undefined}
+        />
 
         <GuestHotsPreviewWidget
           nextPath="/tryouts/skd"

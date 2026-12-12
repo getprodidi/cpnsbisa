@@ -8,6 +8,7 @@ import { AdminContactInbox } from "./AdminContactInbox";
 import { AdminVideosManager } from "./AdminVideosManager";
 import { AdminCertificatesManager } from "./AdminCertificatesManager";
 import { AdminReviewsManager } from "./AdminReviewsManager";
+import { AdminSkbRequestsManager } from "./AdminSkbRequestsManager";
 import { AdminTrafficAnalytics } from "./AdminTrafficAnalytics";
 import { AdminIpLogTable } from "./AdminIpLogTable";
 import { AdminWorkspaceTabs } from "./AdminWorkspaceTabs";
@@ -46,6 +47,7 @@ export default async function AdminTrafficDashboardPage({
     tutorialVideos,
     issuedCertificates,
     tryoutReviews,
+    skbRequests,
   ] = await Promise.all([
     prisma.pageViewEvent.findMany({
       where: { createdAt: { gte: startDate } },
@@ -119,6 +121,14 @@ export default async function AdminTrafficDashboardPage({
       },
       orderBy: { createdAt: "desc" },
       take: 150,
+    }),
+    prisma.skbRequest.findMany({
+      include: {
+        user: { select: { name: true, email: true, role: true } },
+        _count: { select: { votes: true } },
+      },
+      orderBy: { createdAt: "desc" },
+      take: 100,
     }),
   ]);
 
@@ -221,6 +231,7 @@ export default async function AdminTrafficDashboardPage({
   const mobilePct = totalPageviews > 0 ? Math.round((mobileCount / totalPageviews) * 100) : 0;
   const desktopPct = totalPageviews > 0 ? 100 - mobilePct : 0;
   const unreadInboxCount = contactMessages.filter((c) => c.status === "NEW").length;
+  const openSkbRequestsCount = skbRequests.filter((r) => r.status !== "DONE").length;
 
   const ipLogRows = visitorIpList.map((row) => {
     const geo = ipGeoMap.get(row.ip);
@@ -260,6 +271,8 @@ export default async function AdminTrafficDashboardPage({
           inboxUnread: unreadInboxCount,
           users: registeredUsers.length,
           reviews: tryoutReviews.length,
+          skbRequestsTotal: skbRequests.length,
+          skbRequestsOpen: openSkbRequestsCount,
           announcements: announcements.length,
           certificates: issuedCertificates.length,
           videos: tutorialVideos.length,
@@ -344,6 +357,29 @@ export default async function AdminTrafficDashboardPage({
                 allowPublic: rev.allowPublic,
                 isApproved: rev.isApproved,
                 createdAtLabel: new Date(rev.createdAt).toLocaleString("id-ID", {
+                  day: "2-digit",
+                  month: "short",
+                  year: "numeric",
+                  hour: "2-digit",
+                  minute: "2-digit",
+                  timeZone: "Asia/Jakarta",
+                }),
+              }))}
+            />
+          ),
+          "skb-requests": (
+            <AdminSkbRequestsManager
+              initialItems={skbRequests.map((req) => ({
+                id: req.id,
+                title: req.title,
+                instansi: req.instansi,
+                notes: req.notes,
+                status: req.status,
+                voteCount: req._count.votes,
+                authorName: req.user.name,
+                authorEmail: req.user.email,
+                authorRole: req.user.role,
+                createdAtLabel: new Date(req.createdAt).toLocaleString("id-ID", {
                   day: "2-digit",
                   month: "short",
                   year: "numeric",

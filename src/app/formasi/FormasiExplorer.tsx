@@ -1307,22 +1307,28 @@ export function FormasiExplorer({
         <div className="rounded-2xl bg-[#EBF3EF] dark:bg-[#172420] text-[#101A17] dark:text-[#F2F7F4] border border-[#C6DED4] dark:border-[#2A423A] p-5 space-y-3.5">
           <div className="space-y-1">
             <p className="text-xs font-semibold text-[#0F6855] dark:text-[#7FD9C8]">
-              Persiapan CPNSbisa! • Gratis
+              Persiapan CPNSbisa! • Gratis Tanpa Login
             </p>
             <h3 className="font-editorial text-lg font-semibold text-[#101A17] dark:text-[#F2F7F4]">
-              Siap Lolos Formasi Ini? Mulai Latihan CAT Sekarang
+              Incar Formasi Ini? Cek Passing Grade &amp; Uji Soal SKD 2026
             </h3>
             <p className="text-xs text-[#3B4A45] dark:text-[#9FB2AA] leading-relaxed">
-              Latih soal SKD 110 soal standar BKN, baca 43 modul kisi-kisi (termasuk 22 rumpun SKB),
-              dan simulasikan peluang nilai SKD 40% + SKB 60%.
+              Hitung target skor aman SKD 2026, coba 40 contoh soal interaktif beserta pembahasan,
+              atau baca 48 modul kisi-kisi (termasuk 24 formasi SKB) sebelum mulai tryout CAT 110 soal.
             </p>
           </div>
           <div className="flex flex-wrap gap-2">
             <Link
-              href={isLoggedIn ? "/tryouts/skd" : "/register"}
+              href={isLoggedIn ? "/tryouts/skd" : "/contoh-soal"}
               className="inline-flex items-center justify-center min-h-[44px] px-4 rounded-xl bg-[#117560] hover:bg-[#0D5D4C] dark:bg-[#5EEAD4] dark:hover:bg-[#34D8C1] text-white dark:text-[#0C100F] text-xs font-semibold transition-colors"
             >
-              {isLoggedIn ? "Mulai Tryout SKD" : "Daftar & Coba CAT Gratis"}
+              {isLoggedIn ? "Mulai Tryout SKD" : "Coba 40 Contoh Soal SKD"}
+            </Link>
+            <Link
+              href="/passing-grade"
+              className="inline-flex items-center justify-center min-h-[44px] px-4 rounded-xl bg-white dark:bg-[#131917] hover:bg-[#F3F2EC] dark:hover:bg-[#1B2320] border border-[#E5E3DB] dark:border-[#25302C] text-[#24322D] dark:text-[#D8E2DD] text-xs font-semibold transition-colors"
+            >
+              Passing Grade SKD 2026
             </Link>
             <Link
               href={
@@ -1338,13 +1344,13 @@ export function FormasiExplorer({
             >
               {detail.recommendedSkbLabel
                 ? `Pelajari ${detail.recommendedSkbLabel}`
-                : "Baca 43 Modul Kisi-kisi"}
+                : "Baca 48 Modul Kisi-kisi"}
             </Link>
             <Link
-              href={isLoggedIn ? "/calculator" : "/register"}
-              className="inline-flex items-center justify-center min-h-[44px] px-4 rounded-xl bg-white dark:bg-[#131917] hover:bg-[#F3F2EC] dark:hover:bg-[#1B2320] border border-[#E5E3DB] dark:border-[#25302C] text-[#24322D] dark:text-[#D8E2DD] text-xs font-semibold transition-colors"
+              href={isLoggedIn ? "/calculator" : `/register?instansi=${encodeURIComponent(detail.instansi)}`}
+              className="inline-flex items-center justify-center min-h-[44px] px-4 rounded-xl bg-white dark:bg-[#131917] hover:bg-[#F3F2EC] dark:hover:bg-[#1B2320] border border-[#E5E3DB] dark:border-[#25302C] text-[#0F6855] dark:text-[#7FD9C8] text-xs font-semibold transition-colors"
             >
-              Kalkulator SKD + SKB
+              {isLoggedIn ? "Kalkulator SKD + SKB" : "Daftar & Simpan Target"}
             </Link>
           </div>
         </div>
