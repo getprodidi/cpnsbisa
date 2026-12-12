@@ -41,6 +41,12 @@ export const metadata: Metadata = {
     locale: "id_ID",
     siteName: "CPNSbisa!",
   },
+  twitter: {
+    card: "summary_large_image",
+    title: "Panduan & Checklist 23 Instansi CPNS 2026 | CPNSbisa!",
+    description:
+      "Bandingkan tren pelamar BKN 8 Des vs 11 Des, skema SKB, dan checklist berkas anti-TMS untuk seluruh 23 instansi pusat.",
+  },
 };
 
 function formatNumber(n: number): string {

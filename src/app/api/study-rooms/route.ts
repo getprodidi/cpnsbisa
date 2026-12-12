@@ -14,7 +14,7 @@ import {
 
 export const dynamic = "force-dynamic";
 
-export async function GET(request: NextRequest) {
+export async function GET() {
   const user = await getSessionUser();
   if (!user) {
     return NextResponse.json({ error: "Silakan masuk untuk melihat ruang mabar." }, { status: 401 });
