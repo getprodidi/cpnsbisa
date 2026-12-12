@@ -69,6 +69,7 @@ Allow: /formasi/
 Allow: /statistik-formasi
 Allow: /banding-formasi
 Allow: /formasi-sepi
+Allow: /kuadran-emas
 Allow: /peluang-jurusan
 Allow: /peluang-jurusan/
 Allow: /jadwal
@@ -148,7 +149,7 @@ type xmlURLEnt struct {
 }
 
 const (
-	siteContentLastMod = "2026-12-11T00:00:00.000Z"
+	siteContentLastMod = "2026-12-12T00:00:00.000Z"
 	bknDataLastMod     = "2026-12-08T02:30:00.000Z"
 	legalPagesLastMod  = "2026-12-01T00:00:00.000Z"
 )
@@ -162,6 +163,7 @@ var staticSitemapRoutes = []struct {
 	{"/", "daily", "1", siteContentLastMod},
 	{"/formasi", "daily", "0.96", bknDataLastMod},
 	{"/formasi-sepi", "daily", "0.95", bknDataLastMod},
+	{"/kuadran-emas", "daily", "0.95", siteContentLastMod},
 	{"/peluang-jurusan", "daily", "0.94", bknDataLastMod},
 	{"/statistik-formasi", "daily", "0.92", bknDataLastMod},
 	{"/banding-formasi", "daily", "0.88", bknDataLastMod},
@@ -328,7 +330,7 @@ func (h *Handler) handleManifest(w http.ResponseWriter, _ *http.Request) {
 	manifest := map[string]any{
 		"name":             "CPNSbisa! | Latihan CAT SKD & SKB CPNS Gratis",
 		"short_name":       "CPNSbisa!",
-		"description":      "Simulasi CAT SKD (TWK, TIU, TKP) & SKB 23 formasi, 48 modul kisi-kisi resmi, kuis harian 5 soal, dan flashcard hafalan gratis.",
+		"description":      "Simulasi CAT SKD (TWK, TIU, TKP) & SKB 24 formasi, 68 modul kisi-kisi resmi, kuis harian 5 soal, dan flashcard hafalan gratis.",
 		"start_url":        "/dashboard",
 		"scope":            "/",
 		"display":          "standalone",

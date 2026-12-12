@@ -23,6 +23,7 @@ func (h *Handler) Register(mux *http.ServeMux) {
 	mux.HandleFunc("GET /api/casn/formasi", h.HandleFormasiList)
 	mux.HandleFunc("GET /api/casn/formasi/{id}", h.HandleFormasiDetail)
 	mux.HandleFunc("GET /api/casn/formasi-sepi", h.HandleFormasiSepi)
+	mux.HandleFunc("GET /api/casn/kuadran", h.HandleKuadran)
 	mux.HandleFunc("GET /api/casn/suggest", h.HandleSuggest)
 	mux.HandleFunc("GET /api/casn/peluang", h.HandlePeluang)
 	mux.HandleFunc("GET /api/casn/tahapan", h.HandleTahapan)
@@ -280,6 +281,24 @@ func (h *Handler) HandleJabatanCatalog(w http.ResponseWriter, r *http.Request) {
 	items := GetBknJabatanCatalog()
 	httpx.WriteJSON(w, h.sec, http.StatusOK, map[string]any{"items": items},
 		map[string]string{"Cache-Control": "public, max-age=300, stale-while-revalidate=600"})
+}
+
+func (h *Handler) HandleKuadran(w http.ResponseWriter, r *http.Request) {
+	rate := checkCasnRate(r, "casn:kuadran", 60)
+	if !rate.Allowed {
+		httpx.WriteError(w, h.sec, http.StatusTooManyRequests, "Terlalu banyak permintaan. Coba lagi sebentar lagi.",
+			map[string]string{"Retry-After": strconv.Itoa(rate.RetryAfterSec)})
+		return
+	}
+
+	jurusan := sliceCap(strings.TrimSpace(r.URL.Query().Get("jurusan")), 100)
+	data, err := GetCasnQuadrantData(jurusan)
+	if err != nil {
+		httpx.WriteError(w, h.sec, http.StatusBadGateway, "Gagal memuat data Kuadran Emas CPNS 2026.")
+		return
+	}
+	httpx.WriteJSON(w, h.sec, http.StatusOK, data,
+		map[string]string{"Cache-Control": "public, max-age=180, stale-while-revalidate=600"})
 }
 
 func (h *Handler) HandleTahapanNasional(w http.ResponseWriter, r *http.Request) {

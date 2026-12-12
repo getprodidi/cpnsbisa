@@ -12,6 +12,7 @@ export default function robots(): MetadataRoute.Robots {
           "/statistik-formasi",
           "/banding-formasi",
           "/formasi-sepi",
+          "/kuadran-emas",
           "/peluang-jurusan",
           "/peluang-jurusan/",
           "/jadwal",
