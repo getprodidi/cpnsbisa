@@ -184,7 +184,7 @@ export function EmailVerifyBanner({
           <button
             type="submit"
             disabled={confirming || code.length !== 6}
-            className="btn-cpns-tactile inline-flex items-center justify-center gap-2 min-h-[44px] px-4 rounded-xl disabled:opacity-50 text-xs font-bold"
+            className="btn-cpns-tactile inline-flex items-center justify-center gap-2 min-h-[44px] px-4 rounded-xl disabled:bg-[#D5E2DD] dark:disabled:bg-[#1E2C28] disabled:text-[#3A4D46] dark:disabled:text-[#93A8A0] disabled:border-[#C6DED4] dark:disabled:border-[#2A423A] disabled:shadow-none text-xs font-bold"
           >
             {confirming && <SmilSpinnerRingIcon className="w-4 h-4 shrink-0" />}
             <span>{confirming ? "Memeriksa..." : "Verifikasi Kode"}</span>

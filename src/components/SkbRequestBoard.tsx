@@ -130,27 +130,44 @@ export function SkbRequestBoard() {
 
   async function handleStatusChange(id: string, status: "OPEN" | "IN_PROGRESS" | "DONE") {
     setBusyId(id);
+    setError(null);
     try {
       const res = await fetch("/api/skb-requests", {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ id, action: "status", status }),
       });
-      if (res.ok) await loadItems();
+      if (!res.ok) {
+        const data = await res.json().catch(() => ({}));
+        setError(data.error || "Gagal memperbarui status request SKB.");
+        return;
+      }
+      await loadItems();
+    } catch {
+      setError("Koneksi bermasalah saat memperbarui status request SKB.");
     } finally {
       setBusyId(null);
     }
   }
 
-  async function handleDelete(id: string) {
-    setBusyId(id);
+  async function handleDelete(item: SkbRequestItem) {
+    if (!window.confirm(`Hapus request formasi "${item.title}"?`)) {
+      return;
+    }
+    setBusyId(item.id);
+    setError(null);
     try {
-      const res = await fetch(`/api/skb-requests?id=${encodeURIComponent(id)}`, {
+      const res = await fetch(`/api/skb-requests?id=${encodeURIComponent(item.id)}`, {
         method: "DELETE",
       });
-      if (res.ok) {
-        setItems((prev) => prev.filter((item) => item.id !== id));
+      if (!res.ok) {
+        const data = await res.json().catch(() => ({}));
+        setError(data.error || "Gagal menghapus request SKB.");
+        return;
       }
+      setItems((prev) => prev.filter((row) => row.id !== item.id));
+    } catch {
+      setError("Koneksi bermasalah saat menghapus request SKB.");
     } finally {
       setBusyId(null);
     }
@@ -177,14 +194,17 @@ export function SkbRequestBoard() {
         <button
           type="button"
           onClick={() => setShowForm((v) => !v)}
-          className="w-full sm:w-auto inline-flex items-center justify-center min-h-[44px] px-4 rounded-xl bg-[#117560] hover:bg-[#0D5D4C] active:bg-[#0D5D4C] active:scale-[0.99] text-white text-xs sm:text-sm font-extrabold shrink-0 transition-all"
+          className="w-full sm:w-auto inline-flex items-center justify-center min-h-[44px] px-4 rounded-xl bg-[#117560] hover:bg-[#0D5D4C] dark:bg-[#5EEAD4] dark:hover:bg-[#34D8C1] active:scale-[0.98] text-white dark:text-[#0C100F] text-xs sm:text-sm font-extrabold shrink-0 transition-[transform,background-color]"
         >
           {showForm ? "Tutup Form" : "+ Request Formasi SKB Baru"}
         </button>
       </div>
 
       {error && (
-        <div className="px-4 py-2.5 rounded-xl bg-red-50 dark:bg-red-950/50 border border-red-200 dark:border-red-800 text-xs font-bold text-red-700 dark:text-red-300">
+        <div
+          role="alert"
+          className="px-4 py-2.5 rounded-xl bg-[#FEE2E2] dark:bg-red-950/50 border border-red-200 dark:border-red-900/70 text-xs font-bold text-[#B91C1C] dark:text-[#F87171]"
+        >
           {error}
         </div>
       )}
@@ -272,8 +292,8 @@ export function SkbRequestBoard() {
                   aria-label={`${item.hasVoted ? "Batalkan vote" : "Vote"} untuk ${item.title} (${item.voteCount} suara)`}
                   className={`min-w-[56px] min-h-[54px] py-2 px-2 rounded-xl border flex flex-col items-center justify-center transition-colors shrink-0 active:scale-[0.97] ${
                     item.hasVoted
-                      ? "bg-[#117560] border-[#117560] text-white"
-                      : "bg-white dark:bg-[#131917] border-[#E5E3DB] dark:border-[#25302C] text-[#101A17] dark:text-slate-200 hover:border-[#117560]"
+                      ? "bg-[#117560] border-[#117560] text-white dark:bg-[#5EEAD4] dark:border-[#5EEAD4] dark:text-[#0C100F]"
+                      : "bg-white dark:bg-[#131917] border-[#E5E3DB] dark:border-[#25302C] text-[#101A17] dark:text-[#D8E2DD] hover:border-[#117560] dark:hover:border-[#5EEAD4]"
                   }`}
                 >
                   <VoteBurstIndicator
@@ -290,16 +310,16 @@ export function SkbRequestBoard() {
                       {st.label}
                     </span>
                     {item.instansi && (
-                      <span className="px-2 py-0.5 rounded-md bg-slate-200/80 dark:bg-slate-800 text-[10px] font-bold text-[#3B4A45] dark:text-slate-300">
+                      <span className="px-2 py-0.5 rounded-md bg-[#F3F2EC] dark:bg-[#1B2320] border border-[#E5E3DB] dark:border-[#25302C] text-[10px] font-bold text-[#3B4A45] dark:text-[#C7D4CE]">
                         {item.instansi}
                       </span>
                     )}
                   </div>
-                  <h3 className="text-sm font-extrabold text-[#101A17] dark:text-white leading-snug">
+                  <h3 className="text-sm font-extrabold text-[#101A17] dark:text-[#F2F7F4] leading-snug">
                     {item.title}
                   </h3>
                   {item.notes && (
-                    <p className="text-xs text-[#3B4A45] dark:text-slate-400 leading-relaxed">
+                    <p className="text-xs text-[#3B4A45] dark:text-[#9FB2AA] leading-relaxed">
                       {item.notes}
                     </p>
                   )}
@@ -309,8 +329,8 @@ export function SkbRequestBoard() {
                       <button
                         type="button"
                         disabled={busyId === item.id}
-                        onClick={() => handleDelete(item.id)}
-                        className="inline-flex items-center justify-center min-h-[44px] min-w-[44px] px-2.5 rounded-lg border border-transparent hover:border-red-300 text-xs font-bold text-[#B91C1C] dark:text-[#F87171] hover:bg-red-50 dark:hover:bg-red-950/30 transition-colors"
+                        onClick={() => handleDelete(item)}
+                        className="inline-flex items-center justify-center min-h-[44px] min-w-[44px] px-2.5 rounded-lg border border-transparent hover:border-red-300 dark:hover:border-red-800 text-xs font-bold text-[#B91C1C] dark:text-[#F87171] hover:bg-red-50 dark:hover:bg-red-950/30 transition-colors disabled:opacity-50"
                       >
                         Hapus
                       </button>
@@ -318,6 +338,7 @@ export function SkbRequestBoard() {
                     {isAdmin && (
                       <select
                         aria-label="Ubah status request SKB"
+                        disabled={busyId === item.id}
                         value={item.status}
                         onChange={(e) =>
                           handleStatusChange(
@@ -325,11 +346,11 @@ export function SkbRequestBoard() {
                             e.target.value as "OPEN" | "IN_PROGRESS" | "DONE"
                           )
                         }
-                        className="min-h-[44px] rounded-lg bg-white dark:bg-[#131917] border border-slate-300 dark:border-slate-700 px-2.5 py-1.5 text-xs font-bold text-[#101A17] dark:text-slate-200"
+                        className="min-h-[44px] rounded-lg bg-white dark:bg-[#131917] border border-[#7B8C84] dark:border-[#62786F] px-2.5 py-1.5 text-xs font-bold text-[#101A17] dark:text-[#F2F7F4] disabled:opacity-50"
                       >
-                        <option value="OPEN">OPEN</option>
-                        <option value="IN_PROGRESS">IN_PROGRESS</option>
-                        <option value="DONE">DONE</option>
+                        <option value="OPEN">Terbuka (Vote)</option>
+                        <option value="IN_PROGRESS">Sedang Disusun</option>
+                        <option value="DONE">Sudah Tersedia</option>
                       </select>
                     )}
                   </div>

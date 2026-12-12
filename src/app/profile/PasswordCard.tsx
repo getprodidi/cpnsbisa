@@ -149,7 +149,7 @@ export function PasswordCard({ initialHasPassword }: PasswordCardProps) {
   return (
     <form
       onSubmit={handleSubmit}
-      className="bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] rounded-2xl p-6 max-w-2xl space-y-5"
+      className="bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] shadow-[var(--shadow-border)] rounded-2xl p-5 sm:p-6 max-w-2xl space-y-5"
     >
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div className="space-y-1">
@@ -200,7 +200,7 @@ export function PasswordCard({ initialHasPassword }: PasswordCardProps) {
               value={currentPassword}
               onChange={(e) => setCurrentPassword(e.target.value)}
               placeholder="Masukkan kata sandi saat ini"
-              className="w-full min-h-[44px] pl-3.5 pr-12 rounded-lg text-sm bg-[#F3F2EC] dark:bg-[#131917] border border-[#7B8C84] dark:border-[#62786F]"
+              className="w-full min-h-[44px] pl-3.5 pr-12 rounded-lg text-sm bg-[#FAF9F5] dark:bg-[#0C100F] border border-[#7B8C84] dark:border-[#62786F] text-[#101A17] dark:text-[#F2F7F4] placeholder:text-[#525E59] dark:placeholder:text-[#9FB2AA]"
             />
             <button
               type="button"
@@ -231,7 +231,7 @@ export function PasswordCard({ initialHasPassword }: PasswordCardProps) {
               onChange={(e) => setNewPassword(e.target.value)}
               placeholder="Minimal 8 karakter"
               aria-describedby="pwd-new-hint"
-              className="w-full min-h-[44px] pl-3.5 pr-12 rounded-lg text-sm bg-[#F3F2EC] dark:bg-[#131917] border border-[#7B8C84] dark:border-[#62786F]"
+              className="w-full min-h-[44px] pl-3.5 pr-12 rounded-lg text-sm bg-[#FAF9F5] dark:bg-[#0C100F] border border-[#7B8C84] dark:border-[#62786F] text-[#101A17] dark:text-[#F2F7F4] placeholder:text-[#525E59] dark:placeholder:text-[#9FB2AA]"
             />
             <button
               type="button"
@@ -248,7 +248,7 @@ export function PasswordCard({ initialHasPassword }: PasswordCardProps) {
             className={`text-xs ${
               tooLong || tooShort
                 ? "text-[#B91C1C] dark:text-[#F87171] font-medium"
-                : "text-[#586862] dark:text-[#9FB2AA]"
+                : "text-[#525E59] dark:text-[#9FB2AA]"
             }`}
           >
             {tooLong
@@ -276,7 +276,7 @@ export function PasswordCard({ initialHasPassword }: PasswordCardProps) {
               onChange={(e) => setConfirmPassword(e.target.value)}
               placeholder="Ulangi kata sandi baru"
               aria-describedby="pwd-confirm-hint"
-              className="w-full min-h-[44px] pl-3.5 pr-12 rounded-lg text-sm bg-[#F3F2EC] dark:bg-[#131917] border border-[#7B8C84] dark:border-[#62786F]"
+              className="w-full min-h-[44px] pl-3.5 pr-12 rounded-lg text-sm bg-[#FAF9F5] dark:bg-[#0C100F] border border-[#7B8C84] dark:border-[#62786F] text-[#101A17] dark:text-[#F2F7F4] placeholder:text-[#525E59] dark:placeholder:text-[#9FB2AA]"
             />
             <button
               type="button"
@@ -293,7 +293,7 @@ export function PasswordCard({ initialHasPassword }: PasswordCardProps) {
             className={`text-xs ${
               mismatch
                 ? "text-[#B91C1C] dark:text-[#F87171] font-medium"
-                : "text-[#586862] dark:text-[#9FB2AA]"
+                : "text-[#525E59] dark:text-[#9FB2AA]"
             }`}
           >
             {mismatch
@@ -319,7 +319,7 @@ export function PasswordCard({ initialHasPassword }: PasswordCardProps) {
         </button>
 
         {hasPassword && (
-          <p className="text-xs text-[#586862] dark:text-[#9FB2AA]">
+          <p className="text-xs text-[#525E59] dark:text-[#9FB2AA]">
             Lupa sandi saat ini? Akun Gmail tetap bisa masuk lewat Google, atau hubungi tim lewat Contact Us.
           </p>
         )}

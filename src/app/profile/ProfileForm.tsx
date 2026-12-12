@@ -28,13 +28,18 @@ export function ProfileForm({
   const [name, setName] = useState(initialName);
   const [targetInstansi, setTargetInstansi] = useState(initialInstansi);
   const [targetFormasiId, setTargetFormasiId] = useState(initialFormasiId);
-  const [dailyTargetQuestions, setDailyTargetQuestions] = useState(initialDailyTarget);
+  const [dailyTargetInput, setDailyTargetInput] = useState(String(initialDailyTarget));
   const [emailDigestEnabled, setEmailDigestEnabled] = useState(initialEmailDigestEnabled);
   const [saving, setSaving] = useState(false);
   const [feedback, setFeedback] = useState<{ type: "ok" | "err"; msg: string } | null>(null);
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
+    const parsedTarget = Number(dailyTargetInput);
+    const clampedTarget = Number.isFinite(parsedTarget)
+      ? Math.min(110, Math.max(5, Math.round(parsedTarget)))
+      : initialDailyTarget;
+    setDailyTargetInput(String(clampedTarget));
     setSaving(true);
     setFeedback(null);
     try {
@@ -45,7 +50,7 @@ export function ProfileForm({
           name,
           targetInstansi,
           targetFormasiId: targetFormasiId || null,
-          dailyTargetQuestions,
+          dailyTargetQuestions: clampedTarget,
           emailDigestEnabled,
         }),
       });
@@ -66,7 +71,7 @@ export function ProfileForm({
   return (
     <form
       onSubmit={handleSubmit}
-      className="bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] rounded-2xl p-6 max-w-2xl space-y-5"
+      className="bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] shadow-[var(--shadow-border)] rounded-2xl p-5 sm:p-6 max-w-2xl space-y-5"
     >
       <div>
         <h2 className="text-lg font-extrabold">Pengaturan Akun &amp; Target CPNS</h2>
@@ -123,7 +128,7 @@ export function ProfileForm({
           minLength={2}
           value={name}
           onChange={(e) => setName(e.target.value)}
-          className="w-full min-h-[44px] px-3.5 rounded-lg text-sm bg-[#F3F2EC] dark:bg-[#131917] border border-[#7B8C84] dark:border-[#62786F]"
+          className="w-full min-h-[44px] px-3.5 rounded-lg text-sm bg-[#FAF9F5] dark:bg-[#0C100F] border border-[#7B8C84] dark:border-[#62786F] text-[#101A17] dark:text-[#F2F7F4] placeholder:text-[#525E59] dark:placeholder:text-[#9FB2AA]"
         />
       </div>
 
@@ -137,7 +142,7 @@ export function ProfileForm({
           value={targetInstansi}
           onChange={(e) => setTargetInstansi(e.target.value)}
           placeholder="Contoh: Kementerian Keuangan"
-          className="w-full min-h-[44px] px-3.5 rounded-lg text-sm bg-[#F3F2EC] dark:bg-[#131917] border border-[#7B8C84] dark:border-[#62786F]"
+          className="w-full min-h-[44px] px-3.5 rounded-lg text-sm bg-[#FAF9F5] dark:bg-[#0C100F] border border-[#7B8C84] dark:border-[#62786F] text-[#101A17] dark:text-[#F2F7F4] placeholder:text-[#525E59] dark:placeholder:text-[#9FB2AA]"
         />
       </div>
 
@@ -150,7 +155,7 @@ export function ProfileForm({
             id="prof-formasi"
             value={targetFormasiId}
             onChange={(e) => setTargetFormasiId(e.target.value)}
-            className="w-full min-h-[44px] px-3 rounded-lg text-sm bg-[#F3F2EC] dark:bg-[#131917] border border-[#7B8C84] dark:border-[#62786F]"
+            className="w-full min-h-[44px] px-3 rounded-lg text-sm bg-[#FAF9F5] dark:bg-[#0C100F] border border-[#7B8C84] dark:border-[#62786F] text-[#101A17] dark:text-[#F2F7F4]"
           >
             <option value="">Belum memilih formasi</option>
             {formasiList.map((f) => (
@@ -168,38 +173,44 @@ export function ProfileForm({
           <input
             id="prof-daily"
             type="number"
+            inputMode="numeric"
             min={5}
             max={110}
-            value={dailyTargetQuestions}
-            onChange={(e) => setDailyTargetQuestions(Number(e.target.value))}
-            className="w-full min-h-[44px] px-3.5 rounded-lg text-sm bg-[#F3F2EC] dark:bg-[#131917] border border-[#7B8C84] dark:border-[#62786F]"
+            value={dailyTargetInput}
+            onChange={(e) => setDailyTargetInput(e.target.value)}
+            className="w-full min-h-[44px] px-3.5 rounded-lg text-sm bg-[#FAF9F5] dark:bg-[#0C100F] border border-[#7B8C84] dark:border-[#62786F] text-[#101A17] dark:text-[#F2F7F4] tabular-nums"
           />
         </div>
       </div>
 
-      <div className="rounded-xl bg-[#FAF9F5] dark:bg-[#192220] border border-[#E5E3DB] dark:border-[#25302C] p-4 flex items-start justify-between gap-4">
+      <label
+        htmlFor="prof-digest"
+        className="rounded-xl bg-[#FAF9F5] dark:bg-[#1B2320] border border-[#E5E3DB] dark:border-[#25302C] p-4 flex items-start justify-between gap-4 cursor-pointer"
+      >
         <div className="space-y-1">
-          <label htmlFor="prof-digest" className="block text-sm font-bold text-[#101A17] dark:text-[#F2F7F4] cursor-pointer">
+          <span className="block text-sm font-bold text-[#101A17] dark:text-[#F2F7F4]">
             Pengingat Email Mingguan &amp; Info Jadwal BKN
-          </label>
+          </span>
           <p className="text-xs text-[#525E59] dark:text-[#9FB2AA] leading-relaxed">
-            Terima ringkasan Tryout Akbar, pengingat deadline pendaftaran 21 Des 2026, dan evaluasi
-            topik lemah lewat email. Bisa dimatikan kapan saja.
+            Terima ringkasan Tryout Akbar, pengingat jadwal tahapan BKN, dan evaluasi topik lemah
+            lewat email. Bisa dimatikan kapan saja.
           </p>
         </div>
-        <input
-          id="prof-digest"
-          type="checkbox"
-          checked={emailDigestEnabled}
-          onChange={(e) => setEmailDigestEnabled(e.target.checked)}
-          className="mt-1 h-5 w-5 rounded border-[#7B8C84] accent-[#117560] cursor-pointer shrink-0"
-        />
-      </div>
+        <span className="min-h-[44px] min-w-[44px] -mr-2 -mt-2 inline-flex items-center justify-center shrink-0">
+          <input
+            id="prof-digest"
+            type="checkbox"
+            checked={emailDigestEnabled}
+            onChange={(e) => setEmailDigestEnabled(e.target.checked)}
+            className="h-5 w-5 rounded border-[#7B8C84] accent-[#117560] dark:accent-[#5EEAD4] cursor-pointer"
+          />
+        </span>
+      </label>
 
       <button
         type="submit"
         disabled={saving}
-        className="min-h-[44px] px-5 rounded-xl bg-[#117560] hover:bg-[#0D5D4C] disabled:opacity-60 text-white text-sm font-semibold transition-colors"
+        className="min-h-[44px] px-5 rounded-xl bg-[#117560] hover:bg-[#0D5D4C] dark:bg-[#5EEAD4] dark:hover:bg-[#34D8C1] disabled:opacity-60 text-white dark:text-[#0C100F] text-sm font-semibold transition-colors"
       >
         {saving ? "Menyimpan..." : "Simpan Perubahan"}
       </button>

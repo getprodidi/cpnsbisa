@@ -90,12 +90,12 @@ export function AdminIpLogTable({ days, topCountries, rows }: AdminIpLogTablePro
                   }}
                   className={`inline-flex items-center gap-1 min-h-[44px] px-3 rounded-xl border text-xs font-bold transition-[transform,background-color,border-color,color] duration-150 ease-out active:scale-[0.96] ${
                     active
-                      ? "bg-[#117560] border-[#117560] text-white"
-                      : "bg-[#FAF9F5] dark:bg-[#1B2320] border-[#E5E3DB] dark:border-[#25302C] text-[#24322D] dark:text-[#D8E2DD] hover:border-[#117560]"
+                      ? "bg-[#117560] border-[#117560] text-white dark:bg-[#5EEAD4] dark:border-[#5EEAD4] dark:text-[#0C100F]"
+                      : "bg-[#FAF9F5] dark:bg-[#1B2320] border-[#E5E3DB] dark:border-[#25302C] text-[#24322D] dark:text-[#D8E2DD] hover:border-[#117560] dark:hover:border-[#5EEAD4]"
                   }`}
                 >
                   <span>{country}</span>
-                  <span className={`tabular-nums ${active ? "text-[#ECFDF5]" : "text-[#0F6855] dark:text-[#5EEAD4]"}`}>
+                  <span className={`tabular-nums ${active ? "text-[#ECFDF5] dark:text-[#0C100F]/80" : "text-[#0F6855] dark:text-[#5EEAD4]"}`}>
                     ({cnt})
                   </span>
                 </button>
@@ -138,7 +138,7 @@ export function AdminIpLogTable({ days, topCountries, rows }: AdminIpLogTablePro
                 }}
                 className={`min-h-[44px] px-3 rounded-lg text-xs font-semibold transition-[transform,background-color,color] duration-150 ease-out active:scale-[0.96] ${
                   deviceFilter === dev
-                    ? "bg-[#117560] text-white"
+                    ? "bg-[#117560] dark:bg-[#5EEAD4] text-white dark:text-[#0C100F]"
                     : "text-[#525E59] dark:text-[#9FB2AA] hover:text-[#101A17] dark:hover:text-[#F2F7F4]"
                 }`}
               >

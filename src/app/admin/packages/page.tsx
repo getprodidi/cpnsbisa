@@ -6,8 +6,12 @@ import { AdminPackagesClient } from "./AdminPackagesClient";
 
 export const dynamic = "force-dynamic";
 
-export default async function AdminPackagesPage() {
-  const user = await requireAdmin();
+export default async function AdminPackagesPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ q?: string }>;
+}) {
+  const [user, { q }] = await Promise.all([requireAdmin(), searchParams]);
   const [packages, formasiList] = await Promise.all([
     prisma.examPackage.findMany({
       include: {
@@ -22,6 +26,7 @@ export default async function AdminPackagesPage() {
   return (
     <AppShell user={user} mode="admin" title="Kelola Paket Tryout">
       <AdminPackagesClient
+        initialQuery={(q || "").trim()}
         packages={packages.map((p) => ({
           id: p.id,
           title: p.title,

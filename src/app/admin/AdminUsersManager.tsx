@@ -163,7 +163,7 @@ export function AdminUsersManager({ currentAdminId, initialUsers }: AdminUsersMa
                 }}
                 className={`min-h-[44px] px-3 rounded-lg text-xs font-semibold transition-[transform,background-color,color] duration-150 ease-out active:scale-[0.96] ${
                   roleFilter === r
-                    ? "bg-[#117560] text-white"
+                    ? "bg-[#117560] dark:bg-[#5EEAD4] text-white dark:text-[#0C100F]"
                     : "text-[#525E59] dark:text-[#9FB2AA] hover:text-[#101A17] dark:hover:text-[#F2F7F4]"
                 }`}
               >
@@ -227,7 +227,7 @@ export function AdminUsersManager({ currentAdminId, initialUsers }: AdminUsersMa
             <button
               type="submit"
               disabled={busyId === resetTarget.id}
-              className="min-h-[44px] px-4 rounded-lg bg-[#117560] hover:bg-[#0D5D4C] text-white text-xs font-bold transition-[transform,background-color] duration-150 ease-out active:scale-[0.96] disabled:opacity-50"
+              className="min-h-[44px] px-4 rounded-lg bg-[#117560] hover:bg-[#0D5D4C] dark:bg-[#5EEAD4] dark:hover:bg-[#34D8C1] text-white dark:text-[#0C100F] text-xs font-bold transition-[transform,background-color] duration-150 ease-out active:scale-[0.96] disabled:opacity-50"
             >
               Simpan Password
             </button>
@@ -283,13 +283,13 @@ export function AdminUsersManager({ currentAdminId, initialUsers }: AdminUsersMa
                         {u.role}
                       </span>
                     </td>
-                    <td className="py-2.5 px-2 text-xs text-[#24322D] dark:text-slate-300">
+                    <td className="py-2.5 px-2 text-xs text-[#24322D] dark:text-[#D8E2DD]">
                       <p className="font-medium">{u.targetFormasiName || "-"}</p>
                       {u.targetInstansi && (
                         <p className="text-[#3B4A45] dark:text-[#9FB2AA]">{u.targetInstansi}</p>
                       )}
                     </td>
-                    <td className="py-2.5 px-2 font-mono text-xs tabular-nums text-[#24322D] dark:text-slate-300">
+                    <td className="py-2.5 px-2 font-mono text-xs tabular-nums text-[#24322D] dark:text-[#D8E2DD]">
                       {u.lastIp || "-"}
                     </td>
                     <td className="py-2.5 px-2 text-right font-bold tabular-nums">

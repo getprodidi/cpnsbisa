@@ -447,7 +447,7 @@ export function AdminTrafficAnalytics({
           <div className="flex flex-wrap gap-2">
             <Link
               href="/admin/questions/import"
-              className="inline-flex items-center min-h-[44px] px-4 rounded-xl bg-[#117560] hover:bg-[#0D5D4C] text-white text-xs font-semibold transition-[transform,background-color] duration-150 ease-out active:scale-[0.96]"
+              className="inline-flex items-center min-h-[44px] px-4 rounded-xl bg-[#117560] hover:bg-[#0D5D4C] dark:bg-[#5EEAD4] dark:hover:bg-[#34D8C1] text-white dark:text-[#0C100F] text-xs font-semibold transition-[transform,background-color] duration-150 ease-out active:scale-[0.96]"
             >
               Import Bank Soal (CSV)
             </Link>

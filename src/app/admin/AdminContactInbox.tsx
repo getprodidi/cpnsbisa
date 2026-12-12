@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import { useRouter } from "next/navigation";
 
 export interface ContactInboxItem {
   id: string;
@@ -22,6 +23,7 @@ const CATEGORY_LABEL: Record<string, string> = {
 };
 
 export function AdminContactInbox({ initialItems }: { initialItems: ContactInboxItem[] }) {
+  const router = useRouter();
   const [items, setItems] = useState<ContactInboxItem[]>(initialItems);
   const [busyId, setBusyId] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -46,6 +48,7 @@ export function AdminContactInbox({ initialItems }: { initialItems: ContactInbox
       setItems((prev) =>
         prev.map((x) => (x.id === item.id ? { ...x, status: nextStatus } : x))
       );
+      router.refresh();
     } catch {
       setError("Koneksi bermasalah saat memperbarui status pesan.");
     } finally {
@@ -53,21 +56,25 @@ export function AdminContactInbox({ initialItems }: { initialItems: ContactInbox
     }
   }
 
-  async function removeItem(id: string) {
-    setBusyId(id);
+  async function removeItem(item: ContactInboxItem) {
+    if (!window.confirm(`Hapus permanen pesan dari "${item.name}"?`)) {
+      return;
+    }
+    setBusyId(item.id);
     setError(null);
     try {
       const res = await fetch("/api/admin/contact", {
         method: "DELETE",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ id }),
+        body: JSON.stringify({ id: item.id }),
       });
       if (!res.ok) {
         const data = await res.json().catch(() => ({}));
         setError(data.error || "Gagal menghapus pesan.");
         return;
       }
-      setItems((prev) => prev.filter((x) => x.id !== id));
+      setItems((prev) => prev.filter((x) => x.id !== item.id));
+      router.refresh();
     } catch {
       setError("Koneksi bermasalah saat menghapus pesan.");
     } finally {
@@ -135,7 +142,7 @@ export function AdminContactInbox({ initialItems }: { initialItems: ContactInbox
                     <span
                       className={`px-2 py-0.5 rounded-md text-[11px] font-bold ${
                         isNew
-                          ? "bg-[#117560] text-white"
+                          ? "bg-[#117560] dark:bg-[#5EEAD4] text-white dark:text-[#0C100F]"
                           : "bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300"
                       }`}
                     >
@@ -167,7 +174,7 @@ export function AdminContactInbox({ initialItems }: { initialItems: ContactInbox
                     <button
                       type="button"
                       disabled={busyId === item.id}
-                      onClick={() => removeItem(item.id)}
+                      onClick={() => removeItem(item)}
                       className="min-h-[44px] px-3.5 rounded-lg border border-red-200 dark:border-red-900 text-[#B91C1C] dark:text-[#F87171] hover:bg-red-50 dark:hover:bg-red-950/40 text-xs font-bold transition-[transform,background-color,border-color] duration-150 ease-out active:scale-[0.96] disabled:opacity-50"
                     >
                       Hapus

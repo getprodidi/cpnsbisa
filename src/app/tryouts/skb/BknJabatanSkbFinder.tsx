@@ -34,9 +34,11 @@ function buildAiSkbPrompt(namaJabatan: string, jobdescSnippet?: string): string 
 export function BknJabatanSkbFinder({
   items,
   activeFormasiSlug,
+  formasiCount = 24,
 }: {
   items: BknJabatanCatalogItem[];
   activeFormasiSlug: string;
+  formasiCount?: number;
 }) {
   const [query, setQuery] = useState("");
   const [showAll, setShowAll] = useState(false);
@@ -114,12 +116,13 @@ export function BknJabatanSkbFinder({
       {items.length === 0 ? (
         <div className="rounded-xl border border-[#E5E3DB] dark:border-[#25302C] bg-[#FAF9F5] dark:bg-[#0C100F] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <p className="text-xs sm:text-sm text-[#3B4A45] dark:text-[#9FB2AA]">
-            Katalog jabatan live API BKN sedang disinkronkan. Kamu tetap bisa memilih seluruh 22
-            rumpun SKB lewat filter di atas atau latihan jabatan spesifik lewat AI Tutor.
+            Katalog jabatan live API BKN sedang disinkronkan. Kamu tetap bisa memilih seluruh{" "}
+            {formasiCount} rumpun SKB lewat filter di atas atau latihan jabatan spesifik lewat AI
+            Tutor.
           </p>
           <Link
             href="/ai-tutor"
-            className="inline-flex items-center justify-center min-h-[44px] px-4 rounded-xl bg-[#117560] hover:bg-[#0D5D4C] text-white text-xs font-extrabold shrink-0 transition-colors"
+            className="inline-flex items-center justify-center min-h-[44px] px-4 rounded-xl bg-[#117560] hover:bg-[#0D5D4C] dark:bg-[#5EEAD4] dark:hover:bg-[#34D8C1] text-white dark:text-[#0C100F] text-xs font-extrabold shrink-0 transition-colors"
           >
             Buka AI Tutor SKB
           </Link>
@@ -159,17 +162,23 @@ export function BknJabatanSkbFinder({
               <p className="text-xs font-semibold text-[#3B4A45] dark:text-[#9FB2AA]">
                 Jabatan kuota besar yang sering dicari:
               </p>
-              <div className="flex flex-wrap gap-2">
-                {QUICK_PICKS.map((pick) => (
-                  <button
-                    key={pick}
-                    type="button"
-                    onClick={() => handleQueryChange(pick)}
-                    className="min-h-[44px] px-3.5 py-2 rounded-xl border border-[#E5E3DB] dark:border-[#25302C] bg-[#FAF9F5] dark:bg-[#131917] hover:border-[#117560] hover:text-[#0F6855] dark:hover:text-[#5EEAD4] text-xs font-semibold text-[#24322D] dark:text-[#D8E2DD] transition-colors"
-                  >
-                    {pick}
-                  </button>
-                ))}
+              <div className="relative overflow-hidden">
+                <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pr-10 sm:pr-0 sm:flex-wrap">
+                  {QUICK_PICKS.map((pick) => (
+                    <button
+                      key={pick}
+                      type="button"
+                      onClick={() => handleQueryChange(pick)}
+                      className="shrink-0 whitespace-nowrap min-h-[44px] px-3.5 py-2 rounded-xl border border-[#E5E3DB] dark:border-[#25302C] bg-[#FAF9F5] dark:bg-[#1B2320] hover:border-[#117560] dark:hover:border-[#5EEAD4] hover:text-[#0F6855] dark:hover:text-[#5EEAD4] text-xs font-semibold text-[#24322D] dark:text-[#D8E2DD] transition-colors"
+                    >
+                      {pick}
+                    </button>
+                  ))}
+                </div>
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-y-0 right-0 w-10 bg-gradient-to-l from-white via-white/80 dark:from-[#131917] dark:via-[#131917]/80 to-transparent sm:hidden"
+                />
               </div>
             </div>
           ) : (
@@ -259,7 +268,7 @@ export function BknJabatanSkbFinder({
                           <div className="pt-2 border-t border-[#E5E3DB] dark:border-[#25302C] flex flex-wrap gap-2">
                             <Link
                               href={`/tryouts/skb?formasi=${item.recommendedSkbSlug}`}
-                              className="inline-flex items-center justify-center min-h-[44px] px-3.5 rounded-xl bg-[#117560] hover:bg-[#0D5D4C] text-white text-xs font-extrabold transition-colors"
+                              className="inline-flex items-center justify-center min-h-[44px] px-3.5 rounded-xl bg-[#117560] hover:bg-[#0D5D4C] dark:bg-[#5EEAD4] dark:hover:bg-[#34D8C1] text-white dark:text-[#0C100F] text-xs font-extrabold transition-colors"
                             >
                               {isCurrentFilter ? "Paket SKB Aktif" : "Lihat Paket SKB"}
                             </Link>

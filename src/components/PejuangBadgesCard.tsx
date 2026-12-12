@@ -129,7 +129,7 @@ export function PejuangBadgesCard({ badges, compact = false }: PejuangBadgesCard
                 <span
                   className={`px-2 py-0.5 rounded font-mono text-[10px] font-bold ${
                     badge.unlocked
-                      ? "bg-[#117560] text-white"
+                      ? "bg-[#117560] dark:bg-[#5EEAD4] text-white dark:text-[#0C100F]"
                       : "bg-[#EAE8DF] dark:bg-[#232E2A] text-[#525E59] dark:text-[#9FB2AA]"
                   }`}
                 >

@@ -20,6 +20,7 @@ const LazyContactUsWidget = dynamic(
 function isChatHiddenPath(pathname: string): boolean {
   return (
     pathname === "/" ||
+    pathname.startsWith("/admin") ||
     pathname.startsWith("/exam") ||
     pathname.startsWith("/login") ||
     pathname.startsWith("/register") ||
@@ -42,7 +43,6 @@ function isMemberOrientedPath(pathname: string): boolean {
     pathname.startsWith("/daily") ||
     pathname.startsWith("/bookmarks") ||
     pathname.startsWith("/ai-tutor") ||
-    pathname.startsWith("/admin") ||
     pathname.startsWith("/verify-email") ||
     pathname === "/duel" ||
     pathname === "/ruang-belajar"
@@ -202,7 +202,14 @@ export function GlobalWidgetsShell() {
 
   return (
     <>
-      {chatAuthenticated && <LazyCommunityChatWidget />}
+      {chatAuthenticated && !isChatHiddenPath(pathname) && (
+        <LazyCommunityChatWidget
+          hasContactFabDesktop={showContactFab}
+          hasContactFabMobile={showContactFab && !hideContactMobile}
+          compactDesktop={hideContact}
+          hideOnMobile={hideContactMobile}
+        />
+      )}
       {showContactFab &&
         (contactMounted ? (
           <LazyContactUsWidget initialOpen />

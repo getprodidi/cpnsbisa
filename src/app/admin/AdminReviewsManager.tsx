@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useMemo, useState } from "react";
+import { useRouter } from "next/navigation";
 import { IconSearch } from "@/components/Icons";
 import { REVIEW_TAG_MAP } from "@/lib/tryout-review";
 
@@ -27,11 +28,12 @@ interface AdminReviewsManagerProps {
 }
 
 export function AdminReviewsManager({ initialItems }: AdminReviewsManagerProps) {
+  const router = useRouter();
   const [items, setItems] = useState<AdminReviewItem[]>(initialItems);
   const [filterMode, setFilterMode] = useState<"all" | "attention" | "approved" | "eligible">("all");
   const [query, setQuery] = useState("");
   const [busyId, setBusyId] = useState<string | null>(null);
-  const [statusNote, setStatusNote] = useState<string | null>(null);
+  const [statusNote, setStatusNote] = useState<{ tone: "ok" | "err"; text: string } | null>(null);
 
   const avgRating = useMemo(() => {
     if (items.length === 0) return 0;
@@ -78,27 +80,32 @@ export function AdminReviewsManager({ initialItems }: AdminReviewsManagerProps) 
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ id: item.id, isApproved: nextApproved }),
       });
-      const data = await res.json();
+      const data = await res.json().catch(() => ({}));
       if (!res.ok) {
-        setStatusNote(data.error || "Gagal memperbarui status publikasi.");
+        setStatusNote({ tone: "err", text: data.error || "Gagal memperbarui status publikasi." });
       } else {
         setItems((prev) =>
           prev.map((r) => (r.id === item.id ? { ...r, isApproved: nextApproved } : r))
         );
-        setStatusNote(
-          nextApproved
+        setStatusNote({
+          tone: "ok",
+          text: nextApproved
             ? "Ulasan disetujui dan langsung tampil di Beranda."
-            : "Ulasan disembunyikan dari Beranda."
-        );
+            : "Ulasan disembunyikan dari Beranda.",
+        });
+        router.refresh();
       }
     } catch {
-      setStatusNote("Gagal menghubungi server.");
+      setStatusNote({ tone: "err", text: "Gagal menghubungi server." });
     } finally {
       setBusyId(null);
     }
   };
 
   const handleDelete = async (item: AdminReviewItem) => {
+    if (!window.confirm(`Hapus permanen ulasan dari ${item.userName} (${item.packageTitle})?`)) {
+      return;
+    }
     setBusyId(item.id);
     setStatusNote(null);
     try {
@@ -109,13 +116,14 @@ export function AdminReviewsManager({ initialItems }: AdminReviewsManagerProps) 
       });
       if (!res.ok) {
         const data = await res.json().catch(() => ({}));
-        setStatusNote(data.error || "Gagal menghapus ulasan.");
+        setStatusNote({ tone: "err", text: data.error || "Gagal menghapus ulasan." });
       } else {
         setItems((prev) => prev.filter((r) => r.id !== item.id));
-        setStatusNote("Ulasan dihapus.");
+        setStatusNote({ tone: "ok", text: "Ulasan berhasil dihapus." });
+        router.refresh();
       }
     } catch {
-      setStatusNote("Gagal menghubungi server.");
+      setStatusNote({ tone: "err", text: "Gagal menghubungi server." });
     } finally {
       setBusyId(null);
     }
@@ -165,8 +173,8 @@ export function AdminReviewsManager({ initialItems }: AdminReviewsManagerProps) 
               aria-pressed={filterMode === tab.id}
               className={`inline-flex items-center justify-center min-h-[44px] px-3.5 rounded-lg text-xs font-bold border tabular-nums transition-[transform,background-color,border-color,color] duration-150 ease-out active:scale-[0.96] ${
                 filterMode === tab.id
-                  ? "bg-[#117560] border-[#117560] text-white"
-                  : "bg-[#F3F2EC] dark:bg-[#1B2320] border-[#E5E3DB] dark:border-[#25302C] text-[#101A17] dark:text-[#D8E2DD] hover:border-[#117560]"
+                  ? "bg-[#117560] border-[#117560] text-white dark:bg-[#5EEAD4] dark:border-[#5EEAD4] dark:text-[#0C100F]"
+                  : "bg-[#F3F2EC] dark:bg-[#1B2320] border-[#E5E3DB] dark:border-[#25302C] text-[#101A17] dark:text-[#D8E2DD] hover:border-[#117560] dark:hover:border-[#5EEAD4]"
               }`}
             >
               {tab.label}
@@ -187,12 +195,19 @@ export function AdminReviewsManager({ initialItems }: AdminReviewsManagerProps) 
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Cari nama, email, paket, atau isi komentar..."
-            className="w-full min-h-[44px] pl-10 pr-3.5 rounded-lg border border-[#7B8C84] dark:border-[#62786F] bg-[#FAF9F5] dark:bg-[#131917] text-sm text-[#101A17] dark:text-slate-100 placeholder:text-[#525E59]"
+            className="w-full min-h-[44px] pl-10 pr-3.5 rounded-lg border border-[#7B8C84] dark:border-[#62786F] bg-[#FAF9F5] dark:bg-[#0C100F] text-sm text-[#101A17] dark:text-[#F2F7F4] placeholder:text-[#525E59] dark:placeholder:text-[#9FB2AA]"
           />
         </div>
         {statusNote && (
-          <p role="status" className="text-xs font-bold text-[#117560] dark:text-[#5EEAD4]">
-            {statusNote}
+          <p
+            role={statusNote.tone === "err" ? "alert" : "status"}
+            className={`text-xs font-bold ${
+              statusNote.tone === "err"
+                ? "text-[#B91C1C] dark:text-[#F87171]"
+                : "text-[#117560] dark:text-[#5EEAD4]"
+            }`}
+          >
+            {statusNote.text}
           </p>
         )}
       </div>
@@ -263,23 +278,23 @@ export function AdminReviewsManager({ initialItems }: AdminReviewsManagerProps) 
                         className={`inline-flex items-center justify-center min-h-[44px] px-3.5 rounded-lg text-xs font-bold border transition-[transform,background-color,border-color,color] duration-150 ease-out active:scale-[0.96] disabled:opacity-50 ${
                           item.isApproved
                             ? "bg-white dark:bg-[#131917] border-[#E5E3DB] dark:border-[#25302C] text-[#3B4A45] dark:text-[#D8E2DD] hover:border-[#B91C1C]"
-                            : "bg-[#15803D] border-[#15803D] text-white hover:bg-[#166534]"
+                            : "bg-[#117560] border-[#117560] hover:bg-[#0D5D4C] dark:bg-[#5EEAD4] dark:border-[#5EEAD4] dark:hover:bg-[#34D8C1] text-white dark:text-[#0C100F]"
                         }`}
                       >
                         {item.isApproved ? "Sembunyikan" : "Tampilkan di Beranda"}
                       </button>
                     ) : (
-                      <span className="inline-flex items-center min-h-[44px] px-3 rounded-lg text-xs font-semibold text-[#525E59] dark:text-[#9FB2AA] bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C]">
-                        Tidak untuk publik
+                      <span className="inline-flex items-center px-2.5 py-1 rounded-md text-[11px] font-semibold text-[#525E59] dark:text-[#9FB2AA] bg-[#F3F2EC] dark:bg-[#1B2320]">
+                        Privat (tidak publik)
                       </span>
                     )}
                     <button
                       type="button"
                       disabled={isBusy}
                       onClick={() => handleDelete(item)}
-                      className="inline-flex items-center justify-center min-h-[44px] px-3.5 rounded-lg border border-rose-300 dark:border-rose-800 bg-white dark:bg-[#131917] text-xs font-bold text-[#B91C1C] dark:text-[#F87171] hover:bg-rose-50 dark:hover:bg-rose-950/40 transition-[transform,background-color,border-color] duration-150 ease-out active:scale-[0.96] disabled:opacity-50"
+                      className="inline-flex items-center justify-center min-h-[44px] px-3.5 rounded-lg border border-red-200 dark:border-red-900 bg-white dark:bg-[#131917] text-xs font-bold text-[#B91C1C] dark:text-[#F87171] hover:bg-red-50 dark:hover:bg-red-950/40 transition-[transform,background-color,border-color] duration-150 ease-out active:scale-[0.96] disabled:opacity-50"
                     >
-                      Hapus
+                      {isBusy ? "Memproses..." : "Hapus"}
                     </button>
                   </div>
                 </div>
@@ -295,7 +310,7 @@ export function AdminReviewsManager({ initialItems }: AdminReviewsManagerProps) 
                           className={`px-2.5 py-1 rounded-md text-[11px] font-bold ${
                             isBugTag
                               ? "bg-[#FEE2E2] dark:bg-red-950/70 text-[#B91C1C] dark:text-[#F87171]"
-                              : "bg-white dark:bg-[#1B2320] border border-[#E5E3DB] dark:border-[#25302C] text-[#24322D] dark:text-slate-200"
+                              : "bg-white dark:bg-[#1B2320] border border-[#E5E3DB] dark:border-[#25302C] text-[#24322D] dark:text-[#D8E2DD]"
                           }`}
                         >
                           {meta?.label || tagId}
@@ -306,7 +321,7 @@ export function AdminReviewsManager({ initialItems }: AdminReviewsManagerProps) 
                 )}
 
                 {item.comment ? (
-                  <p className="text-sm text-[#101A17] dark:text-slate-100 leading-relaxed">
+                  <p className="text-sm text-[#101A17] dark:text-[#F2F7F4] leading-relaxed">
                     &ldquo;{item.comment}&rdquo;
                   </p>
                 ) : (

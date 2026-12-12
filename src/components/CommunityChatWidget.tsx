@@ -139,7 +139,19 @@ function playSoftChime() {
   }
 }
 
-export function CommunityChatWidget() {
+interface CommunityChatWidgetProps {
+  hasContactFabDesktop?: boolean;
+  hasContactFabMobile?: boolean;
+  compactDesktop?: boolean;
+  hideOnMobile?: boolean;
+}
+
+export function CommunityChatWidget({
+  hasContactFabDesktop = false,
+  hasContactFabMobile = false,
+  compactDesktop = false,
+  hideOnMobile = false,
+}: CommunityChatWidgetProps = {}) {
   const pathname = usePathname() || "/";
   const [open, setOpen] = useState(false);
   const [channel, setChannel] = useState<ChatChannelId>("umum");
@@ -195,9 +207,10 @@ export function CommunityChatWidget() {
     lastSeenRef.current = readStoredLastSeen();
   }, []);
 
-  // Exclusive to authenticated member pages; hidden during active timed exams/rooms, auth, or certificates
+  // Exclusive to authenticated member pages; hidden during active timed exams/rooms, admin, auth, or certificates
   const isHidden =
     pathname === "/" ||
+    pathname.startsWith("/admin") ||
     pathname.startsWith("/exam") ||
     pathname.startsWith("/login") ||
     pathname.startsWith("/register") ||
@@ -918,37 +931,29 @@ export function CommunityChatWidget() {
         </div>
       )}
 
-      {/* Floating Trigger: matched 44x44 circle beside ContactUs on mobile; full pill above ContactUs on md+ */}
+      {/* Floating Trigger: aligns flush when ContactUs is hidden, shifts cleanly only when ContactUs is visible */}
       {!open && (
         <button
           type="button"
           onClick={() => setOpen(true)}
           aria-expanded={open}
+          title="Buka Chat Komunitas CPNSbisa"
           aria-label={
             totalUnread > 0
               ? `Buka Chat Komunitas CPNSbisa (${totalUnread} pesan baru)`
               : "Buka Chat Komunitas CPNSbisa"
           }
           className={`fixed bottom-[var(--fab-bottom)] ${
-            pathname.startsWith("/admin")
-              ? "right-3 md:bottom-5 md:right-5"
-              : "right-[64px] md:bottom-[74px] md:right-5"
-          } z-40 ${
-            pathname.startsWith("/alat-berkas") ||
-            pathname.startsWith("/cek-tms") ||
-            pathname.startsWith("/kartu-target") ||
-            pathname.startsWith("/generator-surat") ||
-            pathname.startsWith("/sanggah-administrasi") ||
-            pathname.startsWith("/gaji-pns") ||
-            pathname.startsWith("/banding-formasi") ||
-            pathname.startsWith("/simulasi-ranking") ||
-            pathname.startsWith("/calculator") ||
-            pathname.startsWith("/formasi-sepi") ||
-            pathname.startsWith("/peluang-jurusan") ||
-            pathname.startsWith("/leaderboard")
-              ? "hidden md:inline-flex"
-              : "inline-flex"
-          } items-center justify-center gap-2 w-11 h-11 md:w-auto md:min-h-[44px] md:px-4 rounded-full bg-white hover:bg-[#F3F2EC] dark:bg-[#1B2320] dark:hover:bg-[#1B2320] text-[#101A17] dark:text-[#F2F7F4] text-xs md:text-sm font-bold shadow-md border border-[#E5E3DB] dark:border-[#25302C] transition-colors`}
+            hasContactFabMobile ? "right-[64px]" : "right-3"
+          } ${
+            hasContactFabDesktop ? "md:bottom-[74px]" : "md:bottom-5"
+          } md:right-5 z-40 ${
+            hideOnMobile ? "hidden md:inline-flex" : "inline-flex"
+          } items-center justify-center gap-2 ${
+            compactDesktop
+              ? "w-11 h-11"
+              : "w-11 h-11 md:w-auto md:min-h-[44px] md:px-4"
+          } rounded-full bg-white/95 hover:bg-[#F3F2EC] dark:bg-[#1B2320]/95 dark:hover:bg-[#23312C] text-[#101A17] dark:text-[#F2F7F4] text-xs md:text-sm font-bold shadow-md border border-[#E5E3DB] dark:border-[#25302C] hover:border-[#117560] dark:hover:border-[#5EEAD4] transition-colors`}
         >
           <svg
             aria-hidden="true"
@@ -964,9 +969,13 @@ export function CommunityChatWidget() {
               d="M8 10h8M8 14h5m-9 6 1.6-3.9A7.5 7.5 0 1 1 19.5 12a7.5 7.5 0 0 1-7.5 7.5c-1.5 0-2.9-.4-4.1-1.2L4 20Z"
             />
           </svg>
-          <span className="hidden md:inline">Chat Komunitas</span>
+          {!compactDesktop && <span className="hidden md:inline">Chat Komunitas</span>}
           {totalUnread > 0 && (
-            <span className="absolute -top-1 -right-1 md:static inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-rose-500 text-white text-[11px] font-extrabold leading-none shadow-sm">
+            <span
+              className={`absolute -top-1 -right-1 ${
+                compactDesktop ? "" : "md:static"
+              } inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-rose-500 text-white text-[11px] font-extrabold leading-none shadow-sm`}
+            >
               {totalUnread > 9 ? "9+" : totalUnread}
             </span>
           )}

@@ -109,7 +109,7 @@ export default async function TryoutsSkdPage({
     return (
       <article
         key={pkg.id}
-        className="bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] rounded-2xl p-4 sm:p-6 flex flex-col justify-between gap-4 sm:gap-5"
+        className="bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] shadow-[var(--shadow-border)] rounded-2xl p-4 sm:p-6 flex flex-col justify-between gap-4 sm:gap-5"
       >
         <div className="space-y-2.5 sm:space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
@@ -123,7 +123,7 @@ export default async function TryoutsSkdPage({
               {isMini ? "MINI DRILL" : "SKD TERPADU"}
             </span>
             {bestSubmitted ? (
-              <span className="px-2.5 py-0.5 rounded-md bg-emerald-50 dark:bg-emerald-950/35 text-emerald-800 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/50 text-xs font-bold tabular-nums">
+              <span className="px-2.5 py-0.5 rounded-md bg-[#EBF3EF] dark:bg-[#172420] text-[#0F6855] dark:text-[#6EE0CC] border border-[#C6DED4] dark:border-[#2A423A] text-xs font-bold tabular-nums">
                 Skor Terbaik: {bestSubmitted.totalScore}
               </span>
             ) : (
@@ -163,7 +163,7 @@ export default async function TryoutsSkdPage({
           {openAttempt ? (
             <Link
               href={`/exam/${openAttempt.id}`}
-              className="w-full sm:w-auto inline-flex items-center justify-center min-h-[46px] sm:min-h-[44px] px-4 rounded-xl bg-[#B45309] hover:bg-[#92400E] active:bg-[#78350F] active:scale-[0.99] text-white text-sm font-semibold transition-all"
+              className="w-full sm:w-auto inline-flex items-center justify-center min-h-[46px] sm:min-h-[44px] px-4 rounded-xl bg-[#B45309] hover:bg-[#92400E] active:bg-[#78350F] active:scale-[0.98] text-white text-sm font-semibold transition-[transform,background-color]"
             >
               Lanjutkan Sesi Berjalan
             </Link>
@@ -196,31 +196,31 @@ export default async function TryoutsSkdPage({
     <AppShell user={user} mode="member" title="Tryout SKD & Mini Drill">
       <div className="space-y-4 sm:space-y-6">
         {/* Banner Tryout Akbar Mingguan */}
-        <section className="rounded-2xl bg-[#131917] text-[#F2F7F4] p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3.5 sm:gap-4 border border-[#25302C]">
+        <section className="rounded-2xl bg-[#101A17] dark:bg-[#172420] text-[#F2F7F4] p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3.5 sm:gap-4 border border-[#25302C] dark:border-[#2A423A] shadow-[var(--shadow-border)]">
           <div className="space-y-1">
             <span className="inline-block px-2.5 py-0.5 rounded-full bg-white/[0.08] border border-white/10 text-[#7FD9C8] text-[11px] font-bold">
               EVENT SERENTAK MINGGUAN
             </span>
-            <h2 className="text-base sm:text-lg font-extrabold leading-snug">
+            <h2 className="font-editorial text-lg sm:text-xl font-bold leading-snug">
               Tryout Akbar Nasional CPNS 2026 + Kartu Skor 9:16
             </h2>
-            <p className="text-xs text-[#9FB2AA] leading-relaxed">
+            <p className="text-xs text-[#B3C3BC] leading-relaxed">
               Adu skor serentak minggu ini, pantau peringkat nasional mingguan, dan unduh kartu skor siap share ke IG Story / TikTok.
             </p>
           </div>
           <Link
             href="/tryout-akbar"
-            className="w-full sm:w-auto inline-flex items-center justify-center min-h-[44px] px-4 rounded-xl bg-white hover:bg-[#EBF3EF] text-[#101A17] text-xs sm:text-sm font-bold shrink-0 transition-colors"
+            className="w-full sm:w-auto inline-flex items-center justify-center min-h-[44px] px-4 rounded-xl bg-white hover:bg-[#EBF3EF] dark:bg-[#5EEAD4] dark:hover:bg-[#34D8C1] text-[#101A17] dark:text-[#0C100F] text-xs sm:text-sm font-bold shrink-0 transition-colors"
           >
             Buka Tryout Akbar
           </Link>
         </section>
 
-        <div className="bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] rounded-2xl p-4 sm:p-5 space-y-3.5 sm:space-y-4">
+        <div className="bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] shadow-[var(--shadow-border)] rounded-2xl p-4 sm:p-5 space-y-3.5 sm:space-y-4">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 sm:gap-4">
             <div className="space-y-1.5">
               <div className="flex flex-wrap items-center gap-2">
-                <h2 className="text-base sm:text-lg font-extrabold">Paket Simulasi CAT SKD (100% Gratis)</h2>
+                <h2 className="font-editorial text-lg sm:text-xl font-bold">Paket Simulasi CAT SKD (100% Gratis)</h2>
                 <span className="px-2.5 py-0.5 rounded-md bg-[#F3F2EC] dark:bg-[#1B2320] border border-[#E5E3DB] dark:border-[#25302C] text-[#24322D] dark:text-[#D8E2DD] text-[11px] font-semibold">
                   Update +100 Soal / 07.00 WIB
                 </span>
@@ -238,52 +238,58 @@ export default async function TryoutsSkdPage({
               </Link>
               <Link
                 href="/materials"
-                className="inline-flex items-center justify-center min-h-[44px] px-3.5 sm:px-4 rounded-xl border border-[#E5E3DB] dark:border-[#25302C] bg-[#FAF9F5] dark:bg-[#1B2320] hover:border-[#117560] active:bg-[#EBF3EF] dark:active:bg-[#172420] text-xs sm:text-sm font-semibold transition-colors"
+                className="inline-flex items-center justify-center min-h-[44px] px-3.5 sm:px-4 rounded-xl border border-[#E5E3DB] dark:border-[#25302C] bg-[#FAF9F5] dark:bg-[#1B2320] text-[#101A17] dark:text-[#F2F7F4] hover:border-[#117560] dark:hover:border-[#5EEAD4] active:bg-[#EBF3EF] dark:active:bg-[#172420] text-xs sm:text-sm font-semibold transition-colors"
               >
                 Baca Rangkuman
               </Link>
             </div>
           </div>
 
-          {/* Subtest Filter Tabs (single horizontal swipe row on mobile to keep first card above the fold) */}
-          <nav
-            aria-label="Filter kategori tryout SKD"
-            className="flex items-center gap-2 pt-3 border-t border-[#E5E3DB] dark:border-[#25302C] overflow-x-auto no-scrollbar pb-0.5 -mx-1 px-1 sm:flex-wrap sm:overflow-visible sm:pb-0 sm:mx-0 sm:px-0"
-          >
-            {[
-              { id: "all", label: `Semua (${tabCounts.all})` },
-              { id: "skd", label: `Full SKD (${tabCounts.skd})` },
-              { id: "twk", label: `TWK (${tabCounts.twk})` },
-              { id: "tiu", label: `TIU (${tabCounts.tiu})` },
-              { id: "tkp", label: `TKP (${tabCounts.tkp})` },
-              { id: "figural", label: `Figural (${tabCounts.figural})` },
-            ].map((item) => {
-              const isAct = activeTab === item.id;
-              const href =
-                item.id === "all"
-                  ? query
-                    ? `/tryouts/skd?q=${encodeURIComponent(q || "")}`
-                    : "/tryouts/skd"
-                  : query
-                    ? `/tryouts/skd?tab=${item.id}&q=${encodeURIComponent(q || "")}`
-                    : `/tryouts/skd?tab=${item.id}`;
-              return (
-                // Native anchor ensures query-param tab filter switches reliably across dynamic App Router segments
-                <a
-                  key={item.id}
-                  href={href}
-                  aria-current={isAct ? "page" : undefined}
-                  className={`shrink-0 whitespace-nowrap inline-flex items-center min-h-[44px] px-3.5 rounded-xl text-xs font-semibold transition-colors ${
-                    isAct
-                      ? "bg-[#117560] dark:bg-[#5EEAD4] text-white dark:text-[#0C100F]"
-                      : "bg-[#F3F2EC] dark:bg-[#1B2320] text-[#24322D] dark:text-[#D8E2DD] border border-[#E5E3DB] dark:border-[#25302C] hover:border-[#117560]"
-                  }`}
-                >
-                  {item.label}
-                </a>
-              );
-            })}
-          </nav>
+          {/* Subtest Filter Tabs (single horizontal swipe row with right-edge fade on mobile) */}
+          <div className="relative overflow-hidden pt-3 border-t border-[#E5E3DB] dark:border-[#25302C]">
+            <nav
+              aria-label="Filter kategori tryout SKD"
+              className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5 pr-10 sm:flex-wrap sm:overflow-visible sm:pb-0 sm:pr-0"
+            >
+              {[
+                { id: "all", label: `Semua (${tabCounts.all})` },
+                { id: "skd", label: `Full SKD (${tabCounts.skd})` },
+                { id: "twk", label: `TWK (${tabCounts.twk})` },
+                { id: "tiu", label: `TIU (${tabCounts.tiu})` },
+                { id: "tkp", label: `TKP (${tabCounts.tkp})` },
+                { id: "figural", label: `Figural (${tabCounts.figural})` },
+              ].map((item) => {
+                const isAct = activeTab === item.id;
+                const href =
+                  item.id === "all"
+                    ? query
+                      ? `/tryouts/skd?q=${encodeURIComponent(q || "")}`
+                      : "/tryouts/skd"
+                    : query
+                      ? `/tryouts/skd?tab=${item.id}&q=${encodeURIComponent(q || "")}`
+                      : `/tryouts/skd?tab=${item.id}`;
+                return (
+                  // Native anchor ensures query-param tab filter switches reliably across dynamic App Router segments
+                  <a
+                    key={item.id}
+                    href={href}
+                    aria-current={isAct ? "page" : undefined}
+                    className={`shrink-0 whitespace-nowrap inline-flex items-center min-h-[44px] px-3.5 rounded-xl text-xs font-semibold transition-colors ${
+                      isAct
+                        ? "bg-[#117560] dark:bg-[#5EEAD4] text-white dark:text-[#0C100F]"
+                        : "bg-[#F3F2EC] dark:bg-[#1B2320] text-[#24322D] dark:text-[#D8E2DD] border border-[#E5E3DB] dark:border-[#25302C] hover:border-[#117560] dark:hover:border-[#5EEAD4]"
+                    }`}
+                  >
+                    {item.label}
+                  </a>
+                );
+              })}
+            </nav>
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute top-3 bottom-0 right-0 w-10 bg-gradient-to-l from-white via-white/80 dark:from-[#131917] dark:via-[#131917]/80 to-transparent sm:hidden"
+            />
+          </div>
         </div>
 
         {query && (
@@ -292,10 +298,10 @@ export default async function TryoutsSkdPage({
               Hasil pencarian untuk <strong>{q}</strong> ({filtered.length} paket)
             </span>
             <Link
-              href="/tryouts/skd"
+              href={activeTab !== "all" ? `/tryouts/skd?tab=${encodeURIComponent(activeTab)}` : "/tryouts/skd"}
               className="inline-flex items-center min-h-[44px] px-2 text-[#117560] dark:text-[#5EEAD4] font-semibold hover:underline"
             >
-              Reset filter
+              Hapus kata kunci
             </Link>
           </div>
         )}

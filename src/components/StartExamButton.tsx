@@ -154,7 +154,7 @@ export function StartExamButton({
             type="checkbox"
             checked={netraDuration}
             onChange={(e) => setNetraDuration(e.target.checked)}
-            className="w-4 h-4 rounded accent-[#117560] cursor-pointer shrink-0"
+            className="w-4 h-4 rounded accent-[#117560] dark:accent-[#5EEAD4] cursor-pointer shrink-0"
           />
           <span>
             Durasi akomodasi disabilitas sensorik netra ({netraMinutes} menit, Mode Standar)
@@ -162,7 +162,13 @@ export function StartExamButton({
         </label>
       )}
 
-      {allowStrictMode && strictBadgeEligible === false && (
+      {allowStrictMode && strictExhausted && (
+        <p className={noteCls}>
+          Kuota Mode Ketat paket ini (0/{strictLimit} pekan ini) habis. Reset otomatis Senin 00.00 WIB.
+        </p>
+      )}
+
+      {allowStrictMode && !strictExhausted && strictBadgeEligible === false && (
         <p className={noteCls}>
           Sudah pernah dikumpulkan: Mode Ketat di paket ini tidak lagi memberi badge Terverifikasi.
         </p>

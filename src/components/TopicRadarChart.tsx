@@ -26,9 +26,9 @@ export function TopicRadarChart({ topics }: { topics: RadarTopicPoint[] }) {
 
   const axes = topics.slice(0, 6);
   const n = axes.length;
-  const cx = 190;
-  const cy = 165;
-  const maxR = 110;
+  const cx = 220;
+  const cy = 175;
+  const maxR = 104;
   const levels = [25, 50, 75, 100];
 
   const pointAt = (index: number, pct: number) => {
@@ -61,8 +61,8 @@ export function TopicRadarChart({ topics }: { topics: RadarTopicPoint[] }) {
   return (
     <div className="w-full flex flex-col items-center">
       <svg
-        viewBox="0 0 380 330"
-        className="w-full max-w-[380px] h-auto overflow-visible"
+        viewBox="0 0 440 350"
+        className="w-full max-w-[420px] h-auto"
         role="img"
         aria-label="Grafik Radar Penguasaan Topik CPNS"
       >
@@ -105,22 +105,35 @@ export function TopicRadarChart({ topics }: { topics: RadarTopicPoint[] }) {
           );
         })}
 
-        {/* User mastery filled radar polygon */}
+        {/* User mastery filled radar polygon (theme-aware via currentColor) */}
         <polygon
           points={dataPolygon}
-          fill="rgba(15, 106, 87, 0.26)"
-          stroke="#117560"
+          fill="currentColor"
+          fillOpacity="0.22"
+          stroke="currentColor"
           strokeWidth="2.8"
           strokeLinejoin="round"
+          className="text-[#117560] dark:text-[#5EEAD4]"
         />
 
         {/* Vertex dots colored by mastery level */}
         {axes.map((t, i) => {
           const pt = pointAt(i, t.pct);
-          const dotColor = t.pct < 60 ? "#EF4444" : t.pct >= 80 ? "#10B981" : "#117560";
+          const dotCls =
+            t.pct < 60
+              ? "fill-[#DC2626] dark:fill-[#F87171]"
+              : t.pct >= 80
+                ? "fill-[#15803D] dark:fill-[#4ADE80]"
+                : "fill-[#117560] dark:fill-[#5EEAD4]";
           return (
             <g key={`dot-${t.topicId}`}>
-              <circle cx={pt.x} cy={pt.y} r="5.5" fill={dotColor} stroke="#FFFFFF" strokeWidth="2" />
+              <circle
+                cx={pt.x}
+                cy={pt.y}
+                r="5.5"
+                strokeWidth="2"
+                className={`${dotCls} stroke-white dark:stroke-[#131917]`}
+              />
               <title>{`${t.subtestCode} • ${t.label}: ${t.pct}% (${t.count} soal)`}</title>
             </g>
           );
@@ -161,13 +174,13 @@ export function TopicRadarChart({ topics }: { topics: RadarTopicPoint[] }) {
 
       <div className="flex flex-wrap items-center justify-center gap-3 text-[11px] font-semibold text-[#3B4A45] dark:text-[#9FB2AA] mt-1">
         <span className="inline-flex items-center gap-1">
-          <span className="w-2.5 h-2.5 rounded-full bg-rose-500" /> Perlu Dikejar (&lt;60%)
+          <span className="w-2.5 h-2.5 rounded-full bg-[#DC2626] dark:bg-[#F87171]" /> Perlu Dikejar (&lt;60%)
         </span>
         <span className="inline-flex items-center gap-1">
-          <span className="w-2.5 h-2.5 rounded-full bg-[#117560]" /> Cukup (60-79%)
+          <span className="w-2.5 h-2.5 rounded-full bg-[#117560] dark:bg-[#5EEAD4]" /> Cukup (60-79%)
         </span>
         <span className="inline-flex items-center gap-1">
-          <span className="w-2.5 h-2.5 rounded-full bg-emerald-500" /> Kuat (&ge;80%)
+          <span className="w-2.5 h-2.5 rounded-full bg-[#15803D] dark:bg-[#4ADE80]" /> Kuat (&ge;80%)
         </span>
       </div>
     </div>

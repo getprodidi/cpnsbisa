@@ -53,14 +53,15 @@ export default async function TryoutsSkbPage({
   const targetFormasi = user.targetFormasi
     ? { slug: user.targetFormasi.slug, name: user.targetFormasi.name }
     : null;
+  const now = new Date();
 
   return (
     <AppShell user={user} mode="member" title="Latihan SKB per Formasi">
       <div className="space-y-4 sm:space-y-6">
-        <div className="bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] rounded-2xl p-4 sm:p-5 flex flex-col xl:flex-row xl:items-center justify-between gap-3.5 sm:gap-4">
+        <div className="bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] shadow-[var(--shadow-border)] rounded-2xl p-4 sm:p-5 flex flex-col xl:flex-row xl:items-center justify-between gap-3.5 sm:gap-4">
           <div className="space-y-0.5 min-w-0">
             <div className="flex flex-wrap items-center gap-2">
-              <h2 className="font-editorial text-lg sm:text-xl font-semibold">Latihan SKB per Formasi</h2>
+              <h2 className="font-editorial text-lg sm:text-xl font-bold">Pilih Rumpun Formasi SKB</h2>
               <span className="px-2 py-0.5 rounded-full bg-[#EBF3EF] dark:bg-[#172420] text-[#0F6855] dark:text-[#5EEAD4] text-xs font-bold tabular-nums">
                 {packages.length} Paket
               </span>
@@ -83,7 +84,11 @@ export default async function TryoutsSkbPage({
           />
         </div>
 
-        <BknJabatanSkbFinder items={bknCatalog} activeFormasiSlug={activeSlug} />
+        <BknJabatanSkbFinder
+          items={bknCatalog}
+          activeFormasiSlug={activeSlug}
+          formasiCount={formasiList.length}
+        />
 
         {packages.length === 0 ? (
           <div className="bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] rounded-2xl p-6 sm:p-8 text-center space-y-2">
@@ -99,6 +104,9 @@ export default async function TryoutsSkbPage({
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-5">
             {packages.map((pkg) => {
               const pkgAttempts = userAttempts.filter((a) => a.packageId === pkg.id);
+              const openAttempt = pkgAttempts.find(
+                (a) => a.status === "IN_PROGRESS" && !a.strictMode && a.expiresAt > now
+              );
               const best = pkgAttempts
                 .filter((a) => a.status === "SUBMITTED")
                 .sort((a, b) => b.totalScore - a.totalScore)[0];
@@ -107,7 +115,7 @@ export default async function TryoutsSkbPage({
               return (
                 <article
                   key={pkg.id}
-                  className={`bg-white dark:bg-[#131917] border rounded-2xl p-4 sm:p-6 flex flex-col justify-between gap-4 sm:gap-5 ${
+                  className={`bg-white dark:bg-[#131917] border shadow-[var(--shadow-border)] rounded-2xl p-4 sm:p-6 flex flex-col justify-between gap-4 sm:gap-5 ${
                     isTargetPkg
                       ? "border-[#117560] dark:border-[#5EEAD4]"
                       : "border-[#E5E3DB] dark:border-[#25302C]"
@@ -119,7 +127,7 @@ export default async function TryoutsSkbPage({
                         {pkg.formasi?.name || "SKB Umum"}
                       </span>
                       {best ? (
-                        <span className="px-2.5 py-0.5 rounded-md bg-emerald-50 dark:bg-emerald-950/35 text-emerald-800 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/50 text-xs font-bold tabular-nums">
+                        <span className="px-2.5 py-0.5 rounded-md bg-[#EBF3EF] dark:bg-[#172420] text-[#0F6855] dark:text-[#6EE0CC] border border-[#C6DED4] dark:border-[#2A423A] text-xs font-bold tabular-nums">
                           Skor Terbaik: {best.totalScore}
                         </span>
                       ) : (
@@ -138,13 +146,22 @@ export default async function TryoutsSkbPage({
                   </div>
 
                   <div className="pt-3.5 sm:pt-4 border-t border-[#E5E3DB] dark:border-[#25302C] flex flex-col sm:flex-row sm:flex-wrap sm:items-center sm:justify-between gap-2.5 sm:gap-3">
-                    <StartExamButton
-                      packageId={pkg.id}
-                      label={best ? "Latihan Ulang SKB" : "Mulai Latihan SKB"}
-                      forceNew={Boolean(best)}
-                      allowNetraDuration={pkg.durationMinutes === 90}
-                      netraMinutes={120}
-                    />
+                    {openAttempt ? (
+                      <Link
+                        href={`/exam/${openAttempt.id}`}
+                        className="w-full sm:w-auto inline-flex items-center justify-center min-h-[46px] sm:min-h-[44px] px-4 rounded-xl bg-[#B45309] hover:bg-[#92400E] active:scale-[0.98] text-white text-sm font-semibold transition-[transform,background-color]"
+                      >
+                        Lanjutkan Sesi Berjalan
+                      </Link>
+                    ) : (
+                      <StartExamButton
+                        packageId={pkg.id}
+                        label={best ? "Latihan Ulang SKB" : "Mulai Latihan SKB"}
+                        forceNew={Boolean(best)}
+                        allowNetraDuration={pkg.durationMinutes === 90}
+                        netraMinutes={120}
+                      />
+                    )}
                     <div className="flex flex-wrap items-center gap-2">
                       {pkg.formasi?.slug && SKB_MATERIAL_SLUG_BY_FORMASI[pkg.formasi.slug] && (
                         <Link

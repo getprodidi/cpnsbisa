@@ -2,6 +2,7 @@
 
 import React, { useMemo, useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { IconSearch } from "@/components/Icons";
 
 export interface AdminSkbRequestItem {
@@ -37,6 +38,7 @@ const STATUS_META: Record<string, { label: string; cls: string }> = {
 };
 
 export function AdminSkbRequestsManager({ initialItems }: AdminSkbRequestsManagerProps) {
+  const router = useRouter();
   const [items, setItems] = useState<AdminSkbRequestItem[]>(initialItems);
   const [statusFilter, setStatusFilter] = useState<"ALL" | "OPEN" | "IN_PROGRESS" | "DONE">("ALL");
   const [query, setQuery] = useState("");
@@ -87,6 +89,7 @@ export function AdminSkbRequestsManager({ initialItems }: AdminSkbRequestsManage
       setItems((prev) => prev.map((it) => (it.id === id ? { ...it, status: nextStatus } : it)));
       const label = STATUS_META[nextStatus]?.label || nextStatus;
       setStatusNote({ tone: "ok", text: `Status request diperbarui menjadi ${label}.` });
+      router.refresh();
     } catch {
       setStatusNote({ tone: "err", text: "Gagal menghubungi server." });
     } finally {
@@ -95,6 +98,9 @@ export function AdminSkbRequestsManager({ initialItems }: AdminSkbRequestsManage
   }
 
   async function handleDelete(item: AdminSkbRequestItem) {
+    if (!window.confirm(`Hapus permanen request "${item.title}"?`)) {
+      return;
+    }
     setBusyId(item.id);
     setStatusNote(null);
     try {
@@ -108,6 +114,7 @@ export function AdminSkbRequestsManager({ initialItems }: AdminSkbRequestsManage
       }
       setItems((prev) => prev.filter((it) => it.id !== item.id));
       setStatusNote({ tone: "ok", text: `Request "${item.title}" dihapus.` });
+      router.refresh();
     } catch {
       setStatusNote({ tone: "err", text: "Gagal menghubungi server." });
     } finally {
@@ -161,8 +168,8 @@ export function AdminSkbRequestsManager({ initialItems }: AdminSkbRequestsManage
               aria-pressed={statusFilter === tab.id}
               className={`inline-flex items-center justify-center min-h-[44px] px-3.5 rounded-lg text-xs font-bold border tabular-nums transition-[transform,background-color,border-color,color] duration-150 ease-out active:scale-[0.96] ${
                 statusFilter === tab.id
-                  ? "bg-[#117560] border-[#117560] text-white"
-                  : "bg-[#F3F2EC] dark:bg-[#1B2320] border-[#E5E3DB] dark:border-[#25302C] text-[#101A17] dark:text-[#D8E2DD] hover:border-[#117560]"
+                  ? "bg-[#117560] border-[#117560] text-white dark:bg-[#5EEAD4] dark:border-[#5EEAD4] dark:text-[#0C100F]"
+                  : "bg-[#F3F2EC] dark:bg-[#1B2320] border-[#E5E3DB] dark:border-[#25302C] text-[#101A17] dark:text-[#D8E2DD] hover:border-[#117560] dark:hover:border-[#5EEAD4]"
               }`}
             >
               {tab.label}
@@ -183,12 +190,12 @@ export function AdminSkbRequestsManager({ initialItems }: AdminSkbRequestsManage
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Cari formasi, instansi, catatan, atau pengirim..."
-            className="w-full min-h-[44px] pl-10 pr-3.5 rounded-lg border border-[#7B8C84] dark:border-[#62786F] bg-[#FAF9F5] dark:bg-[#131917] text-sm text-[#101A17] dark:text-slate-100 placeholder:text-[#525E59]"
+            className="w-full min-h-[44px] pl-10 pr-3.5 rounded-lg border border-[#7B8C84] dark:border-[#62786F] bg-[#FAF9F5] dark:bg-[#0C100F] text-sm text-[#101A17] dark:text-[#F2F7F4] placeholder:text-[#525E59] dark:placeholder:text-[#9FB2AA]"
           />
         </div>
         {statusNote && (
           <p
-            role="status"
+            role={statusNote.tone === "err" ? "alert" : "status"}
             className={`text-xs font-bold ${
               statusNote.tone === "err"
                 ? "text-[#B91C1C] dark:text-[#F87171]"
@@ -283,11 +290,11 @@ export function AdminSkbRequestsManager({ initialItems }: AdminSkbRequestsManage
                         e.target.value as "OPEN" | "IN_PROGRESS" | "DONE"
                       )
                     }
-                    className="min-h-[44px] rounded-lg bg-white dark:bg-[#131917] border border-[#7B8C84] dark:border-[#62786F] px-3 py-1.5 text-xs font-bold text-[#101A17] dark:text-slate-100 disabled:opacity-50"
+                    className="min-h-[44px] rounded-lg bg-white dark:bg-[#131917] border border-[#7B8C84] dark:border-[#62786F] px-3 py-1.5 text-xs font-bold text-[#101A17] dark:text-[#F2F7F4] disabled:opacity-50"
                   >
-                    <option value="OPEN">Terbuka (OPEN)</option>
+                    <option value="OPEN">Terbuka</option>
                     <option value="IN_PROGRESS">Sedang Disusun</option>
-                    <option value="DONE">Selesai (DONE)</option>
+                    <option value="DONE">Selesai</option>
                   </select>
                   <button
                     type="button"
