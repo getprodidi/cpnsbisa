@@ -677,7 +677,7 @@ func (h *Handler) handleTutor(w http.ResponseWriter, r *http.Request) {
 			return
 		}
 
-		if rawMode == "chat" && user.Role != "ADMIN" {
+		if mode == "chat" && user.Role != "ADMIN" {
 			nowMs := db.NowMillis()
 			var activeID string
 			if h.db.QueryRow(`SELECT id FROM ExamAttempt WHERE userId = ? AND status = 'IN_PROGRESS' AND expiresAt > ? LIMIT 1`, user.ID, nowMs).Scan(&activeID) == nil {
@@ -688,14 +688,31 @@ func (h *Handler) handleTutor(w http.ResponseWriter, r *http.Request) {
 				httpx.WriteError(w, h.sec, http.StatusForbidden, "AI Tutor dinonaktifkan sementara selama Duel 1v1 berlangsung. Selesaikan duel dulu ya.")
 				return
 			}
-			if h.db.QueryRow(`
-				SELECT r.id FROM StudyRoom r
+			if rows, err := h.db.Query(`
+				SELECT r.startedAt, r.expiresAt, r.durationSec FROM StudyRoom r
 				JOIN StudyRoomParticipant p ON p.roomId = r.id
 				WHERE r.status = 'IN_PROGRESS' AND p.userId = ? AND p.finishedAt IS NULL
-				LIMIT 1
-			`, user.ID).Scan(&activeID) == nil {
-				httpx.WriteError(w, h.sec, http.StatusForbidden, "AI Tutor dinonaktifkan sementara selama Ruang Mabar berlangsung. Kumpulkan jawaban dulu ya.")
-				return
+			`, user.ID); err == nil {
+				activeStudy := false
+				for rows.Next() {
+					var startedAt, expiresAt db.PrismaTime
+					var durSec int
+					if rows.Scan(&startedAt, &expiresAt, &durSec) == nil {
+						if expiresAt.Valid && expiresAt.Time.UnixMilli() <= nowMs {
+							continue
+						}
+						if startedAt.Valid && startedAt.Time.UnixMilli()+int64(durSec)*1000 <= nowMs {
+							continue
+						}
+						activeStudy = true
+						break
+					}
+				}
+				rows.Close()
+				if activeStudy {
+					httpx.WriteError(w, h.sec, http.StatusForbidden, "AI Tutor dinonaktifkan sementara selama Ruang Mabar berlangsung. Kumpulkan jawaban dulu ya.")
+					return
+				}
 			}
 		}
 

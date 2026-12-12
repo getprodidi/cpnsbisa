@@ -29,7 +29,7 @@ export default async function KisiKisiOpenGraphImage({
       pills: ["TWK, TIU, TKP", "KepmenPANRB 674/2026", "Gratis"],
       routeLabel: "cpnsbisa.com/kisi-kisi",
       highlightLabel: "Bank Materi",
-      highlightValue: "48 Modul",
+      highlightValue: "68 Modul",
       highlightSub: "Rangkuman ringkas & terstruktur siap ujian CAT BKN.",
     });
   }

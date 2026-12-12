@@ -65,13 +65,13 @@ export default function OpenGraphImage() {
             <span style={{ color: "#117560" }}>Lulus CPNS lebih siap.</span>
           </div>
           <div style={{ fontSize: "26px", color: "#182723", lineHeight: 1.4 }}>
-            Tryout Akbar SKD 110 Soal, Mini Drill TWK/TIU/TKP, 23 Formasi SKB, 48 Modul Rangkuman &amp; Pembahasan Resmi.
+            Tryout Akbar SKD 110 Soal, Mini Drill TWK/TIU/TKP, 24 Formasi SKB, 68 Modul Rangkuman &amp; Pembahasan Resmi.
           </div>
         </div>
 
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
           <div style={{ display: "flex", gap: "16px" }}>
-            {["TWK • TIU • TKP", "23 Formasi SKB", "48 Modul Materi"].map((pill) => (
+            {["TWK • TIU • TKP", "24 Formasi SKB", "68 Modul Materi"].map((pill) => (
               <div
                 key={pill}
                 style={{

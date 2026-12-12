@@ -282,7 +282,7 @@ function PassingGradeBody({ isLoggedIn }: { isLoggedIn: boolean }) {
               </Link>{" "}
               dan{" "}
               <Link href="/kisi-kisi" className="font-bold text-[#0F6855] dark:text-[#6EE0CC] underline">
-                48 Modul Kisi-kisi
+                68 Modul Kisi-kisi
               </Link>
               , pelamar cerdas membandingkan rasio persaingan di{" "}
               <Link href="/formasi-sepi" className="font-bold text-[#0F6855] dark:text-[#6EE0CC] underline">

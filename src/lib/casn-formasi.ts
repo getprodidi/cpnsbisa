@@ -1732,8 +1732,14 @@ function matchesJurusanTokens(
 export async function getCasnQuadrantData(params?: {
   jurusan?: string | null;
 }): Promise<CasnQuadrantResult> {
-  const dataset = await getEventDataset(BKN_PELAMAR_2026_EVENT_ID);
   const jurusan = (params?.jurusan || "").trim().slice(0, 100);
+  if (process.env.GO_API_BASE_URL) {
+    const qs = jurusan ? `?jurusan=${encodeURIComponent(jurusan)}` : "";
+    const fromGo = await fetchGoCasnJson<CasnQuadrantResult>(`/api/casn/kuadran${qs}`);
+    if (fromGo?.data) return fromGo.data;
+  }
+
+  const dataset = await getEventDataset(BKN_PELAMAR_2026_EVENT_ID);
   const lowJurusan = jurusan.toLowerCase();
 
   let tokens: string[] = [];

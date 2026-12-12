@@ -214,12 +214,12 @@ func (h *Handler) handleVerifyEmailSend(w http.ResponseWriter, r *http.Request) 
 		return
 	}
 
-	var verifiedAt sql.NullInt64
+	var verifiedAt db.PrismaTime
 	if err := h.db.QueryRow(`SELECT emailVerifiedAt FROM User WHERE id = ?`, user.ID).Scan(&verifiedAt); err != nil {
 		httpx.WriteError(w, h.sec, http.StatusUnauthorized, "Sesi akun tidak valid.")
 		return
 	}
-	if verifiedAt.Valid && verifiedAt.Int64 > 0 {
+	if verifiedAt.Valid {
 		httpx.WriteJSON(w, h.sec, http.StatusOK, map[string]any{
 			"ok":              true,
 			"alreadyVerified": true,

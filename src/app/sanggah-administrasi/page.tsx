@@ -126,7 +126,7 @@ export default async function SanggahAdministrasiPage() {
         <GoogleOneClickBanner
           nextPath="/tryouts/skd"
           title="Sambil tunggu pengumuman administrasi, mulai cicil skor SKD gratis"
-          description="Masuk 1 klik lewat Google untuk akses 12 paket Tryout Akbar SKD 110 soal, 23 formasi SKB, dan pembahasan resmi sebelum CAT 2-21 Februari 2027."
+          description="Masuk 1 klik lewat Google untuk akses 14 paket SKD ber-timer, 48 paket SKB (24 formasi), dan pembahasan resmi sebelum CAT 2-21 Februari 2027."
         />
       </main>
       <SiteFooter />

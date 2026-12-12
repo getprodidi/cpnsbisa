@@ -20,6 +20,17 @@ export const metadata: Metadata = buildPublicMetadata({
     "Pelajari 68 modul rangkuman kisi-kisi resmi SKD 2026 (TWK, TIU, TKP sesuai KepmenPANRB 674/2026) dan SKB 24 formasi CPNS gratis di CPNSbisa!.",
 });
 
+function extractMaterialKeywords(markdown: string): string {
+  const headings: string[] = [];
+  for (const line of markdown.split(/\r?\n/)) {
+    const m = line.match(/^#{1,3}\s+(.+)/);
+    if (m?.[1]) {
+      headings.push(m[1].replace(/[*_`[\]()]/g, "").trim());
+    }
+  }
+  return headings.join(" ").slice(0, 320);
+}
+
 export default async function PublicKisiKisiPage() {
   const [user, materials, formasiCount] = await Promise.all([
     getSessionUser(),
@@ -39,7 +50,7 @@ export default async function PublicKisiKisiPage() {
     estimatedReadMin: m.estimatedReadMin,
     subtestCode: m.topic.subtest.code,
     topicName: m.topic.name,
-    searchText: `${m.title} ${m.summary} ${m.topic.name} ${m.topic.subtest.code} ${m.contentMarkdown}`.toLowerCase(),
+    searchText: `${m.title} ${m.summary} ${m.topic.name} ${m.topic.subtest.code} ${extractMaterialKeywords(m.contentMarkdown)}`.toLowerCase(),
   }));
 
   return (

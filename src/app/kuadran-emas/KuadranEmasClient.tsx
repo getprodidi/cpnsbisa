@@ -337,7 +337,7 @@ export function KuadranEmasClient({ initialData }: KuadranEmasClientProps) {
       "kementerian-kehutanan",
       "kementerian-keuangan",
       "badan-pemeriksa-keuangan",
-      "badan-siber-dan-sandi-negara",
+      "bssn",
       "kementerian-hukum",
     ]);
     if (selectedNode) set.add(selectedNode.item.slug);

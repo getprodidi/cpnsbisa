@@ -61,7 +61,7 @@ export function SkdConversionStrip({
               isLoggedIn
                 ? "/tryouts/skd"
                 : contextInstansi
-                  ? `/register?instansi=${encodeURIComponent(contextInstansi)}`
+                  ? `/register?next=${encodeURIComponent(`/onboarding?instansi=${encodeURIComponent(contextInstansi)}`)}`
                   : "/register"
             }
             className="inline-flex items-center justify-center min-h-[44px] px-4 rounded-xl bg-transparent hover:bg-white/70 dark:hover:bg-[#1B2320] border border-[#9EC6B7] dark:border-[#2E4D44] text-[#0F6855] dark:text-[#7FD9C8] text-xs sm:text-sm font-bold transition-colors text-center"

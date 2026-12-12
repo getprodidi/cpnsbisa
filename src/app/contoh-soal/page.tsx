@@ -137,7 +137,7 @@ export default async function ContohSoalHubPage() {
             <p className="text-xs sm:text-sm text-[#3B4A45] dark:text-[#B3C3BC]">
               Bedah rangkuman konsep di{" "}
               <Link href="/kisi-kisi" className="font-bold text-[#0F6855] dark:text-[#6EE0CC] underline">
-                48 Modul Kisi-kisi
+                68 Modul Kisi-kisi
               </Link>{" "}
               lalu latih kecepatan di{" "}
               <Link href="/sprint-tiu" className="font-bold text-[#0F6855] dark:text-[#6EE0CC] underline">
@@ -188,7 +188,7 @@ export default async function ContohSoalHubPage() {
       {!user && (
         <GoogleOneClickBanner
           nextPath="/tryouts/skd"
-          title="Ingin akses penuh 3.000+ bank soal & analisis topik lemah?"
+          title="Ingin akses penuh 4.140+ bank soal & analisis topik lemah?"
           description="Masuk 1 klik lewat Google untuk mengerjakan paket Tryout SKD/SKB lengkap, rekap soal salah otomatis (SRS), dan unduh pembahasan PDF A4."
         />
       )}

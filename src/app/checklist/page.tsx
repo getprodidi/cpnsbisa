@@ -116,7 +116,7 @@ export default async function ChecklistPage({
         <GoogleOneClickBanner
           nextPath="/dashboard"
           title="Berkas aman? Lanjut simulasi CAT SKD & SKB gratis"
-          description="Masuk 1 klik dengan Google untuk kunci target instansi CPNS 2026, akses 1.300+ soal CAT ber-timer, dan pantau skor passing grade setiap hari."
+          description="Masuk 1 klik dengan Google untuk kunci target instansi CPNS 2026, akses 4.140+ soal CAT ber-timer, dan pantau skor passing grade setiap hari."
         />
       </main>
       <SiteFooter />

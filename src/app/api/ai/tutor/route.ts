@@ -248,7 +248,8 @@ export async function POST(req: Request) {
       };
     } else if (user.role !== "ADMIN") {
       const now = new Date();
-      const [activeExam, activeDuel, activeStudy] = await Promise.all([
+      const nowMs = now.getTime();
+      const [activeExam, activeDuel, activeStudyRows] = await Promise.all([
         prisma.examAttempt.findFirst({
           where: { userId: user.id, status: "IN_PROGRESS", expiresAt: { gt: now } },
           select: { id: true },
@@ -261,15 +262,23 @@ export async function POST(req: Request) {
           },
           select: { id: true },
         }),
-        prisma.studyRoomParticipant.findFirst({
+        prisma.studyRoomParticipant.findMany({
           where: {
             userId: user.id,
             finishedAt: null,
             room: { status: "IN_PROGRESS" },
           },
-          select: { id: true },
+          select: {
+            id: true,
+            room: { select: { startedAt: true, expiresAt: true, durationSec: true } },
+          },
         }),
       ]);
+      const activeStudy = activeStudyRows.some(({ room }) => {
+        if (room.expiresAt && room.expiresAt.getTime() <= nowMs) return false;
+        if (room.startedAt && room.startedAt.getTime() + room.durationSec * 1000 <= nowMs) return false;
+        return true;
+      });
       if (activeExam) {
         return NextResponse.json(
           { error: "AI Tutor dinonaktifkan sementara selama sesi Tryout CAT berlangsung. Selesaikan ujian dulu ya." },

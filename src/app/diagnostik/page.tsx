@@ -169,7 +169,7 @@ export default async function DiagnostikPage() {
                   Tidak ada nilai 0 di TKP, tetapi memilih opsi bernilai 3 atau 4 terlalu sering
                   membuat total skor tertinggal. Pelajari pola jawaban skor 5 di{" "}
                   <Link href="/kisi-kisi" className="text-[#0F6855] dark:text-[#6EE0CC] font-semibold hover:underline">
-                    48 Modul Kisi-kisi Resmi
+                    68 Modul Kisi-kisi Resmi
                   </Link>
                   .
                 </p>

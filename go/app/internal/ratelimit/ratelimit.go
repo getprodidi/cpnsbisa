@@ -95,6 +95,7 @@ func isCriticalKey(key string) bool {
 		strings.HasPrefix(key, "verify:") ||
 		strings.HasPrefix(key, "forgot:") ||
 		strings.HasPrefix(key, "reset:") ||
+		strings.HasPrefix(key, "pwdreset:") ||
 		strings.HasPrefix(key, "changepwd:")
 }
 

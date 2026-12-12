@@ -23,7 +23,7 @@ export default async function ContohSoalSubtestOpenGraphImage({
       pills: ["Pembahasan Detail", "Kisi-kisi BKN", "Gratis"],
       routeLabel: "cpnsbisa.com/contoh-soal",
       highlightLabel: "Bank Soal",
-      highlightValue: "3.000+",
+      highlightValue: "4.140+",
       highlightSub: "Soal terpublikasi siap latihan langsung di browser.",
     });
   }

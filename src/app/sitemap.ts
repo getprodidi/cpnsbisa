@@ -5,7 +5,7 @@ import { INSTANSI_SEO_LIST, JURUSAN_SEO_LIST } from "@/lib/seo-catalog";
 export const dynamic = "force-dynamic";
 
 const SITE_CONTENT_LASTMOD = new Date("2026-12-12T00:00:00.000Z");
-const BKN_DATA_LASTMOD = new Date("2026-12-08T02:30:00.000Z");
+const BKN_DATA_LASTMOD = new Date("2026-12-11T05:30:00.000Z");
 const LEGAL_PAGES_LASTMOD = new Date("2026-12-01T00:00:00.000Z");
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {

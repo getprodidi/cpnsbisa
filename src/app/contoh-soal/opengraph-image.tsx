@@ -11,7 +11,7 @@ export default function ContohSoalHubOpenGraphImage() {
     headlineAccent: "TWK, TIU, TKP & SKB",
     description:
       "Kerjakan contoh soal pilihan lengkap dengan kunci jawaban, bobot skor TKP 1-5, dan pembahasan detail gratis tanpa login.",
-    pills: ["3.000+ Bank Soal", "Pembahasan Lengkap", "Gratis"],
+    pills: ["4.140+ Bank Soal", "Pembahasan Lengkap", "Gratis"],
     routeLabel: "cpnsbisa.com/contoh-soal",
     highlightLabel: "4 Subtes",
     highlightValue: "SKD + SKB",

@@ -150,7 +150,7 @@ type xmlURLEnt struct {
 
 const (
 	siteContentLastMod = "2026-12-12T00:00:00.000Z"
-	bknDataLastMod     = "2026-12-08T02:30:00.000Z"
+	bknDataLastMod     = "2026-12-11T05:30:00.000Z"
 	legalPagesLastMod  = "2026-12-01T00:00:00.000Z"
 )
 
