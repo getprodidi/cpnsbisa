@@ -72,8 +72,13 @@ function isMobileWorkbenchPath(pathname: string): boolean {
     pathname.startsWith("/banding-formasi") ||
     pathname.startsWith("/simulasi-ranking") ||
     pathname.startsWith("/calculator") ||
-    pathname.startsWith("/formasi-sepi") ||
+    pathname.startsWith("/formasi") ||
+    pathname.startsWith("/kuadran-emas") ||
+    pathname.startsWith("/statistik-formasi") ||
     pathname.startsWith("/peluang-jurusan") ||
+    pathname.startsWith("/kisi-kisi") ||
+    pathname.startsWith("/passing-grade") ||
+    pathname.startsWith("/contoh-soal") ||
     pathname.startsWith("/leaderboard")
   );
 }

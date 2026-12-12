@@ -38,28 +38,49 @@ export function LandingNavbar({ isLoggedIn, isAdmin }: LandingNavbarProps) {
 
   const navLinks = [
     { href: "/formasi", label: "Formasi 2026" },
-    { href: "/sprint-tiu", label: "Sprint TIU" },
-    { href: "/diagnostik", label: "Diagnostik 10m" },
-    { href: "/#alat-gratis", label: "Alat Gratis" },
+    { href: "/kuadran-emas", label: "Kuadran Emas" },
+    { href: "/cek-tms", label: "Berkas Anti-TMS" },
+    { href: "/contoh-soal", label: "Contoh Soal" },
     { href: "/kisi-kisi", label: "Kisi-kisi" },
-    { href: "/leaderboard", label: "Leaderboard" },
+    { href: "/#alat-gratis", label: "Semua Alat" },
   ];
 
-  const mobileQuickTools = [
-    { href: "/kuadran-emas", label: "Kuadran Emas: Peta Gaji vs Rasio" },
-    { href: "/passing-grade", label: "Passing Grade CPNS 2026 & Kalkulator" },
-    { href: "/contoh-soal", label: "Contoh Soal TWK, TIU, TKP & SKB" },
-    { href: "/cek-tms", label: "Cek Risiko TMS 60 Detik" },
-    { href: "/bedah-tiu", label: "Video Bedah TIU (12 Episode)" },
-    { href: "/latihan-matriks", label: "Simulator Matriks Figural 3x3" },
-    { href: "/simulasi-ranking", label: "Simulasi Ranking SKD 40% + SKB 60%" },
-    { href: "/formasi-sepi", label: "Radar Formasi Paling Sepi" },
-    { href: "/generator-surat", label: "Generator Surat Lamaran & 5 Poin" },
-    { href: "/banding-formasi", label: "Banding Formasi Head-to-Head" },
-    { href: "/alat-berkas", label: "Alat Berkas & Pasfoto SSCASN" },
-    { href: "/gaji-pns", label: "Kalkulator Gaji & Tukin PNS" },
-    { href: "/rencana-belajar", label: "Rencana Belajar 30/45/60 Hari" },
-    { href: "/ruang-belajar", label: "Ruang Mabar Grup (3-20 Org)" },
+  const mobilePhaseGroups = [
+    {
+      title: "1. Riset Formasi 2026",
+      items: [
+        { href: "/formasi", label: "Cari 28.683 Formasi" },
+        { href: "/kuadran-emas", label: "Peta Kuadran Emas 2D" },
+        { href: "/formasi-sepi", label: "Radar Formasi Sepi" },
+        { href: "/peluang-jurusan", label: "Peluang per Jurusan" },
+        { href: "/statistik-formasi", label: "Statistik & Top Gaji" },
+        { href: "/banding-formasi", label: "Bandingkan Formasi" },
+      ],
+    },
+    {
+      title: "2. Berkas SSCASN Anti-TMS",
+      items: [
+        { href: "/cek-tms", label: "Cek Risiko TMS 60 Detik" },
+        { href: "/generator-surat", label: "Generator Surat & 5 Poin" },
+        { href: "/alat-berkas", label: "Pasfoto, PDF & e-Meterai" },
+        { href: "/checklist", label: "Checklist Berkas 2026" },
+        { href: "/sanggah-administrasi", label: "Sanggah Administrasi TMS" },
+        { href: "/kartu-target", label: "Kartu Target PNG" },
+      ],
+    },
+    {
+      title: "3. Latihan CAT SKD & SKB",
+      items: [
+        { href: "/diagnostik", label: "Tes Diagnostik 10 Menit" },
+        { href: "/contoh-soal", label: "Contoh Soal & Pembahasan" },
+        { href: "/passing-grade", label: "Passing Grade & Kalkulator" },
+        { href: "/kisi-kisi", label: "68 Modul Kisi-kisi" },
+        { href: "/bedah-tiu", label: "Video Bedah TIU (12 Eps)" },
+        { href: "/latihan-matriks", label: "Simulator Matriks 3x3" },
+        { href: "/sprint-tiu", label: "Sprint TIU 60 Detik" },
+        { href: "/simulasi-ranking", label: "Simulasi Ranking 40/60" },
+      ],
+    },
   ];
 
   function isLinkActive(href: string) {
@@ -202,41 +223,31 @@ export function LandingNavbar({ isLoggedIn, isAdmin }: LandingNavbarProps) {
             />
             <div
               id="landing-mobile-menu"
-              className="md:hidden relative z-40 mt-3 p-2 rounded-2xl bg-[#FAF9F5] dark:bg-[#1B2320] border border-[#E5E3DB] dark:border-[#25302C] shadow-xl space-y-1 max-h-[calc(100dvh-5.5rem)] overflow-y-auto cpns-panel-enter"
+              className="md:hidden relative z-40 mt-3 p-3 rounded-2xl bg-[#FAF9F5] dark:bg-[#1B2320] border border-[#E5E3DB] dark:border-[#25302C] shadow-xl space-y-3 max-h-[calc(100dvh-5.5rem)] overflow-y-auto cpns-panel-enter"
             >
-            {navLinks.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                onClick={() => setOpen(false)}
-                className={`flex items-center min-h-[44px] px-3 rounded-lg text-sm font-semibold transition-colors ${
-                  isLinkActive(item.href)
-                    ? "bg-[#EBF3EF] dark:bg-[#172420] text-[#0F6855] dark:text-[#7FD9C8]"
-                    : "text-[#101A17] dark:text-[#F2F7F4] hover:bg-white dark:hover:bg-[#131917]"
-                }`}
-              >
-                {item.label}
-              </Link>
+            {mobilePhaseGroups.map((group) => (
+              <div key={group.title} className="space-y-1.5">
+                <p className="px-1 font-mono text-[11px] font-bold uppercase tracking-wider text-[#0F6855] dark:text-[#6EE0CC]">
+                  {group.title}
+                </p>
+                <div className="grid grid-cols-2 gap-1.5">
+                  {group.items.map((item) => (
+                    <Link
+                      key={item.href}
+                      href={item.href}
+                      onClick={() => setOpen(false)}
+                      className={`flex items-center min-h-[44px] px-2.5 py-1.5 rounded-xl text-xs font-semibold leading-snug transition-colors border ${
+                        isLinkActive(item.href)
+                          ? "bg-[#EBF3EF] dark:bg-[#172420] border-[#117560] dark:border-[#5EEAD4] text-[#0F6855] dark:text-[#7FD9C8]"
+                          : "bg-white dark:bg-[#131917] border-[#E5E3DB] dark:border-[#25302C] text-[#101A17] dark:text-[#F2F7F4] hover:border-[#117560]"
+                      }`}
+                    >
+                      {item.label}
+                    </Link>
+                  ))}
+                </div>
+              </div>
             ))}
-            <div className="pt-2 mt-1 border-t border-[#E5E3DB] dark:border-[#25302C] space-y-1">
-              <p className="px-3 pt-1 text-[11px] font-bold uppercase tracking-wider text-[#525E59] dark:text-[#9FB2AA]">
-                Alat &amp; Fitur Cepat
-              </p>
-              {mobileQuickTools.map((item) => (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  onClick={() => setOpen(false)}
-                  className={`flex items-center min-h-[44px] px-3 rounded-lg text-sm font-semibold transition-colors ${
-                    isLinkActive(item.href)
-                      ? "bg-[#EBF3EF] dark:bg-[#172420] text-[#0F6855] dark:text-[#7FD9C8]"
-                      : "text-[#101A17] dark:text-[#F2F7F4] hover:bg-white dark:hover:bg-[#131917]"
-                  }`}
-                >
-                  {item.label}
-                </Link>
-              ))}
-            </div>
             <div className="pt-2.5 mt-1 border-t border-[#E5E3DB] dark:border-[#25302C] grid grid-cols-2 gap-2">
               {isLoggedIn ? (
                 <EditorialCta

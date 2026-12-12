@@ -57,9 +57,9 @@ export function SscasnCountdownBar({
   return (
     <aside
       aria-label="Jadwal penutupan pendaftaran SSCASN 2026"
-      className="rounded-2xl bg-[#FFFDF7] dark:bg-[#131917] border border-[#DDD4BC] dark:border-[#2C3A35] px-4 py-3 sm:px-5 sm:py-3.5 flex flex-col lg:flex-row lg:items-center justify-between gap-3"
+      className="rounded-xl sm:rounded-2xl bg-[#FFFDF7] dark:bg-[#131917] border border-[#DDD4BC] dark:border-[#2C3A35] px-3.5 py-2.5 sm:px-5 sm:py-3 flex flex-col lg:flex-row lg:items-center justify-between gap-2.5 sm:gap-3"
     >
-      <div className="flex items-start sm:items-center gap-3 min-w-0">
+      <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
         <span
           className={`shrink-0 inline-flex items-center justify-center px-2.5 py-1 rounded-lg text-xs font-extrabold tabular-nums ${
             isClosed
@@ -77,9 +77,9 @@ export function SscasnCountdownBar({
           ) : (
             <>
               <p className="text-xs sm:text-sm font-bold text-[#101A17] dark:text-[#F2F7F4] leading-snug">
-                Batas akhir submit SSCASN 2026: 21 Desember 2026 pukul 23.59 WIB
+                Batas submit SSCASN 2026: 21 Des 2026 (23.59 WIB)
               </p>
-              <p className="text-[11px] sm:text-xs text-[#525E59] dark:text-[#9FB2AA] mt-0.5 tabular-nums">
+              <p className="hidden sm:block text-xs text-[#525E59] dark:text-[#9FB2AA] mt-0.5 tabular-nums">
                 {remaining
                   ? `Tersisa ${remaining.days} hari ${remaining.hours} jam. Pastikan syarat berkas dan target instansimu sudah aman sebelum klik akhiri pendaftaran.`
                   : "Pastikan syarat berkas dan target instansimu sudah aman sebelum klik akhiri pendaftaran."}
@@ -89,24 +89,24 @@ export function SscasnCountdownBar({
         </div>
       </div>
 
-      <div className="flex flex-wrap items-center gap-2 shrink-0">
+      <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2 shrink-0">
         <Link
           href="/checklist"
-          className="inline-flex items-center justify-center min-h-[44px] px-3.5 rounded-xl bg-white hover:bg-[#F3F2EC] dark:bg-[#192220] dark:hover:bg-[#202C29] border border-[#DDDAD0] dark:border-[#2C3A35] text-xs font-bold text-[#101A17] dark:text-[#F2F7F4] transition-colors cursor-pointer"
+          className="inline-flex items-center justify-center min-h-[44px] px-3 sm:px-3.5 rounded-xl bg-white hover:bg-[#F3F2EC] dark:bg-[#192220] dark:hover:bg-[#202C29] border border-[#DDDAD0] dark:border-[#2C3A35] text-xs font-bold text-[#101A17] dark:text-[#F2F7F4] transition-colors cursor-pointer"
         >
           Checklist Berkas
         </Link>
         {isLoggedIn ? (
           <Link
             href="/dashboard"
-            className="inline-flex items-center justify-center min-h-[44px] px-3.5 rounded-xl bg-[#117560] hover:bg-[#0D5D4C] dark:bg-[#5EEAD4] dark:hover:bg-[#34D8C1] text-white dark:text-[#0C100F] text-xs font-bold transition-colors cursor-pointer"
+            className="inline-flex items-center justify-center min-h-[44px] px-3 sm:px-3.5 rounded-xl bg-[#117560] hover:bg-[#0D5D4C] dark:bg-[#5EEAD4] dark:hover:bg-[#34D8C1] text-white dark:text-[#0C100F] text-xs font-bold transition-colors cursor-pointer"
           >
-            Buka Dashboard Target
+            Dashboard Target
           </Link>
         ) : (
           <a
             href={googleHref}
-            className="inline-flex items-center justify-center gap-2 min-h-[44px] px-3.5 rounded-xl bg-[#117560] hover:bg-[#0D5D4C] dark:bg-[#5EEAD4] dark:hover:bg-[#34D8C1] text-white dark:text-[#0C100F] text-xs font-bold transition-colors cursor-pointer"
+            className="inline-flex items-center justify-center gap-1.5 sm:gap-2 min-h-[44px] px-3 sm:px-3.5 rounded-xl bg-[#117560] hover:bg-[#0D5D4C] dark:bg-[#5EEAD4] dark:hover:bg-[#34D8C1] text-white dark:text-[#0C100F] text-xs font-bold transition-colors cursor-pointer"
           >
             <svg className="w-4 h-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
               <path
@@ -114,7 +114,7 @@ export function SscasnCountdownBar({
                 d="M12.24 10.285V14.4h6.806c-.275 1.765-2.056 5.174-6.806 5.174-4.095 0-7.439-3.389-7.439-7.574s3.345-7.574 7.439-7.574c2.33 0 3.891.989 4.785 1.849l3.254-3.138C18.189 1.186 15.479 0 12.24 0c-6.635 0-12 5.365-12 12s5.365 12 12 12c6.926 0 11.52-4.869 11.52-11.726 0-.788-.085-1.39-.189-1.989H12.24z"
               />
             </svg>
-            <span>Simpan Target via Google</span>
+            <span className="truncate">Simpan via Google</span>
           </a>
         )}
       </div>

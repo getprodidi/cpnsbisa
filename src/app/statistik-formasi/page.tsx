@@ -6,6 +6,7 @@ import { getSessionUser } from "@/lib/auth";
 import { getCasnEvents, getCasnFormasiStats } from "@/lib/casn-formasi";
 import { LandingNavbar } from "@/components/LandingNavbar";
 import { AppShell } from "@/components/AppShell";
+import { FormasiHubTabs } from "@/components/FormasiHubTabs";
 import { InstansiLogo } from "@/components/InstansiLogo";
 import { BknPelamarBoard } from "@/components/BknPelamarBoard";
 import { GoogleOneClickBanner } from "@/components/GoogleOneClickBanner";
@@ -343,40 +344,19 @@ export default async function StatistikFormasiPage({
   if (user) {
     return (
       <AppShell user={user} mode="member" title="Statistik & Top Gaji">
-        <div className="space-y-5">
-          <section className="rounded-2xl bg-[#EBF3EF] dark:bg-[#172420] text-[#101A17] dark:text-[#F2F7F4] border border-[#C6DED4] dark:border-[#2A423A] p-5 sm:p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-            <div className="space-y-1.5">
-              <p className="text-xs font-semibold text-[#0F6855] dark:text-[#7FD9C8]">
-                Analitik live BKN 2026
-              </p>
-              <h2 className="font-editorial text-xl sm:text-2xl font-bold tracking-[-0.015em]">
-                Statistik Formasi, Top Gaji &amp; Jurusan Terbanyak 2026
-              </h2>
-              <p className="text-xs sm:text-sm text-[#3B4A45] dark:text-[#B3C3BC] max-w-2xl">
-                Ringkasan {fmtNum(stats.totalFormasi)} formasi dan {fmtNum(stats.totalKebutuhan)}{" "}
-                kebutuhan kuota untuk strategi pemilihan instansi dan jabatan.
-              </p>
-            </div>
-            <div className="flex flex-wrap gap-2 shrink-0">
-              <Link
-                href="/kuadran-emas"
-                className="inline-flex items-center justify-center min-h-[44px] px-4 rounded-xl bg-[#117560] hover:bg-[#0D5D4C] dark:bg-[#5EEAD4] dark:hover:bg-[#34D8C1] text-white dark:text-[#0C100F] text-xs font-semibold transition-colors"
-              >
-                Peta Kuadran Emas 2D
-              </Link>
-              <Link
-                href="/formasi"
-                className="inline-flex items-center justify-center min-h-[44px] px-4 rounded-xl bg-white dark:bg-[#131917] hover:bg-[#F3F2EC] dark:hover:bg-[#1B2320] border border-[#DDDAD0] dark:border-[#25302C] text-[#101A17] dark:text-[#F2F7F4] text-xs font-semibold transition-colors"
-              >
-                Cari Formasi
-              </Link>
-              <Link
-                href="/checklist"
-                className="inline-flex items-center justify-center min-h-[44px] px-4 rounded-xl bg-white dark:bg-[#131917] hover:bg-[#F3F2EC] dark:hover:bg-[#1B2320] border border-[#DDDAD0] dark:border-[#25302C] text-[#101A17] dark:text-[#F2F7F4] text-xs font-semibold transition-colors"
-              >
-                Checklist Berkas
-              </Link>
-            </div>
+        <div className="space-y-4">
+          <FormasiHubTabs />
+          <section className="rounded-2xl bg-[#EBF3EF] dark:bg-[#172420] text-[#101A17] dark:text-[#F2F7F4] border border-[#C6DED4] dark:border-[#2A423A] p-4 sm:p-5 space-y-1">
+            <p className="text-xs font-semibold text-[#0F6855] dark:text-[#7FD9C8]">
+              Analitik live BKN 2026
+            </p>
+            <h2 className="font-editorial text-lg sm:text-2xl font-bold tracking-[-0.015em]">
+              Statistik Formasi, Top Gaji &amp; Jurusan Terbanyak 2026
+            </h2>
+            <p className="hidden sm:block text-sm text-[#3B4A45] dark:text-[#B3C3BC] max-w-2xl">
+              Ringkasan {fmtNum(stats.totalFormasi)} formasi dan {fmtNum(stats.totalKebutuhan)}{" "}
+              kebutuhan kuota untuk strategi pemilihan instansi dan jabatan.
+            </p>
           </section>
           {statsBody}
         </div>
@@ -403,45 +383,24 @@ export default async function StatistikFormasiPage({
       />
       <LandingNavbar isLoggedIn={false} isAdmin={false} />
       <section className="bg-[#FCFBF8] dark:bg-[#101514] border-b border-[#E5E3DB] dark:border-[#25302C]">
-        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-7 sm:py-10">
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5">
-            <div className="max-w-3xl space-y-2.5">
-              <p className="text-xs font-semibold text-[#0F6855] dark:text-[#6EE0CC]">
-                Analitik publik CASN 2026 • Data live BKN
-              </p>
-              <h1 className="font-editorial text-3xl sm:text-[42px] font-bold tracking-[-0.02em] leading-[1.12] text-[#101A17] dark:text-[#F2F7F4]">
-                Statistik Formasi, Top Gaji &amp; Jurusan Terbanyak 2026
-              </h1>
-              <p className="text-[15.5px] sm:text-base text-[#3B4A45] dark:text-[#B3C3BC] leading-[1.72] max-w-[60ch]">
-                Ringkasan data {fmtNum(stats.totalFormasi)} formasi dan {fmtNum(stats.totalKebutuhan)}{" "}
-                kebutuhan kuota untuk membantu kamu menentukan strategi pemilihan instansi dan jabatan.
-              </p>
-            </div>
-            <div className="flex flex-wrap gap-2.5 shrink-0">
-              <Link
-                href="/kuadran-emas"
-                className="inline-flex items-center justify-center min-h-[44px] px-5 rounded-xl bg-[#117560] hover:bg-[#0D5D4C] dark:bg-[#5EEAD4] dark:hover:bg-[#34D8C1] text-white dark:text-[#0C100F] text-sm font-semibold transition-colors"
-              >
-                Peta Kuadran Emas 2D
-              </Link>
-              <Link
-                href="/formasi"
-                className="inline-flex items-center justify-center min-h-[44px] px-5 rounded-xl bg-white hover:bg-[#F3F2EC] dark:bg-[#131917] dark:hover:bg-[#1B2320] text-[#101A17] dark:text-[#F2F7F4] text-sm font-semibold border border-[#DDDAD0] dark:border-[#25302C] transition-colors"
-              >
-                Cari &amp; Bandingkan Formasi
-              </Link>
-              <Link
-                href="/checklist"
-                className="inline-flex items-center justify-center min-h-[44px] px-5 rounded-xl bg-white hover:bg-[#F3F2EC] dark:bg-[#131917] dark:hover:bg-[#1B2320] text-[#101A17] dark:text-[#F2F7F4] text-sm font-semibold border border-[#DDDAD0] dark:border-[#25302C] transition-colors"
-              >
-                Checklist Berkas
-              </Link>
-            </div>
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-7 space-y-3">
+          <div className="max-w-3xl space-y-1.5">
+            <p className="text-xs font-semibold text-[#0F6855] dark:text-[#6EE0CC]">
+              Analitik publik CASN 2026 • Data live BKN
+            </p>
+            <h1 className="font-editorial text-2xl sm:text-[38px] font-bold tracking-[-0.02em] leading-[1.12] text-[#101A17] dark:text-[#F2F7F4]">
+              Statistik Formasi, Top Gaji &amp; Jurusan Terbanyak 2026
+            </h1>
+            <p className="hidden sm:block text-sm sm:text-[15px] text-[#3B4A45] dark:text-[#B3C3BC] leading-relaxed max-w-[60ch]">
+              Ringkasan data {fmtNum(stats.totalFormasi)} formasi dan {fmtNum(stats.totalKebutuhan)}{" "}
+              kebutuhan kuota untuk membantu kamu menentukan strategi pemilihan instansi dan jabatan.
+            </p>
           </div>
+          <FormasiHubTabs />
         </div>
       </section>
 
-      <main id="main-content" className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-6 pb-14">
+      <main id="main-content" className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-6 pb-14">
         {statsBody}
       </main>
       <SiteFooter />

@@ -4,6 +4,7 @@ import { buildPublicMetadata } from "@/lib/seo-meta";
 import { getSessionUser } from "@/lib/auth";
 import { AppShell } from "@/components/AppShell";
 import { LandingNavbar } from "@/components/LandingNavbar";
+import { FormasiHubTabs } from "@/components/FormasiHubTabs";
 import { SiteFooter } from "@/components/SiteFooter";
 import { JsonLd, buildBreadcrumbJsonLd, buildWebAppJsonLd } from "@/components/JsonLd";
 import BandingFormasiClient from "./BandingFormasiClient";
@@ -66,7 +67,10 @@ export default async function BandingFormasiPage({ searchParams }: PageProps) {
   if (user) {
     return (
       <AppShell user={user} mode="member" title="Banding Formasi">
-        <div className="max-w-6xl mx-auto">{content}</div>
+        <div className="max-w-6xl mx-auto space-y-4">
+          <FormasiHubTabs />
+          {content}
+        </div>
       </AppShell>
     );
   }
@@ -90,7 +94,8 @@ export default async function BandingFormasiPage({ searchParams }: PageProps) {
         ]}
       />
       <LandingNavbar isLoggedIn={false} isAdmin={false} />
-      <main id="main-content" className="max-w-6xl mx-auto px-4 sm:px-6 pt-8 pb-16">
+      <main id="main-content" className="max-w-6xl mx-auto px-4 sm:px-6 pt-4 sm:pt-6 pb-16 space-y-4">
+        <FormasiHubTabs />
         {content}
       </main>
       <SiteFooter />

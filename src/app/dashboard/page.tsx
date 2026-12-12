@@ -14,6 +14,7 @@ import {
   IconBook,
   IconCalculator,
   IconCalendar,
+  IconChart,
   IconChat,
   IconCheckCircle,
   IconDuel,
@@ -234,6 +235,269 @@ export default async function MemberDashboardPage() {
     activeDaysCount: activities.length,
     arenaParticipationCount: duelCount + studyRoomCount,
   });
+
+  const isNewMember = submittedAttempts.length === 0 && !activeResumableAttempt;
+
+  const kpiStatsSection = (
+    <section aria-label="Ringkasan statistik belajar" className="grid grid-cols-2 xl:grid-cols-4 gap-3 sm:gap-4">
+      <div className="bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] shadow-[var(--shadow-border)] rounded-xl p-4 space-y-1.5">
+        <div className="flex items-center justify-between gap-2">
+          <p className="text-xs font-medium text-[#525E59] dark:text-[#9FB2AA] truncate">
+            Rata-rata SKD
+          </p>
+          <IconExam aria-hidden="true" className="w-4 h-4 text-[#525E59] dark:text-[#9FB2AA] shrink-0" />
+        </div>
+        <p className="text-2xl sm:text-[26px] font-extrabold tracking-tight tabular-nums text-[#101A17] dark:text-[#F2F7F4]">
+          {avgSkd !== null ? avgSkd : "-"}
+        </p>
+        <p className="text-xs text-[#525E59] dark:text-[#9FB2AA] tabular-nums truncate">
+          {skdAttempts.length} sesi SKD selesai
+        </p>
+      </div>
+
+      <div className="bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] shadow-[var(--shadow-border)] rounded-xl p-4 space-y-1.5">
+        <div className="flex items-center justify-between gap-2">
+          <p className="text-xs font-medium text-[#525E59] dark:text-[#9FB2AA] truncate">
+            Tryout Selesai
+          </p>
+          <IconCheckCircle aria-hidden="true" className="w-4 h-4 text-[#525E59] dark:text-[#9FB2AA] shrink-0" />
+        </div>
+        <p className="text-2xl sm:text-[26px] font-extrabold tracking-tight tabular-nums text-[#101A17] dark:text-[#F2F7F4]">
+          {submittedAttempts.length}
+        </p>
+        <p className="text-xs text-[#525E59] dark:text-[#9FB2AA] tabular-nums truncate">
+          {passedCount} kali lulus PG ({passRate}%)
+        </p>
+      </div>
+
+      <div className="bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] shadow-[var(--shadow-border)] rounded-xl p-4 space-y-1.5">
+        <div className="flex items-center justify-between gap-2">
+          <p className="text-xs font-medium text-[#525E59] dark:text-[#9FB2AA] truncate">
+            Materi Terbaca
+          </p>
+          <IconBook aria-hidden="true" className="w-4 h-4 text-[#525E59] dark:text-[#9FB2AA] shrink-0" />
+        </div>
+        <p className="text-2xl sm:text-[26px] font-extrabold tracking-tight tabular-nums text-[#101A17] dark:text-[#F2F7F4]">
+          {completedMaterials}/{totalMaterials}
+        </p>
+        <p className="text-xs text-[#525E59] dark:text-[#9FB2AA] tabular-nums truncate">
+          {materialPct}% modul selesai
+        </p>
+      </div>
+
+      <Link
+        href="/bookmarks"
+        className="group cpns-card-interactive bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] hover:border-[#117560] rounded-xl p-4 space-y-1.5 active:scale-[0.96]"
+      >
+        <div className="flex items-center justify-between gap-2">
+          <p className="text-xs font-medium text-[#525E59] dark:text-[#9FB2AA] truncate">
+            Soal Tersimpan
+          </p>
+          <IconBookmark aria-hidden="true" className="w-4 h-4 text-[#525E59] dark:text-[#9FB2AA] group-hover:text-[#117560] dark:group-hover:text-[#5EEAD4] shrink-0 transition-colors" />
+        </div>
+        <p className="text-2xl sm:text-[26px] font-extrabold tracking-tight tabular-nums text-[#101A17] dark:text-[#F2F7F4]">
+          {bookmarkCount}
+        </p>
+        <p className="text-xs text-[#0F6855] dark:text-[#5EEAD4] font-medium truncate">
+          Review soal bookmark
+        </p>
+      </Link>
+    </section>
+  );
+
+  const quickAccessSection = (
+    <section className="bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] shadow-[var(--shadow-border)] rounded-2xl p-4 sm:p-5 space-y-3.5">
+      <div className="flex items-center justify-between gap-2">
+        <h3 className="font-bold text-base text-[#101A17] dark:text-[#F2F7F4]">
+          Akses Cepat 2026
+        </h3>
+        <span className="font-mono text-[11px] text-[#525E59] dark:text-[#8CA098]">
+          8 alat populer
+        </span>
+      </div>
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+        {[
+          { href: "/kuadran-emas", label: "Kuadran Emas", icon: <IconChart className="w-5 h-5" /> },
+          { href: "/formasi", label: "Cari Formasi", icon: <IconSearch className="w-5 h-5" /> },
+          { href: "/cek-tms", label: "Cek TMS 60d", icon: <IconBookmark className="w-5 h-5" /> },
+          { href: "/generator-surat", label: "Surat CPNS", icon: <IconBook className="w-5 h-5" /> },
+          { href: "/alat-berkas?tab=emeterai", label: "Cek e-Meterai", icon: <IconUpload className="w-5 h-5" /> },
+          { href: "/tryout-akbar", label: "Tryout Akbar", icon: <IconTrophy className="w-5 h-5" /> },
+          { href: "/kartu-target", label: "Kartu Target", icon: <IconTarget className="w-5 h-5" /> },
+          { href: "/calculator", label: "Simulasi 3x", icon: <IconCalculator className="w-5 h-5" /> },
+        ].map((tile) => (
+          <Link
+            key={tile.href}
+            href={tile.href}
+            className="group cpns-card-interactive p-3 rounded-xl bg-[#FAF9F5] dark:bg-[#1B2320] hover:border-[#117560] border border-[#E5E3DB] dark:border-[#25302C] flex flex-col items-center justify-center gap-2 text-center min-h-[82px] active:scale-[0.96]"
+          >
+            <span className="icon-squircle-emerald !rounded-lg w-9 h-9 transition-transform duration-150 ease-out group-hover:-translate-y-0.5">
+              {tile.icon}
+            </span>
+            <span className="text-xs font-semibold text-[#101A17] dark:text-[#F2F7F4]">
+              {tile.label}
+            </span>
+          </Link>
+        ))}
+      </div>
+    </section>
+  );
+
+  const recommendedMaterialsSection = (
+    <section className="bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] shadow-[var(--shadow-border)] rounded-2xl p-4 sm:p-5 space-y-3.5">
+      <div className="flex items-center justify-between gap-2">
+        <h3 className="font-bold text-base text-[#101A17] dark:text-[#F2F7F4]">
+          Rekomendasi Materi
+        </h3>
+        <Link
+          href="/materials"
+          className="inline-flex items-center min-h-[44px] px-2 text-xs font-semibold text-[#117560] dark:text-[#5EEAD4] hover:underline"
+        >
+          Semua Materi
+        </Link>
+      </div>
+
+      {unreadMaterials.length === 0 ? (
+        <div className="p-4 rounded-xl bg-[#DCFCE7] dark:bg-green-950/40 text-sm font-semibold text-[#15803D] dark:text-[#4ADE80]">
+          Semua modul rangkuman sudah kamu selesaikan. Fokus pertajam kecepatan di Simulasi CAT!
+        </div>
+      ) : (
+        <ul className="space-y-2.5">
+          {unreadMaterials.map((m) => (
+            <li key={m.id}>
+              <Link
+                href={`/materials/${m.slug}`}
+                className="group cpns-card-interactive flex items-start gap-3 p-3 rounded-xl bg-[#FAF9F5] dark:bg-[#1B2320] hover:border-[#117560] border border-[#E5E3DB] dark:border-[#25302C] active:scale-[0.96]"
+              >
+                <span className="w-9 h-9 rounded-lg bg-[#EBF3EF] dark:bg-[#172420] text-[#0F6855] dark:text-[#5EEAD4] font-mono font-bold text-xs flex items-center justify-center shrink-0">
+                  {m.topic.subtest.code}
+                </span>
+                <div className="min-w-0 flex-1">
+                  <p className="text-sm font-bold leading-snug text-[#101A17] dark:text-[#F2F7F4] group-hover:text-[#0F6855] dark:group-hover:text-[#5EEAD4] transition-colors">
+                    {m.title}
+                  </p>
+                  <p className="text-xs text-[#525E59] dark:text-[#9FB2AA] mt-0.5 line-clamp-2">
+                    {m.summary}
+                  </p>
+                  <p className="font-mono text-[11px] font-semibold text-[#0F6855] dark:text-[#5EEAD4] tabular-nums mt-1">
+                    Estimasi baca {m.estimatedReadMin} menit
+                  </p>
+                </div>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      )}
+    </section>
+  );
+
+  const passRateSection = (
+    <section className="bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] shadow-[var(--shadow-border)] rounded-2xl p-4 sm:p-5 space-y-4">
+      <div className="flex items-center justify-between">
+        <h3 className="font-bold text-base text-[#101A17] dark:text-[#F2F7F4]">
+          Tingkat Kelulusan PG
+        </h3>
+        <Link
+          href="/progress"
+          className="inline-flex items-center min-h-[44px] px-2 text-xs font-semibold text-[#117560] dark:text-[#5EEAD4] hover:underline"
+        >
+          Detail
+        </Link>
+      </div>
+      <div className="flex items-center gap-5">
+        <div className="relative w-24 h-24 sm:w-28 sm:h-28 shrink-0">
+          <svg viewBox="0 0 100 100" className="w-full h-full -rotate-90" aria-hidden="true">
+            <circle
+              cx="50"
+              cy="50"
+              r={donutRadius}
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="10"
+              className="text-[#E5E3DB] dark:text-[#25302C]"
+            />
+            <circle
+              cx="50"
+              cy="50"
+              r={donutRadius}
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="10"
+              strokeLinecap="round"
+              strokeDasharray={donutCircumference}
+              strokeDashoffset={donutOffset}
+              className="text-[#117560] dark:text-[#5EEAD4]"
+            />
+          </svg>
+          <div className="absolute inset-0 flex flex-col items-center justify-center">
+            <span className="text-xl font-extrabold tabular-nums">{passRate}%</span>
+            <span className="text-[10px] text-[#525E59] dark:text-[#9FB2AA]">Lulus PG</span>
+          </div>
+        </div>
+
+        <div className="flex-1 space-y-2.5 text-xs">
+          {(["TWK", "TIU", "TKP", "SKB"] as const).map((code) => {
+            const st = subtestTotals[code];
+            const pct = st && st.max > 0 ? Math.round((st.earned / st.max) * 100) : null;
+            return (
+              <div key={code} className="space-y-1">
+                <div className="flex items-center justify-between">
+                  <span className="font-mono font-bold text-[#101A17] dark:text-[#F2F7F4]">
+                    {code}
+                  </span>
+                  <span className="tabular-nums text-[#525E59] dark:text-[#9FB2AA] font-medium">
+                    {pct !== null ? `${pct}% akurasi` : "Belum dites"}
+                  </span>
+                </div>
+                <div className="h-1.5 rounded-full bg-[#F3F2EC] dark:bg-[#1B2320] overflow-hidden">
+                  <div
+                    className="h-full rounded-full bg-[#117560] dark:bg-[#5EEAD4] transition-[width] duration-300 ease-out"
+                    style={{ width: `${pct !== null ? Math.max(6, pct) : 0}%` }}
+                  />
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+  );
+
+  const consistencySection = (
+    <section className="bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] shadow-[var(--shadow-border)] rounded-2xl p-4 sm:p-5 space-y-3.5">
+      <div className="flex items-center justify-between gap-2">
+        <div>
+          <h3 className="font-bold text-base text-[#101A17] dark:text-[#F2F7F4]">
+            Konsistensi 14 Hari
+          </h3>
+          <p className="text-[11px] text-[#525E59] dark:text-[#9FB2AA] tabular-nums">
+            {active14Count}/14 hari aktif ({active14Pct}% konsisten)
+          </p>
+        </div>
+        <span className="px-2.5 py-1 rounded-lg bg-[#EBF3EF] dark:bg-[#172420] text-xs font-bold font-mono text-[#0F6855] dark:text-[#5EEAD4] tabular-nums shrink-0">
+          {activities.length} hari total
+        </span>
+      </div>
+      <div className="grid grid-cols-7 gap-1.5">
+        {last14Days.map((d) => (
+          <div
+            key={d.iso}
+            aria-label={`${d.iso}: ${d.active ? "Aktif belajar" : "Belum ada aktivitas"}`}
+            title={`${d.iso}: ${d.active ? "Aktif belajar" : "Belum ada aktivitas"}`}
+            className={`relative h-9 rounded-lg flex flex-col items-center justify-center text-xs font-bold tabular-nums border ${
+              d.active
+                ? "bg-[#117560] border-[#117560] text-white"
+                : d.isToday
+                  ? "border-2 border-dashed border-[#117560] text-[#117560] dark:text-[#5EEAD4] bg-[#EBF3EF] dark:bg-[#172420]"
+                  : "bg-[#F3F2EC] dark:bg-[#1B2320] border-[#E5E3DB] dark:border-[#25302C] text-[#525E59] dark:text-[#9FB2AA]"
+            }`}
+          >
+            <span>{d.dayNum}</span>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
 
   return (
     <AppShell user={user} mode="member" title="Dashboard Peserta">
@@ -732,454 +996,244 @@ export default async function MemberDashboardPage() {
           </div>
         </section>
 
-        <section aria-label="Ringkasan statistik belajar" className="grid grid-cols-2 xl:grid-cols-4 gap-3 sm:gap-4">
-          <div className="bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] shadow-[var(--shadow-border)] rounded-xl p-4 space-y-1.5">
-            <div className="flex items-center justify-between gap-2">
-              <p className="text-xs font-medium text-[#525E59] dark:text-[#9FB2AA] truncate">
-                Rata-rata SKD
-              </p>
-              <IconExam aria-hidden="true" className="w-4 h-4 text-[#525E59] dark:text-[#9FB2AA] shrink-0" />
+        {isNewMember ? (
+          <>
+            {/* Focused 2-column action row for new members (no empty charts above the fold) */}
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5 items-start">
+              <div className="lg:col-span-7">{quickAccessSection}</div>
+              <div className="lg:col-span-5">{recommendedMaterialsSection}</div>
             </div>
-            <p className="text-2xl sm:text-[26px] font-extrabold tracking-tight tabular-nums text-[#101A17] dark:text-[#F2F7F4]">
-              {avgSkd !== null ? avgSkd : "-"}
-            </p>
-            <p className="text-xs text-[#525E59] dark:text-[#9FB2AA] tabular-nums truncate">
-              {skdAttempts.length} sesi SKD selesai
-            </p>
-          </div>
 
-          <div className="bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] shadow-[var(--shadow-border)] rounded-xl p-4 space-y-1.5">
-            <div className="flex items-center justify-between gap-2">
-              <p className="text-xs font-medium text-[#525E59] dark:text-[#9FB2AA] truncate">
-                Tryout Selesai
-              </p>
-              <IconCheckCircle aria-hidden="true" className="w-4 h-4 text-[#525E59] dark:text-[#9FB2AA] shrink-0" />
-            </div>
-            <p className="text-2xl sm:text-[26px] font-extrabold tracking-tight tabular-nums text-[#101A17] dark:text-[#F2F7F4]">
-              {submittedAttempts.length}
-            </p>
-            <p className="text-xs text-[#525E59] dark:text-[#9FB2AA] tabular-nums truncate">
-              {passedCount} kali lulus PG ({passRate}%)
-            </p>
-          </div>
-
-          <div className="bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] shadow-[var(--shadow-border)] rounded-xl p-4 space-y-1.5">
-            <div className="flex items-center justify-between gap-2">
-              <p className="text-xs font-medium text-[#525E59] dark:text-[#9FB2AA] truncate">
-                Materi Terbaca
-              </p>
-              <IconBook aria-hidden="true" className="w-4 h-4 text-[#525E59] dark:text-[#9FB2AA] shrink-0" />
-            </div>
-            <p className="text-2xl sm:text-[26px] font-extrabold tracking-tight tabular-nums text-[#101A17] dark:text-[#F2F7F4]">
-              {completedMaterials}/{totalMaterials}
-            </p>
-            <p className="text-xs text-[#525E59] dark:text-[#9FB2AA] tabular-nums truncate">
-              {materialPct}% modul selesai
-            </p>
-          </div>
-
-          <Link
-            href="/bookmarks"
-            className="group cpns-card-interactive bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] hover:border-[#117560] rounded-xl p-4 space-y-1.5 active:scale-[0.96]"
-          >
-            <div className="flex items-center justify-between gap-2">
-              <p className="text-xs font-medium text-[#525E59] dark:text-[#9FB2AA] truncate">
-                Soal Tersimpan
-              </p>
-              <IconBookmark aria-hidden="true" className="w-4 h-4 text-[#525E59] dark:text-[#9FB2AA] group-hover:text-[#117560] dark:group-hover:text-[#5EEAD4] shrink-0 transition-colors" />
-            </div>
-            <p className="text-2xl sm:text-[26px] font-extrabold tracking-tight tabular-nums text-[#101A17] dark:text-[#F2F7F4]">
-              {bookmarkCount}
-            </p>
-            <p className="text-xs text-[#0F6855] dark:text-[#5EEAD4] font-medium truncate">
-              Review soal bookmark
-            </p>
-          </Link>
-        </section>
-
-        {/* Main 2-Column Workspace (7/5): Recent Attempts + Quick Tools | Study Queue + PG Mastery + 14-Day Matrix */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5 items-start">
-          {/* Left Column (7 cols) */}
-          <div className="lg:col-span-7 space-y-4 sm:space-y-5">
-            {/* Recent Tryout Attempts */}
-            <section className="bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] shadow-[var(--shadow-border)] rounded-2xl p-4 sm:p-5 space-y-3.5 sm:space-y-4">
-              <div className="flex items-center justify-between gap-2">
-                <div>
-                  <h3 className="font-bold text-base text-[#101A17] dark:text-[#F2F7F4]">
-                    Hasil Tryout Terakhir
-                  </h3>
-                  <p className="text-xs text-[#525E59] dark:text-[#9FB2AA]">
-                    5 riwayat simulasi CAT terbaru
+            <details className="group rounded-2xl bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] shadow-[var(--shadow-border)]">
+              <summary className="list-none cursor-pointer min-h-[52px] px-4 sm:px-5 py-3 flex items-center justify-between gap-3 text-sm font-bold text-[#101A17] dark:text-[#F2F7F4] hover:bg-[#FAF9F5] dark:hover:bg-[#17201D] rounded-2xl transition-colors">
+                <div className="min-w-0">
+                  <span>Statistik Nilai, Konsistensi &amp; 8 Lencana Pejuang</span>
+                  <p className="text-xs font-normal text-[#525E59] dark:text-[#9FB2AA]">
+                    Otomatis terisi penuh setelah kamu menyelesaikan latihan CAT pertama.
                   </p>
                 </div>
-                <Link
-                  href="/progress"
-                  className="inline-flex items-center min-h-[44px] px-2 text-xs font-semibold text-[#117560] dark:text-[#5EEAD4] hover:underline shrink-0"
-                >
-                  Lihat Semua
-                </Link>
-              </div>
-
-              {attempts.length === 0 ? (
-                <div className="p-5 sm:p-6 rounded-xl bg-[#FAF9F5] dark:bg-[#0C100F] border border-[#E5E3DB] dark:border-[#25302C] text-center space-y-3">
-                  <p className="text-sm font-semibold">Belum ada riwayat simulasi CAT.</p>
-                  <p className="text-xs text-[#525E59] dark:text-[#9FB2AA]">
-                    Mulai dari Tryout SKD Terpadu untuk mengukur kesiapan TWK, TIU, dan TKP kamu.
-                  </p>
-                  <EditorialCta href="/tryouts/skd" variant="primary" size="md" mobileFullWidth>
-                    Mulai Tryout Pertama
-                  </EditorialCta>
-                </div>
-              ) : (
-                <>
-                  {/* Mobile Stacked Cards (< sm) */}
-                  <ul className="sm:hidden space-y-2.5">
-                    {attempts.slice(0, 5).map((att) => {
-                      const isClosed =
-                        att.status === "CANCELLED" || (att.status === "IN_PROGRESS" && att.strictMode);
-                      return (
-                        <li
-                          key={att.id}
-                          className="rounded-xl bg-[#FAF9F5] dark:bg-[#0C100F] border border-[#E5E3DB] dark:border-[#25302C] p-3.5 space-y-2.5"
-                        >
-                          <div className="space-y-0.5">
-                            <p className="font-bold text-sm text-[#101A17] dark:text-white leading-snug">
-                              {att.package.title}
-                            </p>
-                            <p className="text-xs text-[#525E59] dark:text-[#9FB2AA] tabular-nums">
-                              Percobaan #{att.attemptNumber} •{" "}
-                              {new Date(att.startedAt).toLocaleDateString("id-ID", {
-                                day: "2-digit",
-                                month: "short",
-                                year: "numeric",
-                              })}
-                            </p>
-                          </div>
-
-                          <div className="flex items-center justify-between gap-2 pt-2 border-t border-[#E5E3DB] dark:border-[#25302C]">
-                            <div className="flex items-center gap-2 min-w-0">
-                              {isClosed ? (
-                                <span className="inline-block px-2 py-0.5 rounded-md bg-[#F3F2EC] dark:bg-[#1B2320] text-[#3B4A45] dark:text-[#D8E2DD] text-xs font-bold">
-                                  Tidak Selesai
-                                </span>
-                              ) : att.status === "IN_PROGRESS" ? (
-                                <span className="inline-block px-2 py-0.5 rounded-md bg-[#FEF3C7] dark:bg-amber-950/60 text-[#92400E] dark:text-[#FACC15] text-xs font-bold">
-                                  Berlangsung
-                                </span>
-                              ) : att.isPassed ? (
-                                <span className="inline-block px-2 py-0.5 rounded-md bg-[#DCFCE7] dark:bg-green-950/50 text-[#15803D] dark:text-[#4ADE80] text-xs font-bold">
-                                  Lulus PG
-                                </span>
-                              ) : (
-                                <span className="inline-block px-2 py-0.5 rounded-md bg-[#FEE2E2] dark:bg-red-950/50 text-[#B91C1C] dark:text-[#F87171] text-xs font-bold">
-                                  Belum PG
-                                </span>
-                              )}
-                              {att.status === "SUBMITTED" && (
-                                <span className="text-sm font-extrabold tabular-nums text-[#101A17] dark:text-white">
-                                  Skor {att.totalScore}
-                                </span>
-                              )}
-                            </div>
-
-                            {isClosed ? (
-                              <span className="text-xs font-medium text-[#525E59] dark:text-[#9FB2AA] px-2">
-                                Ditutup
-                              </span>
-                            ) : att.status === "IN_PROGRESS" ? (
-                              <Link
-                                href={`/exam/${att.id}`}
-                                className="inline-flex items-center justify-center min-h-[44px] px-3.5 rounded-lg bg-[#B45309] hover:bg-[#92400E] text-white text-xs font-bold transition-[transform,background-color] duration-150 ease-out active:scale-[0.96] shrink-0"
-                              >
-                                Lanjutkan
-                              </Link>
-                            ) : (
-                              <Link
-                                href={`/history/${att.id}/review`}
-                                className="inline-flex items-center justify-center min-h-[44px] px-3.5 rounded-lg bg-[#EBF3EF] dark:bg-[#172420] hover:bg-[#D4ECE5] dark:hover:bg-[#153830] text-[#0F6855] dark:text-[#5EEAD4] text-xs font-bold transition-[transform,background-color] duration-150 ease-out active:scale-[0.96] shrink-0"
-                              >
-                                Pembahasan
-                              </Link>
-                            )}
-                          </div>
-                        </li>
-                      );
-                    })}
-                  </ul>
-
-                  {/* Tablet & Desktop Table (sm+) */}
-                  <div className="hidden sm:block overflow-x-auto">
-                    <table className="w-full text-sm text-left">
-                      <thead className="text-[11px] font-mono uppercase tracking-wider text-[#525E59] dark:text-[#8CA098] border-b border-[#E5E3DB] dark:border-[#25302C]">
-                        <tr>
-                          <th className="py-2.5 pr-3">Paket Latihan</th>
-                          <th className="py-2.5 px-2">Status</th>
-                          <th className="py-2.5 px-2 text-right">Skor</th>
-                          <th className="py-2.5 pl-2 text-right">Aksi</th>
-                        </tr>
-                      </thead>
-                      <tbody className="divide-y divide-[#E5E3DB] dark:divide-[#25302C]">
-                        {attempts.slice(0, 5).map((att) => (
-                          <tr key={att.id} className="hover:bg-[#FAF9F5] dark:hover:bg-[#171E1C] transition-colors">
-                            <td className="py-3 pr-3">
-                              <p className="font-semibold text-sm text-[#101A17] dark:text-[#F2F7F4]">
-                                {att.package.title}
-                              </p>
-                              <p className="text-xs text-[#525E59] dark:text-[#9FB2AA] tabular-nums">
-                                Percobaan #{att.attemptNumber} •{" "}
-                                {new Date(att.startedAt).toLocaleDateString("id-ID", {
-                                  day: "2-digit",
-                                  month: "short",
-                                  year: "numeric",
-                                })}
-                              </p>
-                            </td>
-                            <td className="py-3 px-2 whitespace-nowrap">
-                              {att.status === "CANCELLED" || (att.status === "IN_PROGRESS" && att.strictMode) ? (
-                                <span className="inline-block px-2 py-0.5 rounded-md bg-[#F3F2EC] dark:bg-[#1B2320] text-[#3B4A45] dark:text-[#D8E2DD] text-xs font-bold">
-                                  Tidak Selesai
-                                </span>
-                              ) : att.status === "IN_PROGRESS" ? (
-                                <span className="inline-block px-2 py-0.5 rounded-md bg-[#FEF3C7] dark:bg-amber-950/60 text-[#92400E] dark:text-[#FACC15] text-xs font-bold">
-                                  Berlangsung
-                                </span>
-                              ) : att.isPassed ? (
-                                <span className="inline-block px-2 py-0.5 rounded-md bg-[#DCFCE7] dark:bg-green-950/50 text-[#15803D] dark:text-[#4ADE80] text-xs font-bold">
-                                  Lulus PG
-                                </span>
-                              ) : (
-                                <span className="inline-block px-2 py-0.5 rounded-md bg-[#FEE2E2] dark:bg-red-950/50 text-[#B91C1C] dark:text-[#F87171] text-xs font-bold">
-                                  Belum PG
-                                </span>
-                              )}
-                            </td>
-                            <td className="py-3 px-2 text-right font-extrabold tabular-nums">
-                              {att.status === "SUBMITTED" ? att.totalScore : "-"}
-                            </td>
-                            <td className="py-2 pl-2 text-right whitespace-nowrap">
-                              {att.status === "CANCELLED" || (att.status === "IN_PROGRESS" && att.strictMode) ? (
-                                <span className="text-xs text-[#525E59] dark:text-[#9FB2AA]">Ditutup</span>
-                              ) : att.status === "IN_PROGRESS" ? (
-                                <Link
-                                  href={`/exam/${att.id}`}
-                                  className="inline-flex items-center min-h-[44px] px-2 text-xs font-bold text-[#B45309] dark:text-[#FACC15] hover:underline"
-                                >
-                                  Lanjutkan
-                                </Link>
-                              ) : (
-                                <Link
-                                  href={`/history/${att.id}/review`}
-                                  className="inline-flex items-center min-h-[44px] px-2 text-xs font-bold text-[#117560] dark:text-[#5EEAD4] hover:underline"
-                                >
-                                  Pembahasan
-                                </Link>
-                              )}
-                            </td>
-                          </tr>
-                        ))}
-                      </tbody>
-                    </table>
-                  </div>
-                </>
-              )}
-            </section>
-
-            {/* Quick Access 2026 (8 monochrome-pine tiles) */}
-            <section className="bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] shadow-[var(--shadow-border)] rounded-2xl p-4 sm:p-5 space-y-3.5">
-              <div className="flex items-center justify-between gap-2">
-                <h3 className="font-bold text-base text-[#101A17] dark:text-[#F2F7F4]">
-                  Akses Cepat 2026
-                </h3>
-                <span className="font-mono text-[11px] text-[#525E59] dark:text-[#8CA098]">
-                  8 alat populer
+                <span className="shrink-0 inline-flex items-center px-2.5 py-1 rounded-lg bg-[#F3F2EC] dark:bg-[#1B2320] text-xs font-semibold text-[#3B4A45] dark:text-[#C7D4CE] group-open:hidden">
+                  Buka
                 </span>
-              </div>
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-                {[
-                  { href: "/tryout-akbar", label: "Tryout Akbar", icon: <IconTrophy className="w-5 h-5" /> },
-                  { href: "/formasi", label: "Cari Formasi", icon: <IconSearch className="w-5 h-5" /> },
-                  { href: "/kartu-target", label: "Kartu Target", icon: <IconTarget className="w-5 h-5" /> },
-                  { href: "/alat-berkas?tab=emeterai", label: "Cek e-Meterai", icon: <IconUpload className="w-5 h-5" /> },
-                  { href: "/generator-surat", label: "Surat CPNS", icon: <IconBook className="w-5 h-5" /> },
-                  { href: "/cek-tms", label: "Cek TMS 60d", icon: <IconBookmark className="w-5 h-5" /> },
-                  { href: "/calculator", label: "Simulasi 3x", icon: <IconCalculator className="w-5 h-5" /> },
-                  { href: "/ai-tutor", label: "AI Tutor", icon: <IconChat className="w-5 h-5" /> },
-                ].map((tile) => (
-                  <Link
-                    key={tile.href}
-                    href={tile.href}
-                    className="group cpns-card-interactive p-3 rounded-xl bg-[#FAF9F5] dark:bg-[#1B2320] hover:border-[#117560] border border-[#E5E3DB] dark:border-[#25302C] flex flex-col items-center justify-center gap-2 text-center min-h-[82px] active:scale-[0.96]"
-                  >
-                    <span className="icon-squircle-emerald !rounded-lg w-9 h-9 transition-transform duration-150 ease-out group-hover:-translate-y-0.5">
-                      {tile.icon}
-                    </span>
-                    <span className="text-xs font-semibold text-[#101A17] dark:text-[#F2F7F4]">
-                      {tile.label}
-                    </span>
-                  </Link>
-                ))}
-              </div>
-            </section>
-          </div>
-
-          {/* Right Supporting Rail (5 cols) */}
-          <div className="lg:col-span-5 space-y-4 sm:space-y-5">
-            {/* Recommended Next Materials */}
-            <section className="bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] shadow-[var(--shadow-border)] rounded-2xl p-4 sm:p-5 space-y-3.5">
-              <div className="flex items-center justify-between gap-2">
-                <h3 className="font-bold text-base text-[#101A17] dark:text-[#F2F7F4]">
-                  Rekomendasi Materi
-                </h3>
-                <Link
-                  href="/materials"
-                  className="inline-flex items-center min-h-[44px] px-2 text-xs font-semibold text-[#117560] dark:text-[#5EEAD4] hover:underline"
-                >
-                  Semua Materi
-                </Link>
-              </div>
-
-              {unreadMaterials.length === 0 ? (
-                <div className="p-4 rounded-xl bg-[#DCFCE7] dark:bg-green-950/40 text-sm font-semibold text-[#15803D] dark:text-[#4ADE80]">
-                  Semua modul rangkuman sudah kamu selesaikan. Fokus pertajam kecepatan di Simulasi CAT!
+                <span className="shrink-0 hidden group-open:inline-flex items-center px-2.5 py-1 rounded-lg bg-[#EBF3EF] dark:bg-[#172420] text-xs font-semibold text-[#0F6855] dark:text-[#6EE0CC]">
+                  Tutup
+                </span>
+              </summary>
+              <div className="px-4 sm:px-5 pb-5 pt-2 space-y-4 border-t border-[#E5E3DB] dark:border-[#25302C]">
+                {kpiStatsSection}
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                  {passRateSection}
+                  {consistencySection}
                 </div>
-              ) : (
-                <ul className="space-y-2.5">
-                  {unreadMaterials.map((m) => (
-                    <li key={m.id}>
-                      <Link
-                        href={`/materials/${m.slug}`}
-                        className="group cpns-card-interactive flex items-start gap-3 p-3 rounded-xl bg-[#FAF9F5] dark:bg-[#1B2320] hover:border-[#117560] border border-[#E5E3DB] dark:border-[#25302C] active:scale-[0.96]"
-                      >
-                        <span className="w-9 h-9 rounded-lg bg-[#EBF3EF] dark:bg-[#172420] text-[#0F6855] dark:text-[#5EEAD4] font-mono font-bold text-xs flex items-center justify-center shrink-0">
-                          {m.topic.subtest.code}
-                        </span>
-                        <div className="min-w-0 flex-1">
-                          <p className="text-sm font-bold leading-snug text-[#101A17] dark:text-[#F2F7F4] group-hover:text-[#0F6855] dark:group-hover:text-[#5EEAD4] transition-colors">
-                            {m.title}
-                          </p>
-                          <p className="text-xs text-[#525E59] dark:text-[#9FB2AA] mt-0.5 line-clamp-2">
-                            {m.summary}
-                          </p>
-                          <p className="font-mono text-[11px] font-semibold text-[#0F6855] dark:text-[#5EEAD4] tabular-nums mt-1">
-                            Estimasi baca {m.estimatedReadMin} menit
-                          </p>
-                        </div>
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </section>
-
-            {/* Performance Overview Donut + Subtest Bars */}
-            <section className="bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] shadow-[var(--shadow-border)] rounded-2xl p-4 sm:p-5 space-y-4">
-              <div className="flex items-center justify-between">
-                <h3 className="font-bold text-base text-[#101A17] dark:text-[#F2F7F4]">
-                  Tingkat Kelulusan PG
-                </h3>
-                <Link
-                  href="/progress"
-                  className="inline-flex items-center min-h-[44px] px-2 text-xs font-semibold text-[#117560] dark:text-[#5EEAD4] hover:underline"
-                >
-                  Detail
-                </Link>
+                <PejuangBadgesCard badges={pejuangBadges} />
               </div>
-              <div className="flex items-center gap-5">
-                <div className="relative w-24 h-24 sm:w-28 sm:h-28 shrink-0">
-                  <svg viewBox="0 0 100 100" className="w-full h-full -rotate-90" aria-hidden="true">
-                    <circle
-                      cx="50"
-                      cy="50"
-                      r={donutRadius}
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="10"
-                      className="text-[#E5E3DB] dark:text-[#25302C]"
-                    />
-                    <circle
-                      cx="50"
-                      cy="50"
-                      r={donutRadius}
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="10"
-                      strokeLinecap="round"
-                      strokeDasharray={donutCircumference}
-                      strokeDashoffset={donutOffset}
-                      className="text-[#117560] dark:text-[#5EEAD4]"
-                    />
-                  </svg>
-                  <div className="absolute inset-0 flex flex-col items-center justify-center">
-                    <span className="text-xl font-extrabold tabular-nums">{passRate}%</span>
-                    <span className="text-[10px] text-[#525E59] dark:text-[#9FB2AA]">Lulus PG</span>
+            </details>
+          </>
+        ) : (
+          <>
+            {kpiStatsSection}
+
+            {/* Main 2-Column Workspace (7/5): Recent Attempts + Quick Tools | Study Queue + PG Mastery + 14-Day Matrix */}
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5 items-start">
+              {/* Left Column (7 cols) */}
+              <div className="lg:col-span-7 space-y-4 sm:space-y-5">
+                {/* Recent Tryout Attempts */}
+                <section className="bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] shadow-[var(--shadow-border)] rounded-2xl p-4 sm:p-5 space-y-3.5 sm:space-y-4">
+                  <div className="flex items-center justify-between gap-2">
+                    <div>
+                      <h3 className="font-bold text-base text-[#101A17] dark:text-[#F2F7F4]">
+                        Hasil Tryout Terakhir
+                      </h3>
+                      <p className="text-xs text-[#525E59] dark:text-[#9FB2AA]">
+                        5 riwayat simulasi CAT terbaru
+                      </p>
+                    </div>
+                    <Link
+                      href="/progress"
+                      className="inline-flex items-center min-h-[44px] px-2 text-xs font-semibold text-[#117560] dark:text-[#5EEAD4] hover:underline shrink-0"
+                    >
+                      Lihat Semua
+                    </Link>
                   </div>
-                </div>
 
-                <div className="flex-1 space-y-2.5 text-xs">
-                  {(["TWK", "TIU", "TKP", "SKB"] as const).map((code) => {
-                    const st = subtestTotals[code];
-                    const pct = st && st.max > 0 ? Math.round((st.earned / st.max) * 100) : null;
-                    return (
-                      <div key={code} className="space-y-1">
-                        <div className="flex items-center justify-between">
-                          <span className="font-mono font-bold text-[#101A17] dark:text-[#F2F7F4]">
-                            {code}
-                          </span>
-                          <span className="tabular-nums text-[#525E59] dark:text-[#9FB2AA] font-medium">
-                            {pct !== null ? `${pct}% akurasi` : "Belum dites"}
-                          </span>
-                        </div>
-                        <div className="h-1.5 rounded-full bg-[#F3F2EC] dark:bg-[#1B2320] overflow-hidden">
-                          <div
-                            className="h-full rounded-full bg-[#117560] dark:bg-[#5EEAD4] transition-[width] duration-300 ease-out"
-                            style={{ width: `${pct !== null ? Math.max(6, pct) : 0}%` }}
-                          />
-                        </div>
+                  {attempts.length === 0 ? (
+                    <div className="p-5 sm:p-6 rounded-xl bg-[#FAF9F5] dark:bg-[#0C100F] border border-[#E5E3DB] dark:border-[#25302C] text-center space-y-3">
+                      <p className="text-sm font-semibold">Belum ada riwayat simulasi CAT.</p>
+                      <p className="text-xs text-[#525E59] dark:text-[#9FB2AA]">
+                        Mulai dari Tryout SKD Terpadu untuk mengukur kesiapan TWK, TIU, dan TKP kamu.
+                      </p>
+                      <EditorialCta href="/tryouts/skd" variant="primary" size="md" mobileFullWidth>
+                        Mulai Tryout Pertama
+                      </EditorialCta>
+                    </div>
+                  ) : (
+                    <>
+                      {/* Mobile Stacked Cards (< sm) */}
+                      <ul className="sm:hidden space-y-2.5">
+                        {attempts.slice(0, 5).map((att) => {
+                          const isClosed =
+                            att.status === "CANCELLED" || (att.status === "IN_PROGRESS" && att.strictMode);
+                          return (
+                            <li
+                              key={att.id}
+                              className="rounded-xl bg-[#FAF9F5] dark:bg-[#0C100F] border border-[#E5E3DB] dark:border-[#25302C] p-3.5 space-y-2.5"
+                            >
+                              <div className="space-y-0.5">
+                                <p className="font-bold text-sm text-[#101A17] dark:text-white leading-snug">
+                                  {att.package.title}
+                                </p>
+                                <p className="text-xs text-[#525E59] dark:text-[#9FB2AA] tabular-nums">
+                                  Percobaan #{att.attemptNumber} •{" "}
+                                  {new Date(att.startedAt).toLocaleDateString("id-ID", {
+                                    day: "2-digit",
+                                    month: "short",
+                                    year: "numeric",
+                                  })}
+                                </p>
+                              </div>
+
+                              <div className="flex items-center justify-between gap-2 pt-2 border-t border-[#E5E3DB] dark:border-[#25302C]">
+                                <div className="flex items-center gap-2 min-w-0">
+                                  {isClosed ? (
+                                    <span className="inline-block px-2 py-0.5 rounded-md bg-[#F3F2EC] dark:bg-[#1B2320] text-[#3B4A45] dark:text-[#D8E2DD] text-xs font-bold">
+                                      Tidak Selesai
+                                    </span>
+                                  ) : att.status === "IN_PROGRESS" ? (
+                                    <span className="inline-block px-2 py-0.5 rounded-md bg-[#FEF3C7] dark:bg-amber-950/60 text-[#92400E] dark:text-[#FACC15] text-xs font-bold">
+                                      Berlangsung
+                                    </span>
+                                  ) : att.isPassed ? (
+                                    <span className="inline-block px-2 py-0.5 rounded-md bg-[#DCFCE7] dark:bg-green-950/50 text-[#15803D] dark:text-[#4ADE80] text-xs font-bold">
+                                      Lulus PG
+                                    </span>
+                                  ) : (
+                                    <span className="inline-block px-2 py-0.5 rounded-md bg-[#FEE2E2] dark:bg-red-950/50 text-[#B91C1C] dark:text-[#F87171] text-xs font-bold">
+                                      Belum PG
+                                    </span>
+                                  )}
+                                  {att.status === "SUBMITTED" && (
+                                    <span className="text-sm font-extrabold tabular-nums text-[#101A17] dark:text-white">
+                                      Skor {att.totalScore}
+                                    </span>
+                                  )}
+                                </div>
+
+                                {isClosed ? (
+                                  <span className="text-xs font-medium text-[#525E59] dark:text-[#9FB2AA] px-2">
+                                    Ditutup
+                                  </span>
+                                ) : att.status === "IN_PROGRESS" ? (
+                                  <Link
+                                    href={`/exam/${att.id}`}
+                                    className="inline-flex items-center justify-center min-h-[44px] px-3.5 rounded-lg bg-[#B45309] hover:bg-[#92400E] text-white text-xs font-bold transition-[transform,background-color] duration-150 ease-out active:scale-[0.96] shrink-0"
+                                  >
+                                    Lanjutkan
+                                  </Link>
+                                ) : (
+                                  <Link
+                                    href={`/history/${att.id}/review`}
+                                    className="inline-flex items-center justify-center min-h-[44px] px-3.5 rounded-lg bg-[#EBF3EF] dark:bg-[#172420] hover:bg-[#D4ECE5] dark:hover:bg-[#153830] text-[#0F6855] dark:text-[#5EEAD4] text-xs font-bold transition-[transform,background-color] duration-150 ease-out active:scale-[0.96] shrink-0"
+                                  >
+                                    Pembahasan
+                                  </Link>
+                                )}
+                              </div>
+                            </li>
+                          );
+                        })}
+                      </ul>
+
+                      {/* Tablet & Desktop Table (sm+) */}
+                      <div className="hidden sm:block overflow-x-auto">
+                        <table className="w-full text-sm text-left">
+                          <thead className="text-[11px] font-mono uppercase tracking-wider text-[#525E59] dark:text-[#8CA098] border-b border-[#E5E3DB] dark:border-[#25302C]">
+                            <tr>
+                              <th className="py-2.5 pr-3">Paket Latihan</th>
+                              <th className="py-2.5 px-2">Status</th>
+                              <th className="py-2.5 px-2 text-right">Skor</th>
+                              <th className="py-2.5 pl-2 text-right">Aksi</th>
+                            </tr>
+                          </thead>
+                          <tbody className="divide-y divide-[#E5E3DB] dark:divide-[#25302C]">
+                            {attempts.slice(0, 5).map((att) => (
+                              <tr key={att.id} className="hover:bg-[#FAF9F5] dark:hover:bg-[#171E1C] transition-colors">
+                                <td className="py-3 pr-3">
+                                  <p className="font-semibold text-sm text-[#101A17] dark:text-[#F2F7F4]">
+                                    {att.package.title}
+                                  </p>
+                                  <p className="text-xs text-[#525E59] dark:text-[#9FB2AA] tabular-nums">
+                                    Percobaan #{att.attemptNumber} •{" "}
+                                    {new Date(att.startedAt).toLocaleDateString("id-ID", {
+                                      day: "2-digit",
+                                      month: "short",
+                                      year: "numeric",
+                                    })}
+                                  </p>
+                                </td>
+                                <td className="py-3 px-2 whitespace-nowrap">
+                                  {att.status === "CANCELLED" || (att.status === "IN_PROGRESS" && att.strictMode) ? (
+                                    <span className="inline-block px-2 py-0.5 rounded-md bg-[#F3F2EC] dark:bg-[#1B2320] text-[#3B4A45] dark:text-[#D8E2DD] text-xs font-bold">
+                                      Tidak Selesai
+                                    </span>
+                                  ) : att.status === "IN_PROGRESS" ? (
+                                    <span className="inline-block px-2 py-0.5 rounded-md bg-[#FEF3C7] dark:bg-amber-950/60 text-[#92400E] dark:text-[#FACC15] text-xs font-bold">
+                                      Berlangsung
+                                    </span>
+                                  ) : att.isPassed ? (
+                                    <span className="inline-block px-2 py-0.5 rounded-md bg-[#DCFCE7] dark:bg-green-950/50 text-[#15803D] dark:text-[#4ADE80] text-xs font-bold">
+                                      Lulus PG
+                                    </span>
+                                  ) : (
+                                    <span className="inline-block px-2 py-0.5 rounded-md bg-[#FEE2E2] dark:bg-red-950/50 text-[#B91C1C] dark:text-[#F87171] text-xs font-bold">
+                                      Belum PG
+                                    </span>
+                                  )}
+                                </td>
+                                <td className="py-3 px-2 text-right font-extrabold tabular-nums">
+                                  {att.status === "SUBMITTED" ? att.totalScore : "-"}
+                                </td>
+                                <td className="py-2 pl-2 text-right whitespace-nowrap">
+                                  {att.status === "CANCELLED" || (att.status === "IN_PROGRESS" && att.strictMode) ? (
+                                    <span className="text-xs text-[#525E59] dark:text-[#9FB2AA]">Ditutup</span>
+                                  ) : att.status === "IN_PROGRESS" ? (
+                                    <Link
+                                      href={`/exam/${att.id}`}
+                                      className="inline-flex items-center min-h-[44px] px-2 text-xs font-bold text-[#B45309] dark:text-[#FACC15] hover:underline"
+                                    >
+                                      Lanjutkan
+                                    </Link>
+                                  ) : (
+                                    <Link
+                                      href={`/history/${att.id}/review`}
+                                      className="inline-flex items-center min-h-[44px] px-2 text-xs font-bold text-[#117560] dark:text-[#5EEAD4] hover:underline"
+                                    >
+                                      Pembahasan
+                                    </Link>
+                                  )}
+                                </td>
+                              </tr>
+                            ))}
+                          </tbody>
+                        </table>
                       </div>
-                    );
-                  })}
-                </div>
-              </div>
-            </section>
+                    </>
+                  )}
+                </section>
 
-            {/* 14-Day Activity Consistency Strip */}
-            <section className="bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] shadow-[var(--shadow-border)] rounded-2xl p-4 sm:p-5 space-y-3.5">
-              <div className="flex items-center justify-between gap-2">
-                <div>
-                  <h3 className="font-bold text-base text-[#101A17] dark:text-[#F2F7F4]">
-                    Konsistensi 14 Hari
-                  </h3>
-                  <p className="text-[11px] text-[#525E59] dark:text-[#9FB2AA] tabular-nums">
-                    {active14Count}/14 hari aktif ({active14Pct}% konsisten)
-                  </p>
-                </div>
-                <span className="px-2.5 py-1 rounded-lg bg-[#EBF3EF] dark:bg-[#172420] text-xs font-bold font-mono text-[#0F6855] dark:text-[#5EEAD4] tabular-nums shrink-0">
-                  {activities.length} hari total
-                </span>
+                {quickAccessSection}
               </div>
-              <div className="grid grid-cols-7 gap-1.5">
-                {last14Days.map((d) => (
-                  <div
-                    key={d.iso}
-                    aria-label={`${d.iso}: ${d.active ? "Aktif belajar" : "Belum ada aktivitas"}`}
-                    title={`${d.iso}: ${d.active ? "Aktif belajar" : "Belum ada aktivitas"}`}
-                    className={`relative h-9 rounded-lg flex flex-col items-center justify-center text-xs font-bold tabular-nums border ${
-                      d.active
-                        ? "bg-[#117560] border-[#117560] text-white"
-                        : d.isToday
-                          ? "border-2 border-dashed border-[#117560] text-[#117560] dark:text-[#5EEAD4] bg-[#EBF3EF] dark:bg-[#172420]"
-                          : "bg-[#F3F2EC] dark:bg-[#1B2320] border-[#E5E3DB] dark:border-[#25302C] text-[#525E59] dark:text-[#9FB2AA]"
-                    }`}
-                  >
-                    <span>{d.dayNum}</span>
-                  </div>
-                ))}
-              </div>
-            </section>
-          </div>
-        </div>
 
-        <PejuangBadgesCard badges={pejuangBadges} />
+              {/* Right Supporting Rail (5 cols) */}
+              <div className="lg:col-span-5 space-y-4 sm:space-y-5">
+                {recommendedMaterialsSection}
+                {passRateSection}
+                {consistencySection}
+              </div>
+            </div>
+
+            <PejuangBadgesCard badges={pejuangBadges} />
+          </>
+        )}
       </div>
     </AppShell>
   );

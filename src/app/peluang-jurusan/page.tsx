@@ -8,6 +8,7 @@ import { LandingNavbar } from "@/components/LandingNavbar";
 import { AppShell } from "@/components/AppShell";
 import { GoogleOneClickBanner } from "@/components/GoogleOneClickBanner";
 import { SscasnCountdownBar } from "@/components/SscasnCountdownBar";
+import { FormasiHubTabs } from "@/components/FormasiHubTabs";
 import { PreSubmitToolsStrip } from "@/components/PreSubmitToolsStrip";
 import { SkdConversionStrip } from "@/components/SkdConversionStrip";
 import { GuestHotsPreviewWidget } from "@/components/GuestHotsPreviewWidget";
@@ -43,27 +44,28 @@ export default async function PeluangJurusanPage({
   if (user) {
     return (
       <AppShell user={user} mode="member" title="Peluang Jurusan">
-        <div className="space-y-5">
-          <section className="rounded-2xl bg-[#EBF3EF] dark:bg-[#172420] text-[#101A17] dark:text-[#F2F7F4] border border-[#C6DED4] dark:border-[#2A423A] p-5 sm:p-6 space-y-1.5">
+        <div className="space-y-4">
+          <FormasiHubTabs />
+          <section className="rounded-2xl bg-[#EBF3EF] dark:bg-[#172420] text-[#101A17] dark:text-[#F2F7F4] border border-[#C6DED4] dark:border-[#2A423A] p-4 sm:p-5 space-y-1">
             <p className="text-xs font-semibold text-[#0F6855] dark:text-[#7FD9C8]">
               Data live BKN 2026
             </p>
-            <h2 className="font-editorial text-xl sm:text-2xl font-bold tracking-[-0.015em]">
+            <h2 className="font-editorial text-lg sm:text-2xl font-bold tracking-[-0.015em]">
               Cek Peluang Jurusanmu di CASN 2026
             </h2>
-            <p className="text-xs sm:text-sm text-[#3B4A45] dark:text-[#B3C3BC] max-w-2xl">
+            <p className="hidden sm:block text-sm text-[#3B4A45] dark:text-[#B3C3BC] max-w-2xl">
               Ketik atau pilih jurusan pendidikanmu untuk melihat jumlah formasi terbuka, estimasi
               gaji tertinggi, dan instansi dengan kuota terbanyak.
             </p>
           </section>
-          <SscasnCountdownBar isLoggedIn={true} contextInstansi={user.targetInstansi || initialData.topInstansi[0]?.name} />
-          <PreSubmitToolsStrip contextInstansi={user.targetInstansi || initialData.topInstansi[0]?.name} />
           <PeluangJurusanClient
             popularMajors={popularMajors}
             initialData={initialData}
             isLoggedIn={true}
             initialTargetInstansi={user.targetInstansi ?? ""}
           />
+          <SscasnCountdownBar isLoggedIn={true} contextInstansi={user.targetInstansi || initialData.topInstansi[0]?.name} />
+          <PreSubmitToolsStrip contextInstansi={user.targetInstansi || initialData.topInstansi[0]?.name} />
           <SkdConversionStrip
             isLoggedIn={true}
             contextInstansi={user.targetInstansi || initialData.topInstansi[0]?.name}
@@ -91,31 +93,32 @@ export default async function PeluangJurusanPage({
       />
       <LandingNavbar isLoggedIn={false} isAdmin={false} />
       <section className="bg-[#FCFBF8] dark:bg-[#101514] border-b border-[#E5E3DB] dark:border-[#25302C]">
-        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
-          <div className="max-w-3xl space-y-2.5">
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-7 space-y-3">
+          <div className="max-w-3xl space-y-1.5">
             <p className="text-xs font-semibold text-[#0F6855] dark:text-[#6EE0CC]">
               Gratis tanpa login • Data live BKN 2026
             </p>
-            <h1 className="font-editorial text-3xl sm:text-[42px] font-bold tracking-[-0.02em] leading-[1.12] text-[#101A17] dark:text-[#F2F7F4]">
+            <h1 className="font-editorial text-2xl sm:text-[38px] font-bold tracking-[-0.02em] leading-[1.12] text-[#101A17] dark:text-[#F2F7F4]">
               Cek Peluang Jurusanmu di CASN 2026
             </h1>
-            <p className="text-[15.5px] sm:text-base text-[#3B4A45] dark:text-[#B3C3BC] leading-[1.72] max-w-[60ch]">
+            <p className="hidden sm:block text-sm sm:text-[15px] text-[#3B4A45] dark:text-[#B3C3BC] leading-relaxed max-w-[60ch]">
               Ketik atau pilih jurusan pendidikanmu untuk langsung melihat berapa banyak formasi
               terbuka, estimasi gaji tertinggi, dan instansi mana yang paling banyak membuka kuota.
             </p>
           </div>
+          <FormasiHubTabs />
         </div>
       </section>
 
-      <main id="main-content" className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-6 pb-16 space-y-6">
-        <SscasnCountdownBar isLoggedIn={false} contextInstansi={initialData.topInstansi[0]?.name} />
-        <PreSubmitToolsStrip contextInstansi={initialData.topInstansi[0]?.name} />
+      <main id="main-content" className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-6 pb-16 space-y-5 sm:space-y-6">
         <PeluangJurusanClient
           popularMajors={popularMajors}
           initialData={initialData}
           isLoggedIn={false}
           initialTargetInstansi=""
         />
+        <SscasnCountdownBar isLoggedIn={false} contextInstansi={initialData.topInstansi[0]?.name} />
+        <PreSubmitToolsStrip contextInstansi={initialData.topInstansi[0]?.name} />
 
         <SkdConversionStrip
           isLoggedIn={false}
