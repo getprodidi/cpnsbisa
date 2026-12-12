@@ -14,20 +14,19 @@ export const CHANGELOG_RELEASES: ReleaseItem[] = [
     version: "v3.6",
     date: "Pembaruan Terbaru (12 Des 2026)",
     title:
-      "Rilis v3.6: Direktori & Checklist Anti-TMS 23 Instansi (/instansi), Rapor Radar Kelemahan Sub-Materi di Hasil Tryout, dan Dukungan Kopi Server Sukarela via Tako",
+      "Rilis v3.6: Direktori & Checklist Anti-TMS 23 Instansi (/instansi), Rapor Radar Kelemahan Sub-Materi di Hasil Tryout, dan Tombol Donate Sukarela",
     shortTitle:
-      "Direktori & Checklist 23 Instansi, Rapor Radar Kelemahan Tryout, dan Dukungan Server Tako",
+      "Direktori & Checklist 23 Instansi, Rapor Radar Kelemahan Tryout, dan Tombol Donate",
     badge: "Fitur Baru",
     summary:
-      "Memperkuat persiapan H-9 tutup pendaftaran SSCASN sekaligus evaluasi pasca-tryout: direktori /instansi yang membandingkan lonjakan pelamar 8 Des vs 11 Des dan skema SKB seluruh 23 K/L, checklist berkas anti-TMS khusus instansi yang tersimpan di browser pada tiap halaman /formasi/[slug], Rapor Analisis Kelemahan SKD dengan grafik radar SVG dan tombol 1-klik latih topik paling bocor poin langsung di halaman hasil tryout, serta tombol dukungan kopi server sukarela via Tako dengan komitmen 100% seluruh fitur tetap gratis.",
+      "Memperkuat persiapan H-9 tutup pendaftaran SSCASN sekaligus evaluasi pasca-tryout: direktori /instansi yang membandingkan lonjakan pelamar 8 Des vs 11 Des dan skema SKB seluruh 23 K/L, checklist berkas anti-TMS khusus instansi yang tersimpan di browser pada tiap halaman /formasi/[slug], Rapor Analisis Kelemahan SKD dengan grafik radar SVG dan tombol 1-klik latih topik paling bocor poin langsung di halaman hasil tryout, serta tombol Donate sukarela dengan komitmen 100% seluruh fitur tetap gratis.",
     highlights: [
       "Direktori Panduan 23 Instansi (/instansi) & Upgrade /formasi/[slug]: tren pelamar 3 hari resmi BKN (8 Des vs 11 Des 2026), rasio pelamar belum submit, filter skema SKB (Full CAT vs Menggugurkan), serta checklist berkas anti-TMS interaktif khusus tiap instansi yang tersimpan otomatis di perangkat.",
       "Rapor Analisis Kelemahan SKD di Halaman Hasil Tryout (/history/[attemptId]/result): grafik Radar SVG penguasaan sub-materi, filter subtes TWK/TIU/TKP, daftar Top 3 Topik Paling Bocor Poin lengkap hitung poin hilang & kecepatan menjawab, tautan modul bacaan prioritas, dan tombol 1-klik Latih 10 Soal Topik Lemah.",
-      "Tombol Dukungan Kopi Server Sukarela via Tako (/dukung & Footer/Sidebar): jalur apresiasi sukarela lewat tako.id/prodidi untuk membantu biaya VPS dan operasional, dengan seluruh fitur tryout dan alat bantu tetap 100% gratis tanpa paywall.",
+      "Tombol Donate Sukarela (Footer, Sidebar & Hasil Tryout): jalur dukungan sukarela untuk membantu biaya VPS dan operasional server, dengan seluruh fitur tryout dan alat bantu tetap 100% gratis tanpa paywall.",
     ],
     links: [
       { label: "Buka Panduan 23 Instansi", href: "/instansi" },
-      { label: "Dukung Server via Tako", href: "/dukung" },
     ],
   },
   {

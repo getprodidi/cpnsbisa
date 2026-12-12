@@ -1,6 +1,5 @@
 import React from "react";
-import Link from "next/link";
-import { SUPPORT_PAGE_PATH, TAKO_SUPPORT_URL } from "@/lib/support-config";
+import { TAKO_SUPPORT_URL } from "@/lib/support-config";
 
 export function IconCoffeeCup({ className = "w-4 h-4" }: { className?: string }) {
   return (
@@ -31,7 +30,7 @@ interface SupportTakoButtonProps {
 
 export function SupportTakoButton({
   variant = "primary",
-  label = "Traktir Kopi via Tako",
+  label = "Donate",
   className = "",
 }: SupportTakoButtonProps) {
   const variantCls =
@@ -46,7 +45,7 @@ export function SupportTakoButton({
       href={TAKO_SUPPORT_URL}
       target="_blank"
       rel="noopener noreferrer"
-      aria-label={`${label} (membuka tako.id di tab baru)`}
+      aria-label="Donate untuk mendukung CPNSbisa!"
       className={`inline-flex items-center justify-center gap-2 min-h-[44px] px-4 rounded-xl text-xs sm:text-sm transition-colors whitespace-nowrap ${variantCls} ${className}`}
     >
       <IconCoffeeCup className="w-4 h-4 shrink-0" />
@@ -58,7 +57,7 @@ export function SupportTakoButton({
 export function SupportTakoStrip() {
   return (
     <section
-      aria-label="Dukungan sukarela server CPNSbisa"
+      aria-label="Dukungan sukarela CPNSbisa"
       className="rounded-2xl bg-[#FAF9F5] dark:bg-[#101614] border border-[#E5E3DB] dark:border-[#25302C] p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
     >
       <div className="flex items-start gap-3 min-w-0">
@@ -73,19 +72,13 @@ export function SupportTakoStrip() {
             Merasa terbantu? Seluruh fitur CPNSbisa! tetap 100% gratis
           </p>
           <p className="text-xs text-[#3B4A45] dark:text-[#9FB2AA] leading-relaxed">
-            Tidak ada paywall atau fitur berbayar. Jika ingin ikut patungan biaya VPS server dan pengembangan bank soal, kamu bisa traktir kopi sukarela lewat Tako.
+            Dukung biaya operasional server secara sukarela agar seluruh simulasi CAT tetap terbuka gratis.
           </p>
         </div>
       </div>
 
-      <div className="flex flex-wrap items-center gap-2 shrink-0">
-        <SupportTakoButton variant="primary" label="Traktir Kopi via Tako" />
-        <Link
-          href={SUPPORT_PAGE_PATH}
-          className="inline-flex items-center justify-center min-h-[44px] px-3.5 rounded-xl bg-white dark:bg-[#131917] border border-[#DDDAD0] dark:border-[#25302C] hover:border-[#117560] text-xs font-semibold text-[#3B4A45] dark:text-[#C4D3CC] transition-colors"
-        >
-          Tentang Dukungan
-        </Link>
+      <div className="shrink-0">
+        <SupportTakoButton variant="primary" label="Donate" />
       </div>
     </section>
   );

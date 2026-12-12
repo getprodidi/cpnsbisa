@@ -177,17 +177,8 @@ export function SiteFooter() {
                   </svg>
                   <span>Threads</span>
                 </a>
-                <SupportTakoButton variant="footer" label="Traktir Kopi (Tako)" />
+                <SupportTakoButton variant="footer" label="Donate" />
               </div>
-              <p className="text-[11px] text-[#8FA49B] pt-1">
-                Semua fitur tetap 100% gratis tanpa paywall.{" "}
-                <Link
-                  href="/dukung"
-                  className="text-[#6EE0CC] underline decoration-[#2C5248] underline-offset-4 hover:text-[#D9FA4D] transition-colors"
-                >
-                  Dukung operasional server
-                </Link>
-              </p>
             </div>
           </div>
 
@@ -236,12 +227,6 @@ export function SiteFooter() {
               className="inline-flex items-center min-h-[44px] sm:min-h-[36px] text-[#B3C5BD] hover:text-[#6EE0CC] hover:underline transition-colors"
             >
               Syarat &amp; Ketentuan
-            </Link>
-            <Link
-              href="/dukung"
-              className="inline-flex items-center min-h-[44px] sm:min-h-[36px] text-[#6EE0CC] hover:text-[#D9FA4D] hover:underline transition-colors font-semibold"
-            >
-              Dukung Server (Tako)
             </Link>
             <Link
               href="/changelog"

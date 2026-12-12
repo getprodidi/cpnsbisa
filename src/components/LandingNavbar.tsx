@@ -260,7 +260,7 @@ export function LandingNavbar({ isLoggedIn, isAdmin }: LandingNavbarProps) {
                 className="col-span-2 flex items-center justify-center gap-2 min-h-[44px] px-4 rounded-xl bg-[#EBF3EF] dark:bg-[#172420] border border-[#C6DED4] dark:border-[#28443C] text-xs font-bold text-[#0F6855] dark:text-[#6EE0CC]"
               >
                 <IconCoffeeCup className="w-4 h-4 shrink-0" />
-                <span>Traktir Kopi Server (Tako) • 100% Sukarela</span>
+                <span>Donate</span>
               </a>
               {isLoggedIn ? (
                 <EditorialCta
