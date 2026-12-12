@@ -104,7 +104,7 @@ export function SetTargetActionCard({
           <p className="text-xs text-[#3B4A45] dark:text-[#B3C3BC] leading-relaxed">
             {isLoggedIn
               ? "Pasang ke profilmu agar rekomendasi paket SKD/SKB, checklist berkas, dan analisis skor aman langsung menyesuaikan instansi ini."
-              : "Masuk 1 klik lewat Google untuk otomatis mengunci instansi ini ke profil, menyimpan checklist berkas, dan mulai latihan 3.625+ soal CAT gratis."}
+              : "Masuk 1 klik lewat Google untuk otomatis mengunci instansi ini ke profil, menyimpan checklist berkas, dan mulai latihan 4.140+ soal CAT gratis."}
           </p>
         </div>
 

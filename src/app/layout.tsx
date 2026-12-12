@@ -32,7 +32,7 @@ export const metadata: Metadata = {
     template: "%s | CPNSbisa!",
   },
   description:
-    "Simulasi CAT SKD (TWK, TIU, TKP) & SKB 24 formasi CPNS 2026 gratis: Tryout Akbar 110 soal, 48 modul kisi-kisi resmi, cek formasi BKN & leaderboard.",
+    "Simulasi CAT SKD (TWK, TIU, TKP) & SKB 24 formasi CPNS 2026 gratis: Tryout Akbar 110 soal, 68 modul kisi-kisi resmi, cek formasi BKN & leaderboard.",
   keywords: [
     "tryout CPNS gratis",
     "latihan CAT CPNS",
@@ -57,7 +57,7 @@ export const metadata: Metadata = {
     siteName: "CPNSbisa!",
     title: "CPNSbisa! | Latihan CAT SKD & SKB CPNS Gratis",
     description:
-      "Tryout Akbar SKD 110 Soal, Mini Drill TWK/TIU/TKP, 24 Formasi SKB, 48 Modul Kisi-kisi Resmi & Pembahasan Lengkap Gratis.",
+      "Tryout Akbar SKD 110 Soal, Mini Drill TWK/TIU/TKP, 24 Formasi SKB, 68 Modul Kisi-kisi Resmi & Pembahasan Lengkap Gratis.",
   },
   twitter: {
     card: "summary_large_image",

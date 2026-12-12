@@ -17,7 +17,7 @@ export const metadata: Metadata = buildPublicMetadata({
   path: "/kisi-kisi",
   title: "Kisi-kisi & Materi CPNS 2026 (Kepmen 674)",
   description:
-    "Pelajari 48 modul rangkuman kisi-kisi resmi SKD 2026 (TWK, TIU, TKP sesuai KepmenPANRB 674/2026) dan SKB 24 formasi CPNS gratis di CPNSbisa!.",
+    "Pelajari 68 modul rangkuman kisi-kisi resmi SKD 2026 (TWK, TIU, TKP sesuai KepmenPANRB 674/2026) dan SKB 24 formasi CPNS gratis di CPNSbisa!.",
 });
 
 export default async function PublicKisiKisiPage() {

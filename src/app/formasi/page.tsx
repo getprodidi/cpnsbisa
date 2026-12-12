@@ -266,7 +266,7 @@ export default async function PublicFormasiPage({
               : "/onboarding"
           }
           title="Simpan formasi incaran & pantau progres tryout CAT gratis"
-          description="Masuk 1 klik lewat Google untuk mengunci instansi target ke dashboard, akses 3.625+ soal CAT BKN, dan cek skor SKD sesuai KepmenPANRB 674/2026."
+          description="Masuk 1 klik lewat Google untuk mengunci instansi target ke dashboard, akses 4.140+ soal CAT BKN, dan cek skor SKD sesuai KepmenPANRB 674/2026."
         />
 
         <section

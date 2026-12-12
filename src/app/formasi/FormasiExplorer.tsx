@@ -1314,7 +1314,7 @@ export function FormasiExplorer({
             </h3>
             <p className="text-xs text-[#3B4A45] dark:text-[#9FB2AA] leading-relaxed">
               Hitung target skor aman SKD 2026, coba 40 contoh soal interaktif beserta pembahasan,
-              atau baca 48 modul kisi-kisi (termasuk 24 formasi SKB) sebelum mulai tryout CAT 110 soal.
+              atau baca 68 modul kisi-kisi (termasuk 24 formasi SKB) sebelum mulai tryout CAT 110 soal.
             </p>
           </div>
           <div className="flex flex-wrap gap-2">
@@ -1344,7 +1344,7 @@ export function FormasiExplorer({
             >
               {detail.recommendedSkbLabel
                 ? `Pelajari ${detail.recommendedSkbLabel}`
-                : "Baca 48 Modul Kisi-kisi"}
+                : "Baca 68 Modul Kisi-kisi"}
             </Link>
             <Link
               href={isLoggedIn ? "/calculator" : `/register?instansi=${encodeURIComponent(detail.instansi)}`}

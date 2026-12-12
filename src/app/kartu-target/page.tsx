@@ -157,7 +157,7 @@ export default async function KartuTargetPage({
         <GoogleOneClickBanner
           nextPath="/kartu-target"
           title="Simpan instansi incaran & uji target SKD-mu di CAT BKN gratis"
-          description="Masuk 1 klik dengan akun Google untuk menyimpan target instansi di dashboard, pantau progres skor mingguan, dan akses 3.625+ soal SKD & SKB."
+          description="Masuk 1 klik dengan akun Google untuk menyimpan target instansi di dashboard, pantau progres skor mingguan, dan akses 4.140+ soal SKD & SKB."
         />
       </main>
       <SiteFooter />

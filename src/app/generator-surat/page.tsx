@@ -129,7 +129,7 @@ export default async function GeneratorSuratPage({ searchParams }: PageProps) {
           <GoogleOneClickBanner
             nextPath="/generator-surat"
             title="Berkas sudah beres? Lanjut latihan Tryout CAT SKD 2026 gratis"
-            description="Masuk 1 klik pakai akun Google untuk simpan instansi incaran, kerjakan 3.625+ soal SKD & SKB sesuai KepmenPANRB 674/2026, dan unduh sertifikat skor."
+            description="Masuk 1 klik pakai akun Google untuk simpan instansi incaran, kerjakan 4.140+ soal SKD & SKB sesuai KepmenPANRB 674/2026, dan unduh sertifikat skor."
           />
         </div>
       </main>

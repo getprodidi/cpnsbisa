@@ -1,6 +1,6 @@
 # CPNSbisa!
 
-> Platform persiapan seleksi CPNS & CASN 2026 gratis di Indonesia. Menyediakan simulasi CAT SKD & SKB sesuai KepmenPANRB 674/2026, eksplorer formasi & pelamar berbasis data resmi BKN, 48 modul kisi-kisi materi TWK/TIU/TKP/SKB, serta alat berkas SSCASN anti-TMS yang berjalan lokal di browser.
+> Platform persiapan seleksi CPNS & CASN 2026 gratis di Indonesia. Menyediakan simulasi CAT SKD & SKB sesuai KepmenPANRB 674/2026, eksplorer formasi & pelamar berbasis data resmi BKN, 68 modul kisi-kisi materi TWK/TIU/TKP/SKB, serta alat berkas SSCASN anti-TMS yang berjalan lokal di browser.
 
 ## Informasi Utama
 - Website: https://cpnsbisa.com

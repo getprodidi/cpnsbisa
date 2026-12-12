@@ -47,7 +47,7 @@ export const metadata: Metadata = {
     absolute: "CPNSbisa! | Latihan CAT SKD & SKB CPNS 2026 Gratis",
   },
   description:
-    "Simulasi CAT SKD (TWK, TIU, TKP) & SKB 24 formasi CPNS 2026 gratis: Tryout Akbar 110 soal, 48 modul kisi-kisi resmi, cek formasi BKN & leaderboard.",
+    "Simulasi CAT SKD (TWK, TIU, TKP) & SKB 24 formasi CPNS 2026 gratis: Tryout Akbar 110 soal, 68 modul kisi-kisi resmi, cek formasi BKN & leaderboard.",
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",
@@ -56,7 +56,7 @@ export const metadata: Metadata = {
     url: "https://cpnsbisa.com",
     title: "CPNSbisa! | Latihan CAT SKD & SKB CPNS 2026 Gratis",
     description:
-      "Tryout Akbar SKD 110 Soal, Mini Drill TWK/TIU/TKP, 24 Formasi SKB, 48 Modul Kisi-kisi Resmi & Cek Formasi BKN Gratis.",
+      "Tryout Akbar SKD 110 Soal, Mini Drill TWK/TIU/TKP, 24 Formasi SKB, 68 Modul Kisi-kisi Resmi & Cek Formasi BKN Gratis.",
   },
   twitter: {
     card: "summary_large_image",
