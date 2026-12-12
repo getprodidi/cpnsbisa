@@ -423,7 +423,10 @@ export default async function HomePage() {
                   <span className="px-2 py-0.5 rounded-md bg-[#EBF3EF] dark:bg-[#172420] text-[#0F6855] dark:text-[#7FD9C8] font-mono text-[11px] font-bold shrink-0">
                     {CHANGELOG_RELEASES[0].version}
                   </span>
-                  <span className="truncate underline decoration-[#C6DED4] dark:decoration-[#2A423A] underline-offset-4 group-hover:decoration-[#117560] dark:group-hover:decoration-[#6EE0CC]">
+                  <span className="sm:hidden underline decoration-[#C6DED4] dark:decoration-[#2A423A] underline-offset-4 group-hover:decoration-[#117560] dark:group-hover:decoration-[#6EE0CC]">
+                    Peta Kuadran Emas 2D &amp; +19 Paket SKB
+                  </span>
+                  <span className="hidden sm:inline truncate underline decoration-[#C6DED4] dark:decoration-[#2A423A] underline-offset-4 group-hover:decoration-[#117560] dark:group-hover:decoration-[#6EE0CC]">
                     {CHANGELOG_RELEASES[0].shortTitle}
                   </span>
                 </a>
@@ -495,7 +498,7 @@ export default async function HomePage() {
                     <dt className="text-xs font-medium text-[#525E59] dark:text-[#9FB2AA]">
                       Akses belajar
                     </dt>
-                    <dd className="font-editorial text-lg sm:text-xl 2xl:text-2xl font-bold tracking-tight tabular-nums whitespace-nowrap text-[#0F6855] dark:text-[#6EE0CC] mt-0.5">
+                    <dd className="font-editorial text-lg sm:text-xl 2xl:text-2xl font-bold tracking-tight tabular-nums whitespace-nowrap text-[#101A17] dark:text-[#F2F7F4] mt-0.5">
                       100% gratis
                     </dd>
                   </div>

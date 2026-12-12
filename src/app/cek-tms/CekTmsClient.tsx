@@ -794,15 +794,22 @@ export function CekTmsClient({ initialInstansi = "", isLoggedIn = false }: CekTm
 
           {/* Export PNG & Share Actions */}
           <div className="pt-3 border-t border-[#E5E3DB] dark:border-[#25302C] space-y-2.5">
-            <p className="text-xs font-bold text-[#24322D] dark:text-[#D8E2DD]">
-              Unduh Kartu Status Siap Submit (PNG):
-            </p>
+            <div className="flex items-center justify-between gap-2">
+              <p className="text-xs font-bold text-[#24322D] dark:text-[#D8E2DD]">
+                Unduh Kartu Status Siap Submit (PNG):
+              </p>
+              {evalResult.answeredCount === 0 && (
+                <span className="text-[11px] font-medium text-[#525E59] dark:text-[#9FB2AA]">
+                  Isi min. 1 poin dulu
+                </span>
+              )}
+            </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
               <button
                 type="button"
                 disabled={evalResult.answeredCount === 0 || downloadingCard !== null}
                 onClick={() => handleDownloadPng("story")}
-                className="min-h-[44px] px-3.5 rounded-xl bg-[#117560] hover:bg-[#0D5D4C] disabled:opacity-45 text-white text-xs font-bold transition-colors"
+                className="min-h-[44px] px-3.5 rounded-xl bg-[#117560] hover:bg-[#0D5D4C] disabled:bg-[#D5E2DD] dark:disabled:bg-[#1E2C28] disabled:text-[#3A4D46] dark:disabled:text-[#93A8A0] disabled:cursor-not-allowed text-white text-xs font-bold transition-colors"
               >
                 {downloadingCard === "story" ? "Menyiapkan..." : "Unduh PNG Story 9:16"}
               </button>
@@ -810,7 +817,7 @@ export function CekTmsClient({ initialInstansi = "", isLoggedIn = false }: CekTm
                 type="button"
                 disabled={evalResult.answeredCount === 0 || downloadingCard !== null}
                 onClick={() => handleDownloadPng("feed")}
-                className="min-h-[44px] px-3.5 rounded-xl border border-[#C6DED4] dark:border-[#2A423A] bg-[#EBF3EF] dark:bg-[#172420] hover:border-[#117560] disabled:opacity-45 text-[#0F6855] dark:text-[#7FD9C8] text-xs font-bold transition-colors"
+                className="min-h-[44px] px-3.5 rounded-xl border border-[#C6DED4] dark:border-[#2A423A] bg-[#EBF3EF] dark:bg-[#172420] hover:border-[#117560] disabled:bg-[#F3F2EC] dark:disabled:bg-[#18211E] disabled:border-[#DDDAD0] dark:disabled:border-[#25302C] disabled:text-[#4B5954] dark:disabled:text-[#93A8A0] disabled:cursor-not-allowed text-[#0F6855] dark:text-[#7FD9C8] text-xs font-bold transition-colors"
               >
                 {downloadingCard === "feed" ? "Menyiapkan..." : "Unduh PNG WA / Feed 4:5"}
               </button>
@@ -819,7 +826,7 @@ export function CekTmsClient({ initialInstansi = "", isLoggedIn = false }: CekTm
               type="button"
               disabled={evalResult.answeredCount === 0}
               onClick={handleCopySummary}
-              className="w-full min-h-[44px] px-4 rounded-xl border border-[#DDDAD0] dark:border-[#2C3A34] bg-[#FAF9F5] dark:bg-[#192220] hover:border-[#117560] disabled:opacity-45 text-xs font-bold text-[#101A17] dark:text-[#F2F7F4] transition-colors"
+              className="w-full min-h-[44px] px-4 rounded-xl border border-[#DDDAD0] dark:border-[#2C3A34] bg-[#FAF9F5] dark:bg-[#192220] hover:border-[#117560] disabled:bg-[#F3F2EC] dark:disabled:bg-[#18211E] disabled:text-[#4B5954] dark:disabled:text-[#93A8A0] disabled:cursor-not-allowed text-xs font-bold text-[#101A17] dark:text-[#F2F7F4] transition-colors"
             >
               {copiedSummary ? "✓ Ringkasan Audit Tersalin" : "Salin Ringkasan Audit (Teks WA)"}
             </button>

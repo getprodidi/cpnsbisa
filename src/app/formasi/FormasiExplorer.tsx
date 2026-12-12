@@ -1404,7 +1404,7 @@ export function FormasiExplorer({
                 type="button"
                 onClick={() => scrollCarousel(-1)}
                 aria-label="Geser instansi ke kiri"
-                className="w-11 h-11 inline-flex items-center justify-center rounded-full border border-[#E5E3DB] dark:border-[#25302C] text-sm font-bold hover:bg-slate-100 dark:hover:bg-slate-800"
+                className="w-11 h-11 inline-flex items-center justify-center rounded-full border border-[#E5E3DB] dark:border-[#25302C] text-sm font-bold hover:bg-[#FAF9F5] dark:hover:bg-[#192220] hover:border-[#117560] transition-colors"
               >
                 ‹
               </button>
@@ -1412,56 +1412,62 @@ export function FormasiExplorer({
                 type="button"
                 onClick={() => scrollCarousel(1)}
                 aria-label="Geser instansi ke kanan"
-                className="w-11 h-11 inline-flex items-center justify-center rounded-full border border-[#E5E3DB] dark:border-[#25302C] text-sm font-bold hover:bg-slate-100 dark:hover:bg-slate-800"
+                className="w-11 h-11 inline-flex items-center justify-center rounded-full border border-[#E5E3DB] dark:border-[#25302C] text-sm font-bold hover:bg-[#FAF9F5] dark:hover:bg-[#192220] hover:border-[#117560] transition-colors"
               >
                 ›
               </button>
             </div>
           </div>
 
-          <div
-            ref={carouselRef}
-            className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5 scroll-smooth"
-          >
-            <button
-              type="button"
-              onClick={() => handleSelectInstansi("")}
-              className={`shrink-0 inline-flex items-center gap-2 min-h-[44px] px-3.5 py-2 rounded-xl text-xs font-semibold border transition-colors ${
-                instansi === ""
-                  ? "bg-[#117560] dark:bg-[#5EEAD4] text-white dark:text-[#0C100F] border-[#117560] dark:border-[#5EEAD4]"
-                  : "bg-[#FAF9F5] dark:bg-[#131917] text-[#3B4A45] dark:text-[#D8E2DD] border-[#E5E3DB] dark:border-[#25302C] hover:border-[#117560]"
-              }`}
+          <div className="relative">
+            <div
+              ref={carouselRef}
+              className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5 pr-12 scroll-smooth"
             >
-              <span>Semua Instansi</span>
-              <span className="opacity-75 tabular-nums">{formatNumber(facets.totalRows)}</span>
-            </button>
+              <button
+                type="button"
+                onClick={() => handleSelectInstansi("")}
+                className={`shrink-0 inline-flex items-center gap-2 min-h-[44px] px-4 py-2 rounded-full text-xs font-semibold border transition-colors ${
+                  instansi === ""
+                    ? "bg-[#117560] dark:bg-[#5EEAD4] text-white dark:text-[#0C100F] border-[#117560] dark:border-[#5EEAD4]"
+                    : "bg-[#FAF9F5] dark:bg-[#131917] text-[#3B4A45] dark:text-[#D8E2DD] border-[#E5E3DB] dark:border-[#25302C] hover:border-[#117560]"
+                }`}
+              >
+                <span>Semua Instansi</span>
+                <span className="opacity-75 tabular-nums">{formatNumber(facets.totalRows)}</span>
+              </button>
 
-            {facets.instansi.map((ins) => {
-              const selected = instansi === ins.name;
-              const pelamarHint =
-                typeof ins.pelamar === "number"
-                  ? `, ${formatNumber(ins.pelamar)} pelamar, ${formatNumber(ins.submit ?? 0)} submit (BKN ${BKN_PELAMAR_2026_SHORT_AS_OF})`
-                  : "";
-              return (
-                <button
-                  key={ins.name}
-                  type="button"
-                  onClick={() => handleSelectInstansi(ins.name)}
-                  title={`${ins.name} (${formatNumber(ins.count)} formasi, ${formatNumber(ins.kebutuhan)} kuota${pelamarHint})`}
-                  className={`shrink-0 inline-flex items-center gap-2 min-h-[44px] pl-2.5 pr-3.5 py-1.5 rounded-full text-xs font-bold border transition-all ${
-                    selected
-                      ? "bg-[#EBF3EF] dark:bg-[#153830]/40 border-[#117560] dark:border-[#5EEAD4] text-[#117560] dark:text-white ring-2 ring-[#117560]/25"
-                      : "bg-[#FAF9F5] dark:bg-[#131917] border-[#E5E3DB] dark:border-[#25302C] text-[#24322D] dark:text-[#D8E2DD] hover:border-[#117560]"
-                  }`}
-                >
-                  <InstansiLogo name={ins.name} size="xs" />
-                  <span className="max-w-[190px] truncate">{ins.name}</span>
-                  <span className="text-[11px] opacity-70 tabular-nums">
-                    ({formatNumber(ins.count)})
-                  </span>
-                </button>
-              );
-            })}
+              {facets.instansi.map((ins) => {
+                const selected = instansi === ins.name;
+                const pelamarHint =
+                  typeof ins.pelamar === "number"
+                    ? `, ${formatNumber(ins.pelamar)} pelamar, ${formatNumber(ins.submit ?? 0)} submit (BKN ${BKN_PELAMAR_2026_SHORT_AS_OF})`
+                    : "";
+                return (
+                  <button
+                    key={ins.name}
+                    type="button"
+                    onClick={() => handleSelectInstansi(ins.name)}
+                    title={`${ins.name} (${formatNumber(ins.count)} formasi, ${formatNumber(ins.kebutuhan)} kuota${pelamarHint})`}
+                    className={`shrink-0 inline-flex items-center gap-2 min-h-[44px] pl-2.5 pr-3.5 py-1.5 rounded-full text-xs font-bold border transition-all ${
+                      selected
+                        ? "bg-[#EBF3EF] dark:bg-[#153830]/40 border-[#117560] dark:border-[#5EEAD4] text-[#117560] dark:text-white ring-2 ring-[#117560]/25"
+                        : "bg-[#FAF9F5] dark:bg-[#131917] border-[#E5E3DB] dark:border-[#25302C] text-[#24322D] dark:text-[#D8E2DD] hover:border-[#117560]"
+                    }`}
+                  >
+                    <InstansiLogo name={ins.name} size="xs" />
+                    <span className="max-w-[190px] truncate">{ins.name}</span>
+                    <span className="text-[11px] opacity-70 tabular-nums">
+                      ({formatNumber(ins.count)})
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-y-0 right-0 w-12 bg-gradient-to-l from-white dark:from-[#131917] to-transparent"
+            />
           </div>
 
           {selectedInstansiFacet &&

@@ -57,7 +57,18 @@ function isContactHiddenPath(pathname: string): boolean {
     pathname.startsWith("/duel/") ||
     pathname.startsWith("/ruang-belajar/") ||
     pathname === "/diagnostik" ||
-    pathname === "/sprint-tiu"
+    pathname === "/sprint-tiu" ||
+    pathname.startsWith("/formasi") ||
+    pathname.startsWith("/kuadran-emas") ||
+    pathname.startsWith("/cek-tms") ||
+    pathname.startsWith("/kisi-kisi") ||
+    pathname.startsWith("/alat-berkas") ||
+    pathname.startsWith("/generator-surat") ||
+    pathname.startsWith("/kartu-target") ||
+    pathname.startsWith("/sanggah-administrasi") ||
+    pathname.startsWith("/banding-formasi") ||
+    pathname.startsWith("/peluang-jurusan") ||
+    pathname.startsWith("/statistik-formasi")
   );
 }
 
@@ -87,6 +98,14 @@ export function GlobalWidgetsShell() {
   const pathname = usePathname() || "/";
   const [contactMounted, setContactMounted] = useState(false);
   const [chatAuthenticated, setChatAuthenticated] = useState(false);
+  const [scrolledPastFold, setScrolledPastFold] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolledPastFold(window.scrollY > 360);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, [pathname]);
 
   // Reset cached guest status when visiting auth pages so fresh login mounts chat right away
   useEffect(() => {
@@ -178,12 +197,13 @@ export function GlobalWidgetsShell() {
   }, [pathname, chatAuthenticated]);
 
   const hideContact = isContactHiddenPath(pathname);
-  const hideContactMobile = isMobileWorkbenchPath(pathname);
+  const hideContactMobile = isMobileWorkbenchPath(pathname) || pathname === "/";
+  const showContactFab = !hideContact && (contactMounted || scrolledPastFold);
 
   return (
     <>
       {chatAuthenticated && <LazyCommunityChatWidget />}
-      {!hideContact &&
+      {showContactFab &&
         (contactMounted ? (
           <LazyContactUsWidget initialOpen />
         ) : (
@@ -192,15 +212,16 @@ export function GlobalWidgetsShell() {
             onClick={() => setContactMounted(true)}
             aria-expanded={false}
             aria-label="Buka Contact Us"
+            title="Bantuan & Contact Us"
             className={`fixed bottom-[var(--fab-bottom)] right-3 md:bottom-5 md:right-5 z-40 ${
               hideContactMobile ? "hidden md:inline-flex" : "inline-flex"
-            } items-center justify-center md:justify-start gap-2 w-11 h-11 md:w-auto md:min-h-[44px] md:pl-3 md:pr-4 rounded-full bg-white hover:bg-[#F3F2EC] dark:bg-[#1B2320] dark:hover:bg-[#1B2320] text-[#101A17] dark:text-[#F2F7F4] text-xs md:text-sm font-bold shadow-md border border-[#E5E3DB] dark:border-[#25302C] transition-colors`}
+            } items-center justify-center w-11 h-11 rounded-full bg-white/95 hover:bg-[#F3F2EC] dark:bg-[#1B2320]/95 dark:hover:bg-[#23312C] text-[#101A17] dark:text-[#F2F7F4] shadow-md border border-[#E5E3DB] dark:border-[#25302C] transition-[transform,background-color,border-color] duration-150 hover:border-[#117560] active:scale-[0.96]`}
           >
             <span
               aria-hidden="true"
-              className="w-6 h-6 rounded-full bg-[#EBF3EF] dark:bg-[#172420] text-[#117560] dark:text-[#7FD9C8] inline-flex items-center justify-center shrink-0"
+              className="w-7 h-7 rounded-full bg-[#EBF3EF] dark:bg-[#172420] text-[#117560] dark:text-[#7FD9C8] inline-flex items-center justify-center shrink-0"
             >
-              <svg viewBox="0 0 24 24" className="w-3.5 h-3.5" fill="none" stroke="currentColor" strokeWidth="2.4">
+              <svg viewBox="0 0 24 24" className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2.2">
                 <path
                   strokeLinecap="round"
                   strokeLinejoin="round"
@@ -208,7 +229,6 @@ export function GlobalWidgetsShell() {
                 />
               </svg>
             </span>
-            <span className="hidden md:inline">Contact Us</span>
           </button>
         ))}
     </>

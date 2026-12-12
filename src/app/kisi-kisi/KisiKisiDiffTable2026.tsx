@@ -238,8 +238,8 @@ export function KisiKisiDiffTable2026() {
             aria-pressed={onlyChanged}
             className={`min-h-[44px] px-3.5 rounded-xl text-xs font-bold border transition-colors ${
               onlyChanged
-                ? "bg-emerald-50 dark:bg-emerald-950/50 border-emerald-600 dark:border-emerald-500 text-emerald-800 dark:text-emerald-300"
-                : "bg-white dark:bg-[#131917] border-[#7B8C84] dark:border-[#62786F] text-[#24322D] dark:text-[#D8E2DD]"
+                ? "bg-[#EBF3EF] dark:bg-[#172420] border-[#117560] dark:border-[#5EEAD4] text-[#0F6855] dark:text-[#6EE0CC]"
+                : "bg-[#F3F2EC] dark:bg-[#1B2320] border-[#E5E3DB] dark:border-[#25302C] hover:border-[#117560]/40 text-[#24322D] dark:text-[#D8E2DD]"
             }`}
           >
             {onlyChanged ? "Hanya yang Berubah" : "Tampilkan Semua"}

@@ -132,7 +132,18 @@ export function KuadranEmasClient({ initialData }: KuadranEmasClientProps) {
   const [loading, setLoading] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [selectedSlug, setSelectedSlug] = useState<string>("");
+  const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
   const mapRef = useRef<HTMLDivElement>(null);
+
+  const activeSecondaryFilterCount =
+    (salaryMetric !== "avg" ? 1 : 0) +
+    (skbFilter !== "all" ? 1 : 0) +
+    (quadrantFilter !== "all" ? 1 : 0);
+
+  const activePillCls =
+    "bg-[#117560] border-[#117560] text-white dark:bg-[#5EEAD4] dark:border-[#5EEAD4] dark:text-[#0C100F]";
+  const inactivePillCls =
+    "bg-[#FAF9F5] dark:bg-[#192220] border-[#E5E3DB] dark:border-[#25302C] text-[#3B4A45] dark:text-[#C5D3CD] hover:border-[#117560] dark:hover:border-[#5EEAD4]";
 
   const fetchByJurusan = useCallback(async (nextJurusan: string) => {
     setLoading(true);
@@ -236,23 +247,30 @@ export function KuadranEmasClient({ initialData }: KuadranEmasClientProps) {
         };
       });
 
-      // Deterministic gentle anti-overlap relaxation so logos never hide each other
-      const minDist = 6.2;
-      for (let iter = 0; iter < 6; iter++) {
+      // Deterministic aspect-aware anti-overlap relaxation so logos stay well separated
+      for (let iter = 0; iter < 16; iter++) {
         for (let i = 0; i < built.length; i++) {
           for (let j = i + 1; j < built.length; j++) {
             const a = built[i];
             const b = built[j];
-            const dx = b.xPct - a.xPct;
-            const dy = b.yPct - a.yPct;
-            const dist = Math.hypot(dx, dy);
-            if (dist < minDist) {
-              const angle = dist > 0.01 ? Math.atan2(dy, dx) : ((i * 7 + j * 13) % 360) * (Math.PI / 180);
-              const push = (minDist - dist) * 0.45;
-              a.xPct = Math.min(94, Math.max(6, a.xPct - Math.cos(angle) * push));
-              a.yPct = Math.min(91, Math.max(9, a.yPct - Math.sin(angle) * push));
-              b.xPct = Math.min(94, Math.max(6, b.xPct + Math.cos(angle) * push));
-              b.yPct = Math.min(91, Math.max(9, b.yPct + Math.sin(angle) * push));
+            const avgSize = (a.sizePx + b.sizePx) * 0.5;
+            const minX = Math.max(6.8, (avgSize / 720) * 100 + 1.4);
+            const minY = Math.max(9.6, (avgSize / 490) * 100 + 2.0);
+            const nx = (b.xPct - a.xPct) / minX;
+            const ny = (b.yPct - a.yPct) / minY;
+            const normDist = Math.hypot(nx, ny);
+            if (normDist < 1) {
+              const angle =
+                normDist > 0.001
+                  ? Math.atan2(ny, nx)
+                  : ((i * 37 + j * 73) % 360) * (Math.PI / 180);
+              const overlap = (1 - normDist) * 0.42;
+              const pushX = Math.cos(angle) * overlap * minX;
+              const pushY = Math.sin(angle) * overlap * minY;
+              a.xPct = Math.min(93, Math.max(7, a.xPct - pushX));
+              a.yPct = Math.min(89, Math.max(12, a.yPct - pushY));
+              b.xPct = Math.min(93, Math.max(7, b.xPct + pushX));
+              b.yPct = Math.min(89, Math.max(12, b.yPct + pushY));
             }
           }
         }
@@ -330,15 +348,13 @@ export function KuadranEmasClient({ initialData }: KuadranEmasClientProps) {
   const medianSalaryDisplay =
     salaryMetric === "avg" ? data.medianAvgSalary : data.medianMaxSalary;
 
-  // Key landmark slugs that always display compact short label directly under logo
+  // 4 well-spaced corner landmarks always display compact short label on desktop
   const landmarkSlugs = useMemo(() => {
     const set = new Set<string>([
       "kementerian-kesehatan",
       "kementerian-kehutanan",
-      "kementerian-keuangan",
       "badan-pemeriksa-keuangan",
       "bssn",
-      "kementerian-hukum",
     ]);
     if (selectedNode) set.add(selectedNode.item.slug);
     return set;
@@ -349,9 +365,9 @@ export function KuadranEmasClient({ initialData }: KuadranEmasClientProps) {
       {/* Controls & Filter Strip */}
       <section
         aria-label="Filter peta Kuadran Emas CPNS 2026"
-        className="rounded-2xl bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] p-4 sm:p-5 space-y-4"
+        className="rounded-2xl bg-white dark:bg-[#131917] border border-[#E5E3DB] dark:border-[#25302C] p-3.5 sm:p-5 space-y-3 sm:space-y-4"
       >
-        <div className="flex flex-col lg:flex-row lg:items-center gap-3">
+        <div className="flex flex-col lg:flex-row lg:items-center gap-2.5 sm:gap-3">
           <form onSubmit={handleFormSubmit} className="flex-1 flex flex-col sm:flex-row gap-2">
             <div className="relative flex-1">
               <label htmlFor="kuadran-jurusan-input" className="sr-only">
@@ -367,20 +383,43 @@ export function KuadranEmasClient({ initialData }: KuadranEmasClientProps) {
                 className="w-full min-h-[44px] pl-10 pr-3.5 rounded-xl bg-[#FAF9F5] dark:bg-[#0C100F] border border-[#7B8C84] dark:border-[#62786F] text-sm text-[#101A17] dark:text-[#F2F7F4] placeholder:text-[#525E59] dark:placeholder:text-[#9FB2AA]"
               />
             </div>
-            <button
-              type="submit"
-              disabled={loading}
-              className="inline-flex items-center justify-center min-h-[44px] px-5 rounded-xl bg-[#117560] hover:bg-[#0D5D4C] dark:bg-[#5EEAD4] dark:hover:bg-[#34D8C1] text-white dark:text-[#0C100F] text-xs sm:text-sm font-bold transition-colors disabled:opacity-60 shrink-0"
-            >
-              {loading ? "Memuat..." : "Terapkan Jurusan"}
-            </button>
+            <div className="flex items-center gap-2 shrink-0">
+              <button
+                type="submit"
+                disabled={loading}
+                className="flex-1 sm:flex-none inline-flex items-center justify-center min-h-[44px] px-4 sm:px-5 rounded-xl bg-[#117560] hover:bg-[#0D5D4C] dark:bg-[#5EEAD4] dark:hover:bg-[#34D8C1] text-white dark:text-[#0C100F] text-xs sm:text-sm font-bold transition-colors disabled:opacity-60 shrink-0"
+              >
+                {loading ? "Memuat..." : "Terapkan Jurusan"}
+              </button>
+              <button
+                type="button"
+                onClick={() => setMobileFiltersOpen((prev) => !prev)}
+                aria-expanded={mobileFiltersOpen}
+                aria-controls="kuadran-secondary-filters"
+                className={`sm:hidden inline-flex items-center justify-center gap-1.5 min-h-[44px] px-3.5 rounded-xl border text-xs font-bold transition-colors shrink-0 ${
+                  mobileFiltersOpen || activeSecondaryFilterCount > 0
+                    ? "bg-[#EBF3EF] dark:bg-[#172420] border-[#117560] dark:border-[#5EEAD4] text-[#0F6855] dark:text-[#6EE0CC]"
+                    : "bg-[#FAF9F5] dark:bg-[#192220] border-[#E5E3DB] dark:border-[#25302C] text-[#3B4A45] dark:text-[#C5D3CD]"
+                }`}
+              >
+                <span>Filter</span>
+                {activeSecondaryFilterCount > 0 && (
+                  <span className="inline-flex items-center justify-center min-w-[18px] h-[18px] px-1 rounded-full bg-[#117560] dark:bg-[#5EEAD4] text-white dark:text-[#0C100F] text-[10px] font-mono tabular-nums">
+                    {activeSecondaryFilterCount}
+                  </span>
+                )}
+                <span aria-hidden="true" className="text-[10px]">
+                  {mobileFiltersOpen ? "▲" : "▼"}
+                </span>
+              </button>
+            </div>
           </form>
 
-          {/* Y-Axis Metric Segmented Control */}
+          {/* Y-Axis Metric Segmented Control (Desktop inline) */}
           <div
             role="group"
             aria-label="Pilih metrik sumbu gaji"
-            className="inline-flex items-center p-1 rounded-xl bg-[#FAF9F5] dark:bg-[#0C100F] border border-[#E5E3DB] dark:border-[#25302C] self-start shrink-0"
+            className="hidden sm:inline-flex items-center p-1 rounded-xl bg-[#FAF9F5] dark:bg-[#0C100F] border border-[#E5E3DB] dark:border-[#25302C] self-start shrink-0"
           >
             <button
               type="button"
@@ -409,86 +448,123 @@ export function KuadranEmasClient({ initialData }: KuadranEmasClientProps) {
           </div>
         </div>
 
-        {/* Popular Major Quick Chips */}
-        <div className="flex flex-wrap items-center gap-1.5">
-          <span className="text-[11px] font-bold text-[#525E59] dark:text-[#9FB2AA] mr-1">
-            Jurusan cepat:
-          </span>
-          {POPULAR_JURUSAN.map((chip) => {
-            const isCurrent = data.jurusan.toUpperCase() === chip.value.toUpperCase();
-            return (
-              <button
-                key={chip.label}
-                type="button"
-                disabled={loading}
-                onClick={() => handleChipClick(chip.value)}
-                aria-pressed={isCurrent}
-                className={`min-h-[36px] px-3 rounded-lg text-xs font-semibold border transition-colors ${
-                  isCurrent
-                    ? "bg-[#EBF3EF] dark:bg-[#172420] border-[#117560] dark:border-[#5EEAD4] text-[#0F6855] dark:text-[#6EE0CC]"
-                    : "bg-[#FAF9F5] dark:bg-[#192220] border-[#E5E3DB] dark:border-[#25302C] text-[#3B4A45] dark:text-[#C5D3CD] hover:border-[#117560]"
-                }`}
-              >
-                {chip.label}
-              </button>
-            );
-          })}
-        </div>
-
-        {/* SKB Filter + Quadrant Filter Row */}
-        <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-[#E5E3DB] dark:border-[#25302C]">
-          <div className="flex flex-wrap items-center gap-1.5">
-            <span className="text-[11px] font-bold text-[#525E59] dark:text-[#9FB2AA] mr-1">
-              Skema SKB:
+        {/* Collapsible Secondary Filters on Mobile (< sm), always visible on sm+ */}
+        <div
+          id="kuadran-secondary-filters"
+          className={`${mobileFiltersOpen ? "block" : "hidden"} sm:block space-y-3.5`}
+        >
+          {/* Mobile-only Y-Axis Metric Switcher */}
+          <div className="sm:hidden flex flex-col gap-1.5">
+            <span className="text-[11px] font-bold text-[#525E59] dark:text-[#9FB2AA]">
+              Metrik Sumbu Gaji:
             </span>
-            {(
-              [
-                { id: "all", label: "Semua SKB" },
-                { id: "full_cat", label: "Full CAT 100%" },
-                { id: "non_gugur", label: "Tidak Menggugurkan" },
-                { id: "gugur", label: "Ada Tahap Gugur" },
-              ] as const
-            ).map((opt) => (
+            <div
+              role="group"
+              aria-label="Pilih metrik sumbu gaji mobile"
+              className="grid grid-cols-2 p-1 rounded-xl bg-[#FAF9F5] dark:bg-[#0C100F] border border-[#E5E3DB] dark:border-[#25302C]"
+            >
               <button
-                key={opt.id}
                 type="button"
-                onClick={() => setSkbFilter(opt.id)}
-                aria-pressed={skbFilter === opt.id}
-                className={`min-h-[36px] px-3 rounded-lg text-xs font-semibold border transition-colors ${
-                  skbFilter === opt.id
-                    ? "bg-[#101A17] dark:bg-[#F2F7F4] text-white dark:text-[#0C100F] border-transparent"
-                    : "bg-white dark:bg-[#131917] border-[#E5E3DB] dark:border-[#25302C] text-[#3B4A45] dark:text-[#B3C3BC] hover:border-[#117560]"
+                onClick={() => setSalaryMetric("avg")}
+                aria-pressed={salaryMetric === "avg"}
+                className={`min-h-[40px] px-2.5 rounded-lg text-xs font-bold transition-colors ${
+                  salaryMetric === "avg"
+                    ? "bg-[#117560] text-white dark:bg-[#5EEAD4] dark:text-[#0C100F]"
+                    : "text-[#3B4A45] dark:text-[#B3C3BC]"
                 }`}
               >
-                {opt.label}
+                Rata-rata Gaji
               </button>
-            ))}
+              <button
+                type="button"
+                onClick={() => setSalaryMetric("max")}
+                aria-pressed={salaryMetric === "max"}
+                className={`min-h-[40px] px-2.5 rounded-lg text-xs font-bold transition-colors ${
+                  salaryMetric === "max"
+                    ? "bg-[#117560] text-white dark:bg-[#5EEAD4] dark:text-[#0C100F]"
+                    : "text-[#3B4A45] dark:text-[#B3C3BC]"
+                }`}
+              >
+                Gaji Tertinggi
+              </button>
+            </div>
           </div>
 
+          {/* Popular Major Quick Chips */}
           <div className="flex flex-wrap items-center gap-1.5">
-            {(
-              [
-                { id: "all", label: `Semua (${activeCount})` },
-                { id: "emas", label: `Kuadran Emas (${countsByQuadrant.emas})` },
-                { id: "sultan", label: `Gaji Sultan (${countsByQuadrant.sultan})` },
-                { id: "realistis", label: `Realistis (${countsByQuadrant.realistis})` },
-                { id: "hardcore", label: `Hardcore (${countsByQuadrant.hardcore})` },
-              ] as const
-            ).map((q) => (
-              <button
-                key={q.id}
-                type="button"
-                onClick={() => setQuadrantFilter(q.id)}
-                aria-pressed={quadrantFilter === q.id}
-                className={`min-h-[36px] px-2.5 rounded-lg text-[11px] font-bold border tabular-nums transition-colors ${
-                  quadrantFilter === q.id
-                    ? "bg-[#117560] border-[#117560] text-white dark:bg-[#5EEAD4] dark:text-[#0C100F]"
-                    : "bg-[#FAF9F5] dark:bg-[#192220] border-[#E5E3DB] dark:border-[#25302C] text-[#3B4A45] dark:text-[#B3C3BC] hover:border-[#117560]"
-                }`}
-              >
-                {q.label}
-              </button>
-            ))}
+            <span className="text-[11px] font-bold text-[#525E59] dark:text-[#9FB2AA] mr-1">
+              Jurusan cepat:
+            </span>
+            {POPULAR_JURUSAN.map((chip) => {
+              const isCurrent = data.jurusan.toUpperCase() === chip.value.toUpperCase();
+              return (
+                <button
+                  key={chip.label}
+                  type="button"
+                  disabled={loading}
+                  onClick={() => handleChipClick(chip.value)}
+                  aria-pressed={isCurrent}
+                  className={`min-h-[36px] px-3 rounded-lg text-xs font-semibold border transition-colors ${
+                    isCurrent ? activePillCls : inactivePillCls
+                  }`}
+                >
+                  {chip.label}
+                </button>
+              );
+            })}
+          </div>
+
+          {/* SKB Filter + Quadrant Filter Row */}
+          <div className="flex flex-wrap items-center justify-between gap-3 pt-2.5 border-t border-[#E5E3DB] dark:border-[#25302C]">
+            <div className="flex flex-wrap items-center gap-1.5">
+              <span className="text-[11px] font-bold text-[#525E59] dark:text-[#9FB2AA] mr-1">
+                Skema SKB:
+              </span>
+              {(
+                [
+                  { id: "all", label: "Semua SKB" },
+                  { id: "full_cat", label: "Full CAT 100%" },
+                  { id: "non_gugur", label: "Tidak Menggugurkan" },
+                  { id: "gugur", label: "Ada Tahap Gugur" },
+                ] as const
+              ).map((opt) => (
+                <button
+                  key={opt.id}
+                  type="button"
+                  onClick={() => setSkbFilter(opt.id)}
+                  aria-pressed={skbFilter === opt.id}
+                  className={`min-h-[36px] px-3 rounded-lg text-xs font-semibold border transition-colors ${
+                    skbFilter === opt.id ? activePillCls : inactivePillCls
+                  }`}
+                >
+                  {opt.label}
+                </button>
+              ))}
+            </div>
+
+            <div className="flex flex-wrap items-center gap-1.5">
+              {(
+                [
+                  { id: "all", label: `Semua (${activeCount})` },
+                  { id: "emas", label: `Kuadran Emas (${countsByQuadrant.emas})` },
+                  { id: "sultan", label: `Gaji Sultan (${countsByQuadrant.sultan})` },
+                  { id: "realistis", label: `Realistis (${countsByQuadrant.realistis})` },
+                  { id: "hardcore", label: `Hardcore (${countsByQuadrant.hardcore})` },
+                ] as const
+              ).map((q) => (
+                <button
+                  key={q.id}
+                  type="button"
+                  onClick={() => setQuadrantFilter(q.id)}
+                  aria-pressed={quadrantFilter === q.id}
+                  className={`min-h-[36px] px-2.5 rounded-lg text-[11px] font-bold border tabular-nums transition-colors ${
+                    quadrantFilter === q.id ? activePillCls : inactivePillCls
+                  }`}
+                >
+                  {q.label}
+                </button>
+              ))}
+            </div>
           </div>
         </div>
       </section>
@@ -672,7 +748,7 @@ export function KuadranEmasClient({ initialData }: KuadranEmasClientProps) {
                     style={{
                       left: `${node.xPct}%`,
                       top: `${node.yPct}%`,
-                      zIndex: isSelected ? 28 : node.active ? 20 : 10,
+                      zIndex: isSelected ? 40 : node.active ? 20 : 10,
                     }}
                     className={`group absolute -translate-x-1/2 -translate-y-1/2 flex flex-col items-center focus-visible:outline-none transition-[transform,opacity] duration-200 ${
                       node.active ? "opacity-100 hover:scale-110" : "opacity-20 hover:opacity-55"
@@ -680,7 +756,7 @@ export function KuadranEmasClient({ initialData }: KuadranEmasClientProps) {
                   >
                     <span
                       style={{ width: node.sizePx, height: node.sizePx }}
-                      className={`rounded-full bg-white border-2 p-1.5 flex items-center justify-center shadow-sm transition-shadow ${
+                      className={`rounded-full bg-white dark:bg-[#F2F6F4] border-2 p-1.5 flex items-center justify-center shadow-sm dark:shadow-[0_2px_10px_rgba(0,0,0,0.45)] transition-shadow ${
                         qMeta.dotBorder
                       } ${
                         isSelected
@@ -707,8 +783,8 @@ export function KuadranEmasClient({ initialData }: KuadranEmasClientProps) {
                       <span
                         className={`mt-1 px-1.5 py-0.5 rounded text-[10px] font-bold leading-none whitespace-nowrap border shadow-xs ${
                           isSelected
-                            ? "bg-[#101A17] dark:bg-[#F2F7F4] text-white dark:text-[#0C100F] border-transparent"
-                            : "bg-white/95 dark:bg-[#131917]/95 text-[#101A17] dark:text-[#F2F7F4] border-[#E5E3DB] dark:border-[#25302C]"
+                            ? "inline-block bg-[#101A17] dark:bg-[#F2F7F4] text-white dark:text-[#0C100F] border-transparent"
+                            : "hidden sm:inline-block bg-white/95 dark:bg-[#131917]/95 text-[#101A17] dark:text-[#F2F7F4] border-[#E5E3DB] dark:border-[#25302C]"
                         }`}
                       >
                         {node.item.shortName}
@@ -786,7 +862,7 @@ export function KuadranEmasClient({ initialData }: KuadranEmasClientProps) {
             selectedNode && (
               <>
                 <div className="flex items-start gap-3.5">
-                  <div className="w-14 h-14 rounded-2xl bg-[#FAF9F5] dark:bg-[#192220] border border-[#E5E3DB] dark:border-[#25302C] p-2 flex items-center justify-center shrink-0">
+                  <div className="w-14 h-14 rounded-2xl bg-white dark:bg-[#F5F7F6] border border-[#E5E3DB] dark:border-[#25302C] p-2 flex items-center justify-center shrink-0 shadow-2xs">
                     {selectedNode.item.logoPath ? (
                       /* eslint-disable-next-line @next/next/no-img-element */
                       <img
@@ -1013,7 +1089,7 @@ export function KuadranEmasClient({ initialData }: KuadranEmasClientProps) {
                               alt=""
                               width={28}
                               height={28}
-                              className="w-7 h-7 object-contain shrink-0 rounded bg-white p-0.5 border border-[#E5E3DB]"
+                              className="w-7 h-7 object-contain shrink-0 rounded bg-white dark:bg-[#F5F7F6] p-0.5 border border-[#E5E3DB] dark:border-[#25302C]"
                             />
                           )}
                           <span className="min-w-0">

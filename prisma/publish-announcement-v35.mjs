@@ -26,7 +26,7 @@ function loadEnvIfMissing(key) {
 const TITLE =
   "UPDATE v3.5! Peta Kuadran Emas CPNS 2026 (Gaji vs Rasio), +19 Paket SKB HOTS & 19 Modul Kisi-Kisi Baru!";
 const BODY =
-  "Bandingkan 23 instansi CPNS 2026 sekaligus di Peta 2D Kuadran Emas (/kuadran-emas) lengkap filter jurusan & skema SKB, plus 19 Paket 2 SKB HOTS (+190 soal) & 19 modul materi baru (total 48 paket SKB, 68 modul, 4.140 soal terverifikasi) dan data pelamar BKN 11 Des 2026!";
+  "Bandingkan 23 instansi CPNS 2026 sekaligus di Peta 2D Kuadran Emas lengkap filter jurusan & skema SKB, plus 19 Paket 2 SKB HOTS (+190 soal) & 19 modul materi baru (total 48 paket SKB, 68 modul, 4.140 soal terverifikasi) dan data pelamar BKN 11 Des 2026!";
 const BADGE = "UPDATE v3.5";
 const CTA_LABEL = "Buka Kuadran Emas 2D";
 const CTA_HREF = "/kuadran-emas";

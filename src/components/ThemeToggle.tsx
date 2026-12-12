@@ -15,9 +15,12 @@ export function ThemeToggle({ compact = false }: ThemeToggleProps) {
     const sync = () => setDark(document.documentElement.classList.contains("dark"));
     sync();
     setMounted(true);
+    const observer = new MutationObserver(sync);
+    observer.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
     window.addEventListener("cpnsbisa-theme-change", sync);
     window.addEventListener("storage", sync);
     return () => {
+      observer.disconnect();
       window.removeEventListener("cpnsbisa-theme-change", sync);
       window.removeEventListener("storage", sync);
     };

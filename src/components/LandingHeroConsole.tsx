@@ -61,7 +61,7 @@ export function LandingHeroConsole({
   const [tab, setTab] = useState<ConsoleTabId>("distribusi");
   const [strictPreview, setStrictPreview] = useState(true);
   const subtestMeta = useMemo(() => buildSubtestMeta(formasiCount), [formasiCount]);
-  const latestVersion = CHANGELOG_RELEASES[0]?.version ?? "v3.4";
+  const latestVersion = CHANGELOG_RELEASES[0]?.version ?? "v3.5";
   const tabOrder: ConsoleTabId[] = bknRadar
     ? ["distribusi", "radar", "proktor"]
     : ["distribusi", "proktor"];
