@@ -248,14 +248,14 @@ export function KuadranEmasClient({ initialData }: KuadranEmasClientProps) {
       });
 
       // Deterministic aspect-aware anti-overlap relaxation so logos stay well separated
-      for (let iter = 0; iter < 16; iter++) {
+      for (let iter = 0; iter < 20; iter++) {
         for (let i = 0; i < built.length; i++) {
           for (let j = i + 1; j < built.length; j++) {
             const a = built[i];
             const b = built[j];
             const avgSize = (a.sizePx + b.sizePx) * 0.5;
-            const minX = Math.max(6.8, (avgSize / 720) * 100 + 1.4);
-            const minY = Math.max(9.6, (avgSize / 490) * 100 + 2.0);
+            const minX = Math.max(7.6, (avgSize / 680) * 100 + 1.8);
+            const minY = Math.max(10.4, (avgSize / 470) * 100 + 2.2);
             const nx = (b.xPct - a.xPct) / minX;
             const ny = (b.yPct - a.yPct) / minY;
             const normDist = Math.hypot(nx, ny);
@@ -264,13 +264,13 @@ export function KuadranEmasClient({ initialData }: KuadranEmasClientProps) {
                 normDist > 0.001
                   ? Math.atan2(ny, nx)
                   : ((i * 37 + j * 73) % 360) * (Math.PI / 180);
-              const overlap = (1 - normDist) * 0.42;
+              const overlap = (1 - normDist) * 0.44;
               const pushX = Math.cos(angle) * overlap * minX;
               const pushY = Math.sin(angle) * overlap * minY;
               a.xPct = Math.min(93, Math.max(7, a.xPct - pushX));
-              a.yPct = Math.min(89, Math.max(12, a.yPct - pushY));
+              a.yPct = Math.min(89, Math.max(13, a.yPct - pushY));
               b.xPct = Math.min(93, Math.max(7, b.xPct + pushX));
-              b.yPct = Math.min(89, Math.max(12, b.yPct + pushY));
+              b.yPct = Math.min(89, Math.max(13, b.yPct + pushY));
             }
           }
         }
@@ -611,7 +611,7 @@ export function KuadranEmasClient({ initialData }: KuadranEmasClientProps) {
               </span>
             </div>
 
-            <div className="relative w-full aspect-[4/3] sm:aspect-[16/11] min-h-[360px] rounded-xl border border-[#DDDAD0] dark:border-[#25302C] overflow-hidden bg-[#FAF9F5] dark:bg-[#0C100F]">
+            <div className="relative w-full aspect-[5/6] sm:aspect-[16/11] min-h-[370px] sm:min-h-[420px] rounded-xl border border-[#DDDAD0] dark:border-[#25302C] overflow-hidden bg-[#FAF9F5] dark:bg-[#0C100F]">
               {/* 4 Quadrant Background Regions anchored to exact statistical median */}
               {/* Top-Left: Kuadran Emas */}
               <div
@@ -699,23 +699,23 @@ export function KuadranEmasClient({ initialData }: KuadranEmasClientProps) {
               </svg>
 
               {/* Corner Quadrant Watermark Labels */}
-              <div className="pointer-events-none absolute left-2.5 top-2 z-10">
-                <span className="inline-block px-2 py-0.5 rounded-md bg-white/85 dark:bg-[#0C100F]/85 border border-[#C6DED4] dark:border-[#2A423A] font-mono text-[10px] font-bold text-[#0F6855] dark:text-[#6EE0CC]">
-                  KUADRAN EMAS • LONGGAR &amp; GAJI TINGGI
+              <div className="pointer-events-none absolute left-2 sm:left-2.5 top-2 z-10">
+                <span className="inline-block px-1.5 sm:px-2 py-0.5 rounded-md bg-white/90 dark:bg-[#0C100F]/90 border border-[#C6DED4] dark:border-[#2A423A] font-mono text-[9px] sm:text-[10px] font-bold text-[#0F6855] dark:text-[#6EE0CC]">
+                  KUADRAN EMAS<span className="hidden sm:inline"> • LONGGAR &amp; GAJI TINGGI</span>
                 </span>
               </div>
-              <div className="pointer-events-none absolute right-2.5 top-2 z-10 text-right">
-                <span className="inline-block px-2 py-0.5 rounded-md bg-white/85 dark:bg-[#0C100F]/85 border border-amber-200 dark:border-amber-900 font-mono text-[10px] font-bold text-amber-800 dark:text-amber-300">
-                  GAJI SULTAN • KETAT
+              <div className="pointer-events-none absolute right-2 sm:right-2.5 top-2 z-10 text-right">
+                <span className="inline-block px-1.5 sm:px-2 py-0.5 rounded-md bg-white/90 dark:bg-[#0C100F]/90 border border-amber-200 dark:border-amber-900 font-mono text-[9px] sm:text-[10px] font-bold text-amber-800 dark:text-amber-300">
+                  GAJI SULTAN<span className="hidden sm:inline"> • KETAT</span>
                 </span>
               </div>
-              <div className="pointer-events-none absolute left-2.5 bottom-2 z-10">
-                <span className="inline-block px-2 py-0.5 rounded-md bg-white/80 dark:bg-[#0C100F]/80 border border-[#E5E3DB] dark:border-[#25302C] font-mono text-[10px] font-bold text-[#525E59] dark:text-[#9FB2AA]">
+              <div className="pointer-events-none absolute left-2 sm:left-2.5 bottom-2 z-10">
+                <span className="inline-block px-1.5 sm:px-2 py-0.5 rounded-md bg-white/85 dark:bg-[#0C100F]/85 border border-[#E5E3DB] dark:border-[#25302C] font-mono text-[9px] sm:text-[10px] font-bold text-[#525E59] dark:text-[#9FB2AA]">
                   PELUANG REALISTIS
                 </span>
               </div>
-              <div className="pointer-events-none absolute right-2.5 bottom-2 z-10 text-right">
-                <span className="inline-block px-2 py-0.5 rounded-md bg-white/85 dark:bg-[#0C100F]/85 border border-rose-200 dark:border-rose-900 font-mono text-[10px] font-bold text-rose-700 dark:text-rose-300">
+              <div className="pointer-events-none absolute right-2 sm:right-2.5 bottom-2 z-10 text-right">
+                <span className="inline-block px-1.5 sm:px-2 py-0.5 rounded-md bg-white/90 dark:bg-[#0C100F]/90 border border-rose-200 dark:border-rose-900 font-mono text-[9px] sm:text-[10px] font-bold text-rose-700 dark:text-rose-300">
                   ZONA HARDCORE
                 </span>
               </div>
@@ -752,11 +752,11 @@ export function KuadranEmasClient({ initialData }: KuadranEmasClientProps) {
                     }}
                     className={`group absolute -translate-x-1/2 -translate-y-1/2 flex flex-col items-center focus-visible:outline-none transition-[transform,opacity] duration-200 ${
                       node.active ? "opacity-100 hover:scale-110" : "opacity-20 hover:opacity-55"
-                    } ${isSelected ? "scale-115" : ""}`}
+                    } ${isSelected ? "scale-105 sm:scale-115" : ""}`}
                   >
                     <span
-                      style={{ width: node.sizePx, height: node.sizePx }}
-                      className={`rounded-full bg-white dark:bg-[#F2F6F4] border-2 p-1.5 flex items-center justify-center shadow-sm dark:shadow-[0_2px_10px_rgba(0,0,0,0.45)] transition-shadow ${
+                      style={{ "--sz": `${node.sizePx}px` } as React.CSSProperties}
+                      className={`w-[calc(var(--sz)*0.68)] h-[calc(var(--sz)*0.68)] sm:w-[var(--sz)] sm:h-[var(--sz)] rounded-full bg-white dark:bg-[#F2F6F4] border-2 p-1 sm:p-1.5 flex items-center justify-center shadow-sm dark:shadow-[0_2px_10px_rgba(0,0,0,0.45)] transition-shadow ${
                         qMeta.dotBorder
                       } ${
                         isSelected
@@ -781,7 +781,9 @@ export function KuadranEmasClient({ initialData }: KuadranEmasClientProps) {
                     </span>
                     {showLabel && (
                       <span
-                        className={`mt-1 px-1.5 py-0.5 rounded text-[10px] font-bold leading-none whitespace-nowrap border shadow-xs ${
+                        className={`pointer-events-none absolute left-1/2 -translate-x-1/2 px-1.5 py-0.5 rounded text-[10px] font-bold leading-none whitespace-nowrap border shadow-sm ${
+                          node.yPct > 30 ? "bottom-[calc(100%+4px)]" : "top-[calc(100%+4px)]"
+                        } ${
                           isSelected
                             ? "inline-block bg-[#101A17] dark:bg-[#F2F7F4] text-white dark:text-[#0C100F] border-transparent"
                             : "hidden sm:inline-block bg-white/95 dark:bg-[#131917]/95 text-[#101A17] dark:text-[#F2F7F4] border-[#E5E3DB] dark:border-[#25302C]"
