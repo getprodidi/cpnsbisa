@@ -11,8 +11,32 @@ export interface ReleaseItem {
 
 export const CHANGELOG_RELEASES: ReleaseItem[] = [
   {
+    version: "v3.5",
+    date: "Pembaruan Terbaru (12 Des 2026)",
+    title:
+      "Rilis Besar v3.5: Peta 2D Kuadran Emas CPNS 2026 (Gaji vs Persaingan), Ekspansi +19 Paket 2 SKB HOTS & 19 Modul Baru, Update Pelamar BKN 11 Des 2026, serta Hub Passing Grade & Contoh Soal",
+    shortTitle:
+      "Peta Kuadran Emas 2D, +19 Paket 2 SKB HOTS & 19 Modul Baru, Passing Grade & Contoh Soal",
+    badge: "Fitur Baru",
+    summary:
+      "Rilis besar v3.5 menghadirkan alat visualisasi strategi memilih instansi sekaligus memperluas bank soal SKB secara menyeluruh: Peta 2D Kuadran Emas CPNS 2026 (/kuadran-emas) untuk memetakan 23 instansi nasional berdasarkan rasio pelamar vs gaji dengan filter jurusan dan skema SKB, tambahan 19 Paket 2 SKB HOTS (+190 soal) dan 19 modul materi mendalam sehingga seluruh 24 formasi SKB kini memiliki 2 paket lengkap (total 48 paket SKB, 68 modul kisi-kisi, dan 4.140 soal terverifikasi), pembaruan snapshot pelamar resmi BKN 11 Des 2026, serta hub interaktif /passing-grade dan /contoh-soal tanpa login.",
+    highlights: [
+      "Peta 2D Kuadran Emas CPNS 2026 (/kuadran-emas): bandingkan seluruh 23 instansi nasional pada sumbu rasio pelamar per kuota (skala logaritmik 1:2 s.d. 1:100) melawan rata-rata batas atas gaji maupun gaji tertinggi, dilengkapi garis median statistik, 4 zona kuadran (Kuadran Emas, Gaji Sultan, Peluang Realistis, Zona Hardcore), filter jurusan live (SMA/SMK, S-1 Manajemen, Hukum, Akuntansi, Informatika, dll.), filter skema SKB, panel detail instansi sticky, dan tabel 23 instansi yang bisa diurutkan.",
+      "Ekspansi Besar SKB Paket 2 HOTS (+190 Soal) & 19 Modul Kisi-Kisi Baru (/tryouts/skb & /kisi-kisi): seluruh 24 formasi SKB kini masing-masing memiliki 2 paket latihan lengkap (total 48 paket SKB, 490 soal SKB, dan 68 modul bacaan terbit) memenuhi seluruh antrean request SKB dari peserta.",
+      "Update Snapshot Pelamar Resmi BKN 11 Des 2026 12.30 WIB & Jembatan Persiapan SKD (/formasi, /statistik-formasi, /formasi-sepi, /peluang-jurusan): pembaruan angka 1.170.816 pelamar di 23 instansi nasional, perluasan menjadi 55 halaman peluang jurusan live BKN (/peluang-jurusan/[slug]), serta strip latihan SKD cepat langsung di seluruh halaman formasi.",
+      "Hub Passing Grade CPNS 2026 (/passing-grade) & Contoh Soal Interaktif Tanpa Login (/contoh-soal): tabel resmi ambang batas seluruh 6 jalur kebutuhan lengkap kalkulator cek lulus & zona aman 3x formasi, plus latihan contoh soal berpembahasan untuk TWK, TIU, TKP, dan SKB tanpa perlu daftar terlebih dahulu.",
+      "Penyempurnaan Kualitas Bank Soal, Go API & Panel Admin: normalisasi penuh bobot skor 1-5 pada 12 soal TKP Mini Tryout Seri 2 (100% dari 4.140 soal lolos verifikasi bersih), endpoint Go API /api/casn/kuadran berkecepatan tinggi, tab manajemen Request SKB di /admin, dan perbaikan geolokasi IP pengunjung admin.",
+    ],
+    links: [
+      { label: "Buka Peta Kuadran Emas 2D", href: "/kuadran-emas" },
+      { label: "Latihan 48 Paket SKB HOTS", href: "/tryouts/skb" },
+      { label: "Baca 68 Modul Kisi-Kisi", href: "/kisi-kisi" },
+      { label: "Cek Passing Grade & Contoh Soal", href: "/passing-grade" },
+    ],
+  },
+  {
     version: "v3.4",
-    date: "Pembaruan Terbaru (11 Des 2026)",
+    date: "11 Des 2026",
     title:
       "Rilis Besar v3.4: Cek Risiko TMS 60 Detik + Kartu PNG, Mode Tampilan Klasik CAT BKN 1:1, Smart Spaced Repetition Soal Salah (H+1/H+3/H+7), SKB #24 Pranata Lab Pendidikan, Lencana Pejuang & Pengingat Email",
     shortTitle:
@@ -36,7 +60,7 @@ export const CHANGELOG_RELEASES: ReleaseItem[] = [
   },
   {
     version: "v3.3",
-    date: "Pembaruan Terbaru (11 Des 2026)",
+    date: "11 Des 2026",
     title:
       "Rilis v3.3: Tryout Akbar SKD CPNS 2026 Edisi HOTS Ekstrem Seri 3 (Ultra Kompleks - Full 110 Soal), 12 Visual Matriks/Tabel/Grafik Baru & Penguatan Keamanan Full-Stack",
     shortTitle:
