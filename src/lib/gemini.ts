@@ -5,11 +5,10 @@ export class AiTutorUserError extends Error {
   }
 }
 
-export const GEMINI_MODELS = [
+const GEMINI_MODELS = [
   "gemini-3.5-flash-lite",
   "gemini-3.1-flash-lite",
 ] as const;
-export const GEMINI_MODEL = GEMINI_MODELS[0];
 export const MEMBER_DAILY_AI_LIMIT = 50;
 export const ADMIN_DAILY_AI_LIMIT = 100;
 

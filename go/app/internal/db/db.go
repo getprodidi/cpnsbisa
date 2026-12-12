@@ -130,10 +130,6 @@ func BoolToInt(b bool) int {
 	return 0
 }
 
-func IntToBool(v int) bool {
-	return v != 0
-}
-
 var cuidCounter atomic.Uint64
 
 // NewID generates a Prisma CUID-style sortable lowercase alphanumeric identifier (`c` + 24 base36 chars).

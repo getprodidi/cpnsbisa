@@ -13,13 +13,13 @@ import {
   type DuelSubtestFilter,
 } from "./duel";
 
-export { DUEL_SUBTESTS, DUEL_SUBTEST_LABELS, normalizeDuelCode, type DuelSubtestFilter };
+export { DUEL_SUBTESTS, normalizeDuelCode, type DuelSubtestFilter };
 
 export const STUDY_ROOM_COUNTS = [10, 15, 20, 30] as const;
 export const STUDY_ROOM_DURATIONS = [300, 600, 900, 1200] as const;
 export const STUDY_ROOM_CAPACITIES = [5, 10, 15, 20] as const;
 
-export async function generateUniqueStudyRoomCode(): Promise<string> {
+async function generateUniqueStudyRoomCode(): Promise<string> {
   for (let attempt = 0; attempt < 8; attempt++) {
     const code = `G${generateDuelCode(5)}`;
     const existing = await prisma.studyRoom.findUnique({

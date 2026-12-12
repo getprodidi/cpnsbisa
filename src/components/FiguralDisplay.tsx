@@ -2,7 +2,7 @@
 
 import React from "react";
 import dynamic from "next/dynamic";
-import { canRenderVisualOptions, resolveOptionCell, resolveQuestionVisual } from "@/lib/figural/registry";
+import { canRenderVisualOptions, resolveQuestionVisual } from "@/lib/figural/registry";
 import { CellSpec } from "@/lib/figural/types";
 
 const FiguralDiagramSvg = dynamic(
@@ -23,7 +23,7 @@ const FiguralOptionSvg = dynamic(
   }
 );
 
-export { canRenderVisualOptions, resolveOptionCell, resolveQuestionVisual };
+export { canRenderVisualOptions };
 
 interface QuestionStemProps {
   content: string;
@@ -32,7 +32,7 @@ interface QuestionStemProps {
 
 const VISUAL_MARKER_RE = /\[VISUAL:(\/soal-visuals\/[a-zA-Z0-9._-]+\.(?:webp|png|jpg))\]/;
 
-export function extractVisualImagePath(content: string): { cleanText: string; imageSrc: string | null } {
+function extractVisualImagePath(content: string): { cleanText: string; imageSrc: string | null } {
   const m = content.match(VISUAL_MARKER_RE);
   if (!m) return { cleanText: content, imageSrc: null };
   const cleanText = content.replace(VISUAL_MARKER_RE, "").replace(/\n{3,}/g, "\n\n").trim();

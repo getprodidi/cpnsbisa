@@ -25,7 +25,6 @@ import { MoonIcon } from "@phosphor-icons/react/dist/ssr/Moon";
 import { PrinterIcon } from "@phosphor-icons/react/dist/ssr/Printer";
 import { ShieldCheckIcon } from "@phosphor-icons/react/dist/ssr/ShieldCheck";
 import { SignOutIcon } from "@phosphor-icons/react/dist/ssr/SignOut";
-import { SparkleIcon } from "@phosphor-icons/react/dist/ssr/Sparkle";
 import { SquaresFourIcon } from "@phosphor-icons/react/dist/ssr/SquaresFour";
 import { SunIcon } from "@phosphor-icons/react/dist/ssr/Sun";
 import { SwordIcon } from "@phosphor-icons/react/dist/ssr/Sword";
@@ -224,10 +223,6 @@ export function IconCalculator({ className = "w-5 h-5", weight = "duotone" }: Ic
   return <CalculatorIcon className={className} weight={weight} aria-hidden="true" />;
 }
 
-export function IconSparkle({ className = "w-5 h-5", weight = "duotone" }: IconProps) {
-  return <SparkleIcon className={className} weight={weight} aria-hidden="true" />;
-}
-
 export function IconFlame({ className = "w-5 h-5", weight = "duotone" }: IconProps) {
   return <FlameIcon className={className} weight={weight} aria-hidden="true" />;
 }
@@ -277,60 +272,6 @@ export function IconAnimatedCheckAll({ className = "w-5 h-5" }: IconProps) {
         d="M7.5 13.5l4 4l10.75 -10.75"
       >
         <animate fill="freeze" attributeName="stroke-dashoffset" begin="0.45s" dur="0.3s" to="0" />
-      </path>
-    </svg>
-  );
-}
-
-export function IconAnimatedBriefcaseCheck({ className = "w-5 h-5" }: IconProps) {
-  const maskId = React.useId();
-  return (
-    <svg className={className} viewBox="0 0 24 24" aria-hidden="true">
-      <defs>
-        <mask id={maskId}>
-          <g fill="none" stroke="#fff" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2">
-            <path strokeDasharray="64" d="M9 7h11c0.55 0 1 0.45 1 1v11c0 0.55 -0.45 1 -1 1h-16c-0.55 0 -1 -0.45 -1 -1v-11c0 -0.55 0.45 -1 1 -1Z">
-              <animate fill="freeze" attributeName="stroke-dashoffset" dur="0.5s" values="64;0" />
-            </path>
-            <path strokeDasharray="16" strokeDashoffset="16" d="M9 7v-3c0 -0.55 0.45 -1 1 -1h4c0.55 0 1 0.45 1 1v3">
-              <animate fill="freeze" attributeName="stroke-dashoffset" begin="0.5s" dur="0.25s" to="0" />
-            </path>
-          </g>
-          <path d="M19 13c3.31 0 6 2.69 6 6c0 3.31 -2.69 6 -6 6c-3.31 0 -6 -2.69 -6 -6c0 -3.31 2.69 -6 6 -6Z" opacity="0">
-            <set fill="freeze" attributeName="opacity" begin="0.8s" to="1" />
-          </path>
-        </mask>
-      </defs>
-      <path fill="currentColor" d="M0 0h24v24H0z" mask={`url(#${maskId})`} />
-      <path
-        fill="none"
-        stroke="currentColor"
-        strokeDasharray="10"
-        strokeDashoffset="10"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        strokeWidth="2"
-        d="M16 19l1.75 1.75l3.75 -3.75"
-      >
-        <animate fill="freeze" attributeName="stroke-dashoffset" begin="0.8s" dur="0.2s" to="0" />
-      </path>
-    </svg>
-  );
-}
-
-export function IconAnimatedConfirm({ className = "w-5 h-5" }: IconProps) {
-  return (
-    <svg className={className} viewBox="0 0 24 24" aria-hidden="true">
-      <path
-        fill="none"
-        stroke="currentColor"
-        strokeDasharray="26"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        strokeWidth="2"
-        d="M5 11l6 6l10 -10"
-      >
-        <animate fill="freeze" attributeName="stroke-dashoffset" dur="0.6s" values="26;0" />
       </path>
     </svg>
   );
@@ -493,29 +434,6 @@ export function IconAnimatedSearch({ className = "w-5 h-5" }: IconProps) {
           <animate fill="freeze" attributeName="stroke-dashoffset" begin="0.5s" dur="0.2s" to="0" />
         </path>
       </g>
-    </svg>
-  );
-}
-
-/* EOS Icons SMIL Spinner - MIT Licence (https://gitlab.com/SUSE-UIUX/eos-icons) */
-export function IconAnimatedSpinner({ className = "w-4 h-4" }: IconProps) {
-  return (
-    <svg className={className} viewBox="0 0 24 24" aria-hidden="true">
-      <path
-        fill="currentColor"
-        d="M12 2A10 10 0 1 0 22 12A10 10 0 0 0 12 2Zm0 18a8 8 0 1 1 8-8A8 8 0 0 1 12 20Z"
-        opacity=".35"
-      />
-      <path fill="currentColor" d="M20 12h2A10 10 0 0 0 12 2V4A8 8 0 0 1 20 12Z">
-        <animateTransform
-          attributeName="transform"
-          dur="1s"
-          from="0 12 12"
-          repeatCount="indefinite"
-          to="360 12 12"
-          type="rotate"
-        />
-      </path>
     </svg>
   );
 }

@@ -105,10 +105,6 @@ export function extractDirectVideoUrl(raw: string): string | null {
   }
 }
 
-export function isDirectVideoUrl(value: string): boolean {
-  return extractDirectVideoUrl(value) !== null;
-}
-
 export function normalizeVideoStorageValue(raw: string): {
   kind: "mp4" | "youtube";
   value: string;
