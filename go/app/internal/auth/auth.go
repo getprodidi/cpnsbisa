@@ -30,6 +30,7 @@ type SessionPayload struct {
 	Role   string `json:"role"`
 	Name   string `json:"name"`
 	PwdVer string `json:"pwdVer,omitempty"`
+	SV     int    `json:"sv,omitempty"`
 }
 
 type TargetFormasiSummary struct {
@@ -126,6 +127,7 @@ type sessionClaims struct {
 	Role   string `json:"role"`
 	Name   string `json:"name"`
 	PwdVer string `json:"pwdVer,omitempty"`
+	SV     int    `json:"sv,omitempty"`
 	jwt.RegisteredClaims
 }
 
@@ -141,6 +143,7 @@ func (s *Service) CreateSessionToken(payload SessionPayload) (string, error) {
 		Role:   payload.Role,
 		Name:   payload.Name,
 		PwdVer: payload.PwdVer,
+		SV:     payload.SV,
 		RegisteredClaims: jwt.RegisteredClaims{
 			IssuedAt:  jwt.NewNumericDate(now),
 			ExpiresAt: jwt.NewNumericDate(now.Add(7 * 24 * time.Hour)),
@@ -174,6 +177,7 @@ func (s *Service) VerifySessionToken(tokenStr string) (*SessionPayload, error) {
 		Role:   claims.Role,
 		Name:   claims.Name,
 		PwdVer: claims.PwdVer,
+		SV:     claims.SV,
 	}, nil
 }
 
@@ -227,11 +231,24 @@ func formatSessionCookieHeader(value string, maxAge int, secure bool) string {
 }
 
 func (s *Service) SetSessionCookie(w http.ResponseWriter, r *http.Request, payload SessionPayload) error {
-	if payload.PwdVer == "" && s.db != nil {
+	if (payload.PwdVer == "" || payload.SV <= 0) && s.db != nil {
 		var hash string
-		if err := s.db.QueryRow(`SELECT passwordHash FROM User WHERE id = ?`, payload.UserID).Scan(&hash); err == nil && hash != "" {
-			payload.PwdVer = DerivePwdVersion(hash)
+		var sv int
+		if err := s.db.QueryRow(`SELECT passwordHash, sessionVersion FROM User WHERE id = ?`, payload.UserID).Scan(&hash, &sv); err == nil {
+			if payload.PwdVer == "" && hash != "" {
+				payload.PwdVer = DerivePwdVersion(hash)
+			}
+			if payload.SV <= 0 && sv > 0 {
+				payload.SV = sv
+			}
+		} else if payload.PwdVer == "" {
+			if err2 := s.db.QueryRow(`SELECT passwordHash FROM User WHERE id = ?`, payload.UserID).Scan(&hash); err2 == nil && hash != "" {
+				payload.PwdVer = DerivePwdVersion(hash)
+			}
 		}
+	}
+	if payload.SV <= 0 {
+		payload.SV = 1
 	}
 	token, err := s.CreateSessionToken(payload)
 	if err != nil {
@@ -242,12 +259,20 @@ func (s *Service) SetSessionCookie(w http.ResponseWriter, r *http.Request, paylo
 	return nil
 }
 
+func (s *Service) RevokeUserSessions(userID string) error {
+	if s.db == nil || userID == "" {
+		return nil
+	}
+	_, err := s.db.Exec(`UPDATE User SET sessionVersion = sessionVersion + 1 WHERE id = ?`, userID)
+	return err
+}
+
 func (s *Service) ClearSessionCookie(w http.ResponseWriter, r *http.Request) {
 	isHTTPS := s.resolveIsHTTPSCookie(r)
 	w.Header().Add("Set-Cookie", formatSessionCookieHeader("", 0, isHTTPS))
 }
 
-// GetSessionUser resolves and validates the session cookie against SQLite (including pwdVer check).
+// GetSessionUser resolves and validates the session cookie against SQLite (including pwdVer and sessionVersion checks).
 func (s *Service) GetSessionUser(r *http.Request) *SessionUser {
 	if s.db == nil {
 		return nil
@@ -262,26 +287,27 @@ func (s *Service) GetSessionUser(r *http.Request) *SessionUser {
 	}
 
 	var (
-		u            SessionUser
-		passwordHash string
-		tInstansi    sql.NullString
-		tFormasiID   sql.NullString
-		fID          sql.NullString
-		fName        sql.NullString
-		fSlug        sql.NullString
-		createdAt    db.PrismaTime
+		u              SessionUser
+		passwordHash   string
+		sessionVersion int
+		tInstansi      sql.NullString
+		tFormasiID     sql.NullString
+		fID            sql.NullString
+		fName          sql.NullString
+		fSlug          sql.NullString
+		createdAt      db.PrismaTime
 	)
 
 	err = s.db.QueryRow(`
 		SELECT
-			u.id, u.name, u.email, u.role, u.passwordHash,
+			u.id, u.name, u.email, u.role, u.passwordHash, u.sessionVersion,
 			u.targetInstansi, u.targetFormasiId, u.dailyTargetQuestions, u.createdAt,
 			f.id, f.name, f.slug
 		FROM User u
 		LEFT JOIN Formasi f ON f.id = u.targetFormasiId
 		WHERE u.id = ?
 	`, payload.UserID).Scan(
-		&u.ID, &u.Name, &u.Email, &u.Role, &passwordHash,
+		&u.ID, &u.Name, &u.Email, &u.Role, &passwordHash, &sessionVersion,
 		&tInstansi, &tFormasiID, &u.DailyTargetQuestions, &createdAt,
 		&fID, &fName, &fSlug,
 	)
@@ -292,6 +318,14 @@ func (s *Service) GetSessionUser(r *http.Request) *SessionUser {
 	expected := []byte(DerivePwdVersion(passwordHash))
 	actual := []byte(payload.PwdVer)
 	if len(expected) != len(actual) || subtle.ConstantTimeCompare(expected, actual) != 1 {
+		return nil
+	}
+	// Server-side logout revocation: new tokens must match sessionVersion; legacy tokens without sv stay valid only while sessionVersion == 1.
+	if payload.SV > 0 {
+		if payload.SV != sessionVersion {
+			return nil
+		}
+	} else if sessionVersion != 1 {
 		return nil
 	}
 

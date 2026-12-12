@@ -221,6 +221,7 @@ func TestPreATOOAuthRotationOnUnverifiedUser(t *testing.T) {
 			registeredIp TEXT,
 			lastLoginIp TEXT,
 			emailVerifiedAt INTEGER,
+			sessionVersion INTEGER NOT NULL DEFAULT 1,
 			createdAt INTEGER NOT NULL,
 			updatedAt INTEGER NOT NULL
 		);
@@ -355,5 +356,100 @@ func TestPreATOOAuthRotationOnUnverifiedUser(t *testing.T) {
 	}
 	if consumedAt == nil || *consumedAt == 0 {
 		t.Fatalf("expected pending RESET_PASSWORD token invalidated after OAuth link")
+	}
+}
+
+func TestLogoutRevokesSessionServerSide(t *testing.T) {
+	tmpDB := filepath.Join(t.TempDir(), "logout_revoke.db")
+	conn, err := db.Open(tmpDB)
+	if err != nil {
+		t.Fatalf("db.Open: %v", err)
+	}
+	t.Cleanup(func() { _ = conn.Close() })
+
+	_, err = conn.Exec(`
+		CREATE TABLE User (
+			id TEXT PRIMARY KEY,
+			name TEXT NOT NULL,
+			email TEXT NOT NULL UNIQUE,
+			passwordHash TEXT NOT NULL,
+			role TEXT NOT NULL DEFAULT 'USER',
+			targetInstansi TEXT,
+			targetFormasiId TEXT,
+			dailyTargetQuestions INTEGER NOT NULL DEFAULT 20,
+			sessionVersion INTEGER NOT NULL DEFAULT 1,
+			createdAt INTEGER NOT NULL,
+			updatedAt INTEGER NOT NULL
+		);
+		CREATE TABLE Formasi (
+			id TEXT PRIMARY KEY,
+			name TEXT NOT NULL,
+			slug TEXT NOT NULL UNIQUE
+		);
+	`)
+	if err != nil {
+		t.Fatalf("create schema: %v", err)
+	}
+
+	nowMs := time.Now().UnixMilli()
+	pwdHash := "$2a$10$validHashPlaceholder0000000000000000000000000000000000"
+	if _, err := conn.Exec(`
+		INSERT INTO User (id, name, email, passwordHash, role, dailyTargetQuestions, sessionVersion, createdAt, updatedAt)
+		VALUES ('u-logout', 'Test User', 'logout@example.com', ?, 'USER', 20, 1, ?, ?)
+	`, pwdHash, nowMs, nowMs); err != nil {
+		t.Fatalf("insert user: %v", err)
+	}
+
+	cfg := &config.Config{
+		NodeEnv:   "production",
+		JWTSecret: "0123456789abcdef0123456789abcdef0123456789abcdef",
+	}
+	authSvc := auth.NewService(cfg, conn)
+	h := NewHandler(cfg, conn, authSvc, httpx.BuildSecurityHeaders(cfg))
+
+	// Issue a valid session cookie
+	loginRec := httptest.NewRecorder()
+	loginReq := httptest.NewRequest(http.MethodPost, "https://cpnsbisa.com/api/auth/login", nil)
+	if err := authSvc.SetSessionCookie(loginRec, loginReq, auth.SessionPayload{
+		UserID: "u-logout",
+		Email:  "logout@example.com",
+		Role:   "USER",
+		Name:   "Test User",
+	}); err != nil {
+		t.Fatalf("SetSessionCookie: %v", err)
+	}
+	var sessionCookie *http.Cookie
+	for _, c := range loginRec.Result().Cookies() {
+		if c.Name == auth.CookieName {
+			sessionCookie = c
+			break
+		}
+	}
+	if sessionCookie == nil {
+		t.Fatalf("missing session cookie")
+	}
+
+	// Pre-logout request authenticates cleanly
+	checkReq := httptest.NewRequest(http.MethodGet, "https://cpnsbisa.com/api/profile", nil)
+	checkReq.AddCookie(sessionCookie)
+	if u := authSvc.GetSessionUser(checkReq); u == nil || u.ID != "u-logout" {
+		t.Fatalf("expected valid session before logout, got %+v", u)
+	}
+
+	// Call handleLogout with that session cookie
+	logoutReq := httptest.NewRequest(http.MethodPost, "https://cpnsbisa.com/api/auth/logout", nil)
+	logoutReq.RemoteAddr = "198.51.100.9:4321"
+	logoutReq.AddCookie(sessionCookie)
+	logoutRec := httptest.NewRecorder()
+	h.handleLogout(logoutRec, logoutReq)
+	if logoutRec.Code != http.StatusOK {
+		t.Fatalf("handleLogout status=%d, want 200", logoutRec.Code)
+	}
+
+	// Replaying the captured pre-logout cookie must now fail server-side
+	replayReq := httptest.NewRequest(http.MethodGet, "https://cpnsbisa.com/api/profile", nil)
+	replayReq.AddCookie(sessionCookie)
+	if u := authSvc.GetSessionUser(replayReq); u != nil {
+		t.Fatalf("expected revoked session after logout, got %+v", u)
 	}
 }

@@ -79,6 +79,7 @@ func TestRetentionEmailEndpointAndFailClosedSecret(t *testing.T) {
 			emailDigestEnabled INTEGER NOT NULL DEFAULT 1,
 			emailVerifiedAt INTEGER,
 			emailDigestLastSentAt INTEGER,
+			sessionVersion INTEGER NOT NULL DEFAULT 1,
 			createdAt INTEGER NOT NULL,
 			updatedAt INTEGER NOT NULL
 		);

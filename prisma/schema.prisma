@@ -25,6 +25,7 @@ model User {
   emailVerifiedAt       DateTime?
   emailDigestEnabled    Boolean                @default(true)
   emailDigestLastSentAt DateTime?
+  sessionVersion        Int                    @default(1)
   createdAt             DateTime               @default(now())
   updatedAt             DateTime               @updatedAt
 

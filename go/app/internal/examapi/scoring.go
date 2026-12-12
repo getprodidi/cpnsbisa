@@ -197,7 +197,10 @@ func OrderPackageQuestionsForAttempt(questions []ExamQuestionFull, attemptID, pa
 	return ordered
 }
 
-// WeeklyAkbarWindow computes Mon 00:00 WIB -> Sun 23:59:59 WIB in UTC epoch ms.
+// ExamAnswerGraceMs matches the 15-second answer-submission grace window enforced in handleExamAnswer.
+const ExamAnswerGraceMs int64 = 15_000
+
+// WeeklyAkbarWindow computes Mon 00:00 WIB -> Sun 23:59:59.999 WIB in UTC epoch ms.
 func CurrentWeeklyAkbarWindowMs(now time.Time) (startMs int64, endMs int64) {
 	const wibOffsetMs = int64(7 * 60 * 60 * 1000)
 	wibNow := time.UnixMilli(now.UnixMilli() + wibOffsetMs).UTC()
@@ -205,7 +208,7 @@ func CurrentWeeklyAkbarWindowMs(now time.Time) (startMs int64, endMs int64) {
 	daysSinceMonday := (day + 6) % 7
 	mondayWib := time.Date(wibNow.Year(), wibNow.Month(), wibNow.Day()-daysSinceMonday, 0, 0, 0, 0, time.UTC)
 	startWibMs := mondayWib.UnixMilli()
-	endWibMs := startWibMs + 7*24*60*60*1000 - 1000
+	endWibMs := startWibMs + 7*24*60*60*1000 - 1
 	return startWibMs - wibOffsetMs, endWibMs - wibOffsetMs
 }
 
@@ -334,6 +337,7 @@ func parseJSONStringArray(raw string) []string {
 // GetQuestionLockReason matches src/lib/question-guard.ts.
 func GetQuestionLockReason(database *sql.DB, userID, questionID, packageID string) string {
 	nowMs := db.NowMillis()
+	examGraceCutoff := nowMs - ExamAnswerGraceMs
 	if packageID == "" {
 		_ = database.QueryRow(`SELECT packageId FROM Question WHERE id = ?`, questionID).Scan(&packageID)
 	}
@@ -343,7 +347,7 @@ func GetQuestionLockReason(database *sql.DB, userID, questionID, packageID strin
 			SELECT id FROM ExamAttempt
 			WHERE userId = ? AND packageId = ? AND status = 'IN_PROGRESS' AND expiresAt > ?
 			LIMIT 1
-		`, userID, packageID, nowMs).Scan(&activeID); err == nil {
+		`, userID, packageID, examGraceCutoff).Scan(&activeID); err == nil {
 			return "ACTIVE_EXAM"
 		}
 
@@ -427,12 +431,13 @@ func GetLockedQuestionFilters(database *sql.DB, userID string) (lockedPkgIDs map
 	lockedPkgIDs = make(map[string]bool)
 	lockedQIDs = make(map[string]bool)
 	nowMs := db.NowMillis()
+	examGraceCutoff := nowMs - ExamAnswerGraceMs
 	todayISO := db.WIBDateKey(time.Now())
 
 	if rows, err := database.Query(`
 		SELECT packageId FROM ExamAttempt
 		WHERE userId = ? AND status = 'IN_PROGRESS' AND expiresAt > ?
-	`, userID, nowMs); err == nil {
+	`, userID, examGraceCutoff); err == nil {
 		defer rows.Close()
 		for rows.Next() {
 			var pid string

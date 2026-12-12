@@ -677,10 +677,13 @@ func (h *Handler) handleTutor(w http.ResponseWriter, r *http.Request) {
 			return
 		}
 
-		if mode == "chat" && user.Role != "ADMIN" {
+		// Block ALL AI Tutor modes (chat, hint, explain) while user has any active timed
+		// CAT ExamAttempt (including 15s answer grace window), DuelRoom, or StudyRoom.
+		if user.Role != "ADMIN" {
 			nowMs := db.NowMillis()
+			examGraceCutoff := nowMs - examapi.ExamAnswerGraceMs
 			var activeID string
-			if h.db.QueryRow(`SELECT id FROM ExamAttempt WHERE userId = ? AND status = 'IN_PROGRESS' AND expiresAt > ? LIMIT 1`, user.ID, nowMs).Scan(&activeID) == nil {
+			if h.db.QueryRow(`SELECT id FROM ExamAttempt WHERE userId = ? AND status = 'IN_PROGRESS' AND expiresAt > ? LIMIT 1`, user.ID, examGraceCutoff).Scan(&activeID) == nil {
 				httpx.WriteError(w, h.sec, http.StatusForbidden, "AI Tutor dinonaktifkan sementara selama sesi Tryout CAT berlangsung. Selesaikan ujian dulu ya.")
 				return
 			}

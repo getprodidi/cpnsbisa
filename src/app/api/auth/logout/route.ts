@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { clearSessionCookie } from "@/lib/auth";
+import { clearSessionCookie, getSessionUser, revokeUserSessions } from "@/lib/auth";
 import { checkRateLimit, getRateLimitIp } from "@/lib/rate-limit";
 
 export async function POST(req: Request) {
@@ -15,6 +15,10 @@ export async function POST(req: Request) {
     );
   }
 
+  const user = await getSessionUser();
+  if (user) {
+    await revokeUserSessions(user.id).catch(() => {});
+  }
   await clearSessionCookie();
   return NextResponse.json({ ok: true });
 }

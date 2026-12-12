@@ -27,7 +27,7 @@ export function getCurrentWeeklyAkbarWindow(now = new Date()): WeeklyAkbarWindow
     0,
     0
   );
-  const endWibMs = startWibMs + 7 * 24 * 60 * 60 * 1000 - 1000;
+  const endWibMs = startWibMs + 7 * 24 * 60 * 60 * 1000 - 1;
 
   const startUtc = new Date(startWibMs - WIB_OFFSET_MS);
   const endUtc = new Date(endWibMs - WIB_OFFSET_MS);

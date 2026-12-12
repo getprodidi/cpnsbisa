@@ -1,4 +1,5 @@
 import { prisma } from "@/lib/prisma";
+import { getDailyQuizQuestions, getTodayWibIso } from "@/lib/daily-quiz";
 
 export type ContohSoalSlug = "twk" | "tiu" | "tkp" | "skb";
 
@@ -217,6 +218,9 @@ export async function getSampleQuestionsBySubtest(
   code: "TWK" | "TIU" | "TKP" | "SKB",
   limit = 10
 ): Promise<SubtestSampleBundle> {
+  const dailyQuestions = await getDailyQuizQuestions(getTodayWibIso());
+  const dailyQuestionIds = dailyQuestions.map((q) => q.id);
+
   const [totalPublished, topicsRaw, candidateRows] = await Promise.all([
     prisma.question.count({
       where: {
@@ -234,8 +238,10 @@ export async function getSampleQuestionsBySubtest(
     }),
     prisma.question.findMany({
       where: {
-        package: { isPublished: true },
+        // Never leak sealed SKD leaderboard tryouts or today's Daily Quiz answers on public sample pages.
+        package: { isPublished: true, type: { not: "SKD" } },
         topic: { subtest: { code } },
+        ...(dailyQuestionIds.length > 0 ? { id: { notIn: dailyQuestionIds } } : {}),
       },
       include: {
         topic: { select: { name: true } },

@@ -537,13 +537,9 @@ func (h *Handler) handleExamSubmit(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	cameraVerified := false
+	// Drain optional JSON body without trusting client-asserted proctoring booleans.
 	var body map[string]any
-	if err := httpx.DecodeJSON(r, &body); err == nil && body != nil {
-		if b, ok := body["cameraVerified"].(bool); ok && b {
-			cameraVerified = true
-		}
-	}
+	_ = httpx.DecodeJSON(r, &body)
 
 	attemptID := r.PathValue("attemptId")
 	var (
@@ -686,13 +682,14 @@ func (h *Handler) handleExamSubmit(w http.ResponseWriter, r *http.Request) {
 		`, user.ID, packageID, attemptID).Scan(&earlierExposedOrSubmitted)
 	}
 
+	// Computed solely from server-verified strict-mode integrity signals (first attempt,
+	// recorded disclosure, zero violations, realistic duration, and human pacing).
 	isProctorVerified := strictModeInt != 0 &&
 		attemptNumber == 1 &&
 		questionsDisclosed &&
 		earlierExposedOrSubmitted == 0 &&
 		violationCount == 0 &&
 		answeredCount > 0 &&
-		cameraVerified &&
 		withinGrace &&
 		realisticDuration &&
 		humanPaced

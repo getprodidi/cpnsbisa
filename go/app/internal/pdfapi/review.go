@@ -499,7 +499,7 @@ func (h *Handler) handleReviewPDF(w http.ResponseWriter, r *http.Request) {
 		_ = h.db.QueryRow(`
 			SELECT COUNT(*) FROM ExamAttempt
 			WHERE userId = ? AND packageId = ? AND status = 'IN_PROGRESS' AND expiresAt > ?
-		`, user.ID, pkgID, db.NowMillis()).Scan(&liveAttempts)
+		`, user.ID, pkgID, db.NowMillis()-examapi.ExamAnswerGraceMs).Scan(&liveAttempts)
 		if liveAttempts > 0 {
 			httpx.WriteError(w, h.sec, http.StatusForbidden,
 				"PDF pembahasan terkunci selama masih ada sesi ujian aktif untuk paket ini. Selesaikan sesinya dulu ya.")

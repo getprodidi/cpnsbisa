@@ -26,15 +26,8 @@ export async function POST(
     );
   }
 
-  let cameraVerified = false;
-  try {
-    const body = await req.json().catch(() => null);
-    if (body && typeof body === "object") {
-      if (body.cameraVerified === true) cameraVerified = true;
-    }
-  } catch {
-    cameraVerified = false;
-  }
+  // Consume request body safely if sent by client, without trusting client-asserted proctoring booleans.
+  await req.json().catch(() => null);
 
   const { attemptId } = await context.params;
   const attempt = await prisma.examAttempt.findUnique({
@@ -129,6 +122,9 @@ export async function POST(
       })
     : 0;
 
+  // Computed solely from server-verified strict-mode integrity signals (first attempt,
+  // recorded disclosure, zero violations including client-reported camera/tab violations,
+  // realistic duration, and human pacing).
   const isProctorVerified = Boolean(
     attempt.strictMode &&
       attempt.attemptNumber === 1 &&
@@ -136,7 +132,6 @@ export async function POST(
       earlierExposedOrSubmitted === 0 &&
       attempt.violationCount === 0 &&
       answeredCount > 0 &&
-      cameraVerified &&
       withinGrace &&
       realisticDuration &&
       humanPaced

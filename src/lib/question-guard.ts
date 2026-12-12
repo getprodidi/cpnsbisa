@@ -1,6 +1,8 @@
 import { prisma } from "./prisma";
 import { getDailyQuizQuestions, getTodayWibIso } from "./daily-quiz";
 
+const EXAM_ANSWER_GRACE_MS = 15_000;
+
 export type QuestionLockReason =
   | "ACTIVE_EXAM"
   | "UNSUBMITTED_DAILY"
@@ -34,6 +36,7 @@ export async function getQuestionLockReason(
   packageId?: string
 ): Promise<QuestionLockReason> {
   const now = new Date();
+  const examGraceCutoff = new Date(now.getTime() - EXAM_ANSWER_GRACE_MS);
   const pkgId =
     packageId ??
     (
@@ -49,7 +52,7 @@ export async function getQuestionLockReason(
         userId,
         packageId: pkgId,
         status: "IN_PROGRESS",
-        expiresAt: { gt: now },
+        expiresAt: { gt: examGraceCutoff },
       },
       select: { id: true },
     });
@@ -135,13 +138,14 @@ export async function getLockedQuestionFilters(userId: string): Promise<{
   lockedQuestionIds: Set<string>;
 }> {
   const now = new Date();
+  const examGraceCutoff = new Date(now.getTime() - EXAM_ANSWER_GRACE_MS);
   const todayIso = getTodayWibIso();
   const [activeAttempts, activeDuels, activeStudyRooms, dailyAttempt, dailyQuestions] = await Promise.all([
     prisma.examAttempt.findMany({
       where: {
         userId,
         status: "IN_PROGRESS",
-        expiresAt: { gt: now },
+        expiresAt: { gt: examGraceCutoff },
       },
       select: { packageId: true },
     }),

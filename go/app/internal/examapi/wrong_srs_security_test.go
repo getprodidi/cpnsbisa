@@ -38,6 +38,7 @@ func setupWrongSRSTestEnv(t *testing.T) (*http.ServeMux, *sql.DB, *auth.Service,
 		targetInstansi TEXT,
 		targetFormasiId TEXT,
 		dailyTargetQuestions INTEGER NOT NULL DEFAULT 15,
+		sessionVersion INTEGER NOT NULL DEFAULT 1,
 		createdAt INTEGER NOT NULL,
 		updatedAt INTEGER NOT NULL
 	);
@@ -218,6 +219,15 @@ func TestWrongSRSBlocksOracleOnLockedAndUnpublishedQuestions(t *testing.T) {
 		t.Fatalf("expected 403 during active exam attempt, got %d (%s)", rrActive.Code, rrActive.Body.String())
 	}
 
+	// 3b. During the 15-second answer-submission grace window after expiresAt, lock must still hold (403)
+	if _, err := sqlDB.Exec(`UPDATE ExamAttempt SET expiresAt = ? WHERE id = 'att-live'`, now-5_000); err != nil {
+		t.Fatalf("set grace-window expiresAt: %v", err)
+	}
+	rrGrace := postWrongSRS(mux, token, "q-skd-1", "opt-skd-correct")
+	if rrGrace.Code != http.StatusForbidden {
+		t.Fatalf("expected 403 during 15s grace window after expiresAt, got %d (%s)", rrGrace.Code, rrGrace.Body.String())
+	}
+
 	// 4. Once active attempt is finished, Smart Review succeeds (200)
 	if _, err := sqlDB.Exec(`UPDATE ExamAttempt SET status = 'SUBMITTED' WHERE id = 'att-live'`); err != nil {
 		t.Fatalf("close active attempt: %v", err)
@@ -225,5 +235,15 @@ func TestWrongSRSBlocksOracleOnLockedAndUnpublishedQuestions(t *testing.T) {
 	rrAllowed := postWrongSRS(mux, token, "q-skd-1", "opt-skd-correct")
 	if rrAllowed.Code != http.StatusOK {
 		t.Fatalf("expected 200 after submitting exam, got %d (%s)", rrAllowed.Code, rrAllowed.Body.String())
+	}
+}
+
+func TestCurrentWeeklyAkbarWindowCoversFinal999MsOfSunday(t *testing.T) {
+	// Sunday 2026-12-13 23:59:59.500 WIB == 2026-12-13 16:59:59.500 UTC
+	sundayFinalMs := time.Date(2026, 12, 13, 16, 59, 59, 500_000_000, time.UTC)
+	startMs, endMs := CurrentWeeklyAkbarWindowMs(sundayFinalMs)
+	ts := sundayFinalMs.UnixMilli()
+	if ts < startMs || ts > endMs {
+		t.Fatalf("Sunday 23:59:59.500 WIB (%d) fell outside weekly window [%d, %d]", ts, startMs, endMs)
 	}
 }

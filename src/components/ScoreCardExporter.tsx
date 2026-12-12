@@ -174,7 +174,7 @@ export function ScoreCardExporter({
       ctx.font = "700 28px system-ui, -apple-system, sans-serif";
       const safeName = userName.length > 26 ? userName.slice(0, 24) + "..." : userName;
       ctx.fillText(
-        `${safeName} • Percobaan #${attemptNumber}${isProctorVerified ? " • On-Cam Aktif" : ""}`,
+        `${safeName} • Percobaan #${attemptNumber}${isProctorVerified ? " • Mode Ketat Terverifikasi" : ""}`,
         W / 2,
         406 + yOffset
       );
@@ -256,7 +256,7 @@ export function ScoreCardExporter({
         ctx.fillStyle = "#DDE6E0";
         ctx.font = "700 24px system-ui, -apple-system, sans-serif";
         ctx.fillText(
-          `Durasi: ${durationLabel || "Selesai"}   •   ${isProctorVerified ? "Kamera Aktif 100%" : "Mode Ketat"}   •   ${violationCount} Pelanggaran`,
+          `Durasi: ${durationLabel || "Selesai"}   •   ${isProctorVerified ? "Mode Ketat Terverifikasi" : "Mode Ketat"}   •   ${violationCount} Pelanggaran`,
           W / 2,
           1546
         );

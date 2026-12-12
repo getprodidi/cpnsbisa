@@ -77,10 +77,10 @@ export default async function AttemptResultPage({
       "Sesi ini berjalan tanpa pelanggaran, tetapi kamu sudah pernah mengumpulkan paket ini sebelumnya. Badge Terverifikasi hanya diberikan pada pengumpulan pertama tiap paket.",
     "too-fast": `Sesi ini selesai jauh lebih cepat daripada kecepatan mengerjakan yang wajar (rata-rata di bawah ${MIN_SECONDS_PER_QUESTION_FOR_VERIFICATION} detik per soal), jadi tidak bisa diverifikasi sebagai pekerjaan mandiri.`,
     other:
-      "Sesi ini belum memenuhi syarat badge Terverifikasi: kamera lokal harus aktif sampai selesai dan ujian dikumpulkan dalam batas waktu.",
+      "Sesi ini belum memenuhi syarat badge Terverifikasi: harus percobaan pertama Mode Ketat, bebas pelanggaran, dan dikumpulkan dalam batas waktu.",
   } as const;
   const strictResultText = attempt.isProctorVerified
-    ? "Ujian selesai murni dengan kamera lokal aktif penuh dan 0 pelanggaran pindah tab. Badge Terverifikasi otomatis tampil di Leaderboard, Sertifikat PDF, dan Kartu Skor 9:16."
+    ? "Ujian selesai murni pada percobaan pertama Mode Ketat dengan 0 pelanggaran dan durasi wajar. Badge Terverifikasi otomatis tampil di Leaderboard, Sertifikat PDF, dan Kartu Skor 9:16."
     : badgeBlocker
       ? unverifiedText[badgeBlocker]
       : unverifiedText.other;

@@ -330,6 +330,9 @@ func (h *Handler) handleLogout(w http.ResponseWriter, r *http.Request) {
 			map[string]string{"Retry-After": strconv.Itoa(rl.RetryAfterSec)})
 		return
 	}
+	if user := h.auth.GetSessionUser(r); user != nil {
+		_ = h.auth.RevokeUserSessions(user.ID)
+	}
 	h.auth.ClearSessionCookie(w, r)
 	httpx.WriteJSON(w, h.sec, http.StatusOK, map[string]bool{"ok": true}, map[string]string{"Cache-Control": "no-store", "Pragma": "no-cache"})
 }

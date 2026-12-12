@@ -38,6 +38,11 @@ func Open(sqlitePath string) (*sql.DB, error) {
 		_ = conn.Close()
 		return nil, fmt.Errorf("ping sqlite %s: %w", sqlitePath, err)
 	}
+	// Ensure sessionVersion column exists on existing SQLite databases (idempotent).
+	var userTable string
+	if err := conn.QueryRow(`SELECT name FROM sqlite_master WHERE type = 'table' AND name = 'User'`).Scan(&userTable); err == nil && userTable == "User" {
+		_, _ = conn.Exec(`ALTER TABLE "User" ADD COLUMN "sessionVersion" INTEGER NOT NULL DEFAULT 1`)
+	}
 	return conn, nil
 }
 

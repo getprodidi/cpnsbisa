@@ -93,6 +93,10 @@ export function checkModerationPolicy(
     return { ok: false, error: "Pesan tidak boleh kosong." };
   }
 
+  if (cleaned.length > 4000) {
+    return { ok: false, error: "Teks terlalu panjang untuk diproses." };
+  }
+
   // Normalize NFKC for anti-spam & link inspection (prevents fullwidth/homoglyph evasion)
   const inspectText = cleaned.normalize("NFKC");
   const collapsedSpaces = inspectText.replace(/[\s._-]+/g, " ");
@@ -129,6 +133,9 @@ export function sanitizeAndValidateChatBody(
   raw: string,
   isAdmin: boolean
 ): { ok: true; body: string } | { ok: false; error: string } {
+  if (typeof raw !== "string" || raw.length > 1500) {
+    return { ok: false, error: "Pesan maksimal 320 karakter agar chat tetap rapi." };
+  }
   const result = checkModerationPolicy(raw, isAdmin);
   if (!result.ok) return result;
   if (result.cleaned.length > 320) {

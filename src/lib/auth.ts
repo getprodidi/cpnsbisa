@@ -28,6 +28,7 @@ export interface SessionPayload {
   role: string;
   name: string;
   pwdVer?: string;
+  sv?: number;
 }
 
 export async function createSessionToken(payload: SessionPayload): Promise<string> {
@@ -50,6 +51,7 @@ export async function verifySessionToken(token: string): Promise<SessionPayload 
       role: String(payload.role),
       name: String(payload.name || ""),
       pwdVer: typeof payload.pwdVer === "string" ? payload.pwdVer : undefined,
+      sv: typeof payload.sv === "number" && Number.isInteger(payload.sv) && payload.sv > 0 ? payload.sv : undefined,
     };
   } catch {
     return null;
@@ -82,16 +84,20 @@ async function resolveIsHttpsCookie(): Promise<boolean> {
 
 export async function setSessionCookie(payload: SessionPayload) {
   let pwdVer = payload.pwdVer;
-  if (!pwdVer) {
+  let sv = payload.sv;
+  if (!pwdVer || !sv) {
     const u = await prisma.user.findUnique({
       where: { id: payload.userId },
-      select: { passwordHash: true },
+      select: { passwordHash: true, sessionVersion: true },
     });
-    if (u?.passwordHash) {
+    if (u?.passwordHash && !pwdVer) {
       pwdVer = derivePwdVersion(u.passwordHash);
     }
+    if (u && !sv) {
+      sv = u.sessionVersion;
+    }
   }
-  const token = await createSessionToken({ ...payload, pwdVer });
+  const token = await createSessionToken({ ...payload, pwdVer, sv: sv ?? 1 });
   const cookieStore = await cookies();
   const isHttps = await resolveIsHttpsCookie();
 
@@ -101,6 +107,14 @@ export async function setSessionCookie(payload: SessionPayload) {
     secure: isHttps,
     path: "/",
     maxAge: 60 * 60 * 24 * 7,
+  });
+}
+
+export async function revokeUserSessions(userId: string) {
+  await prisma.user.update({
+    where: { id: userId },
+    data: { sessionVersion: { increment: 1 } },
+    select: { id: true },
   });
 }
 
@@ -131,6 +145,7 @@ export async function getSessionUser() {
       email: true,
       role: true,
       passwordHash: true,
+      sessionVersion: true,
       targetInstansi: true,
       targetFormasiId: true,
       targetFormasi: {
@@ -149,9 +164,17 @@ export async function getSessionUser() {
   if (expectedBuf.length !== actualBuf.length || !crypto.timingSafeEqual(expectedBuf, actualBuf)) {
     return null;
   }
+  // Server-side session revocation on logout:
+  // new tokens must match sessionVersion; legacy pre-deploy tokens (no sv) are only valid while sessionVersion === 1.
+  if (typeof payload.sv === "number") {
+    if (payload.sv !== user.sessionVersion) return null;
+  } else if (user.sessionVersion !== 1) {
+    return null;
+  }
 
-  const { passwordHash: _omitted, ...safeUser } = user;
+  const { passwordHash: _omitted, sessionVersion: _omittedSv, ...safeUser } = user;
   void _omitted;
+  void _omittedSv;
   return safeUser;
 }
 
