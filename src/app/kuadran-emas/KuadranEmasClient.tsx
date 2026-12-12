@@ -781,7 +781,13 @@ export function KuadranEmasClient({ initialData }: KuadranEmasClientProps) {
                     </span>
                     {showLabel && (
                       <span
-                        className={`pointer-events-none absolute left-1/2 -translate-x-1/2 px-1.5 py-0.5 rounded text-[10px] font-bold leading-none whitespace-nowrap border shadow-sm ${
+                        className={`pointer-events-none absolute px-1.5 py-0.5 rounded text-[10px] font-bold leading-none whitespace-nowrap border shadow-sm ${
+                          node.xPct < 16
+                            ? "left-0"
+                            : node.xPct > 84
+                              ? "right-0"
+                              : "left-1/2 -translate-x-1/2"
+                        } ${
                           node.yPct > 30 ? "bottom-[calc(100%+4px)]" : "top-[calc(100%+4px)]"
                         } ${
                           isSelected

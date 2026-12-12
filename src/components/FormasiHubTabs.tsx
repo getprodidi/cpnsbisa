@@ -17,10 +17,10 @@ export function FormasiHubTabs() {
   const pathname = usePathname() || "/formasi";
 
   return (
-    <div className="relative">
+    <div className="relative overflow-hidden">
       <nav
         aria-label="Navigasi fitur riset formasi CPNS 2026"
-        className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1 pr-10 sm:pr-1 -mx-1 px-1"
+        className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1 pr-10 sm:pr-0"
       >
         {FORMASI_HUB_ITEMS.map((item) => {
           const active =
@@ -46,7 +46,7 @@ export function FormasiHubTabs() {
       </nav>
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-y-0 right-0 w-10 bg-gradient-to-l from-[#FAF9F5] dark:from-[#0C100F] to-transparent sm:hidden"
+        className="pointer-events-none absolute inset-y-0 right-0 w-12 bg-gradient-to-l from-[#FAF9F5] via-[#FAF9F5]/80 dark:from-[#0C100F] dark:via-[#0C100F]/80 to-transparent sm:hidden"
       />
     </div>
   );
